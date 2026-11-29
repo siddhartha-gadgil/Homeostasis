@@ -151,6 +151,7 @@ footer { margin-top: 64px; padding: 28px 0 40px; border-top: 1px solid var(--lin
     <p class="tagline">How do biochemical reaction networks keep an output fixed while totals, rates and inputs vary, and when does that robustness survive noise, dilution and low copy numbers? A research program in chemical reaction network theory, with every established result checked in Lean.</p>
     <p class="author">Siddhartha Gadgil</p>
     <div class="links">
+      <a class="link-card" href="two-site.html"><span class="label">Case study</span><span class="title">Two-site phosphorylation</span><span class="desc">When there is one steady state, when three, and which are stable &mdash; all verified.</span></a>
       <a class="link-card primary" href="Homeostasis.html"><span class="label">Slides</span><span class="title">The talk</span><span class="desc">The results with live simulations and the Lean statements.</span></a>
       <a class="link-card" href="LeanTheory.html"><span class="label">Framework</span><span class="title">LeanTheory</span><span class="desc">The template for developing theory with AI agents and Lean.</span></a>
       <a class="link-card" href="https://github.com/siddhartha-gadgil/Homeostasis"><span class="label">Code</span><span class="title">The repository</span><span class="desc">The Lean sources, certificates, oracles and research notes.</span></a>
@@ -257,6 +258,7 @@ theorem envz_steady_OmpRP {k : Fin 11 → ℝ} (hk : ∀ r, 0 < k r) {x : Fin 8 
 </div>
 
 <h2>What is proved</h2>
+<p>For the full two-site phosphorylation story in one place, see <a href="two-site.html">Two-site phosphorylation, classified and verified</a>.</p>
 <div class="tablewrap">
 <table class="res">
 <tr><th>Result</th><th>Lean</th><th>Scope</th><th></th></tr>
@@ -321,7 +323,7 @@ theorem envz_steady_OmpRP {k : Fin 11 → ℝ} (hk : ∀ r, 0 < k r) {x : Fin 8 
 </div>
 
 <footer>
-  <p><a href="Homeostasis.html">Slides</a> &middot; <a href="LeanTheory.html">LeanTheory</a> &middot; <a href="https://github.com/siddhartha-gadgil/Homeostasis">Repository</a></p>
+  <p><a href="Homeostasis.html">Slides</a> &middot; <a href="two-site.html">Two-site story</a> &middot; <a href="LeanTheory.html">LeanTheory</a> &middot; <a href="https://github.com/siddhartha-gadgil/Homeostasis">Repository</a></p>
   <p>The simulations integrate the mass-action ODE of the Lean kernel (<code>massActionField</code>) with a fourth-order Runge&ndash;Kutta scheme in the browser; the stochastic runs use Gillespie&rsquo;s algorithm. They illustrate the theorems; the proofs do not depend on them.</p>
 </footer>
 </main>

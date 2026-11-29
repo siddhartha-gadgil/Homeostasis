@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-Site Phosphorylation</title>
+<meta name="description" content="The steady states of two-site distributive phosphorylation at explicit rates, classified and machine-checked in Lean: when there is one steady state, when there are three, and which are stable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&display=swap">
+<style>
+:root {
+  --ink: #172033; --muted: #5b6578; --line: #dfe2e8; --paper: #fbfaf6; --card: #ffffff;
+  --accent: #0b7285; --accent-soft: #e6f4f6; --plasma: #d9480f; --plasma-soft: #fff1e7;
+  --good: #2b8a3e; --gold: #b7791f; --hatch: #9aa3b2;
+  --code-bg: #eef0f4; --pre-bg: #0f1626; --pre-ink: #e6ebf5;
+  --night: #0b1220; --night-ink: #e8edf6; --night-muted: #9aa6bd; --cyan: #66d9e8;
+  --sans: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Source Serif 4", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #e6eaf2; --muted: #a3adbf; --line: #2a3448; --paper: #0e1525; --card: #152035;
+    --accent: #3bc9db; --accent-soft: #11313a; --plasma: #ff8a4c; --plasma-soft: #3a2116;
+    --good: #69db7c; --gold: #fcc419; --hatch: #4b5872;
+    --code-bg: #1d2840; --pre-bg: #080d18; --pre-ink: #e6ebf5;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #e6eaf2; --muted: #a3adbf; --line: #2a3448; --paper: #0e1525; --card: #152035;
+  --accent: #3bc9db; --accent-soft: #11313a; --plasma: #ff8a4c; --plasma-soft: #3a2116;
+  --good: #69db7c; --gold: #fcc419; --hatch: #4b5872;
+  --code-bg: #1d2840; --pre-bg: #080d18; --pre-ink: #e6ebf5;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: hidden; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.65 var(--sans); }
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--plasma); }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+code { font-family: var(--mono); font-size: 0.84em; background: var(--code-bg); padding: 0.08em 0.35em; border-radius: 5px; overflow-wrap: anywhere; }
+h2 { font-family: var(--serif); font-size: 30px; line-height: 1.2; margin: 52px 0 12px; letter-spacing: -0.01em; }
+h3 { font-size: 20px; margin: 28px 0 6px; }
+p, li { max-width: 46em; }
+.m { font-family: var(--serif); font-style: italic; white-space: nowrap; }
+.muted { color: var(--muted); }
+header { background: var(--night); color: var(--night-ink); }
+header .wrap { padding-top: 44px; padding-bottom: 36px; }
+.crumb { font-size: 15px; margin: 0 0 18px; }
+.crumb a { color: var(--cyan); }
+.kicker { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--cyan); margin: 0 0 10px; }
+header h1 { font-family: var(--serif); font-size: clamp(34px, 5.4vw, 52px); line-height: 1.08; margin: 0; letter-spacing: -0.01em; }
+.tagline { font-size: clamp(18px, 2.2vw, 21px); margin: 14px 0 0; color: var(--night-ink); max-width: 38em; }
+.takeaways { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; margin: 28px 0 0; }
+.takeaways h3 { margin-top: 0; }
+.takeaways ul { margin: 0; padding-left: 20px; }
+.takeaways li { margin: 6px 0; }
+pre.scheme { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font: 15px/1.55 var(--mono); overflow-x: auto; }
+pre.lean { background: var(--pre-bg); color: var(--pre-ink); border-radius: 12px; padding: 14px 16px; overflow-x: auto; font: 13px/1.55 var(--mono); }
+pre.lean code { background: none; padding: 0; font-size: inherit; color: inherit; white-space: pre; }
+.formula { font-family: var(--serif); font-style: italic; background: var(--card); border-left: 3px solid var(--accent); padding: 8px 14px; margin: 10px 0 14px; overflow-x: auto; }
+figure { margin: 22px 0; }
+figcaption { font-size: 15px; color: var(--muted); margin-top: 6px; }
+svg.phase { width: 100%; height: auto; display: block; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+svg.phase .grid { stroke: var(--line); stroke-width: 1; }
+svg.phase .tick { fill: var(--muted); font: 13px var(--sans); }
+svg.phase .axis { fill: var(--ink); font: 600 14px var(--sans); }
+svg.phase .mono { fill: var(--accent-soft); }
+svg.phase .bist { fill: var(--plasma-soft); }
+svg.phase .gap { fill: url(#hatch); }
+svg.phase .hatchline { stroke: var(--hatch); stroke-width: 1.4; }
+svg.phase .curve { fill: none; stroke: var(--plasma); stroke-width: 2.4; }
+svg.phase .bound { stroke: var(--accent); stroke-width: 2.4; }
+svg.phase .edge { stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 6 4; }
+svg.phase .lab { fill: var(--ink); font: 600 16px var(--sans); }
+svg.phase .sub { fill: var(--muted); font: 14px var(--sans); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; margin-top: 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.sw { width: 18px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid var(--line); }
+.sw.mono { background: var(--accent-soft); border-color: var(--accent); }
+.sw.bist { background: var(--plasma-soft); border-color: var(--plasma); }
+.sw.gap { background: repeating-linear-gradient(45deg, var(--hatch) 0 2px, transparent 2px 6px); }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; margin: 10px 0 18px; background: var(--card); }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 700; color: var(--muted); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
+.ok { color: var(--good); font-weight: 700; white-space: nowrap; }
+.num { color: var(--gold); font-weight: 700; white-space: nowrap; }
+.open { color: var(--plasma); font-weight: 700; white-space: nowrap; }
+footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 22px 0 40px; color: var(--muted); font-size: 15px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Homeostasis in Lean</a> / <a href="Homeostasis.html">Slides</a></p>
+    <p class="kicker">Case study &middot; question Q-2 &middot; note N-010</p>
+    <h1>Two-site phosphorylation, classified and verified</h1>
+    <p class="tagline">When does a kinase&ndash;phosphatase pair acting on a two-site substrate have one steady state, when three, and which of them are stable? At explicit rates, every answer below is a theorem checked in Lean.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="takeaways">
+  <h3>The picture in four sentences</h3>
+  <ul>
+    <li>Every compatibility class has <strong>at most three</strong> positive steady states: generically one or three (exactly two can occur only at a threshold).</li>
+    <li>There is exactly one when the two enzyme totals differ by a factor of 2 or more, <strong>or</strong> when the substrate total is at most 3 + (3/2)&middot;min(<span class="m">E</span><sub>tot</sub>, <span class="m">F</span><sub>tot</sub>). The factor 2 is sharp.</li>
+    <li>Otherwise, for comparable enzyme totals there is a substrate threshold beyond which there are exactly three: <strong>the outer two are stable and the middle one is unstable</strong> (bistability).</li>
+    <li>Stability of any steady state is decided by the sign of one explicit polynomial <span class="m">K</span>; when one enzyme total is at least twice the other, the unique state is stable.</li>
+  </ul>
+  <p class="muted" style="margin:12px 0 0">Scope: all results are at one explicit choice of rate constants (the <em>witness rates</em> below) except persistence and the deficiency, which hold for all rates. Stability means linear stability within the compatibility class; where stated, local exponential stability.</p>
+</div>
+
+<h2>The network</h2>
+<p>A substrate <span class="m">S</span> has two phosphorylation sites, modified one at a time (distributively). A kinase <span class="m">E</span> adds phosphates and a phosphatase <span class="m">F</span> removes them, each through an enzyme&ndash;substrate complex:</p>
+<pre class="scheme">S₀ + E ⇌ S₀E → S₁ + E ⇌ S₁E → S₂ + E
+S₂ + F ⇌ S₂F → S₁ + F ⇌ S₁F → S₀ + F</pre>
+<p>There are nine species, ten complexes and twelve reactions, with mass-action kinetics. Three quantities are conserved: the kinase total <span class="m">E</span><sub>tot</sub> = <span class="m">E</span> + <span class="m">S₀E</span> + <span class="m">S₁E</span>, the phosphatase total <span class="m">F</span><sub>tot</sub>, and the substrate total <span class="m">S</span><sub>tot</sub> (free and bound substrate in all forms). A <em>compatibility class</em> fixes these three totals; the question is how many steady states each class has, and which are stable.</p>
+<p>Two structural facts hold for <strong>all</strong> positive rate constants:</p>
+<ul>
+  <li><strong>Deficiency 2</strong> (10 complexes &minus; 2 linkage classes &minus; rank 6), so neither the Deficiency Zero nor the Deficiency One Theorem applies (<code>two_deficiency</code>).</li>
+  <li><strong>Persistence</strong>: no positive trajectory approaches the boundary. A generated siphon certificate shows every siphon contains the support of a conservation law (<code>two_persistent</code>).</li>
+</ul>
+<p>Persistence keeps trajectories away from extinction but says nothing about how many steady states there are. Everything that follows fixes the <strong>witness rates</strong></p>
+<p class="formula">&kappa; = (4, 1, 1, 3, 1, 2, 4, 1, 1, 3, 1, 2),</p>
+<p>chosen so that steady states are rational in a few variables and the network is symmetric under swapping <span class="m">S₀ &harr; S₂</span> and kinase &harr; phosphatase.</p>
+
+<h2>An exact witness of multistationarity</h2>
+<p>At a steady state each binding step balances its flux, so all complexes are monomials in the free species, and the ratio <span class="m">r</span> = <span class="m">E</span>/<span class="m">F</span> propagates along the chain: <span class="m">S₁</span> = <span class="m">r S₀</span>, <span class="m">S₂</span> = <span class="m">r² S₀</span>. For two chosen points, equal totals are <em>linear</em> in the binding constants, so a linear program finds rational rates directly. The class <span class="m">E</span><sub>tot</sub> = <span class="m">F</span><sub>tot</sub> = 3, <span class="m">S</span><sub>tot</sub> = 8 contains the two steady states</p>
+<p class="formula">(S₀, S₁, S₂, E, F) = (½, 1, 2, 1, ½) &nbsp;and&nbsp; (2, 1, ½, ½, 1).</p>
+<p>Lean checks only rational arithmetic (<code>two_multistationary</code>). The same class has a third, irrational steady state on the symmetric branch <span class="m">S₀ = S₁ = S₂ = s</span>, <span class="m">E = F</span>, with <span class="m">s</span> = (3 + &radic;297)/18; the two rational states are stable and the third unstable (<code>two_bistable</code>), and there are no others (<code>two_class_steady</code>).</p>
+
+<h2>Steady states in one variable</h2>
+<p>A positive steady state is determined by three numbers (<span class="m">S₀</span>, <span class="m">r</span>, <span class="m">F</span>). Eliminating <span class="m">S₀</span> and <span class="m">F</span> with the totals leaves two facts:</p>
+<ul>
+  <li>a <strong>feasibility condition</strong>: <span class="m">S₀ &middot; r &middot; G(r) = F</span><sub>tot</sub><span class="m">r &minus; E</span><sub>tot</sub>, with <span class="m">G(r) = (2E</span><sub>tot</sub> <span class="m">&minus; F</span><sub>tot</sub><span class="m">) r + (E</span><sub>tot</sub> <span class="m">&minus; 2F</span><sub>tot</sub><span class="m">)</span>, so <span class="m">r</span> is admissible only where both sides have the same sign;</li>
+  <li>a <strong>quartic</strong> <span class="m">Q(r) = 0</span> whose coefficients are explicit in the totals and <em>linear</em> in <span class="m">S</span><sub>tot</sub>: <span class="m">Q = A(r) + S</span><sub>tot</sub><span class="m">B(r)</span> with <span class="m">B(r) = &minus;2r(r &minus; 1)G(r)</span>.</li>
+</ul>
+<p>When the enzyme totals differ, steady states correspond one-to-one to the feasible roots of the quartic (<code>twoStateOf_totals</code>, <code>two_totals_eq_of_ratio</code>). Almost everything below is a statement about where these roots can lie, made rigorous by a few polynomial identities and positivity certificates.</p>
+
+<h2>Equal enzyme totals: a pitchfork</h2>
+<p>When <span class="m">E</span><sub>tot</sub> = <span class="m">F</span><sub>tot</sub> = <span class="m">c</span>, subtracting the two enzyme totals factors as (<span class="m">E &minus; F</span>)(<span class="m">F &minus; S₀E</span>) = 0. The symmetric branch <span class="m">E = F</span> always has exactly one steady state; the other branch needs <span class="m">S</span><sub>tot</sub> &ge; 3 + 3<span class="m">c</span>/2. So:</p>
+<ul>
+  <li><span class="m">S</span><sub>tot</sub> &le; 3 + 3<span class="m">c</span>/2: exactly one steady state, locally exponentially stable when the inequality is strict (<code>two_slice_existsUnique</code>, <code>two_slice_classStable</code>);</li>
+  <li><span class="m">S</span><sub>tot</sub> &gt; 3 + 3<span class="m">c</span>/2: exactly three; the symmetric one is unstable and the two asymmetric ones are locally exponentially stable (<code>two_slice_three</code>, <code>two_slice_bistable</code>).</li>
+</ul>
+<p>The threshold is a pitchfork: on the symmetric branch <span class="m">S</span><sub>tot</sub> &minus; (3 + 3<span class="m">c</span>/2) = (<span class="m">s</span> &minus; 1)(3 + 3<span class="m">e</span>/2), and the two asymmetric states are born from the symmetric one as <span class="m">s</span> crosses 1.</p>
+
+<h2>Unequal enzyme totals</h2>
+<h3>Unbalanced enzymes: always one steady state, and the factor 2 is sharp</h3>
+<p>If <span class="m">F</span><sub>tot</sub> &ge; 2<span class="m">E</span><sub>tot</sub>, then <span class="m">G</span> &lt; 0 everywhere and the feasible roots lie in (0, <span class="m">E</span><sub>tot</sub>/<span class="m">F</span><sub>tot</sub>). Two roots <span class="m">r &ne; s</span> there would force (<span class="m">r &minus; s</span>)<span class="m">H(r, s) = Q(r)B(s) &minus; Q(s)B(r) = 0</span>, but after a rational substitution <span class="m">H</span> is a polynomial with 175 positive coefficients. Existence is the intermediate value theorem, and the symmetry covers <span class="m">E</span><sub>tot</sub> &ge; 2<span class="m">F</span><sub>tot</sub> (<code>two_totals_existsUnique</code>).</p>
+<p>Conversely, for ratios strictly between &frac12; and 2 the quartic is positive at the edge &rho;₁ of the upper feasible interval, and decreases in <span class="m">S</span><sub>tot</sub> beyond it. Once it dips below zero there, the intermediate value theorem gives three steady states, and that always happens for large enough <span class="m">S</span><sub>tot</sub>. Hence:</p>
+<p class="formula">monostable for every substrate total &nbsp;&hArr;&nbsp; F<sub>tot</sub> &ge; 2E<sub>tot</sub> or E<sub>tot</sub> &ge; 2F<sub>tot</sub> &nbsp;&nbsp;(<code style="font-style:normal">two_monostable_iff</code>).</p>
+
+<h3>Never more than three</h3>
+<p>The quartic always has a root in the gap between the two feasible intervals, where no steady state can sit. Four steady states would therefore give five distinct roots of a quartic, which is impossible (<code>two_totals_atMostThree</code>). Past the threshold there are exactly three (<code>two_totals_exactly_three</code>).</p>
+
+<h3>Scarce substrate: one steady state</h3>
+<p>For comparable totals, two further certificates show that the lower interval holds at most one root (139 positive coefficients) and the upper interval none when <span class="m">S</span><sub>tot</sub> &le; 3 + 3<span class="m">E</span><sub>tot</sub>/2 (26 positive coefficients). Together with the cases above:</p>
+<p class="formula">S<sub>tot</sub> &le; 3 + (3/2)&middot;min(E<sub>tot</sub>, F<sub>tot</sub>) &nbsp;&rArr;&nbsp; exactly one positive steady state &nbsp;&nbsp;(<code style="font-style:normal">two_totals_monostable_small</code>).</p>
+<p>The bound is sharp for equal totals. For unequal totals the true threshold is higher, and so far it is known only numerically.</p>
+
+<figure>
+<svg viewBox="0 0 760 440" role="img" aria-label="Phase diagram of two-site phosphorylation at the witness rates" class="phase">
+<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" class="hatchline"/></pattern></defs>
+<line x1="78" x2="736" y1="376.0" y2="376.0" class="grid"/><text x="68" y="381.0" text-anchor="end" class="tick">1</text><line x1="78" x2="736" y1="258.7" y2="258.7" class="grid"/><text x="68" y="263.7" text-anchor="end" class="tick">10</text><line x1="78" x2="736" y1="141.3" y2="141.3" class="grid"/><text x="68" y="146.3" text-anchor="end" class="tick">100</text><line x1="78" x2="736" y1="24.0" y2="24.0" class="grid"/><text x="68" y="29.0" text-anchor="end" class="tick">1000</text><line x1="153.9" x2="153.9" y1="24" y2="376" class="grid"/><text x="153.9" y="398" text-anchor="middle" class="tick">½</text><line x1="259.0" x2="259.0" y1="24" y2="376" class="grid"/><text x="259.0" y="398" text-anchor="middle" class="tick">⅔</text><line x1="407.0" x2="407.0" y1="24" y2="376" class="grid"/><text x="407.0" y="398" text-anchor="middle" class="tick">1</text><line x1="555.0" x2="555.0" y1="24" y2="376" class="grid"/><text x="555.0" y="398" text-anchor="middle" class="tick">3⁄2</text><line x1="660.1" x2="660.1" y1="24" y2="376" class="grid"/><text x="660.1" y="398" text-anchor="middle" class="tick">2</text>
+<path d="M78.0,376.0 L736.0,376.0 L736.0,24.0 L660.1,24.0 L660.1,299.4 L153.9,299.4 L153.9,24.0 L78.0,24.0 Z" class="mono"/>
+<path d="M155.2,24.0 L156.5,24.0 L157.7,24.0 L159.0,24.0 L160.2,24.0 L161.5,24.0 L162.8,24.0 L164.0,24.0 L165.3,24.0 L166.6,24.0 L167.8,24.0 L169.1,24.0 L170.4,24.0 L171.6,24.0 L172.9,24.0 L174.2,24.0 L175.4,24.0 L176.7,24.0 L178.0,24.0 L179.2,24.0 L180.5,24.0 L181.8,26.9 L183.0,31.6 L184.3,36.1 L185.6,40.5 L186.8,44.7 L188.1,48.7 L189.4,52.6 L190.6,56.4 L191.9,60.1 L193.2,63.6 L194.4,67.1 L195.7,70.4 L196.9,73.6 L198.2,76.8 L199.5,79.8 L200.7,82.8 L202.0,85.8 L203.3,88.6 L204.5,91.4 L205.8,94.1 L207.1,96.7 L208.3,99.3 L209.6,101.9 L210.9,104.4 L212.1,106.8 L213.4,109.2 L214.7,111.5 L215.9,113.8 L217.2,116.1 L218.5,118.3 L219.7,120.5 L221.0,122.6 L222.3,124.7 L223.5,126.8 L224.8,128.8 L226.1,130.8 L227.3,132.8 L228.6,134.7 L229.8,136.6 L231.1,138.5 L232.4,140.3 L233.6,142.2 L234.9,144.0 L236.2,145.7 L237.4,147.5 L238.7,149.2 L240.0,150.9 L241.2,152.6 L242.5,154.3 L243.8,155.9 L245.0,157.5 L246.3,159.1 L247.6,160.7 L248.8,162.3 L250.1,163.8 L251.4,165.3 L252.6,166.8 L253.9,168.3 L255.2,169.8 L256.4,171.3 L257.7,172.7 L259.0,174.1 L260.2,175.6 L261.5,177.0 L262.7,178.3 L264.0,179.7 L265.3,181.1 L266.5,182.4 L267.8,183.8 L269.1,185.1 L270.3,186.4 L271.6,187.7 L272.9,189.0 L274.1,190.2 L275.4,191.5 L276.7,192.7 L277.9,194.0 L279.2,195.2 L280.5,196.4 L281.7,197.7 L283.0,198.9 L284.3,200.0 L285.5,201.2 L286.8,202.4 L288.1,203.6 L289.3,204.7 L290.6,205.9 L291.9,207.0 L293.1,208.1 L294.4,209.2 L295.6,210.4 L296.9,211.5 L298.2,212.6 L299.4,213.7 L300.7,214.7 L302.0,215.8 L303.2,216.9 L304.5,217.9 L305.8,219.0 L307.0,220.1 L308.3,221.1 L309.6,222.1 L310.8,223.2 L312.1,224.2 L313.4,225.2 L314.6,226.2 L315.9,227.2 L317.2,228.2 L318.4,229.2 L319.7,230.2 L321.0,231.2 L322.2,232.2 L323.5,233.2 L324.8,234.1 L326.0,235.1 L327.3,236.1 L328.5,237.0 L329.8,238.0 L331.1,238.9 L332.3,239.9 L333.6,240.8 L334.9,241.8 L336.1,242.7 L337.4,243.6 L338.7,244.6 L339.9,245.5 L341.2,246.4 L342.5,247.3 L343.7,248.3 L345.0,249.2 L346.3,250.1 L347.5,251.0 L348.8,251.9 L350.1,252.8 L351.3,253.7 L352.6,254.6 L353.9,255.5 L355.1,256.4 L356.4,257.3 L357.6,258.2 L358.9,259.1 L360.2,260.0 L361.4,260.9 L362.7,261.8 L364.0,262.7 L365.2,263.6 L366.5,264.5 L367.8,265.4 L369.0,266.3 L370.3,267.2 L371.6,268.1 L372.8,269.0 L374.1,269.9 L375.4,270.8 L376.6,271.7 L377.9,272.6 L379.2,273.5 L380.4,274.4 L381.7,275.3 L383.0,276.3 L384.2,277.2 L385.5,278.1 L386.8,279.1 L388.0,280.1 L389.3,281.0 L390.6,282.0 L391.8,283.0 L393.1,284.0 L394.3,285.1 L395.6,286.1 L396.9,287.2 L398.1,288.3 L399.4,289.5 L400.7,290.7 L401.9,291.9 L403.2,293.3 L404.5,294.8 L405.7,296.5 L407.0,299.4 L408.3,296.5 L409.5,294.8 L410.8,293.3 L412.1,291.9 L413.3,290.7 L414.6,289.5 L415.9,288.3 L417.1,287.2 L418.4,286.1 L419.7,285.1 L420.9,284.0 L422.2,283.0 L423.4,282.0 L424.7,281.0 L426.0,280.1 L427.2,279.1 L428.5,278.1 L429.8,277.2 L431.0,276.3 L432.3,275.3 L433.6,274.4 L434.8,273.5 L436.1,272.6 L437.4,271.7 L438.6,270.8 L439.9,269.9 L441.2,269.0 L442.4,268.1 L443.7,267.2 L445.0,266.3 L446.2,265.4 L447.5,264.5 L448.8,263.6 L450.0,262.7 L451.3,261.8 L452.6,260.9 L453.8,260.0 L455.1,259.1 L456.4,258.2 L457.6,257.3 L458.9,256.4 L460.1,255.5 L461.4,254.6 L462.7,253.7 L463.9,252.8 L465.2,251.9 L466.5,251.0 L467.7,250.1 L469.0,249.2 L470.3,248.3 L471.5,247.3 L472.8,246.4 L474.1,245.5 L475.3,244.6 L476.6,243.6 L477.9,242.7 L479.1,241.8 L480.4,240.8 L481.7,239.9 L482.9,238.9 L484.2,238.0 L485.5,237.0 L486.7,236.1 L488.0,235.1 L489.2,234.1 L490.5,233.2 L491.8,232.2 L493.0,231.2 L494.3,230.2 L495.6,229.2 L496.8,228.2 L498.1,227.2 L499.4,226.2 L500.6,225.2 L501.9,224.2 L503.2,223.2 L504.4,222.1 L505.7,221.1 L507.0,220.1 L508.2,219.0 L509.5,217.9 L510.8,216.9 L512.0,215.8 L513.3,214.7 L514.6,213.7 L515.8,212.6 L517.1,211.5 L518.4,210.4 L519.6,209.2 L520.9,208.1 L522.1,207.0 L523.4,205.9 L524.7,204.7 L525.9,203.6 L527.2,202.4 L528.5,201.2 L529.7,200.0 L531.0,198.9 L532.3,197.7 L533.5,196.4 L534.8,195.2 L536.1,194.0 L537.3,192.7 L538.6,191.5 L539.9,190.2 L541.1,189.0 L542.4,187.7 L543.7,186.4 L544.9,185.1 L546.2,183.8 L547.5,182.4 L548.7,181.1 L550.0,179.7 L551.3,178.3 L552.5,177.0 L553.8,175.6 L555.1,174.1 L556.3,172.7 L557.6,171.3 L558.8,169.8 L560.1,168.3 L561.4,166.8 L562.6,165.3 L563.9,163.8 L565.2,162.3 L566.4,160.7 L567.7,159.1 L569.0,157.5 L570.2,155.9 L571.5,154.3 L572.8,152.6 L574.0,150.9 L575.3,149.2 L576.6,147.5 L577.8,145.7 L579.1,144.0 L580.4,142.2 L581.6,140.3 L582.9,138.5 L584.2,136.6 L585.4,134.7 L586.7,132.8 L588.0,130.8 L589.2,128.8 L590.5,126.8 L591.7,124.7 L593.0,122.6 L594.3,120.5 L595.5,118.3 L596.8,116.1 L598.1,113.8 L599.3,111.5 L600.6,109.2 L601.9,106.8 L603.1,104.4 L604.4,101.9 L605.7,99.3 L606.9,96.7 L608.2,94.1 L609.5,91.4 L610.7,88.6 L612.0,85.8 L613.3,82.8 L614.5,79.8 L615.8,76.8 L617.1,73.6 L618.3,70.4 L619.6,67.1 L620.9,63.6 L622.1,60.1 L623.4,56.4 L624.6,52.6 L625.9,48.7 L627.2,44.7 L628.4,40.5 L629.7,36.1 L631.0,31.6 L632.2,26.9 L633.5,24.0 L634.8,24.0 L636.0,24.0 L637.3,24.0 L638.6,24.0 L639.8,24.0 L641.1,24.0 L642.4,24.0 L643.6,24.0 L644.9,24.0 L646.2,24.0 L647.4,24.0 L648.7,24.0 L650.0,24.0 L651.2,24.0 L652.5,24.0 L653.7,24.0 L655.0,24.0 L656.3,24.0 L657.5,24.0 L658.8,24.0 L658.8,299.4 L155.2,299.4 Z" class="gap"/>
+<path d="M155.2,24.0 L156.5,24.0 L157.7,24.0 L159.0,24.0 L160.2,24.0 L161.5,24.0 L162.8,24.0 L164.0,24.0 L165.3,24.0 L166.6,24.0 L167.8,24.0 L169.1,24.0 L170.4,24.0 L171.6,24.0 L172.9,24.0 L174.2,24.0 L175.4,24.0 L176.7,24.0 L178.0,24.0 L179.2,24.0 L180.5,24.0 L181.8,26.9 L183.0,31.6 L184.3,36.1 L185.6,40.5 L186.8,44.7 L188.1,48.7 L189.4,52.6 L190.6,56.4 L191.9,60.1 L193.2,63.6 L194.4,67.1 L195.7,70.4 L196.9,73.6 L198.2,76.8 L199.5,79.8 L200.7,82.8 L202.0,85.8 L203.3,88.6 L204.5,91.4 L205.8,94.1 L207.1,96.7 L208.3,99.3 L209.6,101.9 L210.9,104.4 L212.1,106.8 L213.4,109.2 L214.7,111.5 L215.9,113.8 L217.2,116.1 L218.5,118.3 L219.7,120.5 L221.0,122.6 L222.3,124.7 L223.5,126.8 L224.8,128.8 L226.1,130.8 L227.3,132.8 L228.6,134.7 L229.8,136.6 L231.1,138.5 L232.4,140.3 L233.6,142.2 L234.9,144.0 L236.2,145.7 L237.4,147.5 L238.7,149.2 L240.0,150.9 L241.2,152.6 L242.5,154.3 L243.8,155.9 L245.0,157.5 L246.3,159.1 L247.6,160.7 L248.8,162.3 L250.1,163.8 L251.4,165.3 L252.6,166.8 L253.9,168.3 L255.2,169.8 L256.4,171.3 L257.7,172.7 L259.0,174.1 L260.2,175.6 L261.5,177.0 L262.7,178.3 L264.0,179.7 L265.3,181.1 L266.5,182.4 L267.8,183.8 L269.1,185.1 L270.3,186.4 L271.6,187.7 L272.9,189.0 L274.1,190.2 L275.4,191.5 L276.7,192.7 L277.9,194.0 L279.2,195.2 L280.5,196.4 L281.7,197.7 L283.0,198.9 L284.3,200.0 L285.5,201.2 L286.8,202.4 L288.1,203.6 L289.3,204.7 L290.6,205.9 L291.9,207.0 L293.1,208.1 L294.4,209.2 L295.6,210.4 L296.9,211.5 L298.2,212.6 L299.4,213.7 L300.7,214.7 L302.0,215.8 L303.2,216.9 L304.5,217.9 L305.8,219.0 L307.0,220.1 L308.3,221.1 L309.6,222.1 L310.8,223.2 L312.1,224.2 L313.4,225.2 L314.6,226.2 L315.9,227.2 L317.2,228.2 L318.4,229.2 L319.7,230.2 L321.0,231.2 L322.2,232.2 L323.5,233.2 L324.8,234.1 L326.0,235.1 L327.3,236.1 L328.5,237.0 L329.8,238.0 L331.1,238.9 L332.3,239.9 L333.6,240.8 L334.9,241.8 L336.1,242.7 L337.4,243.6 L338.7,244.6 L339.9,245.5 L341.2,246.4 L342.5,247.3 L343.7,248.3 L345.0,249.2 L346.3,250.1 L347.5,251.0 L348.8,251.9 L350.1,252.8 L351.3,253.7 L352.6,254.6 L353.9,255.5 L355.1,256.4 L356.4,257.3 L357.6,258.2 L358.9,259.1 L360.2,260.0 L361.4,260.9 L362.7,261.8 L364.0,262.7 L365.2,263.6 L366.5,264.5 L367.8,265.4 L369.0,266.3 L370.3,267.2 L371.6,268.1 L372.8,269.0 L374.1,269.9 L375.4,270.8 L376.6,271.7 L377.9,272.6 L379.2,273.5 L380.4,274.4 L381.7,275.3 L383.0,276.3 L384.2,277.2 L385.5,278.1 L386.8,279.1 L388.0,280.1 L389.3,281.0 L390.6,282.0 L391.8,283.0 L393.1,284.0 L394.3,285.1 L395.6,286.1 L396.9,287.2 L398.1,288.3 L399.4,289.5 L400.7,290.7 L401.9,291.9 L403.2,293.3 L404.5,294.8 L405.7,296.5 L407.0,299.4 L408.3,296.5 L409.5,294.8 L410.8,293.3 L412.1,291.9 L413.3,290.7 L414.6,289.5 L415.9,288.3 L417.1,287.2 L418.4,286.1 L419.7,285.1 L420.9,284.0 L422.2,283.0 L423.4,282.0 L424.7,281.0 L426.0,280.1 L427.2,279.1 L428.5,278.1 L429.8,277.2 L431.0,276.3 L432.3,275.3 L433.6,274.4 L434.8,273.5 L436.1,272.6 L437.4,271.7 L438.6,270.8 L439.9,269.9 L441.2,269.0 L442.4,268.1 L443.7,267.2 L445.0,266.3 L446.2,265.4 L447.5,264.5 L448.8,263.6 L450.0,262.7 L451.3,261.8 L452.6,260.9 L453.8,260.0 L455.1,259.1 L456.4,258.2 L457.6,257.3 L458.9,256.4 L460.1,255.5 L461.4,254.6 L462.7,253.7 L463.9,252.8 L465.2,251.9 L466.5,251.0 L467.7,250.1 L469.0,249.2 L470.3,248.3 L471.5,247.3 L472.8,246.4 L474.1,245.5 L475.3,244.6 L476.6,243.6 L477.9,242.7 L479.1,241.8 L480.4,240.8 L481.7,239.9 L482.9,238.9 L484.2,238.0 L485.5,237.0 L486.7,236.1 L488.0,235.1 L489.2,234.1 L490.5,233.2 L491.8,232.2 L493.0,231.2 L494.3,230.2 L495.6,229.2 L496.8,228.2 L498.1,227.2 L499.4,226.2 L500.6,225.2 L501.9,224.2 L503.2,223.2 L504.4,222.1 L505.7,221.1 L507.0,220.1 L508.2,219.0 L509.5,217.9 L510.8,216.9 L512.0,215.8 L513.3,214.7 L514.6,213.7 L515.8,212.6 L517.1,211.5 L518.4,210.4 L519.6,209.2 L520.9,208.1 L522.1,207.0 L523.4,205.9 L524.7,204.7 L525.9,203.6 L527.2,202.4 L528.5,201.2 L529.7,200.0 L531.0,198.9 L532.3,197.7 L533.5,196.4 L534.8,195.2 L536.1,194.0 L537.3,192.7 L538.6,191.5 L539.9,190.2 L541.1,189.0 L542.4,187.7 L543.7,186.4 L544.9,185.1 L546.2,183.8 L547.5,182.4 L548.7,181.1 L550.0,179.7 L551.3,178.3 L552.5,177.0 L553.8,175.6 L555.1,174.1 L556.3,172.7 L557.6,171.3 L558.8,169.8 L560.1,168.3 L561.4,166.8 L562.6,165.3 L563.9,163.8 L565.2,162.3 L566.4,160.7 L567.7,159.1 L569.0,157.5 L570.2,155.9 L571.5,154.3 L572.8,152.6 L574.0,150.9 L575.3,149.2 L576.6,147.5 L577.8,145.7 L579.1,144.0 L580.4,142.2 L581.6,140.3 L582.9,138.5 L584.2,136.6 L585.4,134.7 L586.7,132.8 L588.0,130.8 L589.2,128.8 L590.5,126.8 L591.7,124.7 L593.0,122.6 L594.3,120.5 L595.5,118.3 L596.8,116.1 L598.1,113.8 L599.3,111.5 L600.6,109.2 L601.9,106.8 L603.1,104.4 L604.4,101.9 L605.7,99.3 L606.9,96.7 L608.2,94.1 L609.5,91.4 L610.7,88.6 L612.0,85.8 L613.3,82.8 L614.5,79.8 L615.8,76.8 L617.1,73.6 L618.3,70.4 L619.6,67.1 L620.9,63.6 L622.1,60.1 L623.4,56.4 L624.6,52.6 L625.9,48.7 L627.2,44.7 L628.4,40.5 L629.7,36.1 L631.0,31.6 L632.2,26.9 L633.5,24.0 L634.8,24.0 L636.0,24.0 L637.3,24.0 L638.6,24.0 L639.8,24.0 L641.1,24.0 L642.4,24.0 L643.6,24.0 L644.9,24.0 L646.2,24.0 L647.4,24.0 L648.7,24.0 L650.0,24.0 L651.2,24.0 L652.5,24.0 L653.7,24.0 L655.0,24.0 L656.3,24.0 L657.5,24.0 L658.8,24.0 L658.8,24.0 L155.2,24.0 Z" class="bist"/>
+<polyline points="155.2,24.0 156.5,24.0 157.7,24.0 159.0,24.0 160.2,24.0 161.5,24.0 162.8,24.0 164.0,24.0 165.3,24.0 166.6,24.0 167.8,24.0 169.1,24.0 170.4,24.0 171.6,24.0 172.9,24.0 174.2,24.0 175.4,24.0 176.7,24.0 178.0,24.0 179.2,24.0 180.5,24.0 181.8,26.9 183.0,31.6 184.3,36.1 185.6,40.5 186.8,44.7 188.1,48.7 189.4,52.6 190.6,56.4 191.9,60.1 193.2,63.6 194.4,67.1 195.7,70.4 196.9,73.6 198.2,76.8 199.5,79.8 200.7,82.8 202.0,85.8 203.3,88.6 204.5,91.4 205.8,94.1 207.1,96.7 208.3,99.3 209.6,101.9 210.9,104.4 212.1,106.8 213.4,109.2 214.7,111.5 215.9,113.8 217.2,116.1 218.5,118.3 219.7,120.5 221.0,122.6 222.3,124.7 223.5,126.8 224.8,128.8 226.1,130.8 227.3,132.8 228.6,134.7 229.8,136.6 231.1,138.5 232.4,140.3 233.6,142.2 234.9,144.0 236.2,145.7 237.4,147.5 238.7,149.2 240.0,150.9 241.2,152.6 242.5,154.3 243.8,155.9 245.0,157.5 246.3,159.1 247.6,160.7 248.8,162.3 250.1,163.8 251.4,165.3 252.6,166.8 253.9,168.3 255.2,169.8 256.4,171.3 257.7,172.7 259.0,174.1 260.2,175.6 261.5,177.0 262.7,178.3 264.0,179.7 265.3,181.1 266.5,182.4 267.8,183.8 269.1,185.1 270.3,186.4 271.6,187.7 272.9,189.0 274.1,190.2 275.4,191.5 276.7,192.7 277.9,194.0 279.2,195.2 280.5,196.4 281.7,197.7 283.0,198.9 284.3,200.0 285.5,201.2 286.8,202.4 288.1,203.6 289.3,204.7 290.6,205.9 291.9,207.0 293.1,208.1 294.4,209.2 295.6,210.4 296.9,211.5 298.2,212.6 299.4,213.7 300.7,214.7 302.0,215.8 303.2,216.9 304.5,217.9 305.8,219.0 307.0,220.1 308.3,221.1 309.6,222.1 310.8,223.2 312.1,224.2 313.4,225.2 314.6,226.2 315.9,227.2 317.2,228.2 318.4,229.2 319.7,230.2 321.0,231.2 322.2,232.2 323.5,233.2 324.8,234.1 326.0,235.1 327.3,236.1 328.5,237.0 329.8,238.0 331.1,238.9 332.3,239.9 333.6,240.8 334.9,241.8 336.1,242.7 337.4,243.6 338.7,244.6 339.9,245.5 341.2,246.4 342.5,247.3 343.7,248.3 345.0,249.2 346.3,250.1 347.5,251.0 348.8,251.9 350.1,252.8 351.3,253.7 352.6,254.6 353.9,255.5 355.1,256.4 356.4,257.3 357.6,258.2 358.9,259.1 360.2,260.0 361.4,260.9 362.7,261.8 364.0,262.7 365.2,263.6 366.5,264.5 367.8,265.4 369.0,266.3 370.3,267.2 371.6,268.1 372.8,269.0 374.1,269.9 375.4,270.8 376.6,271.7 377.9,272.6 379.2,273.5 380.4,274.4 381.7,275.3 383.0,276.3 384.2,277.2 385.5,278.1 386.8,279.1 388.0,280.1 389.3,281.0 390.6,282.0 391.8,283.0 393.1,284.0 394.3,285.1 395.6,286.1 396.9,287.2 398.1,288.3 399.4,289.5 400.7,290.7 401.9,291.9 403.2,293.3 404.5,294.8 405.7,296.5 407.0,299.4 408.3,296.5 409.5,294.8 410.8,293.3 412.1,291.9 413.3,290.7 414.6,289.5 415.9,288.3 417.1,287.2 418.4,286.1 419.7,285.1 420.9,284.0 422.2,283.0 423.4,282.0 424.7,281.0 426.0,280.1 427.2,279.1 428.5,278.1 429.8,277.2 431.0,276.3 432.3,275.3 433.6,274.4 434.8,273.5 436.1,272.6 437.4,271.7 438.6,270.8 439.9,269.9 441.2,269.0 442.4,268.1 443.7,267.2 445.0,266.3 446.2,265.4 447.5,264.5 448.8,263.6 450.0,262.7 451.3,261.8 452.6,260.9 453.8,260.0 455.1,259.1 456.4,258.2 457.6,257.3 458.9,256.4 460.1,255.5 461.4,254.6 462.7,253.7 463.9,252.8 465.2,251.9 466.5,251.0 467.7,250.1 469.0,249.2 470.3,248.3 471.5,247.3 472.8,246.4 474.1,245.5 475.3,244.6 476.6,243.6 477.9,242.7 479.1,241.8 480.4,240.8 481.7,239.9 482.9,238.9 484.2,238.0 485.5,237.0 486.7,236.1 488.0,235.1 489.2,234.1 490.5,233.2 491.8,232.2 493.0,231.2 494.3,230.2 495.6,229.2 496.8,228.2 498.1,227.2 499.4,226.2 500.6,225.2 501.9,224.2 503.2,223.2 504.4,222.1 505.7,221.1 507.0,220.1 508.2,219.0 509.5,217.9 510.8,216.9 512.0,215.8 513.3,214.7 514.6,213.7 515.8,212.6 517.1,211.5 518.4,210.4 519.6,209.2 520.9,208.1 522.1,207.0 523.4,205.9 524.7,204.7 525.9,203.6 527.2,202.4 528.5,201.2 529.7,200.0 531.0,198.9 532.3,197.7 533.5,196.4 534.8,195.2 536.1,194.0 537.3,192.7 538.6,191.5 539.9,190.2 541.1,189.0 542.4,187.7 543.7,186.4 544.9,185.1 546.2,183.8 547.5,182.4 548.7,181.1 550.0,179.7 551.3,178.3 552.5,177.0 553.8,175.6 555.1,174.1 556.3,172.7 557.6,171.3 558.8,169.8 560.1,168.3 561.4,166.8 562.6,165.3 563.9,163.8 565.2,162.3 566.4,160.7 567.7,159.1 569.0,157.5 570.2,155.9 571.5,154.3 572.8,152.6 574.0,150.9 575.3,149.2 576.6,147.5 577.8,145.7 579.1,144.0 580.4,142.2 581.6,140.3 582.9,138.5 584.2,136.6 585.4,134.7 586.7,132.8 588.0,130.8 589.2,128.8 590.5,126.8 591.7,124.7 593.0,122.6 594.3,120.5 595.5,118.3 596.8,116.1 598.1,113.8 599.3,111.5 600.6,109.2 601.9,106.8 603.1,104.4 604.4,101.9 605.7,99.3 606.9,96.7 608.2,94.1 609.5,91.4 610.7,88.6 612.0,85.8 613.3,82.8 614.5,79.8 615.8,76.8 617.1,73.6 618.3,70.4 619.6,67.1 620.9,63.6 622.1,60.1 623.4,56.4 624.6,52.6 625.9,48.7 627.2,44.7 628.4,40.5 629.7,36.1 631.0,31.6 632.2,26.9 633.5,24.0 634.8,24.0 636.0,24.0 637.3,24.0 638.6,24.0 639.8,24.0 641.1,24.0 642.4,24.0 643.6,24.0 644.9,24.0 646.2,24.0 647.4,24.0 648.7,24.0 650.0,24.0 651.2,24.0 652.5,24.0 653.7,24.0 655.0,24.0 656.3,24.0 657.5,24.0 658.8,24.0" class="curve"/>
+<line x1="78.0" x2="736.0" y1="299.4" y2="299.4" class="bound"/>
+<line x1="153.9" x2="153.9" y1="24" y2="376" class="edge"/>
+<line x1="660.1" x2="660.1" y1="24" y2="376" class="edge"/>
+<text x="407.0" y="106.0" text-anchor="middle" class="lab">three steady states</text>
+<text x="407.0" y="126.0" text-anchor="middle" class="sub">two stable, one unstable</text>
+<text x="407.0" y="335.8" text-anchor="middle" class="lab">one steady state</text>
+<text x="700.6" y="202.7" text-anchor="middle" class="lab">one</text>
+<text x="113.4" y="202.7" text-anchor="middle" class="lab">one</text>
+<text x="563.9" y="264.0" text-anchor="middle" class="sub">one (numerics)</text>
+<text x="407.0" y="428" text-anchor="middle" class="axis">enzyme ratio F<tspan baseline-shift="sub" font-size="10">tot</tspan> / E<tspan baseline-shift="sub" font-size="10">tot</tspan> (smaller total = 1)</text>
+<text x="18" y="200.0" text-anchor="middle" class="axis" transform="rotate(-90 18 200.0)">substrate total S<tspan baseline-shift="sub" font-size="10">tot</tspan></text>
+</svg>
+<div class="legend">
+  <span><i class="sw mono"></i>one steady state (proved)</span>
+  <span><i class="sw gap"></i>one steady state (numerics only)</span>
+  <span><i class="sw bist"></i>three steady states, two stable and one unstable (proved for large S<sub>tot</sub>; boundary numerical)</span>
+</div>
+<figcaption>Witness rates, smaller enzyme total normalised to 1. The flat line is the proved bound 3 + (3/2)&middot;min = 4.5; the dashed lines are the enzyme ratios &frac12; and 2, outside which every class is monostable. The curve is the numerically computed threshold <span class="m">S</span><sub>tot</sub>* = inf over <span class="m">r</span> &gt; &rho;₁ of &minus;<span class="m">A(r)</span>/<span class="m">B(r)</span>. Lean proves the solid one-state regions, and that for comparable enzyme totals there are exactly three steady states once <span class="m">S</span><sub>tot</sub> is large enough. The exact position of the boundary is numerical, and the hatched band is not yet proved.</figcaption>
+</figure>
+
+<h2>Stability</h2>
+<h3>One sign decides</h3>
+<p>At every positive steady state (<span class="m">S₀</span>, <span class="m">r</span>, <span class="m">F</span>), the linearization restricted to the compatibility class is a 6&times;6 matrix whose Hurwitz determinants &Delta;₂, &hellip;, &Delta;₅ are polynomials with <strong>positive coefficients</strong> (38, 167, 513 and 1054 terms). Its constant coefficient is 144<span class="m">F</span>&sup2;<span class="m">K</span> with</p>
+<p class="formula">K = (1 + r + r²)(1 &minus; 3S₀²r²) + 2S₀(1 + r &minus; r² + r³ + r⁴) + 3Fr(1 + r)(1 &minus; S₀r).</p>
+<p>So the steady state is linearly stable <strong>if and only if</strong> <span class="m">K</span> &gt; 0 (<code>two_totals_isHurwitz_iff</code>). If <span class="m">K</span> &le; 0, the characteristic polynomial is non-positive at 0 and positive further out, which gives a real eigenvalue &ge; 0. If <span class="m">K</span> &gt; 0, the steady state is locally exponentially stable within its class (<code>two_totals_classStable_of_K</code>). When one enzyme total is at least twice the other, the totals force <span class="m">K</span> &gt; 0, so the unique steady state is stable (<code>two_totals_classStable</code>).</p>
+
+<h3>The middle state is always the unstable one</h3>
+<p>Writing the totals in terms of the state turns <span class="m">G(r)&middot;K = (r + 1)&middot;Q&prime;(r)</span> into an exact polynomial identity, so the sign of <span class="m">K</span> is the sign of the quartic's slope times <span class="m">G</span>. With three steady states, the quartic's four roots are the three feasible ones and the one in the gap, and Vieta's formulas give each slope as a product of root differences. Checking the possible orderings gives: in every class with three steady states, ordered by <span class="m">E</span>/<span class="m">F</span>, <strong>the outer two are stable and the middle one is unstable</strong> (<code>two_totals_middle_unstable</code>, and the mirror case by the symmetry).</p>
+
+<h2>How it is checked</h2>
+<p>Every statement on this page is a Lean 4 theorem over the real numbers, built on Mathlib, using only the standard axioms (an automated audit rejects anything else, including <code>sorry</code>). Concrete facts come from explicit certificates that an untrusted computer-algebra oracle finds and Lean re-checks:</p>
+<div class="table-wrap"><table>
+<tr><th>Certificate</th><th>Role</th><th>Size</th></tr>
+<tr><td>Siphon tree</td><td>persistence for all rates</td><td>generated branching proof</td></tr>
+<tr><td>Cross certificate <span class="m">H</span></td><td>at most one root on the lower interval (ratio &ge; 2; ratio in (1, 2))</td><td>175 and 139 positive coefficients</td></tr>
+<tr><td>High-branch quartic</td><td>no root past &rho;₁ for scarce substrate</td><td>26 positive coefficients</td></tr>
+<tr><td>Hurwitz determinants</td><td>stability at every steady state</td><td>38 / 167 / 513 / 1054 positive coefficients</td></tr>
+<tr><td>Slope identity, Vieta, root count</td><td>middle state unstable; at most three states</td><td>polynomial identities; Mathlib root bounds</td></tr>
+</table></div>
+<p>The largest identity (the 1054-term Hurwitz determinant) takes about twelve minutes to check.</p>
+
+<h2>What is proved, and what is not</h2>
+<div class="table-wrap"><table>
+<tr><th>Statement</th><th>Lean</th><th>Status</th></tr>
+<tr><td>Deficiency 2; persistence for all rates</td><td><code>two_deficiency</code>, <code>two_persistent</code></td><td class="ok">proved</td></tr>
+<tr><td>Exact rational multistationarity witness</td><td><code>two_multistationary</code></td><td class="ok">proved</td></tr>
+<tr><td>Equal totals: one state iff <span class="m">S</span><sub>tot</sub> &le; 3 + 3<span class="m">c</span>/2, otherwise three; pitchfork; stability pattern</td><td><code>two_slice_existsUnique</code>, <code>two_slice_three</code>, <code>two_slice_bistable</code></td><td class="ok">proved</td></tr>
+<tr><td>Monostable for all <span class="m">S</span><sub>tot</sub> iff enzyme ratio &ge; 2</td><td><code>two_monostable_iff</code></td><td class="ok">proved</td></tr>
+<tr><td>At most three steady states in every class; exactly three beyond the threshold</td><td><code>two_totals_atMostThree</code>, <code>two_totals_exactly_three</code></td><td class="ok">proved</td></tr>
+<tr><td>Monostable when <span class="m">S</span><sub>tot</sub> &le; 3 + (3/2)&middot;min(<span class="m">E</span><sub>tot</sub>, <span class="m">F</span><sub>tot</sub>)</td><td><code>two_totals_monostable_small</code></td><td class="ok">proved</td></tr>
+<tr><td>Linearly stable iff <span class="m">K</span> &gt; 0; unique state stable for ratio &ge; 2</td><td><code>two_totals_isHurwitz_iff</code>, <code>two_totals_classStable</code></td><td class="ok">proved</td></tr>
+<tr><td>Middle of three states unstable, outer two stable</td><td><code>two_totals_middle_unstable</code></td><td class="ok">proved</td></tr>
+<tr><td>Threshold values (52.5 at ratio 1.5, blowing up as the ratio &rarr; 2)</td><td>&mdash;</td><td class="num">numerical</td></tr>
+<tr><td>Closed form of the threshold; exactly two states at it</td><td>&mdash;</td><td class="open">open</td></tr>
+<tr><td>Stability of the unique scarce-substrate state for comparable unequal totals</td><td>&mdash;</td><td class="open">open</td></tr>
+<tr><td>Nonlinear instability of the middle state; basins of attraction</td><td>&mdash;</td><td class="open">open</td></tr>
+<tr><td>Other rate constants; three or more sites</td><td>&mdash;</td><td class="open">open</td></tr>
+</table></div>
+
+<h2>Where the code lives</h2>
+<p>All modules are in <a href="https://github.com/siddhartha-gadgil/Homeostasis/tree/main/LeanTheory/Design"><code>LeanTheory/Design</code></a>, in the order of this story:</p>
+<ul>
+  <li><code>TwoSitePhosphorylation</code>: the network, the witness, persistence, deficiency;</li>
+  <li><code>TwoSiteBistability</code>: the witness class has exactly three states, two stable and one unstable;</li>
+  <li><code>TwoSiteMonostable</code>, <code>TwoSiteOuterStability</code>: equal totals and the pitchfork;</li>
+  <li><code>TwoSiteUnequal</code>, <code>TwoSiteRatio</code>, <code>TwoSiteCount</code>, <code>TwoSiteBelow</code>: unequal totals;</li>
+  <li><code>TwoSiteStability</code>, <code>TwoSiteInstability</code>, <code>TwoSiteMiddle</code>: stability.</li>
+</ul>
+<p>The research notes are in <a href="https://github.com/siddhartha-gadgil/Homeostasis/blob/main/notes/cases/N-010-multisite-phosphorylation.md">N-010</a>.</p>
+
+</main>
+<footer>
+  <div class="wrap"><a href="index.html">Homeostasis in Lean</a> &middot; <a href="Homeostasis.html">Slides</a> &middot; <a href="https://github.com/siddhartha-gadgil/Homeostasis">Repository</a></div>
+</footer>
+</body>
+</html>
