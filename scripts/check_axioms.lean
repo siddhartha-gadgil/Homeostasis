@@ -257,3 +257,6 @@ run_cmd do
 #print axioms LeanTheory.CRN.Design.two_totals_middle_unstable
 #print axioms LeanTheory.CRN.Design.two_totals_middle_unstable'
 #print axioms LeanTheory.CRN.Design.quartic_vieta
+#print axioms LeanTheory.CRN.Design.two_totals_monostable_small
+#print axioms LeanTheory.CRN.Design.twoH_pos_mid
+#print axioms LeanTheory.CRN.Design.twoQ_pos_high

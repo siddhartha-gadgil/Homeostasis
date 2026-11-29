@@ -69,6 +69,7 @@ public import LeanTheory.Design.EnvZStabilityAll
 public import LeanTheory.Design.FutileCycle
 public import LeanTheory.Design.IDHKP
 public import LeanTheory.Design.IDHKPStability
+public import LeanTheory.Design.TwoSiteBelow
 public import LeanTheory.Design.TwoSiteBistability
 public import LeanTheory.Design.TwoSiteCount
 public import LeanTheory.Design.TwoSiteInstability

@@ -899,6 +899,28 @@ theorem two_totals_classStable
   </div>
 </section>
 
+<section>
+  <p class="kicker">Q-2 &middot; Multisite phosphorylation</p>
+  <h2>Small substrate is monostable</h2>
+  <div class="cols">
+    <div>
+      <ul class="pts" style="font-size: 0.6em">
+        <li><strong>Claim.</strong> $S_{\rm tot} \le 3 + \tfrac32\min(E_{\rm tot}, F_{\rm tot})$ &rArr; exactly one positive steady state, for all enzyme totals. Sharp at $E_{\rm tot} = F_{\rm tot}$ (the pitchfork $3 + \tfrac32 c$).</li>
+        <li><strong>Low branch</strong> ($r &lt; E_{\rm tot}/F_{\rm tot}$): at most one root &mdash; the cross certificate $H$ is positive there for $1 &lt; F_{\rm tot}/E_{\rm tot} &lt; 2$ (139 positive coefficients after a rational substitution).</li>
+        <li><strong>High branch</strong> ($r &gt; \rho_1$): $Q$ decreases in $S_{\rm tot}$, and at $S_{\rm tot} = 3 + \tfrac32E_{\rm tot}$, with $\rho_1 = 1 + 3q$, $(1+q)^2Q(1 + 3q + w)$ has 26 positive coefficients &mdash; no root.</li>
+        <li class="muted">Numerically the true threshold is larger for unequal totals (5.05 vs 4.5 at ratio 1.01; 52.5 at ratio 1.5).</li>
+      </ul>
+    </div>
+    <div>
+<pre class="lean xs"><code>theorem two_totals_monostable_small
+    (hE : 0 &lt; Et) (hF : 0 &lt; Ft) (hS : 0 &lt; St)
+    (h : St ≤ 3 + 3 * min Et Ft / 2) :
+    ∃! y, TwoTotals Et Ft St y</code></pre>
+      <p class="small mt">With the ratio-2 result: monostable when the enzymes are unbalanced <em>or</em> the substrate is scarce; bistable (two stable, one unstable) only for comparable enzymes and enough substrate.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ============================ PART 3 ============================ -->
 <section class="divider" data-background-color="#0b1220">
   <p class="kicker">Part 3</p>
@@ -1032,6 +1054,7 @@ theorem massAction_infinitesimalHomeostasis_iff_det
 <tr><td>Two-site phosphorylation: multistationary (exact witness) and persistent</td><td>witness rates; all positive rates</td><td class="ok">verified</td></tr>
 <tr><td>Two-site bistability: exactly three steady states in a class, two class-stable, one unstable</td><td>witness rates</td><td class="ok">verified</td></tr>
 <tr><td>Two-site: at most three steady states in every class (all totals)</td><td>witness rates</td><td class="ok">verified</td></tr>
+<tr><td>Two-site: monostable whenever $S_{\rm tot} \le 3 + \tfrac32\min(E_{\rm tot}, F_{\rm tot})$</td><td>witness rates; all totals</td><td class="ok">verified</td></tr>
 <tr><td>Two-site: in every three-state class the middle state is unstable, the outer two stable</td><td>witness rates; all totals</td><td class="ok">verified</td></tr>
 <tr><td>Two-site: linearly stable iff $K &gt; 0$ at every steady state; the unique state is stable when one enzyme total is at least twice the other</td><td>witness rates; all totals</td><td class="ok">verified</td></tr>
 <tr><td>Two-site, unequal enzyme totals: monostable for all $S_{\rm tot}$ <em>iff</em> one total is at least twice the other</td><td>witness rates; all $S_{\rm tot}$</td><td class="ok">verified</td></tr>

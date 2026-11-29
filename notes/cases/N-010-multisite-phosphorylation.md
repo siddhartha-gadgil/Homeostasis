@@ -14,8 +14,8 @@
 | Difficulty | (2) moderate; (3) hard; (4) research |
 | Status | active: 2-site multistationarity, persistence, bistability and a **certified monostable region verified** (2026-11-28) |
 | Implementation status | (1), (2) done for `n = 2` (exact rational witness); (3) done on the slice `E_tot = F_tot` at the witness rates; (4) open |
-| Implementation evidence | `Design/FutileCycle.lean`, `Design/TwoSitePhosphorylation.lean`, `Design/TwoSiteBistability.lean`, `Design/TwoSiteMonostable.lean`, `Design/TwoSiteOuterStability.lean`, `Design/TwoSiteUnequal.lean`, `Design/TwoSiteRatio.lean`, `Design/TwoSiteCount.lean`, `Design/TwoSiteStability.lean`, `Design/TwoSiteInstability.lean`, `Design/TwoSiteMiddle.lean` |
-| Lean evidence | `fut_persistent`; `two_multistationary`, `two_persistent`, `two_deficiency`; `two_bistable`, `twoX_classStable`, `twoX'_classStable`, `twoRM_not_isHurwitz`, `two_class_steady`, `two_class_trichotomy`; `two_slice_existsUnique`, `two_slice_classStable`, `two_slice_three`, `two_slice_sym_unstable`, `two_slice_outer_classStable`, `two_slice_bistable`; `two_totals_existsUnique`; `two_monostable_iff`, `two_totals_multistationary`; `two_totals_atMostThree`, `two_totals_exactly_three`; `twoRS_isHurwitz`, `two_totals_classStable_of_K`, `two_totals_classStable`; `twoRS_isHurwitz_iff`, `two_totals_isHurwitz_iff`; `two_totals_middle_unstable`, `two_totals_middle_unstable'` |
+| Implementation evidence | `Design/FutileCycle.lean`, `Design/TwoSitePhosphorylation.lean`, `Design/TwoSiteBistability.lean`, `Design/TwoSiteMonostable.lean`, `Design/TwoSiteOuterStability.lean`, `Design/TwoSiteUnequal.lean`, `Design/TwoSiteRatio.lean`, `Design/TwoSiteCount.lean`, `Design/TwoSiteStability.lean`, `Design/TwoSiteInstability.lean`, `Design/TwoSiteMiddle.lean`, `Design/TwoSiteBelow.lean` |
+| Lean evidence | `fut_persistent`; `two_multistationary`, `two_persistent`, `two_deficiency`; `two_bistable`, `twoX_classStable`, `twoX'_classStable`, `twoRM_not_isHurwitz`, `two_class_steady`, `two_class_trichotomy`; `two_slice_existsUnique`, `two_slice_classStable`, `two_slice_three`, `two_slice_sym_unstable`, `two_slice_outer_classStable`, `two_slice_bistable`; `two_totals_existsUnique`; `two_monostable_iff`, `two_totals_multistationary`; `two_totals_atMostThree`, `two_totals_exactly_three`; `twoRS_isHurwitz`, `two_totals_classStable_of_K`, `two_totals_classStable`; `twoRS_isHurwitz_iff`, `two_totals_isHurwitz_iff`; `two_totals_middle_unstable`, `two_totals_middle_unstable'`; `two_totals_monostable_small` |
 | Audit evidence | not audited |
 | Last updated | 2026-11-28 — bistability compiled |
 
@@ -52,6 +52,7 @@ emptiness certificate parametrized by the region.
 | Unique state stable when one enzyme total is at least twice the other | **compiled** `Design.two_totals_classStable` |
 | **Hurwitz iff `K > 0`** at every positive steady state (any totals); `K < 0` gives a positive real eigenvalue, `K = 0` a zero eigenvalue | **compiled** `Design.twoRS_isHurwitz_iff`, `Design.two_totals_isHurwitz_iff`, `Design.twoRS_not_isHurwitz` |
 | **In every class with three steady states, ordered by `r = E/F`, the outer two are stable and the middle one unstable** (unequal totals; equal totals by `two_slice_bistable`) | **compiled** `Design.two_totals_middle_unstable`, `Design.two_totals_middle_unstable'` |
+| **Small substrate ⇒ monostable, for all enzyme totals**: `S_tot ≤ 3 + (3/2)·min(E_tot, F_tot)` gives exactly one positive steady state (sharp at `E_tot = F_tot`) | **compiled** `Design.two_totals_monostable_small` |
 | Threshold `S_tot*`: 6.46 (ratio 1.05), 8.24 (1.1), 16.0 (1.25), 52.5 (1.5), 289 (1.75), 2149 (1.9), with `E_tot = 1` | numerical observation (minimizing `−A/B` on `(ρ₁, ∞)`) |
 | Monostability for all totals under the rate condition `K₁a₂b₁ ≥ K₂a₁b₂`, `K₁(a₂ + b₁) ≥ K₂(a₁ + b₂)` | observation (Jacobian determinant of the totals map has nonnegative coefficients); not formalized — the sign-vector injectivity test fails |
 | The class contains exactly three positive steady states, two stable and one unstable | **compiled** `Design.two_class_steady`, `Design.two_class_trichotomy` |
@@ -201,5 +202,15 @@ roots below `E_tot/F_tot`: one (`s₁ < ρ₀ < r₀ < ρ₁ < s₂ < s₃`) or 
 cases `K(s₁) > 0`, `K(s₂) < 0`, `K(s₃) > 0`. `E_tot > F_tot` by the swap, which preserves the sign of
 `K` and reverses the order.
 
-Open: a closed form for `S_tot*`; the count at `S_tot = S_tot*`; nonlinear instability and basins;
-other rates; `n ≥ 3`.
+**Below the threshold** (`Design/TwoSiteBelow.lean`). For `E_tot < F_tot < 2E_tot`: at most one feasible
+root below `E_tot/F_tot` (cross certificate `H > 0` there: 139 positive coefficients after
+`F_tot = E_tot(2 + m)/(1 + m)`, `r = u/((1 + u)k)`), and no root past `ρ₁` when
+`S_tot ≤ 3 + 3E_tot/2` (`Q` decreases in `S_tot` there; at that value, with `F_tot = E_tot(1 + 2q)/(1 + q)`,
+`ρ₁ = 1 + 3q`, `r = 1 + 3q + w`, `(1 + q)²Q` has 26 positive coefficients). With the slice, the
+ratio-≥-2 result and the swap: `S_tot ≤ 3 + (3/2)·min(E_tot, F_tot)` ⇒ exactly one steady state, for all
+enzyme totals (`two_totals_monostable_small`). Numerically the true threshold for unequal totals is
+larger (5.05 vs 4.5 at `E_tot = 1`, `F_tot = 1.01`; 52.5 vs 4.5 at `F_tot = 1.5`).
+
+Open: the exact threshold `S_tot*` in closed form (and the count `2` at it); stability of the unique
+low-substrate state for comparable unequal totals; nonlinear instability and basins; other rates;
+`n ≥ 3`.
