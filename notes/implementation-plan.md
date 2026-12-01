@@ -98,7 +98,7 @@ Questions may be primary research outputs or auxiliary prerequisites.
 | `Q-8` | Semantics of the CME in Lean: generator-level vs process-level statements; non-explosion; meaning of stochastic persistence and stationary homeostasis | G-1, G-3; N-013, N-014, N-015, N-016 | partly answered | Generator level compiled (N-013). Finite closed state sets compiled: rate matrix, uniformized chain (laws `μ Pⁿ`), absorption theorem, finite stationarity ⇒ generator stationarity. Open: continuous-time semigroup `e^{tQ}`, infinite state spaces (non-explosion), path space |
 | `Q-9` | Forward invariance of `ℝ_{>0}^n` for mass-action trajectories and existence/blow-up of solutions — what minimal ODE infrastructure is needed? | G-1; N-002, N-012 | mostly answered | Forward invariance compiled for global and finite-horizon trajectories (`isPos`, `MassActionTrajectoryOn.isPos`); blow-up handled by the finite-horizon law (F-2). Existence of solutions (Picard–Lindelöf) not formalized |
 | `Q-10` | Source fidelity: exact hypotheses and locators of `C-DZT`, `C-SF`, `C-GS`, `C-AL`, `C-BGK`, `C-AEJ`, `C-WS`, `C-CFMW`, and exact reaction lists of the case-study networks | all G-2/G-4 notes | partly answered | `S-SF10` main paper read (institutional copy, git-ignored): theorem verbatim, EnvZ–OmpR Figs. 2B/2D, IDHKP–IDH Fig. 3; N-008 model confirmed as Fig. 2D. SOM and other sources still needed |
-| `Q-11` | Parametric local stability for the source's larger models: is the restricted Jacobian of EnvZ–OmpR (Figs. 2B, 2D; `5 × 5`, `6 × 6`) Hurwitz at every positive steady state for all rates, and how to certify it in Lean? | N-008, G-4; N-010 | partly answered | `5 × 5` Routh–Hurwitz compiled (format 8, Schwarz-form proof); Fig. 2B proved at unit rates for **every** steady state. General rates: Hurwitz quantities `Δ₂` (797 terms), `Δ₃` (18 160 terms) have positive coefficients (oracle); `D₄` too large to expand quickly; the Lean check would need a sparse polynomial-identity certificate. Fig. 2D at unit rates, every steady state: done (degree-6 criterion, `envz_classStable_unit_all`). IDHKP–IDH (`3 × 3`) done for all rates |
+| `Q-11` | Parametric local stability for the source's larger models: is the restricted Jacobian of EnvZ–OmpR (Figs. 2B, 2D; `5 × 5`, `6 × 6`) Hurwitz at every positive steady state for all rates, and how to certify it in Lean? | N-008, G-4; N-010 | partly answered | `5 × 5` Routh–Hurwitz compiled (format 8, Schwarz-form proof); Fig. 2B proved at unit rates for **every** steady state. General rates (2026-12-01, flux-cone coordinates, exact sympy): Fig. 2B is stable at every steady state for all rates — coefficients and `Δ₂` (523 terms), `Δ₄` (211 335 terms) all positive; Lean needs a kernel sparse-polynomial certificate. Fig. 2D: `Δ₅` has 1.8·10⁷ terms with 48 negative — needs a new idea (numerically stable over 3·10⁵ samples). Fig. 2D at unit rates, every steady state: done (degree-6 criterion, `envz_classStable_unit_all`). IDHKP–IDH (`3 × 3`) done for all rates |
 
 ## 3. Note registry and dependency graph
 
@@ -583,6 +583,11 @@ the physical model.
   certificate); `two_totals_monostable_small`: exactly one steady state whenever
   `S_tot ≤ 3 + (3/2)·min(E_tot, F_tot)`, for all enzyme totals. Build clean, axiom audit passed for
   9493 declarations.
+
+- **2026-12-01 — Q-11 investigation (N-008).** Flux-cone parametrization of all steady states at all
+  rates; exact symbolic Liénard–Chipart data: ATP `Δ₄` 211 335 positive terms (stable for all rates,
+  not compiled), ADP `Δ₅` 17 756 325 terms with 48 negative. Cheap certificate routes (diagonal
+  dominance, diagonal stability of `Z·diag(v)·Yᵀ`) fail numerically. No Lean change.
 
 ## 12. Implementation and workstation log
 

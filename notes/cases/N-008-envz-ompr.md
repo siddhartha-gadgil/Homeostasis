@@ -175,7 +175,7 @@ Yp attained (`phos_Yp_surjective`), and still **deficiency one** (`phos_deficien
 `s = 5`, three conservation laws). So deficiency one alone does not give ACR; the second hypothesis
 of the Shinar–Feinberg theorem is needed — a compiled regression test for N-006.
 
-Open: class stability at general rates (Q-11).
+Open: class stability at general rates (Q-11); see the Q-11 section below.
 
 ## Claims and evidence
 
@@ -198,3 +198,37 @@ minimal siphons (ATP: `{X, XT, Y, XpY, XTYp}`; ADP: `{EnvZ-D, EnvZ, EnvZ-T, OmpR
 EnvZ-OmpR-D-P}`; IDHKP: `{Ip, EIp, EIpI}`), boundary steady states in every class, and positive
 steady states only when the output total exceeds the ACR value. ACR and persistence are in
 tension: classes with too little OmpR (or IDH) have no positive steady state.
+
+## Q-11 at general rates: exact symbolic evidence and the certification barrier (2026-12-01)
+
+**Coordinates.** Clarke's flux parametrization covers every positive steady state at every rate:
+fluxes `v = Σ λᵢEᵢ` in the flux cone (extreme rays `Eᵢ` of `ker Z ∩ ℝ₊`) and `h = 1/x`, with
+`J = Z·diag(v)·Yᵀ·diag(h)` (`Y`: source complexes). The cone's interior is `λ > 0`:
+
+- ATP (Fig. 2B): rays `r₀+r₁`, `r₃+r₄`, `r₆+r₇` and the main cycle `{r₀, r₂, r₃, r₅, r₆, r₈}`;
+  11 variables (4 `λ`, 7 `h`).
+- ADP (Fig. 2D): rays `r₀+r₁`, `r₂+r₃`, `r₅+r₆`, `r₈+r₉` and `{r₂, r₄, r₅, r₇, r₈, r₁₀}`;
+  13 variables (5 `λ`, 8 `h`).
+
+**Exact computations (sympy, not compiled).**
+
+| | char. poly coefficients | Liénard–Chipart determinants | irreducible |
+| --- | --- | --- | --- |
+| ATP, `5×5` | 15, 80, 184, 184, 56 terms, all positive | `Δ₂`: 523 terms, `Δ₄`: **211 335** terms, all positive (degree 20, bidegree (10, 10)) | yes |
+| ADP, `6×6` | 18, 119, 358, 500, 304, 64 terms, all positive | `Δ₃`: 45 939 terms, all positive; `Δ₅`: **17 756 325** terms, **48 negative** | — |
+
+So for the ATP model, **every positive steady state at every rate is linearly stable in its class**
+(Liénard–Chipart: positive coefficients, `Δ₂ > 0`, `Δ₄ > 0`) — an exact symbolic fact, not yet
+compiled. For the ADP model, sampling 300 000 random steady states (rates over `e^{±7}`) shows no
+instability, but `Δ₅`'s positivity is not visible term by term.
+
+**Routes that fail.**
+- Independent Jacobian entries (forgetting the steady-state relations): unstable samples exist.
+- Weighted diagonal dominance in any basis built from reaction vectors: none works.
+- Diagonal stability of `A = Z·diag(v)·Yᵀ` (which would give a Lyapunov function `xᵀ·diag(h)·P·x`
+  for every `h`): numerically infeasible.
+
+**Barrier.** Lean's `ring` handles about 10³-term identities (the 1054-term two-site `Δ₅` took
+12 minutes). The ATP `Δ₄` needs a kernel-checked sparse-polynomial certificate format (packed
+monomials, sorted merges; est. 2·10⁷ merge steps); the ADP `Δ₅` needs a new mathematical idea
+(negative terms; size `1.8·10⁷`).
