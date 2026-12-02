@@ -232,3 +232,25 @@ instability, but `Δ₅`'s positivity is not visible term by term.
 12 minutes). The ATP `Δ₄` needs a kernel-checked sparse-polynomial certificate format (packed
 monomials, sorted merges; est. 2·10⁷ merge steps); the ADP `Δ₅` needs a new mathematical idea
 (negative terms; size `1.8·10⁷`).
+
+### Attempt to certify the Fig. 2B `Δ₄` in pieces (2026-12-02)
+
+- **Structure.** `Δ₄ = λ₄ · (...)`, otherwise no factor found: no `λⱼ + λ₄` and no `λᵢhₐ + λⱼh_b`,
+  tested by substitution modulo a large prime. Grouped by `h`-exponent it has 3 418 groups, each a
+  `λ`-polynomial of 15–103 terms; computing it needs about 3.3·10⁶ monomial products
+  (`Δ₄ = a₄Δ₃ − a₅N`).
+- **Kernel throughput** (measured): a tight list loop with `Nat`/`Int` arithmetic, closed by
+  `Eq.refl`, runs at about 4·10³ steps/s with about 4 KB of memory per step (10⁵ steps: 25 s and
+  3.8 GB; 10⁶ steps: 575 s and 22 GB, then fails). A prototype checker for `Δ₃` (about 2·10⁶ merge
+  steps) took 12 min and 23 GB. Certifying `Δ₄`, even split into per-declaration pieces with
+  balanced-tree lookups, would need of order 10⁷–10⁸ kernel steps: tens of hours.
+- **Cheaper certificates tried and failed (numerically):**
+  - quadratic Lyapunov `diag(c·h)` (reweighted pseudo-Helmholtz metric) on the stoichiometric
+    subspace;
+  - diagonal dominance of the second additive compound `J^[2]` in species- or reaction-vector
+    bases. This would have sufficed: positive characteristic-polynomial coefficients already
+    exclude real eigenvalues `≥ 0`, and `v ∧ v̄` turns a complex eigenvalue `λ` into an eigenvalue
+    `2·Re λ` of `J^[2]`.
+
+Barrier: a Lean proof of Fig. 2B at general rates needs either a new mathematical certificate of
+size `≲ 10⁴` terms, or a much faster kernel-checkable polynomial-identity mechanism.
