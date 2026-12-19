@@ -17,30 +17,22 @@
 | Implementation evidence | none |
 | Lean evidence | none |
 | Audit evidence | not audited |
-| Last updated | 2026-11-27 — seeded |
+| Last updated | 2026-12-19 — model selected |
 
-## Purpose and scope
+## Model and programme
 
-Correction `X-10`: with dilution `−μ x_i` on every species and no synthesis, every total decays to
-zero and the only steady state is `0`. The diluted model must include **synthesis** (e.g.
-`∅ → EnvZ` at rate `σ_X`, `∅ → OmpR` at rate `σ_Y`); the "input" `I` must then be specified — a
-synthesis rate, a signal-dependent rate constant, or an effective total `σ/μ`. Q-3 is not well
-posed until this choice is made (user decision).
+In N-008 Fig. 2D dilute all eight species at rate μ and synthesize free EnvZ and
+unphosphorylated OmpR at rates μE and μI. Vary effective total I with E and μ fixed.
+Measure free OmpR-P. At zero dilution impose the totals separately.
 
-Plan: (1) fix the model and input; (2) compute `dX_o*/dI` via N-007 symbolically (oracle);
-(3) analyse `μ → 0` (should recover ACR: `C(μ) → 0`?) and uniformity over parameter boxes — a
-uniform bound over **all** positive parameters is unlikely without normalisation; expect bounds of
-the form `C(μ) = μ · K(box)` on compact parameter sets; (4) certify with N-011.
+1. Certify the all-rate parametrization, minimum resource requirement, two abundances,
+   unique maximum and uniqueness at fixed totals.
+2. Prove the threshold law at unit and general rates, optimal abundance limit,
+   sensitivity transition and uniform bounds away from the threshold.
+3. Compare growth, spontaneous dephosphorylation and weak reverse reactions.
+4. Test Fig. 2B and IDHKP–IDH, then abstract the resource and threshold theorems.
 
-## Claims and evidence
-
-None; the expected shape `C(μ) = O(μ)` on compact parameter boxes is a conjecture.
-
-## Difficulty, barriers and readiness
-
-Model ambiguity (input choice) blocks a precise statement. Exploration can start now
-(`explore-mathematics`) once the user picks the input.
-
-## Outputs and next dependencies
-
-Answers Q-3; G-4 "realistic leaks" half.
+See the [derivation](../reasoning/2026-12-19-q3-threshold/06_followup_plan.md)
+and [prior art](../reasoning/2026-12-19-q3-threshold/02_literature_review.md).
+The conjectured O(μ) sensitivity on compact boxes may fail at the threshold.
+All new results are currently informal.
