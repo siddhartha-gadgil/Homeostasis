@@ -260,3 +260,26 @@ run_cmd do
 #print axioms LeanTheory.CRN.Design.two_totals_monostable_small
 #print axioms LeanTheory.CRN.Design.twoH_pos_mid
 #print axioms LeanTheory.CRN.Design.twoQ_pos_high
+
+-- N-009. Balanced growth, competing mechanisms and threshold power laws.
+open LeanTheory.CRN.Design.Growth
+#print axioms closed_feasible
+#print axioms unique_equilibrium
+#print axioms optimum
+#print axioms unit_threshold
+#print axioms Boxes.compact_transition
+#print axioms Boxes.compact_interior
+#print axioms optimum_limit
+#print axioms Loss.joint_law
+#print axioms Loss.identifiable
+#print axioms Loss.ambiguity
+#print axioms BoundOutput.sharp
+#print axioms peak_of_charts
+#print axioms power_law
+#print axioms ATP.optimum
+#print axioms ATP.threshold_law
+#print axioms IDH.threshold_law
+#print axioms IDH.no_optimum
+#print axioms IDH.active_only
+#print axioms Powers.threshold_law
+#print axioms Powers.sensitivity

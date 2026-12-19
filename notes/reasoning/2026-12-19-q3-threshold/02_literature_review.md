@@ -19,3 +19,18 @@ Put e = Cp − y, Δ = I − Cp. Then e(Δ + e) = Ct(Cp − e). At Δ = 0 the ph
 I found no direct match for the finite-dilution minimum total, two EnvZ abundances giving a specified free output, or an all-rate coefficient with an optimal abundance in this eight-species model. The interesting distinction is that even with exact ACR in the closed model, both too little and too much sensor can limit a target under turnover. The proposed theorem quantifies both limits. Optimal refers to maximizing free output at given OmpR total, not fitness or accuracy for arbitrary targets. A peak need not lie in the physiological range.
 
 Search covered indexed papers and preprints via web queries combining EnvZ/OmpR, ACR, synthesis, degradation, dilution, bifurcation, sensitivity, threshold, weak reverse reactions, optimal sensor abundance, biphasic response, molecular titration and bifunctional converter enzymes. This was a targeted search, not an exhaustive citation index review. Before a priority claim follow citations to the Batchelor–Goulian quadratic, check the full reverse-reaction paper, and search enzyme sequestration and dosage studies for equivalent inverse formulas. Distinguish free output, bound plus free phosphoprotein, and downstream reporter.
+
+## Assessment after formalization
+
+[Invariants reveal multiple forms of robustness in bifunctional enzyme systems](https://vcp.upf.edu/papers/jg-robustness.pdf)
+already gives an extensive classification using steady-state invariants. The general observation
+that bifunctional networks can realize different kinds of robustness has precedent.
+The December reverse-reaction preprint also treats rational powers for a tolerance window.
+Our exponents describe a deficit at a fixed boundary total. These are different observables.
+
+The strongest candidate contribution is the all-rate abundance result with an explicit
+growth-dependent optimum and precise limits on transferring it. Free versus complex-bound
+observation, two choices of input form for IDH, and the exact ambiguity with an uncalibrated
+binding rate all change what can be inferred. The model comparisons give hypotheses for
+experiments. An empirical claim would need growth controls, measured abundance ranges,
+a calibrated observable, and evidence for relaxation to the equilibrium.

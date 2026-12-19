@@ -135,9 +135,10 @@ theorem estimate_local (hk : ∀ i, 0 < k i) (hE : 0 < E) (d : ℝ) :
     exact hb'.2
 
 
-theorem uniformize {P : ℝ → ℝ → ℝ → Prop} {S : Set ℝ} (hs : IsCompact S)
+theorem uniformize {X : Type*} [TopologicalSpace X] {P : ℝ → ℝ → X → Prop}
+    {S : Set X} (hs : IsCompact S)
     (mono : ∀ {C B t d}, C ≤ B → 0 < t → P C t d → P B t d)
-    (localBound : ∀ d ∈ S, ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ p in 𝓝 ((0, d) : ℝ × ℝ),
+    (localBound : ∀ d ∈ S, ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ p in 𝓝 ((0, d) : ℝ × X),
       0 < p.1 → P C p.1 p.2) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ t in 𝓝 (0:ℝ), 0 < t → ∀ d ∈ S, P C t d := by
   refine hs.induction_on (p := fun Z =>

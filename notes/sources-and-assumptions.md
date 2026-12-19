@@ -42,6 +42,8 @@ citation has been checked.
 | `A-POS` | State space `ℝ_{>0}^n`; rate constants `k_r > 0` | PM | Boundary `x_i = 0` must be treated explicitly: forward invariance of the positive orthant is a theorem to prove (N-002), not an assumption |
 | `A-MM` | Michaelis–Menten or Hill rates | PM | Only with an explicit ledger entry per use; reduction from mass action is a quasi-steady-state *approximation*, not a theorem unless an error envelope is proved |
 | `A-DIL` | Growth dilution `−μ x_i` added to every species | PM / EM | `μ > 0` constant; applies to all species including complexes; breaks conservation laws |
+| `A-BAL` | N-009 balances growth by synthesis into free sensor and unphosphorylated regulator proportional to the target totals. IDHKP uses free enzyme and either inactive or active IDH. | PM | The principal output is free regulator. The observation convention and supply choices are modelling assumptions. |
+| `A-LOSS` | N-009 scales growth, spontaneous free output dephosphorylation and the three reverse reactions by a common small parameter. | PM | Nonnegative perturbation weights with positive leading forcing. No inference about cellular rates. |
 | `A-CME` | Stochastic mass action: CTMC on `ℤ_{≥0}^n`, propensity `λ_r(x) = κ_r ∏_i x_i^{\underline{y_{ri}}}` (falling factorials) | PM | Different from `k_r x^{y_r}`; volume scaling `κ_r ↔ k_r` must be stated. Non-explosion is not automatic on infinite state spaces |
 | `A-EXCL` | Spatial PDE / reaction–diffusion excluded in the initial phase | constraint | — |
 | `A-AX` | No project axioms; only `propext`, `Classical.choice`, `Quot.sound` | constraint | Checked by `scripts/check_axioms.lean` |

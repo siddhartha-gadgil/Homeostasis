@@ -9,3 +9,6 @@ INTERACTIVE, INFORMAL_ONLY, EXPLORATORY_RESEARCH. Scope is assessment and planni
 Assessment complete. See [research brief](05_research_brief.md) and [numerical probe](computations/check.py).
 
 Follow-up: [literature review](02_literature_review.md), [all-rate proof plan](06_followup_plan.md), [exact rational tests](computations/envelope.py).
+
+The initial exploratory task was followed by autonomous Lean verification of all four phases.
+See [N-009](../../cases/N-009-dilution-bounds.md) for the authoritative result list and limitations.

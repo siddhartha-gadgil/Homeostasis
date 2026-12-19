@@ -5,19 +5,19 @@
 | Field | Value |
 | --- | --- |
 | ID | `N-009` |
-| Title | Uniform bounds `|dX_o*/dI| ≤ C(μ)` for ACR networks perturbed by dilution `−μ x` |
-| Kind | research approach |
-| Addresses | `Q-3`, `G-4` |
-| Depends on | `N-008` (exact model), `N-007` (determinant formula, compiled), `N-002` (dilution field), `N-011` (certificates for bounds) |
-| Dependency requirement | compiled determinant formula; compiled EnvZ/OmpR model; for conditional exploration, informal versions suffice |
-| Produces | precise formulation of Q-3; explicit `det H / det J` for the diluted model; candidate bound `C(μ)` with its parameter domain; certificate (polynomial inequality) or counterexample to uniformity |
+| Title | Equilibrium trade-offs and uniform sensitivity bounds under balanced growth |
+| Kind | research result |
+| Addresses | Q-3, G-4 |
+| Depends on | N-008 mass-action fields, N-002 deterministic model |
+| Dependency requirement | Compiled fields and Mathlib implicit function theorem |
+| Produces | Optimal abundance, limits of identification, threshold laws and sensitivity estimates |
 | Difficulty | research |
-| Status | exploratory |
-| Implementation status | Phases I–III verified |
-| Implementation evidence | See Phase I below |
-| Lean evidence | EnvZGrowth, EnvZOptimum |
-| Audit evidence | not audited |
-| Last updated | 2026-12-19 — model selected |
+| Status | verified for the models below |
+| Implementation status | Phases I–IV verified |
+| Implementation evidence | Lean modules linked below |
+| Lean evidence | Namespace LeanTheory.CRN.Design.Growth |
+| Audit evidence | scripts/check_axioms.lean |
+| Last updated | 2026-12-19 |
 
 ## Model and programme
 
@@ -34,7 +34,8 @@ Measure free OmpR-P. At zero dilution impose the totals separately.
 
 See the [derivation](../reasoning/2026-12-19-q3-threshold/06_followup_plan.md)
 and [prior art](../reasoning/2026-12-19-q3-threshold/02_literature_review.md).
-The conjectured O(μ) sensitivity on compact boxes may fail at the threshold.
+An O(μ) sensitivity bound fails on any input interval containing the threshold.
+
 ## Phase I verified
 
 [EnvZGrowth](../../LeanTheory/Design/EnvZGrowth.lean) proves the all-rate reduction in both
@@ -44,6 +45,7 @@ and exactly two abundances for larger totals (Growth.two_abundances).
 Growth.unique_equilibrium for every positive rate vector and positive dilution.
 The maximum is over positive equilibria at fixed I. Attraction is a separate question.
 The four main declarations depend only on propext, Classical.choice and Quot.sound.
+
 ## Phase II verified
 
 For fixed positive rates and E the output is the unique equilibrium free OmpR-P.
@@ -59,7 +61,11 @@ on every compact subset of I>Y. Both error and sensitivity are O(m).
 Growth.optimum_limit. The exact optimizer at I=Y converges to √(Yv/u).
 All six audited declarations depend only on the three standard axioms.
 Bounds are uniform in input for each fixed positive rate vector and E.
-Joint uniformity over varying rate boxes remains an extension.
+[EnvZBoxes](../../LeanTheory/Design/EnvZBoxes.lean) strengthens these estimates.
+Boxes.compact_transition allows a compact set of triples (d,k,E) with positive k,E.
+Boxes.compact_interior allows a compact set of triples (I,k,E) with I>Y(k).
+[EnvZFeasibility](../../LeanTheory/Design/EnvZFeasibility.lean) proves closed_feasible
+for arbitrary positive rates and positive sensor total.
 
 ## Phase III verified
 
@@ -74,4 +80,33 @@ autophosphorylation and pure spontaneous loss. Loss.mixed_optimum gives the stri
 minimum at √(RYv/(Su)) when S,R>0. Loss.identifiable and Loss.ambiguity separate
 calibrated and unknown rates. The six declarations use only standard axioms.
 
-Phase IV remains open.
+## Phase IV verified
+
+- [Abundance](../../LeanTheory/Design/Abundance.lean) gives Chart.sharp, Chart.pair and
+  peak_of_charts. A positive, strictly decreasing abundance coordinate with inverse cost
+  C+A/s+Bs leads to a single peak if the minimum cost increases through the requested total.
+  The ADP and ATP models instantiate this criterion via adpChart and ATP.chart.
+- [ATPGrowth](../../LeanTheory/Design/ATPGrowth.lean) proves ATP.optimum and
+  ATP.threshold_law for Fig. 2B with balanced supply into free EnvZ and OmpR.
+- [IDHGrowth](../../LeanTheory/Design/IDHGrowth.lean) proves IDH.threshold_law and
+  IDH.no_optimum with synthesis into free enzyme and inactive IDH. At every fixed positive
+  total, higher enzyme abundance raises free active output. IDH.active_only proves
+  that supplying only active IDH requires the free output to exceed the ideal set point
+  at every positive equilibrium. There is no positive threshold equilibrium in that variant.
+- [EnvZBoundOutput](../../LeanTheory/Design/EnvZBoundOutput.lean) proves BoundOutput.sharp.
+  At unit rates and unit dilution the combined output x₆+x₇ in Fig. 2D has supremum I/3,
+  which no finite positive abundance attains. This disproves transfer of the free-output
+  optimum to that observation convention in general.
+- Growth.power_law gives exponent 1/n under smoothness, positive constant limiting
+  coefficient and reconstruction hypotheses. These are sufficient conditions.
+  [ACRPowers](../../LeanTheory/Design/ACRPowers.lean) verifies a mass-action family
+  realizing every exponent 1/(n+2) for natural n. Powers.sensitivity gives the local
+  slope (n+1)y/(1+(n+1)y) at total 1, with y the equilibrium concentration of A.
+  Higher molecularity examples illustrate the mathematics.
+
+## Scope
+
+No attraction, organism-level optimization or empirical discrimination follows from these
+equilibrium calculations. The ATP and IDH threshold laws give existence and a quantitative
+error estimate. The global uniqueness theorem here is for the balanced ADP system.
+The graph in docs/growth.js is a numerical illustration independent of the proofs.

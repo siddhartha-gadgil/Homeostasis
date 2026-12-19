@@ -58,9 +58,15 @@ public import LeanTheory.Certificates.ValidatedTrig
 public import LeanTheory.Certificates.ValidatedTrigFast
 public import LeanTheory.Certificates.WeightedEll1
 public import LeanTheory.Design.ACRBoundary
+public import LeanTheory.Design.ACRPowers
+public import LeanTheory.Design.ATPGrowth
+public import LeanTheory.Design.Abundance
 public import LeanTheory.Design.AntitheticMotif
 public import LeanTheory.Design.AntitheticStability
 public import LeanTheory.Design.EnvZBest
+public import LeanTheory.Design.EnvZBoundOutput
+public import LeanTheory.Design.EnvZBoxes
+public import LeanTheory.Design.EnvZFeasibility
 public import LeanTheory.Design.EnvZGrowth
 public import LeanTheory.Design.EnvZInterior
 public import LeanTheory.Design.EnvZLoss
@@ -74,6 +80,7 @@ public import LeanTheory.Design.EnvZOmpRPhosphatase
 public import LeanTheory.Design.EnvZStability
 public import LeanTheory.Design.EnvZStabilityAll
 public import LeanTheory.Design.FutileCycle
+public import LeanTheory.Design.IDHGrowth
 public import LeanTheory.Design.IDHKP
 public import LeanTheory.Design.IDHKPStability
 public import LeanTheory.Design.TwoSiteBelow

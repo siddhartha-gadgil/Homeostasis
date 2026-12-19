@@ -2,7 +2,7 @@
 
 Status updated 2026-12-19. [N-009](../../cases/N-009-dilution-bounds.md) lists the Lean evidence.
 Phase I (sections 1–3) and Phase II (threshold, sensitivity and optimizer in section 4) verified.
-The compact estimates fix the rate vector and enzyme total. Phase III verified the joint law and a nonidentifiability example for unknown rates. Phase IV covers the additional networks and structural results. See [prior art](02_literature_review.md). Use Fig. 2D, rates k1 through k11 in envz_field order, all positive. Write m for dilution, E and I for total EnvZ and OmpR, sources mE and mI into free EnvZ and OmpR. Species order (a,z,T,p,r,c,y,h) as in the [first brief](05_research_brief.md). Here E denotes total EnvZ throughout.
+The compact estimates also cover varying positive rates and enzyme totals. Phase III verified the joint law and a nonidentifiability example for unknown rates. Phase IV verified the additional networks and structural results. See [prior art](02_literature_review.md). Use Fig. 2D, rates k1 through k11 in envz_field order, all positive. Write m for dilution, E and I for total EnvZ and OmpR, sources mE and mI into free EnvZ and OmpR. Species order (a,z,T,p,r,c,y,h) as in the [first brief](05_research_brief.md). Here E denotes total EnvZ throughout.
 
 ## 1. All-rate reduction (moderate Lean difficulty)
 
@@ -61,4 +61,4 @@ Phase III motivation (see N-009 for verified results). Add a competing loss y �
 - First deliver steps 1–2. They can stand alone if the analysis library becomes a bottleneck. Step 3 strengthens interpretation and step 4 connects directly to N-009.
 - Test Fig. 2B next. Its XT multiplier enters both catalytic branches. Seek the same inverse form and extract a shared theorem for positive reconstructions with I = C + A/s + B s and strictly decreasing E at fixed y. Check whether using total phosphorylated output preserves the optimum before claiming experimental observability.
 - For local stability near threshold, first separate the two total modes with eigenvalues −m and inspect the remaining slow eigenvalue at the boundary. Higher risk. Defer global convergence, noise, and claims about cellular operating ranges.
-- Formalization estimates assume working pinned dependencies. This checkout lacks .lake/packages. No Lean build or API test was performed during planning.
+- The initial assessment preceded dependency setup. The completed Lean results and their scope are linked from N-009.
