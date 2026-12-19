@@ -2,8 +2,7 @@
 
 Status updated 2026-12-19. [N-009](../../cases/N-009-dilution-bounds.md) lists the Lean evidence.
 Phase I (sections 1–3) and Phase II (threshold, sensitivity and optimizer in section 4) verified.
-The compact estimates fix the rate vector and enzyme total. Phase III compares growth with
-spontaneous loss and reverse reactions. Phase IV covers the additional networks and structural results. See [prior art](02_literature_review.md). Use Fig. 2D, rates k1 through k11 in envz_field order, all positive. Write m for dilution, E and I for total EnvZ and OmpR, sources mE and mI into free EnvZ and OmpR. Species order (a,z,T,p,r,c,y,h) as in the [first brief](05_research_brief.md). Here E denotes total EnvZ throughout.
+The compact estimates fix the rate vector and enzyme total. Phase III verified the joint law and a nonidentifiability example for unknown rates. Phase IV covers the additional networks and structural results. See [prior art](02_literature_review.md). Use Fig. 2D, rates k1 through k11 in envz_field order, all positive. Write m for dilution, E and I for total EnvZ and OmpR, sources mE and mI into free EnvZ and OmpR. Species order (a,z,T,p,r,c,y,h) as in the [first brief](05_research_brief.md). Here E denotes total EnvZ throughout.
 
 ## 1. All-rate reduction (moderate Lean difficulty)
 
@@ -55,7 +54,7 @@ Use subscript 0 for m=0. Let Y = J₀ k1/(H₀ k11), Δ = I−Y, e = Y−y. At f
 
 Indeed D(y) = H₀ k11 e + O(m) near Y, and I−y = a H₀ k11 Y(u+v/E) + lower-order terms on the scaled branch. Apply the scaled proof of the first brief. At unit rates K(E) = 2(E+1)²/E, giving K(1)=8. The leading threshold error is minimized at E = √(Y v/u). Verify the exact maximizer from step 2 tends there at I=Y using s=√(A/B). Prove the sensitivity crossover by differentiating a regular scalar relation. Keep constants uniform on compact positive rate and E boxes. Avoid assuming this expansion for E approaching zero or infinity.
 
-Next add a competing loss y → r at rate λ y, conserving OmpR. In the joint small-loss scaling expect m(E+Y) to become m(E+Y)+λY in the leading product. Check by replacing m y in the y balance with (m+λ)y while retaining dilution in all other balances. At threshold the squared error then has distinct dependence on E for dilution and spontaneous loss. Ask which combinations are identifiable from free output alone when rate constants are unknown. Compare to the reverse-reaction quadratic before interpreting an observed square root as evidence for growth.
+Phase III motivation (see N-009 for verified results). Add a competing loss y → r at rate λ y, conserving OmpR. In the joint small-loss scaling expect m(E+Y) to become m(E+Y)+λY in the leading product. Check by replacing m y in the y balance with (m+λ)y while retaining dilution in all other balances. At threshold the squared error then has distinct dependence on E for dilution and spontaneous loss. Ask which combinations are identifiable from free output alone when rate constants are unknown. Compare to the reverse-reaction quadratic before interpreting an observed square root as evidence for growth.
 
 ## 5. Generality and stopping conditions
 

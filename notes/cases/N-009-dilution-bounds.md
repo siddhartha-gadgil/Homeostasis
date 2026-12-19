@@ -13,7 +13,7 @@
 | Produces | precise formulation of Q-3; explicit `det H / det J` for the diluted model; candidate bound `C(μ)` with its parameter domain; certificate (polynomial inequality) or counterexample to uniformity |
 | Difficulty | research |
 | Status | exploratory |
-| Implementation status | Phases I–II verified |
+| Implementation status | Phases I–III verified |
 | Implementation evidence | See Phase I below |
 | Lean evidence | EnvZGrowth, EnvZOptimum |
 | Audit evidence | not audited |
@@ -61,4 +61,17 @@ All six audited declarations depend only on the three standard axioms.
 Bounds are uniform in input for each fixed positive rate vector and E.
 Joint uniformity over varying rate boxes remains an extension.
 
-Phases III–IV remain open.
+## Phase III verified
+
+[EnvZLoss](../../LeanTheory/Design/EnvZLoss.lean) uses a common ε times the five
+coefficients M (balanced growth), L (free output dephosphorylation), and j5,j8,j11
+(reverses of the three irreversible steps). Totals are imposed also for M=0.
+For S=M+k4 j5/(k4+k5), R=M+L, and SE+RY>0, Loss.joint_law and Loss.coeff_eq
+give a positive equilibrium with deficit √(ε Y(SE+RY)(u+v/E)) + O(ε).
+This is local existence. The global uniqueness result covers balanced growth alone.
+Loss.opposite proves opposite monotonicities of the coefficient for pure reverse
+autophosphorylation and pure spontaneous loss. Loss.mixed_optimum gives the strict
+minimum at √(RYv/(Su)) when S,R>0. Loss.identifiable and Loss.ambiguity separate
+calibrated and unknown rates. The six declarations use only standard axioms.
+
+Phase IV remains open.

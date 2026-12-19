@@ -63,6 +63,7 @@ public import LeanTheory.Design.AntitheticStability
 public import LeanTheory.Design.EnvZBest
 public import LeanTheory.Design.EnvZGrowth
 public import LeanTheory.Design.EnvZInterior
+public import LeanTheory.Design.EnvZLoss
 public import LeanTheory.Design.EnvZOptimum
 public import LeanTheory.Design.EnvZScaling
 public import LeanTheory.Design.EnvZSensitivity
