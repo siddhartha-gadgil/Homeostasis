@@ -13,9 +13,9 @@
 | Produces | precise formulation of Q-3; explicit `det H / det J` for the diluted model; candidate bound `C(μ)` with its parameter domain; certificate (polynomial inequality) or counterexample to uniformity |
 | Difficulty | research |
 | Status | exploratory |
-| Implementation status | not started |
-| Implementation evidence | none |
-| Lean evidence | none |
+| Implementation status | Phase I verified |
+| Implementation evidence | See Phase I below |
+| Lean evidence | EnvZGrowth, EnvZOptimum |
 | Audit evidence | not audited |
 | Last updated | 2026-12-19 — model selected |
 
@@ -35,4 +35,13 @@ Measure free OmpR-P. At zero dilution impose the totals separately.
 See the [derivation](../reasoning/2026-12-19-q3-threshold/06_followup_plan.md)
 and [prior art](../reasoning/2026-12-19-q3-threshold/02_literature_review.md).
 The conjectured O(μ) sensitivity on compact boxes may fail at the threshold.
-All new results are currently informal.
+## Phase I verified
+
+[EnvZGrowth](../../LeanTheory/Design/EnvZGrowth.lean) proves the all-rate reduction in both
+directions (Growth.totals, Growth.covers), the least OmpR requirement (Growth.threshold)
+and exactly two abundances for larger totals (Growth.two_abundances).
+[EnvZOptimum](../../LeanTheory/Design/EnvZOptimum.lean) proves Growth.optimum and
+Growth.unique_equilibrium for every positive rate vector and positive dilution.
+The maximum is over positive equilibria at fixed I. Attraction is a separate question.
+The four main declarations depend only on propext, Classical.choice and Quot.sound.
+Phases II–IV remain open.
