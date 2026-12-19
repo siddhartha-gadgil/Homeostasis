@@ -13,7 +13,7 @@
 | Produces | precise formulation of Q-3; explicit `det H / det J` for the diluted model; candidate bound `C(μ)` with its parameter domain; certificate (polynomial inequality) or counterexample to uniformity |
 | Difficulty | research |
 | Status | exploratory |
-| Implementation status | Phase I verified |
+| Implementation status | Phases I–II verified |
 | Implementation evidence | See Phase I below |
 | Lean evidence | EnvZGrowth, EnvZOptimum |
 | Audit evidence | not audited |
@@ -44,4 +44,21 @@ and exactly two abundances for larger totals (Growth.two_abundances).
 Growth.unique_equilibrium for every positive rate vector and positive dilution.
 The maximum is over positive equilibria at fixed I. Attraction is a separate question.
 The four main declarations depend only on propext, Classical.choice and Quot.sound.
-Phases II–IV remain open.
+## Phase II verified
+
+For fixed positive rates and E the output is the unique equilibrium free OmpR-P.
+[EnvZScaling](../../LeanTheory/Design/EnvZScaling.lean) regularizes the scalar equation
+at m = t². Growth.transition gives a C² branch near each scaled input.
+[EnvZSensitivity](../../LeanTheory/Design/EnvZSensitivity.lean) proves the uniform
+transition on compact d sets (Growth.uniform_transition), Growth.threshold_law
+and Growth.unit_threshold. At I=Y the deficit is √(K m)+O(m), K=Y(E+Y)(u+v/E)
+in the notation of the plan. Sensitivity is 1/2+O(√m).
+[EnvZInterior](../../LeanTheory/Design/EnvZInterior.lean) proves Growth.uniform_interior
+on every compact subset of I>Y. Both error and sensitivity are O(m).
+[EnvZBest](../../LeanTheory/Design/EnvZBest.lean) proves Growth.K_gap and
+Growth.optimum_limit. The exact optimizer at I=Y converges to √(Yv/u).
+All six audited declarations depend only on the three standard axioms.
+Bounds are uniform in input for each fixed positive rate vector and E.
+Joint uniformity over varying rate boxes remains an extension.
+
+Phases III–IV remain open.

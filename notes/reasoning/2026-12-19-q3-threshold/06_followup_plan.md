@@ -1,6 +1,9 @@
 # Q-3 follow-up plan, 19 December 2026
 
-Informal algebra and proposed theorems. See [prior art](02_literature_review.md). Use Fig. 2D, rates k1 through k11 in envz_field order, all positive. Write m for dilution, E and I for total EnvZ and OmpR, sources mE and mI into free EnvZ and OmpR. Species order (a,z,T,p,r,c,y,h) as in the [first brief](05_research_brief.md). Here E denotes total EnvZ throughout.
+Status updated 2026-12-19. [N-009](../../cases/N-009-dilution-bounds.md) lists the Lean evidence.
+Phase I (sections 1–3) and Phase II (threshold, sensitivity and optimizer in section 4) verified.
+The compact estimates fix the rate vector and enzyme total. Phase III compares growth with
+spontaneous loss and reverse reactions. Phase IV covers the additional networks and structural results. See [prior art](02_literature_review.md). Use Fig. 2D, rates k1 through k11 in envz_field order, all positive. Write m for dilution, E and I for total EnvZ and OmpR, sources mE and mI into free EnvZ and OmpR. Species order (a,z,T,p,r,c,y,h) as in the [first brief](05_research_brief.md). Here E denotes total EnvZ throughout.
 
 ## 1. All-rate reduction (moderate Lean difficulty)
 

@@ -60,8 +60,12 @@ public import LeanTheory.Certificates.WeightedEll1
 public import LeanTheory.Design.ACRBoundary
 public import LeanTheory.Design.AntitheticMotif
 public import LeanTheory.Design.AntitheticStability
+public import LeanTheory.Design.EnvZBest
 public import LeanTheory.Design.EnvZGrowth
+public import LeanTheory.Design.EnvZInterior
 public import LeanTheory.Design.EnvZOptimum
+public import LeanTheory.Design.EnvZScaling
+public import LeanTheory.Design.EnvZSensitivity
 public import LeanTheory.Design.EnvZOmpR
 public import LeanTheory.Design.EnvZOmpRATP
 public import LeanTheory.Design.EnvZOmpRATPStability
