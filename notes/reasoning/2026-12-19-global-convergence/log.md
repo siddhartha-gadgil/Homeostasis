@@ -1019,3 +1019,9 @@ The exact middle norm also acts on the section imposed by arbitrarily
 fast output binding. One interval of available sensor suffices on
 normalized maximizing orbits. The resulting slow-growth theorem is
 uniform over both totals and all remaining binding parameters.
+
+### 138. An affine price for each direction
+
+Adding two axes and permitting prices to rise or fall with the output
+deficit makes endpoint decompositions interpolate over the full range.
+The singular limit argument of 137 covers small growth under perturbation.

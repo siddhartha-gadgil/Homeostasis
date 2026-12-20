@@ -571,3 +571,7 @@ with SymPy and assertions enabled.
 association constants, dissociation rates of the transfer complex and
 totals near a second kinetic centre. Run the [checker](computations/verify_capture_middle.py)
 with python-flint and assertions enabled alongside capture137.json.
+
+[All growth rates near unequal kinetics](138_affine_costs.md) uses prices
+affine in the fixed equilibrium coefficient. Run the [checker](computations/verify_capture_affine.py)
+with python-flint and assertions enabled alongside capture137.json and capture_affine.json.
