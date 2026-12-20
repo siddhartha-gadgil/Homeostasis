@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 4971998c2130155b9d95b9cec16ef1419f60c1ab/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo c611e678d972c360e7bb1c02896e04839de177dd/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -145,7 +145,7 @@ kinetic constants remain approximately fixed.
 
 \smallskip
 {\small\color{ink}\textbf{Evidence.} Teal theorem names link to the Lean source
-for the equilibrium results. Sections~\ref{sec:local}--\ref{sec:uniformslow} distinguish the separate
+for the equilibrium results. Sections~\ref{sec:local}--\ref{sec:rapidclosed} distinguish the separate
 computer-assisted stability proofs, Lean lemmas and open questions.}
 
 \page{Balanced growth and the closed threshold}
@@ -1566,7 +1566,8 @@ We ask when the total exit rate suffices and when the supply of free reactants
 can compensate for slow dissociation.
 
 Which steps have to be fast for the circuit to settle even in the absence
-of growth? The following tests concern finite rates in the eight-species
+of growth? Section~\ref{sec:rapidclosed} treats fast dissociation of bound
+OmpR-P at zero growth. The following tests concern finite rates in the eight-species
 system. They hold for every $m\ge0$. Here and in the next section, at
 $m=0$ use the conserved totals and the closed-system classification,
 excluding the stationary boundary start above threshold.
@@ -2522,6 +2523,72 @@ the required record.
 The \gc{computations/verify_uniform_phosphorylation.py}{symbolic check}
 verifies the area equations, characteristic polynomial and correlation
 identities. The compactness and basin boundary arguments are analytical.
+
+\page{Rapid nucleotide exchange and release of bound OmpR-P}
+\label{sec:rapidclosed}
+The two complexes have different chemical roles. Dissociation of
+$c$ returns unphosphorylated OmpR, while dissociation of $h$
+returns OmpR-P without removing its phosphate. In the closed
+model, either dissociation can provide a route to convergence
+when both nucleotide exchange reactions are fast.
+
+\begin{theorem}[Fast dissociation of the output complex]
+Fix compact positive ranges for $F,J,O$ and the ratios $B/A,C/D$.
+There exists $K<\infty$ depending only on these ranges such that
+\[
+                    m=0,\qquad \min(A,D,N)\ge K
+\]
+give global convergence for all positive $b,k,U,E,I$ with the
+boundary classification of Section~\ref{sec:boundary}.
+\end{theorem}
+
+Here $N=k_{10}$ is dissociation of $h$. The dissociation rate
+$U=k_7$ of the transfer complex can be arbitrarily small.
+Conversely, with the same compact ranges and sufficiently large
+$A,D,U$, Section~\ref{sec:reversible} allows arbitrary $N>0$
+even at positive growth. Indeed $L=B/(1+C/D)$ grows with $A$,
+and the ATP-bound fraction of the isolated nucleotide chain stays
+bounded away from zero.
+
+Fast dissociation alone need not imply little bound OmpR-P.
+For example, at a positive closed equilibrium $h/y=ka/(N+O)$.
+The association constant and the amount of ADP-bound sensor
+both matter, and the theorem imposes no upper bound on either.
+
+\Needspace{7\baselineskip}
+\textbf{Why keep the transfer reaction?} Prescribing the amount
+of transfer complex as an external periodic input can reverse
+the sign of a correlation used in Section~\ref{sec:jointslow}.
+The \gc{97_driven_correlation.md}{forced calculation} tests a
+proof strategy. Such forcing need not satisfy the autonomous
+binding equation. The \gc{98_fast_output_exchange.md}{closed
+system proof} retains that equation throughout.
+
+To see the key estimate, consider a hypothetical sequence of
+failures with $A,D,N\to\infty$. Write $X,V,P$ for deviations in
+$a+h+z+t$, $y+h$ and $c$, divided by the larger of the first
+two maximum absolute deviations on a compact invariant set.
+Put
+\[
+ \pi_t=\frac{C/(D+F)}{1+B/A+C/(D+F)},\qquad
+ f_0=F\pi_t,\qquad \rho=\frac{f_0}{f_0+O}.
+\]
+At an extremum of the shifted integrator the deviation of $h$
+equals $V$ in these units. Comparison over a short preceding
+interval forces $V=\rho X+o(1)$ there. It follows that
+$\|X-V\|_\infty\le(1-\rho)\|X\|_\infty+o(1)$.
+
+An exact correction for nucleotide exchange gives a variable
+$W=X-\rho(X-V)+o(1)$ satisfying, for $s=f_0(1-\rho)$,
+\[
+ W'=JP-sW-s\rho(X-V)+o(1).
+\]
+The bound above limits the continuing input $s\rho(X-V)$ to
+$s\|W\|_\infty/3+o(1)$. Conditioning on the last reset of
+$W+P$ as in Section~\ref{sec:closedtransfer}, with this input
+included, bounds the conditional mean strictly below the maximum of
+$|W|$. This rules out failure even when the three fast rates
+increase at unrelated speeds.
 
 The new convergence proofs have not been formalized in Lean. Global
 convergence for unrestricted rates and totals remains open.
