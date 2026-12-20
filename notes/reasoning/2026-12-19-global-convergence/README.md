@@ -373,3 +373,8 @@ in the three-dimensional joint slow limit and in the eight-species
 system at low f with m/f bounded below, for all transfer rates.
 Run [the check](computations/verify_two_correlations.py) with
 SymPy and assertions enabled.
+
+[Slow release relative to phosphorylation](95_slow_release.md)
+uses a common area estimate when the effective phosphorylation
+rate and the ratio of catalytic transfer to this rate are small.
+There is no restriction on dissociation, association, totals or growth.

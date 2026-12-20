@@ -639,3 +639,12 @@ system and allows all transfer rates at small effective phosphorylation
 when dilution is at least a fixed fraction of that rate. The symbolic
 identity check passed. The remaining joint limit has m/f tending
 to zero through positive values with (I+J)/f bounded.
+
+## 95. Slow catalytic release relative to phosphorylation
+
+Fast nucleotide residuals split the area system into two groups
+according to presence of the transfer row. Only a small coupling
+from the release rate enters the group omitting that row. This
+leaves only J/f in compact positive ranges at low f and arbitrary
+positive growth. The large output binding argument works for all
+bounded J/f. The proof is analytical.
