@@ -745,3 +745,11 @@ extra real exponential stage. Real poles can be parameterized directly
 and the fast pole cancelled before the kernel test. Residue bounds
 treat the unbounded complex pair. The exact certificate passed in
 all regions. This does not remove the six equal rate assumption.
+
+## 106. Half the combined nucleotide pool
+
+Taking half the sum of free and ATP-bound sensor in the transfer
+comparison lowers the loss rate. A synthesis correction makes this
+work at all remaining dilution rates. The result for high association
+times the smaller total combines with 105 to need only a large product
+with sensor total. SymPy verified the comparison identities.

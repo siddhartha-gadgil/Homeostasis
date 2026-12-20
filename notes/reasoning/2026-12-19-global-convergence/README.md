@@ -428,3 +428,9 @@ and assertions enabled, along with the checks of 73 and 76.
 removes the growth restriction of 104 for the six equal rate family.
 Run the [certificate](computations/verify_all_returns.py) with
 SymPy, python-flint and assertions enabled.
+
+[Sensor abundance times output association](106_sensor_binding.md)
+gives a sufficient condition independent of total regulator and all
+transfer rates near the six equal rates, with arbitrary positive
+output dissociation in compact ranges. Run the [comparison checks](computations/verify_sensor_binding.py)
+with SymPy and assertions enabled.
