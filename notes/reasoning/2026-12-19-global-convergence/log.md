@@ -1123,3 +1123,7 @@ Uniform reduction to a periodic scalar equation gives a strict frequency law for
 ### 156. Adjoint at the last failure
 
 Closing a nearly recurrent segment in the maximum and sum norms forces both a bounded normal variation and a bounded dual mode.
+
+### 157. Uniformity in all intermediate rates
+
+Use a moving transfer graph to bound discounted delivery, then clip the removal complex deviation and compare with a four-state Markov chain.

@@ -639,3 +639,5 @@ gives 3.214%, 2.914% and 2.832%. These are numerical illustrations
 without certified integration error bounds.
 
 [Last failure](156_last_failure.md) gives bounded adjoint and transverse solutions and a matrix measure criterion for the unrestricted question.
+
+[Two-rate growth test](157_two_rates.md) gives global convergence for growth at least seven times autophosphorylation plus three times removal catalysis.
