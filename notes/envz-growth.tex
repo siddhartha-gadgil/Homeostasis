@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo a80a6428ba36433e59f01a2ddcda15f54d863944/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo f991bb80f5112e7f89aa17f5e97456ee40ef3272/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -2196,6 +2196,70 @@ the \gc{82_residence.md}{finite residence test} requires
 $JF\le BD$, $C\le J+O$ and $m(J-B)(1+O/J)\le BO$.
 \end{itemize}
 \end{proposition}
+
+\Needspace{14\baselineskip}
+\subsection*{A condition on sensor abundance alone}
+When $B=C=D=F=O$, the earlier inequality $3(B+O)\ge4(B+C)$
+fails. This case matters for combining the rapid binding argument
+with the large sensor result of Section~\ref{sec:delays}.
+
+\begin{theorem}[Fast binding near five equal rates]
+Fix compact positive ranges for $A/F,N/F$. There are $\delta>0$
+and $K<\infty$ such that
+\[
+   \max_{r\in\{B,C,D,O\}}|r/F-1|\le\delta,\qquad
+   k\min(E,I)/F\ge K
+\]
+guarantee global convergence for all $b,U,J>0$ and $m\ge0$.
+\end{theorem}
+
+\begin{corollary}[Large sensor pool or rapid output binding]
+Fix a compact positive range for $k_{10}/k_5$. For some $\delta>0$
+and $K<\infty$, convergence holds whenever
+\[
+ \max_{j\in\{1,2,3,4,11\}}|k_j/k_5-1|\le\delta,\qquad
+ k_9 E/k_5\ge K.
+\]
+The total OmpR concentration $I$, all three transfer rates
+$k_6,k_7,k_8$ and dilution $m$ are unrestricted.
+\end{corollary}
+
+Indeed take the smaller tolerance in the two neighbourhood
+results. Let $K_1\ge1$ be the abundance ratio threshold from
+Section~\ref{sec:delays} and $K_2$ the preceding binding threshold.
+If $E/I\ge K_1$ the first result applies. Otherwise
+$\min(E,I)\ge E/K_1$, so $K=K_1 K_2$ suffices.
+
+The factor $k_9 E$ is an upper bound on the binding rate per free
+OmpR-P molecule on the prescribed class. The
+actual rate $k_9 a$ can be much smaller. Raising EnvZ abundance
+or increasing the association constant can therefore put the
+model in a regime of global convergence even when OmpR remains in
+excess. The equilibrium free output can still be small, since
+rapid binding can sequester phosphorylated regulator.
+
+\textbf{Why the rate neighbourhood extends to equality.}
+The \gc{106_sensor_binding.md}{proof} takes a hypothetical
+sequence of failures with the five rates approaching one in
+units of $F$ and with $k\min(E,I)$ diverging. In the limiting
+balances write $Y_{\max}$ for maximum free output and $j=Jc$
+for transfer flux. Instead of using the free sensor $z$ alone,
+combine it with ATP-bound sensor $t$ and correct for synthesis.
+The comparison quantity is
+\[
+ Q=h+\frac{z+t}{2}+\frac{mE}{2(3+m)}+mY_{\max}.
+\]
+It bounds both supply terms in the transfer equation. Whenever
+$j\le Q$ it satisfies $Q'\ge 3j/2-9Q/8$. This and the differential
+bound for $j\ge Q$ exclude a positive maximum of $j-Q$, with
+strict separation at positive growth. At a positive output
+maximum $Q\le h+z+mY_{\max}$, so $y'\le j-Q$ there. For
+positive growth this contradicts maximality. At zero growth
+the resulting monotonicity and the shifted weight exclude
+a positive backward limit. Thus free output vanishes in the
+limit, and the earlier correlation argument excludes the
+remaining deviations. This limiting statement gives no claim
+of zero equilibrium output at finite positive binding rates.
 
 \page{Slow autophosphorylation of EnvZ}
 \label{sec:autophos}
