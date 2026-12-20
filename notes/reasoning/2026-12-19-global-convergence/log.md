@@ -672,3 +672,13 @@ dynamic output binding has a positive product at all frequencies.
 Exact SymPy verification passed. A further direction is to recover
 the positive sign in this limit at finite amplitude, or to use a
 multiplier that also exploits the missing transfer equation.
+
+## 98. Exchange on the output side
+
+A maximum of the shifted integrator forces a relation between
+the two slow pools, even for arbitrarily strong output binding.
+The derivative correction cancels the nucleotide residence error
+in a weighted sum of those pools. A sharper chord estimate in the
+last-reset argument closes the bound even with a continuing input.
+The proof is analytical. At positive growth the extremum condition
+has a dilution term and no longer forces equality of U and H.

@@ -389,3 +389,8 @@ with SymPy and assertions enabled.
 to extending one sign in 94 before closing the circuit and a positive
 linear sign for fast nucleotide exchange. Run [the check](computations/verify_driven_correlation.py)
 with SymPy and assertions enabled.
+
+[Fast exchange on the output side](98_fast_output_exchange.md)
+permits both nucleotide exchanges and output dissociation to
+become fast at independent speeds in the closed model. Transfer
+dissociation and both association rates and totals are unrestricted.
