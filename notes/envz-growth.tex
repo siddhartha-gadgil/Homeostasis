@@ -22,7 +22,7 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo d432f7e6fabcfc80b14464fcc0b1edc369c071c1/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 5d2ba4ee4f1c3298553209b5a976da2e6b8eda78/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -170,7 +170,7 @@ OmpR-P binding alone can reproduce at fixed growth and abundance.
 
 \smallskip
 {\small\color{ink}\textbf{Evidence.} Teal theorem names link to the Lean source
-for the equilibrium results. Sections~\ref{sec:local}--\ref{sec:fluxwindow} distinguish the separate
+for the equilibrium results. Sections~\ref{sec:local}--\ref{sec:periodic} distinguish the separate
 computer-assisted stability proofs, Lean lemmas and open questions.}
 
 \page{Balanced growth and the closed threshold}
@@ -5353,6 +5353,111 @@ deviations must tend to zero. Comparing a nonzero peak to one
 of these extrema then contradicts the ordering imposed by the
 two instantaneous association reactions.
 
+\page{Entrainment under periodic changes in binding}
+\label{sec:periodic}
+What if encounter rates vary repeatedly while growth and the
+other kinetic rates remain fixed? The two binding reactions
+couple different chemical forms of both proteins. Modulating
+just these reactions suffices to test a property of the full
+eight-species dynamics. This is a model perturbation. An
+osmotic stimulus can also change autophosphorylation \cite{Wang}.
+
+\begin{theorem}[Global convergence and entrainment]\label{thm:entrainment}
+Fix arbitrary positive rates and totals. Assume $m>0$, or
+$m=0$ and $I>Y$. Write $x_*$ for the unforced positive
+equilibrium. Replace the association constants by
+\[
+ b(\tau)=b(1+\xi(\tau)),\qquad
+ k(\tau)=k(1+\eta(\tau)),\qquad
+ \delta=\max(\|\xi\|_\infty,\|\eta\|_\infty)
+\]
+with smooth $T$-periodic functions and $T>0$.
+The unforced model converges globally if and only if there
+are $\delta_0,C>0$ such that every such modulation with
+$\delta<\delta_0$ has a unique positive $T$-periodic
+response $x_T$, attracting all admissible starts, and
+\[
+                 \sup_\tau |x_T(\tau)-x_*|\le C\delta .
+\]
+The constants may depend on the fixed parameters but are
+independent of $T$. At positive growth all nonnegative starts
+are admissible. At zero growth use the conserved totals and
+exclude the stationary mixture $P_0$.
+
+If unforced convergence fails, there are nonzero modulations tending
+to zero in every fixed $C^r$ norm, supported in one unit
+interval per period with integer periods tending to infinity,
+giving at least two positive periodic responses. One stays
+within $C\delta$ of $x_*$. On the other, the temporal variance
+of each of the eight concentrations over one period is bounded
+below by a positive constant. This lower bound can be chosen
+uniformly on compact ranges of positive rates and totals and
+nonnegative growth.
+\end{theorem}
+
+\textbf{From attraction to a periodic response.}
+The \gc{153_periodic.md}{proof} uses local exponential stability
+to obtain a quadratic norm in which nearby trajectories contract
+under every sufficiently small modulation. The upper derivative of distance $d$ to $x_*$
+satisfies $D^+d\le-\lambda d+K\delta$ for some $\lambda>0$.
+The time-$T$ map contracts by $e^{-\lambda T}$ on a small fixed
+ball and its fixed point gives the response bound. Global convergence gives
+uniform entry into the local neighbourhood on compact sets.
+At positive growth the totals approach their prescribed values.
+At zero growth, below a sufficiently small positive level
+of $W$ we have $y\ge I-W>Y/(1+\eta(\tau))$. Thus $W$
+increases there and every admissible trajectory enters
+the region above that level, since a complete limiting
+orbit with $W$ constant below it would have $a=0$ and
+hence be $P_0$.
+These bounds permit the same entry argument under small
+forcing without restricting the period.
+
+\textbf{Closing a recurrent trajectory.}
+If convergence fails, take a flow-ergodic probability on a compact
+interior invariant set disjoint from equilibria. Choose a
+point $z_0$ generic for the continuous-time averages of all
+concentrations and their squares, with
+$\phi_n(z_0)\to z_0$ along a sequence of integer times,
+where $\phi$ is the unforced flow. Free OmpR-P varies on
+this set by Section~\ref{sec:anyspecies}. The derivative of
+the time-one endpoint with respect to the two input functions
+is onto the six-dimensional space of variations at fixed totals.
+Indeed an annihilating adjoint $(u,v,w,d,e,f)$ in
+coordinates $(a,z,t,h,c,r)$ satisfies $e=f$ and $d=u$
+by positivity of $pr,ay$. With $\mathcal D=m-d/d\tau$
+its equations give
+\[
+ \mathcal De=J(v-e),\quad \mathcal Df=0,\quad
+ \mathcal Du=A(v-u),\quad \mathcal Dd=Of .
+\]
+Hence $v=e=f$ and $u=v-Of/A$. Thus $\mathcal Du=0$,
+so $f=0$ and $u=0$. Finally
+$\mathcal Dv=B(u-v)+C(w-v)$ gives $w=0$.
+\Needspace{9\baselineskip}
+Thus six fixed pairs of smooth pulses supported inside $(0,1)$
+suffice. The implicit function theorem gives small amplitudes
+steering $\phi_n(z_0)$ to $\phi_1(z_0)$ in one unit of time.
+Following the original trajectory to $\phi_n(z_0)$ completes
+a periodic response. A seventh independent pulse pair with
+a freely chosen small nonzero amplitude ensures the forcing
+is nonzero. Only one unit of each long orbit segment changes,
+so its temporal variances approach those of the chosen measure.
+The \gc{35_gap.md}{uniform fluctuation bound} applies to
+every species, including free OmpR-P.
+
+\begin{corollary}[Entrainment across transfer kinetics]
+Under Theorem~\ref{thm:seven}, at every fixed parameter
+choice satisfying the growth or threshold condition above,
+sufficiently small periodic binding changes entrain the circuit.
+\end{corollary}
+
+The conclusion concerns response at a prescribed period. The
+least period can be smaller. The proof gives no uniform
+modulation tolerance across parameter choices, and makes no
+stability claim for the second periodic response in the event
+of failure.
+
 \subsection*{Conclusions}
 The amount of sensor that maximizes free OmpR-P is a dynamical
 prediction at every positive growth rate under
@@ -5373,6 +5478,7 @@ auxiliary systems and give no counterexample in the autonomous
 model. The global proofs are computer-assisted and have not been
 formalized in Lean.
 
+\clearpage
 \begin{thebibliography}{99}
 \bibitem{BWS} C. M. Barbieri, T. Wu and A. M. Stock.
 \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3646996/}{Comprehensive analysis
