@@ -15,7 +15,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 13f280e3695340ae719440c1118ec6870ad03bb0/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo e4f516241740911c6055636b1297a99ac52eb1f3/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -890,8 +890,25 @@ Moreover, for every $\gamma\ge0$, small periodic inputs can make
 $[(u+\gamma\dot u)(H-C)]$ negative. The
 \gc{32_port.md}{forced response calculation} uses frequency one for
 $\gamma=0$ and high frequency otherwise. These inputs need not obey
-the autonomous law. Neither test exhibits a sustained oscillation
-in the original circuit.
+the autonomous law.
+
+\textbf{Allowing memory.} Replace $u+\gamma\dot u$ by a linear filter
+$Mu$ with $\operatorname{Re}M,\operatorname{Im}M\ge0$ at positive
+frequencies. This includes sums of terms $s\tau/(1+s\tau)$ with
+positive weights and time constants. On closing the loop the mean
+$[(Mu)(H-C)]$ is nonpositive, since $H-C=-\dot u$.
+To prove the reverse inequality for all small forced oscillations
+would require $\operatorname{Re}(M\overline G)\ge0$.
+
+With amounts $(0.01,0.1,1,0.1,1000,10^{-4},10,10^4)$ and
+$(q,d,i,n)=(1,0.001,1000,0.1)$ the
+\gc{computations/verify_port.py}{second exact calculation} gives
+\[
+ \operatorname{Re}G(2\mathrm i)<-0.002,\qquad
+ \operatorname{Im}G(2\mathrm i)<-0.014 .
+\]
+Both signs persist on an interval, excluding every nonzero rational
+filter in this family. The autonomous convergence question remains open.
 \clearpage
 \begin{thebibliography}{9}
 \bibitem{BG} E. Batchelor and M. Goulian.
