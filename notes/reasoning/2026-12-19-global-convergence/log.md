@@ -661,3 +661,14 @@ solution. SymPy verified the area, polynomial and correlation
 identities. This proves low effective phosphorylation at all
 transfer speeds, abundances and growth rates. General convergence
 outside sufficient conditions remains open.
+
+## 97. A separation obstruction
+
+A period-map calculation with externally prescribed transfer complex
+disproves the first attempted extension of the positive free-pair
+correlation to all rates. The full response can have a negative real
+product at a single frequency, while the four-dimensional limit with
+dynamic output binding has a positive product at all frequencies.
+Exact SymPy verification passed. A further direction is to recover
+the positive sign in this limit at finite amplitude, or to use a
+multiplier that also exploits the missing transfer equation.

@@ -384,3 +384,8 @@ closes the remaining gap of 95. It applies for all transfer rates,
 association rates, totals and growth rates under the specified
 bounds on the other first-order rates. Run the [algebra check](computations/verify_uniform_phosphorylation.py)
 with SymPy and assertions enabled.
+
+[Driven correlation](97_driven_correlation.md) gives an obstruction
+to extending one sign in 94 before closing the circuit and a positive
+linear sign for fast nucleotide exchange. Run [the check](computations/verify_driven_correlation.py)
+with SymPy and assertions enabled.
