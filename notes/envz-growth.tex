@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo d38a469ab8f68eb1bd676b78415374f05555c752/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 514444937d1044007d3f1cbdbf7202ba6dbe7e54/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -3776,13 +3776,13 @@ possibilities are covered by one explicit bound.
 
 \begin{theorem}[Very slow delivery at every growth rate]\label{thm:verylow}
 Normalize time by $F=1$. At $A=B=C=D=N=O=1$, the condition
-$0<J\le1/300$ suffices for global convergence for every
+$0<J\le1/50$ suffices for global convergence for every
 $m\ge0$ and all $U,b,k,E,I>0$, with the closed convention
 of Section~\ref{sec:boundary}. More generally, there exists
 an $\epsilon>0$ such that the same conclusion holds if
 \[
  \max_{q\in\{A,B,C,D,N,O\}}|q-1|\le\epsilon,\qquad
- 0<J\le1/300+\epsilon .
+ 0<J\le1/50+\epsilon .
 \]
 \end{theorem}
 
@@ -3795,7 +3795,7 @@ of the transfer rate in cells.
 
 \textbf{The supply of free sensor.}
 At the equal rates, take $0<m\le1/8$ and scale concentrations
-to $k=1$. The \gc{148_supply.md}{proof} bounds the actual
+to $k=1$. The proof bounds the actual
 peak $M=\max y$ on any compact interior invariant set.
 Theorem~\ref{thm:slowarea} handles $E\le6/7$. For larger
 totals the key is to control the relative variation of
@@ -3805,40 +3805,63 @@ $P=p+c$ and $w=r+c$. Differentiating the transfer balance gives
  q'=\frac{J}{j}(brP'+bpw')-(U+J+m+br+bp+q)q .
 \]
 Since $P',w'\ge-j$ and $q\ge-(U+J+m)$, a negative minimum
-gives $q\ge-J$. Comparing the cumulative sensor pools
-$a+h,a+h+z,a+h+z+t$ after division by $j$, and bounding
-the maxima of $h/j$ and
-$(y+5h/8-1+3z/20+t/8)/j$, gives
+gives $q\ge-J$. The \gc{148_supply.md}{earlier argument}
+used a uniform bound on $q$ for $J\le1/300$
+(\gc{computations/verify_peak.py}{integer check}).
+The \gc{149_envelope.md}{sharper estimate} retains the
+unknown peak $M$. Moderate peaks limit how much sensor
+can be sequestered in $h$. Larger peaks demand a larger
+binding flux for a given amount of ADP-bound sensor.
+
+Suppose $y(0)=M\ge2$. Comparing the cumulative sensor pools
+after division by $j$ and bounding the maxima of $h/j$ and
+$(y+5h/8-1+3z/20+t/8)/j$ gives $H=\max(h/j)\le14.2$.
+For an upper bound $V\ge M$, put
 \[
- h/j\le13,\qquad t/j<6,\qquad m(y+h)/j<3 .
+ n=1.98,\quad r_0=1-(1+V/n)/50,\quad
+ D_0=(n-1/n)r_0-1 .
 \]
-At a positive maximum of $q$ these bounds yield $q\le16J$.
-Hence $j(-\tau)\ge j(0)e^{-16J\tau}$ for $\tau\ge0$.
+When $D_0>0$, replacing $y$ by $V$ and $m+q$ by $-1/50$
+in the cumulative comparison of Theorem~\ref{thm:slowarea}
+gives the equilibrium $(1,r_0,r_0/n,V/n)/D_0$ in coordinates
+$(a,z,t,h)/j$. Thus we may take $H_V=\min(14.2,V/(nD_0))$
+as an upper bound on $H$, retaining $14.2$ otherwise.
+Applying the equation for $q$ at its maximum gives
+\[
+       m+q\le(H_V+0.17)/50+5m/3 .
+\]
 
 \textbf{Looking backward from a peak.}
-Suppose $y(0)=M\ge2$. Set $(d,\rho)=(1/16,1)$ for
-$m\le1/120$ and $(d,\rho)=(1/5,2/3)$ otherwise.
-Then $d\ge m+16J$ and the peak balance gives
-$Ma(0)-h(0)\le Jc(0)\le\rho j(0)$.
 Write $X=(a,z,t,h)^\top$ and
-$X'=(S(y)-m\,\mathrm{Id})X+e_zj$.
-The proof constructs a column $\xi$ with
+$X'=(S(y)-m\,\mathrm{Id})X+e_z j$. For $2\le M\le80$ the
+\gc{computations/verify_peak_envelope.py}{integer checker}
+constructs piecewise linear columns $\xi$ on $[0,16]$ for
+37 ranges of $M$. In each range take $V$ at the upper
+endpoint and round $(H_V+0.17)/50$ up to a multiple $d$
+of $1/800$. The checks give
 \[
  \begin{gathered}
- \xi(0)\le(M,0,0,-1)^\top,\qquad
+ \xi(0)\le(M,0,0,-1)^\top,\quad
  \xi'\le(S(l)^\top-d\,\mathrm{Id})\xi\quad(0\le l\le M),\\
- \xi_z\ge0,\qquad \xi(T)\ge0,\qquad
- \int_0^T\xi_z(\tau)\,d\tau>\rho .
+ \xi_z\ge0,\quad \xi(16)\ge0,\quad
+ N_0=\int_0^{16}\xi_z(\tau)\,d\tau>1,\quad
+ \int_0^{16}\tau\xi_z(\tau)\,d\tau\le8N_0 .
  \end{gathered}
 \]
-The derivative of $e^{(d-m)\tau}\xi(\tau)^\top X(-\tau)$
-is at most $-\xi_z(\tau)j(0)$. Integrating contradicts the
-peak balance. Downward jumps in $\xi$ preserve the inequality
-since $X$ is nonnegative. For $2\le M\le32$ an
-\gc{computations/verify_peak.py}{integer check} verifies
-piecewise linear columns on 16 ranges of $M$. For $M\ge32$
-a short initial interval of length $3/(M+1)$ gives a
-nonnegative column, after which a constant matrix suffices.
+Differentiate $e^{(d-m)\tau}\xi(\tau)^\top X(-\tau)$.
+The supply bound and Jensen's inequality give
+\[
+ \frac{Ma(0)-h(0)}{j(0)}
+ \ge\int_0^{16} e^{-5m\tau/3}\xi_z(\tau)\,d\tau
+ \ge N_0 e^{-40m/3}>\frac1{1+50m}
+ \ge\frac{Jc(0)}{j(0)} .
+\]
+Here $\log(1+50m)\ge40m/3$ by concavity on $[0,1/8]$.
+This contradicts $y'(0)=0$. For $M\ge80$ the proof
+instead uses $d=0.288+5m/3$. After time $3/(M+1)$,
+$e^{d\tau}\xi$ can jump down to $(0.65,0.65,0,0.65)^\top$
+and continue under a constant matrix. Integrating this tail
+gives the same contradiction.
 
 \textbf{From the peak to convergence.}
 Restoring units, $ky<2$ gives strict area decay by
@@ -3859,7 +3882,7 @@ Combining this theorem with Theorem~\ref{thm:quarter}, the
 closed result and the $1/8$ dilution test, a failure at those
 rates would require
 \[
- 1/300<J<1/4,\qquad 0<m<1/8,\qquad
+ 1/50<J<1/4,\qquad 0<m<1/8,\qquad
  g<1/4,\qquad U<(1-4J)(1/4-g).
 \]
 Even there the equilibrium output test and the area criterion
