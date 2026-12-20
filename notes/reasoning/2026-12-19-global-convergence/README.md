@@ -629,3 +629,11 @@ with Python 3.10 or later and assertions enabled.
 [Periodic threshold theorem](154_periodic_threshold.md) covers small periodic binding changes near the closed threshold for arbitrary rates.
 
 [Dynamic square-root law](155_dynamic_square_root.md) gives the periodic crossover and the frequency dependence of mean output loss.
+
+[Periodic numerical illustration](computations/periodic_example.py) uses NumPy and SciPy.
+At unit baseline rates and totals with growth 0.0001, let the association
+rate of free OmpR-P be 1 plus a cosine of amplitude 0.05. For periods
+2000, 500 and 100 model time units the full equations give mean free
+deficits of approximately 3.123%, 2.844% and 2.766%. The leading law
+gives 3.214%, 2.914% and 2.832%. These are numerical illustrations
+without certified integration error bounds.
