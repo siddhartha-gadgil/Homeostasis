@@ -645,3 +645,5 @@ without certified integration error bounds.
 [Effective phosphate supply](158_phosphate_supply.md) gives a growth bound independent of both protein complexes and both totals.
 
 [Three-mode filter](159_three_modes.md) removes ADP release from the phosphate supply test under an exchange comparison.
+
+[Output covariance](160_output_covariance.md) extends the large-free-sensor theorem using the relative occupancy of ADP-bound sensor.

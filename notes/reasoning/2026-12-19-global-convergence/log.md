@@ -1135,3 +1135,7 @@ A signed maximum in the output reaction and two nucleotide filters eliminate bot
 ### 159. Three relaxation modes
 
 A symmetric resolvent gives two positive convolution operators and a growth bound independent of ADP release.
+
+### 160. Nonlinear output correlation
+
+An exact logarithmic identity gives the opposite sign to the transfer estimate under an occupancy test at every growth rate.
