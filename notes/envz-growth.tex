@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 26da6df84e066ef00efd291ed92ea4ebd738aeda/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo ba5f7a38f7ceb9c5c6db51ee3881372bf330b7c7/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -3325,6 +3325,62 @@ kernel vector by the face argument. Choosing
 its sign gives $\Delta c>0$ and $\Delta p,\Delta r<0$ by the
 balances, contradicting
 $br\Delta p+bp_*\Delta r=(U+J+m)\Delta c$.
+
+\Needspace{16\baselineskip}
+\subsection*{Fast catalytic transfer}
+Once the transfer complex forms, increasing $J$ shortens
+its residence time $1/(U+J+m)$ and increases the probability
+$J/(U+J+m)$ of delivering phosphate. Encounters can still be
+rare. The following test compares $J$ with the common rate
+of seven other steps while allowing the encounter rate
+$g=br_*$ to vary independently.
+
+\begin{theorem}[Fast transfer at a common reference rate]\label{thm:fastdelivery}
+Set $A=B=C=D=F=N=O=1$. At a positive equilibrium either
+of the following conditions suffices for global convergence
+with the closed convention of Section~\ref{sec:boundary}.
+\[
+ \begin{array}{ll}
+ J\ge1,& U\ge(g-1)(J-1),\\
+ J\ge2,& g\ge1,\quad U\le g .
+ \end{array}
+\]
+On the prescribed totals at $m>0$ some norm of the error
+decays at least as fast as $\exp[-(m-2(ky_*-1)_+)\tau]$.
+\end{theorem}
+
+In particular, $bI\le1$ gives $g\le1$, so the first test
+alone covers all $J\ge1$ in that case. At $J=2$ the tests
+overlap and cover all $U,b,k,E,I>0$ and all growth rates.
+For $J>2$ they still cover every $U$ when
+$g\le(J-1)/(J-2)$, since then $(g-1)(J-1)\le g$.
+For every $J\ge2$, $U\le1$ also suffices regardless of
+capture speed. This last regime permits transfer to be much
+faster than phosphate removal even as closed transfer success
+approaches one. The seven equal rates remain a benchmark.
+
+The \gc{140_rapid_delivery.md}{proof} finds the rapid transfer norm using
+$(W,a,h,a-t,z+2(a+h),W-r)$. In the first test, for $g>1$
+change $c$ to $c/g$ keeping $w=c+r$ fixed. This replaces
+$(g,J,U)$ by $(1,gJ,U-(g-1)(J-1))$ with a nonnegative
+last entry. The binding replacement for the regulator becomes
+a convex combination of that replacement and setting $c$ to
+zero. In the second test start at $g=1$, $J=2$ and $U=0,1$.
+Two additional maps allow increases of $g$ alone or of
+$g$ and $U$ together. Increasing $J$ further uses the map
+transferring the deviation in $c$ to $z$ at fixed $r$.
+The \gc{computations/verify_rapid_delivery.py}{exact checks}
+cover \gc{computations/slow_capture.json}{227},
+\gc{computations/moderate_capture.json}{226} and
+\gc{computations/rapid_delivery.json}{241} opposite pairs of
+generators for $0\le g\le1/2$, $1/2\le g\le1$ and the
+second test respectively.
+
+The balances give $L=ky_*\le1+m/(2+2m+m^2)$. For $L>1$
+cap the coefficient at one in the drift and absorb the excess
+using the additional nonexpanding generator
+$(e_h-e_a)e_a^\top-2\,\mathrm{Id}$. This gives the decay rate
+in the theorem.
 
 \page{Slow autophosphorylation of EnvZ}
 \label{sec:autophos}
