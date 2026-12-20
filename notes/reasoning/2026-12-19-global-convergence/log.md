@@ -1025,3 +1025,9 @@ uniform over both totals and all remaining binding parameters.
 Adding two axes and permitting prices to rise or fall with the output
 deficit makes endpoint decompositions interpolate over the full range.
 The singular limit argument of 137 covers small growth under perturbation.
+
+### 139. Eight equal rates without the growth cutoff
+
+A shorter ATP-bound axis prevents delay in the transfer complex
+from forcing a negative free sensor error on the supporting face.
+Two fixed balls now cover all output coefficients and capture rates.

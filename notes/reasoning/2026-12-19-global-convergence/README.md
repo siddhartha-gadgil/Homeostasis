@@ -575,3 +575,7 @@ with python-flint and assertions enabled alongside capture137.json.
 [All growth rates near unequal kinetics](138_affine_costs.md) uses prices
 affine in the fixed equilibrium coefficient. Run the [checker](computations/verify_capture_affine.py)
 with python-flint and assertions enabled alongside capture137.json and capture_affine.json.
+
+[Eight nearly equal rates at every growth rate](139_equal_growth.md)
+removes the growth condition of 111. Run the [checker](computations/verify_equal_growth.py)
+with python-flint and assertions enabled and both equal_growth JSON files.
