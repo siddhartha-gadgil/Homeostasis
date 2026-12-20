@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo de7d98220034b2a6e400fea71907a2c95a22f695/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo d38a469ab8f68eb1bd676b78415374f05555c752/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -134,7 +134,9 @@ binding or release. The assay alone cannot place cells in this regime.
 have very different chances of delivering phosphate
 (Section~\ref{sec:turnover}). With fast nucleotide exchange,
 both complexes can dissociate slowly when $k_8\ge k_{11}$
-(Theorem~\ref{thm:transferexit}).
+(Theorem~\ref{thm:transferexit}). At the other extreme,
+Theorem~\ref{thm:verylow} covers very slow delivery at every
+growth rate near seven equal rates.
 
 \textbf{A prediction for a titration.} The square-root law gives
 the eventual response near threshold for sufficiently small positive
@@ -3713,8 +3715,8 @@ sensor plus the release of sensor by catalytic transfer. It
 allows larger protein totals when growth and delivery are
 both slow. All three tests work at any positive growth when
 $J\le1/20$.
-In particular no measurement of a large phosphorylated
-fraction is required, and no condition is placed on $b$ or $U$.
+For a bound independent of $b,U$ replace the minimum
+by $\min(E,I)$.
 
 \textbf{Bounding the peak.}
 Put $M=\max ky$ on such a set. The
@@ -3764,6 +3766,105 @@ nonnegative average growth. Pairing that direction with the
 flow would contradict strict area decay since the speed stays
 bounded above and away from zero. At zero growth use
 Theorem~\ref{thm:anytransfer} directly.
+
+\Needspace{15\baselineskip}
+\subsection*{Very slow delivery without an abundance restriction}
+At zero growth a small $J$ can mean either a long wait
+for release, when $U$ is also small, or many unsuccessful
+binding events, when $U$ is large compared with $J$. Both
+possibilities are covered by one explicit bound.
+
+\begin{theorem}[Very slow delivery at every growth rate]\label{thm:verylow}
+Normalize time by $F=1$. At $A=B=C=D=N=O=1$, the condition
+$0<J\le1/300$ suffices for global convergence for every
+$m\ge0$ and all $U,b,k,E,I>0$, with the closed convention
+of Section~\ref{sec:boundary}. More generally, there exists
+an $\epsilon>0$ such that the same conclusion holds if
+\[
+ \max_{q\in\{A,B,C,D,N,O\}}|q-1|\le\epsilon,\qquad
+ 0<J\le1/300+\epsilon .
+\]
+\end{theorem}
+
+No comparison of dilution with delivery is required. In
+particular, the probability $J/(J+U+m)$ of delivery per
+complex may be small even if most complexes would deliver
+phosphate without growth. The bound is sufficient. It gives
+neither a lower limit on phosphorylated output nor an estimate
+of the transfer rate in cells.
+
+\textbf{The supply of free sensor.}
+At the equal rates, take $0<m\le1/8$ and scale concentrations
+to $k=1$. The \gc{148_supply.md}{proof} bounds the actual
+peak $M=\max y$ on any compact interior invariant set.
+Theorem~\ref{thm:slowarea} handles $E\le6/7$. For larger
+totals the key is to control the relative variation of
+$j=Jc+mE$, which itself can be large. Put $q=j'/j$,
+$P=p+c$ and $w=r+c$. Differentiating the transfer balance gives
+\[
+ q'=\frac{J}{j}(brP'+bpw')-(U+J+m+br+bp+q)q .
+\]
+Since $P',w'\ge-j$ and $q\ge-(U+J+m)$, a negative minimum
+gives $q\ge-J$. Comparing the cumulative sensor pools
+$a+h,a+h+z,a+h+z+t$ after division by $j$, and bounding
+the maxima of $h/j$ and
+$(y+5h/8-1+3z/20+t/8)/j$, gives
+\[
+ h/j\le13,\qquad t/j<6,\qquad m(y+h)/j<3 .
+\]
+At a positive maximum of $q$ these bounds yield $q\le16J$.
+Hence $j(-\tau)\ge j(0)e^{-16J\tau}$ for $\tau\ge0$.
+
+\textbf{Looking backward from a peak.}
+Suppose $y(0)=M\ge2$. Set $(d,\rho)=(1/16,1)$ for
+$m\le1/120$ and $(d,\rho)=(1/5,2/3)$ otherwise.
+Then $d\ge m+16J$ and the peak balance gives
+$Ma(0)-h(0)\le Jc(0)\le\rho j(0)$.
+Write $X=(a,z,t,h)^\top$ and
+$X'=(S(y)-m\,\mathrm{Id})X+e_zj$.
+The proof constructs a column $\xi$ with
+\[
+ \begin{gathered}
+ \xi(0)\le(M,0,0,-1)^\top,\qquad
+ \xi'\le(S(l)^\top-d\,\mathrm{Id})\xi\quad(0\le l\le M),\\
+ \xi_z\ge0,\qquad \xi(T)\ge0,\qquad
+ \int_0^T\xi_z(\tau)\,d\tau>\rho .
+ \end{gathered}
+\]
+The derivative of $e^{(d-m)\tau}\xi(\tau)^\top X(-\tau)$
+is at most $-\xi_z(\tau)j(0)$. Integrating contradicts the
+peak balance. Downward jumps in $\xi$ preserve the inequality
+since $X$ is nonnegative. For $2\le M\le32$ an
+\gc{computations/verify_peak.py}{integer check} verifies
+piecewise linear columns on 16 ranges of $M$. For $M\ge32$
+a short initial interval of length $3/(M+1)$ gives a
+nonnegative column, after which a constant matrix suffices.
+
+\textbf{From the peak to convergence.}
+Restoring units, $ky<2$ gives strict area decay by
+Theorem~\ref{thm:slowarea}. Above $m=1/8$ use the earlier
+dilution test. To pass to nearby rates, take a convergent
+subsequence of hypothetical failures as for
+Theorem~\ref{thm:quarter}. Theorem~\ref{thm:anytransfer}
+excludes vanishing growth. At limiting growth in $(0,1/8]$
+the compact invariant supports from the basin boundary
+argument have an interior invariant limit along a subsequence.
+The strict peak bound puts all sufficiently late supports
+within $ky\le2$. The negative area estimate persists under
+small matrix perturbations, a contradiction. Above $1/8$
+the strict dilution estimate persists instead.
+
+\textbf{What remains at the seven equal rates.}
+Combining this theorem with Theorem~\ref{thm:quarter}, the
+closed result and the $1/8$ dilution test, a failure at those
+rates would require
+\[
+ 1/300<J<1/4,\qquad 0<m<1/8,\qquad
+ g<1/4,\qquad U<(1-4J)(1/4-g).
+\]
+Even there the equilibrium output test and the area criterion
+exclude further cases. These necessary conditions give no
+example of nonconvergence.
 
 \page{Slow autophosphorylation of EnvZ}
 \label{sec:autophos}
