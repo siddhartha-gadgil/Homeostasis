@@ -736,3 +736,12 @@ a probability convolution and the variation of the return flux.
 This closes the long-time gap left by 77. Exact polynomial tests
 join the cube argument to the shorter static tests. All three
 checkers passed.
+
+## 105. Dissociation independent of growth in the six equal rate family
+
+A sharpened long-return estimate reaches 24. For shorter returns the
+cubic dissipation test works even with complex poles by retaining an
+extra real exponential stage. Real poles can be parameterized directly
+and the fast pole cancelled before the kernel test. Residue bounds
+treat the unbounded complex pair. The exact certificate passed in
+all regions. This does not remove the six equal rate assumption.

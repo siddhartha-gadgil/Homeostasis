@@ -423,3 +423,8 @@ proves convergence for large sensor excess, at zero growth or
 with output dissociation at least half the common rate. Run the
 [exact checks](computations/verify_return_motion.py) with SymPy
 and assertions enabled, along with the checks of 73 and 76.
+
+[All growth and dissociation rates at large sensor excess](105_all_returns.md)
+removes the growth restriction of 104 for the six equal rate family.
+Run the [certificate](computations/verify_all_returns.py) with
+SymPy, python-flint and assertions enabled.
