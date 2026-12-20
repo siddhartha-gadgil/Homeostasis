@@ -987,3 +987,10 @@ deviation supplies the missing decay on the lower lifts and the
 pure c direction. The negative z contribution pays for the upper
 lift. Both sensor excess and a closed class near threshold supply
 examples with fixed phosphate supply.
+
+### 133. Free regulator capture
+
+Fixing the other transfer coefficient permits deeper lower lifts.
+A correction on ATP-bound EnvZ absorbs phosphate production.
+Together with 132 this removes the regulator abundance constraint
+for sufficiently large bE.

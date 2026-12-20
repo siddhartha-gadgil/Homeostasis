@@ -553,3 +553,6 @@ schedule is external to the chemistry.
 [Retaining the chemical coefficient](132_chemical_coefficient.md)
 allows arbitrarily slow dissociation with all other rates and
 totals fixed. It includes two tests using totals directly.
+
+[Free regulator capture](133_regulator_capture.md) covers an OmpR excess
+and gives a joint test independent of the regulator total.
