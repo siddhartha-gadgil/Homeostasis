@@ -15,7 +15,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo dcfa7ddc5c274447d598ffa9bee9592a7541a156/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo d830c064c38fca867ff382160c55adec06683830/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -55,9 +55,9 @@ by $\OO(m)$. At total $Y$ the deficit is of order $\sqrt m$. The coefficient
 depends on sensor abundance and on which reaction causes the loss.
 In particular, observing a square root alone cannot identify dilution.
 
-\textbf{Long-time response.} For rates near equality, every positive pair of
-protein totals and every positive dilution rate give convergence from
-every nonnegative start. At arbitrary rates, convergence of any one
+\textbf{Long-time response.} If the nine first-order rates are sufficiently close,
+every nonnegative start converges for all positive protein totals, dilution
+and independently chosen association rates (Sections 19--21). At arbitrary rates, convergence of any one
 species forces convergence of all eight (Sections 9 and 16--18).
 
 \textbf{Interpretation.} The optimum concerns free output at fixed regulator
@@ -74,7 +74,7 @@ kinetic constants remain approximately fixed.
 
 \smallskip
 {\small\color{ink}\textbf{Evidence.} Teal theorem names link to the Lean source
-for the equilibrium results. Sections 7--18 distinguish the separate
+for the equilibrium results. Sections 7--21 distinguish the separate
 computer-assisted stability proofs, Lean lemmas and open questions.}
 
 \page{Balanced growth and the closed threshold}
@@ -500,7 +500,7 @@ By rescaling time and concentration one can centre the result at any
 common first-order rate and any common association rate. Thus the
 optimal sensor abundance in Section 3 maximizes the eventual free output
 even when the initial concentrations are far from equilibrium.
-The proof gives no numerical tolerance for rate variation.
+Section 19 gives an explicit tolerance by a different method.
 
 \textbf{Unit rates.} The dilution bound in Section 16 handles $m\ge1$.
 For $0\le m\le1$ work on an interior omega set as in Section 8.
@@ -1068,6 +1068,171 @@ can produce growth. Also, for some rates,
 with separate minima at equilibrium gives a local Lyapunov function
 with an isolated minimum. Neither example exhibits autonomous
 nonconvergence. Global convergence for unrestricted rates remains open.
+\clearpage
+\page{Independent association rates}
+Does the convergence result require the two complexes to form at similar
+rates? The next theorem allows either association constant to be arbitrarily
+large or small while the other stays fixed. This matters when comparing
+sensor abundances, since even a fixed bimolecular rate gives very different
+effective rates as the free protein pools change.
+
+Use $k_1$ as the unit of inverse time. To distinguish the regulator total
+$I$ from the transfer dissociation rate, write
+\[
+ (1,B,C,D,F,b,U,J,k,N,O)=(k_1,\ldots,k_{11})/k_1
+\]
+and scale $m$ similarly. Set $\theta=D/(D+F)$, $\alpha=C(1-\theta)/B$,
+$\beta=O/(N+O)$ and $L_0=\alpha/\beta$. Then $Y=L_0/k$.
+
+\textbf{Theorem.} For arbitrary $b,k,E,I>0$ and $m\ge0$, the conclusions
+of Section 9 hold under either of the following hypotheses.
+\begin{enumerate}
+\item Each of $B,C,D,F,U,J,N,O$ differs from one by at most $10^{-4}$.
+\item $C=B$, $F=D$, $N=O$ and
+\[
+ \tfrac12\le B\le1,\quad 1\le D\le6,\quad
+ 1\le O\le\min(D,3/2),\quad U\ge D,\quad 0<J\le B .
+\]
+\end{enumerate}
+On the prescribed class at positive dilution there is a norm in which
+distance to equilibrium decreases at least as fast as $e^{-mt}$.
+The first tolerance is sufficient. The second family illustrates how
+far individual rates can move, including arbitrarily fast release of
+the transfer complex back to its reactants. There is also an
+\gc{59_open_polytope.md}{open neighbourhood} of
+$(B,C,D,F,U,J,N,O)=(3/4,3/4,2,2,3,1/2,5/4,5/4)$
+with the same conclusion.
+
+\textbf{An equilibrium bound.} Put $L=ky_*$. At a positive closed
+equilibrium $L=L_0$. For growth, use
+\[
+ Bz_*=(1+m)a_*+mh_*,\quad
+ \frac{FCz_*}{D+F+m}\ge(1+m/J)(O+m)h_*,\quad
+ L=(N+O+m)h_*/a_* .
+\]
+Eliminating $z_*$ shows $L\le L_0$ if the following is nonnegative,
+\[
+ B(D+F+m)(1+m/J)(O+m)-CFm
+ -B(D+F)O(1+m)(N+O+m)/(N+O).
+\]
+The constant vanishes. The other coefficients are positive in the
+\gc{60_box.md}{first box}. In the second family divide by $B$ and
+replace $J$ by one to obtain the lower bound
+$m((1+m)(D+O+m)-D)$.
+
+\textbf{Outside these families.} For fixed rates and both totals diverging,
+a sequence of failures with $M/E\to0$ in Section 17 requires a positive
+limiting dilution satisfying
+$mCFJ=B(D+F+m)(J+m)(O+m)$.
+The \gc{48_fourth_row.md}{fourth frequency test} and
+\gc{46_fluctuations.md}{fluctuation bounds} leave at most two such
+dilutions, none if $CF\le B(D+F)$. The Lean lemma
+\gc{lean/FourthRow.lean\#L7}{fourthRowSign} verifies the sign estimate.
+
+\page{A norm that controls both binding reactions}
+Use deviations $x=(a,z,t,h,c,r)^\top$, with $p=-a-z-t-h-c$ and
+$y=-h-c-r$. Superscript $\mathrm{abs}$ denotes actual concentration.
+Expanding the two products about equilibrium gives $x'=(T-m\mathrm{Id})x$,
+\[
+\begin{aligned}
+ T&=M_L+b r^{\mathrm{abs}}P+b p_* Q+k a^{\mathrm{abs}} H,\\
+ Px&=(e_c-e_r)p,\quad Qx=(e_c-e_r)r,\quad Hx=(e_h-e_a)y,\\
+ M_Lx&=\big(Bz-(1+L)a+(N+O)h,\ a+Dt+Jc-(B+C)z,\\
+ &\hspace{44mm} Cz-(D+F)t,\ La-(N+O)h,\ -(U+J)c,\ Oh+Uc\big)^\top .
+\end{aligned}
+\]
+Here $e_j$ is a coordinate vector. A symmetric polytope containing zero
+in its interior defines a norm. If each generator $G$ admits a positive
+step $s$ taking this ball into itself under $\mathrm{Id}+sG$, then
+every nonnegative combination does too, by convexity and a sufficiently
+small step. The norm therefore has upper derivative at most $-m\|x\|$.
+
+\textbf{How to check the ball.} The
+\gc{58_polytope.md}{second family} uses 32 columns and their negatives.
+The \gc{computations/verify_polytope.py}{1,152 rational checks}
+cover four elementary generators (including excess dissociation $U-D$)
+and 32 endpoint matrices. For the first family define
+\[
+ W=(1+\alpha,1,\theta,1+\alpha+\beta,1,1),\qquad
+ WM_Lx=\beta(L-L_0)a .
+\]
+Start with \gc{computations/ball.txt}{62 columns} in units of $1/1600$.
+Rescale columns of absolute unit-rate mass 60 to keep $|Wv|=60$.
+Include both signs and close under the six maps generated by
+$\mathrm{Id}+P,\mathrm{Id}+Q,\mathrm{Id}+H$.
+The \gc{computations/verify_box.py}{exact check} tests Euler steps of
+size $1/10$ at both endpoints of $L$. On the preserved face, conic
+membership suffices since applying $W$ normalizes the weights.
+Elsewhere a strict margin absorbs the change of scale.
+
+\textbf{Zero growth.} Above threshold take a positive maximum of the
+norm on an interior omega set. Every supporting facet there has zero
+derivative along the complete orbit. A small Euler step for the frozen
+$T$ thus preserves the minimal face, by relative interiority. Averaging
+its iterates gives a nonzero kernel vector on that face. But
+$WTx=\beta k a^{\mathrm{abs}}y$ forces $y=0$. Then $h,z,t,c$ are
+positive multiples of $a$, so $p,r$ have opposite sign to $c$ unless
+all vanish, contradicting $b r^{\mathrm{abs}}p+b p_*r=(U+J)c$.
+Section 8 handles the boundary and the reduction to prescribed totals.
+
+\proofs{\gc{lean/Polytope.lean\#L6}{polytopeMargin},
+\gc{lean/Polytope.lean\#L19}{frozenDrift} and
+\gc{lean/Polytope.lean\#L30}{frozenKernel} check algebraic steps.
+The polytope checks use rational arithmetic outside Lean.}
+
+\page{What changes when binding is fast?}
+\textbf{A dilution trade-off.} Return to the original $k_j$. For any
+reference frequency $\omega>0$ put
+$d=\sum_{j\in\{1,3,4,5,7,8,10,11\}}|k_j/\omega-1|$.
+Each row guarantees convergence from every nonnegative start for all
+positive totals and association constants.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Maximum $d$ & Maximum $k_2/\omega$ & Minimum $m/\omega$\\
+\midrule
+$0.04$ & 2 & $0.50$\\
+$0.10$ & 3 & $0.60$\\
+$0.10$ & 10 & $0.75$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \gc{53_all_abundances.md}{proof} replaces each free pair by the
+positive pair with its current difference and equilibrium product.
+It retains the two errors as dynamical variables. A quadratic energy
+plus an integral of the projected concentration decreases strictly by
+\gc{computations/verify_lag_forms.py}{528 rational quadratic tests}.
+A \gc{52_lag.md}{related estimate} covers additional
+\gc{51_lift.md}{rate ranges} when
+$\min(k_6,k_9)\min(E,I)$ is sufficiently large.
+
+\textbf{Fast exchange at fixed binding ratios.} A different limit speeds
+up association and dissociation together. For $q=c,h$ respectively let
+$(u,v)=(p+c,r+c),(a+h,y+h)$ and set
+\[
+ (K_c,K_h)=(k_7+k_8+m,k_{10}+k_{11}+m),\qquad
+ (\gamma_c,\gamma_h)=(k_6/K_c,k_9/K_h).
+\]
+Then $K_q^{-1}\dot q=\gamma_q(u-q)(v-q)-q$. At fixed $\gamma_q$
+setting either or both inverse speeds to zero selects the unique root
+in $[0,\min(u,v)]$. These pool coordinates retain the protein bound
+in complexes even when it accounts for most of the total.
+
+All three \gc{55_nullclines.md}{reduced systems} have locally exponentially
+stable positive equilibria on the prescribed class, by an
+\gc{computations/verify_qss.py}{exact polynomial test}.
+Moreover, \gc{57_fast_exchange.md}{global convergence at a reduced
+parameter point persists nearby}, including sufficiently fast finite
+exchange with no ordering of the two speeds. The proof bounds deviations
+from the algebraic roots on complete trajectories. A sequence of failures
+would limit to an invariant set in the reduced system. Near the threshold
+the remaining slow direction is scalar, which excludes recurrent motion
+even where exponential attraction degenerates. This gives an unconditional
+neighbourhood of the closed threshold uniform on compact parameter ranges
+including zero inverse speeds. Away from that neighbourhood the transfer
+result requires global convergence of the reduced model. Global convergence
+for unrestricted rates remains open.
+
 \clearpage
 \begin{thebibliography}{9}
 \bibitem{BG} E. Batchelor and M. Goulian.
