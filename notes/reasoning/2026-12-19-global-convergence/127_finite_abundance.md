@@ -165,7 +165,8 @@ C substitution. In the second region first subtract
 and put $N\gets N+F+O$. For $C>F$ either use the D substitution
 or test endpoints $A=0,6F$. All ten expansions have nonnegative
 coefficients and retain the strictly positive monomial
-$B^2F^2NO$ in the new variables. Thus (1) forces a constant
+$B^2 q^4$ in the first region or $B^2 q^3 O$ in the second,
+where $q=\min(C,F)$ is the unchanged smaller variable. Thus (1) forces a constant
 along almost every path. The stable filters and total then
 force j,z,t,$P_1$,h constant, and boundedness and the output
 balance force y constant.

@@ -25,7 +25,9 @@ def test(rules,p=pp):
     dic[a]=dic.get(a,0)+h*c
   p=t.Poly.from_dict(dic,*p.gens)
  assert all(c>0 for c in p.coeffs()),rules
- assert p.coeff_monomial(B**2*F**2*N*O)>0,rules
+ smaller = F if (C,C+F) in rules else C
+ factor = smaller if (O,O+F) in rules else O
+ assert p.coeff_monomial(B**2*smaller**3*factor)>0,rules
  print(rules,len(p.terms()),flush=True)
 
 assert pp.degree(A)==1 and pp.degree(x)==5
