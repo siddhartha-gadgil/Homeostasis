@@ -104,50 +104,52 @@ a prediction for experiments after relaxation only if the dynamics
 reach that state. Whenever it exists, the positive equilibrium attracts all sufficiently
 small perturbations at every choice of rates. For the closed model
 this statement fixes the protein totals. Global convergence from
-arbitrary initial mixtures remains open in general.
+arbitrary initial mixtures remains open in general, although convergence
+of any one species forces all eight to settle (Section~\ref{sec:anyspecies}).
 
-\subsection*{What the convergence results tell us}
-\textbf{Experimental relevance.} Near the threshold, the square-root
-law predicts the eventual response from every initial mixture at
-sufficiently small positive growth. Measuring all phosphorylated
-OmpR preserves the exponent but reduces the leading deficit
-(Corollary~\ref{cor:measured}). The observed excess of OmpR in
-MC4100 \cite{CI} motivates the regulator reserve test in
-Section~\ref{sec:transfer}. Near six equal rates, sufficiently
-large OmpR excess guarantees convergence even with arbitrarily
-slow transfer (Theorem~\ref{thm:regulatorexcess}). The measured
-ratio alone cannot establish either test.
+\subsection*{Which convergence results matter for biology?}
+\textbf{Closest to measured abundances.} OmpR excess in MC4100
+\cite{CI} motivates the slow-growth tests in
+Sections~\ref{sec:slow} and~\ref{sec:unequal}. The allocation criteria distinguish
+rapid capture of EnvZ-P from a finite waiting time that leaves
+free EnvZ-P in the circuit. Both require information about how
+EnvZ is distributed among its molecular forms. With the rate bounds in
+Theorem~\ref{thm:regulatorexcess}, sufficiently large OmpR excess ensures convergence at every growth rate.
+The measured ratio alone cannot establish any of these tests.
 
-\textbf{Conditional mechanisms.} Low effective phosphorylation
-$\epsilon=k_3k_5/(k_4+k_5)$ suffices at every growth rate and
-abundance under the other rate bounds of Theorem~\ref{thm:uniformslow}.
-Fast nucleotide exchange with rapid dissociation of either complex
-offers another route (Section~\ref{sec:rapidgrowth}). These results
-identify distinct ways a circuit can settle even as binding kinetics
-vary. Neither guarantees that the resulting output is close to $Y$.
+\textbf{A mechanism suggested by osmosensing.} Osmolytes affect
+autophosphorylation of the cytoplasmic domain of EnvZ \cite{Wang}.
+If effective phosphate supply $k_3k_5/(k_4+k_5)$ is sufficiently
+weak under the bounds of Theorem~\ref{thm:uniformslow}, the
+model settles at every growth rate, even with long waits for
+binding or release. The assay alone cannot place cells in this regime.
 
-\textbf{Mathematical benchmarks.} Near equal first-order rates,
-all abundances and association rates are allowed
-(Section~\ref{sec:independent}). At arbitrary rates,
-$4m\ge k_8+k_{11}$ suffices (Section~\ref{sec:area}).
-These are sufficient tests without a physiological calibration.
-Outside the proved regimes, convergence of any species still forces
-all eight to settle (Section~\ref{sec:anyspecies}). At zero growth
-the boundary convention of Section~\ref{sec:boundary} applies.
+\textbf{Kinetic delays.} Two complexes with the same lifetime can
+have very different chances of delivering phosphate
+(Section~\ref{sec:turnover}). Rapid nucleotide exchange and rapid
+dissociation of either complex offer another route to convergence
+under the conditions of Section~\ref{sec:rapidgrowth}.
+
+\textbf{A prediction for a titration.} The square-root law gives
+the eventual response near threshold for sufficiently small positive
+growth, from every initial mixture. Counting bound OmpR-P changes its
+coefficient (Corollary~\ref{cor:measured}). This limit predicts
+nearly complete phosphorylation, well above the fractions measured
+after sucrose or procaine treatment \cite{BWS}.
+
+\textbf{Mathematical benchmarks.} Nearly equal first-order rates,
+rapid dilution and EnvZ excess give further tests
+(Sections~\ref{sec:independent}, \ref{sec:area} and~\ref{sec:delays}).
+They probe sensitivity to uncertain kinetics and to reversing the
+measured abundance imbalance. At zero growth the boundary convention
+of Section~\ref{sec:boundary} applies.
 
 \subsection*{Interpreting an abundance experiment}
-
-The optimum concerns free output at fixed regulator
-supply. Fitness, protein production costs and the mapping from OmpR-P to
-porin expression would require additional models. No claim is made that
-living cells operate near this threshold.
-
-A useful comparison would vary EnvZ abundance while holding total OmpR
-and osmotic conditions fixed, and distinguish free OmpR-P from regulator
-in enzyme complexes. Comparing the two readouts could separate a change in
-sequestration from a change in free output. To interpret a growth-rate
-series, one would also need to check whether protein totals and effective
-kinetic constants remain approximately fixed.
+Varying EnvZ at fixed OmpR and osmotic conditions while measuring
+both free and total OmpR-P could distinguish sequestration from
+a change in phosphorylation. A growth series would also need to
+check protein totals and effective rates. The optimum concerns
+free output. Fitness and porin expression require additional models.
 
 \smallskip
 {\small\color{ink}\textbf{Evidence.} Teal theorem names link to the Lean source
@@ -1899,7 +1901,12 @@ arbitrarily fast. Here a finite capture rate leaves free EnvZ-P
 in the limiting sensor pool. In particular $p/c=(k_7+k_8)/\xi$
 can exceed one. This test requires a larger ADP-bound share,
 at least $6/7$ of the sensor outside $h$. As before there is
-no separate restriction on OmpR-P binding or release.
+no separate restriction on OmpR-P binding or release. The distinction
+matters when inferring kinetics from abundance. At fixed $k_6$,
+increasing $I$ indefinitely makes $k_6I$ large. Finite capture
+instead describes abundant regulator with proportionally slower
+association. The same measured $I/E$ is compatible with both
+fast and slow capture.
 
 For $q\le1/6$ the \gc{114_finite_reservoir.md}{proof} uses
 a four-state Markov chain on the recycling forms $z,t,p,c$.
@@ -2011,7 +2018,11 @@ last test allows any compact positive range of $k_{10}$.
 \label{sec:delays}
 One step can dominate the delay in phosphate transfer, or two waiting times can
 contribute comparably. We distinguish these possibilities using both the mean
-and the rates governing the distribution of delays.
+and the rates governing the distribution of delays. The mean
+return time includes repeated binding attempts. A long mean
+can reflect slow encounters even when each complex is short-lived.
+The convergence tests below rule out sustained oscillation under
+their hypotheses without bounding how long a transient can last.
 
 \Needspace{6\baselineskip}
 \begin{theorem}[Two comparable waiting times]
@@ -2775,6 +2786,8 @@ Formation can be arbitrarily slow or fast. At zero growth compare
 $(U,J)=(n^2,n)$ and $(n,n^2)$. Both have the same short residence
 time, yet the successful fractions are $1/(n+1)$ and $n/(n+1)$.
 The same bound on effective phosphorylation works in both cases.
+Consequently a measured residence time alone cannot identify the
+fraction of encounters that replenish OmpR-P.
 
 \textbf{Why the sum suffices.} The
 \gc{91_transfer_mixing.md}{proof} first controls the integral of
