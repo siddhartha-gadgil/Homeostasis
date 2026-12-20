@@ -1089,3 +1089,9 @@ The logarithmic derivative of supply lies between −J and 16J.
 A backward sensor estimate contradicts a peak at twice the closed
 set point for J at most 1/300, removing the abundance restrictions
 in the area proof in this range.
+
+### 149. Peak-dependent control
+
+Bound the logarithmic rise of supply as a function of peak output.
+A first moment in the backward estimate handles all positive growth
+rates and raises the unrestricted cutoff to 1/50.

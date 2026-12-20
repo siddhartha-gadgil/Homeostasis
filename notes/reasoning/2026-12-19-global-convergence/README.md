@@ -609,3 +609,6 @@ with python-flint and block_area.json.
 
 [Slow delivery without abundance restrictions](148_supply.md) uses the [peak checker](computations/verify_peak.py)
 with Python 3.10 or later and assertions enabled.
+
+[Peak-dependent improvement](149_envelope.md) uses the [envelope checker](computations/verify_peak_envelope.py)
+with Python 3.10 or later and assertions enabled.
