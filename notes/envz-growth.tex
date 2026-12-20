@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo b2ec7be0f0cd7ca95810fcb2163b0b36ddf11f6c/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 0e30b83210a17074efdbf56b7e1abdc788b243a2/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -2528,6 +2528,44 @@ boundary. The closed result forces the limiting invariant sets
 to shrink to the positive equilibrium. Dividing deviations by
 their maximum size would then give a bounded solution of the
 limiting linearization with norm one at time zero, a contradiction.
+
+\Needspace{12\baselineskip}
+\subsection*{Explicit bounds from dilution and OmpR binding}
+At positive growth or above the closed threshold write $p_*$
+for free EnvZ-P at the positive equilibrium. Then $bp_*$
+is the association rate per free OmpR molecule there. The sum
+$U+bp_*$ measures how quickly reversible binding alone redistributes
+unphosphorylated OmpR between its free and bound forms at fixed EnvZ-P.
+
+\begin{theorem}[Dilution or rapid reversible binding]
+Set $A=B=C=D=F=N=O=1$ and take $0<J\le1$.
+For arbitrary $b,k,U,E,I>0$ global convergence holds if
+\[
+ m\ge\tfrac18\qquad\text{or}\qquad U+bp_*+\tfrac12m\ge1 .
+\]
+\end{theorem}
+
+For $J=1$ the first bound lowers the sufficient dilution rate
+in Section~\ref{sec:area} from $1/2$ to $1/8$. The second works
+even at zero growth if $U+bp_*\ge1$. It can be evaluated using
+the equilibrium reduction, with $p_*$ recalculated at the chosen
+growth rate. These bounds use the common first-order rate as the
+unit of inverse time.
+
+The \gc{112_growth_binding.md}{proof} now expands
+$\Delta(bpr)=br\Delta p+bp_*\Delta r$. Since $0\le ky_*\le1$,
+the \gc{computations/verify_growth_binding.py}{rational checks}
+need only the endpoints of the intervals for $J$ and $ky_*$.
+The first norm uses \gc{computations/binding_growth.json}{216
+opposite pairs} and absorbs growth loss $1/8$. The second uses
+\gc{computations/binding_mix.json}{30 opposite pairs} and combines
+three estimates with weights summing to one and bounded respectively
+by $m/2,U,bp_*$. Each norm is nonexpanding under its own test. Even at equality
+a positive maximum on an interior omega set would force a nonzero
+kernel vector by the face argument. Choosing
+its sign gives $\Delta c>0$ and $\Delta p,\Delta r<0$ by the
+balances, contradicting
+$br\Delta p+bp_*\Delta r=(U+J+m)\Delta c$.
 
 \page{Slow autophosphorylation of EnvZ}
 \label{sec:autophos}
