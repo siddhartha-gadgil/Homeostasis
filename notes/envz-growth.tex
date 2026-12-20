@@ -15,7 +15,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 6861e8197055ec146e52e33785b44c08e2bddc08/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 19dcabc91bc17a1642c1a0cf17b2d3493f1e5db6/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -62,7 +62,7 @@ $4m\ge k_8+k_{11}$ suffices (Section~\ref{sec:area}). Convergence also holds whe
 protein pool is sufficiently small, however abundant the other is
 (Section~\ref{sec:scarce}). Sufficiently slow phosphotransfer or low effective
 phosphorylation suffices at all abundances. Rapid transfer suffices
-with an OmpR reserve (Sections~\ref{sec:transfer} and~\ref{sec:effective}). In general, convergence of any species
+with an OmpR reserve (Sections~\ref{sec:transfer} and~\ref{sec:turnover}). In general, convergence of any species
 forces all eight to settle.
 
 \textbf{Interpretation.} The optimum concerns free output at fixed regulator
@@ -79,7 +79,7 @@ kinetic constants remain approximately fixed.
 
 \smallskip
 {\small\color{ink}\textbf{Evidence.} Teal theorem names link to the Lean source
-for the equilibrium results. Sections 7--\ref{sec:effective} distinguish the separate
+for the equilibrium results. Sections 7--\ref{sec:turnover} distinguish the separate
 computer-assisted stability proofs, Lean lemmas and open questions.}
 
 \page{Balanced growth and the closed threshold}
@@ -1798,6 +1798,60 @@ the upper bound on normalized growth at a possible record becomes
 \]
 The positive lower bound on the reciprocal is where the restriction
 on $\theta_0$ matters.
+
+\page{Formation and turnover of the transfer complex}
+\label{sec:turnover}
+Phosphorylated EnvZ and unphosphorylated OmpR form the transfer
+complex at flux $bpr$. There are two chemical routes out. The
+complex can dissociate at rate $U$ or release phosphorylated OmpR
+at rate $J$. With turnover rate $\mu_c=U+J$, the concentration balance and
+exit statistics are
+\[
+ \dot c=bpr-(\mu_c+m)c,\qquad
+ \text{mean residence time}=\frac1{\mu_c+m},\qquad
+ \text{transfer probability}=\frac{J}{\mu_c+m}.
+\]
+The latter two expressions treat dilution as an additional exit.
+
+\textbf{Stronger theorem.} In Section~\ref{sec:effective} replace
+the compact ranges for $U,J$ by a single lower bound
+$\mu_c\ge\mu_0>0$. In full, fix compact positive ranges for
+$A,B,N,O$ and constants $\lambda_0,\mu_0,H>0$. There exists
+$\delta>0$ such that
+\[
+ D+F\ge\lambda_0,\qquad U+J\ge\mu_0,\qquad
+ \frac C{D+F}\le H,\qquad \frac{CF}{D+F}<\delta
+\]
+imply global convergence for all $b,k,E,I>0$ and $m\ge0$.
+
+Thus formation can be arbitrarily slow or fast, and residence
+can be arbitrarily short. The probability of successful transfer
+can approach either zero or one. Increasing turnover alone
+does not determine the fraction of binding events that yield OmpR-P.
+At zero growth, taking $U=n^2$, $J=n$ makes both exit rates
+diverge and reduces the successful fraction to $1/(n+1)$.
+Interchanging $U$ and $J$ preserves residence time and increases
+the fraction to $n/(n+1)$. The same bound on effective
+phosphorylation guarantees convergence in both cases.
+
+\textbf{Why the sum suffices.} The
+\gc{91_transfer_mixing.md}{proof} first controls the integral of
+$Jc$ on the active sensor scale, allowing arbitrarily short response
+times. The two transfer coordinates of the comparison equation can
+be followed backwards as a two-state Markov chain until exit.
+Without exits, the distributions from the two initial states approach
+each other at rate $U+J$. This explains why control of either
+individual rate can be lost.
+
+If $ka$ stays bounded below, either exits are frequent enough to
+contract areas or the two-state chain mixes before exit. In both
+cases each row of the comparison map has a fixed positive weight on
+a common column together with the absorbing zero state. Choosing
+twice from this pair gives zero determinant. In the remaining case,
+$ka\to0$ on fixed past intervals, a record requires survival in
+the pair with probability tending to one. The two-state mixing
+estimate then restores the negative derivative bound of
+Section~\ref{sec:effective}.
 
 These are analytical results with auxiliary algebra checks in Python.
 The new convergence proofs have not been formalized in Lean. Global
