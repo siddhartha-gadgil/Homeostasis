@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 0adec688a9ede7d2290d5bd6a5072e3c5f2a9803/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 7226695d198f8a900663ac1cee52b8bebe524cfe/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -2381,11 +2381,94 @@ Over a sufficiently long fixed interval the contraction dominates
 the bounded cost of recovering the fast variations. Iteration
 contradicts the basin boundary obstruction.
 
-
 Consequently, after reducing the neighbourhood once more, the last
 minimum in the preceding corollary also has a finite upper bound
 since $I/E\ge\eta$. This bounds the slower of the two transfer
-rates and allows the other to be arbitrarily fast.
+rates. The next result bounds both.
+
+\Needspace{14\baselineskip}
+\subsection*{One fast step in the transfer complex suffices}
+The complex $c$ can disappear quickly by dissociating and returning
+EnvZ-P and OmpR unchanged. Fast dissociation can therefore make
+successful transfer rare. The next result covers this case as
+well as fast catalytic release and fast association.
+
+\begin{theorem}[One fast transfer step]\label{thm:fastcomplex}
+Fix a compact positive range for $N/F$. There are $\delta>0$
+and $K<\infty$ such that
+\[
+ \max_{q\in\{A,B,C,D,O\}}|q/F-1|\le\delta,\qquad
+ \max\{J/F,U/F,bE/F\}\ge K
+\]
+imply global convergence for every $I,k>0$ and $m\ge0$.
+\end{theorem}
+
+Here $bE$ bounds the encounter rate per free OmpR molecule from
+above. The test covers a large association constant even when
+little EnvZ is phosphorylated. It gives no lower bound on the
+supply of OmpR-P and no estimate of the time to reach equilibrium.
+
+\textbf{Proof sketch.} The \gc{110_fast_complex.md}{argument}
+assumes failures with the six rates approaching equality and
+$\max\{J,U,b\}\to\infty$ in units $E=F=1$. It keeps $P$ as a fifth
+slow variable alongside $d,X,t,h$. For bounded $J$ the loss coefficient in the $\delta c$
+equation diverges uniformly. The delicate case is large $b$ when
+both free reactants nearly vanish. At a minimum of $p+r$,
+\[
+ 2bpr=t+Oh+mI+2Uc-m(p+r).
+\]
+As $p+r\to0$, the limiting balances and sensor total prevent $t$ and $h$ from both
+tending to zero on these limiting trajectories. Thus $b(p+r)$
+diverges even at this minimum. The fast variation $\delta c$
+tracks a convex combination of $\delta P,\delta W$ and zero.
+For diverging $J$, one uses $\delta P-J\delta c/(U+J)$ to
+account for release of the initial complex. Theorem~\ref{thm:rapidarea}
+allows the remaining effective association rate to be bounded.
+
+In either case the reduced fifth row, writing $V$ for its variation,
+is
+\[
+ (\partial_t+m)V=\delta t-gV-v(V-\delta d)
+\]
+with bounded nonnegative $g,v$. In the five-dimensional system
+the binding and release terms act by replacing one coordinate
+at a time. The \gc{computations/verify_fast_complex.py}{exact
+check} uses \gc{computations/fast_complex.json}{646 pairs of
+opposite vectors} to define a norm on tangent areas. These
+replacements preserve its unit ball, while the evolution without
+replacements contracts it by half over some interval of length
+$L$. In the expansion by successive replacements, the term with
+none has weight at least $e^{-ML}$ if the total replacement rate
+is bounded by $M$. Thus every such interval contracts areas by a
+factor at most $1-e^{-ML}/2$. As before this contradicts the
+basin boundary obstruction.
+
+\begin{corollary}[A bounded region for possible failures]
+For a sufficiently small common neighbourhood, there exist
+$0<\eta<H<\infty$ such that failure of convergence requires
+\[
+ \frac IE,\ \frac{kE}F,\ \frac{bE}F,\ \frac JF\in[\eta,H],
+ \qquad 0<\frac UF\le H,\qquad 0\le\frac mF\le H .
+\]
+\end{corollary}
+Indeed $bEJ/(U+J)\le bE$ gives the missing lower bound from
+the earlier corollary. Theorem~\ref{thm:fastcomplex} supplies
+the upper bounds for transfer and the
+\gc{40_diameter.md}{dilution test} bounds $m/F$.
+The remaining region still includes arbitrarily slow dissociation
+and arbitrarily weak growth.
+
+\textbf{Why the chemical constraints matter.}
+At $F=J=1$, $U=1/100$, $m=0$ and the six rates equal,
+\gc{109_release_reset.md}{independently prescribed periodic
+binding derivatives} can make tangent areas grow. A brief pulse
+followed by a long wait gives a limiting area multiplier
+$1-\frac{J}{U+J}(\frac{14}{9}+\frac{2}{3(U+J)})<-1$.
+The actual derivatives $bp,br,ka,ky$ share a trajectory.
+For instance $p'\ge-(br+m)p$ limits how fast $bp$ can fall.
+The imposed schedule therefore shows a limitation of a common
+area estimate for independent coefficients. It provides no
+counterexample to convergence of the chemical system.
 
 \page{Slow autophosphorylation of EnvZ}
 \label{sec:autophos}
