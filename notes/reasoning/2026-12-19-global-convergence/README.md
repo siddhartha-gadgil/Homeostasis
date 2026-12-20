@@ -527,3 +527,7 @@ uses SymPy.
 [Abundant regulator with rapid exchange](126_abundant_phase.md)
 allows every growth rate and independent transfer rates. The
 [frequency check](computations/verify_abundant_phase.py) uses SymPy.
+
+[Regulator excess with finite exchange](127_finite_abundance.md)
+uses two rate tests at arbitrary dilution and transfer speeds.
+The [checker](computations/verify_finite_abundance.py) uses SymPy.

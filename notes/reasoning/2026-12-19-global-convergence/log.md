@@ -934,3 +934,11 @@ all 108 additional growth terms in the frequency test have positive
 coefficients. An exact sextic sign check gives the bound 78 on
 the adjusted phosphorylation rate. The linear version rules out
 collapse and makes the limiting equilibrium locally attracting.
+
+### 127. Finite nucleotide exchange at high OmpR abundance
+
+The return filter includes both nucleotide states and both transfer
+stages. Ten coefficient expansions certify the sign for two rate
+regions. At divergent output binding the limiting graph can lose
+smoothness. A whole-line frequency estimate between near returns
+to equilibrium excludes even an excursion asymptotic to zero.
