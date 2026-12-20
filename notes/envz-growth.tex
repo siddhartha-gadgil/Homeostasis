@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 3018df1772e28ff802a799c0e3240085cb13ce74/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 398c001942111bae32078a4fc16ce3a588bb0b9c/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -1864,6 +1864,63 @@ means after procaine and sucrose treatment respectively
 \cite{BWS}. The calculation establishes compatibility with the
 two fractions. It does not identify which rates the treatments
 changed or place the experiments at the assumed growth rate.
+
+\Needspace{15\baselineskip}
+\subsection*{Slow and rapid capture with rare dissociation}
+The rate $g=br_*$ measures how quickly phosphorylated EnvZ
+binds free OmpR. Slow capture can limit phosphate delivery
+even when almost every complex that forms delivers phosphate.
+The next result covers both extremes of capture speed at the
+same first-order rates.
+
+\begin{theorem}[A family of capture tests]\label{thm:capturefamily}
+Keep the first-order hypotheses of Theorem~\ref{thm:freecapture}
+and assume $Fd\le J$, where
+\[
+ d=\frac C{D+F-K+C},\qquad f=\frac{CF}{D+F-J}.
+\] At a positive
+equilibrium suppose that some $q\in[1-J/O,2]$ satisfies
+\[
+ \begin{gathered}
+ U+(q-1)(g/q-J)\ge f, \\
+ (q-\delta)U+(q-1-\delta)(g-qJ)\ge0,\qquad
+ \delta=\frac{qF}{D+F-J}.
+ \end{gathered}
+\]
+Then the global convergence and exponential norm conclusions
+of Theorem~\ref{thm:rateorder} hold. In particular, $U\ge f$
+suffices at all abundances, association constants and growth
+rates. Take $q=1$ for $g\le J$, $q=g/J$ for $J\le g\le2J$
+and $q=2$ above $2J$.
+\end{theorem}
+
+The \gc{135_nucleotide_weights.md}{proof} uses the interval
+$-qX+\delta t\le c\le w$ on the five base directions of
+Theorem~\ref{thm:freecapture}. At its lower endpoint the
+$z$ and $t$ directions give the two inequalities respectively.
+For the other directions the norm assigns different weights
+to free and ATP-bound EnvZ. For a unit sensor pool
+$a+z+t=1$ with phosphate acquisition followed by immediate
+return to $z$, these weights satisfy
+\[
+ (\tau z+s t)'=A\tau-Ft,\qquad
+ \tau=\frac{CF}{AC+(D+F)(A+B)},\quad s=\frac{A+B+C}{C}\tau .
+\]
+This identity offsets the varying phosphate flux in the
+derivative of the norm.
+
+The gain $g+J-g/q-Jq$ in the first inequality is maximal at $\sqrt{g/J}$ if this
+lies in the interval and at the nearer endpoint otherwise.
+In the preceding example $J=1/2$ and $f=2/11$. For
+$q=1/2$ and $g\le1/4$ the test becomes $U+1/4-g\ge2/11$. Thus
+$bI\le3/44$ guarantees convergence for every $U>0$ and
+$m\ge0$ since $r_*\le I$. On the rapid side the optimal
+choice at $g=(\sqrt{1/2}+\sqrt{2/11})^2$ gives a gain of
+$2/11$. This $q=1+2/\sqrt{11}$ also satisfies $q-1>\delta$,
+so both inequalities persist for every larger $g$. For small $U$
+there is a gap between these sufficient ranges. At $g=J$
+the largest gain is zero. Failure of the test there gives
+no evidence of oscillations.
 
 \page{What changes when binding is fast?}
 \label{sec:qss}
