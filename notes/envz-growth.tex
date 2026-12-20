@@ -22,7 +22,7 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 3b308239c6195da789a3929b083c3b17e608ee4e/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 8244b00c5c6feec49292a86f7686f647381b004a/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -5886,6 +5886,96 @@ $\|H\|_\infty=4W_0$, but
 $4f+3o<(28F+12O)W_0\le4mW_0$, a contradiction.
 Thus $T=H=M=0$, and the balances force every deviation to
 vanish.
+
+\Needspace{15\baselineskip}
+\subsection*{A dilution bound independent of phosphate removal}
+An ATP-bound sensor can lose ATP or be diluted before it
+acquires phosphate. This competition limits the supply of
+EnvZ-P even if OmpR-P removal is fast. It gives a criterion
+that requires no bound on the rates of formation or breakdown
+of either protein complex.
+
+\begin{theorem}[Dilution and effective phosphate supply]\label{thm:supplydilution}
+For arbitrary positive rates and totals put
+\[
+ \theta=\frac{C}{C+D+F+m},\qquad q=\frac{FC}{D+F+m}.
+\]
+Every nonnegative start converges to the unique positive
+equilibrium if
+\[
+                 m\ge4F\theta+2q(1+A/B).
+\]
+In particular it suffices that $m\ge(6+2A/B)CF/(D+F)$.
+\end{theorem}
+
+Here $q$ is the rate of ATP binding to free sensor times
+the probability of phosphorylation before ATP release or
+dilution. In the example of Theorem~\ref{thm:phosphatedilution},
+the explicit bound gives $640/81$ in place of $10$.
+The first test already works at $m=6$, since
+$320/167+320/87<6$. Both new bounds remain unchanged as
+$O$ increases. Conversely, increasing only $C$ to $800$
+makes both exceed $10$ at $m=10$, while the previous theorem
+still applies. Rapid ATP release can make the sufficient growth rate
+small. At $A=B=C=F=1$, $D=999$ the explicit bound gives
+$m\ge0.008$ whatever the remaining six rates.
+
+\textbf{Proof.} Retain $s,x,X,H,T$ from
+Theorem~\ref{thm:phosphatedilution}. Put $d=D+F$ and
+$P(s)=(s+A+B)(s+C+d)-BC$. Eliminating the free sensor
+deviation gives the \gc{158_phosphate_supply.md}{two filters}
+\[
+ x=\frac{B(s+d)}{P(s)}X+\frac{A(s+C+d)}{P(s)}H,\qquad
+ T=\frac{C(s+A)}{P(s)}X-\frac{CA}{P(s)}H .
+\]
+They act by convolution on bounded complete trajectories.
+Factor $P=(s+\lambda)(s+\Lambda)$, where
+$0<\lambda<\Lambda$ and $\Lambda>\max(A+B,C+d)$.
+For $j=d,A$ write
+\[
+ \frac{s+j}{P(s)}
+ =\frac1{s+\Lambda}\left(1+\frac{j-\lambda}{s+\lambda}\right).
+\]
+If $j\ge\lambda$ the kernel is nonnegative with mass
+$(m+j)/P(m)$. Otherwise its absolute integral is at most
+$2/(m+\Lambda)$. Both kernels on $H$ have constant sign.
+Using $P(m)=(m+A)(m+C+d)+B(m+d)$ gives
+\[
+ \|x\|\le\frac{2B}{m+A+B}\|X\|+\frac A{m+A}\|H\|,\qquad
+ \|T\|\le\theta(2\|X\|+\|H\|)
+\]
+in the supremum norm on the omega set.
+
+Put $(u_3,u_4,u_5,u_6)=(-\Delta p,X,X-\Delta y,X-\Delta(y+h))$.
+With $L=ky_*$ and $\ell=ka$,
+\[
+ \begin{aligned}
+ su_3&=-br_*u_3+bp(u_6-u_3)+U(u_4-u_3)-FT,\\
+ su_4&=J(u_3-u_4)-FT,\\
+ su_5&=\ell(u_4-u_5)-(N+L)H+Lx-FT,\\
+ su_6&=O(u_5-u_6)-FT .
+ \end{aligned}
+\]
+If all four vanish, so do all deviations by the filter bounds.
+Otherwise normalize the deviations by the largest absolute
+value of these four coordinates. Then $\|H\|\le2$ and
+$f=F\|T\|\le4F\theta<m$. Only $u_5$ can attain the
+maximum, since all mixing terms in the other rows point
+inward there. Choose the sign so $u_5=1$ at that point.
+Since $u_6\le(O+f)/(O+m)$, we have $H\ge(m-f)/(O+m)$.
+The third row now gives
+\[
+ m-f\le(O+m)\rho\|x\|,\qquad
+ \rho=\frac{L}{N+O+m+L}=\frac{h_*}{a_*+h_*}.
+\]
+But $Bz_*=(A+m)a_*+mh_*$ and $qz_*=Ft_*\ge(O+m)h_*$
+imply $(O+m)\rho\le(q/B)[A(1-\rho)+m]$. Substituting in
+the filter bound gives
+\[
+ m-f\le2q\left(\frac{A+m}{A+B+m}+\frac AB\right)
+       <2q(1+A/B),
+\]
+contradicting the hypothesis.
 
 \subsection*{Conclusions}
 Near the closed threshold, changing the rate at which a binding
