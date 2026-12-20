@@ -648,3 +648,16 @@ from the release rate enters the group omitting that row. This
 leaves only J/f in compact positive ranges at low f and arbitrary
 positive growth. The large output binding argument works for all
 bounded J/f. The proof is analytical.
+
+## 96. Low effective phosphorylation with no transfer restrictions
+
+Track tangent areas at a first record on the basin boundary.
+Strong damping of the transfer row gives a negative sign directly.
+Otherwise a limiting trajectory may retain a source even as dilution
+goes to zero. Opposing correlations force this trajectory to be
+constant, after treating a potentially unbounded regulator pool.
+The remaining frozen area system has no nonzero bounded past
+solution. SymPy verified the area, polynomial and correlation
+identities. This proves low effective phosphorylation at all
+transfer speeds, abundances and growth rates. General convergence
+outside sufficient conditions remains open.

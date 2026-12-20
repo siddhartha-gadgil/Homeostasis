@@ -378,3 +378,9 @@ SymPy and assertions enabled.
 uses a common area estimate when the effective phosphorylation
 rate and the ratio of catalytic transfer to this rate are small.
 There is no restriction on dissociation, association, totals or growth.
+
+[Uniform low effective phosphorylation](96_uniform_phosphorylation.md)
+closes the remaining gap of 95. It applies for all transfer rates,
+association rates, totals and growth rates under the specified
+bounds on the other first-order rates. Run the [algebra check](computations/verify_uniform_phosphorylation.py)
+with SymPy and assertions enabled.
