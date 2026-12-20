@@ -924,3 +924,13 @@ variables even when K diverges. Pairing cumulative with physical
 rows recovers every area without an upper bound on internal speeds.
 The regulator axis follows by uniform derivative-kernel estimates.
 The checks of the lift, correction and path identities passed.
+
+### 126. High OmpR excess at arbitrary growth
+
+A derivative multiplier survives synthesis because the derivative
+of the occupied sensor pool subtracts a probability average of
+the free pool even at positive growth. In the fast exchange limit,
+all 108 additional growth terms in the frequency test have positive
+coefficients. An exact sextic sign check gives the bound 78 on
+the adjusted phosphorylation rate. The linear version rules out
+collapse and makes the limiting equilibrium locally attracting.

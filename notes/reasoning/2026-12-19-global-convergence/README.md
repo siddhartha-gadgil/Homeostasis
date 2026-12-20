@@ -523,3 +523,7 @@ uses SymPy and python-flint with assertions enabled.
 fast dissociation and arbitrary transfer kinetics at small binding
 on either protein scale. The [checker](computations/verify_uniform_axes.py)
 uses SymPy.
+
+[Abundant regulator with rapid exchange](126_abundant_phase.md)
+allows every growth rate and independent transfer rates. The
+[frequency check](computations/verify_abundant_phase.py) uses SymPy.
