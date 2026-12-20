@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo f991bb80f5112e7f89aa17f5e97456ee40ef3272/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo e977dc46f8eaa2a3358112f6bd00a5280562f695/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -113,8 +113,10 @@ sufficiently small positive growth. Measuring all phosphorylated
 OmpR preserves the exponent but reduces the leading deficit
 (Corollary~\ref{cor:measured}). The observed excess of OmpR in
 MC4100 \cite{CI} motivates the regulator reserve test in
-Section~\ref{sec:transfer}. That test needs kinetic information
-in addition to the abundance ratio.
+Section~\ref{sec:transfer}. Near six equal rates, sufficiently
+large OmpR excess guarantees convergence even with arbitrarily
+slow transfer (Theorem~\ref{thm:regulatorexcess}). The measured
+ratio alone cannot establish either test.
 
 \textbf{Conditional mechanisms.} Low effective phosphorylation
 $\epsilon=k_3k_5/(k_4+k_5)$ suffices at every growth rate and
@@ -2078,7 +2080,7 @@ the result for sufficiently large finite $E/I$.
 
 \page{Slow and fast phosphotransfer}
 \label{sec:transfer}
-For this section and the next use the physical rates
+Here and in the next two sections use the physical rates
 \[
  (A,B,C,D,F,b,U,J,k,N,O)=(k_1,\ldots,k_{11})
 \]
@@ -2260,6 +2262,86 @@ a positive backward limit. Thus free output vanishes in the
 limit, and the earlier correlation argument excludes the
 remaining deviations. This limiting statement gives no claim
 of zero equilibrium output at finite positive binding rates.
+
+\page{When OmpR greatly outnumbers EnvZ}
+\label{sec:regulatorexcess}
+Both complexes together can hold at most $E$ regulator molecules
+per unit volume. When $I/E$ is large, they can therefore bind only
+a small fraction of all OmpR. Free OmpR-P could still deplete the
+unphosphorylated pool. Section~\ref{sec:transfer} addresses this
+possibility by imposing a reserve and requiring rapid transfer.
+Near six equal rates we can dispense with both tests.
+
+\begin{theorem}[Large regulator-to-sensor ratio]\label{thm:regulatorexcess}
+Fix a compact positive range for $N/F$. There are $\delta>0$ and
+$K<\infty$ such that
+\[
+ \max_{q\in\{A,B,C,D,O\}} |q/F-1|\le\delta,\qquad I/E\ge K
+\]
+imply global convergence for every $b,k,U,J>0$ and $m\ge0$.
+\end{theorem}
+
+This is the direction of the imbalance measured in exponentially
+growing MC4100 cells \cite{CI}. Within this rate family the
+conclusion persists when both protein concentrations change by
+the same factor, even though the binding rates per molecule can
+change. The proof supplies no numerical $K$, so the observed
+ratio of about $35$ cannot establish that the test applies.
+The six rates would also need independent estimates.
+
+\textbf{Limiting transfer dynamics.} The
+\gc{107_regulator_excess.md}{proof} takes $F=E=1$ by choice of
+units. In a sequence of putative failures with $I\to\infty$ and
+the six rates tending to equality, earlier tests bound $k$ above
+and away from zero. The shifted weight then bounds $y$ and hence
+$I-r=y+c+h$. Thus $r/I\to1$ despite unrestricted binding rates.
+Write $s=\partial_t+m$, $P=p+c$ and $j=Jc$. Exactly,
+\[
+ sP=t_{\rm ATP}-j,\qquad
+ \ell(1+\tau s)j=P+(r/I-1)p,\qquad
+ \ell=\frac{bI+U+J}{bIJ},\quad \tau=\frac{1}{bI+U+J},
+\]
+where $t_{\rm ATP}$ denotes ATP-bound EnvZ. The error $(r/I-1)p$
+vanishes even in deviations divided by the largest species deviation
+from equilibrium. The slow transfer and regulator reserve tests
+leave only $0<\ell<\infty$ and $0\le\tau\le\ell/4$ in the limit.
+
+Write $\Delta$ for these normalized deviations in the limit.
+Sensor conservation and the nucleotide balances give
+\[
+ \big[(s^2+5s+5)(1+sW)+(s+1)W\big]\Delta j=-\Delta h,
+ \qquad W=\ell(1+\tau s).
+\]
+Inverting this relation gives
+$5\int_{-T}^T|\Delta j|\le\int_{-T}^T|\Delta h|+\OO(1)$
+uniformly in $T$. For $\ell\le1$ the inverse kernel is
+nonnegative. For longer residence times the proof bounds its
+effect using absolute integrals. Multiplying the reduced output
+equation by the sign of the output deviation keeps the full
+instantaneous loss. The delayed response cannot compensate for
+that loss, by the
+\gc{computations/verify_regulator_excess.py}{checked kernel bounds}.
+This gives integrability on the whole time axis. Repeating the
+estimates there eliminates the endpoint errors and forces every
+deviation to vanish, contradicting normalization.
+
+\begin{corollary}[Restrictions on a possible failure]
+After decreasing $\delta$ if necessary, there are constants
+$0<\eta<H<\infty$ such that any failure of convergence in this
+rate neighbourhood requires
+\[
+ \eta\le I/E\le H,\qquad \eta\le kE/F\le H,\qquad
+ \min\left\{\frac JF,\frac{bEJ}{(U+J)F}\right\}\ge\eta .
+\]
+\end{corollary}
+The two abundance bounds follow from Theorem~\ref{thm:regulatorexcess}
+and Section~\ref{sec:delays}. The small pool and rapid binding
+results of Sections~\ref{sec:scarce} and~\ref{sec:outputbinding}
+bound $kE/F$ on both sides. Since $E+I\le(1+H)E$, the slow
+transfer test of Section~\ref{sec:scarce} gives the last bound
+after scaling time by $1/F$ and reducing $\eta$. Arbitrarily
+fast transfer still needs to be considered.
+
 
 \page{Slow autophosphorylation of EnvZ}
 \label{sec:autophos}
