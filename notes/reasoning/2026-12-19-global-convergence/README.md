@@ -1,6 +1,17 @@
 # Global convergence of the Fig. 2D EnvZ–OmpR system
 
-> Prove global convergence; stop if you find a counterexample or if some mathematical obstruction cannot be overcome and progress on it has halted after thinking at least 30 minutes.
+**Status on 20 December 2026.** The unrestricted theorem remains open.
+The [unit-rate proof](08_unit_all.md) covers enzyme total one, every
+positive regulator total and all nonnegative dilutions. The
+[uniform large-complex theorem](26_uniform_growth.md) covers a
+different regime of arbitrary exchange rates, with the compactness
+hypotheses stated there. See [the open step](27_open_step.md) for the
+driven examples and the [stronger exchange obstruction](28_exchange_obstruction.md).
+None of them disproves autonomous convergence.
+A [two-state entropy obstruction](29_entropy.md) uses both binding laws
+and excludes a family of Lyapunov functions for the autonomous equations.
+
+## Original investigation on 19 December 2026
 
 N-008 and N-009. PROBLEM_SOLVING / AUTONOMOUS / WITH_LEAN.
 
@@ -14,4 +25,89 @@ includes exact checks and the outstanding interior convergence problem.
 
 > Prove global convergence; stop if you find a counterexample or if some mathematical obstruction cannot be overcome and progress on it has halted after thinking at least 3 hours.
 
-Reopen the all-rate problem. Continue to use the same ODE and proof scope.
+The model and convergence statements are those of the
+[problem description](01_problem_formalization.md).
+
+### Results from the resumed proof
+
+The unit-rate result now covers **all positive regulator totals**, at
+enzyme total one. See [the theorem and proof](08_unit_all.md) and its
+[exact verifier](computations/verify_unit_all.py). The new part uses
+36 positive definite matrices and 1104 vertex checks. Together with
+the earlier proof it permits all nonnegative dilution rates.
+
+* [Logarithmic certificates](06_logarithm.md) prove global convergence at
+  both examples obstructing the earlier polynomial search, and in open
+  neighborhoods. See the [exact verifier](computations/verify_log.py).
+* [Slow transfer](14_transfer.md) covers a small catalytic rate or
+  small effective association rate, allowing all three transfer rates
+  to vary. [Slow free-output binding](13_slow_binding.md) gives a
+  separate regime. Both tests are uniform in dilution.
+* [Large enzyme totals](12_large_enzyme.md) give convergence uniformly
+  over dilution, even along sequences with bounded synthesis and
+  vanishing growth. The rates and regulator totals may vary in compact
+  subsets of their positive domains.
+* [Reaction coordinates](07_reaction_coordinates.md) give an explicit
+  sufficient condition and cover sufficiently slow nucleotide exchange
+  uniformly in dilution.
+* For fixed rates and enzyme total, four alternative tests give convergence
+  for all sufficiently high regulator totals and sufficiently small dilution.
+  The [projection test](09_projection.md) includes all sufficiently large
+  fixed enzyme totals. The [reciprocal test](10_reciprocal.md) covers
+  sufficiently small dissociation rate N independently of enzyme abundance.
+  The [positive filter test](11_kernel.md) uses the roots of a cubic and
+  includes examples with unrestricted N. The [derivative test](23_derivative.md)
+  includes every sufficiently large fixed N.
+
+* A [four-stage estimate](15_four_stage.md), a [tracking argument](16_tracking.md)
+  and a [periodic-orbit proof](17_periodic.md) give a [uniform slow-exchange
+  theorem](18_exchange.md) for unbounded equilibrium amounts of free
+  regulator and dephosphorylation complex in the closed system.
+* The [two-pool inequality](19_two_large_pools.md) and
+  [nonlinear filter proof](20_nonlinear_filter.md) then allow arbitrary
+  exchange rates for large dephosphorylation complex. The
+  [growth extension](21_growth_filter.md) covers positive dilution
+  with exchange relative to current bounded below. See each statement
+  for its exact equilibrium scaling.
+
+* [Fast binding](24_small_regulator.md) removes the lower bound on
+  free regulator, with the small-exchange and large-complex corner
+  proved in [the bounded regulator argument](25_bounded_free.md).
+  The [uniform growth theorem](26_uniform_growth.md) completes
+  the large-complex regime **without any bounds on exchange or
+  free regulator** and with every admissible dilution. Its compact
+  ranges are for the nine equilibrium quantities a,z,t,p,c,y,d,i,n
+  listed there. [Symbolic checks](computations/verify_growth_coordinates.py)
+  cover several identities in the proof.
+* The [frequency argument](22_frequency.md) gives a short independent
+  local stability proof at zero dilution and an explicit obstruction
+  to the direct nonlinear extension of one filter inequality.
+  See [the exact checker](computations/verify_frequency.py).
+
+These are mathematical proofs with external exact checks where indicated.
+The [Lean filter file](lean/Filters.lean) verifies the
+[reciprocal scalar inequality](lean/Filters.lean#L62) and the
+[four-stage chain bound](lean/Filters.lean#L136). The full convergence
+proofs have no Lean formalization. The [remaining obstruction](27_open_step.md)
+concerns the exclusion of
+compact invariant sets disjoint from equilibrium outside the proved regions.
+See [N-008](../../cases/N-008-envz-ompr.md) and
+[N-009](../../cases/N-009-dilution-bounds.md) for the model and dilution
+formalizations.
+
+### Reproducing the checks
+
+From the repository root use Python with SymPy installed and assertions
+enabled. The scripts check exact algebra and matrix certificates. They do
+not check the arguments about limiting trajectories or invariant measures.
+
+```bash
+folder=notes/reasoning/2026-12-19-global-convergence
+for script in "$folder"/computations/verify_*.py
+do
+    python3 "$script" || exit 1
+done
+lake env lean "$folder/lean/Boundary.lean"
+lake env lean "$folder/lean/Filters.lean"
+lake env lean scripts/check_axioms.lean
+```
