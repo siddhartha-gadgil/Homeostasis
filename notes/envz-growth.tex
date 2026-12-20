@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo a95bfb3698898f1d02124302c06415f1f9a4f4a5/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 7d5d99160fd254cebfabb87a22b6fc7c9123378a/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -143,8 +143,8 @@ after sucrose or procaine treatment \cite{BWS}.
 \textbf{Mathematical benchmarks.} Nearly equal first-order rates,
 rapid dilution and EnvZ excess give further tests
 (Sections~\ref{sec:independent}, \ref{sec:area} and~\ref{sec:delays}).
-They probe sensitivity to uncertain kinetics and to reversing the
-measured abundance imbalance. At zero growth the boundary convention
+Theorem~\ref{thm:rateorder} bounds relaxation across all abundances
+using only rate comparisons. At zero growth the boundary convention
 of Section~\ref{sec:boundary} applies.
 
 \subsection*{Interpreting an abundance experiment}
@@ -1497,6 +1497,82 @@ Section~\ref{sec:boundary} handles the boundary and the reduction to prescribed 
 \gc{lean/Polytope.lean\#L19}{frozenDrift} and
 \gc{lean/Polytope.lean\#L30}{frozenKernel} check algebraic steps.
 The polytope checks use rational arithmetic outside Lean.}
+
+\Needspace{14\baselineskip}
+\subsection*{An explicit test using only first-order rates}
+In an expression series, the two protein totals change and so
+do the rates of encounters between molecules. A criterion involving
+only first-order kinetics can apply across the entire series,
+including mixtures in which most of one protein is bound.
+For this test use physical rates
+$(A,B,C,D,F,b,U,J,k,N,O)=(k_1,\ldots,k_{11})$ in any common
+units and put $K=N+O$.
+
+\begin{theorem}[Convergence across all protein totals]\label{thm:rateorder}
+Suppose
+\[
+ \begin{gathered}
+ B\ge4K,\qquad D\ge5K/2,\qquad C\le K/2,\qquad F\le4O,\\
+ A\le B,\qquad U\ge\max(F,O),\qquad J\le\min(A,O,K/2).
+ \end{gathered}
+\]
+Then there is global convergence for every $E,I,b,k>0$ and
+every $m\ge0$, with the closed classification of
+Section~\ref{sec:boundary}. At positive dilution on the prescribed
+totals there is a polyhedral norm on the six deviations satisfying
+\[
+             \|x(\tau)\|\le e^{-m\tau}\|x(0)\|,\qquad \tau\ge0 .
+\]
+\end{theorem}
+
+For free EnvZ the ADP binding rate $B$ is at least eight times
+the ATP binding rate $C$. ATP dissociation is at least five times
+as fast as ATP binding. These are comparisons between effective
+rates in the model, which holds the nucleotide supply fixed.
+At the transfer complex $U\ge O\ge J$, so at most half of
+encounters deliver phosphate. At the removal complex the
+closed-system probability $O/K$ can range throughout $(0,1)$.
+For instance $N=O$ permits $J=O$ if $A\ge O$.
+The inequalities allow independent variation of all nine rates
+in their strict interior.
+
+If volume grows exponentially, one doubling takes $\log(2)/m$.
+The distance to equilibrium in this norm falls by at least
+half over each doubling. Individual species can have transients
+and the bound weakens as growth tends to zero. An initial
+mixture with different totals still converges but is outside
+the stated norm estimate.
+
+\textbf{A norm with eighteen pairs of generators.}
+The \gc{129_nine_rays.md}{proof} gives a more general rate
+test and verifies the following construction by hand. Set
+$w=c+r$, $\gamma=J/(B-4K/3)$, $\sigma=C\gamma/(D+F-K)$.
+In deviation coordinates $(a,z,t,h,w)$ start with
+\[
+ e_a,\quad e_z,\quad e_t,\quad
+ e_h-\gamma e_z-\sigma e_t,\quad e_w .
+\]
+Assign each vector its positive weight under
+$W=(1+\alpha,1,\theta,1+\alpha+\beta,1)$, using the ratios
+from Section~\ref{sec:independent}. Add the four corners of
+\[
+ h=-1,\quad w=1,\quad a+z+t=1,\quad a,z\ge0,\quad 0\le t\le1/4
+\]
+with unit weight. Give each of the nine vectors a sixth
+coordinate $c$ at each endpoint of $[-a-z-t-h,w]$. Divide by
+the assigned weights and take the convex hull of both signs.
+
+The two transfer updates set $c$ to one endpoint or the other.
+The output binding update sends $(a,h)$ to $(a+h+w,-w)$,
+fixing all four corners. These maps preserve the ball. For
+the remaining linear terms, $0<ky_*\le A\alpha/\beta$.
+The proof checks a small Euler step at both ends of this
+coefficient range. For instance, at the corner with $a=0$
+and $t=1/4$, the inward derivative of $a$ is $3B/4-K$.
+Convexity gives nonexpansion of the deviation norm before dilution.
+Dilution then yields the displayed bound. At zero growth the
+same face argument as above excludes a positive maximum away
+from the equilibrium.
 
 \page{What changes when binding is fast?}
 \label{sec:qss}
