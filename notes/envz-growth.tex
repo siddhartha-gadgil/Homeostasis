@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 8db868a1f4c60d1c30516e3d3336ebeb0bdcd0e6/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 3439e6a9525b66a2d888129bed4aee5d926b3601/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -113,8 +113,8 @@ MC4100 \cite{CI} motivates two explicit tests at a $35$-fold
 excess. Theorem~\ref{thm:ratio26} uses comparable first-order rates.
 Theorem~\ref{thm:freecapture} allows almost every transfer complex
 to deliver phosphate in the closed system. Both cover all growth
-rates. Theorem~\ref{thm:finiteabundance} gives broader rate ranges
-with an unspecified abundance cutoff.
+rates. Theorem~\ref{thm:closedcapture} removes abundance and growth
+restrictions near a specific set of unequal kinetic rates.
 
 \textbf{Slow growth.} The sensor allocation tests in
 Sections~\ref{sec:slow} and~\ref{sec:unequal} allow rapid or finite
@@ -1923,25 +1923,33 @@ the largest gain is zero. Failure of the test there gives
 no evidence of oscillations.
 
 \Needspace{17\baselineskip}
-\subsection*{Closing the capture gap uniformly at slow growth}
-A change in the association constant $b$ affects encounter
-frequency. A change in $U$ alters the probability $J/(U+J)$
-of phosphate delivery once a complex forms. The following
-test allows these constants to vary independently across
-arbitrary protein abundances. Its growth bound is uniform
-even when one protein becomes scarce or transfer complexes
-almost always deliver phosphate in the closed system.
+\subsection*{Every capture speed at every growth rate}
+Changing $b$ affects how often free EnvZ-P binds OmpR.
+Changing $U$ affects how often the resulting complex delivers
+phosphate before dissociating. The next theorem allows both
+constants to vary independently while ADP binding is about ten
+times as fast as ATP binding and catalytic transfer about half
+as fast as phosphate removal.
 
-\begin{theorem}[Uniform slow growth across capture rates]\label{thm:closedcapture}
+\begin{theorem}[All growth rates near unequal first-order rates]\label{thm:closedcapture}
 There is an $\epsilon>0$ such that
 \[
- 0\le m/F\le\epsilon,\qquad
  \left\|F^{-1}(A,B,C,D,J,N,O)-(2,10,1,5,1/2,1,1)\right\|_\infty
  \le\epsilon
 \]
-imply global convergence for every $U,b,k,E,I>0$, with the
-closed convention of Section~\ref{sec:boundary} at $m=0$.
+implies global convergence for every $U,b,k,E,I>0$ and $m\ge0$,
+with the closed convention of Section~\ref{sec:boundary}.
+At the centre of this neighbourhood and $m>0$ the exponential
+estimate of Theorem~\ref{thm:rateorder} holds on prescribed totals.
 \end{theorem}
+
+In particular, for the rates used to illustrate
+Theorem~\ref{thm:totaloutput} we can vary both protein abundances,
+growth and $k$ without first checking how much OmpR remains free.
+At positive growth the whole sensor titration curve of
+Section~\ref{sec:cost}, including its optimum, describes eventual
+free output. Neither the size of the rate neighbourhood nor the
+applicability of these rate ratios to cells is established.
 
 \textbf{Why fixing the equilibrium coefficient matters.}
 The \gc{136_capture_gap.md}{switching obstruction} occurs
@@ -1969,7 +1977,7 @@ inequalities directly with $q=0.501$ and $q=1.6$ respectively,
 since some hypotheses of that theorem hold with equality at
 the centre.
 
-\textbf{Uniformity without bounds on binding.}
+\textbf{Uniformity at slow growth.}
 Suppose convergence fails along a sequence tending to the
 closed centre. Scale $E=1$. Using both expansions of
 $\Delta(bpr)$ restricts the sequence to the middle interval
@@ -1985,8 +1993,40 @@ $\Delta y=0$ along the binding reaction preserves the norm
 ball. Both the finite-rate generator and this projected
 generator have trivial kernel. A constant positive norm on
 an interval would give a nonzero kernel vector by averaging
-in a face, a contradiction in either case. This proof gives
-no numerical growth cutoff.
+in a face, a contradiction in either case. This proves the result for sufficiently slow growth.
+
+\textbf{A different norm for each equilibrium coefficient.}
+For positive growth in units $F=1$ at the central rates,
+$L=ky_*$ lies in $[0,1/15]$. Write $s=1-15L$. The
+\gc{138_affine_costs.md}{proof} divides the middle range of
+$g$ at $0.35$ and $0.8$. In each interval add the coordinate
+directions $e_r,e_c$ to the previous 171 pairs and give
+each generator a cost $1+s d_i$. The costs depend on the
+equilibrium and remain fixed along a trajectory. The
+\gc{computations/capture_affine.json}{slopes} satisfy
+$|d_i|\le1/2$. For an Euler image of generator $i$ at
+$s=j$, let $C_{jl}$ be the cost of its representation
+in signed generators evaluated at $s=l$, for $j,l\in\{0,1\}$.
+Interpolating the two representations with weights $1-s,s$
+gives the exact image because the map is affine in $s$.
+The cost is
+\[
+ (1-s)^2 C_{00}+s(1-s)(C_{01}+C_{10})+s^2 C_{11}
+ \le 1+s d_i .
+\]
+The \gc{computations/verify_capture_affine.py}{rational checker}
+verifies the three Bernstein coefficient bounds and the
+replacement tests using 3633 representations. Thus before
+dilution the norm cannot increase. Dilution gives the stated
+exponential estimate.
+
+The norms are uniformly equivalent. Near the centre take
+$s=1-L/L_0$ with the current $L_0=kY$. Perturbing the first-order
+rates by $\eta$ changes the bounded drift by $\OO(\eta)$
+and leaves the unbounded binding and dissociation steps
+nonexpanding. Above the positive growth cutoff supplied by
+the slow growth proof, dilution absorbs this error for small
+enough $\eta$. Together the two arguments cover every $m$.
 
 \page{What changes when binding is fast?}
 \label{sec:qss}
