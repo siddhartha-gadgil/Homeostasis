@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo e977dc46f8eaa2a3358112f6bd00a5280562f695/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 0adec688a9ede7d2290d5bd6a5072e3c5f2a9803/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -2339,9 +2339,53 @@ and Section~\ref{sec:delays}. The small pool and rapid binding
 results of Sections~\ref{sec:scarce} and~\ref{sec:outputbinding}
 bound $kE/F$ on both sides. Since $E+I\le(1+H)E$, the slow
 transfer test of Section~\ref{sec:scarce} gives the last bound
-after scaling time by $1/F$ and reducing $\eta$. Arbitrarily
-fast transfer still needs to be considered.
+after scaling time by $1/F$ and reducing $\eta$.
 
+\Needspace{12\baselineskip}
+\subsection*{Rapid transfer without a regulator reserve}
+In the closed model $bJ/(U+J)$ weights the association constant
+for EnvZ-P and OmpR by the probability of successful transfer. Multiplication by the smaller total gives a
+rate scale even when one of the two free reactants is scarce.
+
+\begin{theorem}[Rapid productive transfer]\label{thm:rapidarea}
+Under the bounds on $N/F$ and the five ratios in Theorem~\ref{thm:regulatorexcess},
+with $\delta$ decreased if necessary, there is $K<\infty$ such that
+\[
+ \min\left\{\frac JF,\frac{b\min(E,I)J}{(U+J)F}\right\}\ge K
+\]
+implies global convergence at every abundance ratio, for every
+$k>0$ and $m\ge0$.
+\end{theorem}
+
+Neither a reserve of unphosphorylated OmpR nor rapid binding
+of OmpR-P is required. Even if most regulator becomes phosphorylated,
+depletion of the free substrate cannot sustain oscillations in
+this regime. This conclusion concerns settling of the circuit,
+with no lower bound on the actual flux $Jc$.
+
+The \gc{108_rapid_area.md}{proof} uses the preceding corollary to
+keep $I,k$ in compact positive ranges in units $E=F=1$. A failure
+of convergence would prevent uniform contraction of tangent areas
+by the \gc{36_transverse.md}{basin boundary argument}. Put
+$P=p+c$, $W=r+c$, $d=P-W$ and $X=z+W$. Transfer consumes one
+unit from each pool, so its flux cancels from $\dot d$.
+In the fast limit $\min(P,W)\to0$. Either pool can be limiting.
+After a vanishing transient $(\delta P,\delta p)$ tracks
+$(\sigma,\rho)\delta d$, with the same pair of coefficients
+in $[0,1]$ for every tangent vector, even near simultaneous depletion.
+Only $\sigma$ enters the reduced equations for variations in
+$(d,X,t,h)$. A \gc{computations/verify_rapid_area.py}{polyhedral
+norm checked over the rationals} gives area contraction at rate
+at least $1/10+2m$ in this reduced system as $\sigma$ varies.
+Over a sufficiently long fixed interval the contraction dominates
+the bounded cost of recovering the fast variations. Iteration
+contradicts the basin boundary obstruction.
+
+
+Consequently, after reducing the neighbourhood once more, the last
+minimum in the preceding corollary also has a finite upper bound
+since $I/E\ge\eta$. This bounds the slower of the two transfer
+rates and allows the other to be arbitrarily fast.
 
 \page{Slow autophosphorylation of EnvZ}
 \label{sec:autophos}
