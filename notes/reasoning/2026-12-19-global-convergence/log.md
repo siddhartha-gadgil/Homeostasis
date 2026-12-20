@@ -852,3 +852,10 @@ release from a slowly dissociating complex. The integer grid search
 gave a 33-form certificate for the intervening triangle.
 Rational checks of all 376 images passed. Only O≤I+J remains
 of the interval comparison in 116.
+
+### 118. Obstruction on the faster-removal side
+
+An explicit reset and hold period gives a growing area when
+J(I+J+O)>2(I+J)^2 under external switching. The physical free
+reactant balances give quantitative bounds on retention after a
+pulse, excluding the proposed schedule in the model itself.

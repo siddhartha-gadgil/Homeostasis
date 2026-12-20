@@ -488,3 +488,7 @@ and assertions enabled.
 [Fast catalytic transfer](117_transfer_faster.md) drops one comparison
 from 116 by three area norms. Run the [checker](computations/verify_transfer_faster.py)
 with SciPy and assertions enabled, keeping the JSON certificate alongside it.
+
+[Stored transfer perturbations](118_storage.md) exhibit an obstruction
+to arbitrary switching in part of the remaining region and a time
+constraint imposed by the actual binding reaction.
