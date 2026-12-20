@@ -359,3 +359,7 @@ phosphorylation to every transfer speed with I+J bounded below.
 Either transfer release rate can approach zero and either or both
 can diverge. The proof uses a backward chain on the two transfer
 rows and a concentration estimate for the integrated flux.
+
+[Relative turnover](92_relative_turnover.md) permits arbitrarily
+long residence in the transfer complex provided that both f and
+f/(I+J) are sufficiently small.

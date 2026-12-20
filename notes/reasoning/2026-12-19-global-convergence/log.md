@@ -607,3 +607,11 @@ only the fourth row and the recorded row need avoid exit, which
 removes the separate upper and lower bounds on I and J. The proof
 is analytical. If I+J also vanishes the two transfer rows may keep
 distinct histories, and there can be a third slow direction.
+
+## 92. Relative turnover
+
+After scaling by the total exit rate I+J, both directions of
+output exchange can grow arbitrarily fast. A common error barrier
+and the occupation time of the output binding row give uniform
+bounds in this regime. Thus a relative smallness condition replaces
+the fixed residence bound of 91. The proof is analytical.
