@@ -1095,3 +1095,7 @@ in the area proof in this range.
 Bound the logarithmic rise of supply as a function of peak output.
 A first moment in the backward estimate handles all positive growth
 rates and raises the unrestricted cutoff to 1/50.
+
+### 150. Output deficit and growth tests
+
+Seven primal polytopes give global convergence for L at most 7/8, hence also growth at least 1/54 at the equal centre.

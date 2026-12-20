@@ -612,3 +612,5 @@ with Python 3.10 or later and assertions enabled.
 
 [Peak-dependent improvement](149_envelope.md) uses the [envelope checker](computations/verify_peak_envelope.py)
 with Python 3.10 or later and assertions enabled.
+
+[Output deficit and growth tests](150_output_tiles.md) use the [polytope checker](computations/verify_output_rows.py) with python-flint and assertions enabled.

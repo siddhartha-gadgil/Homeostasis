@@ -1,4 +1,4 @@
-"""Exact polytope checks for 143, 144 and 146. Requires python-flint."""
+"""Exact polytope checks for 143, 144 146 and 150. Requires python-flint."""
 import json
 from itertools import product
 from pathlib import Path
@@ -36,19 +36,28 @@ def check(name, box, face=None):
         assert min(coeff.entries()) >= 0
         assert sum(row[-1] * w for row, w in zip(basis, coeff.entries())) <= den
 
-    if name == "far":
+    if name.startswith("tile"):
+        unit = 800
+        step = unit*100
+        j0,j1,l0,l1 = box
+        triples = [(j,g,l) for j in (j0,j1) for g in (0,j) for l in (l0,l1)]
+    elif name == "far":
+        triples = product([left,right],[lo,hi],[0,7])
+    else:
+        triples = None
+    if triples is not None:
         for reset in range(3):
             for a,z,t,h,c,r,d in rows:
                 y = -h-c-r
                 target = [(a-y,z,t,h+y,c,r), (a,z,t,h,c+r,0), (a,z,t,h,0,c+r)][reset]
-                verify(tuple(800*v for v in target),800*d)
-        for j,g,L in product([left,right],[lo,hi],[0,7]):
+                verify(tuple(step*v for v in target),step*d)
+        for j,g,L in triples:
             for row in rows:
                 a,z,t,h,c,r,d = row
                 b = -g*(a+z+t+h+c)
-                drift = (8*(z-a+2*h)-L*a, 8*(a+t-2*z)+j*c, 8*(z-2*t),
-                         L*a-16*h, b-j*c, 8*h-b)
-                verify(tuple(800*v+w for v,w in zip(row,drift)),800*d)
+                drift = (unit*(z-a+2*h)-L*a, unit*(a+t-2*z)+j*c, unit*(z-2*t),
+                         L*a-2*unit*h, b-j*c, unit*h-b)
+                verify(tuple(step*v+w for v,w in zip(row,drift)),step*d)
         assert len(seen)==len(supports)
         print(name, len(rows), len(seen))
         return rows
@@ -109,3 +118,10 @@ if __name__ == "__main__":
     check("far", [0,2,2,8])
     check("near", [0,2,2,8], face)
     check("product", [0,3,0,3], face)
+    check("tile1", [16,50,0,200])
+    check("tile2", [50,200,0,200])
+    check("tile3", [50,200,200,600])
+    check("tile4", [16,50,200,600])
+    check("tile5", [16,50,600,720])
+    check("tile6", [50,100,600,700])
+    check("tile7", [100,200,600,700])
