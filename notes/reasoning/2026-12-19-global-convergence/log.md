@@ -833,3 +833,13 @@ pool sizes in its exchange term. Reversing the killed chain bounds
 the subtraction at all four states. Exact polynomial and interval
 checks passed, including both endpoint margins. The sufficient
 allocation outside the removal complex drops from 6/7 to 5/7.
+
+### 116. Fast nucleotide exchange with overlapping exit-rate intervals
+
+A fifteen-form norm on four-row areas handles both binding reactions
+when neither catalytic rate exceeds the opposite total exit rate.
+The integer test verifies 105 copies and 30 midpoint identities.
+The proof uses a basin boundary and a constrained area limit at
+divergent free-regulator binding. At large output association on
+the active sensor scale an interval argument identifies the smaller
+of the two available pools, allowing the reset estimate of 98.

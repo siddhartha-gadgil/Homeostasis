@@ -479,3 +479,8 @@ with SymPy and assertions enabled.
 finite capture theorem with a larger shift and a reversed-chain
 estimate. Run [the checker](computations/verify_sharper_capture.py)
 with python-flint and assertions enabled.
+
+[Overlapping exit-rate intervals](116_overlap.md) keeps both binding
+complexes dynamic at fast nucleotide exchange. Run the
+[integer area check](computations/verify_overlap.py) with Python 3
+and assertions enabled.
