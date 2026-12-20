@@ -799,3 +799,10 @@ coefficient. All 1373 distinct nonzero images across the two checks
 passed. The closed proof permits zero dissociation. The compactness
 argument of 110 makes the small growth extension uniform in positive
 dissociation, both association constants and both abundances.
+
+### 112. Explicit growth and association tests
+
+Two exact symmetric hulls control dilution above one eighth of
+the common rate or a weighted sum of dissociation, binding and
+growth. All 1740 distinct nonzero images across the tests passed.
+A frozen-kernel argument includes the equality cases.

@@ -459,3 +459,8 @@ python-flint, assertions enabled and the adjacent data file.
 combines two closed secant norms with 110. Run the
 [exact checker](computations/verify_slow_growth.py) with python-flint,
 assertions enabled and the two adjacent slow_growth JSON files.
+
+[Growth and transfer binding](112_growth_binding.md) gives the
+one-eighth dilution bound and a second test using free phosphorylated
+sensor at equilibrium. Run the [checker](computations/verify_growth_binding.py)
+with python-flint and the adjacent binding JSON files.
