@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 83a6fa4e78b855abb63e674dfe5c3e7a2e59b48a/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo faef0ad4d954a1091751c6b499b2f92464579fc9/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -108,16 +108,17 @@ arbitrary initial mixtures remains open in general, although convergence
 of any one species forces all eight to settle (Section~\ref{sec:anyspecies}).
 
 \subsection*{Which convergence results matter for biology?}
-\textbf{Closest to measured abundances.} OmpR excess in MC4100
-\cite{CI} motivates the slow-growth tests in
-Sections~\ref{sec:slow} and~\ref{sec:unequal}. The allocation criteria distinguish
-rapid capture of EnvZ-P from a finite waiting time that leaves
-free EnvZ-P in the circuit. Both require information about how
-EnvZ is distributed among its molecular forms. Sufficient OmpR excess
-also gives convergence at every growth rate near six equal rates
-(Theorem~\ref{thm:regulatorexcess}) or with rapid nucleotide
-exchange under the rate conditions of Theorem~\ref{thm:exchangeexcess}.
-The measured ratio alone cannot establish any of these tests.
+\textbf{Closest to measured abundances.} The OmpR excess in
+MC4100 \cite{CI} motivates Theorem~\ref{thm:finiteabundance}.
+Under explicit comparisons of first-order rates, sufficiently
+large OmpR excess gives convergence at every growth rate, with
+no requirement of rapid nucleotide exchange. The measured ratio
+alone cannot establish the kinetic tests or the required excess.
+
+\textbf{Slow growth.} The sensor allocation tests in
+Sections~\ref{sec:slow} and~\ref{sec:unequal} allow rapid or finite
+capture of EnvZ-P. Their growth assumption requires comparing
+doubling time with reaction times.
 
 \textbf{A mechanism suggested by osmosensing.} Osmolytes affect
 autophosphorylation of the cytoplasmic domain of EnvZ \cite{Wang}.
@@ -129,9 +130,8 @@ binding or release. The assay alone cannot place cells in this regime.
 \textbf{Kinetic delays.} Two complexes with the same lifetime can
 have very different chances of delivering phosphate
 (Section~\ref{sec:turnover}). With fast nucleotide exchange,
-Theorem~\ref{thm:transferexit} permits slow dissociation of both
-complexes when catalytic transfer is at least as fast as phosphate
-removal.
+both complexes can dissociate slowly when $k_8\ge k_{11}$
+(Theorem~\ref{thm:transferexit}).
 
 \textbf{A prediction for a titration.} The square-root law gives
 the eventual response near threshold for sufficiently small positive
@@ -3810,6 +3810,79 @@ a nonconstant complete trajectory returning arbitrarily close
 to equilibrium in backward time, while the linearized argument
 excludes deviations shrinking to zero before normalization.
 
+
+\clearpage
+\page{Abundant OmpR at finite nucleotide exchange rates}
+\label{sec:finiteabundance}
+The ratio of OmpR to EnvZ can be large even when nucleotide
+exchange, autophosphorylation and phosphate removal take similar
+times. The following test keeps both nucleotide reactions in the
+dynamics. It requires neither sufficiently fast exchange nor a
+small growth rate.
+
+\begin{theorem}[Regulator excess at finite exchange rates]\label{thm:finiteabundance}
+Fix compact positive ranges for $A,B,C,D,F,N,O$. Suppose at
+least one row of the following table holds, with all conditions
+in the chosen row imposed together.
+\[
+\begin{array}{cl}
+ (1) & O\ge\max(A,F),\qquad (A\le F\ \text{or}\ C\le F\ \text{or}\ 2D\ge F)\\
+ (2) & N\ge F+O,\qquad (A\le6F\ \text{or}\ C\le F\ \text{or}\ 2D\ge F).
+\end{array}
+\]
+There exists a finite $K$ depending only on the chosen ranges
+such that $I/E\ge K$ guarantees global convergence for all
+$b,k,U,J>0$ and every $m\ge0$. At zero growth the classification
+of Section~\ref{sec:boundary} applies.
+\end{theorem}
+
+For instance the first row applies if ADP release is no faster than
+autophosphorylation, which is no faster than phosphate removal
+from bound OmpR-P. It also allows faster ADP release
+than autophosphorylation if ATP binding or dissociation meets
+one further comparison. In the second row $N\ge F+O$ implies
+$O/(N+O)<1/2$, so most binding events in the closed system
+release OmpR-P unchanged. These comparisons use rates per molecule
+in distinct states. They leave both association constants and the
+probability of successful phosphotransfer unrestricted.
+
+The roughly $35$-fold OmpR excess observed in MC4100 \cite{CI}
+motivates this direction of the abundance comparison. Applying
+the theorem would require estimates of kinetic rates and of how
+large the ratio must be. The proof supplies no numerical $K$.
+In particular, a high ratio and a small growth rate describe
+different properties of a culture. The slow-growth tests in
+Sections~\ref{sec:slow} and~\ref{sec:unequal} can apply under
+different rate orderings.
+
+\textbf{Retaining nucleotide delays.} The
+\gc{127_finite_abundance.md}{proof} uses $E=1$ and the two
+transfer times of Section~\ref{sec:regulatorexcess}. The transfer
+filter factors into exponential stages with mean times summing
+to $\ell$ and product $\ell\tau$. Together with $z,t$ these
+stages form a linear system receiving $Aa+m$. Counting both
+ADP binding and dilution as exits gives a nonnegative response
+kernel $\mathcal L$ of integral one. Consequently
+\[
+ -(a+h)'=A(a-\mathcal L a),\qquad
+ \big[(a+\eta a')y'\big]\le0,\qquad \eta=(N+O+m)^{-1}.
+\]
+The inequality uses nonlinear binding as in
+Theorem~\ref{thm:exchangeexcess}. The opposite sign at every
+nonzero frequency follows from a polynomial of degree five in
+squared frequency. The
+\gc{computations/verify_finite_abundance.py}{exact checker}
+uses ten coefficient expansions, each retaining a positive term
+even when a rate comparison is an equality.
+
+When $k$ diverges, free ADP-bound EnvZ and free OmpR-P cannot
+both remain abundant in the limit. Their normalized deviations
+become oppositely monotone functions of the deviation in $a-y$.
+This gives the same integral sign. Applying the frequency bound
+on expanding intervals with vanishing endpoint errors rules out
+even a complete excursion returning to equilibrium at both ends.
+For bounded $k$, the same frequency test applied to the
+linearization establishes stability and excludes the excursion.
 
 \clearpage
 \page{What sustained motion would require of the fluxes}
