@@ -418,3 +418,152 @@ flux is one. The general two-stage case and global convergence at
 arbitrary abundances remain open. One direction is to extend the
 derivative pairing of 74 to finite output binding, where the two
 free reactants no longer lie on a static decreasing graph.
+
+## 76. Pairing the output with the derivative of the binding flux
+
+The product rule turns the derivative pairing of V with Y into
+half the pairing of the derivative of U with squared Y. The first
+has a strict linear frequency sign. The second can use the cubic
+convexity gap, which lies between one and two times a squared
+difference of powers, up to a common factor. This allows an
+explicit negative part of the kernel. A rational exponential
+majorant works across seven return-time intervals including
+the sign reversal of 73. The [exact calculation](76_cubic.md)
+uses positive convolution factors after a finite recurrence.
+For much larger return times the negative part can exceed the
+frequency margin in exploratory numerics. The power of Y in
+the product rule is adjustable, so both pairings could share
+the nonlinear cost. The full two-stage problem remains open.
+
+## 77. Sharing the nonlinear cost
+
+The product rule permits the exponent one third on the V side.
+The corresponding sensor kernel may then have three times the
+negative envelope. The two endpoint filters in the release ratio
+give elementary estimates on the V side. The [result](77_powers.md)
+covers comparable stage speeds through return time 60. All ten
+rectangles passed exact checks. For still slower returns the
+separate kernel bounds lose information about the common signal.
+A possible next step is to exploit positivity of the intermediate
+complex concentrations to restrict that signal.
+
+## 78. Slow transfer with both totals unrestricted
+
+The earlier slow-transfer argument lost uniformity through its
+estimate of absolute catalytic input. In the [new proof](78_uniform_transfer.md)
+the transfer *deviation* has small gain independently of totals.
+When the supply at equilibrium stays positive the normalized
+limit therefore has constant input. A storage formula on the
+output side balances the dissipative sensor response, with a
+piecewise linear primitive in the large-supply limit.
+
+For vanishing supply the scaling of the c variation balances
+the catalytic and binding couplings. The damping L can be much
+smaller than the supply, but the free sensor has a strictly
+positive response per unit supply, enough to exclude a record
+of the weighted area. SymPy verified the output formula, its
+linear limit, the sensor identities and all fifteen rescaled
+area equations. The smallness threshold remains qualitative.
+
+Any sequence of failures with the seven other first-order rates
+in compact positive ranges now needs J and b(E+R)J/(I+J) bounded
+away from zero, independently of all abundance scales. The next
+opposite regime is rapid catalytic release, where the transfer
+complex may have small concentration but its flux need not have
+small variations.
+
+## 79–80. Rapid transfer in regulator excess
+
+The two rates J and bRJ/(I+J) must both diverge to remove the
+transfer pair by this argument. A lower bound on free regulator
+comes from the shifted weight. The flux deviation stays bounded
+in normalized norm and its replacement by the upstream catalytic
+flux is valid against tests with bounded derivatives.
+
+In [79](79_rapid_transfer.md) the remaining two filters have
+interlacing poles and zeros. This strengthens the reciprocal
+estimate sufficiently to overlap with the derivative estimate
+of 23. The common parameter inequality reduces to a quadratic
+with a discriminant checked by exact root counting.
+
+In [80](80_rapid_growth.md) positive dilution introduces a zero
+at frequency zero in the derivative pairing. The undifferentiated
+balance fixes the sign of slow output deviations and excludes
+concentration of spectral mass there. The extra term in the
+reciprocal estimate has a nonnegative average. This removes
+the small-growth hypothesis at the same abundance separation.
+The proofs are analytical with auxiliary polynomial checks.
+
+The main remaining issue in extending this rapid-transfer
+argument is depletion of free regulator. Instantaneous transfer
+can then leave free phosphorylated sensor, and the limiting
+response may switch between two branches. Also, a finite transfer
+time retains extra filters that need separate estimates.
+
+## 81–82. Allowing depletion on either side of transfer
+
+The two static graphs can switch branches. One possible frequency
+approach is to weight delayed differences on each graph, related to
+[Zames–Falb multipliers](https://arxiv.org/abs/1704.02484).
+Instead the [new proof](81_switch_barrier.md) uses the physical
+concentrations before normalization. In the limit of rapid
+transfer the active output velocity switches downwards at each
+transverse crossing. Differential inequalities on the two faces
+exclude positive velocity on bounded complete trajectories.
+The residual normalized problem has a fixed output and the first
+frequency test of 44 applies at zero transfer residence time.
+A weighted two-variable projection handles diverging release
+and dissociation rates simultaneously.
+
+With [finite residence time](82_residence.md) a single continuous
+quantity controls output velocity on both faces. The condition
+JF at most BD pays for the upstream input from the ATP-bound
+state. Both arguments work for arbitrary ratios of the totals.
+SymPy checked the barriers, the projection loss, and the 328-term
+specialized frequency test. The three original frequency checks
+of 44 also passed. The rate restrictions are sufficient only.
+A further possibility is to bound the maximum of the current
+flux excess and a linear extrapolation towards its input, to
+cover more intermediate residence times.
+
+## 83–86. Removing the fast transfer assumption
+
+The [correlation estimate](83_correlation.md) uses the fact that
+the first frequency sign of 44 survives division by the squared
+modulus of the shifted derivative. The nonlinear transfer law
+gives the opposite sign by a tangent inequality at the free
+regulator level corresponding to stationary h. This works even
+when the transfer complex retains a finite residence time.
+
+The [velocity argument](84_output_only.md) first used fast
+dissociation to control the net association flux. The subsequent
+[release comparison](85_release.md) instead traces the interval
+of increasing release before an offending maximum. A scalar
+exponential inequality uniform in the residence time removes
+all three transfer restrictions in a region of first-order rates.
+For [positive growth](86_output_growth.md) the maximum output
+enters the comparison through a constant term. A bound on the
+difference between the output pool and free sensor pays for
+replenishment of unphosphorylated regulator. The resulting theorem
+is uniform over all positive b,I,J, all dilution rates and all
+abundance ratios in the stated region for large k min(E,R).
+
+The three new SymPy scripts and the original and zero-residence
+frequency checks passed. One remaining issue is that the
+correlation test requires vanishing free output deviations.
+At finite output binding the regulator balance contains an
+additional free output signal. A direct extension would need
+to control its contribution to the tangent inequality.
+
+## 87. Slow autophosphorylation
+
+A fixed-time limiting argument gives constant binding derivatives
+even when bR diverges. At most two slow directions survive. The
+corrected pools isolate a negative area trace, with a separate
+estimate for the coupling from free output. This proves convergence
+for sufficiently small F with bounded bE,kE, without any lower
+bound on the association rates or restriction on R and dilution.
+The symbolic block check passed. The basin boundary argument of
+36 supplies the topological step. Removing the bound on bE would
+require controlling large transfer derivatives near depletion of
+both free reactants.

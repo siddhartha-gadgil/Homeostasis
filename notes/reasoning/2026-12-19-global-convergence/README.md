@@ -289,3 +289,53 @@ uses python-flint. For the remaining finite two-stage limit the
 sign-reversal example at specified abundances. Run the
 [sector checks](computations/verify_return_sector.py) with SymPy
 and assertions enabled.
+
+The [cubic dissipation estimate](76_cubic.md) excludes the remaining
+two-stage limit for six equal rates, return time 12 through 32 and
+second time parameter at least 2, without an abundance bound. Run
+the [signed kernel certificate](computations/verify_cubic.py) with
+python-flint and SymPy and assertions enabled.
+
+[Fractional powers](77_powers.md) extend the exclusion through
+return time 60 for comparable stage speeds. The final three rows
+of the [same checker](computations/verify_cubic.py) verify the
+new sensor-side bounds.
+
+[Uniform slow phosphotransfer](78_uniform_transfer.md) removes
+the sensor bound in 69. Sufficiently slow catalytic transfer implies
+global convergence for all protein totals, both binding rates,
+transfer dissociation and dilution. The [symbolic checks](computations/verify_uniform_transfer.py)
+use SymPy and the area equations from 69. Run with assertions enabled.
+
+[Rapid phosphotransfer](79_rapid_transfer.md) in regulator excess
+uses two complementary estimates covering all output dissociation
+rates. The [positive-dilution extension](80_rapid_growth.md) gives
+the result at every growth rate. The [overlap check](computations/verify_rapid_transfer.py)
+and [diluted symbols](computations/verify_rapid_growth.py) use
+SymPy with assertions enabled.
+
+[Transfer with regulator depletion](81_switch_barrier.md) removes
+the abundance ratio condition under explicit rate inequalities and
+rapid binding of output. A [finite residence time](82_residence.md)
+admits a related flux bound, uniform in transfer dissociation.
+Run the [switching check](computations/verify_switch_barrier.py)
+and [finite-residence check](computations/verify_residence.py)
+with SymPy and assertions enabled.
+
+The [correlation lemma](83_correlation.md) handles finite transfer
+binding when free output vanishes in the limit. This gives
+[fast output binding alone](84_output_only.md) for a rate region
+with sufficiently fast transfer dissociation. A [release comparison](85_release.md)
+allows all three transfer rates to vary freely at slow growth.
+The [all-growth result](86_output_growth.md) retains that freedom
+when O is at most B within the indicated rate region.
+Run the [correlation](computations/verify_correlation.py),
+[exponential response](computations/verify_release.py) and
+[growth](computations/verify_output_growth.py) checks with SymPy
+and assertions enabled.
+
+[Slow autophosphorylation](87_slow_autophosphorylation.md) allows
+every regulator abundance and dilution with bounded bE and kE
+and the other eight first-order rates in compact positive ranges.
+Run [the block check](computations/verify_autophosphorylation.py)
+with SymPy and assertions enabled.
