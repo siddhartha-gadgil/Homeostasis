@@ -1031,3 +1031,9 @@ The singular limit argument of 137 covers small growth under perturbation.
 A shorter ATP-bound axis prevents delay in the transfer complex
 from forcing a negative free sensor error on the supporting face.
 Two fixed balls now cover all output coefficients and capture rates.
+
+### 140. A fast catalytic step
+
+Scaling the transfer complex moves the capture coefficient to one
+when dissociation is strong. A box on the conserved face covers
+rapid capture with little dissociation. The two tests overlap at J=2.

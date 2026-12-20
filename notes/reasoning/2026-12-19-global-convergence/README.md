@@ -579,3 +579,7 @@ with python-flint and assertions enabled alongside capture137.json and capture_a
 [Eight nearly equal rates at every growth rate](139_equal_growth.md)
 removes the growth condition of 111. Run the [checker](computations/verify_equal_growth.py)
 with python-flint and assertions enabled and both equal_growth JSON files.
+
+[Rapid delivery](140_rapid_delivery.md) covers unrestricted capture and
+dissociation at double catalytic speed. Run the [checker](computations/verify_rapid_delivery.py)
+with python-flint and assertions enabled alongside the three JSON files.
