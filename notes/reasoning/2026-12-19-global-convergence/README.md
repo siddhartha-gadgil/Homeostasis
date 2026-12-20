@@ -449,3 +449,8 @@ SciPy, SymPy and assertions enabled.
 [Slow release and a reset](109_release_reset.md) gives an exact
 obstruction to extending the area method by arbitrary binding
 schedules even with six equal rates.
+
+[Fast transfer complex kinetics](110_fast_complex.md) confines
+possible failures near six equal rates to bounded parameters.
+Run the [area check](computations/verify_fast_complex.py) with
+python-flint, assertions enabled and the adjacent data file.

@@ -781,3 +781,12 @@ amplifies a neutral area for some slow release rates. The limiting
 determinant comes from the first moment of nucleotide recycling.
 The schedule ignores the concentrations. This suggests retaining
 the free sensor balance to restrict rapid drops of binding gain.
+
+### 110. A bounded remaining problem near six equal rates
+
+A second area norm covers elimination of the transfer complex
+alone, with both free pools still present. All 2270 distinct
+nonzero generator images passed rational checks. A corrected
+initial condition handles the fast release burst. Together with
+107 and 108 this bounds all dimensionless parameters of a
+possible failure when N/F stays in a compact positive interval.
