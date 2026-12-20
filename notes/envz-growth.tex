@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo aba23be874024118d0a02acc794ca2b826f5c187/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 0658f94eee2e77ffe8ecc44152206b34bdfb0342/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -1893,30 +1893,43 @@ With the same fixed rates, $E$ and $\xi$, a second sufficient
 condition for convergence at large $I$, $k_6I$ near $\xi$ and
 small $m\ge0$ is
 \[
-                 a\ge6L,\qquad L=z+t+p+c .
+                 a\ge\tfrac52 L,\qquad L=z+t+p+c .
 \]
 \end{theorem}
-Theorem~\ref{thm:allocation} lets capture of EnvZ-P become
-arbitrarily fast. Here a finite capture rate leaves free EnvZ-P
-in the limiting sensor pool. In particular $p/c=(k_7+k_8)/\xi$
-can exceed one. This test requires a larger ADP-bound share,
-at least $6/7$ of the sensor outside $h$. As before there is
-no separate restriction on OmpR-P binding or release. The distinction
-matters when inferring kinetics from abundance. At fixed $k_6$,
-increasing $I$ indefinitely makes $k_6I$ large. Finite capture
-instead describes abundant regulator with proportionally slower
-association. The same measured $I/E$ is compatible with both
-fast and slow capture.
+Of the sensor outside the removal complex $h$, at least $5/7$
+must be ADP-bound for this test to apply. Up to $2/7$
+can occupy the other states, including free EnvZ-P awaiting capture. More explicitly, the
+limiting concentrations must satisfy
+\[
+         \frac{p}{c}=\frac{k_7+k_8}{\xi}
+         \le \frac{2a/5-z-t-c}{c}.
+\]
+This shows how much free EnvZ-P the test allows for a given
+allocation among the other sensor states. As in
+Theorem~\ref{thm:allocation}, there is no separate restriction on
+OmpR-P binding or release. At fixed $k_6$, increasing $I$
+indefinitely makes $k_6I$ large. Finite capture describes abundant
+regulator with proportionally slower association. The same measured
+$I/E$ is compatible with both fast and slow capture.
 
-For $q\le1/6$ the \gc{114_finite_reservoir.md}{proof} uses
-a four-state Markov chain on the recycling forms $z,t,p,c$.
-Its mixing estimate is uniform in their residence time ratios.
+The \gc{115_sharper_capture.md}{proof} strengthens the
+\gc{114_finite_reservoir.md}{earlier $6/7$ criterion}.
+For $1/q\le11/2$ a derivative estimate suffices if
+$\beta h\le25a/2$ or $1/q\le5/2$. In the rest of this range,
+the reciprocal weight is controlled by a shifted frequency
+estimate with
+\[
+ \rho^{-1}=2L+\frac{aL}{q(a+L)}.
+\]
+The resulting lower bound on dissipation is concave in $1/q$
+and positive at both endpoints. For $1/q\ge11/2$, the proof
+uses the derivative estimate up to $\beta h=3a$. Above this
+value it follows a four-state Markov chain on $z,t,p,c$ over
+successive intervals of length three in rescaled time.
 Conditioning on the final state and applying Jensen's inequality
-to the time spent in free EnvZ gives a lower bound on the mass
-remaining after loss from that state. Repeating the bound over
-successive intervals establishes a nonnegative response kernel.
-This yields the required dissipation when $\beta h>3a$.
-An extension of the derivative test covers the remaining cases.
+to the time spent in free EnvZ gives a nonnegative response kernel
+uniformly in the ratios of residence times. See the
+\gc{computations/verify_sharper_capture.py}{exact checks}.
 
 \Needspace{6\baselineskip}
 \begin{theorem}[Abundant sensor]
