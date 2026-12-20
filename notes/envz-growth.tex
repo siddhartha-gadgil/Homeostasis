@@ -15,7 +15,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo e99decf2c1ac825ade35128e5234c276c275c34f/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 13f280e3695340ae719440c1118ec6870ad03bb0/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -57,7 +57,7 @@ In particular, observing a square root alone cannot identify dilution.
 
 \textbf{Long-time response.} At unit rates and unit EnvZ total, every positive
 dilution rate and OmpR total give convergence from every nonnegative start.
-For general rates this holds near threshold at slow growth and in other regimes below.
+At general rates, if free OmpR-P settles, every species settles (Sections 13--14).
 
 \textbf{Interpretation.} The optimum concerns free output at fixed regulator
 supply. Fitness, protein production costs and the mapping from OmpR-P to
@@ -73,7 +73,7 @@ kinetic constants remain approximately fixed.
 
 \smallskip
 {\small\color{ink}\textbf{Evidence.} Teal theorem names link to the Lean source
-for the equilibrium results. Sections 7--12 distinguish the separate
+for the equilibrium results. Sections 7--15 distinguish the separate
 computer-assisted stability proofs, Lean lemmas and open questions.}
 
 \page{Balanced growth and the closed threshold}
@@ -738,6 +738,161 @@ No counterexample to global convergence is known from these tests.
 
 \clearpage
 
+\page{Can the circuit keep moving at constant output?}
+Free OmpR-P is a single observable. In principle, sensor states might
+continue to oscillate while this observable settles. The following
+\gc{31_output.md}{variance estimate} rules this out for the model of
+Section 2. It also controls the size of any sustained fluctuations.
+
+\textbf{Theorem.} Fix compact positive ranges for the eleven rates and
+both totals, and let $0\le m\le m_{\max}$. There is a common finite $K$
+such that every invariant probability measure on the nonnegative
+class with those totals satisfies
+\[
+ \sigma^2:=\sum_{j=1}^8\operatorname{Var}(x_j)
+                  \le K\operatorname{Var}(y).
+\]
+In particular, convergence of $y$ implies convergence of the trajectory.
+Indeed, if $y$ has a limit, it is constant on the compact limit set.
+Time averaging there gives an invariant measure, necessarily a point
+mass at an equilibrium by the estimate. Visiting arbitrarily small
+neighbourhoods of an attracting equilibrium implies convergence.
+The closed boundary cases follow from the
+\gc{04_execution_trace.md}{boundary analysis}.
+
+\textbf{Proof.} Write brackets for expectation, $\delta u=u-[u]$,
+$\|u\|^2=[u^2]$, $s=m+\partial_t$, $K_h=k_{10}+k_{11}$,
+$K_t=k_4+k_5$, $L=k_9[y]$ and $e=k_9\delta(a\,\delta y)$.
+Put $G(s)=s+k_3-k_3k_4/(s+K_t)$. Centring the balances gives
+\[
+\begin{aligned}
+ (s+K_h)\delta h&=L\delta a+e,&
+ k_2\delta z&=(k_1+s)\delta a+s\delta h,\\
+ (s+K_t)\delta t&=k_3\delta z,&
+ k_8\delta c&=s\delta y+(k_{11}+s)\delta h,\\
+ G(s)\delta z&=s(\delta y-\delta a)+k_{11}\delta h .
+\end{aligned}
+\]
+Here $(s+d)^{-1}$ integrates the past against $\exp(-(m+d)t)$ for
+$t\ge0$, with norm at most $1/d$. Elimination yields
+\[
+\begin{aligned}
+ \mathcal P(s)\delta a&=k_2s\delta y+
+        \frac{k_2k_{11}-sG(s)}{s+K_h}e,\\
+ \mathcal P(s)&=G(s)\left(k_1+s+\frac{Ls}{s+K_h}\right)
+                     +k_2s-\frac{k_2k_{11}L}{s+K_h}.
+\end{aligned}
+\]
+At $s=m+\mathrm i\omega$, $\omega>0$, $G$ has nonnegative real part
+and imaginary part at least $\omega$. The parenthesis has real part
+at least $k_1$ and nonnegative imaginary part. The last term also
+has nonnegative imaginary part. Hence
+$\omega\operatorname{Im}\mathcal P\ge(k_1+k_2)\omega^2$
+by conjugation for both signs. The spectral theorem for unitary time
+shifts on the invariant support gives
+$[\dot a\,\mathcal P(s)\delta a]\ge(k_1+k_2)\|\dot a\|^2$.
+The flow there is complete and its time derivatives are bounded.
+
+\page{Recovering the slow fluctuations}
+Let $b_y=\|\delta y\|+\|\dot y\|$. Constants $K$ below may increase
+within the specified parameter ranges. Boundedness of $a,\dot a$ gives
+$\|e\|+\|\dot e\|\le K b_y$. Since $s/(s+K_h)$ is bounded, the right
+side of the scalar equation has norm at most $K b_y$. Thus
+$\|\dot a\|\le K b_y$. This leaves the slow component of $a$
+uncontrolled. Direct division by $\mathcal P(0)$ can fail at zero growth.
+
+Write $u\simeq v$ when $\|u-v\|\le K b_y$. Define
+\[
+ g_h=\frac L{m+K_h},\qquad g_z=\frac{k_1+m+m g_h}{k_2},\qquad
+ g_t=\frac{k_3g_z}{m+K_t},\qquad g_c=\frac{(k_{11}+m)g_h}{k_8}.
+\]
+Then $\delta u\simeq g_u\delta a$ for $u=h,z,t,c$. Indeed replacing
+$(s+d)^{-1}\delta a$ by $\delta a/(m+d)$ costs at most
+$\|\dot a\|/(m+d)^2$. The first balance now gives
+$\|\dot h\|\le K b_y$, and the others give the stated estimates.
+Conservation on the support gives
+\[
+ \delta p\simeq-g_p\delta a,\quad
+ \delta r\simeq-g_r\delta a,\qquad
+ g_p=1+g_z+g_t+g_c+g_h,\quad g_r=g_c+g_h .
+\]
+Multiply $\dot c=k_6pr-(k_7+k_8+m)c$ by $\delta a$ and average.
+Use $pr-[p][r]=r\,\delta p+[p]\delta r$ and
+$[\delta a\,\dot c]=-[\dot a\,\delta c]$ to obtain
+\[
+ (k_7+k_8+m)g_c\|\delta a\|^2+
+ k_6[(g_p r+g_r[p])(\delta a)^2]
+ \le K b_y(\|\delta a\|+b_y).
+\]
+If $[y]$ is bounded below by a positive constant, so is $g_c$.
+For small $[y]$ the mean balances for $h,y+h$ give
+$[c]+[h]\le K[y]$, hence $[r]\ge I/2$. Since $g_r\le K[y]$ and
+$\delta a$ is bounded,
+\[
+ [r(\delta a)^2]\ge [r]\|\delta a\|^2-
+ K([y]\|\delta a\|+b_y)\|\delta a\|.
+\]
+Taking the cutoff for $[y]$ sufficiently small and using $g_p\ge1$
+gives $\|\delta a\|\le K b_y$ in both cases. Thus $\sigma\le K b_y$.
+
+Finally, the field has mean zero and uniformly bounded Jacobian.
+Subtracting its value at $[x]$ and centring gives
+$\|\dot x\|\le K\sigma$, so $\|\ddot y\|\le K\sigma$.
+Invariance gives $\|\dot y\|^2=-[\delta y\,\ddot y]\le
+K\|\delta y\|\sigma$. Substitution and Young's inequality prove the
+theorem. \hfill$\square$
+
+\page{Two further tests for sustained motion}
+\textbf{Contraction of areas.}
+In the closed class let $f$ be the field in flux time, $J$ its
+restricted Jacobian and $J^{[2]}$ the operator taking $u\wedge v$
+to $Ju\wedge v+u\wedge Jv$. A possible way to exclude oscillations
+is to make every infinitesimal area shrink. Even the weak inequality
+\[
+ \ell(J^{[2]})+b^\top f\le0
+\]
+can fail for every fixed norm with logarithmic norm $\ell$ and every
+constant $b$. The second term allows the norm to be multiplied by
+$\exp(b^\top x)$.
+
+Use Section 11 with equilibrium amounts
+$(0.1,0.01,0.1,0.1,100,0.01,100,100)$ and
+$(q,d,i,n)=(0.01,0.001,1,10)$. Put $B_0=1/200$, $v=31/20$,
+$u=400v/3$, $w=3u/2$, $\tau=(1-B_0)/(uv)$.
+Take $j=1,-\tau$ with probabilities $\tau/(1+\tau),1/(1+\tau)$.
+Set $Z=T=C=1$ and
+\[
+ A=1+ju,\quad P=1+jw,\quad B=B_0+jv,\quad
+ H=1-j(u+w)/1000,\quad R=3-B-H .
+\]
+Both states lie in the positive class. Since $[j]=0$ and $[j^2]=\tau$,
+$[AB]=[PR]=1$ and $[f]=0$. The
+\gc{computations/verify_area.py}{exact determinant test} gives
+$\det(-[J]^{[2]})<0<\det(\mathrm{Id}-[J]^{[2]})$.
+Thus the mean area operator has a positive eigenvalue, contradicting
+the averaged inequality by convexity of $\ell$.
+The \gc{30_area.md}{quadratic balance} $[A\dot A]=0$ excludes this
+law from invariant measures. Estimates along trajectories remain possible.
+
+\textbf{Feedback through total phosphorylated OmpR.}
+Prescribe $u=y_*(B-1)+h_*(H-1)$ externally and recover $R,B,P$
+from this identity and the totals. The autonomous law is $\dot u=C-H$.
+For equilibrium amounts $(0.1,0.1,10,0.1,0.1,0.1,10,0.1)$ and
+$(q,d,i,n)=(10,0.1,0.1,0.1)$, the
+\gc{computations/verify_port.py}{linear transfer} $G$ from $u$ to $H-C$
+satisfies
+\[
+ G(0)=214/2141,\qquad \operatorname{Re}G(\mathrm i)<-G(0),\qquad
+ G(s)=111.1/s+\OO(s^{-2})\quad (s\to\infty).
+\]
+A nonnegative impulse response would give $|G(\mathrm i)|\le G(0)$.
+Moreover, for every $\gamma\ge0$, small periodic inputs can make
+$[(u+\gamma\dot u)(H-C)]$ negative. The
+\gc{32_port.md}{forced response calculation} uses frequency one for
+$\gamma=0$ and high frequency otherwise. These inputs need not obey
+the autonomous law. Neither test exhibits a sustained oscillation
+in the original circuit.
+\clearpage
 \begin{thebibliography}{9}
 \bibitem{BG} E. Batchelor and M. Goulian.
 \href{https://pubmed.ncbi.nlm.nih.gov/12522261/}{Robustness and the cycle of
