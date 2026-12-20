@@ -317,3 +317,104 @@ conditions and three frequency coefficients, including the endpoint,
 and a case outside the earlier tests in 09, 10, 11 and 23.
 The limit still needs both R and bR large. At bounded bR the free
 phosphorylated sensor contributes another dynamic variable.
+
+## 68–69. Keeping free phosphorylated sensor
+
+The [four-stage estimate](68_four_shift.md) replaces the cubic of
+67 by a quartic when bR has a positive finite limit. Ordering two
+pairs of time constants makes all coefficients of the shifted
+frequency test positive after expansion. The original storage
+term can have a negative frequency contribution. Two bounds in
+terms of the transfer current absorb it under the displayed test.
+
+The opposite endpoint bR tending to zero at fixed E and large R
+is covered by [69](69_slow_area.md). More generally slow transfer
+catalysis now works for all regulator totals, with only an upper
+bound on kE and compact positive ranges for the seven remaining
+first-order rates. A first record of one weighted area coordinate
+implies that the accumulated transfer damping on each recent
+fixed interval is small. The remaining tangent coordinates then
+give a signed contribution by a frozen linear response. SymPy
+verified all fifteen area equations and that response identity.
+
+The unrestricted case remains open. The record argument relies on
+small J and small free ADP-bound concentration in scaled units.
+For general J the term from transfer into the free sensor equation
+need no longer be small. A possible extension is to include that
+flow in the transient generator and use its mass balance to control
+the area driven by the release events.
+
+## 70–71. Small abundance of either protein
+
+The [frozen copying lemma](70_frozen_copy.md) establishes exponential
+area decay with the output-side binding derivatives frozen at zero
+free sensor and any output from zero to the closed set point. It is
+uniform over the other two binding derivatives and all transfer
+dissociation rates, with only a lower bound on J. The change of
+coordinates degenerates at the closed set point, where a quotient
+and one constant input take its place. Bounded changes on finite
+intervals and the small-J case of 69 then give the small-kE theorem.
+
+For [small kR](71_small_pools.md) with kE bounded below, subtracting
+the output pool from the free-sensor equation cancels the potentially
+unbounded return flux. The two complex filters together use at most
+half the derivative norm in the scalar feedback estimate. This
+completes a uniform neighbourhood of both axes. The lift and both
+product identities were checked in SymPy. A finite enumeration of
+the two coupled copying schedules checked 11 terminal configurations
+for each core size.
+
+The general problem remains open. In extending 12 to arbitrary
+transfer kinetics, two stages can separate release of regulator
+from return to the output pool. Then the total amount outside
+the output pool and the transfer flux are no longer proportional.
+The one-stage tangent inequality in 12 does not immediately apply.
+
+## 72–73. Large sensor and a two-stage return
+
+The cancellation of Jc from 71 and scalar complex filters bound
+the flux even for unbounded transfer kinetics. At small effective
+transfer with simultaneous slow synthesis the area argument of
+69 works with a modified exponential weight. At fast transfer both
+the pool and its variation can be eliminated. The remaining limit
+requires finite positive bE and J, bounded I and bounded mkE.
+The positive equilibrium is Hurwitz by a scalar resolvent calculation.
+See [72](72_transfer_limits.md) for the reduction including boundary
+cases and the exclusion of collapsing fluctuations.
+
+In the finite limit, the [derivative multiplier](73_return_phase.md)
+has a strict frequency sign at every positive frequency. It imposes
+a lower bound on a weighted growth rate of free ADP-bound sensor.
+A separate exact sign check covers six equal first-order rates
+and return time at most 15 in their time units, including closed
+classes. The SymPy scripts verified the algebra and 234 coefficient
+polynomials, ten requiring root counts.
+
+The missing step is controlling the time-varying factor U in the
+law X = -UQ/y_b. A static sign on X paired with Q would suffice
+but can fail at intermediate frequencies. One remaining direction
+is to bound the weighted slope in (3) of 73 by using the actual
+production of U and the phase of the returning flux.
+
+## 74–75. Large regulator totals with still larger sensor totals
+
+The projection on the output binding law supplies the derivative
+term in [74](74_output_graph.md). Its multiplier uses the ADP
+release rate. After clearing denominators the sign for finite
+return speed needs six AM–GM pairings. Infinite and zero effective
+return speeds have separate nonnegative expansions. At vanishing
+return speed the absolute return flux may still have a positive
+limit. A logarithmic estimate there compares free output y with
+the concentration it would have at fixed bound output. This
+leaves any failure with E/R diverging in the finite two-stage
+limit of 72, even with no transfer-rate bounds.
+
+For [75](75_return_sector.md), at a maximum of H the two positive
+convolutions give U at most H, so free output is at least its
+equilibrium value. The resulting bound on U improves the static
+frequency inequality by a squared term. The new test includes
+the exact sign reversal at the end of 73 when the limiting return
+flux is one. The general two-stage case and global convergence at
+arbitrary abundances remain open. One direction is to extend the
+derivative pairing of 74 to finite output binding, where the two
+free reactants no longer lie on a static decreasing graph.

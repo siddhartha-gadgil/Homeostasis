@@ -255,3 +255,37 @@ The [weighted frequency test](67_weighted.md) covers high regulator
 abundance and small dilution with finite output binding. Run the
 [shifted polynomial check](computations/verify_shift.py) with SymPy,
 python-flint and assertions enabled.
+
+The [quartic estimate](68_four_shift.md) admits finite positive
+limiting transfer rate bR, retaining free phosphorylated sensor.
+The [shift check](computations/verify_four_shift.py) uses python-flint.
+
+The [slow transfer proof](69_slow_area.md) allows arbitrary regulator
+abundance and arbitrarily small sensor totals, uniformly in dilution.
+Run the [area equation check](computations/verify_slow_transfer.py)
+with SymPy. Both checkers require enabled assertions.
+
+The [frozen copying proof](70_frozen_copy.md) treats small kE
+uniformly over all transfer kinetics and regulator totals. The
+[small-pools theorem](71_small_pools.md) adds the other axis,
+giving a single sufficient condition on $k\min(E,R)$ uniform in
+dilution. The two [lift and copying checks](computations/verify_frozen_copy.py)
+and [balance checks](computations/verify_small_pools.py) use SymPy
+with assertions enabled.
+
+For large sensor totals the [transfer reduction](72_transfer_limits.md)
+bounds every remaining transfer scale except the lower end of I.
+The [phase test](73_return_phase.md) gives two restrictions on
+that remaining finite system, including a convergence interval
+at zero dilution. Run the [transfer algebra](computations/verify_return.py)
+and [interval certificate](computations/verify_return_box.py) with
+SymPy and assertions enabled.
+
+The [separated-pool result](74_output_graph.md) proves convergence
+for large kR and large E/R with all three transfer rates and dilution
+unrestricted. Its [polynomial test](computations/verify_output_graph.py)
+uses python-flint. For the remaining finite two-stage limit the
+[nonlinear bound](75_return_sector.md) sharpens 73 and covers its
+sign-reversal example at specified abundances. Run the
+[sector checks](computations/verify_return_sector.py) with SymPy
+and assertions enabled.
