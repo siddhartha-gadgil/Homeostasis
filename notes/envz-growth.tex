@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 5df1d4d378fee93e485e173e44d7d4e1ea2d7071/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 47657f31017401f26825ba17cb622c458700a5e8/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -1814,6 +1814,8 @@ a subsequence,
 all finite. In particular $m\to0$. At fixed positive $k_6,k_9$, even
 allowing $k_7,k_8$ and dilution to vary, such a sequence is impossible.
 To retain both stages of transfer, association must slow as EnvZ increases.
+Theorem~\ref{thm:sensorexcess} excludes even this case for a family
+with six equal first-order rates.
 
 \page{The remaining two-stage limit}
 \label{sec:twostage}
@@ -1934,6 +1936,53 @@ $v$ to its past values, allowing the response kernel to change sign.
 A \gc{77_powers.md}{fractional power estimate} distributes the error
 between two such comparisons for the last three rows. See the
 \gc{computations/verify_cubic.py}{algebraic checks}.
+
+\Needspace{14\baselineskip}
+\subsection*{A uniform result for excess sensor}
+Can the two waiting times sustain oscillations when sensor greatly
+outnumbers regulator? Even in this limit a slow encounter can
+offset the abundance of EnvZ. The following result allows the
+association rates to change with the protein totals.
+
+\begin{theorem}[Large sensor-to-regulator ratio]\label{thm:sensorexcess}
+Choose time units with $k_1=\cdots=k_5=k_{11}=1$ and keep $k_{10}$
+in a fixed compact positive range. There exists a finite $K$ such
+that $E/I\ge K$ gives global convergence for all positive
+$k_6,k_7,k_8,k_9$ whenever $m=0$ or $k_{10}\ge1/2$.
+The closed classification of Section~\ref{sec:boundary} applies
+at zero dilution.
+\end{theorem}
+
+Here $k_{10}$ governs dissociation of the complex containing
+OmpR-P. In contrast to the table, no condition on the mean time
+for OmpR to regain its phosphate or on the individual waiting
+times is needed. The conclusion concerns the ratio of the totals
+and gives no estimate of how large that ratio must be in a cell.
+
+\textbf{Very long returns.} Use the limiting system of
+Section~\ref{sec:twostage} and the ratios $u,v$ above.
+Let $y_b=y_*/f$ where $f$ is the limiting equilibrium flux.
+Compare the relative binding flux $uv$ to the relative amount
+$u$ of ADP-bound EnvZ. With $X=uv-u$ and $Q=y_b(1-v)$,
+\[
+     X=-uQ/y_b,\qquad X\operatorname{sgn}(Q)=-|X|.
+\]
+The \gc{104_return_motion.md}{time domain estimate} pairs the
+output equation with $\operatorname{sgn}(Q)$, keeping this sign
+even for large oscillations. The linear responses of the sensor
+and transfer complex can be bounded by the total variation of
+their impulse measures. For $l\ge26$, the resulting upper bound
+on variation of the return flux forces $[|X|]=0$, hence constant
+output. Only $\tau\le l/4$ is needed for the split between stages.
+
+\textbf{Shorter returns.} The \gc{73_return_phase.md}{frequency test}
+covers $l\le15$. For $15\le l\le26$ the cubic estimate above
+handles $\tau\ge2$. On the remaining rectangle an
+\gc{computations/verify_return_motion.py}{exact polynomial check}
+uses root counts to certify the frequency sign. It also verifies
+the numerical bounds used for long delays. Together these tests
+exclude every possible return time in the limiting obstruction,
+yielding the theorem for finite sensor excess.
 
 \page{Slow and fast phosphotransfer}
 \label{sec:transfer}
