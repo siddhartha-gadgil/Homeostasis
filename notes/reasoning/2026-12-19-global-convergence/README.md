@@ -507,4 +507,4 @@ strongly coupled case.
 
 [Slow transfer with rapid exit](122_slow_exit.md) removes the
 remaining lower bound on J under the exit comparison, and relaxes
-that comparison at small J via a five-form norm.
+that comparison at small J via a supremum over linear forms.

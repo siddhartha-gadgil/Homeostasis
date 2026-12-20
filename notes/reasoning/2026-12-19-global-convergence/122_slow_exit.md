@@ -8,7 +8,7 @@ $\min(A,D)$ the system converges globally whenever
 \]
 There is no restriction on $J,N,b,k,E,R>0$ or growth $m\ge0$
 beyond this exit condition. Retain the closed classification of 04.
-Moreover, for every fixed $d_0>(\sqrt5-1)/2$ one can replace
+Moreover, for every fixed $d_0>c_*$, where $c_*e^{1+c_*}=1$ and $c_*>0$, one can replace
 the exit condition by $I+J\ge d_0 O$ when J is sufficiently small.
 
 By [121](121_rapid_growth.md) it suffices to exclude failures
@@ -21,26 +21,57 @@ long a transfer perturbation can persist.
 
 ## A growth bound for three variations
 
-Set $O=E=1$ and write $\phi=(1+\sqrt5)/2$. Use the norm
+Set $O=E=1$ and $c=c_*\approx0.278465$ in this section only.
+For a real pair define
 \[
- D(X,U,H)=\max(|X|,|U|,|H|,|X-U|/\phi,|H-U|/\phi).
+ B(U,Z)=\sup_{t\ge0} e^{-ct}|U-tZ|,\qquad
+ D(X,U,H)=\max(|X|,|H|,B(U,X),B(U,H)).
 \]
+This is a norm since the coefficients are bounded and $t=0$
+controls U. In particular $B(U,U)=|U|$ since the maximum
+of $(t-1)e^{-ct}$ for $t\ge1$ occurs at $t=1+1/c$
+and equals one. This choice accounts for the possible change
+of sign when a variation is held constant during removal.
+
 For $f,l,w\ge0$, $K\ge1$ the system
 \[
  X'=-f(X-H),\quad U'=-H,\quad
  H'=l(X-H)+w(U-H)-KH                                      \tag{1}
 \]
-has upper norm derivative at most $D/\phi$. On the positive
-unit faces X and H cannot increase. At $U=1$ use
-$-H\le\phi-1=1/\phi$. At $X-U=\phi$, $H\le X$ gives
-$(X-U)'\le H\le1$. At $H-U=\phi$, $X\le H$ and $H>0$
-give $(H-U)'\le0$. Apply negation for the opposite faces.
-The corresponding bound holds on dropping H from the norm
-and imposing $H=l_0 X+j_0 U$ in the first two equations,
-for any $l_0,j_0\ge0$ with $l_0+j_0\le1$. Indeed H is in
-the convex hull of $0,X,U$ so all the required inequalities
-on H still hold. This bound concerns first variations and
-will be applied to areas with one common factor.
+has upper norm derivative at most $cD$. The three copy
+operations $X\gets H,H\gets X,H\gets U$ preserve the unit
+ball by the preceding identity. Thus their generators
+contribute nonpositively to each active supporting form.
+It remains to consider $X'=0,U'=-H,H'=-KH$.
+Use positive active forms by negating all coordinates if needed.
+The coordinate forms X,H cannot increase. At an active
+$U-tZ$ with the exponential weight and $t>0$, stationarity
+in t gives $-Z=c(U-tZ)>0$. For $Z=X$ comparison with
+$U-tH$ gives $-H\le-X$. For $Z=H$ the derivative
+$-H+tKH$ is at most $-H$. Thus the claimed bound holds
+for each active form. At $t=0$ use the right derivative
+in t for $B(U,H)$ to obtain $-H\le cU$. The usual maximum
+derivative rule applies since the weighted forms tend
+uniformly to zero on bounded sets as t tends to infinity.
+
+The same bound holds dropping H from the norm and imposing
+$H=l_0 X+j_0 U$ in the first two equations with
+$l_0,j_0\ge0,\ l_0+j_0\le1$. Indeed the lifted point has
+the same norm by convexity, since $H$ is in the convex hull
+of $0,X,U$. Every active form in the smaller norm remains
+active and its derivative does not use $H'$.
+
+The constant is sharp for the auxiliary estimate allowing
+arbitrary copies and arbitrarily fast tracking. Start with
+all three rows equal to one. Hold $H=X=1$ for time
+$T=1+1/c$, so $U=1-T$, then copy U to H and H to X.
+The norm in any coordinates has grown by $T-1=e^{cT}$.
+The hold is a limit of (1) with $w=0,K=1$, fixed f and
+$l\to\infty$ since $H-X$ is damped at rate $l+f+1$ with
+bounded forcing. The two copies are successive short pulses
+of w and f of diverging integral with the other coefficients
+bounded. This sharpness statement is only for the auxiliary
+family. It gives no instability claim for the chemical system.
 
 ## Reductions
 
@@ -100,10 +131,10 @@ $o(1)+O(JL_s)$. Indeed terms S in the X,U equations drop out,
 and for bounded K we use $l=\pi_a ky,w=ka,f=F\pi_t$.
 The norm estimate therefore gives
 \[
- D^+\le -(L_s+m-1/\phi)D+o(1)+C J L_s ,
+ D^+\le -(L_s+m-c_*)D+o(1)+C J L_s ,
 \]
 where $D^+$ denotes the upper right derivative of the norm.
-Since $L_s\ge d_0>1/\phi$, the damping dominates a fixed positive
+Since $L_s\ge d_0>c_*$, the damping dominates a fixed positive
 multiple of $L_s$. Integrate from an earlier time and then let
 its distance grow to obtain vanishing of all these pairs.
 The estimate holds even for unbounded association derivatives.

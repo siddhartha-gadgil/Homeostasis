@@ -888,3 +888,10 @@ from U bounds the undamped growth rate by O times the reciprocal
 golden ratio. At small J the forcing is small relative to damping,
 even if both association derivatives diverge. Together with 121
 this gives one exchange threshold under I+J≥O.
+
+### 122 refinement. Optimizing the bound for the three variations
+
+A continuum of supporting forms indexed by hold time lowers the
+sufficient exit ratio from 0.618034 to just above 0.278465.
+A hold and two copies attain this growth exponent in the auxiliary
+switching limit. Sharpness for the physical circuit remains open.
