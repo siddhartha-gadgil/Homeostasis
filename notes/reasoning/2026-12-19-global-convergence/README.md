@@ -637,3 +637,5 @@ rate of free OmpR-P be 1 plus a cosine of amplitude 0.05. For periods
 deficits of approximately 3.123%, 2.844% and 2.766%. The leading law
 gives 3.214%, 2.914% and 2.832%. These are numerical illustrations
 without certified integration error bounds.
+
+[Last failure](156_last_failure.md) gives bounded adjoint and transverse solutions and a matrix measure criterion for the unrestricted question.

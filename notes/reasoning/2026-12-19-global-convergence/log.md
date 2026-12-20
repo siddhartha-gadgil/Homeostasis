@@ -1119,3 +1119,7 @@ Order complete trajectories by the positive neutral coordinate and compare logar
 ### 155. Dynamic crossover
 
 Uniform reduction to a periodic scalar equation gives a strict frequency law for the leading mean output deficit.
+
+### 156. Adjoint at the last failure
+
+Closing a nearly recurrent segment in the maximum and sum norms forces both a bounded normal variation and a bounded dual mode.
