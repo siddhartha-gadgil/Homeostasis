@@ -339,3 +339,7 @@ every regulator abundance and dilution with bounded bE and kE
 and the other eight first-order rates in compact positive ranges.
 Run [the block check](computations/verify_autophosphorylation.py)
 with SymPy and assertions enabled.
+
+[The record argument](88_transfer_records.md) removes the bE
+restriction for slow autophosphorylation. It uses the area of
+pairs of cumulative flux variations and allows unbounded bR and bE.

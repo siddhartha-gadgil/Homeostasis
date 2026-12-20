@@ -567,3 +567,13 @@ The symbolic block check passed. The basin boundary argument of
 36 supplies the topological step. Removing the bound on bE would
 require controlling large transfer derivatives near depletion of
 both free reactants.
+
+## 88. Unbounded transfer derivatives
+
+A first record among six determinants forces the four cross
+entries to saturate together on every compact earlier interval.
+The resulting shape fixes the sign of the phosphorylation
+contribution at the record itself, even if the transfer
+coefficients spike at the endpoint. This removes the bE bound
+in 87. The proof is analytical. Unbounded kE would require a
+replacement for the estimate that ky vanishes uniformly.
