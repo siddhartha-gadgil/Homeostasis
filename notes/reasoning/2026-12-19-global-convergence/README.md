@@ -592,3 +592,6 @@ assertions enabled and the accompanying JSON files.
 [Unrestricted transfer at slow growth](142_closed_transfer.md) includes
 a [dual checker](computations/verify_closed_transfer.py) requiring
 python-flint and the three closed_transfer JSON files.
+
+[Moving output rows](143_output_rows.md) uses the [output checker](computations/verify_output_rows.py)
+with python-flint and the three output_rows JSON files.

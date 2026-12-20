@@ -1050,3 +1050,9 @@ neighbourhood with no upper bound on catalytic transfer.
 A projected disturbance bound seeds a dual hull near zero delivery.
 Three exact lists cover the missing closed square. Compactness removes
 the restriction on J in 111 uniformly in the remaining free parameters.
+
+### 143. A moving dual face
+
+An affine family of rows through W absorbs the dilution-dependent
+output term. A shifted reset splits the binding image between that
+family and a fixed ball, covering capture and delivery down to 1/4.
