@@ -1062,3 +1062,10 @@ family and a fixed ball, covering capture and delivery down to 1/4.
 Splitting at seven eighths of the set point allows a fixed primal
 ball away from it and a moving dual face nearby. Scaling and
 compactness give three alternative uniform sufficient conditions.
+
+### 145. The low-output switching obstruction
+
+A projected H flow creates a negative sensor tail, seen by a
+positive output endpoint before the zero endpoint discharges the
+transfer complex. A fixed norm covering both endpoints must fail
+for sufficiently small positive J even without varying J.

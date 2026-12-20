@@ -598,3 +598,5 @@ with python-flint and the three output_rows JSON files.
 
 [Quarter-rate tests](144_quarter.md) extend the [output checker](computations/verify_output_rows.py)
 with the near and far data files.
+
+[Slow delivery and switching](145_slow_switch.md) explains the lower-end obstruction.
