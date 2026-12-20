@@ -201,12 +201,12 @@ to invariant measures and the convolution argument are analytical.
 ## Stability of the hypothesis under perturbations
 
 **Corollary.** Fix any compact positive range for $N/F$. There are
-$epsilon>0$ and $K<infty$ such that the same conclusion holds if
-$E/Rge K$ and each of $A/F,B/F,C/F,D/F,O/F$ differs from one by at
-most $epsilon$. There is still no restriction on the transfer
+$\epsilon>0$ and $K<\infty$ such that the same conclusion holds if
+$E/R\ge K$ and each of $A/F,B/F,C/F,D/F,O/F$ differs from one by at
+most $\epsilon$. There is still no restriction on the transfer
 parameters, output association or dilution.
 
-Indeed take failures with $epsilon=1/n$ and $K=n$, and change time
+Indeed take failures with $\epsilon=1/n$ and $K=n$, and change time
 units to make $F=1$. All seven rates required by 74 and 72 stay in
 compact positive ranges. The limiting two-stage system then has
 exactly the six equal rates excluded above. This compactness argument
