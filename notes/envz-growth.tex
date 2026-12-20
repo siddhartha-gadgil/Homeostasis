@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo d521c5099f7ff374feea5362bde5bbc9872b08bd/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 32c8d9d3ffb571158ef859a06dca42395dcdc82f/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -3361,25 +3361,23 @@ dissociation or productive transfer, before accounting for growth.
 A comparison in this one direction suffices.
 
 \begin{theorem}[Transfer turnover and phosphate removal]\label{thm:transferexit}
-Fix compact positive ranges for $B/A,C/D,F,O$ and a lower bound
-$J_0>0$. There is a finite $K$ depending only on those ranges
-and $J_0$ such that for every $J\ge J_0$ the conditions
+Fix compact positive ranges for $B/A,C/D,F,O$. There is a
+finite $K$ depending only on those ranges such that
 \[
                  \min(A,D)\ge K,\qquad O\le U+J
 \]
 imply global convergence for every $m\ge0$ and all positive
-$b,k,E,I,U,N$ satisfying these conditions. The classification
+$b,k,E,I,U,J,N$ satisfying these conditions. The classification
 of Section~\ref{sec:boundary} applies at zero growth.
 \end{theorem}
 
 If $J\ge O$, the two dissociation rates can be arbitrarily small.
 In particular, catalytic transfer can be faster than the entire
 chemical exit rate $N+O$ from the removal complex. One threshold
-on nucleotide exchange works even as $J/O$ grows without bound.
-In a growing cell the fraction of transfer complexes that release
-OmpR-P is $J/(U+J+m)$. It can still be small when dissociation
-or dilution competes effectively with catalysis. The theorem
-does not require a minimum flux of phosphate to OmpR.
+on nucleotide exchange works as $J/O$ tends to zero or infinity.
+The probability $J/(U+J+m)$ that a transfer complex releases
+OmpR-P can approach zero even at fixed total exit rate, as
+dissociation takes the place of catalysis.
 
 The two complex lifetimes alone cannot establish $O\le U+J$
 in general. For example, set $U+J=2$, $N+O=3$ and $J=1$.
@@ -3498,11 +3496,49 @@ excluding the required maximum. When $kQ/(N+1)$ diverges,
 the flux bounds and continuity of the normalized pool deviations
 instead recover the strong binding argument above.
 
-\clearpage
+\Needspace{12\baselineskip}
+\subsection*{When transfer seldom succeeds}
+\begin{theorem}[Slow catalysis at the transfer complex]
+Fix the ranges in Theorem~\ref{thm:transferexit} and any
+$\alpha>(\sqrt5-1)/2$. There are $K<\infty$ and $\delta>0$
+such that global convergence holds under the same conventions if
+\[
+ \min(A,D)\ge K,\qquad 0<J\le\delta,\qquad U+J\ge\alpha O .
+\]
+\end{theorem}
+Taking $\alpha=1$ covers arbitrarily small $J$ in
+Theorem~\ref{thm:transferexit}. Taking $\alpha=2/3$, for example,
+allows the transfer complex to have mean lifetime $3/(2O)$
+at zero dilution even when almost every binding attempt ends
+in dissociation. The bound is sufficient and gives no numerical
+cutoff for slow catalysis.
+
+The \gc{122_slow_exit.md}{proof} takes $O=E=1$, $J\to0$ and
+uses $S=J\delta c$. Let $X,V,H$ now denote the determinants
+of $S$ with $\delta Z,\delta u,\delta h$, respectively. After
+eliminating the fast nucleotide variations, use
+\[
+ \phi=\frac{1+\sqrt5}{2},\qquad
+ \mathcal D=\max\{|X|,|V|,|H|,|X-V|/\phi,|H-V|/\phi\}.
+\]
+The growth rate before transfer damping is at most $1/\phi$.
+For example, on the unit face $V=1$ the term $-H$ is at most
+$\phi-1=1/\phi$. With $L_s=U+J+m+b(p+r)$ the full estimate is
+\[
+ D^+\mathcal D\le-(L_s+m-1/\phi)\mathcal D+o(1)+\OO(JL_s).
+\]
+Since $L_s\ge\alpha>1/\phi$, the damping absorbs the error
+even for unbounded association rates. These determinants vanish
+in the limit. The \gc{61_area.md}{three-variable estimate}
+contracts the remaining areas for bounded $N$. For diverging
+$N$ only a scalar determinant with negative growth rate remains.
+Both cases contradict the area maximum.
+
+\Needspace{12\baselineskip}
 \subsection*{When most OmpR-P leaves the complex still phosphorylated}
-A bound on removal probability replaces the comparison in
-Theorem~\ref{thm:transferexit} and allows one threshold on
-nucleotide exchange for every transfer rate $J>0$.
+At zero growth a bound on removal probability can replace
+the comparison in Theorem~\ref{thm:transferexit}, allowing
+arbitrarily slow total exit from the transfer complex.
 
 \begin{theorem}[Infrequent removal per binding event]\label{thm:modal}
 Fix compact positive ranges for $B/A,C/D,F,O$. There is a
@@ -3521,8 +3557,7 @@ A measured mean lifetime gives only $1/(N+O)$. Testing the
 hypothesis also requires the fraction of exits by catalysis.
 
 \textbf{Closed flux estimates.} For $J\ge O$ use
-Theorem~\ref{thm:transferexit} with $J_0$ the lower endpoint of
-the range of $O$. The
+Theorem~\ref{thm:transferexit}. The
 \gc{119_rapid_closed.md}{rapid transfer proof} works in units
 $O=E=1$. Write $j=Jc$ and $L=bpr-Uc$ for the catalytic flux
 and the net binding flux. Then
