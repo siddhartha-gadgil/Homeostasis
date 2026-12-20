@@ -1103,3 +1103,7 @@ Seven primal polytopes give global convergence for L at most 7/8, hence also gro
 ### 151. Uniform global convergence
 
 Three moving-face certificates complete the proof for all transfer kinetics, growth and totals in a single neighbourhood of six normalized ratios.
+
+### 152. Planar ordering
+
+A complex pair in positions two and three excludes a proper invariant cone for the exterior square even in a convergent class.

@@ -1,6 +1,13 @@
 # Global convergence of the Fig. 2D EnvZ–OmpR system
 
-**Status on 20 December 2026.** The unrestricted theorem remains open.
+**Status on 21 December 2026.** The [uniform theorem](151_output_cover.md)
+covers every transfer rate, growth rate and positive pair of protein
+totals in one neighbourhood of seven equal reference rates. The
+unrestricted theorem remains open. The [spectral example](152_planar_spectrum.md)
+limits a global two-dimensional ordering argument.
+
+## Earlier results
+
 The [polyhedral norm theorem](58_polytope.md) gives global convergence
 for **all totals, all dilution rates and both association rates arbitrary**
 when the nine first-order rates are equal, and on an explicit family
