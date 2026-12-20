@@ -22,7 +22,7 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 5d2ba4ee4f1c3298553209b5a976da2e6b8eda78/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo bcf897e27eee0656e5033f46d4b46b484be7e4a5/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -44,9 +44,11 @@ OmpR threshold and an exceptional stationary mixture.
 The proof combines exact polyhedral certificates with a
 higher-dimensional Bendixson argument.
 At positive growth a unique EnvZ abundance maximizes free
-OmpR-P. Near the closed threshold, dilution changes the output
-on a square-root scale. Global convergence makes these equilibrium
-predictions independent of the initial mixture in the stated regime.
+OmpR-P. Near the closed abundance threshold, for arbitrary positive
+baseline kinetics, a scalar periodic equation gives the leading
+square-root loss of free output. Slowing a fixed nonconstant
+modulation of OmpR-P binding increases that loss in the period
+mean to leading order.
 \end{abstract}
 
 \section{How much sensor does a growing cell need?}
@@ -148,12 +150,13 @@ both complexes can dissociate slowly when $k_8\ge k_{11}$
 the transfer complex lifetime and delivery probability vary
 independently at zero growth.
 
-\textbf{A prediction for a titration.} The square-root law gives
-the eventual response near threshold for sufficiently small positive
-growth, from every initial mixture. Counting bound OmpR-P changes its
-coefficient (Corollary~\ref{cor:measured}). This limit predicts
-nearly complete phosphorylation, well above the fractions measured
-after sucrose or procaine treatment \cite{BWS}.
+\textbf{Changing the stimulus period.} Near threshold,
+Theorem~\ref{thm:frequency} predicts a larger mean deficit at
+slower modulation of OmpR-P binding, to leading order in
+$\sqrt m$. Counting bound OmpR-P changes the coefficient.
+The predicted near-complete phosphorylation lies well above
+the fractions measured after sucrose or procaine treatment
+\cite{BWS}.
 
 \textbf{Mathematical benchmarks.} Nearly equal first-order rates,
 rapid dilution and EnvZ excess give further tests
@@ -5458,7 +5461,239 @@ modulation tolerance across parameter choices, and makes no
 stability claim for the second periodic response in the event
 of failure.
 
+\Needspace{18\baselineskip}
+\subsection*{Periodic binding at the closed threshold}
+At the closed boundary state $P_0$ all EnvZ and OmpR carry
+phosphate. Neither binding reaction can restart the cycle
+from this state. A small perturbation supplies other chemical
+forms, and the question is whether these forms grow or die
+out over successive forcing periods. Positive growth supplies
+both free proteins continuously.
+
+\begin{theorem}[Entrainment near the threshold]\label{thm:periodthreshold}
+Fix arbitrary positive baseline rates and $E>0$. Write $Y$
+for the baseline closed set point. There exists $\epsilon>0$
+independent of $T$ such that, with the modulations of
+Theorem~\ref{thm:entrainment}, if
+\[
+ |I-Y|<\epsilon,\qquad 0\le m<\epsilon,\qquad \delta<\epsilon ,
+\]
+the following hold.
+\begin{itemize}
+\item At $m>0$ there is a unique positive $T$-periodic
+response, attracting every nonnegative initial mixture.
+\item At $m=0$ fix the conserved totals. Let $\lambda$ be the
+principal Floquet exponent of the linearization at $P_0$ on
+that class, the logarithm of the spectral radius of the
+one-period linear map divided by $T$. If $\lambda\le0$, all
+mixtures approach $P_0$. If $\lambda>0$, a unique positive
+$T$-periodic response attracts every start except $P_0$.
+\end{itemize}
+\end{theorem}
+
+The \gc{154_periodic_threshold.md}{proof} uses the threshold splitting
+of Section~\ref{sec:boundary}. On the prescribed totals write
+$X=(a,z,t,h,c,r)^\top$, $u=W(X)$ and $q=X/u$ for $u>0$.
+Put $\beta=O/(N+O)$. The weight identity gives
+\[
+ \frac{d}{d\tau}\log u=
+ \frac{m(E+I)}u-m+
+ \beta q_a\big[k(\tau)I-kY-k(\tau)u(q_r+q_c+q_h)\big].
+\]
+For the closed linearization put $u=0$ after deleting the
+growth terms. Its positive principal Floquet solution,
+normalized to $W(q_0)=1$, therefore gives
+\[
+ \lambda=\frac{\beta}{T}\int_0^T
+ q_{0,a}(\tau)\big[k(\tau)I-kY\big]\,d\tau .
+\]
+Thus varying $b$ alone leaves the critical total exactly
+$Y$. When $k$ varies too, the integrand involves the
+time-dependent fraction in the ADP-bound form, weighted
+by $W$.
+
+\textbf{Ordering by a single coordinate.}
+Compactness forces complete trajectories to stay close to
+the threshold state as the perturbations vanish. Comparing
+two such trajectories at the same forcing phase and integrating
+the stable directions from the past gives
+$\|\Delta X\|\le C|\Delta u|$ as in Section~\ref{sec:boundary}.
+Thus $u$ orders these trajectories. Integrating
+$u'\ge m(E+I)-o(1)u$ from the past makes $m/u$ uniformly
+small. The normalized vectors remain near the positive
+zero eigenvector of the threshold linearization. Their difference satisfies
+\[
+ \|\Delta q\|\le C\left(1+\frac m{u_1u_2}\right)|\Delta u|.
+\]
+Consequently the variation in $q$ in the logarithmic equation
+is dominated by its strictly decreasing terms in $u$.
+For $u_2>u_1>0$ we obtain
+\[
+ (\log(u_2/u_1))'\le
+ -c_0\left(1+\frac m{u_1u_2}\right)(u_2-u_1)
+\]
+with $c_0>0$. This excludes two positive periodic responses.
+At zero growth the comparison extends to the normalized
+boundary solution $q_0$, so a positive response requires
+$\lambda>0$.
+
+The smallest and largest values of $u$ on a limit set
+sampled once per period are fixed by the period map.
+At positive growth they are both positive. In the closed
+case, convergence to $P_0$ when $\lambda>0$ would force
+$q$ to approach $q_0$, giving positive average growth of
+$u$. If the maximum is positive, comparison with the
+corresponding periodic orbit moves each intermediate positive
+level strictly upward in one period. An orbit sufficiently
+close to the limit set therefore cannot keep crossing such a
+level downward. The sampled limit is a single fixed point,
+giving convergence throughout each period.
+
+\Needspace{18\baselineskip}
+\subsection*{A time-dependent square-root law}
+Near threshold, even a small periodic change in association
+can compete with dilution. The reduced equation retains
+the time dependence of the input, so it applies even when
+the forcing period changes with the growth rate.
+
+\begin{theorem}[Periodic threshold crossover]\label{thm:periodiclaw}
+Under the baseline assumptions of Theorem~\ref{thm:periodthreshold},
+put $m=\varepsilon^2$, $I=Y+\varepsilon d$,
+$k(\tau)=k+\varepsilon\kappa(\tau)$ and
+$b(\tau)=b+\OO(\varepsilon)$. Take smooth $T$-periodic
+inputs with fixed uniform bounds on $|d|$, $\|\kappa\|_\infty$
+and $\|b(\cdot)-b\|_\infty/\varepsilon$.
+Let $v$ be the positive null vector of the baseline threshold
+linearization in the $X$ coordinates, with $W(v)=1$.
+Set $\gamma=v_r+v_c+v_h$. The attracting periodic response
+satisfies
+\[
+ y(\tau)=I-\varepsilon Z(\varepsilon\tau)+\OO(\varepsilon^2),\qquad
+ X(\tau)=\varepsilon v Z(\varepsilon\tau)/\gamma+\OO(\varepsilon^2)
+\]
+uniformly in phase and period as $\varepsilon\downarrow0$.
+Here $Z$ is the unique positive $\varepsilon T$-periodic
+solution of
+\[
+ \frac{dZ}{ds}=\gamma(E+Y)+\beta v_a Z
+          \big[kd+Y\kappa(s/\varepsilon)-kZ\big] .
+\]
+\end{theorem}
+
+At an extremum of $u$ the drift identity gives
+\[
+ 0=\varepsilon^2(E+I-u)+
+ \beta q_a u\big[\OO(\varepsilon)-k(\tau)u(q_r+q_c+q_h)\big].
+\]
+Since $q=v+o(1)$, both extrema are bounded between
+positive multiples of $\varepsilon$. Thus $m/u=\OO(\varepsilon)$
+and the stable convolution gives $q=v+\OO(\varepsilon)$.
+The \gc{155_dynamic_square_root.md}{reduction} substitutes
+$\widetilde Z=\gamma u/\varepsilon$ into the drift in slow
+time. Its equation has the stated right side plus a uniform
+$\OO(\varepsilon)$ error. No waveform derivative enters.
+
+Write the reduced right side as $A_0+GZ-B_0Z^2$, where
+$A_0=\gamma(E+Y)$ and $B_0=\beta v_a k$. Positive constants
+trap a periodic solution from above and below. The derivative
+of $A_0/Z+G-B_0Z$ with respect to $\log Z$ is at most
+$-2\sqrt{A_0B_0}$. Hence the solution is unique and comparison
+at extrema of $\log(\widetilde Z/Z)$ gives a uniform
+$\OO(\varepsilon)$ bound on this log ratio.
+
+For unit baseline rates and $E=1$ we have
+$v_a=4/21$ and $\gamma=8/21$. Hence
+\[
+ \frac{dZ}{ds}=\frac2{21}\big[8+Z(d+\kappa(s/\varepsilon)-Z)\big].
+\]
+At $d=0$ with no modulation the positive solution is
+$Z=2\sqrt2$, recovering the static deficit $2\sqrt{2m}$
+to leading order. The change in the binding rate of OmpR-P
+enters the leading equation directly. A perturbation of the
+same order in the capture of unphosphorylated OmpR affects
+only the remainder.
+
+\begin{corollary}[Counting bound output]
+On the same periodic response,
+\[
+ I-(y+h)=\varepsilon\,\frac{v_r+v_c}{\gamma}
+ Z(\varepsilon\tau)+\OO(\varepsilon^2).
+\]
+Thus at the unit baseline with $E=1$ the leading deficit
+counting all phosphorylated OmpR is three quarters of the
+free deficit at each phase.
+\end{corollary}
+Indeed $I-y-h=r+c=u(q_r+q_c)$, and
+$q=v+\OO(\varepsilon)$ uniformly.
+
+\Needspace{16\baselineskip}
+\subsection*{Slower modulation increases the leading mean deficit}
+Write $A_0=\gamma(E+Y)$, $B_0=\beta v_a k$ and use angle
+brackets for a period mean. A fixed waveform allows us to
+change the frequency while preserving its mean and range.
+
+\begin{theorem}[Frequency ordering]\label{thm:frequency}
+Set $\kappa(\tau)=K(\omega\varepsilon\tau)$ with $K$ smooth,
+nonconstant and of period one. In phase $\theta=\omega s$ put
+\[
+ G(\theta)=\beta v_a(kd+YK(\theta)),\qquad
+ R(G)=\frac{G+\sqrt{G^2+4A_0B_0}}{2B_0}.
+\]
+The mean $\langle Z\rangle$ decreases strictly with $\omega>0$,
+and
+\[
+ \lim_{\omega\downarrow0}\langle Z\rangle=\langle R(G)\rangle,
+ \qquad \lim_{\omega\to\infty}\langle Z\rangle=R(\langle G\rangle).
+\]
+\end{theorem}
+
+For any two distinct fixed scaled frequencies, the slower
+waveform therefore gives lower mean free OmpR-P at sufficiently
+small positive growth. This follows from the uniform remainder
+in Theorem~\ref{thm:periodiclaw}.
+
+\textbf{Proof.} Following the symmetric matrix approach of
+Liu, Lou and Song \cite{LLS}, put $c_0=\sqrt{A_0B_0}$ and
+\[
+ H(\theta)=\begin{pmatrix}G(\theta)&c_0\\c_0&0\end{pmatrix}.
+\]
+The positive period matrix has a simple Perron eigenvalue.
+Its right and left eigenvectors give positive periodic
+columns $p,q$ with $q^\top p=1$ satisfying
+$\omega p'=Hp-\lambda p$ and $-\omega q'=Hq-\lambda q$,
+where primes denote phase derivatives. Taking a ratio gives
+$Z=\sqrt{A_0/B_0}\,p_1/p_2$. Averaging the logarithmic
+equation for $p_2$ gives $\lambda=B_0\langle Z\rangle$.
+
+Differentiate the forward equation in $\omega$, pair with
+$q$ and integrate by parts. With $V_i=p_iq_i$ and
+$w_i=\log(p_i/q_i)$ one obtains
+\[
+ \begin{aligned}
+ \frac{d\lambda}{d\omega}
+ &=-\langle q^\top p'\rangle
+ =\tfrac12\langle V_1'(w_1-w_2)\rangle\\
+ &=\frac{c_0}{2\omega}
+ \left\langle(p_2q_1-p_1q_2)
+       \log\frac{p_1q_2}{p_2q_1}\right\rangle\le0 .
+ \end{aligned}
+\]
+Equality forces the forward and backward ratios to agree.
+Their opposite derivatives would then vanish, which requires
+constant $G$. At high frequency the phase derivative of $Z$
+is $\OO(1/\omega)$, so averaging gives the root at the mean.
+At low frequency the frozen root has logarithmic derivative
+$\OO(\omega)$ in slow time. Logarithmic contraction gives
+the mean of those roots in the limit.
+
 \subsection*{Conclusions}
+Near the closed threshold, changing the rate at which a binding
+waveform repeats can change mean output while leaving the mean
+binding rate unchanged. The frequency ordering is proved for the
+leading square-root term. It does not establish monotonicity
+at finite growth rates or for stimuli that affect several
+kinetic steps at once.
+
 The amount of sensor that maximizes free OmpR-P is a dynamical
 prediction at every positive growth rate under
 Theorem~\ref{thm:seven}. Starting with different distributions of
@@ -5491,6 +5726,10 @@ and osmoregulation in Escherichia coli}. \emph{J. Biol. Chem.} (2002).
 \href{https://pubmed.ncbi.nlm.nih.gov/11799122/}{Phosphorylation alters
 the interaction of the response regulator OmpR with its sensor kinase
 EnvZ}. \emph{J. Biol. Chem.} (2002).
+\bibitem{LLS} S. Liu, Y. Lou and P. Song.
+\href{https://doi.org/10.1137/20M1320973}{A new monotonicity for principal
+eigenvalues with applications to time-periodic patch models}.
+\emph{SIAM J. Appl. Math.} 82 (2022), 576--601.
 \bibitem{LTK} D. C. LaPorte, P. E. Thorsness and D. E. Koshland Jr.
 \href{https://pubmed.ncbi.nlm.nih.gov/3897222/}{Compensatory
 phosphorylation of isocitrate dehydrogenase. A mechanism for adaptation
