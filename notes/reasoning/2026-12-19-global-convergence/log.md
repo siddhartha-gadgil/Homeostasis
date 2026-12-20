@@ -615,3 +615,15 @@ output exchange can grow arbitrarily fast. A common error barrier
 and the occupation time of the output binding row give uniform
 bounds in this regime. Thus a relative smallness condition replaces
 the fixed residence bound of 91. The proof is analytical.
+
+## 93. Last reset of the transfer row
+
+At zero growth the shifted integrator bounds the reset input by
+the amplitude of the active sensor deviation, up to a vanishing
+error. A convex chord estimate for the exact two-row response
+bounds the conditional mean after the last reset at every age.
+This removes the comparison with transfer turnover at low
+effective phosphorylation. The proof is analytical. At positive
+growth the shifted integrator contains an additional term
+proportional to the equilibrium output deficit times the
+free sensor deviation.

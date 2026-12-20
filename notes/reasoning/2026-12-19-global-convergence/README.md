@@ -363,3 +363,7 @@ rows and a concentration estimate for the integrated flux.
 [Relative turnover](92_relative_turnover.md) permits arbitrarily
 long residence in the transfer complex provided that both f and
 f/(I+J) are sufficiently small.
+
+[Closed-system resets](93_closed_resets.md) remove the relative
+condition at zero dilution. Only low effective phosphorylation
+and the bounds on A,B,N,O,D+F,C/(D+F) are required.
