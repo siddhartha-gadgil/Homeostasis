@@ -74,6 +74,7 @@ public import LeanTheory.Design.EnvZNote
 public import LeanTheory.Design.EnvZNoteBoundary
 public import LeanTheory.Design.EnvZNoteContraction
 public import LeanTheory.Design.EnvZNoteGlobal
+public import LeanTheory.Design.EnvZNoteDiameter
 public import LeanTheory.Design.EnvZNoteUnit
 public import LeanTheory.Design.EnvZOptimum
 public import LeanTheory.Design.EnvZScaling

@@ -619,7 +619,7 @@ theorem unit_small {m I : ℝ} (hm : 0 < m) (hm1 : m ≤ 1) (hI : I ≤ 1) {xs :
 
 /-! ### All dilution rates -/
 
-/-- **Unit rates, every `m > 0` (paper Prop. 9.6), for a given positive equilibrium.** With
+/-- **Unit rates, every `m > 0` (paper Prop. 9.9), for a given positive equilibrium.** With
 `E = 1` and `I ≤ 1`, every trajectory that stays nonnegative converges to `x⋆`. For `m > 1`
 this is `contraction`, because `p⋆ + a⋆ ≤ 1` and `r⋆ + y⋆ ≤ I ≤ 1`. -/
 theorem unit_converges {m I : ℝ} (hm : 0 < m) (hI : I ≤ 1) {xs : Fin 8 → ℝ}
@@ -641,7 +641,7 @@ theorem unit_converges {m I : ℝ} (hm : 0 < m) (hI : I ≤ 1) {xs : Fin 8 → �
       nlinarith [mul_le_mul hα hβ (by positivity) zero_le_one]
     nlinarith
 
-/-- **Unit rates (paper Prop. 9.6).** For all positive rates equal to `1`, `E = 1`,
+/-- **Unit rates (paper Prop. 9.9).** For all positive rates equal to `1`, `E = 1`,
 `0 < I ≤ 1` and every `m > 0`, there is a unique positive equilibrium, and every trajectory
 that stays nonnegative converges to it. -/
 theorem unit_global {m I : ℝ} (hm : 0 < m) (hI0 : 0 < I) (hI : I ≤ 1) :

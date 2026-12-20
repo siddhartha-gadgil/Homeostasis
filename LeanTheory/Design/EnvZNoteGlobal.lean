@@ -7,15 +7,18 @@ module
 
 public import LeanTheory.Design.EnvZNoteBoundary
 public import LeanTheory.Design.EnvZNoteUnit
+public import LeanTheory.Design.EnvZNoteDiameter
 
 /-! # Global convergence for EnvZ–OmpR under growth, from nonnegative initial data
 
-`EnvZNoteContraction.contraction` and `EnvZNoteUnit.unit_global` assume that the trajectory stays
+`EnvZNoteContraction.contraction`, `EnvZNoteDiameter.diameter_global` and
+`EnvZNoteUnit.unit_global` assume that the trajectory stays
 nonnegative. `EnvZNoteBoundary.growth_nonneg` proves forward invariance of the nonnegative orthant.
-Combining them, the two results need only a nonnegative initial state:
+Combining them, the three results need only a nonnegative initial state:
 
 * `contraction_of_nonneg`: if `m² > (k₆p⋆ + k₉a⋆)(k₆r⋆ + k₉y⋆)`, every growth trajectory from a
   nonnegative initial state converges to the positive equilibrium `x⋆`;
+* `diameter_global_of_nonneg`: the same conclusion if `m > m₀ = max{k₂, k₃, k₁₁, k₁₁ + k₃ − k₂}`;
 * `unit_global_of_nonneg`: at unit rates, `E = 1`, `0 < I ≤ 1` and every `m > 0`, the positive
   equilibrium is unique and attracts every trajectory from a nonnegative initial state.
 
@@ -45,6 +48,19 @@ theorem contraction_of_nonneg {k : Fin 11 → ℝ} {m E I : ℝ} (hk : ∀ i, 0 
     Tendsto x atTop (𝓝 xs) :=
   contraction hk hm hxs hcond hx
     (EnvZBoundary.growth_nonneg hk hm.le hE hI (growthTrajectory_bridge hx) h0)
+
+/-- **Paper Prop. 9.6 from a nonnegative initial state.** If all rates are positive and
+`m > max{k₂, k₃, k₁₁, k₁₁ + k₃ − k₂}` (paper indexing), every growth trajectory from a
+nonnegative initial state converges to the positive equilibrium `x⋆`. -/
+theorem diameter_global_of_nonneg {k : Fin 11 → ℝ} {m E I : ℝ} (hk : ∀ i, 0 < k i)
+    (hm : max (max (k 1) (k 2)) (max (k 10) (k 10 + k 2 - k 1)) < m)
+    (hE : 0 ≤ E) (hI : 0 ≤ I) {xs : Fin 8 → ℝ} (hxs : PositiveSteady k m E I xs)
+    {x : ℝ → Fin 8 → ℝ} (hx : GrowthTrajectory k m E I x) (h0 : ∀ i, 0 ≤ x 0 i) :
+    Tendsto x atTop (𝓝 xs) :=
+  diameter_global hk hm hxs hx
+    (EnvZBoundary.growth_nonneg hk ((hk 1).le.trans
+      ((le_max_left _ _).trans ((le_max_left _ _).trans hm.le))) hE hI
+      (growthTrajectory_bridge hx) h0)
 
 theorem unit_global_of_nonneg {m I : ℝ} (hm : 0 < m) (hI0 : 0 < I) (hI : I ≤ 1) :
     ∃! xs, PositiveSteady (fun _ => 1) m 1 I xs ∧
