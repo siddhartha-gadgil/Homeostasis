@@ -15,7 +15,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo d830c064c38fca867ff382160c55adec06683830/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo cf5b3525e10aaf8f618dfe155f0478f639fb57ab/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -57,8 +57,9 @@ In particular, observing a square root alone cannot identify dilution.
 
 \textbf{Long-time response.} If the nine first-order rates are sufficiently close,
 every nonnegative start converges for all positive protein totals, dilution
-and independently chosen association rates (Sections 19--21). At arbitrary rates, convergence of any one
-species forces convergence of all eight (Sections 9 and 16--18).
+and independent association rates (Sections 19--21). At arbitrary rates,
+$4m\ge k_8+k_{11}$ suffices (Section~\ref{sec:area}). Even outside these
+regimes, convergence of any species forces all eight to settle.
 
 \textbf{Interpretation.} The optimum concerns free output at fixed regulator
 supply. Fitness, protein production costs and the mapping from OmpR-P to
@@ -74,7 +75,7 @@ kinetic constants remain approximately fixed.
 
 \smallskip
 {\small\color{ink}\textbf{Evidence.} Teal theorem names link to the Lean source
-for the equilibrium results. Sections 7--21 distinguish the separate
+for the equilibrium results. Sections 7--24 distinguish the separate
 computer-assisted stability proofs, Lean lemmas and open questions.}
 
 \page{Balanced growth and the closed threshold}
@@ -502,7 +503,7 @@ optimal sensor abundance in Section 3 maximizes the eventual free output
 even when the initial concentrations are far from equilibrium.
 Section 19 gives an explicit tolerance by a different method.
 
-\textbf{Unit rates.} The dilution bound in Section 16 handles $m\ge1$.
+\textbf{Unit rates.} Section 16 handles $m\ge1$, and Section~\ref{sec:area} covers $m\ge1/2$.
 For $0\le m\le1$ work on an interior omega set as in Section 8.
 Write $H=p_*, M=a_*, G=r_*, g=M/H$. In the error coordinates
 $(a,z,t,c,h,r)$ eliminate $p,y$ by the totals. The two identities
@@ -1232,6 +1233,159 @@ neighbourhood of the closed threshold uniform on compact parameter ranges
 including zero inverse speeds. Away from that neighbourhood the transfer
 result requires global convergence of the reduced model. Global convergence
 for unrestricted rates remains open.
+
+\page{A dilution test using only catalytic turnover}
+\label{sec:area}
+\textbf{Theorem.} For arbitrary positive rates and protein totals, every
+nonnegative start converges to the positive equilibrium if
+\[
+                         \boxed{4m\ge k_8+k_{11}.}
+\]
+These are the two rates at which complexes release modified regulator.
+For equal catalytic rates, dilution at half that rate suffices even if
+nucleotide exchange is much faster. The earlier diameter test can give a
+smaller bound when $k_8$ is large. Neither test locates a transition to
+oscillations.
+
+\textbf{Why areas suffice.} On the fixed totals, a failure of convergence
+would give an \gc{36_transverse.md}{invariant measure on transverse
+directions} away from equilibria with nonnegative average growth.
+The area spanned by the velocity and a variation is the speed times the
+length of its transverse projection. Speed is bounded above and away from
+zero on this compact set, so exponential decay of all such areas is enough.
+
+\textbf{Proof sketch.} For two tangent solutions take the six rows of
+variations of
+\[
+                 (-(p+c),y+h,h,h+a,h+a+z,-c).
+\]
+Remove dilution by multiplying both solutions by $e^{mt}$. The resulting
+linear equation is a sum of terms $\nu(U-\mathrm{Id})$. Most updates $U$
+copy a row or set it to zero. The $k_{11}$ update subtracts row 3 from
+rows 2 and 3, and the $k_8$ update subtracts row 6 from rows 1, 2, 5 and 6.
+All assignments are simultaneous. Since $U-\mathrm{Id}$ has rank one,
+the corresponding generator on the fifteen minors is
+$\nu(\wedge^2 U-\mathrm{Id})$. Thus independent Poisson clocks of rates
+$\nu$ applying these maps reproduce the area equation in expectation.
+The randomness is a proof device for the deterministic model.
+
+For each catalytic clock double its rate and average its area map with
+the identity. This preserves the generator. An
+\gc{computations/verify_catalytic.py}{exact rational check} of
+\gc{computations/catalytic.txt}{2,071 linear forms} gives a norm in which
+copies and resets have norm at most one and the averaged maps at most
+$5/4$. Restoring dilution, the expected norm over one time unit is bounded
+by the initial norm times
+\[
+             \exp\{2(k_8+k_{11})(5/4-1)-2m\}\le1 .
+\]
+The ordered events $k_{10},k_1,k_3,k_5,k_7$ with no others leave only
+row 2, killing all minors. This event has uniformly positive probability
+on the compact set, giving strict contraction even at equality.
+See the \gc{63_copy.md}{row equations} and
+\gc{65_catalytic.md}{norm certificate and proof}.
+
+\page{Fast reversible reactions at any growth rate}
+\label{sec:reversible}
+Which steps have to be fast for the circuit to settle even in the absence
+of growth? The following tests concern finite rates in the eight-species
+system. They hold for every $m\ge0$. Here and in the next section, at
+$m=0$ use the conserved totals and the closed-system classification,
+excluding the stationary boundary start above threshold.
+
+\textbf{An explicit bound.} Put
+\[
+      L=\frac{k_2k_4}{k_3+k_4},\qquad M=\max(k_5,k_8,k_{11}).
+\]
+Then \gc{62_fast_area.md}{global convergence holds} if
+\[
+      \min\{L,k_4,k_{10}+k_{11},k_7+k_8\}\ge4000M .
+\]
+The bound is conservative. It places no restrictions on $k_1$, either
+association rate or either protein total. The proof follows variations
+of $p+c$ and $y+h$ in a moving coordinate system. The decay rate of
+their area can approach zero as abundances change. Bounding the accumulated
+coupling to the other four coordinates by the integral of this same decay
+rate yields a uniform test. The
+\gc{computations/verify_fast_area.py}{symbolic check} verifies the block
+identities and numerical margins.
+
+\textbf{When dissociation can be slow.} Keep $k_5,k_8,k_{11}$ in compact
+positive ranges. Define the ATP-bound fraction for isolated reversible
+nucleotide exchange by
+\[
+             \pi=\frac{k_1k_3}{k_1(k_3+k_4)+k_2k_4}.
+\]
+If either $k_{10}$ or $\pi$ has a positive lower bound, it suffices that
+\[
+                   \min\{L,k_4,k_7+\pi k_6 E\}
+\]
+be sufficiently large. The threshold is uniform in $k_9,I,m$.
+In particular, abundant sensor or rapid association can compensate
+for slow dissociation of the transfer complex.
+
+For large $k_7$ the \gc{63_copy.md}{proof traces copied rows backwards}
+to show that two rows lose independent ancestry with sufficient probability.
+To replace $k_7$ by $k_7+\pi k_6 E$, the
+\gc{64_turnover.md}{turnover argument} shows that the integral of
+$k_7+k_6(p+r)$ over each fixed time window diverges uniformly along
+a putative sequence of failures. This step uses the concentration equations.
+
+A \gc{61_area.md}{complementary result} needs only an upper bound on $k_{10}$.
+Keep both totals, $k_5,k_8,k_9,k_{11}$ and the ratios $k_2/k_1,k_3/k_4$
+in compact positive ranges. Then $\min(k_1,k_4,k_7+k_8)$ sufficiently
+large guarantees convergence uniformly in $k_6$.
+
+\page{Slow growth with strong binding or abundant regulator}
+\label{sec:slow}
+\textbf{Two strong associations.} Measure time in units with $k_5=1$.
+On any compact positive set of first-order rates satisfying
+\[
+        2/3\le k_1,k_2\le3/2,\qquad k_8\ge1,\qquad 1/2\le k_{11}\le1 ,
+\]
+there are $\epsilon>0$ and $K<\infty$ such that convergence holds for
+\[
+           0\le m\le\epsilon,\qquad \min(k_6,k_9)\min(E,I)\ge K .
+\]
+This includes comparable large pools as well as rapid binding at fixed
+totals. Neither ratio $E/I$ nor $k_6/k_9$ needs to stay bounded.
+
+In a limiting failure, each free binding pair lies on a decreasing
+graph. Integrating one coordinate against the differential of its partner
+therefore gives a bounded endpoint term. The
+\gc{66_joint.md}{joint frequency argument} weights the two integrals
+so their leading cross terms cancel. A
+\gc{computations/verify_joint.py}{polynomial check} gives the frequency
+sign for both inputs together, excluding the limiting fluctuation.
+
+\textbf{Abundant OmpR with finite output binding.} Fix $E$ and all rates
+except $k_6$, now in arbitrary time units. Define the limiting concentrations
+and flux $f$ by
+\[
+\begin{gathered}
+ k_2 z=k_1a,\quad k_3 z=(k_4+k_5)t,\quad k_5t=k_8c=k_{11}h=f,\\
+ k_9ay=(k_{10}+k_{11})h,\qquad a+z+t+c+h=E .
+\end{gathered}
+\]
+Put $q=k_1a/f$, $\ell=z+t+c$, $\lambda=a\ell/(q(a+\ell))$ and
+$\beta=k_{11}/(k_{10}+k_{11})$. If
+\[
+  2\beta h\ge\ell+\lambda,\qquad
+  \beta+(1-\beta)\frac{h-(\ell+\lambda)/(2\beta)}{E}\ge\frac34 ,
+\]
+convergence holds for sufficiently large $I$ and $k_6 I$ and sufficiently
+small $m\ge0$, with simultaneous thresholds.
+
+The \gc{67_weighted.md}{weighted estimate} uses the fact that the
+dephosphorylation complex can decay only at a bounded fractional rate.
+This controls growth of a reciprocal weight. An
+\gc{computations/verify_shift.py}{exact polynomial test} then establishes
+dissipation for a shifted linear filter even when the earlier
+\gc{11_kernel.md}{positive kernel criterion} fails. For example,
+$(a,z,t,c,h,y)=(0.1,10,10,10,100,10)$ with $q=1$ and
+$k_4/k_5=k_{10}/k_{11}=0.1$ passes both displayed inequalities although
+the earlier kernel changes sign. Convergence for unrestricted rates and
+totals remains open.
 
 \clearpage
 \begin{thebibliography}{9}
