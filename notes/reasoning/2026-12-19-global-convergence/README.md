@@ -1,7 +1,13 @@
 # Global convergence of the Fig. 2D EnvZ–OmpR system
 
 **Status on 20 December 2026.** The unrestricted theorem remains open.
-The [unit-rate theorem](42_unit_totals.md) covers **both totals arbitrary**
+The [polyhedral norm theorem](58_polytope.md) gives global convergence
+for **all totals, all dilution rates and both association rates arbitrary**
+when the nine first-order rates are equal, and on an explicit family
+including unbounded transfer-complex dissociation. The
+[deformation proof](59_open_polytope.md) gives a full-dimensional open
+set of first-order rates near a specified unequal vector with the same
+uniformity. The earlier [unit-rate theorem](42_unit_totals.md) covers **both totals arbitrary**
 and every nonnegative dilution. The [open neighbourhood theorem](43_open_rates.md)
 extends it to simultaneous perturbations of all eleven rates with a
 common neighbourhood independent of totals and growth. The
@@ -167,3 +173,48 @@ proves convergence when both totals are sufficiently large and their
 ratio is sufficiently far from one, uniformly over dilution. The proof
 uses [three frequency inequalities](44_fast_limits.md) with an
 [exact polynomial check](computations/verify_large_limits.py).
+
+The [constant offset argument](46_fluctuations.md) strengthens the
+three frequency tests to oscillation bounds. The [explicit ratios](47_ratio.md)
+give rate-dependent abundance cutoffs for the large-pool theorem.
+The [fourth frequency test](48_fourth_row.md) adds ADP-bound EnvZ
+with a [Lean sign check](lean/FourthRow.lean). Together they show
+that failures with excursions small relative to the totals require
+two simultaneous limiting balance identities.
+
+The [sharp frozen-slope calculation](49_frozen.md) uses a
+[quartic check](computations/verify_double.py) to exclude excursions
+smaller than order square root of enzyme total. A
+[static graph Lyapunov function](50_static.md) handles a neighbourhood
+of unequal rates containing two double transitions. The
+[integer and interval checks](computations/verify_static.py) also show
+instability under arbitrary external switching there.
+
+The [transfer-complex energy](51_lift.md) gives a rate family with
+unbounded fast first-order constants. The [lag estimate](52_lag.md)
+gives a finite test and allows both association constants to grow
+independently. [Full kinetic certificates](53_all_abundances.md)
+give explicit thresholds independent of both totals and both association
+constants. A [local obstruction](54_outward.md) shows why simply
+varying the energy weights cannot cover all positive rates even at a
+globally convergent equilibrium. These four notes link to rational
+checks using SymPy.
+
+The [three nullcline reductions](55_nullclines.md) have Hurwitz
+linearizations at all positive equilibria, with an
+[exact polynomial check](computations/verify_qss.py). Using one of
+these graphs as [exact coordinates](56_one_graph.md) overcomes the
+specific obstruction in 54. [Fast exchange](57_fast_exchange.md)
+proves that global convergence of any reduced system passes to
+sufficiently fast finite exchange, including the threshold case.
+The [polytope](58_polytope.md) and its
+[open extension](59_open_polytope.md) use separate
+[vertex](computations/verify_polytope.py) and
+[relative-interior](computations/verify_polytope_open.py) checks.
+SciPy suggests supports and SymPy verifies all signs and identities
+over the rationals. Keep assertions enabled.
+
+The [explicit neighbourhood](60_box.md) covers independent changes
+of 0.01% relative to A, with unrestricted association rates. The
+[rational checker](computations/verify_box.py) uses
+[62 columns](computations/ball.txt) and the binding maps of 58–59.

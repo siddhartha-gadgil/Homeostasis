@@ -138,3 +138,91 @@ small compared with either total. The frequency checker verified the
 three signs with 1484, 496 and 305 terms. This excludes divergent
 abundance ratios. Comparable totals at slow growth lead to a remaining
 piecewise linear problem.
+
+46–48. The previous turn completed the paper update. For the remaining
+large-pool problem, constant offsets can be removed by projecting the
+steady solution line onto one binding graph. The fourth frequency sign
+uses the real-part separation supplied by the positive synthesis term.
+A separate excursion estimate integrates the release cost of h during
+a positive y episode. This gives explicit ratio cutoffs while leaving
+the common size threshold existential. The small-relative-excursion
+case now requires the cubic and ratio identities in 48. Both the
+FourthRow Lean file and the repository axiom audit passed.
+
+Next investigate simultaneous switching of both limiting graphs.
+When the cubic and ratio both hold, the centred binding graphs can
+remain curved at the scale of the deviations. A proof just on the
+piecewise linear system at the total scale would leave this gap.
+
+49–50. The previous turn established the fourth oscillation bound.
+For the double transition the frozen quartic is strictly stable for
+all constant slopes, with a sharp bound given by one corner. Both
+endpoint calculations passed with 46,085 terms each. Curvature of the
+binding graph then gives a square-root lower bound on M. At a test
+point where external switching is unstable, two graph primitives give
+strict dissipation for all actual limiting graphs. The integer minors
+and ball arithmetic trace passed. The new files remain research notes.
+
+Next investigate loss of the primitive inequality as A and O increase
+along the family A=O=n, C=D=F=J=1, B=1/(6(n+1)). The common quadratic
+test already fails at n=50 by the switched example. Preliminary
+optimization of the static primitive inequality loses feasibility
+between 50 and 100. This last observation is numerical only.
+
+51–54. The previous turn verified a frozen bound and a static example.
+Including c as an energy coordinate gives a damped oscillator estimate
+uniform in the family beyond n=50. The first draft missed the Oa term
+in the r+c balance. Restoring it and keeping Oa as an independent
+quadratic variable gives 200 strict matrix tests, all passed with
+a margin of 1/500 on the symmetrized matrices. The two lag equations
+and energy correction were checked symbolically. Keeping the full
+quadratic form proves convergence under three explicit rate conditions
+for all totals and both arbitrary association rates, with 528 verified
+dissipation matrices. At a different positive equilibrium, the retained
+part of the projected Jacobian has a positive eigenvalue. A separate
+direct certificate proves global convergence there. The outward
+example and direct certificate also passed exact verification.
+
+For further work, mixed lag terms are necessary for smooth projected
+energies with positive slow Hessian at the example in 54. Try controlling
+their large kinetic coefficients by using the exact dependence of each
+coefficient on both the projected difference and its lag, or combine
+a projection for one pair with the direct secant for the other.
+
+55–59. The preceding turn established the limitations of constant-product
+projection. Using the actual complex nullclines gives three stable
+reduced Jacobians by exact polynomial tests. Partial projection also
+gives a full kinetic certificate including the outward example.
+The limiting argument at fixed association-to-release ratios uses
+uniform tracking of differences to include zero inverse speeds in
+the closedness theorem. All three reductions and the 108 energy
+inequalities of 56 passed their checkers.
+
+The new common polyhedral norm uses both binding rates as arbitrary
+nonnegative gains. Starting from signed scaled axes and closing
+under binding projections, two extensions at failed tangent tests
+sufficed to find a 64-vertex certificate. All 1,152 rational cone tests
+passed with weight sum at most 25/2. Positive dilution gives exponential
+decay on the class. At zero dilution a proper invariant face would
+force a nonzero kernel. Moving the mass face gives an open extension:
+90 interior and 38 relative-interior tests passed, including the
+coordinate subspace checks. This extends the unit-rate result to
+unrelated association rates and all totals and growth simultaneously.
+
+The unrestricted question remains open. The external switching
+obstruction 33 prevents simple extension of the same gain argument
+to all rates. A useful next attack is to retain the dependence of
+both variable gains on the state in the polyhedral test. For explicit
+bounds in 59, test perturbed Euler images on the mass cone, and
+control the radial movement of the remaining vertices by strict slack.
+
+The three lemmas in lean/Polytope.lean and the repository axiom
+audit passed. The polytope theorem as a whole is not formalized.
+
+## 60. Explicit tolerance at equal first-order rates
+
+Enlarging the vertex list and closing under all six binding maps
+allowed a moving mass face even at the equal-rate point. All 168
+distinct endpoint tests passed with rational reconstruction at
+radius 1/10000. This removes the association ratio restriction of 43.
+The unrestricted global question remains open.
