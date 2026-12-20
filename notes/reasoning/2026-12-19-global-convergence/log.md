@@ -843,3 +843,12 @@ The proof uses a basin boundary and a constrained area limit at
 divergent free-regulator binding. At large output association on
 the active sensor scale an interval argument identifies the smaller
 of the two available pools, allowing the reset estimate of 98.
+
+### 117. One-sided rate comparison for fast nucleotide exchange
+
+Three regions in the normalized phosphorylation and removal rates
+cover the faster-transfer direction, including rapid catalytic
+release from a slowly dissociating complex. The integer grid search
+gave a 33-form certificate for the intervening triangle.
+Rational checks of all 376 images passed. Only O≤I+J remains
+of the interval comparison in 116.

@@ -484,3 +484,7 @@ with python-flint and assertions enabled.
 complexes dynamic at fast nucleotide exchange. Run the
 [integer area check](computations/verify_overlap.py) with Python 3
 and assertions enabled.
+
+[Fast catalytic transfer](117_transfer_faster.md) drops one comparison
+from 116 by three area norms. Run the [checker](computations/verify_transfer_faster.py)
+with SciPy and assertions enabled, keeping the JSON certificate alongside it.
