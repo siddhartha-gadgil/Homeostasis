@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 0284eb304b04eb05c9372be46c01bb5ac40d867d/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 7807728a85aab80ffcaa3a4f0003f539273a92f0/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -3487,6 +3487,87 @@ reference rates and zero growth, the corollary to
 Theorem~\ref{thm:fastcomplex} keeps $J/F$ bounded above and
 away from zero. Thus the same compactness and linearization
 argument gives a single neighbourhood for all transfer rates.
+
+\Needspace{16\baselineskip}
+\subsection*{Slower delivery with a reserve of free OmpR}
+Abundant regulator can accelerate the binding of EnvZ-P
+without changing the catalytic rate inside a complex.
+We now ask how much free OmpR suffices to remove the
+slow growth assumption when delivery is relatively slow.
+
+\begin{theorem}[Capture and release at every growth rate]\label{thm:outputrows}
+Set $A=B=C=D=F=N=O=1$. At a positive equilibrium write
+$g=br_*$. Each of the following suffices for global convergence
+with the closed convention of Section~\ref{sec:boundary}.
+\[
+ \begin{array}{ll}
+ g\ge1/4,& J\ge1/4,\\
+ 0<J,g\le1,& U\ge(1-J)(1-g).
+ \end{array}
+\]
+When $J,g\le1$ and $m>0$ the norm estimate of
+Theorem~\ref{thm:rateorder} holds on prescribed totals.
+\end{theorem}
+
+In particular, for $J\ge1/4$ the test $b(I-E-1/k)\ge1/4$
+suffices for every growth rate and every $U>0$.
+Indeed for $J\le1$ we have $y_*\le1/k$ and $c_*+h_*\le E$,
+while Theorem~\ref{thm:fastdelivery} covers $J\ge1$ directly.
+The reserve depends on the unphosphorylated pool, so a large
+ratio of total OmpR to EnvZ alone cannot verify it.
+In the second test rapid dissociation helps to ensure
+convergence even though it reduces the chance of delivery.
+
+\textbf{Changing the transfer coordinate.}
+The \gc{143_output_rows.md}{proof} replaces the deviation $c$
+by $\lambda c$ at fixed $w=c+r$, for $0<\lambda\le1$.
+Writing $v$ for $b$ times the actual free EnvZ-P concentration,
+the transformed coefficients are
+\[
+ \widetilde J=J/\lambda,\qquad \widetilde g=\lambda g,\qquad
+ \widetilde v=\lambda v,\qquad
+ \widetilde U=U+J+g-\widetilde J-\widetilde g+(1-\lambda)v.
+\]
+For the second test take $\lambda=J$. Then $\widetilde U\ge0$
+and the first norm of Theorem~\ref{thm:slowgrowth} applies.
+In the first test we need only $J,g\le1$ by the previous theorems.
+For $g>J$ take $\lambda=J/g$ to interchange $J$ and $g$.
+
+\textbf{Linear forms varying with the equilibrium.}
+For $1/4\le g\le J\le1$ put $s=1-ky_*\in[0,1]$.
+Adjoin the forms $W-sd$ to a fixed list, using
+\gc{computations/output_rows_face.json}{29 slopes} $d$.
+If $B_0$ is the drift matrix with the capture term $g$ retained
+but before the other binding terms, dissociation and dilution,
+then $WB_0=-sa/2$ with $a$ the first coordinate row. Thus
+an Euler step changes the slope to $d+(dB_0+a/2)/100$.
+The \gc{computations/verify_output_rows.py}{exact checks}
+keep these slopes in their convex hull and verify the binding
+and dissociation replacements. The fixed lists have
+\gc{computations/output_rows_lower.json}{428 rows} for
+$1/4\le g\le3/8$ and \gc{computations/output_rows_upper.json}{341 rows}
+for $3/8\le g\le1$. As in the closed proof, the maximum
+absolute value of the forms is nonincreasing before dilution.
+
+\Needspace{13\baselineskip}
+\begin{corollary}[Further compensation by capture]
+Under the same seven rate equalities, $g\ge1/4$ and
+$Jg\ge1/16$ suffice for global convergence. In particular,
+\[
+ b(I-E-1/k)\ge\max\{1/4,1/(16J)\}
+\]
+suffices for every growth rate.
+\end{corollary}
+
+Only $J<1/4$ and $g<1$ need checking. Take $\lambda=1/(4g)$.
+Then $\widetilde g=1/4$, $\widetilde J=4gJ\in[1/4,1]$ and
+\[
+ \widetilde U=U+(g-1/4)(1-4J)+(1-\lambda)v\ge0.
+\]
+The preceding norm allows this time-dependent coefficient.
+The bound on totals follows as above. Thus a larger free
+regulator reserve permits a lower catalytic rate in this test.
+It gives no lower bound on the eventual phosphorylated fraction.
 
 \page{Slow autophosphorylation of EnvZ}
 \label{sec:autophos}
