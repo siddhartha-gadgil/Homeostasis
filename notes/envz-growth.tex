@@ -15,7 +15,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo cf5b3525e10aaf8f618dfe155f0478f639fb57ab/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo cfad322f9f63d8ccdf2d2704b8602a93f04c8f7c/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -58,8 +58,10 @@ In particular, observing a square root alone cannot identify dilution.
 \textbf{Long-time response.} If the nine first-order rates are sufficiently close,
 every nonnegative start converges for all positive protein totals, dilution
 and independent association rates (Sections 19--21). At arbitrary rates,
-$4m\ge k_8+k_{11}$ suffices (Section~\ref{sec:area}). Even outside these
-regimes, convergence of any species forces all eight to settle.
+$4m\ge k_8+k_{11}$ suffices (Section~\ref{sec:area}). Convergence also holds when either
+protein pool is sufficiently small, however abundant the other is
+(Section~\ref{sec:scarce}). In general, convergence of any species
+forces all eight to settle.
 
 \textbf{Interpretation.} The optimum concerns free output at fixed regulator
 supply. Fitness, protein production costs and the mapping from OmpR-P to
@@ -75,7 +77,7 @@ kinetic constants remain approximately fixed.
 
 \smallskip
 {\small\color{ink}\textbf{Evidence.} Teal theorem names link to the Lean source
-for the equilibrium results. Sections 7--24 distinguish the separate
+for the equilibrium results. Sections 7--27 distinguish the separate
 computer-assisted stability proofs, Lean lemmas and open questions.}
 
 \page{Balanced growth and the closed threshold}
@@ -1386,6 +1388,173 @@ $(a,z,t,c,h,y)=(0.1,10,10,10,100,10)$ with $q=1$ and
 $k_4/k_5=k_{10}/k_{11}=0.1$ passes both displayed inequalities although
 the earlier kernel changes sign. Convergence for unrestricted rates and
 totals remains open.
+
+\clearpage
+\page{When either protein is scarce}
+\label{sec:scarce}
+Fix compact positive ranges for $k_1,\ldots,k_5,k_{10},k_{11}$.
+The three rates $k_6,k_7,k_8$ of phosphotransfer may vary independently
+over all positive values. Throughout this section and the next two, use
+arbitrary nonnegative starts for $m>0$ and the prescribed totals and
+boundary classification of Section 8 for $m=0$.
+
+\textbf{A uniform small-pool theorem.} There exists $\epsilon>0$ depending
+only on those seven ranges such that
+\[
+                 k_9\min(E,I)<\epsilon
+\]
+implies global convergence for every $m\ge0$. At fixed output association
+rate, making either protein sufficiently scarce therefore rules out
+sustained oscillations, however abundant its partner becomes. The theorem
+gives no numerical estimate of scarcity in a cell.
+
+\textbf{Why the two cases differ.} When EnvZ is scarce, the concentration
+$a$ is small and the free output changes slowly on bounded time intervals
+on a putative recurrent set. The
+\gc{70_frozen_copy.md}{small-sensor proof} freezes the derivatives of
+the binding flux $k_9ay$ on each such interval. In cumulative flux
+coordinates the linearized equations then copy values between coordinates.
+Pairs of coordinates lose area even when the derivatives of $k_6pr$ vary
+rapidly. A finite cover of the frozen parameters gives a common contraction
+estimate. See the \gc{computations/verify_frozen_copy.py}{coordinate checks}.
+
+When OmpR is scarce, the unbounded transfer flux presents a different
+problem. Write $u=y+h$. On the prescribed totals,
+\[
+ \dot u=k_8c-k_{11}h-mu,\qquad
+ (z-u)'=k_1a+k_4t-(k_2+k_3+m)z+k_{11}h+m(E+u).
+\]
+Subtraction removes $k_8c$ exactly. In the
+\gc{71_small_pools.md}{small-regulator proof}, the two complexes then
+act as exponential filters on deviations of $u$ from equilibrium.
+With stars denoting equilibrium values, their combined delay estimate is
+\[
+ \frac{k_8 k_6p_*}{(k_6p_*+k_7+k_8+m)^2}
+ +\frac{k_{11} k_9a_*}{(k_9a_*+k_{10}+k_{11}+m)^2}\le\tfrac12 .
+\]
+Each summand is at most $1/4$ by AM--GM. This leaves room to absorb the
+remaining errors as $k_9I$ and $I/E$ tend to zero. The first case already
+covers small $k_9I$ when $I/E$ is bounded below.
+See the \gc{computations/verify_small_pools.py}{balance identities}.
+
+\textbf{Slow transfer.} With any fixed upper bound on $k_9E$, there is
+also a $\delta>0$ such that convergence holds at every dilution rate if
+\[
+          \min\left\{k_8,\frac{k_6(E+I)k_8}{k_7+k_8}\right\}<\delta .
+\]
+The \gc{69_slow_area.md}{area argument} controls the recent history of
+two variations at a maximum of their weighted area. In particular, slow
+catalysis alone suffices even with unlimited OmpR and rapid association.
+See the \gc{computations/verify_slow_transfer.py}{area equations}.
+
+\page{Unequal protein abundances}
+\textbf{Abundant OmpR with finite transfer speed.} The last test in
+Section~\ref{sec:slow} assumes large $k_6I$. If $k_6I$ tends to a finite
+$\xi>0$, phosphorylated EnvZ can retain a positive share of the sensor
+pool. Fix $E$ and all rates except $k_6$. Keep the limiting balances
+in that test, replacing the sensor total equation by
+\[
+        \xi p=(k_7+k_8)c,\qquad a+z+t+p+c+h=E .
+\]
+Keep $q=k_1a/f$ and $\beta=k_{11}/(k_{10}+k_{11})$, and put
+\[
+ L=z+t+p+c,\qquad
+ \gamma=\beta+(1-\beta)\frac{h-(L+a/q)/\beta}{E}.
+\]
+The \gc{68_four_shift.md}{four-stage estimate} guarantees convergence
+for sufficiently large $I$, sufficiently small $m\ge0$ and $k_6 I$
+sufficiently close to $\xi$ if
+\[
+ \beta h\ge L+a/q,\qquad
+ \frac{\gamma-27/32}{q}\ge
+ \frac{11}{10}\left(\frac34-\frac{2\gamma}{3}\right)+\frac{L}{27h}.
+\]
+For example, take $a=z=t=p=c=f=q=1$, $h=7$, $k_4=k_7=1$ and
+$k_{10}/k_{11}=1/100$. Then $\xi=2$ and both inequalities are strict.
+The \gc{computations/verify_four_shift.py}{polynomial check} accounts
+for the extra stage due to free phosphorylated sensor.
+
+\textbf{Abundant EnvZ.} Return to the seven compact rate ranges of
+Section~\ref{sec:scarce}. There exists $K<\infty$ depending only on
+these ranges such that
+\[
+                       k_9 I\ge K,\qquad E/I\ge K
+\]
+imply convergence for all positive $k_6,k_7,k_8$ and every $m\ge0$.
+The \gc{74_output_graph.md}{proof for separated abundances} controls
+the output even when the transfer rates change with the totals.
+It includes a \gc{computations/verify_output_graph.py}{polynomial sign test}.
+
+\textbf{What could still go wrong at high sensor abundance?}
+Consider any sequence of failures with $E/I\to\infty$. The preceding
+two sections confine $k_9 I$ between positive finite bounds. The
+\gc{72_transfer_limits.md}{transfer reduction} then gives, after taking
+a subsequence,
+\[
+ k_6E\to P>0,\quad k_8\to J>0,\quad k_7\to D\ge0,\quad
+ mk_9E\to M\ge0 ,
+\]
+all finite. In particular $m\to0$. At fixed positive $k_6,k_9$, even
+allowing $k_7,k_8$ and dilution to vary, such a sequence is impossible.
+To retain both stages of transfer, association must slow as EnvZ increases.
+
+\page{The remaining two-stage limit}
+\label{sec:twostage}
+Scale all concentrations by $k_9$ and write $R=\lim k_9 I$.
+Use the preceding limits and the limiting first-order rates. Put
+\[
+ \tau=\frac{1}{P+D+J},\qquad l=\frac{P+D+J}{PJ},\qquad
+ 0<\tau\le l/4 .
+\]
+The unphosphorylated regulator pool $w=r+c$ returns to free output
+through the flux $j=Jc$. With $y=R-w-h$, the limiting equations are
+\[
+\begin{aligned}
+ (a+h)'&=k_2z-k_1a, & t'&=k_3z-(k_4+k_5)t,\\
+ (z+w)'&=k_1a-(k_2+k_3)z+k_4t+k_{11}h+M,
+ & h'&=ay-(k_{10}+k_{11})h,\\
+ w'&=k_{11}h-j, & \tau j'&=w/l-j .
+\end{aligned}
+\]
+A failure sequence requires a nonconstant compact invariant set separated
+from every equilibrium of this system. The positive equilibrium is locally
+exponentially stable. See the \gc{72_transfer_limits.md}{limit proof}
+and \gc{computations/verify_return.py}{transfer identities}.
+
+\textbf{A necessary abundance inequality.} Define
+\[
+ \alpha=\frac{k_3k_5}{k_2(k_4+k_5)},\quad
+ \beta=\frac{k_{11}}{k_{10}+k_{11}},\quad
+ s_0=\frac{k_1\alpha}{\beta},\quad \rho=\frac{R}{s_0},\quad
+ c_0=\frac{k_1\alpha}{k_{11}} .
+\]
+At the positive equilibrium the flux $f$ and output $s_0/g$ satisfy
+\[
+          R=(l+1/k_{11})f+s_0/g,\qquad g=1+M/f .
+\]
+A \gc{73_return_phase.md}{frequency estimate} requires
+$\beta+(1+\alpha)/g>7/8$ for sustained motion. At a maximum of $h$
+on the invariant set, free output is at least $s_0/g$. Thus
+$\max h\le R-s_0/g$. Combining this amplitude bound with the frequency
+estimate gives the stronger \gc{75_return_sector.md}{necessary condition}
+\[
+ (g+c_0)(\rho-1/g)
+ \left(\beta+\frac{1+\alpha}{g}-\frac78\right)\ge\frac{441}{512}.
+\]
+
+\textbf{Consequences at finite abundance.} Set
+$k_1=\cdots=k_5=k_{11}=1$ and let $k_{10}$ range over a compact subset
+of $[1/2,\infty)$. For $k_9I\le9s_0/8$ the
+\gc{computations/verify_return_sector.py}{exact bound} excludes every
+$g\ge1$. Hence sufficiently large $k_9E$ guarantees convergence uniformly
+in all three transfer rates and dilution. For any fixed upper bound on
+$k_9I$, the \gc{computations/verify_return_box.py}{phase test} also
+suffices when $(k_6E+k_7+k_8)/(k_8k_6E)\le15$. At zero dilution this
+last test allows any compact positive range of $k_{10}$.
+
+These are analytical results with auxiliary algebra checks in Python.
+The new convergence proofs have not been formalized in Lean. Global
+convergence for unrestricted rates and totals remains open.
 
 \clearpage
 \begin{thebibliography}{9}
