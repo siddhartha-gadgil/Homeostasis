@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 398c001942111bae32078a4fc16ce3a588bb0b9c/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 8db868a1f4c60d1c30516e3d3336ebeb0bdcd0e6/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -1921,6 +1921,72 @@ so both inequalities persist for every larger $g$. For small $U$
 there is a gap between these sufficient ranges. At $g=J$
 the largest gain is zero. Failure of the test there gives
 no evidence of oscillations.
+
+\Needspace{17\baselineskip}
+\subsection*{Closing the capture gap uniformly at slow growth}
+A change in the association constant $b$ affects encounter
+frequency. A change in $U$ alters the probability $J/(U+J)$
+of phosphate delivery once a complex forms. The following
+test allows these constants to vary independently across
+arbitrary protein abundances. Its growth bound is uniform
+even when one protein becomes scarce or transfer complexes
+almost always deliver phosphate in the closed system.
+
+\begin{theorem}[Uniform slow growth across capture rates]\label{thm:closedcapture}
+There is an $\epsilon>0$ such that
+\[
+ 0\le m/F\le\epsilon,\qquad
+ \left\|F^{-1}(A,B,C,D,J,N,O)-(2,10,1,5,1/2,1,1)\right\|_\infty
+ \le\epsilon
+\]
+imply global convergence for every $U,b,k,E,I>0$, with the
+closed convention of Section~\ref{sec:boundary} at $m=0$.
+\end{theorem}
+
+\textbf{Why fixing the equilibrium coefficient matters.}
+The \gc{136_capture_gap.md}{switching obstruction} occurs
+even at fixed $1/3\le g\le7/10$ and $U=1/1000$. Allowing
+$L=ky_*$ to switch between $1/15$ and any smaller positive
+value, together with changes in the coefficient of $\Delta r$
+in the transfer flux, can give a periodic product with a
+multiplier above one
+(\gc{computations/verify_capture_gap.py}{polynomial checks}).
+This precludes a common nonexpanding norm for those switches.
+At the central rates in units $F=1$, the closed positive
+equilibrium fixes $L=1/15$
+throughout, whatever the value of $k$.
+
+The \gc{137_fixed_capture.md}{proof} covers $1/15\le g\le13/10$
+with a norm whose ball has
+\gc{computations/capture137.json}{171 opposite pairs} of
+generators. The \gc{computations/verify_capture_middle.py}{integer
+and rational checks} verify 712 distinct nonzero images
+under three replacements and the two endpoint Euler steps.
+Affinity in $g$ gives the entire interval. The face argument
+then gives convergence at the closed centre. Theorem~\ref{thm:capturefamily}
+covers both tails. For nearby rates one checks the underlying
+inequalities directly with $q=0.501$ and $q=1.6$ respectively,
+since some hypotheses of that theorem hold with equality at
+the centre.
+
+\textbf{Uniformity without bounds on binding.}
+Suppose convergence fails along a sequence tending to the
+closed centre. Scale $E=1$. Using both expansions of
+$\Delta(bpr)$ restricts the sequence to the middle interval
+and $U+bp_*<2$. The balances and the output bound then give
+$L\to1/15$. Normalize deviations by their maximum norm on
+each limit set. On bounded time intervals before a maximum
+the norm tends uniformly to one, since its possible rate of
+increase tends to zero. The balances force some interval on
+which the actual ADP-bound sensor concentration stays bounded
+away from zero. If $k$ diverges, rapid binding there drives
+the normalized output deviation to zero. Projecting onto
+$\Delta y=0$ along the binding reaction preserves the norm
+ball. Both the finite-rate generator and this projected
+generator have trivial kernel. A constant positive norm on
+an interval would give a nonzero kernel vector by averaging
+in a face, a contradiction in either case. This proof gives
+no numerical growth cutoff.
 
 \page{What changes when binding is fast?}
 \label{sec:qss}
