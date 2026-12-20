@@ -583,3 +583,8 @@ with python-flint and assertions enabled and both equal_growth JSON files.
 [Rapid delivery](140_rapid_delivery.md) covers unrestricted capture and
 dissociation at double catalytic speed. Run the [checker](computations/verify_rapid_delivery.py)
 with python-flint and assertions enabled alongside the three JSON files.
+
+[Unbounded catalytic transfer](141_moving_capture.md) uses four moving
+directions. Run the [middle](computations/verify_delivery_middle.py) and
+[moving](computations/verify_moving_capture.py) checks with python-flint,
+assertions enabled and the accompanying JSON files.

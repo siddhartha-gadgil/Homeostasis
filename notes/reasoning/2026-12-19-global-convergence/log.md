@@ -1037,3 +1037,10 @@ Two fixed balls now cover all output coefficients and capture rates.
 Scaling the transfer complex moves the capture coefficient to one
 when dissociation is strong. A box on the conserved face covers
 rapid capture with little dissociation. The two tests overlap at J=2.
+
+### 141. Four moving directions
+
+Only the lower lift on the x=0 side of the exposed box must vary
+with inverse turnover. Common endpoint representations in twelve
+coordinates give the continuum. Compactness then gives a uniform
+neighbourhood with no upper bound on catalytic transfer.
