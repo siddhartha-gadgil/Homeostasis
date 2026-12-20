@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 82ffcbae6db76be2e841fa6a5414a8919c28ff70/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo a4969b35edb5e4261a15e60a0169a05a2efa7373/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -109,11 +109,12 @@ of any one species forces all eight to settle (Section~\ref{sec:anyspecies}).
 
 \subsection*{Which convergence results matter for biology?}
 \textbf{Closest to measured abundances.} The OmpR excess in
-MC4100 \cite{CI} motivates Theorem~\ref{thm:ratio26}. It gives
-an explicit test at a $35$-fold excess, conditional on binding
-and first-order rates. Theorem~\ref{thm:finiteabundance} permits
-broader rate ranges with an unspecified abundance cutoff. Both
-allow arbitrary growth and finite nucleotide exchange.
+MC4100 \cite{CI} motivates two explicit tests at a $35$-fold
+excess. Theorem~\ref{thm:ratio26} uses comparable first-order rates.
+Theorem~\ref{thm:freecapture} allows almost every transfer complex
+to deliver phosphate in the closed system. Both cover all growth
+rates. Theorem~\ref{thm:finiteabundance} gives broader rate ranges
+with an unspecified abundance cutoff.
 
 \textbf{Slow growth.} The sensor allocation tests in
 Sections~\ref{sec:slow} and~\ref{sec:unequal} allow rapid or finite
@@ -775,7 +776,9 @@ neighbouring powers. This step gives uniformity over both totals.
 \label{sec:regimes}
 Sensor abundance, nucleotide exchange and phosphate delivery can each limit
 flux. The table identifies which other parameters must stay controlled when
-varying one of these.
+varying one of these. Slow ADP exchange limits redistribution between
+the two enzyme functions. Small $k_9$ instead limits capture of OmpR-P
+by the ADP-bound enzyme, even if this enzyme is readily available.
 
 \Needspace{6\baselineskip}
 \begin{theorem}[Four sufficient regimes]
@@ -1369,6 +1372,9 @@ For sufficiently large free sensor $z_*$ either of
 suffices for convergence. Here the rates leaving free sensor change
 with its abundance.
 \end{theorem}
+A large free pool at bounded nucleotide binding fluxes implies a long
+wait for free EnvZ to bind a nucleotide. Increasing expression at
+fixed nucleotide binding rates need not produce this limit.
 
 \textbf{Limits of two proof methods.} Even with stable frozen matrices,
 \gc{33_switching.md}{externally switching one binding coefficient}
@@ -1722,6 +1728,75 @@ discussed in Section~\ref{sec:threshold}. The example demonstrates the
 kinetic possibility without establishing that cells occupy
 this regime.
 
+\Needspace{16\baselineskip}
+\subsection*{Rapid capture by abundant free OmpR}
+Each free EnvZ-P molecule encounters free OmpR at rate
+$br_*$ at equilibrium. This rate can be large even if the
+sensor is scarce and most regulator remains unphosphorylated.
+
+\begin{theorem}[Free regulator and phosphate transfer]\label{thm:freecapture}
+In Theorem~\ref{thm:slowdissociation} replace $U\ge FK/D$ by
+\[
+ J\le O/2,\qquad br_*\ge G:=\max\left\{O,2J+\frac{2CF}{D+F-J}\right\}
+\]
+at a positive equilibrium. The same convergence and exponential
+norm conclusions hold. In particular, $b(I-E-Y)\ge G$
+suffices for the binding condition at every growth rate.
+\end{theorem}
+
+Indeed $y_*\le Y$ and $c_*+h_*\le E$, so the free pool
+$r_*=I-y_*-c_*-h_*$ is at least $I-Y-E$.
+The \gc{133_regulator_capture.md}{proof} uses
+$b\Delta(pr)=g\Delta p+bp\Delta r$ with $g=br_*$.
+In deviation coordinates put $X=a+z+t+h$ and
+$\delta=2F/(D+F-J)$. On the five base directions use
+$-2X+\delta t\le c\le w$. At the lower endpoint the
+undiluted drift satisfies
+\[
+ (c+2X-\delta t)'=(g-2J)(X-\delta t)+U(2X-\delta t)-\delta Cz .
+\]
+The $z$ direction requires $g\ge2J+C\delta$.
+The other part of the norm uses $U+g\ge O$, giving the
+two terms in $G$.
+
+Take the same first-order rates as above, $b=E=1$, $I=35$
+and $k=1/120$. Now $Y=8$ and $br_*\ge26$ exceeds $G=15/11$
+for every $U>0$ and $m\ge0$. At zero growth $y_*/I=8/35$.
+Since $p_*=1-20c_*$ and $h_*=c_*/2$, counting bound output
+as well gives
+\[
+ \frac{8}{35}<\frac{y_*+h_*}{I}<\frac{8.025}{35}.
+\]
+Thus near-certain phosphate transfer per encounter can coexist
+with moderate phosphorylation of the regulator pool. The
+abundance ratio is motivated by MC4100 \cite{CI}. Neither
+that ratio nor the phosphorylation fractions in
+Section~\ref{sec:threshold} establish the required kinetics.
+
+\Needspace{14\baselineskip}
+\begin{corollary}[A test independent of regulator abundance]
+Keep the first-order hypotheses of Theorem~\ref{thm:freecapture}
+and put $m_0=(J+O)/4$. If
+\[
+ bE\ge V\left[1+T_{m_0}(m_0+G)+(1+J/O)G/J\right],
+\]
+there is global convergence for all $I,k,U>0$ and $m\ge0$,
+with the usual closed boundary convention.
+\end{corollary}
+
+For $m\le m_0$, failure of both equilibrium tests implies
+$v=bp_*<V$ and $g=br_*<G$. But
+\[
+ bc_*=\frac{gv}{U+J+m},\quad Ft_*=(J+m)c_*+mp_*,
+ \quad Oh_*\le Jc_*,\quad a_*+z_*+t_*\le T_m Ft_* .
+\]
+Summing gives $bE$ strictly below the stated bound.
+For larger $m$ apply Section~\ref{sec:area}.
+At the first-order rates of the example, $bE\ge19$ suffices.
+Here $bE$ is the largest possible association rate per free
+OmpR if all sensor were phosphorylated and free. The test
+requires no estimate of that free fraction.
+
 \page{What changes when binding is fast?}
 \label{sec:qss}
 Fast association alone can drive most of a protein into a complex. Speeding
@@ -1747,6 +1822,9 @@ $0.10$ & 10 & $0.75$\\
 \end{tabular}
 \end{center}
 \end{theorem}
+The table allows ADP binding to be much faster than ATP binding
+if dilution is comparable to the other first-order rates. It gives
+a rapid-growth benchmark across the full range of binding strengths.
 The \gc{53_all_abundances.md}{proof} replaces each free pair by the
 positive pair with its current difference and equilibrium product.
 It retains the two errors as dynamical variables. A quadratic energy
