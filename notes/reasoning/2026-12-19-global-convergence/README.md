@@ -541,3 +541,7 @@ SymPy and NumPy with assertions enabled.
 [Nine rays](129_nine_rays.md) gives explicit first-order rate
 comparisons with no restrictions on protein abundance, association
 rates or growth. The polyhedral proof is by hand.
+
+[Nearly certain transfer](130_transfer_success.md) allows the
+closed transfer success probability to approach one. Explicit
+first-order rate inequalities cover all totals and growth rates.

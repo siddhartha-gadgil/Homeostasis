@@ -961,3 +961,12 @@ row. A five-ray cone handles all reactions except output binding.
 Four further directions accommodate redistribution of the sensor
 after output binding. The two lifts of each direction give a
 common norm, checked symbolically by inequalities alone.
+
+### 130. Slow escape from the transfer complex
+
+The upper c lift at a corner of 129 becomes restrictive when
+I is small. A separate pure c direction can store the deficit.
+Its evolution requires differences between two nucleotide
+distributions. A simplex of each sign provides those differences
+at cost 1+I/J. Enlarging the lower c lifts compensates for ATP
+dissociation and allows fixed autophosphorylation as I decreases.
