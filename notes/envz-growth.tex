@@ -22,7 +22,7 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo bcf897e27eee0656e5033f46d4b46b484be7e4a5/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 94ad87a11888ebb2b2ea9abffb53231c81247fc2/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -173,7 +173,7 @@ OmpR-P binding alone can reproduce at fixed growth and abundance.
 
 \smallskip
 {\small\color{ink}\textbf{Evidence.} Teal theorem names link to the Lean source
-for the equilibrium results. Sections~\ref{sec:local}--\ref{sec:periodic} distinguish the separate
+for the equilibrium results. Sections~\ref{sec:local}--\ref{sec:lastfailure} distinguish the separate
 computer-assisted stability proofs, Lean lemmas and open questions.}
 
 \page{Balanced growth and the closed threshold}
@@ -5685,6 +5685,90 @@ is $\OO(1/\omega)$, so averaging gives the root at the mean.
 At low frequency the frozen root has logarithmic derivative
 $\OO(\omega)$ in slow time. Logarithmic contraction gives
 the mean of those roots in the limit.
+
+\page{What the last failure of convergence would require}
+\label{sec:lastfailure}
+Return to constant rates and imagine reducing dilution from
+a value high enough to guarantee convergence. If the long-time
+behaviour ever depended on the initial phosphorylation pattern
+beyond the known closed exception, what would be observable at
+the first such growth rate? Local stability persists, so the
+obstruction would have to occur away from the attracting
+equilibrium. The following result is conditional.
+
+\begin{theorem}[Transverse and adjoint conditions at the last failure]
+Fix arbitrary positive rates and totals. If global convergence
+fails for some $m\ge0$, it fails at a largest value $m_*$.
+At $m_*$ there exists a compact minimal invariant set disjoint
+from equilibria. Every such set $K$ has the following properties.
+Use the field $f$ on the prescribed totals in coordinates
+$(a,z,t,h,c,r)$ and its derivative $L=Df$.
+\begin{itemize}
+\item Along orbits in $K$, possibly different ones, there exist
+a bounded nonzero variation modulo the flow direction and a
+bounded nonzero adjoint solution on the whole time axis.
+Equivalently the first gives a bounded nonzero area
+$f\wedge w$ with $\dot w=Lw$. The adjoint satisfies
+$\dot z=-L^\top z$ and $z^\top f=0$.
+\item There is a positive semidefinite matrix measure $M$ with
+$\operatorname{supp}(\operatorname{tr}M)=K$,
+$\operatorname{tr}M(K)=1$ and $dM\,f=0$, satisfying
+\[
+ \int_K\operatorname{tr}\!\left[
+   (D_f P-LP-PL^\top)\,dM\right]=0
+\]
+for every symmetric polynomial matrix $P$. Here $D_f$
+differentiates each entry along the flow.
+\end{itemize}
+\end{theorem}
+
+Thus a strict sign of $D_fP-LP-PL^\top$ on the nonzero
+covectors normal to the flow excludes a candidate set.
+The test allows $P$ itself to be indefinite. Excluding every
+candidate would prove convergence for all growth rates at the
+chosen kinetics and totals.
+
+\textbf{Why both directions occur.}
+The \gc{35_gap.md}{closedness of failure} and the
+\gc{40_diameter.md}{large dilution bound} give $m_*$.
+Take a minimal subset of a failing omega set. The
+\gc{156_last_failure.md}{proof} uses a recurrent point
+in any such $K$. Along an integer near return take small
+disks normal to the flow, with the initial disk also used
+as the final target. The maps to successive disks are
+smooth with uniform derivative bounds since $|f|$ stays
+away from zero. Write $T_n$ for the linearization of
+the cyclic matching equations on $n$ disks.
+
+A uniform inverse bound along any subsequence, in either
+the maximum or sum of the disk norms, would allow a
+contraction argument to close the orbit at slightly larger
+growth. Only the last disk has a mismatch at $m_*$, and
+the increment in growth can be chosen $o(1/n)$.
+This would contradict maximality. Hence $T_n$ and, by
+duality, $T_n^\top$ have approximate null vectors of
+maximum norm one. Translating to an index of maximum size
+and taking limits on successively longer windows gives
+the bounded transverse and adjoint solutions.
+
+Push $e^{-\alpha|\tau|}zz^\top\,d\tau$ onto the adjoint
+base orbit and normalize by total trace. Integrating the
+derivative of $z^\top Pz$ by parts gives an error at most
+$\alpha\sup_K\|P\|$. A weak limit as $\alpha\downarrow0$
+therefore gives the identity. Bounded propagation forward
+and backward on finite intervals makes the trace support
+invariant, hence equal to $K$ by minimality.
+
+The two binding reactions also enter this test. Put
+$d_b=e_c-e_r$ and $d_k=e_h-e_a$. The endpoint argument
+of Theorem~\ref{thm:entrainment} and compactness give
+\[
+ \int_K d_b^\top\,dM\,d_b+\int_K d_k^\top\,dM\,d_k>0 .
+\]
+Indeed the integral over one time unit of the corresponding
+two squared adjoint components controls the initial squared
+norm uniformly on $K$. Thus both binding directions cannot
+simultaneously escape detection by this measure.
 
 \subsection*{Conclusions}
 Near the closed threshold, changing the rate at which a binding
