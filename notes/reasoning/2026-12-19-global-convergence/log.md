@@ -773,3 +773,11 @@ area in a 44-vertex norm for arbitrary measurable fractions. The
 exact convex checks passed. This gives global convergence without
 a regulator reserve or a fast output binding condition near the
 six equal rates, by the basin boundary argument of 36.
+
+### 109. Neutral area at slow release
+
+An independent binding pulse followed by a long constrained wait
+amplifies a neutral area for some slow release rates. The limiting
+determinant comes from the first moment of nucleotide recycling.
+The schedule ignores the concentrations. This suggests retaining
+the free sensor balance to restrict rapid drops of binding gain.

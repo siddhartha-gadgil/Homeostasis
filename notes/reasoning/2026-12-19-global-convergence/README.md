@@ -445,3 +445,7 @@ with SymPy and assertions enabled.
 the reserve and output binding conditions near six equal rates.
 Run the [norm checker](computations/verify_rapid_area.py) with
 SciPy, SymPy and assertions enabled.
+
+[Slow release and a reset](109_release_reset.md) gives an exact
+obstruction to extending the area method by arbitrary binding
+schedules even with six equal rates.
