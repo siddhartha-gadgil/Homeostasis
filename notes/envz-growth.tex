@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo c00c85f57f252dc303fd028a281c9c533229b247/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 83a6fa4e78b855abb63e674dfe5c3e7a2e59b48a/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -113,8 +113,10 @@ of any one species forces all eight to settle (Section~\ref{sec:anyspecies}).
 Sections~\ref{sec:slow} and~\ref{sec:unequal}. The allocation criteria distinguish
 rapid capture of EnvZ-P from a finite waiting time that leaves
 free EnvZ-P in the circuit. Both require information about how
-EnvZ is distributed among its molecular forms. With the rate bounds in
-Theorem~\ref{thm:regulatorexcess}, sufficiently large OmpR excess ensures convergence at every growth rate.
+EnvZ is distributed among its molecular forms. Sufficient OmpR excess
+also gives convergence at every growth rate near six equal rates
+(Theorem~\ref{thm:regulatorexcess}) or with rapid nucleotide
+exchange under the rate conditions of Theorem~\ref{thm:exchangeexcess}.
 The measured ratio alone cannot establish any of these tests.
 
 \textbf{A mechanism suggested by osmosensing.} Osmolytes affect
@@ -3732,6 +3734,82 @@ Bernstein coefficients and interval bounds on logarithms to
 verify the estimates through $\beta=2/3$. For each positive age
 the conditional mean falls strictly inside the bound on $W$.
 Averaging contradicts attainment of the maximum.
+
+\clearpage
+\subsection*{Fast nucleotide exchange with excess OmpR}
+At high regulator abundance the transfer complex can remain
+occupied for a long time, even when encounters with free OmpR
+are frequent. We can dispense with the comparison of exit rates
+in Theorem~\ref{thm:transferexit} under a condition involving
+the averaged supply of phosphorylated EnvZ,
+\[
+          f_\infty=F\pi_{\rm ATP}
+          =\frac{F(C/D)}{1+B/A+C/D}.
+\]
+
+\begin{theorem}[Abundant OmpR at every growth rate]\label{thm:exchangeexcess}
+Fix compact positive ranges for $B/A,C/D,F,O$. There exist
+finite thresholds $K_1,K_2$ depending only on those ranges
+such that
+\[
+ \min(A,D)\ge K_1,\qquad I/E\ge K_2,\qquad
+ f_\infty(1-2N/O)\le78O
+\]
+imply global convergence for every $m\ge0$ and all positive
+$b,k,U,J,N$ satisfying these conditions. At zero growth use
+the boundary classification of Section~\ref{sec:boundary}.
+\end{theorem}
+
+The last inequality holds automatically if $N\ge O/2$ or
+$f_\infty\le78O$. The first alternative is the same bound on
+removal probability as in Theorem~\ref{thm:modal}. With
+sufficient OmpR it now gives a conclusion at every growth rate.
+The second allows phosphate removal at almost every encounter
+in the closed system. It compares rates per molecule in different
+states, so it implies no corresponding ratio of total fluxes.
+
+Cai and Inouye measured roughly $35$ OmpR molecules per EnvZ
+molecule in exponentially growing MC4100 cells \cite{CI}.
+The theorem addresses this direction of imbalance without the
+near-equality assumption of Theorem~\ref{thm:regulatorexcess}.
+It gives no numerical $K_1$ or $K_2$. The observed ratio alone
+therefore cannot establish that the cells meet the abundance
+and exchange hypotheses.
+
+\textbf{Why the result is uniform in growth.}
+The \gc{126_abundant_phase.md}{proof} scales $E=O=1$.
+Earlier tests reduce a putative failure sequence to $r/I\to1$.
+In the limiting circuit write $x=Z-h$ for sensor available
+for nucleotide exchange and $f=f_\infty$. For finite capture
+$g=\lim bI>0$, put $d=g+U+J$, $j=gJ$ and $s=m+\partial_t$.
+The transfer balances give
+\[
+ (p+c)'=f(x-\mathcal L x),\qquad
+ \mathcal L=\frac{j+m(s+d)}{s^2+ds+j}.
+\]
+The kernel of $\mathcal L$ is nonnegative since $d^2\ge4j$,
+and has integral one for every $m$. Instantaneous capture gives
+$\mathcal L=(J+m)/(s+J)$ with the same properties.
+
+With $\eta=1/(1+N+m)$ this averaging property and nonlinear
+binding give the \gc{23_derivative.md}{derivative inequality}
+$[(x+\eta x')y']\le0$ under invariant averaging. On the other
+hand, eliminating both complexes gives a strictly positive
+contribution to this average at every nonzero frequency carrying
+variation in $x$. In the \gc{computations/verify_abundant_phase.py}{polynomial
+check}, adding dilution contributes only nonnegative terms.
+At zero dilution the remaining bound is affine in
+$f\max(1-2N,0)$. The endpoints $0$ and $78$ suffice, with
+the second reduced to positivity of a sextic on the nonnegative
+half-line.
+
+Thus every invariant probability of the limiting circuit is
+supported at equilibrium. The same frequency comparison excludes
+imaginary modes in its linearization. Stability then excludes
+a nonconstant complete trajectory returning arbitrarily close
+to equilibrium in backward time, while the linearized argument
+excludes deviations shrinking to zero before normalization.
+
 
 \clearpage
 \page{What sustained motion would require of the fluxes}
