@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo f34e8e92fcf5f207ca38df933232b1459eb93f0b/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo d521c5099f7ff374feea5362bde5bbc9872b08bd/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -3361,8 +3361,9 @@ dissociation or productive transfer, before accounting for growth.
 A comparison in this one direction suffices.
 
 \begin{theorem}[Transfer turnover and phosphate removal]\label{thm:transferexit}
-Fix compact positive ranges for $B/A,C/D,F,J,O$. There is a
-finite $K$ depending only on those ranges such that
+Fix compact positive ranges for $B/A,C/D,F,O$ and a lower bound
+$J_0>0$. There is a finite $K$ depending only on those ranges
+and $J_0$ such that for every $J\ge J_0$ the conditions
 \[
                  \min(A,D)\ge K,\qquad O\le U+J
 \]
@@ -3373,10 +3374,12 @@ of Section~\ref{sec:boundary} applies at zero growth.
 
 If $J\ge O$, the two dissociation rates can be arbitrarily small.
 In particular, catalytic transfer can be faster than the entire
-chemical exit rate $N+O$ from the removal complex. Any fixed
-ratio $J/O\ge1$ is allowed, though the required speed of nucleotide
-exchange may depend on the chosen ranges. The catalytic rates
-alone do not determine the fluxes $Jc$ and $Oh$.
+chemical exit rate $N+O$ from the removal complex. One threshold
+on nucleotide exchange works even as $J/O$ grows without bound.
+In a growing cell the fraction of transfer complexes that release
+OmpR-P is $J/(U+J+m)$. It can still be small when dissociation
+or dilution competes effectively with catalysis. The theorem
+does not require a minimum flux of phosphate to OmpR.
 
 The two complex lifetimes alone cannot establish $O\le U+J$
 in general. For example, set $U+J=2$, $N+O=3$ and $J=1$.
@@ -3384,7 +3387,8 @@ The test applies for $O=2$ and fails for $O=5/2$, with the
 same mean residence times at each fixed $m$. Failure of the
 test gives no evidence of instability.
 
-\textbf{Overlapping rate intervals.} First suppose also
+\textbf{Bounded catalytic transfer.} First take $J$ in a compact
+positive range and suppose also
 $J\le N+O$. The intervals $[J,U+J]$ and $[O,N+O]$ then
 overlap. With
 $d=\max(J,O)\le\min(U+J,N+O)$ put
@@ -3447,6 +3451,53 @@ six controlled above. If $kQ$ diverges instead, $h$ tracks
 $\min(Z,u)$ to within $o(Q)$. The shifted bound then gives
 $u-h=o(Q)$ and the preceding strong binding argument applies.
 
+\Needspace{14\baselineskip}
+\subsection*{Removing the upper bound on catalytic transfer}
+In particular, for the fixed ranges of Theorem~\ref{thm:transferexit},
+a sufficiently large $\min(A,D,J)$ suffices for every growth rate.
+No comparison with $N$ or $U$ is needed, since then $J\ge O$.
+The \gc{121_rapid_growth.md}{proof} treats $A,D,J\to\infty$ at
+unrelated speeds. Use units $E=O=1$ and
+let $j=Jc$ and $L=bpr-Uc$. Then
+\[
+ j'=J(L-j)-mj,\qquad
+ L'=br(Ft-L)+bp(h+m(u+c)-L)+U(j-L)-mL .
+\]
+The difference of the pool balances cancels $j$. A maximum
+estimate first bounds $m$ along a putative sequence of failures.
+The two flux equations then bound both fluxes and the speeds of
+the free reactants by a constant times $Q$, independently of $J$.
+
+For bounded $kQ/(N+1)$ write $B_0=bJ/(U+J)$. If $B_0$ and
+$B_0r$ stay bounded at the area maximum, the earlier area estimates
+apply after eliminating the transfer complex. Otherwise consider
+the tangent pair $(\delta Z,\delta Z+\delta c)$. After removing
+common dilution its homogeneous response from $(1,1)$ satisfies
+\[
+ \xi'=J(\eta-\xi),\qquad
+ \eta'=U(\xi-\eta)-b(p+r)\eta,\qquad 0\le\eta\le\xi\le1.
+\]
+If $\xi$ stays positive uniformly over a fixed interval, then
+$\int(\xi-\eta)\le1/J$ and $\int B_0(p+r)\eta\le1$.
+This excludes diverging $B_0r$ with bounded $B_0$. For diverging
+$B_0$ the reactant speed bounds force both $p,r$ to vanish,
+then the integrated balances contradict the sensor total.
+
+The initial contribution thus vanishes on every fixed positive
+interval. In the area equations the pair tracks multiples of
+$G=\delta(Z-u)$, in particular $\delta Z=\theta G$ with
+$0\le\theta\le1$ up to vanishing errors. For diverging $N$ only
+one slow direction remains. For bounded $N$ the last independent
+area is $G\wedge\delta h$. Its scalar coefficient is
+\[
+          -f\theta-(N+1)-\pi_a ky-ka-2m
+\]
+up to the derivative of a uniformly vanishing correction.
+Integrating over a fixed time $T$ bounds the multiplier by $e^{-T+o(1)}$,
+excluding the required maximum. When $kQ/(N+1)$ diverges,
+the flux bounds and continuity of the normalized pool deviations
+instead recover the strong binding argument above.
+
 \clearpage
 \subsection*{When most OmpR-P leaves the complex still phosphorylated}
 A bound on removal probability replaces the comparison in
@@ -3469,15 +3520,9 @@ bind again, so this probability alone cannot predict removal flux.
 A measured mean lifetime gives only $1/(N+O)$. Testing the
 hypothesis also requires the fraction of exits by catalysis.
 
-\begin{theorem}[Unrestricted rapid catalytic transfer]
-With the same compact ranges and $m=0$, a sufficiently large
-$\min(A,D,J)$ guarantees convergence for every $U,N,b,k,E,I>0$.
-Consequently a single threshold on $\min(A,D)$ suffices for
-all $J\ge O$, with no restriction on $N$.
-\end{theorem}
-This covers even nearly certain phosphate removal per encounter.
-For bounded $J\ge O$ apply Theorem~\ref{thm:transferexit}.
-For the unbounded range the
+\textbf{Closed flux estimates.} For $J\ge O$ use
+Theorem~\ref{thm:transferexit} with $J_0$ the lower endpoint of
+the range of $O$. The
 \gc{119_rapid_closed.md}{rapid transfer proof} works in units
 $O=E=1$. Write $j=Jc$ and $L=bpr-Uc$ for the catalytic flux
 and the net binding flux. Then
