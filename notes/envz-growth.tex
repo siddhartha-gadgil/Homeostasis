@@ -22,7 +22,7 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 94ad87a11888ebb2b2ea9abffb53231c81247fc2/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 3b308239c6195da789a3929b083c3b17e608ee4e/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -173,7 +173,7 @@ OmpR-P binding alone can reproduce at fixed growth and abundance.
 
 \smallskip
 {\small\color{ink}\textbf{Evidence.} Teal theorem names link to the Lean source
-for the equilibrium results. Sections~\ref{sec:local}--\ref{sec:lastfailure} distinguish the separate
+for the equilibrium results. Sections~\ref{sec:local}--\ref{sec:phosphatedilution} distinguish the separate
 computer-assisted stability proofs, Lean lemmas and open questions.}
 
 \page{Balanced growth and the closed threshold}
@@ -5769,6 +5769,123 @@ Indeed the integral over one time unit of the corresponding
 two squared adjoint components controls the initial squared
 norm uniformly on $K$. Thus both binding directions cannot
 simultaneously escape detection by this measure.
+
+\page{A dilution bound using only phosphate acquisition and removal}
+\label{sec:phosphatedilution}
+Autophosphorylation adds a phosphate to the sensor and catalytic
+removal takes one from the regulator. Transfer moves phosphate
+between the two proteins. This distinction leads to a bound
+that stays finite when transfer and nucleotide exchange both
+become arbitrarily fast.
+
+\begin{theorem}[Dilution and phosphate turnover]\label{thm:phosphatedilution}
+For arbitrary positive reaction rates and protein totals, if
+\[
+                        m\ge 7F+3O=7k_5+3k_{11},
+\]
+every nonnegative initial mixture converges to the unique
+positive equilibrium.
+\end{theorem}
+
+This test needs no estimate of either protein abundance or
+of the lifetime and success probability of the transfer complex.
+For example, take $F=O=1$ and $A=B=C=D=J=80$ in common time units.
+The bounds in Sections~\ref{sec:diameter} and~\ref{sec:area}
+require $m\ge80$ and $m\ge81/4$, respectively. Here $m=10$
+already suffices. If $J<28F+11O$ the catalytic turnover test
+gives a lower sufficient rate. These comparisons do not
+locate a stability transition or establish that growth in
+cells is fast enough to meet any of the bounds.
+
+\textbf{Proof.} Follow the \gc{157_two_rates.md}{argument}
+on a compact omega set, using deviations from the positive
+equilibrium. Write $s=\partial_\tau+m$ and set
+\[
+ X=\Delta(a+h+z+t),\; Y_1=\Delta(y+h),\;
+ G=X-Y_1,\; P=\Delta c,\; V=X+P,\;
+ H=\Delta h,\; T=\Delta t .
+\]
+Here $t$ is ATP-bound EnvZ. With $g=br$ at the current point
+and $v=bp_*$, the balances give
+\[
+ sX=J(V-X)-FT,\quad
+ sV=U(X-V)-gV+v(G-V)-FT,\quad sG=OH-FT.
+\]
+Let $M$ be the maximum diameter of $\{0,X,V,G\}$ on the set.
+At an extremizing pair the terms involving $J,U,g,v$ cannot
+increase its separation, and the common term $-FT$ cancels
+between any two of the three moving entries. Thus
+\[
+              mM\le f+o,\qquad f=F\|T\|_\infty,\quad
+              o=O\|H\|_\infty .
+\]
+
+\textbf{Controlling the integrated transfer flux.}
+Choose $d=d(G)$ with
+$(p_*-d)(r_*+G-d)=p_*r_*$ and both factors positive.
+Then $d(0)=0$ and $0<d'<1$. Put $e=V-d$ and
+$\lambda=b(r+p_*-d)$. Since $\Delta p=-V$ and
+$\Delta r=G-V$, we have
+\[
+ se=-UP-\lambda e-FT-sd,\qquad sP=-(U+J)P-\lambda e .
+\]
+Adding the absolute value inequalities gives
+\[
+ s(|e|+|P|)+J|P|
+ \le |(1-d')FT+d'OH+m(d-Gd')|
+ \le\max(f,o)+mM .
+\]
+Here $d$ and $Gd'$ both lie between $0$ and $G$.
+Integration from the past along complete orbits yields
+\[
+ B_0:=\sup\int_0^\infty e^{-m\sigma}
+ (J|P(\tau-\sigma)|+F|T(\tau-\sigma)|)\,d\sigma
+ \le M+\frac{\max(f,o)+f}{m}\le\frac{3f+2o}{m}.
+\]
+
+\textbf{A comparison for bound output.}
+Set $x=\Delta(a+h)$, $Z=\Delta z$, $L=ky_*$ and $\ell=ka$.
+Then
+\[
+ \begin{aligned}
+ sx&=-A(x-H)+BZ,& sZ&=A(x-H)-(B+C)Z+DT+JP,\\
+ sT&=CZ-DT-FT,& sH&=Lx-(N+O+L)H+\ell(Y_1-H).
+ \end{aligned}
+\]
+Treat $JP,-FT$ as inputs. With $H$ prescribed the first
+three sensor coordinates form a diluted Markov chain, so
+the absolute contribution from the two inputs to each
+coordinate is bounded by $B_0$. Let $R$ denote their positive
+response in $x$ with input magnitudes. The separate response
+to $H$ sums to zero across these three coordinates.
+Eliminating $Z$ gives a cooperative system for $(x,-T)$
+with matrix
+$\left(\begin{smallmatrix}-A-B&B\\ C&-C-D\end{smallmatrix}\right)$
+before dilution and input $(AH,0)^\top$.
+Both kernels have mass at most one by the constant unit input
+test. With $K_x$ the first kernel this gives
+$|x|\le R+K_x|H|$ and $\|T\|_\infty\le B_0+\|H\|_\infty$.
+
+Put $w=(|H|-M)_+$. Since $|Y_1|\le M$ the term with $\ell$
+cannot increase $w$ when it is positive. Thus
+\[
+ (s+N+O+L)w\le L(R+K_x w).
+\]
+Integration and iteration bound $w$ by the solution with
+equality, since the feedback operator has norm at most
+$L/(m+N+O+L)<1$. That solution is the last component of
+the four-state chain in $(x-H,Z,T,H)$ with $\ell=0$ and the
+two input magnitudes. Its transition probabilities are at
+most one, hence $w\le B_0$.
+
+It follows that $m\|H\|_\infty\le4f+3o$ and
+$m\|T\|_\infty\le7f+5o$. If
+$W_0=\max(\|H\|_\infty/4,\|T\|_\infty/7)>0$, then
+$m\|T\|_\infty\le(49F+20O)W_0<7mW_0$. Consequently
+$\|H\|_\infty=4W_0$, but
+$4f+3o<(28F+12O)W_0\le4mW_0$, a contradiction.
+Thus $T=H=M=0$, and the balances force every deviation to
+vanish.
 
 \subsection*{Conclusions}
 Near the closed threshold, changing the rate at which a binding
