@@ -95,3 +95,46 @@ The required sign on invariant measures does not follow pointwise.
 This leaves the same obstruction to arbitrary-rate global convergence.
 20 December, resumed. Source study on chemical reaction networks, compound matrices, multiplier inequalities and invariant measures.
 The variance estimate in 31 reduces convergence to scalar output convergence uniformly through zero dilution. Exact checks in 30 and 32 rule out two particular approaches. Both SymPy checks passed.
+
+The switched secant proof failed even for one varying coefficient
+(33, ball arithmetic). Keeping the binding equations gives a qualitative
+convergence test on each of the eight species separately (34), then a
+compactness argument gives uniform comparison of variances (35).
+
+Applied the normalized variational approach of arXiv:2212.07565 and
+the volume-growth formulation of arXiv:2510.14870 to the relative
+basin boundary, obtaining a constrained invariant-measure test in 36.
+The five scalar lemmas in lean/Observability.lean compiled, each
+using only standard axioms. The project axiom audit also passed.
+
+A dual diagonal stability search led to the two tangent directions
+in 37. The exact rational checker verifies all eight row signs. A
+singular disk average extends the obstruction to C¹ penalties with
+individual local minima. No dynamical counterexample follows.
+
+38 treats a different unbounded equilibrium pool from 26. Fixed
+input transfer has an unrestricted covariance sign. The h estimate
+uses kR/8 ≤ N+O+m+k a*. Supporting two scalar algebra lemmas were added
+to lean/Observability.lean. Arbitrary-rate global convergence is open.
+
+The extra comparison coordinate of 39 keeps both binding terms as
+nonnegative edge weights. Two diameter estimates (40,41) give growth
+thresholds requiring no bounds on totals or either association rate.
+Maximum and tie lemmas in lean/Diameter.lean pass the axiom checks.
+
+The unit-rate proof 42 covers both totals without bounds. Its secant
+expansion changes in the high free-regulator region. Rational reconstruction
+of polynomial quadratic forms required preserving the artificial boundary
+kernel. The exact checker passed 163 semidefinite and 117 strict tests.
+The additional ranks 106 and 72 in 43 are the maximal possible by a
+structural count. This gives a uniform open rate neighbourhood after
+checking 96 further strict signs. The four checks from 33,37,42,43,
+the Lean files Diameter and Observability and the project axiom audit
+were run successfully. The global theorem at arbitrary rates remains open.
+
+44 and 45 treat simultaneous growth of both protein pools. Scaling by
+the largest deviation before taking limits preserves even excursions
+small compared with either total. The frequency checker verified the
+three signs with 1484, 496 and 305 terms. This excludes divergent
+abundance ratios. Comparable totals at slow growth lead to a remaining
+piecewise linear problem.

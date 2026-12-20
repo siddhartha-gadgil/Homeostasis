@@ -1,8 +1,10 @@
 # Global convergence of the Fig. 2D EnvZ–OmpR system
 
 **Status on 20 December 2026.** The unrestricted theorem remains open.
-The [unit-rate proof](08_unit_all.md) covers enzyme total one, every
-positive regulator total and all nonnegative dilutions. The
+The [unit-rate theorem](42_unit_totals.md) covers **both totals arbitrary**
+and every nonnegative dilution. The [open neighbourhood theorem](43_open_rates.md)
+extends it to simultaneous perturbations of all eleven rates with a
+common neighbourhood independent of totals and growth. The
 [uniform large-complex theorem](26_uniform_growth.md) covers a
 different regime of arbitrary exchange rates, with the compactness
 hypotheses stated there. See [the open step](27_open_step.md) for the
@@ -30,7 +32,7 @@ The model and convergence statements are those of the
 
 ### Results from the resumed proof
 
-The unit-rate result now covers **all positive regulator totals**, at
+At this stage the unit-rate result covered **all positive regulator totals**, at
 enzyme total one. See [the theorem and proof](08_unit_all.md) and its
 [exact verifier](computations/verify_unit_all.py). The new part uses
 36 positive definite matrices and 1104 vertex checks. Together with
@@ -124,3 +126,44 @@ interior recurrent dynamics, including finite-amplitude oscillations.
 [area contraction](30_area.md), [uniform output observability](31_output.md)
 and [feedback through total phosphorylated regulator](32_port.md).
 Scalar output convergence suffices. Arbitrary-rate convergence remains open.
+
+[An unstable switching example](33_switching.md) motivates a return
+to the actual binding laws. [Any one species](34_any_species.md)
+settling forces convergence. [Uniform gap](35_gap.md) proves that
+any failures persist under taking parameter limits inside the domain
+and require a positive variance in every species on invariant measures
+without equilibrium atoms, uniformly on compact parameter ranges.
+
+[A transverse instability is necessary](36_transverse.md) at the
+basin boundary of any failure. [Lean checks](lean/Observability.lean)
+cover selected scalar inequalities in 31, 34 and 38.
+
+[An ellipse obstruction](37_ellipse.md) excludes additive species
+penalties with individual minima even locally for one example and
+nearby parameters. [Large equilibrium free EnvZ](38_free_sensor.md)
+gives global convergence under an explicit condition on the other
+equilibrium amounts, uniformly over admissible growth rates.
+
+[Reaction coordinates with a seventh node](39_comparison.md) give an
+alternative condition in the large-free-sensor regime. Two finite
+thresholds for growth are independent of both totals and both association
+rates. The [first threshold](40_diameter.md) uses only B,C,O and has
+[Lean checks for its maximum inequalities](lean/Diameter.lean).
+The [second threshold](41_exchange_diameter.md) can be made independent
+of the common scale of B,C.
+
+The [new unit proof](42_unit_totals.md) uses a
+[small integer certificate](computations/unit_totals.json) and
+[exact rational verifier](computations/verify_unit_totals.py).
+The [uniform perturbation proof](43_open_rates.md) requires in addition
+[rank and sign checks](computations/verify_unit_open.py). Both verifiers
+use only Python and SymPy with assertions enabled. The resulting
+neighbourhood of equal rates has no explicit radius. Excluding interior
+recurrence at arbitrary positive rates beyond the proven regimes
+remains open.
+
+For arbitrary rates in compact positive ranges, [two large pools](45_two_pools.md)
+proves convergence when both totals are sufficiently large and their
+ratio is sufficiently far from one, uniformly over dilution. The proof
+uses [three frequency inequalities](44_fast_limits.md) with an
+[exact polynomial check](computations/verify_large_limits.py).
