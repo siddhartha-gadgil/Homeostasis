@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo a1bddec19745d0512ae7b351949f2d760e0dfbc9/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 2287691099ef32ec5d05b8120e54adc6ca3e6fc0/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -126,9 +126,10 @@ binding or release. The assay alone cannot place cells in this regime.
 
 \textbf{Kinetic delays.} Two complexes with the same lifetime can
 have very different chances of delivering phosphate
-(Section~\ref{sec:turnover}). With fast nucleotide exchange, both complexes
-can dissociate slowly and still allow global convergence if the
-rate intervals in Theorem~\ref{thm:overlap} overlap.
+(Section~\ref{sec:turnover}). With fast nucleotide exchange,
+Theorem~\ref{thm:transferexit} permits slow dissociation of both
+complexes when catalytic transfer is at least as fast as phosphate
+removal.
 
 \textbf{A prediction for a titration.} The square-root law gives
 the eventual response near threshold for sufficiently small positive
@@ -3353,38 +3354,39 @@ reduces the contribution of the continuing input, so the strict
 bound still holds.
 
 \Needspace{16\baselineskip}
-\subsection*{Rapid nucleotide exchange without rapid dissociation}
-Both complexes can deliver their chemical products with high
-probability before dissociating. The next test compares the
-catalytic rate of each complex with the total chemical exit rate
-of the other. Dilution acts equally on both complexes.
+\subsection*{Rapid nucleotide exchange with both complexes retained}
+The rate $O$ describes phosphate removal from bound OmpR-P.
+The rate $U+J$ describes loss from the transfer complex by either
+dissociation or productive transfer, before accounting for growth.
+A comparison in this one direction suffices.
 
-\begin{theorem}[Overlapping rate intervals]\label{thm:overlap}
-Fix compact positive ranges for $B/A,C/D,F,J,O$. There is
-a finite $K$ depending only on these ranges such that
+\begin{theorem}[Transfer turnover and phosphate removal]\label{thm:transferexit}
+Fix compact positive ranges for $B/A,C/D,F,J,O$. There is a
+finite $K$ depending only on those ranges such that
 \[
- \min(A,D)\ge K,\qquad [J,U+J]\cap[O,N+O]\ne\varnothing
+                 \min(A,D)\ge K,\qquad O\le U+J
 \]
 imply global convergence for every $m\ge0$ and all positive
 $b,k,E,I,U,N$ satisfying these conditions. The classification
 of Section~\ref{sec:boundary} applies at zero growth.
 \end{theorem}
 
-Equivalently $J\le N+O$ and $O\le U+J$. If $J=O$, both
-dissociation rates $U,N$ may be arbitrarily small. The test
-then allows nearly every encounter to change the phosphorylation
-state of OmpR in the closed model. It gives no lower bound on
-the encounter frequency.
+If $J\ge O$, the two dissociation rates can be arbitrarily small.
+In particular, catalytic transfer can be faster than the entire
+chemical exit rate $N+O$ from the removal complex. Any fixed
+ratio $J/O\ge1$ is allowed, though the required speed of nucleotide
+exchange may depend on the chosen ranges. The catalytic rates
+alone do not determine the fluxes $Jc$ and $Oh$.
 
-Measuring the two mean residence times determines the upper
-endpoints after subtracting dilution from the reciprocal times.
-The lower endpoints require information about successful
-catalysis. For example, set $U+J=2$, $N+O=3$ and $J=1$.
-The intervals overlap for $O=2$ and are disjoint for $O=5/2$,
-with the same residence times at each fixed $m$. Failure of
-the test gives no evidence of instability.
+The two complex lifetimes alone cannot establish $O\le U+J$
+in general. For example, set $U+J=2$, $N+O=3$ and $J=1$.
+The test applies for $O=2$ and fails for $O=5/2$, with the
+same mean residence times at each fixed $m$. Failure of the
+test gives no evidence of instability.
 
-\textbf{Where overlap enters.} With
+\textbf{Overlapping rate intervals.} First suppose also
+$J\le N+O$. The intervals $[J,U+J]$ and $[O,N+O]$ then
+overlap. With
 $d=\max(J,O)\le\min(U+J,N+O)$ put
 \[
  X=\delta Z,\quad V=\delta u,\quad H=\delta h,\quad
@@ -3420,8 +3422,26 @@ This rules out a nonzero area attaining its maximum at the endpoint
 of a past half-line. The same argument works when
 $br$ diverges, by projecting onto $S=(J/d)X$ after each step.
 
+\textbf{Faster catalytic transfer.} When $J>N+O$, the preceding coefficient
+$(N+O)/d-1$ is negative. The
+\gc{117_transfer_faster.md}{new estimate} covers all $J\ge O$.
+Use $d=J$, $S=-\delta c$, $\tau=f/J$ and $o=O/J$. Include
+phosphate removal and the averaged supply in the base flow,
+\[
+   (-S-\tau(X-H),\,-S-oH,\,-oH,\,-S).
+\]
+Now replacement of $H$ by zero has rate $N/J$. The
+\gc{computations/verify_transfer_faster.py}{exact check} uses
+three \gc{computations/transfer_faster.json}{area norms}. For $2\tau\le1+o$ it uses $20$ linear forms.
+For $\tau\ge1-o$ it uses $17$, treating the excess
+$\tau-(1-o)$ as the rate of an additional replacement
+$X\gets H$. The remaining triangle in $(\tau,o)$ with vertices
+$(1/2,0),(1,0),(2/3,1/3)$ uses $33$ forms. The limiting rates select a single norm
+for the whole argument. An interval without binding replacements again yields strict
+contraction.
+
 The \gc{36_transverse.md}{basin boundary argument} would force
-just such a maximum in the limit of failures with $A,D\to\infty$.
+a nonzero terminal area maximum in the limit of failures with $A,D\to\infty$.
 Areas involving fast nucleotide deviations vanish, leaving the
 six controlled above. If $kQ$ diverges instead, $h$ tracks
 $\min(Z,u)$ to within $o(Q)$. The shifted bound then gives
