@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo c611e678d972c360e7bb1c02896e04839de177dd/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo e5db7565fee9d4accc91042c99fabdb099a35192/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -145,7 +145,7 @@ kinetic constants remain approximately fixed.
 
 \smallskip
 {\small\color{ink}\textbf{Evidence.} Teal theorem names link to the Lean source
-for the equilibrium results. Sections~\ref{sec:local}--\ref{sec:rapidclosed} distinguish the separate
+for the equilibrium results. Sections~\ref{sec:local}--\ref{sec:rapidgrowth} distinguish the separate
 computer-assisted stability proofs, Lean lemmas and open questions.}
 
 \page{Balanced growth and the closed threshold}
@@ -2589,6 +2589,107 @@ $W+P$ as in Section~\ref{sec:closedtransfer}, with this input
 included, bounds the conditional mean strictly below the maximum of
 $|W|$. This rules out failure even when the three fast rates
 increase at unrelated speeds.
+
+\page{Fast exchange in growing cells}
+\label{sec:rapidgrowth}
+The ATP-bound fraction of the isolated nucleotide exchange system
+is
+\[
+ \pi_{\rm ATP}=\frac{C/D}{1+B/A+C/D}.
+\]
+Indeed the equilibrium amounts of ADP-bound, free and ATP-bound
+sensor are in the ratio $B/A:1:C/D$ when only nucleotide
+exchange operates. Multiplying this fraction by $F$ gives a
+phosphorylation rate per unit of sensor in those three states.
+We compare this rate with the catalytic rate $O$ at which bound
+OmpR-P loses phosphate. These are rates per molecule in different
+pools. Their ordering alone does not determine the two fluxes.
+
+\begin{theorem}[Rapid exchange at every growth rate]
+Keep $B/A,C/D,F,J,O$ in compact positive ranges. There exists a
+finite $K$ depending only on those ranges such that
+\[
+        O\le F\pi_{\rm ATP},\qquad \min(A,D,N)\ge K
+\]
+give global convergence for every $m\ge0$ and all $b,k,U,E,I>0$.
+At zero growth the classification of Section~\ref{sec:boundary}
+applies.
+\end{theorem}
+
+For example, with $A=B$ and $C=D$, the condition is $3O\le F$.
+The three rates $A,D,N$ may grow independently. Increasing $N$
+releases phosphorylated regulator from $h$, whereas increasing
+$O$ converts it to unphosphorylated regulator. This distinction
+explains why rapid dissociation is compatible with a bound on
+the catalytic rate. Section~\ref{sec:rapidclosed} imposes no
+ordering of $O$ and $F\pi_{\rm ATP}$ in the closed system.
+
+
+\textbf{The two regimes of binding.}
+Use $Z=a+h+z+t$, $u=y+h$ and consider a hypothetical family of
+failures with $A,D,N\to\infty$. Normalize $E=1$. On a compact
+invariant set supplied by the basin boundary argument of
+Section~\ref{sec:autophos}, include the equilibrium for the bounds
+and put
+\[
+ Q=\max Z,\qquad
+ \pi_a=\frac{B/A}{1+B/A+C/(D+F)},\qquad
+ \kappa=\frac{k\pi_a}{N+O+m}.
+\]
+The quantity $\kappa Q$ compares binding to loss from the output
+complex using the largest available active sensor pool.
+
+If $\kappa Q$ stays bounded, the fast concentrations track the
+binding relation $h=\kappa(Z-h)(u-h)+o(Q)$. Write $X,V,C_1$
+for tangent variations in $Z,u,c$. In the limiting area equations
+the variation of $h$ becomes $\ell X+jV$ with $\ell,j\ge0$ and
+$\ell+j\le1$. Put $f=\lim F\pi_{\rm ATP}$. The shifted integrator
+bound and $O\le f$ give the key inequality
+$O\ell\le f(1-\ell)$. Here and below the rates in the limiting
+equations denote their subsequential limits.
+
+\textbf{A planar comparison.} The variations in the two pools
+receive a common input $JC_1$. Apart from dilution their planar
+matrix is
+\[
+ M=\begin{pmatrix}-f(1-\ell)&fj\\-O\ell&-Oj\end{pmatrix}.
+\]
+Let $\Phi(t,s)$ propagate $M$ and move $s$ backwards from $t$.
+The vector $q=\operatorname{adj}(\Phi(t,s))(1,1)^\top$ stays
+in the hexagon $|q_1|,|q_2|,|q_1-q_2|\le1$. For example,
+on $q_2=1$ its outward derivative is
+$O\ell q_1-f(1-\ell)\le0$. The
+\gc{99_exchange_area.md}{area proof} sharpens this to
+$\det\Phi(t,s)-1<q_i\le1$.
+
+Write $Y_1=X\wedge V$ and $L=(X\wedge C_1,V\wedge C_1)$.
+In the area equations the transfer association terms can be
+represented in expectation by resetting $L$ to $(0,Y_1)$ or
+$(-Y_1,0)$ at rates $br$ and $bp$. The adjugate bound makes
+the multiplier of $Y_1$ after either reset strictly smaller than
+one in modulus for every positive elapsed time without another
+reset. Conditioning on the last reset excludes a nonzero bounded
+area on the entire past, contradicting the record required by
+the basin boundary.
+
+If $br$ diverges uniformly on compact past intervals, rapid damping
+instead forces $L=(0,Y_1)$ in the limit. Then
+$Y_1'=-(f(1-\ell)+Oj+J+2m)Y_1$, again excluding the record.
+
+\textbf{Strong binding on the active pool.} If $\kappa Q$ diverges,
+a comparison with a smaller binding rate forces $y=o(Q)$.
+Deviations in free OmpR-P are negligible even on the scale of
+the largest deviations in $Z,u$. Revert to normalized deviations
+$X,V$ as in Section~\ref{sec:rapidclosed}. Their difference
+$G=X-V$ satisfies
+\[
+ G'=OX-(f+O+m)G+o(1).
+\]
+Evaluating at a maximum of $|G|$ restores the estimate of that
+section. Both propagation coefficients in its last-reset argument
+acquire an extra factor $e^{-md}$ at age $d$. Dilution also
+reduces the contribution of the continuing input, so the strict
+bound still holds.
 
 The new convergence proofs have not been formalized in Lean. Global
 convergence for unrestricted rates and totals remains open.
