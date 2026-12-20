@@ -513,3 +513,8 @@ that comparison at small J via a supremum over linear forms.
 at small J. It also allows a small effective capture bound instead,
 with independently unbounded nucleotide and removal speeds. Run
 [the checks](computations/verify_uniform_slow.py) with SymPy.
+
+[Majority productive removal](124_sharp_age.md) allows a removal
+probability up to two thirds at every transfer speed in the closed
+exchange theorem. The [checker](computations/verify_sharp_age.py)
+uses SymPy and python-flint with assertions enabled.

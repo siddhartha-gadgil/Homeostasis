@@ -905,3 +905,12 @@ For a vanishing pool, ordered backward responses bound the integral
 of the fast binding kernel in the area equations. This removes both
 bounds on N and the upper bounds on nucleotide exchange from 78.
 The symbolic identities and area checks passed.
+
+### 124. Optimizing the age of the last input
+
+The integral of the decaying transfer input admits a single explicit
+maximizer after multiplication by the inverse slow exponential.
+The resulting log inequality separates into two monotone terms.
+Exact polynomial signs and rigorous ball enclosures passed on 6 and
+28 boxes for the two choices of active input. This raises the closed
+removal probability bound from one fifth to two thirds.
