@@ -12,7 +12,7 @@
 \definecolor{ink}{HTML}{16344B}
 \definecolor{link}{HTML}{00696C}
 \usepackage[colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
-pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
+pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR model}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Homeostasis \quad / \quad Research note}
 \fancyhead[R]{\small\color{ink}EnvZ--OmpR}
@@ -22,67 +22,78 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo ebf63dab9922d9ea032c99eab9ac8f768a4d5f54/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo d432f7e6fabcfc80b14464fcc0b1edc369c071c1/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
 \newcommand{\OO}{\mathcal O}
 \newcommand{\page}[1]{\par\Needspace{13\baselineskip}\section{#1}}
 \begin{document}
-{\color{ink}\LARGE\bfseries Growth dilution and the limits of robustness\\[3pt] in EnvZ--OmpR\par}
+{\color{ink}\LARGE\bfseries Global convergence and growth-dependent\\[3pt]robustness in the EnvZ--OmpR model\par}
 {\small 21 December 2026 \qquad Mathematical biology \qquad N-008 / N-009}
+
+\begin{abstract}
+We prove global convergence in an eight-species model of
+EnvZ--OmpR signalling when seven first-order rates are sufficiently
+close to a common value. One neighbourhood works for every growth
+rate and all positive values of the protein totals, the two association
+constants and both exit rates of the transfer complex. At positive
+growth every nonnegative initial mixture approaches the unique
+positive equilibrium. At zero growth the limit depends on an
+OmpR threshold and an exceptional stationary mixture.
+The proof combines exact polyhedral certificates with a
+higher-dimensional Bendixson argument.
+At positive growth a unique EnvZ abundance maximizes free
+OmpR-P. Near the closed threshold, dilution changes the output
+on a square-root scale. Global convergence makes these equilibrium
+predictions independent of the initial mixture in the stated regime.
+\end{abstract}
+
 \section{How much sensor does a growing cell need?}
 \label{sec:intro}
 
-In \emph{Escherichia coli}, the sensor kinase EnvZ and the response regulator
-OmpR control expression of the outer-membrane porins OmpF and OmpC.
-EnvZ can both phosphorylate OmpR and promote its dephosphorylation.
-Increasing the amount of sensor can therefore accelerate both sides of the
-cycle. Batchelor and Goulian found that the ratio of \emph{ompC} to
-\emph{ompF} transcription changed little over a substantial range of
-EnvZ and OmpR expression \cite{BG}.
-The distinction between that transcriptional readout and the concentration
-of free phosphorylated OmpR matters here.
+In \emph{Escherichia coli}, the sensor kinase EnvZ and the response
+regulator OmpR control expression of the outer-membrane porins OmpF
+and OmpC. EnvZ promotes both phosphorylation and dephosphorylation
+of OmpR. Increasing sensor abundance can therefore accelerate both
+sides of the cycle. Batchelor and Goulian found that the ratio of
+\emph{ompC} to \emph{ompF} transcription changed little over a
+substantial range of EnvZ and OmpR expression \cite{BG}.
 
-Two experimentally distinct questions motivate the calculation.
-How much OmpR carries phosphate, and how much of that pool is
-available to regulate transcription? EnvZ first acquires a phosphate
-from ATP and transfers it to OmpR. In the model, phosphorylated
-OmpR can bind EnvZ again before losing that phosphate. While bound
-it still contributes to the phosphorylated pool. Only the unbound
-fraction is counted in the principal output.
+How much OmpR carries phosphate, and how much is available to
+regulate transcription? EnvZ acquires phosphate from ATP and
+transfers it to OmpR. In the model, phosphorylated OmpR can bind
+EnvZ again before losing its phosphate. While bound it contributes
+to the phosphorylated pool. Our principal output counts only free
+OmpR-P.
 
-Barbieri, Wu and Stock measured the phosphorylation state of OmpR
-in cell lysates and studied its dimerization and binding to DNA
-\cite{BWS}. Their results support a mechanism in which phosphorylation
-promotes dimerization, enhancing DNA binding. These downstream steps
-are absent from our reaction system. Even a measurement of the
-phosphorylated fraction and total OmpR together would need information
-about sequestration to recover the model's free concentration.
+Barbieri, Wu and Stock measured OmpR phosphorylation in cell
+lysates and studied dimerization and DNA binding \cite{BWS}.
+Their results support a mechanism in which phosphorylation
+promotes dimerization, enhancing DNA binding. Our system omits
+these downstream steps. Inferring free OmpR-P from total OmpR
+and its phosphorylated fraction would also require information
+about sequestration.
 
-The relative abundance of the two proteins is another reason to
-distinguish free and total pools. Quantitative immunoblots in strain
-MC4100 grown exponentially in L-broth gave about 3500 OmpR and
-100 EnvZ molecules per cell \cite{CI}. This illustrates one regime
-of regulator excess. The ratio alone says little about the free pools,
-the residence times of complexes or the distance from the threshold
-defined below.
+Quantitative immunoblots in strain MC4100 grown exponentially in
+L-broth gave about 3500 OmpR and 100 EnvZ molecules per cell
+\cite{CI}. This ratio illustrates regulator excess. It leaves
+the free pools, complex lifetimes and distance from the threshold
+undetermined.
 
 \subsection*{What is held fixed during growth}
-In an idealized closed reaction system, \emph{absolute concentration robustness}
-(ACR) means that a species has the same concentration at every positive
-equilibrium \cite{SF}. We ask what survives when growth dilutes every molecular
-species and synthesis replenishes the two protein pools. We hold the kinetic
-rates fixed, including the effects of ATP and ADP. This isolates changes in
-protein abundance from changes in the osmotic stimulus.
+In a closed reaction system, \emph{absolute concentration robustness}
+means that a species has the same concentration at every positive
+equilibrium \cite{SF}. We ask what survives when growth dilutes
+every species and synthesis replenishes both protein pools.
+Fixing the kinetic rates, including the effects of ATP and ADP,
+isolates changes in abundance from changes in osmotic stimulus.
 
-The choice of reaction scheme matters. Mattison and Kenney found
-a marked reduction in affinity for EnvZ upon phosphorylation of
-OmpR and questioned the contribution of EnvZ phosphatase activity
-to signalling in vivo \cite{MK}. We study the ADP-dependent
-mechanism of Fig.~2D in \cite{SF} as a specified kinetic hypothesis.
-The results give predictions to compare with other mechanisms,
-including the alternative in Section~\ref{sec:alternatives}.
+Mattison and Kenney found that phosphorylation of OmpR markedly
+reduced its affinity for EnvZ and questioned the contribution of
+EnvZ phosphatase activity in vivo \cite{MK}. We study the ADP-dependent
+mechanism of Fig.~2D in \cite{SF} as a kinetic hypothesis and compare
+an alternative in Section~\ref{sec:alternatives}.
 
 \clearpage
 \subsection*{Abundance, threshold and dynamics}
@@ -99,13 +110,14 @@ by $\OO(m)$. At total $Y$ the deficit is of order $\sqrt m$. The coefficient
 depends on sensor abundance and on which reaction causes the loss.
 In particular, observing a square root alone cannot identify dilution.
 
-\textbf{Long-time response.} A steady-state calculation becomes
-a prediction for experiments after relaxation only if the dynamics
-reach that state. Whenever it exists, the positive equilibrium attracts all sufficiently
-small perturbations at every choice of rates. For the closed model
-this statement fixes the protein totals. Global convergence from
-arbitrary initial mixtures remains open in general, although convergence
-of any one species forces all eight to settle (Section~\ref{sec:anyspecies}).
+\textbf{Long-time response.} Theorem~\ref{thm:seven} allows the
+two protein abundances and growth to vary independently. The
+rates of nucleotide exchange, autophosphorylation and the two
+routes out of the OmpR-P removal complex must be close to a common
+value. No rate comparison is needed for formation or breakdown of
+the transfer complex, or for binding of OmpR-P. For arbitrary
+positive rates local stability holds, but global convergence
+remains open.
 
 \subsection*{Which convergence results matter for biology?}
 \textbf{Closest to measured abundances.} The OmpR excess in
@@ -113,15 +125,13 @@ MC4100 \cite{CI} motivates two explicit tests at a $35$-fold
 excess. Theorem~\ref{thm:ratio26} uses comparable first-order rates.
 Theorem~\ref{thm:freecapture} allows almost every transfer complex
 to deliver phosphate in the closed system. Both cover all growth
-rates. Near seven equal rates, Theorem~\ref{thm:quarter}
-shows that rapid capture, dissociation or catalytic release can
-each suffice for convergence at every growth rate.
+rates. Theorem~\ref{thm:finiteabundance} allows more general rate
+ranges with an unspecified abundance cutoff.
 
 \textbf{Slow growth.} The sensor allocation tests in
 Sections~\ref{sec:slow} and~\ref{sec:unequal} allow rapid or finite
-capture of EnvZ-P. Near seven equal rates,
-Theorem~\ref{thm:anytransfer} allows arbitrary transfer kinetics.
-Growth need only be slow relative to autophosphorylation.
+capture of EnvZ-P under different rate assumptions. These tests
+require comparing doubling time with reaction times.
 
 \textbf{A mechanism suggested by osmosensing.} Osmolytes affect
 autophosphorylation of the cytoplasmic domain of EnvZ \cite{Wang}.
@@ -134,9 +144,9 @@ binding or release. The assay alone cannot place cells in this regime.
 have very different chances of delivering phosphate
 (Section~\ref{sec:turnover}). With fast nucleotide exchange,
 both complexes can dissociate slowly when $k_8\ge k_{11}$
-(Theorem~\ref{thm:transferexit}). At the other extreme,
-Theorem~\ref{thm:verylow} covers very slow delivery at every
-growth rate near seven equal rates.
+(Theorem~\ref{thm:transferexit}). Theorem~\ref{thm:seven} lets
+the transfer complex lifetime and delivery probability vary
+independently at zero growth.
 
 \textbf{A prediction for a titration.} The square-root law gives
 the eventual response near threshold for sufficiently small positive
@@ -148,18 +158,15 @@ after sucrose or procaine treatment \cite{BWS}.
 \textbf{Mathematical benchmarks.} Nearly equal first-order rates,
 rapid dilution and EnvZ excess give further tests
 (Sections~\ref{sec:independent}, \ref{sec:area} and~\ref{sec:delays}).
-At seven equal rates, a predicted free output at most $7/8$ of
-the closed set point suffices for convergence at positive growth
-(Theorem~\ref{thm:outloss}). At zero growth the boundary convention
+Theorem~\ref{thm:rateorder} bounds relaxation across all abundances
+using only rate comparisons. At zero growth the boundary convention
 of Section~\ref{sec:boundary} applies.
 
-\subsection*{Interpreting an abundance experiment}
-Varying EnvZ at fixed OmpR and osmotic conditions while measuring
-both free and total OmpR-P could distinguish sequestration from
-a change in phosphorylation. Theorem~\ref{thm:totaloutput} tests
-which total fractions a change in OmpR-P binding alone can reproduce
-at fixed growth and abundance. The optimum concerns free output.
-Fitness and porin expression require additional models.
+\textbf{An abundance experiment.} Varying EnvZ at fixed OmpR
+and osmotic conditions while measuring both free and total OmpR-P
+could distinguish sequestration from a change in phosphorylation.
+Theorem~\ref{thm:totaloutput} tests which fractions a change in
+OmpR-P binding alone can reproduce at fixed growth and abundance.
 
 \smallskip
 {\small\color{ink}\textbf{Evidence.} Teal theorem names link to the Lean source
@@ -3943,7 +3950,7 @@ the time-dependent dissociation coefficient after interchanging
 $g$ and $J$. Hence the deviation norm is nonincreasing before
 dilution. Positive growth gives strict decay.
 
-\textbf{What remains at the seven equal rates.}
+\textbf{Reduction to the last three intervals.}
 At any failure, the output test requires $L>7/8$. The
 near-set-point result therefore excludes $J\le3/100$.
 Theorem~\ref{thm:quarter} requires $J,g<1/4$ and
@@ -3961,8 +3968,99 @@ In summary, a failure would require
  g<1/4,\qquad U<(1-4J)(1/4-g),\qquad L>7/8 .
 \]
 If $\max(J,g)\le1/16$, then $L>9/10$ is necessary as well.
-The area criterion excludes further cases.
-These necessary conditions give no example of nonconvergence.
+These inequalities localize the final step of the proof.
+
+\page{Global convergence with unrestricted phosphotransfer}
+\label{sec:seven}
+The protein totals set the supply of reactants. The association
+constants affect encounter rates, while two competing exits
+determine how much phosphate a transfer complex delivers.
+We can now vary all of these independently, without comparing
+their time scales to growth.
+
+\begin{theorem}[Global convergence near seven equal rates]\label{thm:seven}
+There is an $\epsilon>0$ such that
+\[
+ \max_{q\in\{A,B,C,D,N,O\}} |q/F-1|\le\epsilon
+\]
+suffices for global convergence for every $b,U,J,k,E,I>0$
+and $m\ge0$.
+At $m>0$ every nonnegative initial mixture converges to the
+unique positive equilibrium with the prescribed totals.
+At $m=0$ fix the conserved totals. For $I\le Y$ all mixtures
+converge to $P_0$ with $p=E$, $y=I$ and every other species
+absent. For $I>Y$ all mixtures except the stationary start
+$P_0$ converge to the positive equilibrium.
+\end{theorem}
+
+Here $A,B,C,D$ describe nucleotide exchange, $F$ describes
+autophosphorylation and $N,O$ describe dissociation and
+catalysis in the OmpR-P removal complex. The assumption places
+no restriction on any of the three rates of the transfer
+reaction $p+r\rightleftharpoons c\to z+y$. At a fixed positive
+growth rate the free output therefore approaches the
+abundance-response curve of Section~\ref{sec:cost} even if
+most complexes dissociate without delivering phosphate.
+The theorem gives no uniform relaxation time.
+
+\textbf{Completing the proof at equality.}
+Normalize $F=1$. At zero growth use
+Theorem~\ref{thm:anytransfer}. At positive growth and the
+seven equal rates, the preceding reduction leaves only the
+intervals in which the predicted output is close to the
+closed set point. Put $j=\max(J,g)$ and $q=\min(J,g)$,
+interchanging $J,g$ as above when necessary.
+For $3/100\le j\le1/4$ use the 29 slopes of
+Theorem~\ref{thm:outputrows} and three lists of fixed forms.
+
+\begin{center}
+\small
+\begin{tabular}{cccc}
+\toprule
+$j$ & $L=ky_*$ & Fixed forms & Distinct nonzero images\\
+\midrule
+$[3/100,1/16]$ & $[9/10,1]$ &
+\gc{computations/output_rows_band2.json}{410} & 3886\\
+$[1/16,1/8]$ & $[7/8,1]$ &
+\gc{computations/output_rows_band3.json}{1125} & 9752\\
+$[1/8,1/4]$ & $[7/8,1]$ &
+\gc{computations/output_rows_band1.json}{1375} & 11690\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The \gc{computations/verify_output_rows.py}{rational checks}
+use $q=0,j$ at the endpoints in $j,L$. The fixed forms and
+the moving forms $W-(1-L)d$ jointly give nonexpansion
+before dilution, as in the previous dual construction.
+Thus on the prescribed totals the norm decays at least as
+fast as $e^{-m\tau}$ in these intervals. A complete trajectory
+in the omega set has those totals, so applying the estimate
+from arbitrarily far in the past forces it to equal the
+equilibrium.
+
+\textbf{Why one neighbourhood works.}
+The \gc{151_output_cover.md}{proof} argues by contradiction.
+Scale $E=F=1$ along a sequence of failures with the seven
+rates approaching equality. The bounded region following
+Theorem~\ref{thm:fastcomplex} gives a convergent subsequence,
+allowing $U=0$ in the limit. Theorem~\ref{thm:anytransfer}
+excludes limiting $m=0$. Theorems~\ref{thm:quarter}
+and~\ref{thm:verylow} force $1/50<J<1/4$ at the limit.
+The lower exclusion uses the area contraction and basin
+boundary argument of Theorem~\ref{thm:slowarea}.
+
+At positive limiting growth the two sources force any limiting
+equilibrium to be interior. Throughout the remaining range the
+norm proofs allow $U=0$ and give strict decay for the limiting
+equation and its linearization. Compactness of translated
+trajectories therefore forces the offending omega sets to
+shrink to the equilibrium. Divide each deviation by its
+positive maximum on the set and translate a maximizer to
+time zero. A subsequence would give a bounded solution of
+the limiting linearized equation on the whole time axis,
+nonzero at time zero. This contradicts strict exponential
+decay applied from the past.
 
 \page{Slow autophosphorylation of EnvZ}
 \label{sec:autophos}
@@ -5255,10 +5353,26 @@ deviations must tend to zero. Comparing a nonzero peak to one
 of these extrema then contradicts the ordering imposed by the
 two instantaneous association reactions.
 
-The new convergence proofs have not been formalized in Lean. Global
-convergence for unrestricted rates and totals remains open.
+\subsection*{Conclusions}
+The amount of sensor that maximizes free OmpR-P is a dynamical
+prediction at every positive growth rate under
+Theorem~\ref{thm:seven}. Starting with different distributions of
+phosphate among the same proteins can change the transient, but
+cannot select a different final output. The same theorem allows
+the transfer complex to persist for a long time or to dissociate
+repeatedly before one encounter delivers phosphate. Neither
+convergence nor a high delivery probability alone guarantees a
+large free output.
 
-\clearpage
+The size of the neighbourhood of seven equal rates is unknown.
+The abundance and phosphorylation measurements discussed here
+do not establish membership in it. The central remaining question
+is whether convergence holds for all positive kinetics, subject to
+the closed boundary convention. The switching obstructions concern
+auxiliary systems and give no counterexample in the autonomous
+model. The global proofs are computer-assisted and have not been
+formalized in Lean.
+
 \begin{thebibliography}{99}
 \bibitem{BWS} C. M. Barbieri, T. Wu and A. M. Stock.
 \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3646996/}{Comprehensive analysis
