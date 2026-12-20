@@ -717,3 +717,12 @@ using only the modulus of the two catalytic fluxes. At a transfer
 peak both reactants have the wrong sign if both fluxes are uniformly
 slow. This analytical estimate remains uniform for fast nucleotide
 exchange and arbitrary totals and binding rates in the closed model.
+
+## 103. Flux excursion at all dilution rates
+
+At small growth, m times the normalized pool deviation vanishes
+by an extremum comparison. The pool itself can be large. Compare
+the shifted weight at a maximum to the two free reactants, then
+use the pool extrema as comparison points for a catalytic peak.
+This restores the uniform motion conclusion at every growth rate.
+The argument is analytical.

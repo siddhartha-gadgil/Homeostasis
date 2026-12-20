@@ -413,3 +413,7 @@ with assertions enabled.
 [Uniform motion of the catalytic fluxes](102_flux_motion.md)
 excludes simultaneous slow drift on recurrent sets independently
 of binding rates, dissociation rates and abundances at zero growth.
+
+[Uniform motion at every growth rate](103_growth_motion.md)
+extends 102 without a bound on dilution. The proof compares
+translated intervals near extrema of different pools.
