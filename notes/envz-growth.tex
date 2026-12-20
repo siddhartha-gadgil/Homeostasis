@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 7226695d198f8a900663ac1cee52b8bebe524cfe/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo b2ec7be0f0cd7ca95810fcb2163b0b36ddf11f6c/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -2469,6 +2469,65 @@ For instance $p'\ge-(br+m)p$ limits how fast $bp$ can fall.
 The imposed schedule therefore shows a limitation of a common
 area estimate for independent coefficients. It provides no
 counterexample to convergence of the chemical system.
+
+\Needspace{13\baselineskip}
+\subsection*{Slow growth at any transfer dissociation rate}
+At zero growth the fraction of transfer complexes that deliver
+phosphate is $J/(U+J)$. The first test in
+Section~\ref{sec:independent} keeps this fraction close to one
+half. At sufficiently slow growth the convergence guarantee can
+cover the full range of transfer efficiencies, including almost
+certain delivery and almost certain dissociation.
+
+\begin{theorem}[Eight nearly equal rates at slow growth]
+\label{thm:slowgrowth}
+There is an $\epsilon>0$ such that
+\[
+ \max_{q\in\{A,B,C,D,J,N,O\}} |q/F-1|\le\epsilon,
+ \qquad 0\le m/F\le\epsilon
+\]
+imply global convergence for all $U,b,k,E,I>0$.
+\end{theorem}
+
+The same tolerance works on both sides of the closed threshold
+and arbitrarily close to it. The proof gives no numerical growth
+cutoff. The quantities $U$ and $m$ can both be small compared
+with $F$, without a prescribed ordering between them.
+
+\textbf{Using the equilibrium to constrain binding.}
+The \gc{111_slow_growth.md}{proof} first treats the closed model
+with the eight rates equal to one. Write $\Delta$ for deviation
+from the positive equilibrium above threshold and use actual
+concentrations without stars.
+Then
+\[
+ \Delta(bpr)=br_*\Delta p+bp\Delta r,\qquad
+ \Delta(kay)=ky_*\Delta a+ka\Delta y .
+\]
+Two coefficients are now fixed by the equilibrium. The
+\gc{computations/verify_slow_growth.py}{polyhedral norm checks}
+separate $br_*\le1$ from $br_*\ge1$.
+Both use $ky_*=1$. At a positive maximum of the norm on a
+compact interior invariant set, a small Euler step for the
+deviation matrix at that point preserves the minimal face of
+the norm ball containing the normalized maximizer. Averaging
+iterates gives a fixed point on this face. Yet the weighted
+balance and the transfer equation force the kernel of that
+matrix to be trivial. This also excludes nonzero bounded
+trajectories of the equilibrium linearization on the entire time
+axis. The \gc{computations/slow_growth_strong.json}{$br_*\ge1$ norm}
+even works at $0<J\le1$ with the other seven rates equal to one.
+
+\textbf{Uniformity.} For hypothetical failures as growth vanishes
+and the eight rates approach equality, the bounded region above
+allows passage to a closed limit, possibly with $U=0$. At or
+below threshold the boundary linearization remains irreducible
+even then, so the threshold argument still applies. Above
+threshold the \gc{06_logarithm.md}{shifted weight} excludes the
+boundary. The closed result forces the limiting invariant sets
+to shrink to the positive equilibrium. Dividing deviations by
+their maximum size would then give a bounded solution of the
+limiting linearization with norm one at time zero, a contradiction.
 
 \page{Slow autophosphorylation of EnvZ}
 \label{sec:autophos}
