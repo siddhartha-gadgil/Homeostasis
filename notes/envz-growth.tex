@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 7909008a247861b50b3ab767d4944fd44576b3d6/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo c3d2d960723a04b8e99db39778a25a57b2668b3e/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -1841,14 +1841,23 @@ covers small $k_9I$ when $I/E$ is bounded below.
 See the \gc{computations/verify_small_pools.py}{balance identities}.
 
 \Needspace{6\baselineskip}
-\begin{theorem}[Slow transfer]
-There is a $\delta>0$ such that convergence holds at every dilution rate if
+The transfer test allows a wider range of kinetics than the
+small-pool theorem. Within each nucleotide exchange
+pair the two rates may grow together without bound.
+
+\begin{theorem}[Slow transfer]\label{thm:slowtransfer}
+Fix compact positive ranges for $k_2/k_1,k_3/k_4,k_5,k_{11}$
+and positive lower bounds on $k_1,k_4$. There is a $\delta>0$
+depending only on these choices such that global convergence
+holds for every $m\ge0$ and all other positive rates and totals if
 \[
           \min\left\{k_8,\frac{k_6(E+I)k_8}{k_7+k_8}\right\}<\delta .
 \]
 \end{theorem}
-This holds for arbitrary $k_9E$ by Section~\ref{sec:transfer}.
-For bounded $k_9E$, the \gc{69_slow_area.md}{area argument} controls the recent history of
+The threshold is uniform in $k_{10}$, so the lifetime of bound
+OmpR-P can approach zero through rapid dissociation. Section~\ref{sec:transfer}
+explains the general bound. For the original seven compact ranges
+and bounded $k_9E$, the \gc{69_slow_area.md}{area argument} controls the recent history of
 two variations at a maximum of their weighted area. In particular, slow
 catalysis alone suffices even with unlimited OmpR and rapid association.
 See the \gc{computations/verify_slow_transfer.py}{area equations}.
@@ -2177,11 +2186,61 @@ failure outside the bounded sensor case requires $E\to\infty$.
 The complex equation bounds $Jc$ by
 $E\min\{J,b(E+I)J/(U+J)\}$. Its difference from the equilibrium flux
 obeys a corresponding bound in terms of deviations of the other pools.
-The \gc{78_uniform_transfer.md}{uniform proof} distinguishes a positive
+For the compact rate ranges above, the
+\gc{78_uniform_transfer.md}{uniform proof} distinguishes a positive
 limiting supply $Jc_*+mE$ (possibly infinite), where an energy balance
 controls those deviations, from vanishing supply, where rescaling
 the variations restores the area estimate. See the
 \gc{computations/verify_uniform_transfer.py}{identities}.
+
+\textbf{Independent speeds of exchange and phosphate removal.}
+The \gc{123_uniform_slow.md}{extension} proves
+Theorem~\ref{thm:slowtransfer} with $B/A,C/D,F,O$ in compact
+positive ranges, $A,D$ bounded away from zero and $N$ unrestricted.
+Write $\eta=\min\{J,b(E+I)J/(U+J)\}$. The same small $\eta$
+suffices whether binding of OmpR-P almost always leads to
+phosphate removal or almost always releases OmpR-P unchanged.
+Thus weak delivery of phosphate to OmpR and weak production
+of EnvZ-P (Section~\ref{sec:uniformslow}) are distinct sufficient
+conditions.
+
+Use units $O=1$, $k=N+1$. On a hypothetical invariant set away
+from equilibrium put $Z=h+a+z+t$, $Q=\max Z$, $u=y+h$ and
+$M=\max(\|\Delta Z\|_\infty,\|\Delta u\|_\infty)$ in deviations
+from equilibrium. The transfer equation gives
+$|\Delta(Jc)|\le\eta M$. The pool balances and a comparison
+of the remaining sensor states first force $m\to0$ along any
+sequence of failures with $\eta\to0$.
+
+If $Q$ stays bounded below, group consecutive states along
+$h,a,z,t$ whenever their internal exchange becomes fast.
+The group totals vary slowly because internal fluxes cancel.
+After normalizing by $M$, write $A_1=\Delta a/M$, $H=\Delta h/M$.
+In the limit the nucleotide equations give
+\[
+ A_1 H=-\frac{d}{dt}\left(\frac12\sum_i r_i\lambda_i v_i^2\right)
+       -\sum_i r_i(v_i')^2,\qquad v_i'=H-\lambda_i v_i .
+\]
+Symmetrizing the reversible chain gives nonnegative weights $r_i$,
+with positive weight at some finite decay rate $\lambda_i>0$.
+Combining this identity with the output balance forces every
+bounded limiting deviation to vanish.
+
+When $Q\to0$, the proof uses the area argument of
+Section~\ref{sec:scarce}. Binding perturbs the first two
+states in opposite directions. For the sensor propagator $\Phi$
+the crucial estimate is
+\[
+ \int_{-\infty}^t (N+1)\|\Phi(t,s)(e_h-e_a)\|\,ds\le C_0 .
+\]
+Propagating the indicator of any initial segment of $h,a,z,t$
+backwards by the adjoint preserves the order of its entries.
+The first decreases at least as fast as $N+1$ times the gap
+to the second. Integrating and using that these indicators
+span gives the bound. This controls the binding terms even
+when $N$ diverges, yielding the same contradiction at a maximum
+of the weighted area. See the
+\gc{computations/verify_uniform_slow.py}{algebra checks}.
 
 \Needspace{6\baselineskip}
 \begin{theorem}[Regulator reserve]
@@ -3497,25 +3556,24 @@ the flux bounds and continuity of the normalized pool deviations
 instead recover the strong binding argument above.
 
 \Needspace{12\baselineskip}
-\subsection*{When transfer seldom succeeds}
-\begin{theorem}[Slow catalysis at the transfer complex]
-Let $\alpha_*\simeq0.278465$ be the positive solution of
-$\alpha_*\exp(1+\alpha_*)=1$. Fix the ranges in
-Theorem~\ref{thm:transferexit} and any $\alpha>\alpha_*$.
-There are $K<\infty$ and $\delta>0$
-such that global convergence holds under the same conventions if
-\[
- \min(A,D)\ge K,\qquad 0<J\le\delta,\qquad U+J\ge\alpha O .
-\]
-\end{theorem}
-Taking $\alpha=1$ covers arbitrarily small $J$ in
-Theorem~\ref{thm:transferexit}. Taking $\alpha=1/3$, for example,
-allows the transfer complex to have mean lifetime $3/O$
-at zero dilution even when almost every binding attempt ends
-in dissociation. The bound is sufficient and gives no numerical
-cutoff for slow catalysis.
+\subsection*{Long waits for catalytic transfer}
+\begin{corollary}[Slow catalysis at the transfer complex]
+With the ranges of Theorem~\ref{thm:transferexit}, there are
+$K<\infty$ and $\delta>0$ such that $\min(A,D)\ge K$ and
+$0<J\le\delta$ suffice for global convergence at all growth
+rates, without any comparison between $U+J$ and $O$.
+\end{corollary}
+Indeed Theorem~\ref{thm:slowtransfer} allows any fixed positive
+lower bounds on $A,D$. Even the mean residence time $1/(U+J)$
+at zero growth can diverge. For example $J=\epsilon^2$ and
+$U=\epsilon$ give a success probability tending to zero and
+a lifetime tending to infinity.
 
-The \gc{122_slow_exit.md}{proof} takes $O=E=1$, $J\to0$ and
+\textbf{Sharpness for an auxiliary system.}
+The \gc{122_slow_exit.md}{earlier area proof} needed
+$U+J\ge\alpha O$ for some fixed $\alpha>\alpha_*$, where
+$\alpha_*\exp(1+\alpha_*)=1$ and $\alpha_*\simeq0.278465$.
+The proof takes $O=E=1$, $J\to0$ and
 uses $S=J\delta c$. Let $X,V,H$ now denote the determinants
 of $S$ with $\delta Z,\delta u,\delta h$, respectively. After
 eliminating the fast nucleotide variations, use
