@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 0658f94eee2e77ffe8ecc44152206b34bdfb0342/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo a1bddec19745d0512ae7b351949f2d760e0dfbc9/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -126,9 +126,9 @@ binding or release. The assay alone cannot place cells in this regime.
 
 \textbf{Kinetic delays.} Two complexes with the same lifetime can
 have very different chances of delivering phosphate
-(Section~\ref{sec:turnover}). Rapid nucleotide exchange and rapid
-dissociation of either complex offer another route to convergence
-under the conditions of Section~\ref{sec:rapidgrowth}.
+(Section~\ref{sec:turnover}). With fast nucleotide exchange, both complexes
+can dissociate slowly and still allow global convergence if the
+rate intervals in Theorem~\ref{thm:overlap} overlap.
 
 \textbf{A prediction for a titration.} The square-root law gives
 the eventual response near threshold for sufficiently small positive
@@ -3351,6 +3351,81 @@ section. Both propagation coefficients in its last-reset argument
 acquire an extra factor $e^{-md}$ at age $d$. Dilution also
 reduces the contribution of the continuing input, so the strict
 bound still holds.
+
+\Needspace{16\baselineskip}
+\subsection*{Rapid nucleotide exchange without rapid dissociation}
+Both complexes can deliver their chemical products with high
+probability before dissociating. The next test compares the
+catalytic rate of each complex with the total chemical exit rate
+of the other. Dilution acts equally on both complexes.
+
+\begin{theorem}[Overlapping rate intervals]\label{thm:overlap}
+Fix compact positive ranges for $B/A,C/D,F,J,O$. There is
+a finite $K$ depending only on these ranges such that
+\[
+ \min(A,D)\ge K,\qquad [J,U+J]\cap[O,N+O]\ne\varnothing
+\]
+imply global convergence for every $m\ge0$ and all positive
+$b,k,E,I,U,N$ satisfying these conditions. The classification
+of Section~\ref{sec:boundary} applies at zero growth.
+\end{theorem}
+
+Equivalently $J\le N+O$ and $O\le U+J$. If $J=O$, both
+dissociation rates $U,N$ may be arbitrarily small. The test
+then allows nearly every encounter to change the phosphorylation
+state of OmpR in the closed model. It gives no lower bound on
+the encounter frequency.
+
+Measuring the two mean residence times determines the upper
+endpoints after subtracting dilution from the reciprocal times.
+The lower endpoints require information about successful
+catalysis. For example, set $U+J=2$, $N+O=3$ and $J=1$.
+The intervals overlap for $O=2$ and are disjoint for $O=5/2$,
+with the same residence times at each fixed $m$. Failure of
+the test gives no evidence of instability.
+
+\textbf{Where overlap enters.} With
+$d=\max(J,O)\le\min(U+J,N+O)$ put
+\[
+ X=\delta Z,\quad V=\delta u,\quad H=\delta h,\quad
+ S=-(J/d)\delta c,\quad o=O/d .
+\]
+For bounded $kQ$, in time units $1/d$, the \gc{116_overlap.md}{limiting argument}
+starts from the four rows
+\[
+          (-S,\,-S-oH,\,-H,\,-S).
+\]
+In addition to dilution there are terms replacing one coordinate
+at a time. The replacement $X\gets H$ acts at rate $f/d$.
+Binding replaces $H$ by $X$ or $V$, and $S$ by $(J/d)X$ or
+$(J/d)V$. Since $J/d\le1$, the latter are mixtures of a copy
+and replacement by zero. The additional rates of replacement
+by zero for $H,S$ are respectively
+\[
+             (N+O)/d-1,\qquad (U+J)/d-1 .
+\]
+Overlap makes both rates nonnegative.
+
+Two variations give six oriented areas in these four coordinates.
+The maximum absolute value of fifteen linear forms in the areas
+defines a common norm. The \gc{computations/verify_overlap.py}{integer
+certificate} checks $105$ images under the replacements and $30$
+midpoint identities at $o=0,1$. Hence all replacements and the
+base flow are nonexpanding on areas.
+On a sufficiently long interval, suppressing the binding terms
+gives strict area contraction. Indeed $H,S,X$ decay and only
+$V$ can persist. In the random replacement representation
+the event with no binding replacements has positive probability.
+This rules out a nonzero area attaining its maximum at the endpoint
+of a past half-line. The same argument works when
+$br$ diverges, by projecting onto $S=(J/d)X$ after each step.
+
+The \gc{36_transverse.md}{basin boundary argument} would force
+just such a maximum in the limit of failures with $A,D\to\infty$.
+Areas involving fast nucleotide deviations vanish, leaving the
+six controlled above. If $kQ$ diverges instead, $h$ tracks
+$\min(Z,u)$ to within $o(Q)$. The shifted bound then gives
+$u-h=o(Q)$ and the preceding strong binding argument applies.
 
 \clearpage
 \page{What sustained motion would require of the fluxes}
