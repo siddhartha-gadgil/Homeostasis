@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo c3d2d960723a04b8e99db39778a25a57b2668b3e/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 9298d6c3d912b4c82c26dc86d51cf713ef7738aa/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -3555,7 +3555,7 @@ excluding the required maximum. When $kQ/(N+1)$ diverges,
 the flux bounds and continuity of the normalized pool deviations
 instead recover the strong binding argument above.
 
-\Needspace{12\baselineskip}
+\clearpage
 \subsection*{Long waits for catalytic transfer}
 \begin{corollary}[Slow catalysis at the transfer complex]
 With the ranges of Theorem~\ref{thm:transferexit}, there are
@@ -3607,27 +3607,29 @@ $T-1=e^{\alpha_*T}$. These operations need not be attainable
 along a chemical trajectory. The calculation gives no instability
 threshold for the model.
 
-\Needspace{12\baselineskip}
-\subsection*{When most OmpR-P leaves the complex still phosphorylated}
+\Needspace{14\baselineskip}
+\subsection*{How often must bound OmpR-P escape dephosphorylation?}
 At zero growth a bound on removal probability can replace
 the comparison in Theorem~\ref{thm:transferexit}, allowing
 arbitrarily slow total exit from the transfer complex.
 
-\begin{theorem}[Infrequent removal per binding event]\label{thm:modal}
+\begin{theorem}[Removal at up to two thirds of binding events]\label{thm:modal}
 Fix compact positive ranges for $B/A,C/D,F,O$. There is a
 finite $K$ depending only on those ranges such that
 \[
-             m=0,\qquad \min(A,D)\ge K,\qquad N\ge4O
+             m=0,\qquad \min(A,D)\ge K,\qquad N\ge O/2
 \]
 imply global convergence for all $J,U,b,k,E,I>0$, with the
 boundary classification of Section~\ref{sec:boundary}.
 \end{theorem}
 
-The probability of removal per encounter is $O/(N+O)\le1/5$.
-Transfer success $J/(U+J)$ remains unrestricted. OmpR-P can
-bind again, so this probability alone cannot predict removal flux.
-A measured mean lifetime gives only $1/(N+O)$. Testing the
-hypothesis also requires the fraction of exits by catalysis.
+The probability of phosphate removal upon binding is
+$O/(N+O)\le2/3$. This includes equally likely outcomes at
+$N=O$ and a majority of productive encounters at $O/2\le N<O$.
+Transfer success $J/(U+J)$ remains unrestricted. These
+probabilities describe individual binding events. OmpR-P that
+escapes removal can bind again. A measurement of mean residence
+time gives only $1/(N+O)$ and cannot establish the test alone.
 
 \textbf{Closed flux estimates.} For $J\ge O$ use
 Theorem~\ref{thm:transferexit}. With $m=0$ and $O=E=1$,
@@ -3649,11 +3651,11 @@ eliminating the three fast variations leaves the
 \gc{61_area.md}{three-variable area estimate}.
 
 \textbf{Slow catalytic transfer.} For $0<J\le1$ the
-\gc{120_modal.md}{proof of Theorem~\ref{thm:modal}} works
-with deviations from equilibrium. Allowing arbitrary changes
+\gc{120_modal.md}{decomposition into two modes} uses
+deviations from equilibrium. Allowing arbitrary changes
 in the binding coefficients would encounter a
 \gc{118_storage.md}{switching obstruction}.
-The preceding reductions allow $0<\beta=1/(N+1)\le1/5$
+The preceding reductions allow $0<\beta=1/(N+1)\le2/3$
 bounded away from zero. Choose $q\in(0,1)$ by $F\pi_t=q/((1-q)(1+\beta q))$.
 Write $\bar X=X+o(1)$ for the corrected sensor deviation,
 $\bar G=\bar X-V$, $S=-\Delta c/M$ and
@@ -3664,13 +3666,35 @@ $Z_1=\bar G+\beta q\bar X$ satisfy
  W'=-\frac{q(W+qY_1)}{1+\beta q}-JS+o(1),\qquad
  Z_1'=\frac{Y_1-Z_1}{\beta(1-q)}-\beta q JS+o(1).
 \]
-The \gc{computations/verify_modal.py}{checked inequalities}
-give relative bounds for these two modes and $Y_1$.
-Scalar damping rules out a maximum in the faster mode $Z_1$,
-then the integrator identity excludes $Y_1$. Conditioning on
-the time since the last transfer input gives strict improvement
-at any proposed maximum of $|W|$ for every positive elapsed time.
-This excludes the last possibility even as $J$ tends to zero.
+The \gc{computations/verify_modal.py}{earlier bounds} suffice
+for $\beta\le1/5$. The \gc{124_sharp_age.md}{stronger proof}
+chooses simultaneous bounds $D_1,L_1,1$ for $|W|,|Z_1|,|Y_1|$
+after a common normalization. Scalar damping and the identity
+at a maximum of $|Y_1|$ leave only $|W|$ able to attain its
+bound. Condition on the time $h_0$ since the last replacement
+of $S$ by $X$ or $V$ in the random representation. Two factors
+control the response, with $s=q/(1+\beta q)$,
+\[
+ E_{h_0}=e^{-sh_0},\qquad
+ B_{h_0}=\int_0^{h_0} J e^{-(U+J)t}e^{-s(h_0-t)}\,dt .
+\]
+The first preserves the sign of the initial value of $W$.
+The second measures the opposing effect through $S$.
+To control a possible sign reversal, bound $B_{h_0}$ above
+by setting $U=0$. With $\xi=s/J$, $z=Jh_0$ and $A_0$ the
+induced upper bound on the input magnitude, the required
+estimate becomes
+\[
+ \int_0^z e^{(\xi-1)t}\,dt-r(e^{\xi z}-1)<2D_1/A_0,
+ \qquad r=(D_1-q)/A_0>0 .
+\]
+The derivative is $e^{\xi z}(e^{-z}-\xi r)$, so the maximum
+occurs at $z=\max(0,-\log(\xi r))$. The
+\gc{computations/verify_sharp_age.py}{certificate} uses rational
+Bernstein coefficients and interval bounds on logarithms to
+verify the estimates through $\beta=2/3$. For each positive age
+the conditional mean falls strictly inside the bound on $W$.
+Averaging contradicts attainment of the maximum.
 
 \clearpage
 \page{What sustained motion would require of the fluxes}
