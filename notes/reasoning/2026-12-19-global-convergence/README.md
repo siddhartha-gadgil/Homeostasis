@@ -417,3 +417,9 @@ of binding rates, dissociation rates and abundances at zero growth.
 [Uniform motion at every growth rate](103_growth_motion.md)
 extends 102 without a bound on dilution. The proof compares
 translated intervals near extrema of different pools.
+
+[All return times with six equal rates](104_return_motion.md)
+proves convergence for large sensor excess, at zero growth or
+with output dissociation at least half the common rate. Run the
+[exact checks](computations/verify_return_motion.py) with SymPy
+and assertions enabled, along with the checks of 73 and 76.

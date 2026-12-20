@@ -726,3 +726,13 @@ the shifted weight at a maximum to the two free reactants, then
 use the pool extrema as comparison points for a catalytic peak.
 This restores the uniform motion conclusion at every growth rate.
 The argument is analytical.
+
+## 104. A sign test in mean absolute value
+
+The long-return case admits a scalar impulse decomposition.
+The free output sign extracts the full instantaneous damping.
+The delayed component is bounded using the survival function of
+a probability convolution and the variation of the return flux.
+This closes the long-time gap left by 77. Exact polynomial tests
+join the cube argument to the shorter static tests. All three
+checkers passed.
