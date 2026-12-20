@@ -970,3 +970,11 @@ Its evolution requires differences between two nucleotide
 distributions. A simplex of each sign provides those differences
 at cost 1+I/J. Enlarging the lower c lifts compensates for ATP
 dissociation and allows fixed autophosphorylation as I decreases.
+
+### 131. Testing the common face
+
+At the closed set point a common norm has a supporting face
+from the constrained integrator. Requiring nonexpansion also at
+lower output forces a sign throughout that face. A pair of transfer
+resets converts it to a positive response condition, which fails
+for sufficiently small dissociation with other rates fixed.
