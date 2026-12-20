@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo d5a17d2b07a59f6ad293117c0ddfcfdad23b9761/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 82ffcbae6db76be2e841fa6a5414a8919c28ff70/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -1658,6 +1658,69 @@ other first-order rates fixed. It permits switching between
 values of $L=ky_*$, whereas each autonomous trajectory has a
 fixed equilibrium coefficient. The bound gives no evidence of
 instability in the chemical system.
+
+\Needspace{16\baselineskip}
+\subsection*{Free EnvZ-P can compensate for slow dissociation}
+At equilibrium, free OmpR binds EnvZ-P at rate $bp_*$ per
+molecule of free OmpR. Retaining this contribution allows
+$U$ alone to tend to zero at fixed phosphate supply.
+
+\begin{theorem}[Equilibrium binding and dissociation]\label{thm:effectiveexit}
+In Theorem~\ref{thm:slowdissociation} replace $U\ge FK/D$ by
+\[
+ U+bp_*\ge V,\qquad
+ V=\max\left\{\frac{F(J+C)}{D+C},\frac{JFK}{DO}\right\},
+\]
+where $p_*$ is the positive equilibrium concentration of free EnvZ-P.
+The same convergence and exponential norm conclusions hold.
+At or below the closed threshold Section~\ref{sec:boundary}
+applies directly.
+\end{theorem}
+
+The \gc{132_chemical_coefficient.md}{proof} uses
+$b\Delta(pr)=br\Delta p+bp_*\Delta r$ and
+$\Delta r=\Delta w-\Delta c$. Thus the coefficient of
+$-\Delta c$ in the transfer equation gains $bp_*$, with
+a matching term $bp_*\Delta w$. The norm need only control this combined drift. The actual
+exit rate from the complex is unchanged. The revised norm uses
+$1+F/(D+C)$ in the lower endpoint and $1+(U+bp_*)/J$
+for the additional directions.
+
+\Needspace{9\baselineskip}
+A sufficient test involving only totals and rates is
+\[
+ E\ge I+\frac{(V-U)_+}b\left[1+T_m(bI+m)\right],\qquad
+ T_m=\frac1F+\left(1+\frac BA\right)\frac{D+F+m}{CF}.
+\]
+Indeed $Ft_*\le(bI+m)p_*$, $Cz_*=(D+F+m)t_*$,
+$Aa_*\le Bz_*$ and $c_*+h_*\le I$. Summing the sensor pools
+gives $E\le I+[1+T_m(bI+m)]p_*$.
+In general, checking the totals test at $m=(J+O)/4$ gives
+convergence for every growth rate by monotonicity below that
+cutoff and Section~\ref{sec:area} above it. The latter argument
+does not extend the norm estimate.
+
+At zero growth with $I>Y$, the closed balances give
+$E=p_*+(1+JT_0+J/O)c_*$ and $c_*<I-Y$. Hence a second
+sufficient test, useful when OmpR is abundant, is
+\[
+ E\ge(1+JT_0+J/O)(I-Y)+(V-U)_+/b .
+\]
+
+Take $N=O=C=F=b=k=1$, $J=1/2$, $B=10$, $D=5$, $A=2$.
+With $E=24$, $I=1$ and $m\le3/8$, we have $V=1/4$ and
+$T_m\le39.25$, so the totals test holds for every $U>0$.
+In this example the effective supply stays at $1/6$ as closed transfer
+success tends to one.
+
+This example reverses the abundance imbalance measured in
+MC4100 \cite{CI}. At zero growth one can instead set $E=1$,
+$I=35$ and $k=1/(15\cdot34.99)$. Then $y_*=34.99$,
+$c_*<0.01$ and $p_*=1-20c_*>0.8$. This choice presupposes
+almost complete OmpR phosphorylation, far above the fractions
+discussed in Section~\ref{sec:threshold}. The example demonstrates the
+kinetic possibility without establishing that cells occupy
+this regime.
 
 \page{What changes when binding is fast?}
 \label{sec:qss}
