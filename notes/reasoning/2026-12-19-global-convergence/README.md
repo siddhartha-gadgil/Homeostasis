@@ -643,3 +643,5 @@ without certified integration error bounds.
 [Two-rate growth test](157_two_rates.md) gives global convergence for growth at least seven times autophosphorylation plus three times removal catalysis.
 
 [Effective phosphate supply](158_phosphate_supply.md) gives a growth bound independent of both protein complexes and both totals.
+
+[Three-mode filter](159_three_modes.md) removes ADP release from the phosphate supply test under an exchange comparison.

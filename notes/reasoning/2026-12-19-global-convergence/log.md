@@ -1131,3 +1131,7 @@ Use a moving transfer graph to bound discounted delivery, then clip the removal 
 ### 158. Effective phosphate supply
 
 A signed maximum in the output reaction and two nucleotide filters eliminate both catalytic release rates from the growth bound.
+
+### 159. Three relaxation modes
+
+A symmetric resolvent gives two positive convolution operators and a growth bound independent of ADP release.
