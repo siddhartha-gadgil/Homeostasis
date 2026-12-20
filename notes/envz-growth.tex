@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 47657f31017401f26825ba17cb622c458700a5e8/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo a80a6428ba36433e59f01a2ddcda15f54d863944/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -2014,21 +2014,39 @@ association rates to change with the protein totals.
 Choose time units with $k_1=\cdots=k_5=k_{11}=1$ and keep $k_{10}$
 in a fixed compact positive range. There exists a finite $K$ such
 that $E/I\ge K$ gives global convergence for all positive
-$k_6,k_7,k_8,k_9$ whenever $m=0$ or $k_{10}\ge1/2$.
+$k_6,k_7,k_8,k_9$ and every $m\ge0$.
 The closed classification of Section~\ref{sec:boundary} applies
 at zero dilution.
 \end{theorem}
 
-Here $k_{10}$ governs dissociation of the complex containing
-OmpR-P. In contrast to the table, no condition on the mean time
-for OmpR to regain its phosphate or on the individual waiting
-times is needed. The conclusion concerns the ratio of the totals
-and gives no estimate of how large that ratio must be in a cell.
+Dissociation of $h$ releases OmpR-P unchanged, whereas catalytic
+turnover returns unphosphorylated OmpR. In these units the
+probability of phosphate removal before dissociation or dilution
+is $1/(1+k_{10}+m)$. At weak growth this can be close to one
+for small positive $k_{10}$. The theorem therefore covers
+complexes that usually remove the phosphate as well as those that
+usually release the phosphorylated regulator. The required ratio
+$K$ may depend on the chosen range of $k_{10}$.
+
+No bound on the mean return time or on the individual waiting
+times is needed.
 Sensor excess reverses the imbalance measured by Cai and Inouye
-\cite{CI}. Its relevance is to the high-EnvZ end of a hypothetical
+\cite{CI}. The theorem concerns the high-EnvZ end of a hypothetical
 expression series, where sequestration can depress free output
-despite abundant enzyme. The equalities between six rate constants
-make this a benchmark for that regime.
+despite abundant enzyme.
+
+\begin{corollary}[Perturbing the six rates]
+Fix a compact positive range for $k_{10}/k_5$. There are
+$\delta>0$ and $K<\infty$ such that the same conclusion holds if
+\[
+ E/I\ge K,\qquad \max_{j\in\{1,2,3,4,11\}}|k_j/k_5-1|\le\delta .
+\]
+\end{corollary}
+Otherwise, scale time to set $k_5=1$ and take a sequence of
+failures with $E/I\to\infty$ and the five ratios tending to one.
+The reduction in Section~\ref{sec:twostage} gives precisely the
+equal-rate limiting system excluded below. This argument gives
+no numerical tolerance for the rate differences.
 
 \textbf{Very long returns.} Use the limiting system of
 Section~\ref{sec:twostage} and the ratios $u,v$ above.
@@ -2042,18 +2060,21 @@ The \gc{104_return_motion.md}{time domain estimate} pairs the
 output equation with $\operatorname{sgn}(Q)$, keeping this sign
 even for large oscillations. The linear responses of the sensor
 and transfer complex can be bounded by the total variation of
-their impulse measures. For $l\ge26$, the resulting upper bound
+their impulse measures. With the \gc{105_all_returns.md}{sharpened bounds} for $l\ge24$, the resulting upper bound
 on variation of the return flux forces $[|X|]=0$, hence constant
 output. Only $\tau\le l/4$ is needed for the split between stages.
 
-\textbf{Shorter returns.} The \gc{73_return_phase.md}{frequency test}
-covers $l\le15$. For $15\le l\le26$ the cubic estimate above
-handles $\tau\ge2$. On the remaining rectangle an
-\gc{computations/verify_return_motion.py}{exact polynomial check}
-uses root counts to certify the frequency sign. It also verifies
-the numerical bounds used for long delays. Together these tests
-exclude every possible return time in the limiting obstruction,
-yielding the theorem for finite sensor excess.
+\textbf{Shorter returns.} For $l\le24$ the proof extends the
+cubic test of Section~\ref{sec:delays}. The response kernel need
+not be everywhere positive. An exponential upper bound on its
+negative part is offset by a matching lower bound on dissipation
+at every frequency. The
+\gc{computations/verify_all_returns.py}{exact certificate}
+checks the kernel decompositions, polynomial inequalities and
+the improved estimates for long returns. The invariant averages
+and convolution argument are analytical. Together the two cases
+exclude every return time in the limiting obstruction, proving
+the result for sufficiently large finite $E/I$.
 
 \page{Slow and fast phosphotransfer}
 \label{sec:transfer}
