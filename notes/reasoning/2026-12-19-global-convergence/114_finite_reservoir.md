@@ -157,7 +157,7 @@ Use the derivative multiplier of [23](23_derivative.md) with
 $D_0=sB,\ A_0=Z_0+k_0D_0$. Its nonlinear proof is unchanged:
 the replacement of 68 makes Z a probability convolution of the
 ADP-bound sensor ratio, both the sum balance and its derivative
-hold up to vanishing normalized errors, and all concentrations
+hold up to vanishing normalized errors, and all seven retained concentrations
 are bounded with strictly positive limiting lower bounds as
 in 68 (including free p by its equation). In particular the
 logarithm and Fisher information inequalities in 23 apply.
