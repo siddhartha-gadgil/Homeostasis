@@ -15,7 +15,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 225e1590f1069cc64149f93a4a45aced6997e5ed/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo a3c549f315416495cc9df04848b281ad41cc805d/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -60,9 +60,9 @@ every nonnegative start converges for all positive protein totals, dilution
 and independent association rates (Sections 19--21). At arbitrary rates,
 $4m\ge k_8+k_{11}$ suffices (Section~\ref{sec:area}). Convergence also holds when either
 protein pool is sufficiently small, however abundant the other is
-(Section~\ref{sec:scarce}). Sufficiently slow phosphotransfer works at
-all abundances, and rapid transfer suffices with an OmpR reserve
-(Section~\ref{sec:transfer}). In general, convergence of any species
+(Section~\ref{sec:scarce}). Sufficiently slow phosphotransfer or slow EnvZ
+autophosphorylation works at all abundances. Rapid transfer suffices
+with an OmpR reserve (Sections~\ref{sec:transfer} and~\ref{sec:autophos}). In general, convergence of any species
 forces all eight to settle.
 
 \textbf{Interpretation.} The optimum concerns free output at fixed regulator
@@ -1694,12 +1694,16 @@ $JF\le BD$, $C\le J+O$ and $m(J-B)(1+O/J)\le BO$.
 
 \page{Slow autophosphorylation of EnvZ}
 \label{sec:autophos}
-Fix compact positive ranges for $A,B,C,D,U,J,N,O$ and an upper bound
-on $kE$. For some $\delta>0$, slowing EnvZ autophosphorylation to
-$0<F<\delta$ guarantees convergence for \emph{all} $b,I>0$ and
-$m\ge0$. Thus even arbitrarily fast binding of OmpR to phosphorylated
-EnvZ is allowed. The regulator total can follow the moving closed set
-point, proportional to $F/(k(D+F))$, on either side.
+Fix compact positive ranges for $A,B,C,D,U,J,N,O$. There is a
+$\delta>0$ depending only on these eight ranges such that
+\[
+   0<F<\delta \quad\Longrightarrow\quad
+   \text{global convergence for every } b,k,E,I>0,\quad m\ge0.
+\]
+Slow conversion of ATP-bound EnvZ to phosphorylated EnvZ therefore
+rules out sustained oscillations even when both complexes form rapidly.
+The OmpR total can track the moving closed set point, proportional to
+$F/(k(D+F))$, on either side.
 
 \textbf{Where topology enters.} A proper basin of attraction in a
 connected region has a nonempty relative boundary. Use the interior
@@ -1711,34 +1715,35 @@ basin, a contradiction. Thus a \gc{36_transverse.md}{failure of convergence}
 precludes uniform exponential decay of tangent areas on a compact
 invariant set away from equilibria.
 
-\textbf{The last two directions.} In concentration units with $E=1$,
-write $g=br$, $v=bp$, $w=ka$, $q=ky$. On such sets as $F\to0$,
-the shifted weight bound and balances of $p+c$ and $y+h$ force
-$q,h$ to vanish in the limit. For bounded $bE$, the coefficients
-$g/(1+g),v,w$ approach constants on fixed time intervals after
-passing to a subsequence. Two directions can stay undamped only
-if $g,v,w,m$ all tend to zero. For variations take $X=p+c-\ell c$,
-$Z=y+h+\ell c-\beta h$ with $\ell=J/(U+J)$. The trace on these
-slow coordinates, with dilution removed, is
+\textbf{First bound $kE$.} In units with $E=1$ write $g=br$, $v=bp$,
+$w=ka$, $q=ky$. On these sets $q,h\to0$ as $F\to0$. When $bE$ also
+stays bounded, at most two directions remain slow. In the
+\gc{87_slow_autophosphorylation.md}{bounded association proof}
+their trace, omitting dilution, is
 \[
- -F\pi_t-\ell(g+v)-\beta w,\qquad
+ -F\pi_t-\frac{J}{U+J}(g+v)-\beta w,\qquad
  \pi_t=\frac{AC}{A(C+D)+BD}.
 \]
 Here $\pi_t$ is the ATP-bound share of the isolated nucleotide chain.
-The \gc{87_slow_autophosphorylation.md}{bounded association proof}
-controls the faster directions in a weighted norm even as the trace
-tends to zero. See the
-\gc{computations/verify_autophosphorylation.py}{block identities}.
+A weighted norm controls the faster directions even as the trace
+vanishes. See the \gc{computations/verify_autophosphorylation.py}{block identities}.
 
-\textbf{Removing the bound on $bE$.} When $bE\to\infty$, $g,v$ may
-spike. The \gc{88_transfer_records.md}{area argument} follows the
-six pairwise determinants of four reaction coordinates, weighted by
-$e^{F^2t}$. A failure would allow arbitrarily large first records.
-Near equality propagates backwards through the coupled equations,
-forcing the integrals of $g,v,w,m$ to vanish on fixed intervals in
-the open past of a limiting record. The nucleotide variations then
-recover the same share $\pi_t$. At the record the normalized growth
-is at most $F^2-2m-F(\pi_t+o(1))<0$, contradicting first attainment.
+When $bE\to\infty$, $g,v$ may spike. The
+\gc{88_transfer_records.md}{area argument} tracks six determinants
+of four reaction coordinates, weighted by $e^{F^2t}$. Failure would
+allow arbitrarily large first records. Near equality propagates
+backwards, forcing the integrals of $g,v,w,m$ to vanish on fixed
+intervals in the open past of a limiting record. The normalized
+growth at the record is at most $F^2-2m-F(\pi_t+o(1))<0$,
+contradicting first attainment.
+
+\textbf{Unbounded $kE$.} The \gc{89_active_scale.md}{full proof}
+rescales each past interval by the active sensor pool $a+h+z+t$
+at its endpoint. This gives $q/(1+w)\to0$ uniformly. Along a
+subsequence either $w$ stays bounded on fixed past intervals and the
+record argument applies, or $w$ diverges uniformly there. In the
+latter case the four reaction coordinates mix or lose mass, contracting
+areas by a fixed factor even for arbitrarily large $g,v$.
 
 These are analytical results with auxiliary algebra checks in Python.
 The new convergence proofs have not been formalized in Lean. Global
