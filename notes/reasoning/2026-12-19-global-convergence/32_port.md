@@ -32,3 +32,19 @@ factor one half, is $\Re G(\mathrm i\omega)+b\omega\Im G(\mathrm i\omega)$.
 For b zero take frequency one, and for b positive take sufficiently
 large frequency. Closing the loop gives $-b[(u')^2]$ for this mean.
 The forced trajectories give no example of autonomous recurrence.
+
+## A wider obstruction
+
+Allow a multiplier M acting on u, with real and imaginary parts
+nonnegative on positive frequencies. This includes nonnegative
+combinations of a constant, a derivative, and filters
+$1-1/(1+s\tau)$ for $\tau>0$. At closure the mean of
+$(Mu)(H-C)$ is nonpositive by the imaginary-part condition.
+For forced signals a nonnegative mean would require
+$\Re(M\overline G)\ge0$ on all frequencies.
+
+Take $(a,z,t,p,r,c,y,h,q,d,i,n)=(.01,.1,1,.1,1000,.0001,10,10000,1,.001,1000,.1)$.
+The second exact check gives $\Re G(2\mathrm i)<-.002$ and
+$\Im G(2\mathrm i)<-.014$. Thus every such multiplier nonzero
+at frequency two fails. By continuity the same holds in a neighbourhood,
+excluding all nonzero rational multipliers in this quadrant.

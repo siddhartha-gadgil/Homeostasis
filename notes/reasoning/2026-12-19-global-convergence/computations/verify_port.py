@@ -30,3 +30,14 @@ def check():
     return G
 if __name__=="__main__":
     check()
+
+
+def check_shift():
+    G = port([".01", ".1", 1, ".1", 1000, ".0001", 10, 10000,
+              1, ".001", 1000, ".1"])
+    value = G.subs(Symbol("s"), 2*I).expand()
+    assert re(value) < -Q(2,1000) and im(value) < -Q(14,1000)
+
+
+if __name__ == "__main__":
+    check_shift()
