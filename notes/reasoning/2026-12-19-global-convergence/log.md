@@ -790,3 +790,12 @@ nonzero generator images passed rational checks. A corrected
 initial condition handles the fast release burst. Together with
 107 and 108 this bounds all dimensionless parameters of a
 possible failure when N/F stays in a compact positive interval.
+
+### 111. Slow growth without a restriction on transfer dissociation
+
+Keeping the equilibrium free regulator in one term of the binding
+difference permits two norms according to the size of that fixed
+coefficient. All 1373 distinct nonzero images across the two checks
+passed. The closed proof permits zero dissociation. The compactness
+argument of 110 makes the small growth extension uniform in positive
+dissociation, both association constants and both abundances.

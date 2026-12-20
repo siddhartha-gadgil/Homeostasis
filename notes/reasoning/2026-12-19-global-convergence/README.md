@@ -454,3 +454,8 @@ schedules even with six equal rates.
 possible failures near six equal rates to bounded parameters.
 Run the [area check](computations/verify_fast_complex.py) with
 python-flint, assertions enabled and the adjacent data file.
+
+[Slow growth with unrestricted complex dissociation](111_slow_growth.md)
+combines two closed secant norms with 110. Run the
+[exact checker](computations/verify_slow_growth.py) with python-flint,
+assertions enabled and the two adjacent slow_growth JSON files.
