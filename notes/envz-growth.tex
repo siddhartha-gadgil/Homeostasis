@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 9298d6c3d912b4c82c26dc86d51cf713ef7738aa/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo c00c85f57f252dc303fd028a281c9c533229b247/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -1784,34 +1784,43 @@ See the \gc{computations/verify_reservoir.py}{algebra checks}.
 
 \page{When either protein is scarce}
 \label{sec:scarce}
-A scarce regulator limits the amount of either complex. A scarce sensor limits
-the number of sites for phosphate delivery and removal. The same test covers
-both shortages.
+Binding of OmpR-P sequesters one molecule of each protein.
+Even a large association constant may leave only a small fraction
+of the more abundant protein in this complex if the other protein
+is scarce or the complex releases its products rapidly.
 
-Fix compact positive ranges for $k_1,\ldots,k_5,k_{10},k_{11}$.
-The three rates $k_6,k_7,k_8$ of phosphotransfer may vary independently
-over all positive values. Throughout the remaining sections, use
-arbitrary nonnegative starts for $m>0$ and the prescribed totals and
-boundary classification of Section~\ref{sec:boundary} for $m=0$.
+Throughout the remaining sections, use arbitrary nonnegative
+starts for $m>0$ and the prescribed totals and boundary
+classification of Section~\ref{sec:boundary} for $m=0$.
 
-\Needspace{6\baselineskip}
-\begin{theorem}[Small protein pool]
-There exists $\epsilon>0$ depending
-only on those seven ranges such that
+\Needspace{9\baselineskip}
+\begin{theorem}[Small protein pool]\label{thm:smallpool}
+Fix compact positive ranges for $k_2/k_1,k_3/k_4,k_5,k_{11}$
+and positive lower bounds on $k_1,k_4$. There exists $\epsilon>0$
+depending only on these choices such that
 \[
-                 k_9\min(E,I)<\epsilon
+         \omega=\frac{k_9\min(E,I)}{k_{10}+k_{11}}<\epsilon
 \]
-implies global convergence for every $m\ge0$.
+implies global convergence for every $m\ge0$. All other positive
+rates and totals are unrestricted.
 \end{theorem}
-At fixed output association
-rate, making either protein sufficiently scarce therefore rules out
-sustained oscillations, however abundant its partner becomes. The theorem
-gives no numerical estimate of scarcity in a cell. In particular,
-reducing EnvZ and OmpR together at fixed ratio changes the
-quantity tested here. A large OmpR-to-EnvZ ratio alone does
-not establish small $k_9E$.
 
-\textbf{Why the two cases differ.} When EnvZ is scarce, the concentration
+The dimensionless ratio $\omega$ bounds the occupancy of the
+larger pool by $h$. Indeed at equilibrium, or at a maximum of
+$h$ on a compact invariant set with the prescribed totals,
+\[
+ \frac{h}{\max(E,I)-h}
+ \le\frac{k_9\min(E,I)}{k_{10}+k_{11}+m}\le\omega ,
+\]
+by $(k_{10}+k_{11}+m)h=k_9ay$, $a\le E-h$ and $y\le I-h$.
+The smaller pool can still be heavily occupied. A large OmpR
+to EnvZ ratio alone cannot establish the test, since scaling
+both concentrations together changes $\omega$. Neither small
+observed occupancy nor rapid turnover alone establishes that
+$\omega$ is small.
+
+\textbf{Why the two cases differ.} First fix compact positive
+ranges for $k_1,\ldots,k_5,k_{10},k_{11}$. When EnvZ is scarce, the concentration
 $a$ is small and the free output changes slowly on bounded time intervals
 on a putative recurrent set. The
 \gc{70_frozen_copy.md}{small-sensor proof} freezes the derivatives of
@@ -1840,10 +1849,38 @@ remaining errors as $k_9I$ and $I/E$ tend to zero. The first case already
 covers small $k_9I$ when $I/E$ is bounded below.
 See the \gc{computations/verify_small_pools.py}{balance identities}.
 
-\Needspace{6\baselineskip}
-The transfer test allows a wider range of kinetics than the
-small-pool theorem. Within each nucleotide exchange
-pair the two rates may grow together without bound.
+\textbf{Uniformity over fast reactions.} The
+\gc{125_uniform_axes.md}{general proof} gives a sharper
+necessary condition for failure. On each invariant support
+supplied by the \gc{36_transverse.md}{basin boundary argument},
+adjoin the equilibrium and let $Q$ be the maximum of $h+a+z+t$.
+Then $k_9Q/(k_{10}+k_{11})\ge\epsilon$. This tests the sensor
+outside $p,c$ and is stronger than the corresponding bound with
+$E$. Its use requires knowledge of the dynamics.
+
+In the small-sensor limit the frozen equations copy values
+among the four states $h,a,z,t$. Traced backwards, the copies
+move on a reversible chain between external inputs. Its stationary
+probability at $z$ is bounded below and the mean time to reach
+$z$ is bounded above, uniformly in the exchange speeds.
+There is therefore a common positive chance that all four paths
+end at $z$ together over a fixed interval. Including the transfer
+coordinates gives a positive probability of a map of rank at
+most one, which annihilates every oriented area.
+
+Returning to concentration variations needs care because the
+change of coordinates contains unbounded rates. The internal
+sensor equations have decay margins proportional to their row
+speeds. Integrating their response controls the factors of these
+speeds in the forcing. This recovers decay first for mixed areas
+and then for all physical areas. For scarce OmpR, symmetrizing
+the nucleotide equations gives uniform integral bounds on their
+response, preserving the two-filter delay estimate above. See the
+\gc{computations/verify_uniform_axes.py}{algebra checks}.
+
+\Needspace{9\baselineskip}
+The next test keeps the same rate ranges but allows arbitrary
+values of the binding ratio $\omega$.
 
 \begin{theorem}[Slow transfer]\label{thm:slowtransfer}
 Fix compact positive ranges for $k_2/k_1,k_3/k_4,k_5,k_{11}$
