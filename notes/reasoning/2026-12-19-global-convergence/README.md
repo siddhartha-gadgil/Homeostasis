@@ -627,3 +627,5 @@ with Python 3.10 or later and assertions enabled.
 [Periodic response dichotomy](153_periodic.md) closes recurrent orbits by varying only the two association rates.
 
 [Periodic threshold theorem](154_periodic_threshold.md) covers small periodic binding changes near the closed threshold for arbitrary rates.
+
+[Dynamic square-root law](155_dynamic_square_root.md) gives the periodic crossover and the frequency dependence of mean output loss.

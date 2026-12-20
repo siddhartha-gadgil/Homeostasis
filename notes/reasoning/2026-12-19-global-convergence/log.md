@@ -1115,3 +1115,7 @@ Global convergence gives entrainment uniformly in the forcing period. Failure im
 ### 154. Periodic threshold
 
 Order complete trajectories by the positive neutral coordinate and compare logarithmic growth via a stable shape estimate.
+
+### 155. Dynamic crossover
+
+Uniform reduction to a periodic scalar equation gives a strict frequency law for the leading mean output deficit.
