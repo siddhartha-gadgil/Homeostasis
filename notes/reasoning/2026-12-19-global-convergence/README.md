@@ -595,3 +595,6 @@ python-flint and the three closed_transfer JSON files.
 
 [Moving output rows](143_output_rows.md) uses the [output checker](computations/verify_output_rows.py)
 with python-flint and the three output_rows JSON files.
+
+[Quarter-rate tests](144_quarter.md) extend the [output checker](computations/verify_output_rows.py)
+with the near and far data files.

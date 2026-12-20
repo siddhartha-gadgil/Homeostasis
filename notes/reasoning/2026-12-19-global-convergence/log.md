@@ -1056,3 +1056,9 @@ the restriction on J in 111 uniformly in the remaining free parameters.
 An affine family of rows through W absorbs the dilution-dependent
 output term. A shifted reset splits the binding image between that
 family and a fixed ball, covering capture and delivery down to 1/4.
+
+### 144. Quarter-rate alternatives
+
+Splitting at seven eighths of the set point allows a fixed primal
+ball away from it and a moving dual face nearby. Scaling and
+compactness give three alternative uniform sufficient conditions.
