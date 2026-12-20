@@ -367,3 +367,9 @@ f/(I+J) are sufficiently small.
 [Closed-system resets](93_closed_resets.md) remove the relative
 condition at zero dilution. Only low effective phosphorylation
 and the bounds on A,B,N,O,D+F,C/(D+F) are required.
+
+[Two correlations](94_two_correlations.md) prove global convergence
+in the three-dimensional joint slow limit and in the eight-species
+system at low f with m/f bounded below, for all transfer rates.
+Run [the check](computations/verify_two_correlations.py) with
+SymPy and assertions enabled.

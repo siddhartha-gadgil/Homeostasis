@@ -627,3 +627,15 @@ effective phosphorylation. The proof is analytical. At positive
 growth the shifted integrator contains an additional term
 proportional to the equilibrium output deficit times the
 free sensor deviation.
+
+## 94. Opposite signs for the same correlation
+
+The shifted balance gives an exact product identity involving the
+deviations in active sensor and output. It produces a positive
+correlation even with positive dilution. A tangent in free
+phosphorylated sensor gives the opposite sign after the transfer
+complex is included. This resolves the three-dimensional reduced
+system and allows all transfer rates at small effective phosphorylation
+when dilution is at least a fixed fraction of that rate. The symbolic
+identity check passed. The remaining joint limit has m/f tending
+to zero through positive values with (I+J)/f bounded.
