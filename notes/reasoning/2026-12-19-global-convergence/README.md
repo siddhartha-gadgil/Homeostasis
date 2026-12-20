@@ -588,3 +588,7 @@ with python-flint and assertions enabled alongside the three JSON files.
 directions. Run the [middle](computations/verify_delivery_middle.py) and
 [moving](computations/verify_moving_capture.py) checks with python-flint,
 assertions enabled and the accompanying JSON files.
+
+[Unrestricted transfer at slow growth](142_closed_transfer.md) includes
+a [dual checker](computations/verify_closed_transfer.py) requiring
+python-flint and the three closed_transfer JSON files.

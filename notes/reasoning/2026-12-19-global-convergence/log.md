@@ -1044,3 +1044,9 @@ Only the lower lift on the x=0 side of the exposed box must vary
 with inverse turnover. Common endpoint representations in twelve
 coordinates give the continuum. Compactness then gives a uniform
 neighbourhood with no upper bound on catalytic transfer.
+
+### 142. Unrestricted transfer at slow growth
+
+A projected disturbance bound seeds a dual hull near zero delivery.
+Three exact lists cover the missing closed square. Compactness removes
+the restriction on J in 111 uniformly in the remaining free parameters.
