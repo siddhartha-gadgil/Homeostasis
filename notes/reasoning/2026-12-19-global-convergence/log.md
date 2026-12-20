@@ -1012,3 +1012,10 @@ The lower lift now allows either side of the catalytic rate.
 A dominant complex pair makes the response change sign. A short
 change in the output coefficient then raises the conserved projection.
 Keep the equilibrium coefficient fixed in the next tests.
+
+### 137. A fixed coefficient closes the capture gap
+
+The exact middle norm also acts on the section imposed by arbitrarily
+fast output binding. One interval of available sensor suffices on
+normalized maximizing orbits. The resulting slow-growth theorem is
+uniform over both totals and all remaining binding parameters.

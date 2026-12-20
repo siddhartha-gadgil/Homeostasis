@@ -566,3 +566,8 @@ capture tests with arbitrarily efficient transfer.
 [Expansion at fixed capture](136_capture_gap.md) excludes uniform switching
 tests in the middle interval. Run the [checker](computations/verify_capture_gap.py)
 with SymPy and assertions enabled.
+
+[Uniform slow growth at unequal rates](137_fixed_capture.md) covers all
+association constants, dissociation rates of the transfer complex and
+totals near a second kinetic centre. Run the [checker](computations/verify_capture_middle.py)
+with python-flint and assertions enabled alongside capture137.json.
