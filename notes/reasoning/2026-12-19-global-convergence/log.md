@@ -880,3 +880,11 @@ two-row block. A bounded derivative correction makes the final planar
 determinant decay even for asynchronous nucleotide and transfer rates.
 Together with 117 this removes the upper bound on J at every growth
 rate under I+J≥O.
+
+### 122. No lower bound on transfer success
+
+On pairs with the transfer row, a norm involving both differences
+from U bounds the undamped growth rate by O times the reciprocal
+golden ratio. At small J the forcing is small relative to damping,
+even if both association derivatives diverge. Together with 121
+this gives one exchange threshold under I+J≥O.

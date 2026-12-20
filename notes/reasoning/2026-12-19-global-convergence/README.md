@@ -504,3 +504,7 @@ and assertions enabled.
 rates. Actual free reactant balances force forgetting in a two-row
 variation system. Only a planar determinant survives in the most
 strongly coupled case.
+
+[Slow transfer with rapid exit](122_slow_exit.md) removes the
+remaining lower bound on J under the exit comparison, and relaxes
+that comparison at small J via a five-form norm.
