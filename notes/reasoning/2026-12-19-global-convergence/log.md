@@ -1082,3 +1082,10 @@ Separate the mixed area involving the transfer complex from the
 other ten coordinates. A seven-direction norm and a finite dual
 area test give explicit gain bounds when the actual output stays
 below twice the set point. Cumulative comparison bounds that peak.
+
+### 148. Supply variation and an output peak test
+
+The logarithmic derivative of supply lies between −J and 16J.
+A backward sensor estimate contradicts a peak at twice the closed
+set point for J at most 1/300, removing the abundance restrictions
+in the area proof in this range.

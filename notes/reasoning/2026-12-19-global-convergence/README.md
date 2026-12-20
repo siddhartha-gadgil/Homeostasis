@@ -606,3 +606,6 @@ with the [output checker](computations/verify_output_rows.py).
 
 [Two-block Bendixson test](147_block_area.md) uses the [area checker](computations/verify_block_area.py)
 with python-flint and block_area.json.
+
+[Slow delivery without abundance restrictions](148_supply.md) uses the [peak checker](computations/verify_peak.py)
+with Python 3.10 or later and assertions enabled.
