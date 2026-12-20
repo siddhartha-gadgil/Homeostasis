@@ -38,8 +38,9 @@ In \emph{Escherichia coli}, the sensor kinase EnvZ and the response regulator
 OmpR control expression of the outer-membrane porins OmpF and OmpC.
 EnvZ can both phosphorylate OmpR and promote its dephosphorylation.
 Increasing the amount of sensor can therefore accelerate both sides of the
-cycle. Batchelor and Goulian found that porin transcription was insensitive
-to substantial changes in the expression of the two proteins \cite{BG}.
+cycle. Batchelor and Goulian found that the ratio of \emph{ompC} to
+\emph{ompF} transcription changed little over a substantial range of
+EnvZ and OmpR expression \cite{BG}.
 The distinction between that transcriptional readout and the concentration
 of free phosphorylated OmpR matters here.
 
@@ -105,29 +106,32 @@ small perturbations at every choice of rates. For the closed model
 this statement fixes the protein totals. Global convergence from
 arbitrary initial mixtures remains open in general.
 
-The following examples indicate how to use the sufficient conditions.
-Throughout, global convergence at zero growth uses the boundary
-classification in Section~\ref{sec:boundary}.
-\begin{itemize}
-\item When the nine first-order rates are sufficiently close,
-convergence holds for every pair of positive totals and independent
-association rates (Section~\ref{sec:independent}). For arbitrary
-rates, $4m\ge k_8+k_{11}$ suffices (Section~\ref{sec:area}).
-\item Either a sufficiently scarce protein or sufficiently slow
-phosphotransfer can rule out sustained motion. For rapid transfer,
-a sufficient reserve of OmpR provides a different route
-(Sections~\ref{sec:scarce} and~\ref{sec:transfer}).
-\item Put $\epsilon=k_3 k_5/(k_4+k_5)$, the rate of ATP binding
-per free sensor times the probability of phosphorylation before
-ATP release in the isolated pair of competing reactions.
-Theorem~\ref{thm:uniformslow} gives a single upper bound on
-$\epsilon$ that ensures convergence at every growth rate,
-abundance and transfer speed. It keeps $k_1,k_2,k_{10},k_{11}$
-in compact positive ranges, $k_4+k_5$ bounded below by a
-positive constant and $k_3/(k_4+k_5)$ bounded above.
-\end{itemize}
-Even outside these regions, convergence of any one species forces
-all eight to settle (Section~\ref{sec:anyspecies}).
+\subsection*{What the convergence results tell us}
+\textbf{Experimental relevance.} Near the threshold, the square-root
+law predicts the eventual response from every initial mixture at
+sufficiently small positive growth. Measuring all phosphorylated
+OmpR preserves the exponent but reduces the leading deficit
+(Corollary~\ref{cor:measured}). The observed excess of OmpR in
+MC4100 \cite{CI} motivates the regulator reserve test in
+Section~\ref{sec:transfer}. That test needs kinetic information
+in addition to the abundance ratio.
+
+\textbf{Conditional mechanisms.} Low effective phosphorylation
+$\epsilon=k_3k_5/(k_4+k_5)$ suffices at every growth rate and
+abundance under the other rate bounds of Theorem~\ref{thm:uniformslow}.
+Fast nucleotide exchange with rapid dissociation of either complex
+offers another route (Section~\ref{sec:rapidgrowth}). These results
+identify distinct ways a circuit can settle even as binding kinetics
+vary. Neither guarantees that the resulting output is close to $Y$.
+
+\textbf{Mathematical benchmarks.} Near equal first-order rates,
+all abundances and association rates are allowed
+(Section~\ref{sec:independent}). At arbitrary rates,
+$4m\ge k_8+k_{11}$ suffices (Section~\ref{sec:area}).
+These are sufficient tests without a physiological calibration.
+Outside the proved regimes, convergence of any species still forces
+all eight to settle (Section~\ref{sec:anyspecies}). At zero growth
+the boundary convention of Section~\ref{sec:boundary} applies.
 
 \subsection*{Interpreting an abundance experiment}
 
@@ -333,6 +337,48 @@ $E_0=1$ and $y_m(1)=1-2\sqrt{2m}+\OO(m)$ for $E=1$.
 \lean{EnvZSensitivity}{184}{unit_threshold}, \lean{EnvZBoxes}{207}{compact_transition},
 \lean{EnvZBoxes}{280}{compact_interior}, \lean{EnvZBest}{35}{K_gap},
 \lean{EnvZBest}{138}{optimum_limit}.}
+
+\Needspace{12\baselineskip}
+\begin{corollary}[What a phosphorylation assay would count]\label{cor:measured}
+Let $h_m$ be the equilibrium concentration of the dephosphorylation
+complex and set $\chi=1/[k_{11}(u+v/E)]\in(0,1)$. Under the same
+crossover scaling $I=Y+d\sqrt m$,
+\[
+\begin{aligned}
+ h_m &=\chi\sqrt m\,(d+\rho(d))+\OO(m),\\
+ I-(y_m+h_m)&=(1-\chi)\sqrt m\,(d+\rho(d))+\OO(m).
+\end{aligned}
+\]
+For sufficiently small positive $m$ these are long-time predictions
+from every nonnegative start, uniformly in the parameter ranges of
+the crossover theorem for bounded $d$. No uniform time to equilibrium
+is asserted.
+\end{corollary}
+
+Indeed $h_m=H_m a y_m$, $q=H_0 k_{11}$ and
+$a=\sqrt m\,(E+Y)/(q\rho(d))+\OO(m)$. Substitution and
+$d+\rho(d)=K/\rho(d)$ give the first formula. Subtract it from
+$I-y_m$ to get the second. The global attraction result of
+Section~\ref{sec:boundary} applies because $|I-Y|=|d|\sqrt m$.
+This corollary follows analytically from the expansion and the
+convergence theorem.
+
+At $I=Y$ an assay counting all phosphorylated OmpR would see
+a leading deficit $1-\chi$ times that of the free pool. At unit
+rates and $E=1$, $\chi=1/4$, so the two deficits differ by a
+quarter of the free deficit. Comparing only the exponent would
+miss this effect of binding.
+
+\textbf{Does the threshold describe measured cells?}
+At the threshold $y_m/I\to1$ and hence $(y_m+h_m)/I\to1$.
+Barbieri et al.\ measured the phosphorylated fraction by Phos-tag
+electrophoresis \cite{BWS}. They reported $(27\pm3)\%$ after
+treatment with $20\%$ sucrose and $(23\pm9)\%$ after
+$20\,\mathrm{mM}$ procaine. Neither condition shows the near
+saturation predicted in the weak-growth threshold limit.
+These fractions alone do not locate $Y$ or determine the growth
+rate in model units. The comparison assumes the assay counts
+phosphate on both free and complexed regulator.
 
 \page{What does an observed square root identify?}
 \label{sec:losses}
@@ -609,7 +655,16 @@ the omega limit set is interior.
 Uniformly on compact sets of positive rates and
 enzyme totals, convergence holds for sufficiently small $m$ and $|I-Y|$.
 \end{theorem}
-Otherwise extract a sequence of failures tending to the limiting threshold.
+In a regulator titration at fixed small positive growth, initial
+phosphorylation can affect the transient without selecting different
+final outputs near $Y$. At zero growth, however, the exceptional
+mixture $P_0$ has all OmpR already phosphorylated and all EnvZ
+in the phosphorylated state. There is neither free OmpR to accept
+phosphate nor ADP-bound sensor to remove it. The two free-species
+sources at positive growth break this arrest.
+
+\textbf{Proof of attraction near threshold.}
+Suppose instead there is a sequence of failures tending to the limiting threshold.
 Their omega sets must shrink to the limiting $P_0$, since translating
 complete trajectories through any offending points and using compactness
 would give a different complete trajectory at threshold.
@@ -1521,6 +1576,14 @@ nucleotide exchange is much faster. The earlier diameter test can give a
 smaller bound when $k_8$ is large. Neither test locates a transition to
 oscillations.
 
+For a culture with exponential volume doubling time $T_d$,
+the dilution term in this model has $m=\log(2)/T_d$. The test
+would require $T_d\le4\log(2)/(k_8+k_{11})$ in the same time
+units. Thus a doubling time alone cannot establish the hypothesis.
+Even when the test holds, fast growth can reduce the free output.
+Global stability concerns return to a steady level, and robustness
+concerns how that level changes with protein supply.
+
 \textbf{Why areas suffice.} On the fixed totals, a failure of convergence
 would give an \gc{36_transverse.md}{invariant measure on transverse
 directions} away from equilibria with nonnegative average growth.
@@ -1709,7 +1772,10 @@ implies global convergence for every $m\ge0$.
 At fixed output association
 rate, making either protein sufficiently scarce therefore rules out
 sustained oscillations, however abundant its partner becomes. The theorem
-gives no numerical estimate of scarcity in a cell.
+gives no numerical estimate of scarcity in a cell. In particular,
+reducing EnvZ and OmpR together at fixed ratio changes the
+quantity tested here. A large OmpR-to-EnvZ ratio alone does
+not establish small $k_9E$.
 
 \textbf{Why the two cases differ.} When EnvZ is scarce, the concentration
 $a$ is small and the free output changes slowly on bounded time intervals
@@ -1958,6 +2024,11 @@ OmpR-P. In contrast to the table, no condition on the mean time
 for OmpR to regain its phosphate or on the individual waiting
 times is needed. The conclusion concerns the ratio of the totals
 and gives no estimate of how large that ratio must be in a cell.
+Sensor excess reverses the imbalance measured by Cai and Inouye
+\cite{CI}. Its relevance is to the high-EnvZ end of a hypothetical
+expression series, where sequestration can depress free output
+despite abundant enzyme. The equalities between six rate constants
+make this a benchmark for that regime.
 
 \textbf{Very long returns.} Use the limiting system of
 Section~\ref{sec:twostage} and the ratios $u,v$ above.
@@ -2024,6 +2095,18 @@ $y\le Y+(1+\alpha)a+z+\theta t+(\alpha+\beta)h$ with
 $\theta=D/(D+F)$. Adding $c+h$ gives $r\ge\delta I$ on a putative
 recurrent set. Thus unphosphorylated OmpR cannot run out, and the
 transfer step can be eliminated in the limit of high speeds.
+
+For a quantitative illustration, insert $I/E=35$ as suggested
+by the MC4100 counts \cite{CI}, assuming a common volume for the
+model concentrations. The first test becomes
+\[
+       Y/E+1+\alpha+\beta\le35(1-\delta).
+\]
+It asks how much OmpR can still be available after accounting
+for free output and both complexes. Establishing this reserve
+requires the absolute concentration scale and the set point.
+The second test separately requires rapid productive transfer.
+The measured ratio by itself establishes neither condition.
 
 The \gc{79_rapid_transfer.md}{low-dilution proof} combines two
 dissipation inequalities whose parameter ranges overlap.
@@ -2098,6 +2181,13 @@ $JF\le BD$, $C\le J+O$ and $m(J-B)(1+O/J)\le BO$.
 The supply of phosphorylated EnvZ limits how often transfer can start. We first
 slow the chemical conversion of ATP-bound EnvZ, allowing rapid encounters with
 OmpR.
+
+Wang et al.\ observed increased autophosphorylation of the cytoplasmic
+domain of EnvZ at high osmolality \cite{Wang}. This makes variation
+in phosphate supply a biologically motivated question. The assay
+does not identify a change in $F$ alone. In the model ATP binding,
+dissociation and chemical conversion all contribute to the effective
+rate in Section~\ref{sec:effective}.
 
 \Needspace{6\baselineskip}
 \begin{theorem}[Slow autophosphorylation]
@@ -2877,7 +2967,7 @@ convergence for unrestricted rates and totals remains open.
 \clearpage
 \begin{thebibliography}{99}
 \bibitem{BWS} C. M. Barbieri, T. Wu and A. M. Stock.
-\href{https://pubmed.ncbi.nlm.nih.gov/23399542/}{Comprehensive analysis
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3646996/}{Comprehensive analysis
 of OmpR phosphorylation, dimerization, and DNA binding supports a canonical
 model for activation}. \emph{J. Mol. Biol.} (2013).
 \bibitem{CI} S. J. Cai and M. Inouye.
@@ -2891,6 +2981,10 @@ EnvZ}. \emph{J. Biol. Chem.} (2002).
 \href{https://pubmed.ncbi.nlm.nih.gov/3897222/}{Compensatory
 phosphorylation of isocitrate dehydrogenase. A mechanism for adaptation
 to the intracellular environment}. \emph{J. Biol. Chem.} (1985).
+\bibitem{Wang} L. C. Wang et al.
+\href{https://pubmed.ncbi.nlm.nih.gov/22543870/}{The inner membrane
+histidine kinase EnvZ senses osmolality via helix-coil transitions
+in the cytoplasm}. \emph{EMBO J.} 31 (2012), 2648--2659.
 \bibitem{BG} E. Batchelor and M. Goulian.
 \href{https://pubmed.ncbi.nlm.nih.gov/12522261/}{Robustness and the cycle of
 phosphorylation and dephosphorylation in a two-component regulatory system}.
