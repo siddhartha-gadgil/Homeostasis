@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 7807728a85aab80ffcaa3a4f0003f539273a92f0/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 3682daaef581cc0931f854225804380040868a09/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -113,9 +113,9 @@ MC4100 \cite{CI} motivates two explicit tests at a $35$-fold
 excess. Theorem~\ref{thm:ratio26} uses comparable first-order rates.
 Theorem~\ref{thm:freecapture} allows almost every transfer complex
 to deliver phosphate in the closed system. Both cover all growth
-rates. Theorems~\ref{thm:closedcapture} and~\ref{thm:fastdelivery}
-allow arbitrary abundances and growth in two rate regions.
-The latter permits arbitrarily fast catalytic transfer.
+rates. Near seven equal rates, Theorem~\ref{thm:quarter}
+shows that rapid capture, dissociation or catalytic release can
+each suffice for convergence at every growth rate.
 
 \textbf{Slow growth.} The sensor allocation tests in
 Sections~\ref{sec:slow} and~\ref{sec:unequal} allow rapid or finite
@@ -3568,6 +3568,76 @@ The preceding norm allows this time-dependent coefficient.
 The bound on totals follows as above. Thus a larger free
 regulator reserve permits a lower catalytic rate in this test.
 It gives no lower bound on the eventual phosphorylated fraction.
+
+\Needspace{17\baselineskip}
+\subsection*{Three ways to meet a quarter-rate test}
+Catalytic transfer delivers phosphate, dissociation returns
+the reactants unchanged, and capture brings them together.
+A lower bound on any one of these rates can suffice for
+convergence while the other two vary freely.
+
+\begin{theorem}[Three transfer tests at every growth rate]\label{thm:quarter}
+Normalize time by $F=1$. There exists $\epsilon>0$ such that
+if $\max_{q\in\{A,B,C,D,N,O\}}|q-1|\le\epsilon$, then
+\[
+ \max\{J,U,b(I-E-1/k)\}\ge1/4-\epsilon
+\]
+suffices for global convergence for every $m\ge0$, with the
+closed convention of Section~\ref{sec:boundary}. Alternatively,
+at a positive equilibrium with $g=br_*$ it suffices that
+\[
+ U\ge (1-4J)_+(1/4-g)_+-\epsilon .
+\]
+At the seven equal rates, if $J\le1$ and
+$U\ge(1-4J)_+(1/4-g)_+$, the exponential estimate of
+Theorem~\ref{thm:rateorder} holds for $m>0$ on prescribed totals.
+\end{theorem}
+
+The first test uses only rates and totals. In particular, no
+reserve of free OmpR is required if $J$ or $U$ reaches a
+quarter of the reference rate. A large reserve can instead
+permit both steps to be very slow. The second test uses the
+equilibrium free concentration and allows the three effects
+to combine. The factor $1/4$ is sufficient. There is no
+evidence here for an oscillatory transition at this value or
+for a specific cellular rate ratio.
+
+The \gc{144_quarter.md}{proof} at the seven equal rates needs
+only $1/4\le J\le1$ and $0\le g\le1/4$, by
+Theorems~\ref{thm:fastdelivery} and~\ref{thm:outputrows}.
+For $0\le L=ky_*\le7/8$ use a norm ball with
+\gc{computations/output_rows_far.json}{444 opposite pairs}
+of generators. For $7/8\le L\le1$ use the 29 slopes above
+with \gc{computations/output_rows_near.json}{637 fixed forms}.
+The \gc{computations/verify_output_rows.py}{exact checks}
+verify 4683 and 5189 images respectively. A step of length
+$1/100$ for the bounded drift need only be tested at the
+corners in $(J,g,L)$. The two binding replacements and the
+dissociation replacement allow arbitrary nonnegative
+coefficients on the other three terms.
+
+For $J<1/4$ and $g\le1$ use the change of transfer coordinate
+with $\lambda=4J$. Then
+\[
+ \widetilde J=1/4,\qquad \widetilde g=4Jg,\qquad
+ \widetilde U=U+(1-4J)(g-1/4+v).
+\]
+The transformed dissociation coefficient is nonnegative at
+$U\ge(1-4J)_+(1/4-g)_+$. The norms at $\widetilde J=1/4$
+allow this time dependence. For $g>1$ use
+Theorem~\ref{thm:slowgrowth} when $J\le1$.
+
+For uniformity suppose failures approach the seven equal
+rates with $\epsilon\downarrow0$. As in
+Theorem~\ref{thm:fastdelivery}, pass to a bounded parameter
+limit with $J>0$, allowing $U=0$. Theorem~\ref{thm:anytransfer}
+rules out vanishing growth. At positive limiting growth the
+equilibria converge along a subsequence to an interior
+equilibrium, so $g$ passes to the limit. If $J\le1$, then
+$g\ge b(I-E-1/k)$ at the limit and either hypothesis gives
+$U\ge(1-4J)_+(1/4-g)_+$. Thus the limiting norm decays
+exponentially, also for $J>1$ by Theorem~\ref{thm:fastdelivery}.
+The same shrinking and linearization argument excludes failure.
 
 \page{Slow autophosphorylation of EnvZ}
 \label{sec:autophos}
