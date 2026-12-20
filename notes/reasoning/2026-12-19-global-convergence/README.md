@@ -394,3 +394,8 @@ with SymPy and assertions enabled.
 permits both nucleotide exchanges and output dissociation to
 become fast at independent speeds in the closed model. Transfer
 dissociation and both association rates and totals are unrestricted.
+
+[Fast exchange at all growth rates](99_exchange_area.md) adds
+the condition that O does not exceed the limiting effective
+phosphorylation rate. An adjugate estimate excludes the area
+record on a basin boundary. Association rates and totals are free.

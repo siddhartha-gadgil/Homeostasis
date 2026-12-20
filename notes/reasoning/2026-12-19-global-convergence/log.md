@@ -682,3 +682,12 @@ in a weighted sum of those pools. A sharper chord estimate in the
 last-reset argument closes the bound even with a continuing input.
 The proof is analytical. At positive growth the extremum condition
 has a dilution term and no longer forces equality of U and H.
+
+## 99. Area contraction through the adjugate
+
+A planar adjugate preserves a hexagon. Its displacement relative to
+the determinant gives strict contraction between transfer resets
+in the limiting area dynamics. At diverging scaled output binding,
+one-sided comparison with a truncated binding rate recovers the
+pool estimate of 98. The argument is analytical. The remaining
+rate restriction enters when checking the upper face for q₂.
