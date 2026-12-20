@@ -531,3 +531,9 @@ allows every growth rate and independent transfer rates. The
 [Regulator excess with finite exchange](127_finite_abundance.md)
 uses two rate tests at arbitrary dilution and transfer speeds.
 The [checker](computations/verify_finite_abundance.py) uses SymPy.
+
+[Quantitative regulator excess](128_abundance_box.md) gives
+$kE\le1$, $kR\ge26$ for nine independent rates in $[1,5/4]$,
+arbitrary b and every growth rate. Its
+[integer checker](computations/verify_abundance_box.py) uses
+SymPy and NumPy with assertions enabled.

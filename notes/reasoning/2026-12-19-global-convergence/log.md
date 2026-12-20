@@ -942,3 +942,12 @@ stages. Ten coefficient expansions certify the sign for two rate
 regions. At divergent output binding the limiting graph can lose
 smoothness. A whole-line frequency estimate between near returns
 to equilibrium excludes even an excursion asymptotic to zero.
+
+### 128. An explicit abundance bound
+
+The mean signs of 101 omit the upper and lower bounds on variable
+binding coefficients. Keeping both intervals gives a two-input
+gain test with a determinant assembled from the four corners.
+An integer Bernstein check on nine independent first-order rates
+gives convergence already at a finite abundance ratio of 26 when
+kE is one. This is conditional on kinetic information.
