@@ -1069,3 +1069,9 @@ A projected H flow creates a negative sensor tail, seen by a
 positive output endpoint before the zero endpoint discharges the
 transfer complex. A fixed norm covering both endpoints must fail
 for sufficiently small positive J even without varying J.
+
+### 146. Projecting the fixed rows
+
+Bound the transfer complex independently on the fixed ball while
+retaining its full coupling on the moving face. This gives a
+numerical slow-delivery bound with an equilibrium output test.

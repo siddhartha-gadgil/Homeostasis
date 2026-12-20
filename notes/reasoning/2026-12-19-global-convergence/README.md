@@ -600,3 +600,6 @@ with python-flint and the three output_rows JSON files.
 with the near and far data files.
 
 [Slow delivery and switching](145_slow_switch.md) explains the lower-end obstruction.
+
+[Explicit slow delivery near the set point](146_output_product.md) uses the product data
+with the [output checker](computations/verify_output_rows.py).

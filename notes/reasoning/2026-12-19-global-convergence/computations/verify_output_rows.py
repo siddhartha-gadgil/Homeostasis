@@ -1,4 +1,4 @@
-"""Exact dual polytope checks for 143 and 144. Requires python-flint."""
+"""Exact polytope checks for 143, 144 and 146. Requires python-flint."""
 import json
 from itertools import product
 from pathlib import Path
@@ -10,7 +10,9 @@ def check(name, box, face=None):
     path = Path(__file__).with_name(f"output_rows_{name}.json")
     bounds, rows, supports = json.loads(path.read_text())
     assert bounds == box
-    lo, hi, left, right = box  # eight times g and J bounds
+    lo, hi, left, right = box
+    unit = 100 if name == 'product' else 8
+    step = 100*unit
     assert all(len(row) == 7 and row[-1] > 0 for row in rows)
     assert fmpz_mat([row[:6] for row in rows]).rank() == 6
     signed = rows + [[-v for v in row[:6]] + [row[6]] for row in rows]
@@ -60,23 +62,28 @@ def check(name, box, face=None):
                 verify(tuple(200*x for x in (4*a-3*u,4*z-2*u,4*t-u,4*h-3*u,0,4*r)),800*d)
     else:
         def auxiliary(values):
-            scale = 1 if name == "near" else 8
+            scale = 1 if name in ("near", "product") else 8
             assert all(x % scale == 0 for x in values)
             verify(tuple(x // scale for x in values),320000 // scale)
 
         for a,z,t,h,c,r,d in face:
-            for s in ([0,1] if name == "near" else [0,8]):
+            for s in [0, {"near": 1, "product": 2}.get(name, 8)]:
                 A, Z, T = 480000-4*s*a, 320000-4*s*z, 160000-4*s*t
                 H, C = 640000-4*s*h, 320000-4*s*c
                 auxiliary((A,Z,T,A,C+A-H,320000+A-H))
                 u = 80000-s*c
                 auxiliary((A-3*u,Z-2*u,T-u,H-3*u,0,0))
-        for reset in range(3):
+        for reset in range(4 if name == "product" else 3):
             for a,z,t,h,c,r,d in rows:
                 u = a-h
-                target = [(a,z,t,a,c+u,r+u), (a,z,t,h,c,c), (a,z,t,h,r,r)][reset]
-                verify(tuple(800*v for v in target),800*d)
-    for j,g,L in product([left,right],[lo,hi],[7 if name == "near" else 0,8]):
+                b = r-c
+                target = [(a,z,t,a,c+u,r+u), (a,z,t,h,c,c), (a,z,t,h,r,r),
+                          (a+b,z+b,t+b,h+b,r,r)][reset]
+                verify(tuple(step*v for v in target),step*d)
+    lower = {"near": 7, "product": 75}.get(name, 0)
+    for j,g,L in product([left,right],[lo,hi],[lower,unit]):
+        if name == "product" and g != 0:
+            continue
         for row in rows:
             a,z,t,h,c,r,d = row
             if face is not None and [2*v for v in row[:6]] == [r*v for v in (3,2,1,4,2,2)] and abs(r)==d:
@@ -85,9 +92,9 @@ def check(name, box, face=None):
             if face is None:
                 force, r = 4*r, 0
             b = g*(r-c)
-            drift = (8*(-a+z)+L*(h-a)+b+force, 8*(a-2*z+t)+b, 8*(z-2*t)+b,
-                     8*(2*a-2*h+r)+b, j*(z-c)+b, 0)
-            verify(tuple(800*v+w for v,w in zip(row,drift)),800*d)
+            drift = (unit*(-a+z)+L*(h-a)+b+force, unit*(a-2*z+t)+b, unit*(z-2*t)+b,
+                     unit*(2*a-2*h+r)+b, j*(z-c)+b, 0)
+            verify(tuple(step*v+w for v,w in zip(row,drift)),step*d)
     assert len(seen)==len(supports)
     print(name, len(rows), len(seen))
     return rows
@@ -101,3 +108,4 @@ if __name__ == "__main__":
     check("lower", [2,3,2,8], face)
     check("far", [0,2,2,8])
     check("near", [0,2,2,8], face)
+    check("product", [0,3,0,3], face)
