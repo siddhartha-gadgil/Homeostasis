@@ -951,3 +951,13 @@ gain test with a determinant assembled from the four corners.
 An integer Bernstein check on nine independent first-order rates
 gives convergence already at a finite abundance ratio of 26 when
 kE is one. This is conditional on kinetic information.
+
+### 129. A ball for arbitrary protein abundance
+
+At low regulator abundance the lower bound on free r in 128 can
+disappear. Returning to the equilibrium secant with the actual
+free a in the variable coefficient keeps the closed conserved
+row. A five-ray cone handles all reactions except output binding.
+Four further directions accommodate redistribution of the sensor
+after output binding. The two lifts of each direction give a
+common norm, checked symbolically by inequalities alone.

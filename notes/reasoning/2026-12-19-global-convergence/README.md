@@ -537,3 +537,7 @@ $kE\le1$, $kR\ge26$ for nine independent rates in $[1,5/4]$,
 arbitrary b and every growth rate. Its
 [integer checker](computations/verify_abundance_box.py) uses
 SymPy and NumPy with assertions enabled.
+
+[Nine rays](129_nine_rays.md) gives explicit first-order rate
+comparisons with no restrictions on protein abundance, association
+rates or growth. The polyhedral proof is by hand.
