@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 7d5d99160fd254cebfabb87a22b6fc7c9123378a/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo f19ff0d98d54680e175270099b9157529d494385/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -1573,6 +1573,63 @@ Convexity gives nonexpansion of the deviation norm before dilution.
 Dilution then yields the displayed bound. At zero growth the
 same face argument as above excludes a positive maximum away
 from the equilibrium.
+
+\Needspace{16\baselineskip}
+\subsection*{When almost every transfer complex delivers phosphate}
+Theorem~\ref{thm:rateorder} requires $U\ge J$. The following
+alternative allows dissociation of the transfer complex to be
+very slow compared with successful transfer. It keeps the uniform
+conclusion over abundances and association constants by imposing
+additional comparisons on other rates.
+
+\begin{theorem}[Slow dissociation of the transfer complex]\label{thm:slowdissociation}
+Put $K=N+O$ and $\beta=O/K$. Suppose
+\[
+ \begin{gathered}
+ B\ge5K,\qquad D\ge5K/2,\qquad C\le K/2,\qquad F\le O,\\
+ O+J\le A\le B,\qquad J\le\min(O,K/4),\\
+ N\ge J+\frac{ACF}{B(D+F)\beta},\qquad U\ge\frac{FK}{D}.
+ \end{gathered}
+\]
+Then the global convergence and exponential norm estimate of
+Theorem~\ref{thm:rateorder} hold under the same conventions for
+all $E,I,b,k>0$ and every $m\ge0$.
+\end{theorem}
+
+For example, take $N=O=C=1$, $J=1/2$, $B=10$, $A=2$ and
+$U=\epsilon$ with $0<\epsilon\le1$. The test holds for either
+\[
+ D=5,\quad F=\epsilon
+ \qquad\text{or}\qquad
+ D\ge\max(5,2/\epsilon),\quad F=1 .
+\]
+Indeed $FK/D\le\epsilon$ and $ACF/(B(D+F)\beta)\le1/15$
+in both. At zero growth the probability of delivery is
+$J/(U+J)=1/(1+2\epsilon)$, which tends to one. At positive
+growth it is $1/(1+2\epsilon+2m)$ in these units.
+
+In the first example autophosphorylation slows. The second
+keeps its catalytic rate fixed while ATP dissociates increasingly
+rapidly. In both, the effective supply $CF/(D+F)$ tends to
+zero. Transfer success is conditional on forming a transfer complex. It gives no guarantee of a large phosphate flux.
+
+\textbf{Accommodating slow dissociation in the norm.} The
+\gc{130_transfer_success.md}{proof} replaces the interval for
+the five base directions by
+\[
+        -(1+F/D)(a+z+h)-t\le c\le w .
+\]
+The extra factor cancels the ATP-bound term on differentiating
+the slack at the lower endpoint. The inequality $U\ge FK/D$
+then suffices to keep this endpoint inside the ball.
+At the opposite end the earlier construction used $U\ge O$.
+The new ball includes a direction changing $c$ and $r$ by
+opposite amounts at fixed $w$, together with additional
+directions of weight $1+U/J$. For instance the unit change in
+$c$ at fixed $w$ loses weight at rate $U+J$ and generates
+$e_z-e_w$ at rate $J$. Its cost is covered exactly since
+$J(1+U/J)=U+J$. Checking the other generators gives the same
+decay bound in the new norm.
 
 \page{What changes when binding is fast?}
 \label{sec:qss}
