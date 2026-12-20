@@ -218,3 +218,40 @@ The [explicit neighbourhood](60_box.md) covers independent changes
 of 0.01% relative to A, with unrestricted association rates. The
 [rational checker](computations/verify_box.py) uses
 [62 columns](computations/ball.txt) and the binding maps of 58–59.
+
+The [three-dimensional area estimate](61_area.md) uses a ten-vertex
+ball and a vanishing product of two maps. The [two-dimensional
+estimate](62_fast_area.md) gives an explicit all-abundance condition
+with both association constants unrestricted. Both estimates act
+on variations of the full kinetic system. See the SymPy checks
+for [61](computations/verify_slow_area.py) and
+[62](computations/verify_fast_area.py).
+
+[Copying rows of the tangent equation](63_copy.md) removes the
+fast dephosphorylation release assumption of 62 when the other
+three reversals are sufficiently fast and the catalytic rates
+are comparable. It uses backward paths and coalescence in an
+auxiliary random representation of the deterministic area equation.
+The [exact checks](computations/verify_copy.py) cover the generator,
+finite configurations and filter identities.
+
+[Turnover estimates](64_turnover.md) give an elementary dilution
+test using only J and O and allow fast transfer dissociation in 63
+to be replaced by high enzyme abundance or strong transfer binding.
+The time-window argument uses the original concentration equations.
+
+The [catalytic bound](65_catalytic.md) sharpens the dilution test
+to $4m\ge J+O$ for arbitrary remaining rates and totals. Run the
+[area checker](computations/verify_catalytic.py) with the stored
+[dual vectors](computations/catalytic.txt) to reproduce it.
+
+The [joint frequency proof](66_joint.md) treats small dilution
+including zero and independently strong association at arbitrary
+total ratios. It combines two graph primitives so their first-order
+frequency terms cancel. Run the [polynomial check](computations/verify_joint.py)
+with python-flint and assertions enabled.
+
+The [weighted frequency test](67_weighted.md) covers high regulator
+abundance and small dilution with finite output binding. Run the
+[shifted polynomial check](computations/verify_shift.py) with SymPy,
+python-flint and assertions enabled.

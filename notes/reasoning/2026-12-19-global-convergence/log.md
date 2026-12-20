@@ -226,3 +226,94 @@ allowed a moving mass face even at the equal-rate point. All 168
 distinct endpoint tests passed with rational reconstruction at
 radius 1/10000. This removes the association ratio restriction of 43.
 The unrestricted global question remains open.
+
+## 61–62. Area contraction in moving coordinates
+
+The search for common norms on the two-complex reduction again
+showed numerical growth under external switching. Returning to the
+Li–Muldowney area method, use slopes solving time-dependent
+variational equations instead of differentiating algebraic roots.
+This permits arbitrary transfer association in 61. The 35 signed
+vertex tests and the zero product passed. A separate cumulative
+coordinate system handles both arbitrary associations in 62.
+Weighting the two columns separately and estimating the integrated
+trace loss removes all compactness conditions from the sufficient
+inequality. The SymPy Jacobian and moving graph checks passed.
+
+The unrestricted case remains open. The rate condition in 62 comes
+from treating four directions as fast, and 61 retains a third slow
+direction. A further approach is to treat the two binding gains
+through their exact time-dependent slopes while keeping more slow
+directions, testing area decay on the resulting blocks.
+
+## 63. Backward paths of area elements
+
+For the four-dimensional limit retaining c and h, numerical products
+of switched area matrices showed strong amplification for slow J.
+This led to distinguishing the stale transfer row from the two
+nucleotide rows. A voter-model graphical construction represents the
+full tangent area by Poisson updates. Trace two histories backwards
+to estimate the chance they retain different earlier values.
+Charging persistent stored g values to the frequency of rank loss
+uses an occupation estimate in both time directions. This treats
+arbitrary binding gains without assuming that N is fast. The
+second version uses O then F instead of a uniform lower bound on N.
+All thirteen rank-one updates, the area identity, spanning test,
+finite configuration cases and filter identities passed in SymPy.
+The probability proof is analytical.
+
+The general question remains open. A further direction is to
+control the s row over long intervals by the actual coupled
+birth and death rates of free p and r, since its lifetime need
+not be short when I is small. The switching example is external.
+
+## 64. Clearing transfer history by concentration turnover
+
+The copying proof needs the transfer row to lose its initial value
+on short windows. Products of external schedules can amplify area
+when this fails. For autonomous trajectories bounded exposure to
+both free transfer partners on a fixed window forces both partners
+small and hence bounds ATP-bound enzyme and bound output in integral.
+Two nested cutoffs avoid the endpoint error when the ATP fraction
+is small. The resulting alternative is large I plus the isolated
+ATP fraction times bE, with no lower bound on I individually.
+A separate area norm gives the elementary condition 2m ≥ J+O.
+
+## 65. Smaller catalytic steps
+
+Taking half-steps at twice the frequency gave a common norm with
+cost 5/4 for the two catalytic events. The 2,071-row certificate
+passed verification including 7,510 distinct rational reconstructions.
+This halves the elementary bound of 64. A search at a still lower
+growth factor did not yield a certificate. The unrestricted question
+remains open. To get beyond arbitrary switches, explore the turnover
+bounds of 64 for both complexes together.
+
+## 66. A frequency sign with both inputs present
+
+External area switching still showed growth numerically after the
+two rapid binding steps were made static. Instead of allowing arbitrary
+slopes, retain both graph primitive identities simultaneously. The
+enzyme capacity sum gives the relative coefficient needed to cancel
+the leading imaginary cross term. The determinant test passed with
+19,950 positive coefficients including endpoint checks. The theorem
+uses no ratio assumptions on the strong associations or the totals.
+It treats m tending to zero, so the 44–49 large-pool restrictions
+can be bypassed in this region.
+
+The unrestricted question remains open. A further direction is to
+estimate the defect of these two primitives at finite binding
+speeds, using the actual complex derivatives. Another is to vary
+the remaining derivative multipliers P'R' and A'Y' to widen the
+positive determinant region.
+
+## 67. Retaining finite output binding
+
+A weight controlled by the actual complex release equation allows
+the [shifted frequency test](67_weighted.md) even when the impulse
+response changes sign. The chain estimate of 20 lowers the required
+coefficient to 3/4. The exact checker verifies the cubic stability
+conditions and three frequency coefficients, including the endpoint,
+and a case outside the earlier tests in 09, 10, 11 and 23.
+The limit still needs both R and bR large. At bounded bR the free
+phosphorylated sensor contributes another dynamic variable.
