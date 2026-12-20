@@ -15,7 +15,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo cfad322f9f63d8ccdf2d2704b8602a93f04c8f7c/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 616ce6dea618d2c670b298610ae223798db7a4d2/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -60,7 +60,9 @@ every nonnegative start converges for all positive protein totals, dilution
 and independent association rates (Sections 19--21). At arbitrary rates,
 $4m\ge k_8+k_{11}$ suffices (Section~\ref{sec:area}). Convergence also holds when either
 protein pool is sufficiently small, however abundant the other is
-(Section~\ref{sec:scarce}). In general, convergence of any species
+(Section~\ref{sec:scarce}). Sufficiently slow phosphotransfer works at
+all abundances, and rapid transfer suffices with an OmpR reserve
+(Section~\ref{sec:transfer}). In general, convergence of any species
 forces all eight to settle.
 
 \textbf{Interpretation.} The optimum concerns free output at fixed regulator
@@ -1394,7 +1396,7 @@ totals remains open.
 \label{sec:scarce}
 Fix compact positive ranges for $k_1,\ldots,k_5,k_{10},k_{11}$.
 The three rates $k_6,k_7,k_8$ of phosphotransfer may vary independently
-over all positive values. Throughout this section and the next two, use
+over all positive values. Throughout the remaining sections, use
 arbitrary nonnegative starts for $m>0$ and the prescribed totals and
 boundary classification of Section 8 for $m=0$.
 
@@ -1437,12 +1439,12 @@ remaining errors as $k_9I$ and $I/E$ tend to zero. The first case already
 covers small $k_9I$ when $I/E$ is bounded below.
 See the \gc{computations/verify_small_pools.py}{balance identities}.
 
-\textbf{Slow transfer.} With any fixed upper bound on $k_9E$, there is
-also a $\delta>0$ such that convergence holds at every dilution rate if
+\textbf{Slow transfer.} There is a $\delta>0$ such that convergence holds at every dilution rate if
 \[
           \min\left\{k_8,\frac{k_6(E+I)k_8}{k_7+k_8}\right\}<\delta .
 \]
-The \gc{69_slow_area.md}{area argument} controls the recent history of
+This holds for arbitrary $k_9E$ by Section~\ref{sec:transfer}.
+For bounded $k_9E$, the \gc{69_slow_area.md}{area argument} controls the recent history of
 two variations at a maximum of their weighted area. In particular, slow
 catalysis alone suffices even with unlimited OmpR and rapid association.
 See the \gc{computations/verify_slow_transfer.py}{area equations}.
@@ -1551,6 +1553,193 @@ in all three transfer rates and dilution. For any fixed upper bound on
 $k_9I$, the \gc{computations/verify_return_box.py}{phase test} also
 suffices when $(k_6E+k_7+k_8)/(k_8k_6E)\le15$. At zero dilution this
 last test allows any compact positive range of $k_{10}$.
+
+\page{Long delays in the two-stage return}
+For $k_1=\cdots=k_5=k_{11}=1$, a long delay in the transfer of
+phosphate need not cause sustained oscillations. Let $k_{10}$ vary
+in any compact positive range and put
+\[
+      d=k_6E+k_7+k_8,\qquad l_E=\frac{d}{k_8 k_6E}.
+\]
+For sufficiently large $E/I$, convergence holds at every $m\ge0$
+and every $k_9>0$ under any one row of the table.
+\begin{center}
+\begin{tabular}{cc}
+\toprule
+Range of $l_E$ & Upper bound on $d$\\
+\midrule
+$[12,32]$ & $0.50$\\
+$[30,40]$ & $0.14$\\
+$[40,50]$ & $0.10$\\
+$[50,60]$ & $0.08$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first column bounds the limiting mean time for unphosphorylated
+OmpR to return to output. The second distinguishes two comparable
+waiting times from one dominant delay. Indeed $d\,l_E\ge4$, with
+equality in the limit of negligible dissociation and equal rates
+$k_6E=k_8$. The rows cover that limit from 12 through 60.
+The theorem does not require a bound on $k_9I$.
+
+\textbf{Why the product matters.} In the limit of
+Section~\ref{sec:twostage}, let $u=a/a_*$, $v=y/y_*$ and let
+brackets denote invariant averages. The only nonlinear flux is
+proportional to $uv$. For $0<\sigma\le1$, integrating the derivative
+of $uv^{1+\sigma}$ gives
+\[
+       [(uv)'v^\sigma]=\frac{\sigma}{1+\sigma}[u'v^{1+\sigma}].
+\]
+The \gc{76_cubic.md}{first test} takes $\sigma=1$. The linear
+balances express both $uv-1$ and $u-1$ as responses to $1-v$.
+The first response makes the left side strictly positive for
+nonconstant output. The second controls the right side by comparing
+$v$ to its past values, allowing the response kernel to change sign.
+A \gc{77_powers.md}{fractional power estimate} distributes the error
+between two such comparisons for the last three rows. See the
+\gc{computations/verify_cubic.py}{algebraic checks}.
+
+\page{Slow and fast phosphotransfer}
+\label{sec:transfer}
+For this section and the next use the physical rates
+\[
+ (A,B,C,D,F,b,U,J,k,N,O)=(k_1,\ldots,k_{11})
+\]
+and keep $A,B,C,D,F,N,O$ in compact positive ranges. Put
+$\alpha=CF/(B(D+F))$, $\beta=O/(N+O)$ and $Y=A\alpha/(k\beta)$.
+The transfer complex releases OmpR-P at rate $J$ and dissociates
+at rate $U$. Thus $J/(U+J)$ is the fraction of exits by successful
+transfer in the absence of dilution.
+
+\textbf{Slow transfer at arbitrary abundance.} The smallness condition
+in Section~\ref{sec:scarce} uses an upper estimate for the effective
+transfer speed. In concentration units with $k=1$, a hypothetical
+failure outside the bounded sensor case requires $E\to\infty$.
+The complex equation bounds $Jc$ by
+$E\min\{J,b(E+I)J/(U+J)\}$. Its difference from the equilibrium flux
+obeys a corresponding bound in terms of deviations of the other pools.
+The \gc{78_uniform_transfer.md}{uniform proof} distinguishes a positive
+limiting supply $Jc_*+mE$ (possibly infinite), where an energy balance
+controls those deviations, from vanishing supply, where rescaling
+the variations restores the area estimate. See the
+\gc{computations/verify_uniform_transfer.py}{identities}.
+
+\textbf{Fast transfer in excess OmpR.} For each fixed $0<\delta<1$
+there is a finite $K$ such that convergence holds for all $m\ge0$ if
+\[
+       Y+(1+\alpha+\beta)E\le(1-\delta)I,\qquad
+       \min\{J,bIJ/(U+J)\}\ge K .
+\]
+This permits arbitrary relative speeds of the two association reactions.
+To see why abundance matters, the shifted weight $V$ gives
+$y\le Y+(1+\alpha)a+z+\theta t+(\alpha+\beta)h$ with
+$\theta=D/(D+F)$. Adding $c+h$ gives $r\ge\delta I$ on a putative
+recurrent set. Thus unphosphorylated OmpR cannot run out, and the
+transfer step can be eliminated in the limit of high speeds.
+
+The \gc{79_rapid_transfer.md}{low-dilution proof} combines two
+dissipation inequalities whose parameter ranges overlap.
+The \gc{80_rapid_growth.md}{positive-growth proof} retains the
+derivative of $y+h+p+c$ and uses dilution in the estimate weighted
+by reciprocal output. See the
+\gc{computations/verify_rapid_transfer.py}{first} and
+\gc{computations/verify_rapid_growth.py}{second algebra checks}.
+
+\page{When binding of OmpR-P is fast}
+\label{sec:outputbinding}
+Write $L=\min(E,I)$. For a range of first-order rates, the
+small-pool theorem has a counterpart at the other end of the
+concentration scale. Assume
+\[
+ O\le B,\qquad 3(B+O)\ge4(B+C),\qquad
+ (B+F)C+B^2\le B(D+F+BD/F).
+\]
+Then $kL\ge K$ suffices for convergence at \emph{every} dilution
+rate, for some finite $K$ depending only on the seven ranges.
+All three transfer rates $b,U,J$ are free. For instance,
+$B=D=F=1$, $O=0.9$, $C=0.3$ satisfies all three tests strictly.
+Any persistent oscillation in this region would therefore require
+an intermediate value of $kL$, regardless of the ratio of the totals.
+
+\textbf{Mechanism.} Fast binding can leave very little free OmpR-P
+while appreciable output remains bound in $h$. A
+\gc{85_release.md}{comparison over rising release fluxes} and a
+\gc{86_output_growth.md}{bound on the supply from dilution} constrain
+the velocity of free output in a limiting failure. Once free output
+vanishes, the \gc{83_correlation.md}{correlation lemma} compares
+deviations of free phosphorylated EnvZ and unphosphorylated OmpR.
+The sensor balances give a nonnegative integrated product, while the
+transfer reaction gives an upper bound with a strictly negative term
+in the squared deviation of $h$. This excludes recurrent motion even
+with finite transfer residence time. See the checks for
+\gc{computations/verify_release.py}{release},
+\gc{computations/verify_output_growth.py}{growth} and
+\gc{computations/verify_correlation.py}{correlation}.
+
+\textbf{Other sufficient conditions.} Each line below gives a separate
+test, with its own sufficiently large $K$ and, where used, sufficiently
+small $\epsilon>0$. All require $kL\ge K$.
+\begin{itemize}
+\item For $m\le\epsilon$ keep the inequality involving $D$ and require
+$3(B+O)\ge4\max(B+C,O)$ \gc{85_release.md}{with unrestricted transfer}.
+Alternatively, keep the inequality involving $D$ and take $C\le O$ with
+\gc{84_output_only.md}{either $U\ge B+O$ or $bJL/(U+J)\ge K$}.
+\item If $bJL/(U+J)\ge K$ and $J\ge K$, the
+\gc{81_switch_barrier.md}{rapid transfer test} requires only
+$C\le B(D/F+(F+O)/(B+F))$ and $m(C-B)\le BO$.
+\item If $bJL/(U+J)\ge K$ and $J$ stays in a compact positive range,
+the \gc{82_residence.md}{finite residence test} requires
+$JF\le BD$, $C\le J+O$ and $m(J-B)(1+O/J)\le BO$.
+\end{itemize}
+
+\page{Slow autophosphorylation of EnvZ}
+\label{sec:autophos}
+The preceding results kept $F=k_5$ away from zero. Now fix compact
+positive ranges for $A,B,C,D,U,J,N,O$ and upper bounds for $bE,kE$.
+For some $\delta>0$, convergence holds whenever $0<F<\delta$,
+for \emph{all} OmpR totals $I$ and all $m\ge0$. In particular,
+$bI$ and $kI$ can be arbitrarily large. Slowing the conversion
+of ATP-bound EnvZ to phosphorylated EnvZ changes the closed set
+point through the factor $F/(D+F)$. The regulator total can follow
+this moving threshold on either side. No lower bound on the
+association rates is needed.
+
+\textbf{Where topology enters.} A locally attracting equilibrium
+whose basin omits part of a connected region has a nonempty relative
+basin boundary. Here one takes the interior of the prescribed class,
+cutting off a neighbourhood of the exceptional boundary equilibrium
+at zero growth above threshold. If all transverse variations contracted
+uniformly along the basin boundary, small disks through its points,
+transverse to the velocity, would follow the boundary forever after
+small adjustments of time. Each disk meets the basin, a contradiction.
+Hence a \gc{36_transverse.md}{failure of convergence} precludes uniform
+exponential decay of tangent areas on a compact invariant set away
+from equilibria.
+
+\textbf{The last two directions.} In concentration units with $E=1$,
+write $g=br$, $v=bp$, $w=ka$, $q=ky$. On such sets as $F\to0$,
+the balances
+\[
+ (p+c)'=Ft-Jc-m(p+c),\qquad
+ (y+h)'=Jc-Oh-m(y+h)
+\]
+and the shifted weight bound force $q,c,h$ to vanish in the limit.
+On each fixed time interval $g/(1+g),v,w$ approach constants after
+passing to a subsequence. The limiting transfer and output equations
+for variations have at most one undamped direction unless $g,v,w,m$
+all vanish. Near this degeneracy two directions can be slow.
+
+For variations take $X=p+c-\ell c$, $Z=y+h+\ell c-\beta h$
+with $\ell=J/(U+J)$. The trace on these slow coordinates,
+with dilution removed, is
+\[
+ -F\frac{AC}{A(C+D)+BD}-\frac{J}{U+J}(g+v)-\frac{O}{N+O}w .
+\]
+The first fraction is the ATP-bound share of the isolated nucleotide
+chain. The \gc{87_slow_autophosphorylation.md}{area proof} controls
+couplings to the faster directions in a weighted norm, preserving
+decay even as this trace tends to zero. See the
+\gc{computations/verify_autophosphorylation.py}{block identities}.
 
 These are analytical results with auxiliary algebra checks in Python.
 The new convergence proofs have not been formalized in Lean. Global
