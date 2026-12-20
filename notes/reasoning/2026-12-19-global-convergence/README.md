@@ -434,3 +434,9 @@ gives a sufficient condition independent of total regulator and all
 transfer rates near the six equal rates, with arbitrary positive
 output dissociation in compact ranges. Run the [comparison checks](computations/verify_sensor_binding.py)
 with SymPy and assertions enabled.
+
+[OmpR excess across transfer speeds](107_regulator_excess.md)
+proves convergence for large regulator-to-sensor ratio near the
+six equal rates. No binding or dilution condition is imposed.
+Use the [exact checks](computations/verify_regulator_excess.py)
+with SymPy and assertions enabled.

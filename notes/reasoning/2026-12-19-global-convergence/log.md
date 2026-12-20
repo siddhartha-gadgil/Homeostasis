@@ -753,3 +753,13 @@ comparison lowers the loss rate. A synthesis correction makes this
 work at all remaining dilution rates. The result for high association
 times the smaller total combines with 105 to need only a large product
 with sensor total. SymPy verified the comparison identities.
+
+## 107. A uniform recycling bound in the OmpR-excess direction
+
+The normalized linear transfer limit now includes the full sensor
+cycle. Its response to the output complex has absolute kernel mass
+at most one fifth. Pairing the free output sign with the instantaneous
+part of its equation then controls all delayed terms even with dilution.
+The short-residence inverse uses a shifted cubic, and the long-residence
+estimate uses a small correction to a quadratic filter. Both sets of
+polynomial checks passed.
