@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 2f2ed3cb221b5415c21dc0aefd5b5d52175f5893/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 0284eb304b04eb05c9372be46c01bb5ac40d867d/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -119,8 +119,9 @@ The latter permits arbitrarily fast catalytic transfer.
 
 \textbf{Slow growth.} The sensor allocation tests in
 Sections~\ref{sec:slow} and~\ref{sec:unequal} allow rapid or finite
-capture of EnvZ-P. Their growth assumption requires comparing
-doubling time with reaction times.
+capture of EnvZ-P. Near seven equal rates,
+Theorem~\ref{thm:anytransfer} allows arbitrary transfer kinetics.
+Growth need only be slow relative to autophosphorylation.
 
 \textbf{A mechanism suggested by osmosensing.} Osmolytes affect
 autophosphorylation of the cytoplasmic domain of EnvZ \cite{Wang}.
@@ -3419,6 +3420,73 @@ growth the face and threshold arguments for
 Theorem~\ref{thm:slowgrowth} apply for the limiting $J$,
 even allowing $U=0$. The same normalization of shrinking
 deviations rules out failures arbitrarily close to equilibrium.
+
+\Needspace{16\baselineskip}
+\subsection*{Slow growth without a comparison to the transfer rate}
+At fixed $m$, decreasing $J$ slows catalytic delivery and makes
+dilution a more important competing exit from the complex.
+Can the circuit still settle when transfer takes far longer
+than the cell doubling time? The next result permits precisely
+this ordering, even with very slow dissociation.
+
+\begin{theorem}[Unrestricted transfer at slow growth]\label{thm:anytransfer}
+There exists $\epsilon>0$ such that
+\[
+ \max_{q\in\{A,B,C,D,N,O\}}|q/F-1|\le\epsilon,\qquad
+ 0\le m/F\le\epsilon
+\]
+imply global convergence for all $J,U,b,k,E,I>0$, with the
+closed convention of Section~\ref{sec:boundary}.
+\end{theorem}
+
+The smallness assumption compares growth to autophosphorylation,
+leaving $m/J$ unrestricted. At zero growth a transfer complex
+can have any mean residence time $1/(J+U)$ and any probability
+$J/(J+U)$ of delivering phosphate, independently. Slow growth
+alone does not establish the required kinetic ratios. The proof
+gives neither a numerical growth threshold nor a uniform time
+to equilibration.
+
+\textbf{The remaining closed case.}
+Take $A=B=C=D=F=N=O=1$ and $m=0$. At a positive equilibrium
+$ky_*=1$. Theorems~\ref{thm:fastdelivery} and~\ref{thm:slowgrowth}
+cover $J\ge1$ and the case $0<J\le1$ with $g=br_*\ge1$
+respectively. The \gc{142_closed_transfer.md}{proof} covers the
+remaining square in $(J,g)$ using norms of the form
+$\max_i|\ell_i x|$ on the deviations $x$. The
+\gc{computations/verify_closed_transfer.py}{rational checker}
+verifies the following lists of linear forms.
+
+\begin{center}
+\small
+\begin{tabular}{cccc}
+\toprule
+$J$ & $g$ & Forms & Distinct nonzero images\\
+\midrule
+$[0,1/8]$ & $[0,1/4]$ &
+\gc{computations/closed_transfer_small.json}{425} & 2657\\
+$[1/8,1]$ & $[0,1/4]$ &
+\gc{computations/closed_transfer_middle.json}{531} & 2807\\
+$[0,1]$ & $[1/4,1]$ &
+\gc{computations/closed_transfer_upper.json}{146} & 679\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each list spans the dual space. Composing any row with the
+two binding replacements, the dissociation replacement or an
+Euler step of length $1/100$ for the remaining drift gives
+a row in the symmetric convex hull of the list. For the
+Euler step it suffices to check the four corners by affinity.
+Thus each map is nonexpanding in the corresponding norm.
+
+The face and kernel argument of Theorem~\ref{thm:slowgrowth}
+then applies for each $J>0$, including in the limit $U=0$.
+For a hypothetical sequence of failures approaching equal
+reference rates and zero growth, the corollary to
+Theorem~\ref{thm:fastcomplex} keeps $J/F$ bounded above and
+away from zero. Thus the same compactness and linearization
+argument gives a single neighbourhood for all transfer rates.
 
 \page{Slow autophosphorylation of EnvZ}
 \label{sec:autophos}
