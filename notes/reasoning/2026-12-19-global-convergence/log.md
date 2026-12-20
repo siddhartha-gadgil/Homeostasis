@@ -914,3 +914,13 @@ The resulting log inequality separates into two monotone terms.
 Exact polynomial signs and rigorous ball enclosures passed on 6 and
 28 boxes for the two choices of active input. This raises the closed
 removal probability bound from one fifth to two thirds.
+
+### 125. Uniform copying with fast internal clocks
+
+Backward paths on the core meet at free EnvZ with uniformly
+positive probability by reversibility and bounded mean hitting
+times. A small error in the output law stays small in cumulative
+variables even when K diverges. Pairing cumulative with physical
+rows recovers every area without an upper bound on internal speeds.
+The regulator axis follows by uniform derivative-kernel estimates.
+The checks of the lift, correction and path identities passed.

@@ -518,3 +518,8 @@ with independently unbounded nucleotide and removal speeds. Run
 probability up to two thirds at every transfer speed in the closed
 exchange theorem. The [checker](computations/verify_sharp_age.py)
 uses SymPy and python-flint with assertions enabled.
+
+[Uniform weak binding](125_uniform_axes.md) allows fast exchange,
+fast dissociation and arbitrary transfer kinetics at small binding
+on either protein scale. The [checker](computations/verify_uniform_axes.py)
+uses SymPy.
