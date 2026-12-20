@@ -815,3 +815,13 @@ Combined with 23 and 67 this gives convergence for sufficiently
 abundant OmpR and slow growth whenever the ADP-bound sensor holds
 at least three eighths of the sensor outside the removal complex
 in the limiting allocation. The symbolic checks passed.
+
+### 114. Finite regulator capture and arbitrary residence ratios
+
+A directed four-cycle bounds the variance dissipation of both the
+forward and reversed chains. Conditional occupation times then give
+a positive impulse response at small exchange flux, uniformly over
+the four residence times. The complementary derivative multiplier
+closes the allocation criterion. Exact checks use a square to
+control a negative monomial and a surviving mass lower bound of
+9/20 on each block.

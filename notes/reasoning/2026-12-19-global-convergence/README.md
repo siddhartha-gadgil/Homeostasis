@@ -469,3 +469,8 @@ with python-flint and the adjacent binding JSON files.
 uses a three-dimensional invariant cone to remove the cubic root
 test in a slow exchange region, and combines two further tests.
 Run the [algebra check](computations/verify_reservoir.py) with SymPy.
+
+[Allocation with finite capture](114_finite_reservoir.md) retains
+the free phosphorylated sensor using occupation estimates on a
+four-state Markov chain. Run the [symbolic checks](computations/verify_finite_reservoir.py)
+with SymPy and assertions enabled.
