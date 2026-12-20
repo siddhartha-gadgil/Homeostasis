@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo c18c61db3c7f70716245b8fb9d781c1649e79203/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo ffb97118ee5970d29e211701653a12e3b9cbcdb1/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -1884,6 +1884,32 @@ For example, take $a=z=t=p=c=f=q=1$, $h=7$, $k_4=k_7=1$ and
 $k_{10}/k_{11}=1/100$. Then $\xi=2$ and both inequalities are strict.
 The \gc{computations/verify_four_shift.py}{polynomial check} accounts
 for the extra stage due to free phosphorylated sensor.
+
+\Needspace{10\baselineskip}
+\begin{theorem}[Sensor allocation at finite capture speed]
+With the same fixed rates, $E$ and $\xi$, a second sufficient
+condition for convergence at large $I$, $k_6I$ near $\xi$ and
+small $m\ge0$ is
+\[
+                 a\ge6L,\qquad L=z+t+p+c .
+\]
+\end{theorem}
+Theorem~\ref{thm:allocation} lets capture of EnvZ-P become
+arbitrarily fast. Here a finite capture rate leaves free EnvZ-P
+in the limiting sensor pool. In particular $p/c=(k_7+k_8)/\xi$
+can exceed one. This test requires a larger ADP-bound share,
+at least $6/7$ of the sensor outside $h$. As before there is
+no separate restriction on OmpR-P binding or release.
+
+For $q\le1/6$ the \gc{114_finite_reservoir.md}{proof} uses
+a four-state Markov chain on the recycling forms $z,t,p,c$.
+Its mixing estimate is uniform in their residence time ratios.
+Conditioning on the final state and applying Jensen's inequality
+to the time spent in free EnvZ gives a lower bound on the mass
+remaining after loss from that state. Repeating the bound over
+successive intervals establishes a nonnegative response kernel.
+This yields the required dissipation when $\beta h>3a$.
+An extension of the derivative test covers the remaining cases.
 
 \Needspace{6\baselineskip}
 \begin{theorem}[Abundant sensor]
