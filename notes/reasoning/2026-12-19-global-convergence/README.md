@@ -499,3 +499,8 @@ on catalytic transfer at rapid nucleotide exchange. The
 to arbitrarily slow transfer for removal probability at most one
 fifth. Run [the checker](computations/verify_modal.py) with SymPy
 and assertions enabled.
+
+[Rapid transfer with growth](121_rapid_growth.md) allows all dilution
+rates. Actual free reactant balances force forgetting in a two-row
+variation system. Only a planar determinant survives in the most
+strongly coupled case.

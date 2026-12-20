@@ -869,3 +869,14 @@ derivatives. At slow transfer the two stable modes of the corrected
 system give different bounds on the transfer input. All 17 rational
 sign checks passed. This gives a common nucleotide-exchange threshold
 for all J when the removal probability is at most one fifth.
+
+### 121. Rapid transfer with synthesis and dilution
+
+The net binding flux L stays bounded using the difference u−Z to
+control the source term. A moving product comparison gives continuity
+on the normalized deviation scale. In the area proof, subtracting a
+time-dependent response to the pool difference leaves a contracting
+two-row block. A bounded derivative correction makes the final planar
+determinant decay even for asynchronous nucleotide and transfer rates.
+Together with 117 this removes the upper bound on J at every growth
+rate under I+J≥O.
