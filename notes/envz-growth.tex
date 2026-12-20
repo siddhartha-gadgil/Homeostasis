@@ -2609,21 +2609,28 @@ pools. Their ordering alone does not determine the two fluxes.
 Keep $B/A,C/D,F,J,O$ in compact positive ranges. There exists a
 finite $K$ depending only on those ranges such that
 \[
-        O\le F\pi_{\rm ATP},\qquad \min(A,D,N)\ge K
+        \min(A,D,N)\ge K
 \]
-give global convergence for every $m\ge0$ and all $b,k,U,E,I>0$.
+implies global convergence for every $m\ge0$ and all $b,k,U,E,I>0$.
 At zero growth the classification of Section~\ref{sec:boundary}
 applies.
 \end{theorem}
 
-For example, with $A=B$ and $C=D$, the condition is $3O\le F$.
-The three rates $A,D,N$ may grow independently. Increasing $N$
-releases phosphorylated regulator from $h$, whereas increasing
-$O$ converts it to unphosphorylated regulator. This distinction
-explains why rapid dissociation is compatible with a bound on
-the catalytic rate. Section~\ref{sec:rapidclosed} imposes no
-ordering of $O$ and $F\pi_{\rm ATP}$ in the closed system.
+For example, if $A=B$ and $C=D$, the averaged phosphorylation
+rate is $F/3$. The same theorem applies whether $O$ is smaller
+than, equal to or greater than $F/3$. Increasing $N$ returns
+OmpR-P to the free pool, whereas increasing $O$ converts it to
+unphosphorylated regulator. Sufficiently rapid dissociation thus
+permits convergence even when catalytic dephosphorylation is
+faster than phosphorylation per available sensor. The threshold
+$K$ may depend on the range of $O$.
 
+Together with Section~\ref{sec:reversible} this gives a choice of
+two sufficient conditions at every growth rate. When both nucleotide
+exchanges are sufficiently rapid with the stated ratios, it suffices
+that either the transfer complex or the output complex dissociate
+sufficiently rapidly. The association constants and protein totals
+may vary independently.
 
 \textbf{The two regimes of binding.}
 Use $Z=a+h+z+t$, $u=y+h$ and consider a hypothetical family of
@@ -2643,10 +2650,10 @@ If $\kappa Q$ stays bounded, the fast concentrations track the
 binding relation $h=\kappa(Z-h)(u-h)+o(Q)$. Write $X,V,C_1$
 for tangent variations in $Z,u,c$. In the limiting area equations
 the variation of $h$ becomes $\ell X+jV$ with $\ell,j\ge0$ and
-$\ell+j\le1$. Put $f=\lim F\pi_{\rm ATP}$. The shifted integrator
-bound and $O\le f$ give the key inequality
-$O\ell\le f(1-\ell)$. Here and below the rates in the limiting
-equations denote their subsequential limits.
+$\ell+j\le1$. Put $f=\lim F\pi_{\rm ATP}$. In the limiting equations
+rates denote their subsequential limits. First suppose $O\le f$.
+Then the shifted integrator bound gives $O\ell\le f(1-\ell)$.
+We remove the ordering assumption below.
 
 \textbf{A planar comparison.} The variations in the two pools
 receive a common input $JC_1$. Apart from dilution their planar
@@ -2675,6 +2682,49 @@ the basin boundary.
 If $br$ diverges uniformly on compact past intervals, rapid damping
 instead forces $L=(0,Y_1)$ in the limit. Then
 $Y_1'=-(f(1-\ell)+Oj+J+2m)Y_1$, again excluding the record.
+
+\Needspace{24\baselineskip}
+\textbf{Removing the ordering of catalytic rates.}
+For $O>f$, the derivative on the upper face of the hexagon can
+have the wrong sign under the preceding bounds. The
+\gc{100_weighted_exchange.md}{weighted area proof} uses the
+relative amounts of sensor and output available for binding.
+Write
+\[
+ x=\lim\kappa(Z-h),\quad y_0=\lim\kappa y,\quad
+ \sigma=f/O,\quad R_0=x-y_0+\sigma.
+\]
+Then $(\ell,j)=(y_0,x)/(1+x+y_0)$. The shifted integrator
+bound gives $R_0\ge0$, and subtraction of the two pool balances
+gives $R_0'=O x(x-R_0)+a_0$ with
+$a_0=\lim m\kappa(1-Z+u)\ge0$.
+
+For a small regularization parameter $\delta>0$ choose $w>0$ by
+\[
+ \frac{d\log w}{dR_0}=\frac{1}{(R_0+\delta)(1+R_0+\sigma)} .
+\]
+Multiply $q$ and $\det\Phi(t,s)$ by
+$e^{-O\delta(t-s)}w(R_0(s))/w(R_0(t))$.
+In backward time this adds the diagonal term
+$\lambda=-(\log w(R_0))'-O\delta$. The pool identity implies
+\[
+ \lambda\le\min\{Oj,\ f(1-\ell)-O\ell,\ O(\ell+j),\ f(1-\ell-j)\}.
+\]
+These bounds keep the scaled vector in the hexagon on all six
+faces, even when $f(1-\ell)-O\ell$ is negative. The scaled
+determinant decays at a rate $c_0>0$ independent of $\delta$.
+
+For the area $Y_1/w(R_0)$, conditioning on a last reset of age
+$d$ gives a multiplier bounded in modulus by
+\[
+ e^{O\delta d}\left[e^{-(J+c_0)d}
+       +\int_0^d J e^{-Jr}e^{-c_0(d-r)}\,dr\right].
+\]
+The bracket starts at one with derivative $-c_0$, stays strictly
+below one for positive $d$ and has an exponential tail.
+A single sufficiently small $\delta$ therefore gives strict
+contraction for every positive age. The argument uses positivity
+of $J$ without any comparison of $J$, $F$ and $O$.
 
 \textbf{Strong binding on the active pool.} If $\kappa Q$ diverges,
 a comparison with a smaller binding rate forces $y=o(Q)$.
