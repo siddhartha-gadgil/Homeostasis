@@ -699,3 +699,12 @@ integrator. Its logarithmic weight controls every face, including
 the determinant comparison, up to arbitrarily small exponential
 growth. A strict finite-rate bound in the last-event calculation
 absorbs this loss. The proof is analytical.
+
+## 101. Mean binding tests at finite residence times
+
+A single low frequency with a quadrature component in free output
+satisfies all four averaged gain signs strictly. The shifted
+integrator gives the fourth sign. The two mean laws can be restored
+by an implicit constant correction. SymPy verified the signs and
+shifted identity. The construction loses the instantaneous size
+constraint on the gains.

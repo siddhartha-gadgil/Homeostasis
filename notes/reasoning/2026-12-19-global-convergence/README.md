@@ -403,3 +403,9 @@ record on a basin boundary. Association rates and totals are free.
 [Weighted area at fast exchange](100_weighted_exchange.md)
 removes the comparison of catalytic rates from 99. This gives
 the full parameter scope of 98 at every dilution rate.
+
+[Four averaged binding inequalities](101_mean_sectors.md) admit
+a periodic path at every closed positive equilibrium even with
+both mean laws imposed. This is an obstruction for a relaxation.
+Run the [algebra check](computations/verify_mean_sectors.py)
+with assertions enabled.
