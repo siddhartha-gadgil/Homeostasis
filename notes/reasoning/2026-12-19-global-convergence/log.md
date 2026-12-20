@@ -93,3 +93,5 @@ laws. Two admissible initial points in the same class exclude all
 nonzero nonnegative constant weights on the species relative entropies.
 The required sign on invariant measures does not follow pointwise.
 This leaves the same obstruction to arbitrary-rate global convergence.
+20 December, resumed. Source study on chemical reaction networks, compound matrices, multiplier inequalities and invariant measures.
+The variance estimate in 31 reduces convergence to scalar output convergence uniformly through zero dilution. Exact checks in 30 and 32 rule out two particular approaches. Both SymPy checks passed.

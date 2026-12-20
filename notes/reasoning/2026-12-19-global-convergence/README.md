@@ -111,3 +111,16 @@ lake env lean "$folder/lean/Boundary.lean"
 lake env lean "$folder/lean/Filters.lean"
 lake env lean scripts/check_axioms.lean
 ```
+
+## Literature-guided resumption on 20 December 2026
+
+> Prove global convergence; stop if you find a counterexample. If you find a mathematical obstruction search the literature for all relevant techniques including those from other areas that can be used by analogy, and incorporate these in further attacks. Use all your creativity. Stop only if you do not see any fruitful approach to continue after searching the literature at some stage.
+
+N-008 and N-009. PROBLEM_SOLVING / AUTONOMOUS / WITH_LEAN.
+Keep the scope of 01. The starting obstruction is exclusion of compact
+interior recurrent dynamics, including finite-amplitude oscillations.
+
+[Source review](02_literature_review.md) and further results on
+[area contraction](30_area.md), [uniform output observability](31_output.md)
+and [feedback through total phosphorylated regulator](32_port.md).
+Scalar output convergence suffices. Arbitrary-rate convergence remains open.
