@@ -353,3 +353,9 @@ allows all ATP rates to vary, including diverging rates, when
 CF/(D+F) is sufficiently small, D+F is bounded below and C/(D+F)
 is bounded above. Both association rates, totals and dilution
 are unrestricted.
+
+[Transfer mixing](91_transfer_mixing.md) extends low effective
+phosphorylation to every transfer speed with I+J bounded below.
+Either transfer release rate can approach zero and either or both
+can diverge. The proof uses a backward chain on the two transfer
+rows and a concentration estimate for the integrated flux.

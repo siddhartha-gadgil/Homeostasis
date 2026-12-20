@@ -596,3 +596,14 @@ core equations proportional to CF/(D+F). The exact active pool
 bound and a uniform estimate for the two nucleotide rows permit
 unbounded D+F. This yields a convergence test even along sequences
 where every elementary ATP rate grows. The proof is analytical.
+
+## 91. Mixing of two transfer rows
+
+The active-scale proof can exclude even concentrated pulses by
+looking for an earlier interval with small integrated transfer and
+large available substrate pools. The area proof compares transfer
+row survival with a two-state chain killed on exit. Near a record
+only the fourth row and the recorded row need avoid exit, which
+removes the separate upper and lower bounds on I and J. The proof
+is analytical. If I+J also vanishes the two transfer rows may keep
+distinct histories, and there can be a third slow direction.
