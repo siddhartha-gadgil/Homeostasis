@@ -806,3 +806,12 @@ Two exact symmetric hulls control dilution above one eighth of
 the common rate or a weighted sum of dissociation, binding and
 growth. All 1740 distinct nonzero images across the tests passed.
 A frozen-kernel argument includes the equality cases.
+
+### 113. Allocation among sensor states
+
+An invariant cone proves positivity of the recycling response for
+a/q at least twice the circulating pool, including complex poles.
+Combined with 23 and 67 this gives convergence for sufficiently
+abundant OmpR and slow growth whenever the ADP-bound sensor holds
+at least three eighths of the sensor outside the removal complex
+in the limiting allocation. The symbolic checks passed.
