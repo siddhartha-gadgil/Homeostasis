@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo faef0ad4d954a1091751c6b499b2f92464579fc9/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo a95bfb3698898f1d02124302c06415f1f9a4f4a5/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -109,11 +109,11 @@ of any one species forces all eight to settle (Section~\ref{sec:anyspecies}).
 
 \subsection*{Which convergence results matter for biology?}
 \textbf{Closest to measured abundances.} The OmpR excess in
-MC4100 \cite{CI} motivates Theorem~\ref{thm:finiteabundance}.
-Under explicit comparisons of first-order rates, sufficiently
-large OmpR excess gives convergence at every growth rate, with
-no requirement of rapid nucleotide exchange. The measured ratio
-alone cannot establish the kinetic tests or the required excess.
+MC4100 \cite{CI} motivates Theorem~\ref{thm:ratio26}. It gives
+an explicit test at a $35$-fold excess, conditional on binding
+and first-order rates. Theorem~\ref{thm:finiteabundance} permits
+broader rate ranges with an unspecified abundance cutoff. Both
+allow arbitrary growth and finite nucleotide exchange.
 
 \textbf{Slow growth.} The sensor allocation tests in
 Sections~\ref{sec:slow} and~\ref{sec:unequal} allow rapid or finite
@@ -3883,6 +3883,77 @@ on expanding intervals with vanishing endpoint errors rules out
 even a complete excursion returning to equilibrium at both ends.
 For bounded $k$, the same frequency test applied to the
 linearization establishes stability and excludes the excursion.
+
+\clearpage
+\subsection*{What can a measured abundance ratio establish?}
+Theorem~\ref{thm:finiteabundance} allows broad rate ranges but
+leaves the required abundance ratio unspecified. For a narrower
+range of first-order rates we can give an explicit test.
+This also involves the association constant $k=k_9$ for
+OmpR-P binding to ADP-bound EnvZ.
+
+\begin{theorem}[Explicit abundance test]\label{thm:ratio26}
+Choose a common unit of time in which the nine rates
+\[
+              A,B,C,D,F,U,J,N,O\in[1,5/4]
+\]
+may vary independently. If
+\[
+                       kE\le1,\qquad kI\ge26 ,
+\]
+there is global convergence for every $b>0$ and every $m\ge0$,
+with the closed boundary convention of Section~\ref{sec:boundary}.
+\end{theorem}
+
+The scale $kE$ bounds the rate of capture per free OmpR-P
+molecule from above. The scale $kI$ does the same for capture
+per ADP-bound EnvZ molecule, since only part of the OmpR pool
+may be phosphorylated and free. In particular $kI\ge26$ gives
+no lower bound on the actual association rate $ky$.
+
+\textbf{Checking the units.} Let $r_{\min},r_{\max}$ be the
+smallest and largest of the nine first-order rates in physical
+units. Dividing all rates by a common reference rate $\lambda$
+gives the required normalization exactly when
+\[
+ \max\{4r_{\max}/5,kE\}\le\lambda\le\min\{r_{\min},kI/26\}.
+\]
+The MC4100 counts \cite{CI} suggest $I/E\simeq35$ assuming a
+common volume. Taking $I/E=35$ exactly, the abundance test in
+the normalized units becomes
+\[
+                     26/35\le kE\le1 .
+\]
+For example $kE=1$ gives $kI=35$. The counts alone determine
+neither $kE$ nor the first-order rates. The number $26$ is a
+sufficient bound here, with no claim of a biological transition.
+
+\textbf{Controlling both binding reactions.} The
+\gc{128_abundance_box.md}{proof} uses Section~\ref{sec:area}
+to restrict possible failures to $m<(J+O)/4\le5/8$. On a
+compact interior invariant set the shifted weight gives
+$ky<15/4$ and $5/6\le r/I\le1$. Put $g=bI$, $n=ka_*$ and
+$v=bp_*$. The equilibrium balances imply $n\le1/2$, $v\le n/6$.
+For deviations from equilibrium one has exactly
+\[
+ k\Delta(ay)=ky\Delta a+n\Delta y,\qquad
+ b\Delta(pr)=g(r/I)\Delta p+v\Delta r .
+\]
+Center the two variable coefficients $ky,r/I$ on their
+respective intervals. This leaves a six-dimensional constant
+system with two inputs proportional to $\Delta a,\Delta p$.
+In the norm with squared length $|\Delta a|^2+|\Delta p|^2/16$,
+the \gc{computations/verify_abundance_box.py}{integer certificate}
+bounds the gain from the normalized inputs back to these two
+deviations strictly below one at every frequency. It uses a
+$3^9$ grid to recover quadratic Bernstein coefficients in each
+rate, certifying the whole box. On a complete trajectory in
+the compact interior set, truncate the inputs to $[-T,T]$.
+Stability bounds the cost of the omitted past independently
+of $T$. Since the inputs have norm at most that of the output
+pair, strict gain bounds the $L^2$ norm uniformly in $T$.
+Applying the estimate on the whole line forces both deviations
+to vanish. Stability then gives the same conclusion for all species.
 
 \clearpage
 \page{What sustained motion would require of the fluxes}
