@@ -1,0 +1,534 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{16344B}
+\definecolor{link}{HTML}{00696C}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
+pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Homeostasis \quad / \quad Research note}
+\fancyhead[R]{\small\color{ink}EnvZ--OmpR}
+\fancyfoot[R]{\thepage}
+\setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
+\newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
+\newcommand{\record}[3]{\href{\repo main/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
+\newcommand{\go}[1]{\xrightarrow{#1}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\begin{document}
+{\color{ink}\LARGE\bfseries Growth dilution and the limits of robustness\\[3pt] in EnvZ--OmpR\par}
+{\small 20 December 2026 \qquad Mathematical biology \qquad N-008 / N-009}
+\section{How much sensor does a growing cell need?}
+
+In \emph{Escherichia coli}, the sensor kinase EnvZ and the response regulator
+OmpR control expression of the outer-membrane porins OmpF and OmpC.
+EnvZ can both phosphorylate OmpR and promote its dephosphorylation.
+Increasing the amount of sensor can therefore accelerate both sides of the
+cycle. Batchelor and Goulian found that porin transcription was insensitive
+to substantial changes in the expression of the two proteins \cite{BG}.
+The distinction between that transcriptional readout and the concentration
+of free phosphorylated OmpR matters here.
+
+In an idealized closed reaction system, \emph{absolute concentration robustness}
+(ACR) means that a species has the same concentration at every positive
+equilibrium \cite{SF}. We ask what survives when growth dilutes every molecular
+species and synthesis replenishes the two protein pools. We hold the kinetic
+rates fixed, including the effects of ATP and ADP. This isolates changes in
+protein abundance from changes in the osmotic stimulus.
+
+\textbf{Main prediction.} At each positive dilution rate and total OmpR
+concentration, the ADP-dependent model has a unique EnvZ abundance maximizing
+free OmpR-P. Two distinct abundances achieve each lower positive output.
+At low abundance the phosphorylation flux must compete with dilution.
+At high abundance more regulator can be tied up in complexes. Counting bound
+output as well can remove the optimum entirely.
+
+\textbf{Why the threshold matters.} Let $Y$ be the closed set point. If total
+OmpR exceeds $Y$ by a fixed amount, small dilution $m$ changes free output
+by $\OO(m)$. At total $Y$ the deficit is of order $\sqrt m$. The coefficient
+depends on sensor abundance and on which reaction causes the loss.
+In particular, observing a square root alone cannot identify dilution.
+
+\textbf{Interpretation.} The optimum concerns free output at fixed regulator
+supply. Fitness, protein production costs and the mapping from OmpR-P to
+porin expression would require additional models. No claim is made that
+living cells operate near this threshold.
+
+A useful comparison would vary EnvZ abundance while holding total OmpR
+and osmotic conditions fixed, and distinguish free OmpR-P from regulator
+in enzyme complexes. Comparing the two readouts could separate a change in
+sequestration from a change in free output. To interpret a growth-rate
+series, one would also need to check whether protein totals and effective
+kinetic constants remain approximately fixed.
+
+\smallskip
+{\small\color{ink}\textbf{Evidence.} Teal theorem names link to the Lean source
+for the equilibrium results. Sections 7 and 8 distinguish the separate
+computer-assisted stability proofs, Lean lemmas and open questions.}
+
+\page{Balanced growth and the closed threshold}
+We use the ADP-dependent variant in Fig.~2D of \cite{SF}. In reaction order
+the positive constants are $k_1,\ldots,k_{11}$ (Lean index $i-1$ for $k_i$).
+Write $a,z,t,p$ for ADP-bound, free, ATP-bound and phosphorylated EnvZ.
+Write $r,y$ for free OmpR and free OmpR-P, and $c,h$ for the transfer and
+dephosphorylation complexes. With mass-action kinetics,
+\[
+\begin{aligned}
+ a&\rev{k_1}{k_2} z \rev{k_3}{k_4} t \go{k_5} p,\\
+ p+r&\rev{k_6}{k_7} c \go{k_8} z+y,\\
+ a+y&\rev{k_9}{k_{10}} h \go{k_{11}} a+r .
+\end{aligned}
+\]
+Let $x=(a,z,t,p,r,c,y,h)$ and let $F$ denote the reaction field. Supply
+free EnvZ and unphosphorylated OmpR at rates $mE$ and $mI$,
+respectively, with $E,I>0$. The concentration equations are
+\[
+ \dot x=F(x)+m\big((0,E,0,0,I,0,0,0)-x\big).
+\]
+The pools $E_x=a+z+t+p+c+h$ and $I_x=r+c+y+h$ obey
+$\dot E_x=m(E-E_x)$ and $\dot I_x=m(I-I_x)$. Thus $E,I$ are prescribed
+equilibrium totals. For $m=0$ we impose them as conserved totals.
+The six remaining equilibrium equations are
+\begin{align}
+ (k_{10}+k_{11}+m)h&=k_9ay,&
+ k_2z&=(k_1+m)a+mh,\nonumber\\
+ (k_4+k_5+m)t&=k_3z,&
+ k_8c&=(k_{11}+m)h+my,\label{balances}\\
+ k_6pr&=(k_7+k_8+m)c,&
+ k_5t&=(k_8+m)c+mp.\nonumber
+\end{align}
+They follow from the equations for $h,a+h,t,y+h,c,p+c$.
+With the totals these combinations recover all eight equations.
+
+\textbf{Closed system.} For $m=0$ and positive concentrations, equating
+$k_5t=k_8c=k_{11}h$ and cancelling $a$ gives
+\[
+ Y=y=\frac{k_1 k_3 k_5(k_{10}+k_{11})}
+ {k_2(k_4+k_5)k_9k_{11}}.
+\]
+There is a positive equilibrium exactly when $I>Y$. Indeed $z,t,c,h$
+are fixed positive multiples of $a$, $r=I-Y-c-h$ and
+$p=(k_7+k_8)c/(k_6 r)$. As $a$ increases from zero to the point where
+$r$ vanishes, the enzyme total increases strictly from zero to infinity.
+This also proves uniqueness within each feasible class. At $I=Y$ the
+limiting state has $p=E,\ y=Y$ and all other entries zero.
+\proofs{\lean{EnvZOmpR}{88}{envz_field},
+\lean{EnvZOmpR}{109}{envz_steady_OmpRP},
+\lean{EnvZFeasibility}{16}{closed_feasible},
+\lean{EnvZGrowth}{23}{balances}.}
+
+\page{The exact cost of a prescribed free output}
+For $m>0$ define
+\[
+\begin{gathered}
+ H=\frac{k_9}{k_{10}+k_{11}+m},\quad
+ J=\frac{k_3k_5}{(k_4+k_5+m)k_2},\quad g=1+\frac m{k_8},\\
+ b=\frac{(k_{11}+m)H}{k_8},\qquad n=\frac{k_7+k_8+m}{k_6},\\
+ D(y)=J(k_1+m)+H[mJ-g(k_{11}+m)]y,\qquad f(y)=my/D(y).
+\end{gathered}
+\]
+Elimination in \eqref{balances} gives $aD(y)=m(p+gy)$, so $D(y)>0$.
+Conversely take $y>0$ in this domain and $s=y/p>0$. The full state is
+\[
+\begin{aligned}
+ p&=y/s,&a&=f(y)(1/s+g),& h&=Hay,\\
+ z&=((k_1+m)a+mh)/k_2,&t&=k_3 z/(k_4+k_5+m),\\
+ c&=bay+my/k_8,&r&=nc/p .
+\end{aligned}
+\]
+Substitution yields an exact expression for the regulator requirement,
+\[
+ I=C+A/s+Bs,\qquad
+ \begin{aligned}
+ A&=(H+b)yf(y),& B&=n(bgf(y)+m/k_8),\\
+ C&=gy+gA+nbf(y).
+ \end{aligned}
+\]
+\textbf{Minimum requirement and unique peak.} At fixed $y$, completing the
+square gives $I_{\min}=C+2\sqrt{AB}$, with equality only at $s=\sqrt{A/B}$.
+Above this cost the quadratic in $s$ has two distinct positive roots.
+The enzyme total decreases strictly in $s$ at fixed $y$, so the roots
+give distinct enzyme totals. Since $f$ increases strictly, $I_{\min}$ rises
+continuously from zero to infinity, including when $D$ has a finite positive
+zero. Thus each $I$ determines a unique maximal output and a unique maximizing
+enzyme abundance.
+
+\textbf{Uniqueness at fixed totals.} At fixed $s$, the enzyme total increases
+continuously from zero to infinity with $y$. Its inverse $y(s)$ for fixed
+$E$ increases continuously with $s$. Write
+$E=p+(U+Vy)a+my/k_8$ by collecting coefficients, where $U,V>0$. Then
+\[
+ ay=\frac{my(E+y)}{D(y)+m(U+Vy)}.
+\]
+The denominator is positive affine with positive intercept, so this expression
+increases with $y$. Hence $c+h$ and $r=n[bf(y)(1+gs)+ms/k_8]$ increase along
+the inverse. As $s\downarrow0$, $y\le Es$ and $a\le E$, so $I\to0$.
+As $s\to\infty$, $r\to\infty$. This proves uniqueness of the positive equilibrium.
+\proofs{\lean{EnvZGrowth}{196}{totals}, \lean{EnvZGrowth}{227}{covers},
+\lean{EnvZGrowth}{288}{threshold}, \lean{EnvZGrowth}{305}{two_abundances},
+\lean{EnvZOptimum}{106}{optimum}, \lean{EnvZOptimum}{300}{unique_equilibrium}.}
+
+\page{How dilution rounds the threshold}
+For fixed rates and $E$, denote the unique equilibrium output by $y_m(I)$.
+Let $q=H_0 k_{11}$, where a subscript zero means evaluation at $m=0$, and put
+\[
+ u=\frac1{k_8}+\frac1{k_{11}},\qquad v=\frac{k_7+k_8}{k_6k_8},
+ \qquad K=Y(E+Y)(u+v/E).
+\]
+\textbf{Transition law.} For $I=Y+d\sqrt m$, defining
+$\rho(d)=(\sqrt{d^2+4K}-d)/2$, one has
+\begin{align*}
+ Y-y_m(I)&=\sqrt m\,\rho(d)+\OO(m),\\
+ \frac{\partial y_m}{\partial I}(I)
+ &=\frac12\left(1-\frac d{\sqrt{d^2+4K}}\right)+\OO(\sqrt m).
+\end{align*}
+The estimates hold uniformly on compact sets of triples $(d,k,E)$ with
+positive rates and enzyme totals. In particular the slope at threshold
+tends to $1/2$. On compact sets of $(I,k,E)$ strictly above threshold,
+both the absolute output error and the absolute slope are $\OO(m)$.
+
+\textbf{Derivation.} Let $m=\tau^2$ and $y=Y-\tau w$ with $w>0$.
+Then $D(y)=\tau qw+\OO(\tau^2)$. Section 3 gives
+\[
+ a=\tau\,\frac{E+Y}{qw}+\OO(\tau^2),\quad p=E+\OO(\tau),\quad
+ I-y= a qY(u+v/E)+\OO(\tau^2).
+\]
+After division by $\tau$, the last equation has limiting form
+$d+w=K/w$. Its derivative in $w$ after moving the right side to the left
+is $1+K/w^2>0$. Cancelling the common factors of $\tau$ leaves smooth
+rational expressions near the positive root. The implicit function theorem
+gives a smooth branch there. Differentiating this branch in $d$ gives the
+slope formula. Positivity, uniqueness and finite compact covers give the
+stated uniform estimates. In the interior $I>Y$, the closed solution
+has $a,p>0$. Use $aD(y)=m(p+gy)$ together with the two total equations
+after eliminating $z,t,c,h,r$. At $m=0$ the first equation has nonzero
+$y$ derivative $-aq$. The enzyme equation then solves for $p$ at fixed
+$y$ and the regulator total increases strictly with positive derivative in
+$a$. This regular implicit system has constant output $Y$ at $m=0$,
+giving the interior bounds by smoothness and compactness.
+
+\textbf{Optimal abundance.} At $I=Y$ the squared leading coefficient
+$K=Y(uE+uY+v+Yv/E)$ is uniquely minimized at $E_0=\sqrt{Yv/u}$.
+The exact optimizer tends to $E_0$. Indeed the equality condition of
+Section 3 gives $s\to\sqrt{uY/v}$ on the scaled optimal branch and
+$E\to p=Y/s$ in the limit. At unit rates $K=2(E+1)^2/E$, hence
+$E_0=1$ and $y_m(1)=1-2\sqrt{2m}+\OO(m)$ for $E=1$.
+\proofs{\lean{EnvZScaling}{257}{transition}, \lean{EnvZSensitivity}{168}{threshold_law},
+\lean{EnvZSensitivity}{184}{unit_threshold}, \lean{EnvZBoxes}{207}{compact_transition},
+\lean{EnvZBoxes}{280}{compact_interior}, \lean{EnvZBest}{35}{K_gap},
+\lean{EnvZBest}{138}{optimum_limit}.}
+
+\page{What does an observed square root identify?}
+Growth can cause integral feedback to lose accuracy \cite{QD}. The closed
+EnvZ system has a constrained integrator \cite{CGK}, whose drift is
+proportional to $a(y-Y)$ as shown in Section 8. At threshold both factors
+vanish. Balancing this product against dilution produces the square root.
+
+A closely related profile already occurs in the low-sensor reduction of
+the Batchelor--Goulian model discussed by Straube \cite{Straube}.
+Writing its parameters as $C_p,C_t$, the quadratic
+$y^2-(I+C_p+C_t)y+C_p I=0$ becomes
+\[
+ (C_p-y)(I-y)=C_t y .
+\]
+At $I=C_p$ the deficit has leading term $\sqrt{C_p C_t}$. Here $C_t$
+describes reversibility. The specific information in Section 4 lies in the
+full model's coefficient, its abundance dependence and the uniform error
+and derivative bounds. Peng et al.~\cite{PDZL} study weak reversal in
+EnvZ--OmpR and ask how far one may vary conserved totals within a fixed
+output tolerance. Here we hold the total at threshold and vary the losses.
+
+\textbf{Competing losses.} Impose the totals also when dilution vanishes.
+Take a common small parameter $\varepsilon>0$ multiplying nonnegative
+strengths $M,L,j_5,j_8,j_{11}$ for balanced growth, spontaneous $y\to r$,
+and the three reverses $p\to t$, $z+y\to c$, $a+r\to h$. Put
+\[
+ S=M+\frac{k_4}{k_4+k_5}j_5,\qquad R=M+L .
+\]
+At $I=Y$, if $SE+RY>0$, a positive equilibrium branch satisfies
+\[
+ Y-y=\sqrt{\varepsilon\,K_{\rm loss}(E)}+\OO(\varepsilon),\qquad
+ K_{\rm loss}(E)=Y(SE+RY)(u+v/E).
+\]
+For the calculation, scale $(Y-y,a,r)=\sqrt\varepsilon\,(w,A_1,R_1)$.
+Eliminating the other species leaves the limiting system
+\[
+ q A_1w=SE+RY,\qquad R_1=qYv A_1/E,\qquad w=R_1+qYu A_1 .
+\]
+The positive root is simple, giving local existence. The reverse fluxes
+involving $z$ and $ar$ vanish at leading order. No global uniqueness claim
+for this mixed perturbation is needed.
+
+Pure reverse autophosphorylation gives a coefficient increasing with $E$,
+pure spontaneous loss a decreasing one. For $S,R>0$ the minimum is at
+$\sqrt{RYv/(Su)}$. With calibrated rates, dividing $K_{\rm loss}$ by
+$Y(u+v/E)$ at two distinct abundances determines exactly $S,R$. Without
+calibration, unit rates with $M=L=1$ and pure growth $M=1$ with $k_6=1/2$
+and other rates one give the same $Y$ and coefficient at every $E$
+(all reverse strengths zero).
+\proofs{\lean{EnvZLoss}{158}{zero_slice}, \lean{EnvZLoss}{338}{joint_law},
+\lean{EnvZLoss}{255}{coeff_eq}, \lean{EnvZLoss}{409}{opposite},
+\lean{EnvZLoss}{425}{mixed_optimum}, \lean{EnvZLoss}{360}{identifiable},
+\lean{EnvZLoss}{383}{ambiguity}.}
+
+\page{Which conclusions transfer?}
+\textbf{The abundance criterion.} The proof of the peak uses a positive
+coordinate $s$ with cost $C+A/s+Bs$ ($A,B>0$), a strictly decreasing
+enzyme requirement at fixed output, and a minimum cost increasing through
+the desired total. Each hypothesis concerns equilibrium reconstruction.
+
+\textbf{ATP-dependent EnvZ.} In Fig.~2B of \cite{SF} remove the ADP-bound
+state and use ATP-bound $t$ instead of $a$ in the third reaction line.
+Number the remaining nine rates in reaction order as $\ell_1,\ldots,\ell_9$.
+With the same free-species supplies, the cost has the required form for
+$s=1/p$. Indeed, writing $H=\ell_7/(\ell_8+\ell_9+m)$ and $g=1+m/\ell_6$,
+\[
+ t=\frac{m(p+gy)}{\ell_3-g(\ell_9+m)Hy},\qquad
+ h=Hty,\quad c=((\ell_9+m)h+my)/\ell_6,\quad
+ r=\frac{(\ell_5+\ell_6+m)c}{\ell_4p}.
+\]
+There is a unique maximizing abundance. At its own closed threshold
+$Y=\ell_3/(\ell_9 H_0)$, a positive branch has deficit
+$\sqrt{mK}+\OO(m)$ with
+$K=Y(E+Y)[1/\ell_6+1/\ell_9+(\ell_5+\ell_6)/(\ell_4\ell_6 E)]$.
+
+\textbf{IDHKP--IDH.} In Fig.~3 of \cite{SF}, use rates $\ell_1,\ldots,\ell_6$
+for $z+r\rightleftharpoons c\to z+y$ and $c+y\rightleftharpoons h\to c+r$.
+Here $y$ is free active IDH. Supply free enzyme and inactive substrate.
+With $H=\ell_4/(\ell_5+\ell_6+m)$ and $Q=(\ell_6+m)H$, one obtains
+\[
+ c=\frac{my}{\ell_3-Qy},\qquad
+ I=y+(1+2Hy)c+\frac{(\ell_2+\ell_3+m+mHy)c}{\ell_1[E-(1+Hy)c]} .
+\]
+The cost increases in $y$ and falls in $E$. Free output rises with enzyme
+abundance and has no finite maximizer. At $Y=\ell_3/Q_0$ the square root
+persists with $K=(Y/Q_0)[1+2H_0Y+(\ell_2+\ell_3)/(\ell_1 E)]$.
+Supplying only active IDH forces $Y<y<I$, eliminating this threshold branch.
+
+\textbf{Changing the observable.} At unit rates and $m=1$ in Fig.~2D,
+$c=2h+y$ gives $I=r+2y+3h$. Since $p=t-2c=(2a+h)/3-2c<a$
+and $pr=3c>3h=ay$, we have $r>y$, so $y+h<I/3$.
+Taking $y\downarrow0$ on the high-enzyme branch makes $r\to0$ and
+$h\to I/3$, so the supremum is unattained.
+\proofs{\lean{Abundance}{73}{peak_of_charts}, \lean{ATPGrowth}{201}{ATP.optimum},
+\lean{ATPGrowth}{295}{ATP.threshold_law}, \lean{IDHGrowth}{220}{IDH.threshold_law},
+\lean{IDHGrowth}{198}{no_optimum}, \lean{IDHGrowth}{75}{active_only},
+\lean{EnvZBoundOutput}{90}{BoundOutput.sharp}.}
+
+\subsection*{Higher powers}
+More generally let $m=\tau^j$ and $Y-y=\tau w$, $j\ge1$ an integer.
+Suppose the equation $w^j=P(\tau,w)$ reconstructs positive equilibria
+near $(0,L^{1/j})$, where $L>0$, $P(0,w)=L$ for $w>0$ and $P$ is $C^2$
+there. The derivative $jL^{(j-1)/j}$ of the limiting residual is nonzero.
+Hence a branch satisfies $Y-y=(Lm)^{1/j}+\OO(m^{2/j})$.
+
+For an explicit family at unit rates take
+\[
+ (n+1)B\longrightarrow A+nB,\qquad
+ A+(n+1)B\longrightarrow(n+2)B,\qquad n=0,1,\ldots
+\]
+Closed positive equilibria have $[A]=1$. Supply $B$ at rate $mI$ and
+dilute both species. The balance for $y=[A]$ is
+$(1-y)(I-y)^{n+1}=my$. At $I=1$ the deficit has exponent $1/(n+2)$ and
+$\partial_I y=(n+1)y/[1+(n+1)y]$. These higher molecularities illustrate
+a mathematical mechanism.
+\proofs{\lean{Abundance}{93}{power_law}, \lean{ACRPowers}{51}{Powers.acr},
+\lean{ACRPowers}{89}{Powers.threshold_law}, \lean{ACRPowers}{108}{Powers.sensitivity}.}
+
+\section{Local exponential stability for all positive rates}
+We return to Fig.~2D. For $m>0$ the unique positive equilibrium is locally
+exponentially stable in the full space. For $m=0$ every positive equilibrium
+has this property within its fixed-total class. The following proof uses
+exact integer polynomial computations.
+
+For this section only, abbreviate the Jacobian coefficients at equilibrium by
+\[
+\begin{aligned}
+ (A,B,C,D,F)&=(k_1,k_2,k_3,k_4,k_5),\\
+ (G,H,I',J)&=(k_6r,k_6p,k_7,k_8),\\
+ (L,M,N,O)&=(k_9y,k_9a,k_{10},k_{11}).
+\end{aligned}
+\]
+Use the six perturbations in $(a,t,p,c,y,h)$ and the two total perturbations.
+The Jacobian is block triangular with total block $-m\,\mathrm{Id}_2$.
+Eliminating $\delta z,\delta r$ in the fixed-total block gives
+\[
+ \begin{pmatrix}
+ -A-L-B&-B&-B&-B&-M&N+O-B\\
+ -C&-C-D-F&-C&-C&0&-C\\
+ 0&F&-G&H+I'&H&H\\
+ 0&0&G&-H-I'-J&-H&-H\\
+ -L&0&0&J&-M&N\\
+ L&0&0&0&M&-N-O
+ \end{pmatrix}-m\,\mathrm{Id}_6 .
+\]
+
+\textbf{Equilibrium restrictions.} Let $U=D+F+m$, $T=N+O+m$,
+$W=(A+m)T+mL$ and $V=G(J+m)+m(I'+J+m)$. Equation \eqref{balances}
+gives $BzT=Wa$, $GFt=Vc$ and $JcMT=((O+m)M+mT)La$. Since $Ut=Cz$,
+\[
+ CFWGJM=BULV((O+m)M+mT).
+\]
+Using $V\ge GJ$, $W\ge AT$ and $OM\le (O+m)M+mT\le T(M+m)$ gives
+\[
+ BULO\le CFW,\qquad BLO\le CW,\qquad ACFGJM\le BULV(M+m).
+\]
+These inequalities are the critical link between the equilibrium and its
+Jacobian. The \record{growth-stability}{lean/Bounds.lean\#L7}{Lean draft
+\texttt{bounds}} verifies the two principal inequalities from the balances.
+
+\textbf{Exact certificate.} Write the characteristic polynomial of the
+six-dimensional block as $\sum_{j=0}^6 u_j s^{6-j}$ and the leading
+Hurwitz minors as $\Delta_i=\det(u_{2b-a+1})_{a,b=1}^i$, with zero entries
+outside the coefficient range. Then $\Delta_6=u_6\Delta_5$. The
+\record{growth-stability}{computations/certify.py}{executable certificate}
+checks the following steps using SymPy and FLINT.
+\begin{enumerate}
+\item The lower bound $u_6+HJ(BULO-CFW)$ has 481 positive terms. The
+first four minors have 14, 516, 21\,192 and 649\,385 positive terms
+respectively. All five polynomials have no negative terms.
+\item For $\Delta_5$, collect all negative terms divisible by $BLO$ as
+$R\,BLO$ and add $R(CW-BLO)\le0$. Collecting like terms after each pass
+reduces the negative counts from 51\,728 to 6\,741, 1\,015, 578 and 543.
+\item Among the remaining negative terms independent of $L$, replace
+each factor $ACFGJM$ once by the larger $BULV(M+m)$ wherever possible.
+Sixteen negative terms remain.
+\item Double the polynomial. For each $-2kX^\nu$ choose two available
+positive monomials with exponents $\alpha+\beta=2\nu$ and subtract
+$k(X^\alpha+X^\beta-2X^\nu)\ge0$. The cumulative coefficient check leaves
+12\,209\,091 positive terms and no negative ones.
+\end{enumerate}
+Each positive lower bound includes a term independent of $m$. Routh--Hurwitz
+therefore gives strict stability also on the closed fixed-total class.
+For a Hurwitz matrix $K$ the positive definite matrix
+$P=\int_0^\infty e^{K^\top t}e^{Kt}\,dt$ satisfies $K^\top P+PK=-\mathrm{Id}$.
+The derivative of $v^\top Pv$ in centered coordinates is
+$-\|v\|^2+\OO(\|v\|^3)$, which proves local exponential decay.
+
+\page{Where global convergence is known}
+\textbf{Scope.} The unrestricted global problem remains open. The following
+arguments apply to the ADP-dependent model. In particular they justify
+interpreting the small-dilution crossover in Section 4 as the long-time
+response from arbitrary nonnegative starts. No uniform relaxation time is
+asserted.
+
+\textbf{Boundary classification.} The nonnegative region is invariant by
+the signs at zero. The totals are bounded, hence solutions exist globally.
+Every point of an omega limit set lies on a complete trajectory in that
+set with the prescribed totals. At a zero coordinate along such a trajectory
+every production term must vanish. With $m>0$ the sources force $z,r>0$
+and then all species are positive. For $m=0$ the only possible boundary
+point with positive totals is
+$P_0=(0,0,0,E,0,0,I,0)$. Indeed a zero among $a,z,t$ forces all three,
+$h$ and $c$ to vanish, whence $p=E$ and $r=0$. Zero $p$ forces zero $t$,
+zero $c$ forces zero $p$ or $r$, zero $r$ or $y$ forces zero $c,h$, and
+zero $h$ requires $a=0$ or $y=0$. These implications and $I>0$ give $P_0$.
+
+Put $\theta=k_4/(k_4+k_5)$, $\alpha=k_3(1-\theta)/k_2$,
+$\beta=k_{11}/(k_{10}+k_{11})$. At zero dilution,
+\[
+ W=(1+\alpha)a+z+\theta t+c+(1+\alpha+\beta)h+r,
+ \qquad \dot W=k_9\beta a(y-Y).
+\]
+See the \record{global-convergence}{lean/Boundary.lean\#L8}{Lean drift identity}.
+For $I\le Y$, $W$ is nonincreasing. On the backward limit set of any
+complete trajectory in the class it is constant, excluding every interior
+point. Thus the backward limit is $P_0$ with $W=0$ and the trajectory is
+constant. All forward trajectories in this class converge to $P_0$.
+For $I>Y$, $W\le(I-Y)/2$ implies $y\ge I-W>Y$. Hence $W$ cannot fall
+below the smaller of this bound and its initial value. Except for $P_0$,
+the omega limit set is interior.
+
+\textbf{Near threshold.} Uniformly on compact sets of positive rates and
+enzyme totals, convergence holds for sufficiently small $m$ and $|I-Y|$.
+Otherwise extract a sequence of failures tending to the limiting threshold.
+Their omega sets must shrink to the limiting $P_0$, since translating
+complete trajectories through any offending points and using compactness
+would give a different complete trajectory at threshold.
+
+In the coordinates $(a,z,t,c,h,r)$ the limiting Jacobian at $P_0$ has
+nonnegative off-diagonal entries and a strongly connected graph containing
+$z\to a\to h\to r\to c\to z$ and $z\rightleftharpoons t$. The positive
+row defining $W$ annihilates it. A positive diagonal shift and
+Perron--Frobenius give a simple zero eigenvalue and a stable complement.
+Split the dynamics as $\dot u=f(u,v)$, $\dot v=K_s v+g(u,v)$ with
+$\|e^{K_s t}\|\le C e^{-\lambda t}$ for $t\ge0$. On sufficiently small
+balls about the limiting state, $f,g$ have arbitrarily small Lipschitz
+constant $\delta$ for all sufficiently late members of the sequence.
+
+For two complete orbits in the same omega set put
+$L=\sup_{t\le0} e^{\lambda t/2}(|\Delta u(t)|+\|\Delta v(t)\|)$.
+Integrate the center equation backward from zero and the stable equation
+forward from minus infinity to obtain
+\[
+ L\le|\Delta u(0)|+2\delta(1+C)L/\lambda.
+\]
+Thus projection onto $u$ has a Lipschitz inverse on the set. At either
+extremum of $u$ the projected derivative vanishes. Uniqueness for the
+scalar Lipschitz field makes both extrema equilibria. By the boundary
+classification and equilibrium uniqueness, these coincide. A singleton
+omega set implies convergence, a contradiction.
+
+\textbf{Other sufficient conditions.} For $m>0$, write stars for equilibrium
+values. A sufficient condition is
+\[
+ m^2>(k_6p_*+k_9a_*)(k_6r_*+k_9y_*).
+\]
+Indeed, let $U,V$ be the sums of absolute deviations in the enzyme and
+regulator lists, counting shared complexes in both. On fixed totals each
+component deviation is at most half its list norm. Each list with the other
+free species prescribed has a Markov generator minus dilution. In the
+difference equation the two variable transitions give
+$D^+U\le-mU+(k_6p_*+k_9a_*)V$ and
+$D^+V\le-mV+(k_6r_*+k_9y_*)U$. A positive weighted sum contracts.
+On bounded complete trajectories this forces equality with equilibrium.
+
+For unit rates, $E=1$, $0<I\le1$, the
+\record{global-convergence}{computations/verify_unit.py}{rational quadratic
+certificate} extends convergence to every $m>0$. For $0<m\le1$ the exact
+error equation replaces $pr-p_*r_*$ by $p_*\Delta r+r\Delta p$ and
+$ay-a_*y_*$ by $y\Delta a+a_*\Delta y$. Its matrix before dilution is
+affine in $(p_*,a_*)$ and $(y,r)$. The balances give
+$2a_*\le1-p_*\le6a_*$ and $y+r\le1$. The certificate checks a common
+positive quadratic form with nonpositive derivative at all nine vertex
+pairs of these triangles. Dilution makes the derivative strictly negative.
+For $m>1$ the previous bound applies.
+
+The \record{global-convergence}{04_execution_trace.md}{full convergence arguments}
+also cover sufficiently small enzyme totals uniformly in dilution, and
+sufficiently large enzyme totals at fixed positive dilution. The remaining
+difficulty is to exclude recurrent interior dynamics for arbitrary parameters.
+The \record{global-convergence}{05_failure_report.md}{exact obstructions} exclude
+certain polynomial proof strategies. They provide no counterexample to
+convergence.
+
+\begin{thebibliography}{9}
+\bibitem{BG} E. Batchelor and M. Goulian.
+\href{https://pubmed.ncbi.nlm.nih.gov/12522261/}{Robustness and the cycle of
+phosphorylation and dephosphorylation in a two-component regulatory system}.
+\emph{PNAS} 100 (2003).
+\bibitem{SF} G. Shinar and M. Feinberg.
+\href{https://doi.org/10.1126/science.1183372}{Structural sources of robustness in
+biochemical reaction networks}. \emph{Science} 327 (2010), 1389--1391.
+\bibitem{Straube} R. Straube.
+\href{https://doi.org/10.1371/journal.pcbi.1003614}{Reciprocal regulation as a
+source of ultrasensitivity in two-component systems with a bifunctional sensor
+kinase}. \emph{PLoS Comput. Biol.} 10 (2014), e1003614.
+\bibitem{QD} Y. Qian and D. Del Vecchio.
+\href{https://doi.org/10.1098/rsif.2017.0902}{Realizing `integral control' in living cells:
+how to overcome leaky integration due to dilution?}
+\emph{J. R. Soc. Interface} 15 (2018), 20170902.
+\bibitem{CGK} D. Cappelletti, A. Gupta and M. Khammash.
+\href{https://arxiv.org/abs/1910.05531}{A hidden integral structure endows
+absolute concentration robust systems with resilience to dynamical
+concentration disturbances}. arXiv:1910.05531.
+\bibitem{PDZL} S. Peng, C. Deng, Y. Zou and R. Li.
+\href{https://arxiv.org/abs/2612.01996}{How far does absolute concentration
+robustness survive weak reverse reactions?} arXiv:2612.01996 (2026).
+\end{thebibliography}
+\end{document}

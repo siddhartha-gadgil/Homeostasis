@@ -254,3 +254,19 @@ monomials, sorted merges; est. 2·10⁷ merge steps); the ADP `Δ₅` needs a ne
 
 Barrier: a Lean proof of Fig. 2B at general rates needs either a new mathematical certificate of
 size `≲ 10⁴` terms, or a much faster kernel-checkable polynomial-identity mechanism.
+
+## Fig. 2D stability update, 19 December 2026
+
+The [computer-assisted proof](../reasoning/2026-12-19-growth-stability/05_final_manuscript.md) establishes local exponential stability
+for all positive rates, in the full space under positive balanced dilution and
+within the fixed-total class at zero dilution, at every positive equilibrium.
+The two equilibrium bounds compile in a Lean draft. The polynomial certificate
+uses exact integer arithmetic outside Lean. Full formalization remains open.
+
+## Global convergence update, 19 December 2026
+
+The [partial proof](../reasoning/2026-12-19-global-convergence/04_execution_trace.md) covers the Fig. 2D
+unit-rate benchmark for all dilution rates and the crossover near threshold
+for arbitrary positive reaction rates. The [obstruction report](../reasoning/2026-12-19-global-convergence/05_failure_report.md)
+details the unresolved interior problem and exact limitations of two methods.
+The global results have not been formalized in Lean.
