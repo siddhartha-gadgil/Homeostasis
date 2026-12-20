@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 3439e6a9525b66a2d888129bed4aee5d926b3601/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 26da6df84e066ef00efd291ed92ea4ebd738aeda/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -113,8 +113,9 @@ MC4100 \cite{CI} motivates two explicit tests at a $35$-fold
 excess. Theorem~\ref{thm:ratio26} uses comparable first-order rates.
 Theorem~\ref{thm:freecapture} allows almost every transfer complex
 to deliver phosphate in the closed system. Both cover all growth
-rates. Theorem~\ref{thm:closedcapture} removes abundance and growth
-restrictions near a specific set of unequal kinetic rates.
+rates. Theorems~\ref{thm:closedcapture} and~\ref{thm:slowgrowth}
+allow arbitrary abundances and growth near two sets of kinetic
+rates, with transfer dissociation unrestricted.
 
 \textbf{Slow growth.} The sensor allocation tests in
 Sections~\ref{sec:slow} and~\ref{sec:unequal} allow rapid or finite
@@ -733,7 +734,9 @@ By rescaling time and concentration one can centre the result at any
 common first-order rate and any common association rate. Thus the
 optimal sensor abundance in Section~\ref{sec:cost} maximizes the eventual free output
 even when the initial concentrations are far from equilibrium.
-Section~\ref{sec:independent} gives an explicit tolerance by a different method.
+Section~\ref{sec:independent} gives an explicit tolerance.
+Theorem~\ref{thm:slowgrowth} allows both association constants and
+transfer dissociation to vary freely.
 
 \textbf{Unit rates.} Section~\ref{sec:diameter} handles $m\ge1$, and Section~\ref{sec:area} covers $m\ge1/2$.
 For $0\le m\le1$ work on an interior omega set as in Section~\ref{sec:boundary}.
@@ -3182,28 +3185,40 @@ area estimate for independent coefficients. It provides no
 counterexample to convergence of the chemical system.
 
 \Needspace{13\baselineskip}
-\subsection*{Slow growth at any transfer dissociation rate}
+\subsection*{Independent transfer efficiency at every growth rate}
 At zero growth the fraction of transfer complexes that deliver
 phosphate is $J/(U+J)$. The first test in
 Section~\ref{sec:independent} keeps this fraction close to one
-half. At sufficiently slow growth the convergence guarantee can
-cover the full range of transfer efficiencies, including almost
-certain delivery and almost certain dissociation.
+half. Here it can approach either zero or one. At positive growth
+the delivery fraction becomes $J/(U+J+m)$ because dilution
+also removes complexes.
 
-\begin{theorem}[Eight nearly equal rates at slow growth]
+\begin{theorem}[Eight nearly equal rates at every growth rate]
 \label{thm:slowgrowth}
 There is an $\epsilon>0$ such that
 \[
- \max_{q\in\{A,B,C,D,J,N,O\}} |q/F-1|\le\epsilon,
- \qquad 0\le m/F\le\epsilon
+ \max_{q\in\{A,B,C,D,J,N,O\}} |q/F-1|\le\epsilon
 \]
-imply global convergence for all $U,b,k,E,I>0$.
+implies global convergence for all $U,b,k,E,I>0$ and $m\ge0$,
+with the closed convention of Section~\ref{sec:boundary}.
+When all eight rates equal one, the exponential estimate of
+Theorem~\ref{thm:rateorder} holds for positive growth on the
+prescribed totals. With the other seven rates still one, both
+conclusions extend to $0<J\le1$ if $br_*\ge1$ at the positive
+equilibrium.
 \end{theorem}
 
-The same tolerance works on both sides of the closed threshold
-and arbitrarily close to it. The proof gives no numerical growth
-cutoff. The quantities $U$ and $m$ can both be small compared
-with $F$, without a prescribed ordering between them.
+For the additional range, $b(I-E-1/k)\ge1$ suffices at
+every growth rate since $y_*\le1/k$ and $c_*+h_*\le E$.
+Thus a sufficiently large free OmpR pool permits arbitrarily
+slow catalytic transfer.
+
+The same eight-rate tolerance works across the closed threshold and for
+any ratio between the association constants. Thus an abundance
+series in this rate region gives the eventual output of
+Section~\ref{sec:cost} even if encounters become rare or most
+complexes dissociate before transferring phosphate. The proof
+gives no numerical tolerance for the eight rates.
 
 \textbf{Using the equilibrium to constrain binding.}
 The \gc{111_slow_growth.md}{proof} first treats the closed model
@@ -3240,6 +3255,39 @@ to shrink to the positive equilibrium. Dividing deviations by
 their maximum size would then give a bounded solution of the
 limiting linearization with norm one at time zero, a contradiction.
 
+\textbf{Extending to all growth rates.}
+At the centre with $F=1$ the equilibrium coefficient $L=ky_*$
+can now vary across $[0,1]$. The
+\gc{139_equal_growth.md}{proof} uses two new norms. For
+$g=br_*\le1$ the ball has
+\gc{computations/equal_growth_weak.json}{100 opposite pairs}
+of generators. For $g\ge1$ it has
+\gc{computations/equal_growth_strong.json}{146 pairs}.
+The \gc{computations/verify_equal_growth.py}{exact checker}
+verifies 552 and 825 distinct nonzero images respectively.
+Both tests use $L=0,1$ and interpolate by convexity.
+The first also interpolates between $g=0,1$ at $J=1$.
+The second fixes $g=1$, interpolates between $J=0,1$ and
+handles $g-1$ by a separate binding replacement. Thus before
+dilution the norm cannot increase.
+
+The construction halved the initial length assigned to the
+ATP-bound direction. To see why, start with $t=1$ and the
+other deviations zero. Reset $c$ to $-1$ at fixed $w$.
+At $J=L=1$ with dissociation omitted, $a'=z'=0$ and
+$a'''=z''=-1$ initially. Yet on a supporting face for $W$
+allowing both values of $L$ would require $a\ge0$ by the
+argument of \gc{131_switch_floor.md}{Section~\ref{sec:norm}}.
+Shortening the direction avoids this constraint.
+
+For nearby rates use the same $g=br_*$ and replace $L$ in
+the comparison matrix by $L/(kY)\in[0,1]$. As in
+Theorem~\ref{thm:closedcapture}, a perturbation of size
+$\eta$ in the normalized rates changes the bounded part of the
+drift by $\OO(\eta)$. The unbounded coefficients remain
+unchanged. Dilution absorbs the perturbation above the slow
+growth cutoff, after reducing the rate tolerance if necessary.
+
 \Needspace{12\baselineskip}
 \subsection*{Explicit bounds from dilution and OmpR binding}
 At positive growth or above the closed threshold write $p_*$
@@ -3256,8 +3304,8 @@ For arbitrary $b,k,U,E,I>0$ global convergence holds if
 \]
 \end{theorem}
 
-For $J=1$ the first bound lowers the sufficient dilution rate
-in Section~\ref{sec:area} from $1/2$ to $1/8$. The second works
+These tests remain useful for small $J$ when $br_*<1$.
+The second works
 even at zero growth if $U+bp_*\ge1$. It can be evaluated using
 the equilibrium reduction, with $p_*$ recalculated at the chosen
 growth rate. These bounds use the common first-order rate as the
