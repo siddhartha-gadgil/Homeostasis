@@ -556,3 +556,6 @@ totals fixed. It includes two tests using totals directly.
 
 [Free regulator capture](133_regulator_capture.md) covers an OmpR excess
 and gives a joint test independent of the regulator total.
+
+[Total phosphorylation](134_total_phosphorylation.md) gives a growth-dependent
+reserve of free regulator and an exact inverse test for the measured pool.

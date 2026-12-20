@@ -994,3 +994,9 @@ Fixing the other transfer coefficient permits deeper lower lifts.
 A correction on ATP-bound EnvZ absorbs phosphate production.
 Together with 132 this removes the regulator abundance constraint
 for sufficiently large bE.
+
+### 134. A regulator reserve from the phosphate budget
+
+Keeping the measured phosphorylated pool fixed makes sensor cost
+strictly increasing in bound output. Limited flux also bounds the
+combined use of regulator by transfer and phosphorylation.
