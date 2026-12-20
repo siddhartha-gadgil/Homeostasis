@@ -145,7 +145,7 @@ kinetic constants remain approximately fixed.
 
 \smallskip
 {\small\color{ink}\textbf{Evidence.} Teal theorem names link to the Lean source
-for the equilibrium results. Sections~\ref{sec:local}--\ref{sec:rapidgrowth} distinguish the separate
+for the equilibrium results. Sections~\ref{sec:local}--\ref{sec:fluxwindow} distinguish the separate
 computer-assisted stability proofs, Lean lemmas and open questions.}
 
 \page{Balanced growth and the closed threshold}
@@ -2740,6 +2740,71 @@ section. Both propagation coefficients in its last-reset argument
 acquire an extra factor $e^{-md}$ at age $d$. Dilution also
 reduces the contribution of the continuing input, so the strict
 bound still holds.
+
+\clearpage
+\page{What sustained motion would require of the fluxes}
+\label{sec:fluxwindow}
+In a closed class, the model admits a steady flow of phosphate
+through all three catalytic steps even when every concentration is
+constant. The fluxes $Ft$, $Jc$ and $Oh$ measure acquisition of
+phosphate by EnvZ, transfer to OmpR and removal from OmpR,
+respectively. Since
+\[
+ (p+c)'=Ft-Jc,\qquad (y+h)'=Jc-Oh,
+\]
+their means agree on any periodic orbit. The same equality holds
+under an invariant probability measure. To test for sustained motion
+we therefore need information about how the fluxes change in time.
+
+\textbf{What mean rates can miss.} At any closed positive
+equilibrium, allowing the two association fluxes to be prescribed
+independently admits arbitrarily small periodic excursions satisfying
+both mass-action laws in period average, even with
+\gc{101_mean_sectors.md}{four additional averaged inequalities}.
+The imposed fluxes need not satisfy the instantaneous laws. Such
+paths illustrate a limitation of the averaging test and give no
+counterexample for the autonomous circuit.
+
+\begin{theorem}[Variation within a catalytic time window]
+At zero dilution fix compact positive ranges for
+$B/A,C/D,J/F,O/F$ and positive lower bounds for $A/F,D/F$.
+There exists a common $\delta_0>0$ with the following property.
+On any nonempty compact interior invariant set $\mathcal K$ in
+a class with $I>Y$, define
+\[
+ q=J(c-c_*),\qquad d=O(h-h_*),\qquad
+ M=\max_{\mathcal K}\max\{|q|,|d|\}.
+\]
+If $M=0$, the set consists of the equilibrium. Otherwise some
+trajectory in $\mathcal K$ and some $0<s\le1/F$ satisfy
+\[
+ \max\{|q(s)-q(0)|,|d(s)-d(0)|\}\ge\delta_0 M .
+\]
+Both totals and all four constants $b,k,U,N$ are unrestricted.
+\end{theorem}
+
+Thus even arbitrarily fast nucleotide exchange at fixed ratios
+cannot make both fluxes drift uniformly slowly relative to their
+largest departure from equilibrium. If a trajectory fails to
+converge, apply the theorem to its omega limit set. By continuity
+of the flow, windows with excursion at least $\delta_0M/2$ occur
+arbitrarily late along that trajectory. Long quiet intervals
+are possible under this estimate. It gives no upper bound on
+an oscillation period or absolute lower bound on the signal
+detectable by an assay.
+
+\textbf{Why a peak matters.} The
+\gc{102_flux_motion.md}{proof} assumes vanishing relative
+variation on every such window along a sequence of sets.
+After normalization by $M$, the nucleotide states track the
+transfer flux, and the bounded phosphorylated pool deviation
+forces $d/M=q/M+o(1)$. At a maximum of $|q|$ where
+$q>0$, the shifted weight and both totals then force $p,r$
+below their equilibrium values. Yet $c'=0$ there requires
+$b(pr-p_*r_*)=(U+J)(c-c_*)>0$. At a negative excursion
+of maximal size both signs reverse. This contradiction
+uses the instantaneous reaction law precisely where a mean
+flux constraint loses the information.
 
 The new convergence proofs have not been formalized in Lean. Global
 convergence for unrestricted rates and totals remains open.
