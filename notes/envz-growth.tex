@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo a4969b35edb5e4261a15e60a0169a05a2efa7373/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 3018df1772e28ff802a799c0e3240085cb13ce74/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -151,9 +151,10 @@ of Section~\ref{sec:boundary} applies.
 \subsection*{Interpreting an abundance experiment}
 Varying EnvZ at fixed OmpR and osmotic conditions while measuring
 both free and total OmpR-P could distinguish sequestration from
-a change in phosphorylation. A growth series would also need to
-check protein totals and effective rates. The optimum concerns
-free output. Fitness and porin expression require additional models.
+a change in phosphorylation. Theorem~\ref{thm:totaloutput} tests
+which total fractions a change in OmpR-P binding alone can reproduce
+at fixed growth and abundance. The optimum concerns free output.
+Fitness and porin expression require additional models.
 
 \smallskip
 {\small\color{ink}\textbf{Evidence.} Teal theorem names link to the Lean source
@@ -1796,6 +1797,73 @@ At the first-order rates of the example, $bE\ge19$ suffices.
 Here $bE$ is the largest possible association rate per free
 OmpR if all sensor were phosphorylated and free. The test
 requires no estimate of that free fraction.
+
+\Needspace{19\baselineskip}
+\subsection*{Matching total phosphorylation at positive growth}
+In the model, total phosphorylated regulator includes both free
+and bound OmpR-P. Fix growth, protein totals and every kinetic
+constant except $k$, the association constant for OmpR-P binding
+to ADP-bound EnvZ. How much of the observed variation could
+this single parameter reproduce in the model?
+
+\begin{theorem}[Total phosphorylated regulator]\label{thm:totaloutput}
+Assume $CF\le BO$, $m>0$, $E,I,b>0$ and set
+\[
+ T=\frac1F+\left(1+\frac B{A+m}\right)\frac{D+F+m}{CF}.
+\]
+For a target $E<u<I$ put $c_0=mu/J$.
+There is a unique $k>0$ giving $y_*+h_*=u$ when
+$c_0<I-u$ and
+\[
+ E>E_0(u):=c_0+p_0+T[(J+m)c_0+mp_0],
+ \qquad p_0=\frac{(U+J+m)c_0}{b(I-u-c_0)} .
+\]
+Otherwise no such $k$ exists. The selected $k$ decreases strictly
+with $u$ on the feasible interval.
+
+Under the first-order hypotheses of Theorem~\ref{thm:freecapture},
+$b(I-u-E)\ge G$ ensures convergence from every initial mixture
+to the selected equilibrium. Moreover,
+\[
+ b\left[I-\frac{E(J+m)}{m[1+T(J+m)]}\right]\ge G
+\]
+guarantees global convergence for \emph{every} $k>0$.
+\end{theorem}
+
+The \gc{134_total_phosphorylation.md}{proof} reconstructs the state
+from $h$ at fixed $u$. Write
+\[
+ c=\frac{Oh+mu}{J},\quad p=\frac{(U+J+m)c}{b(I-u-c)},\quad
+ Ft=(J+m)c+mp,\quad
+ E=c+p+T Ft+\frac{A}{A+m}h .
+\]
+Here $Cz=(D+F+m)t$ and $(A+m)a=Bz-mh>0$ since $CF\le BO$.
+The required sensor total increases strictly from $E_0(u)$
+at $h=0$. It exceeds $E$ by $h=u$ because $u>E$, or
+diverges earlier as $I-u-c$ tends to zero. The unique root
+gives $k=(N+O+m)h/[a(u-h)]$. This function of $u$ is
+continuous by strict increase of the sensor cost in $h$ and
+injective by uniqueness of equilibrium. It
+tends to zero at the upper endpoint $E_0(u)=E$ since $h$ tends
+to zero there. The interval follows from strict increase of
+$E_0$ up to its pole.
+
+For convergence use $r=I-u-c>I-u-E$. For the last assertion,
+$E\ge[1+T(J+m)]c$ and $u\le Jc/m$ give the stated lower
+bound on $br$ directly. This lower bound increases with growth
+since both $m/(J+m)$ and $mT$ increase.
+
+Take the preceding $35$-fold example with $U=0.01$,
+$m=0.001$ and $k$ variable. The lower bound on free OmpR
+exceeds $9$, so convergence holds for every $k$ at this and
+all larger growth rates. At $m=0.001$, $E_0(8.05)\simeq0.315$ and
+$E_0(9.45)\simeq0.370$, both below $E=1$.
+Thus varying $k$ alone gives every fraction from $23\%$ to
+$27\%$ at positive growth. These endpoints are the reported
+means after procaine and sucrose treatment respectively
+\cite{BWS}. The calculation establishes compatibility with the
+two fractions. It does not identify which rates the treatments
+changed or place the experiments at the assumed growth rate.
 
 \page{What changes when binding is fast?}
 \label{sec:qss}
