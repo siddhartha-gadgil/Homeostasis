@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 514444937d1044007d3f1cbdbf7202ba6dbe7e54/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo ebf63dab9922d9ea032c99eab9ac8f768a4d5f54/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -148,8 +148,9 @@ after sucrose or procaine treatment \cite{BWS}.
 \textbf{Mathematical benchmarks.} Nearly equal first-order rates,
 rapid dilution and EnvZ excess give further tests
 (Sections~\ref{sec:independent}, \ref{sec:area} and~\ref{sec:delays}).
-Theorem~\ref{thm:rateorder} bounds relaxation across all abundances
-using only rate comparisons. At zero growth the boundary convention
+At seven equal rates, a predicted free output at most $7/8$ of
+the closed set point suffices for convergence at positive growth
+(Theorem~\ref{thm:outloss}). At zero growth the boundary convention
 of Section~\ref{sec:boundary} applies.
 
 \subsection*{Interpreting an abundance experiment}
@@ -3877,17 +3878,91 @@ within $ky\le2$. The negative area estimate persists under
 small matrix perturbations, a contradiction. Above $1/8$
 the strict dilution estimate persists instead.
 
-\textbf{What remains at the seven equal rates.}
-Combining this theorem with Theorem~\ref{thm:quarter}, the
-closed result and the $1/8$ dilution test, a failure at those
-rates would require
+\Needspace{15\baselineskip}
+\subsection*{Convergence below the closed set point}
+Free OmpR-P can fall appreciably below its closed set point
+as growth removes phosphate from the regulator pool. A deficit of at least one eighth guarantees that the predicted
+free output will be reached. Scarcity of regulator can also
+cause such a deficit, so the test does not identify its cause.
+
+\begin{theorem}[A test from the predicted free output]\label{thm:outloss}
+Set $A=B=C=D=F=N=O=1$ and $m>0$. For all $J,U,b,k,E,I>0$
+there is global convergence if the equilibrium satisfies
 \[
- 1/50<J<1/4,\qquad 0<m<1/8,\qquad
- g<1/4,\qquad U<(1-4J)(1/4-g).
+                   L=ky_*=y_*/Y\le 7/8 .
 \]
-Even there the equilibrium output test and the area criterion
-exclude further cases. These necessary conditions give no
-example of nonconvergence.
+For $\max(J,g)\le1/16$ one may replace $7/8$ by $9/10$.
+Independently of output, $m\ge1/54$ suffices for all
+positive $J,U,b,k,E,I$.
+\end{theorem}
+
+This is a comparison with the kinetic set point $Y=1/k$.
+If $I\le Y$, no positive closed equilibrium has that output.
+Even above the threshold, $L$ measures free output relative
+to the closed value and differs from the total phosphorylated
+fraction $(y_*+h_*)/I$. The criterion can be evaluated by
+solving the equilibrium equation alone.
+
+The \gc{150_output_tiles.md}{proof} uses
+Theorems~\ref{thm:verylow} and~\ref{thm:quarter} outside
+$1/50<J<1/4$, $g<1/4$. When $g>J$, the change of transfer
+coordinate in Theorem~\ref{thm:outputrows} interchanges
+$g$ and $J$. Thus it suffices to cover $0\le g\le J$
+on seven rectangles in $(J,L)$. Each cell below links to
+the generators of a symmetric norm ball and gives the number
+of opposite pairs.
+
+\begin{center}
+\small
+\begin{tabular}{cccc}
+\toprule
+$J$ after ordering & $0\le L\le1/4$ & $1/4\le L\le3/4$ &
+$3/4\le L\le7/8$\\
+\midrule
+$[1/50,1/16]$ &
+\gc{computations/output_rows_tile1.json}{258} &
+\gc{computations/output_rows_tile4.json}{702} &
+\gc{computations/output_rows_tile5.json}{682 (up to $9/10$)}\\
+$[1/16,1/8]$ &
+\gc{computations/output_rows_tile2.json}{336} &
+\gc{computations/output_rows_tile3.json}{386} &
+\gc{computations/output_rows_tile6.json}{546}\\
+$[1/8,1/4]$ &
+\gc{computations/output_rows_tile2.json}{336} &
+\gc{computations/output_rows_tile3.json}{386} &
+\gc{computations/output_rows_tile7.json}{683}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The \gc{computations/verify_output_rows.py}{exact checker}
+verifies the three replacements and the Euler step of length
+$1/100$ at both endpoints of each interval for $J,L$ with
+$g=0,J$. Convexity covers the intervening parameters, including
+the time-dependent dissociation coefficient after interchanging
+$g$ and $J$. Hence the deviation norm is nonincreasing before
+dilution. Positive growth gives strict decay.
+
+\textbf{What remains at the seven equal rates.}
+At any failure, the output test requires $L>7/8$. The
+near-set-point result therefore excludes $J\le3/100$.
+Theorem~\ref{thm:quarter} requires $J,g<1/4$ and
+$U<(1-4J)(1/4-g)$. The equilibrium balances give
+\[
+ \frac1L\ge(1+m/J)(1+m/g)-\frac m{(1+m)(2+m)} .
+\]
+Indeed $t_*=(1+m+mL/(2+m))a_* /(2+m)$,
+$t_*=(J+m)c_*+mp_*$, $gp_*=(U+J+m)c_*$ and
+$Jc_*\ge(1+m)La_* /(2+m)$. Thus $1/L$ exceeds
+$(1+4m)^2-m/2$, which is above $8/7$ for $m\ge1/54$.
+In summary, a failure would require
+\[
+ 3/100<J<1/4,\qquad 0<m<1/54,\qquad
+ g<1/4,\qquad U<(1-4J)(1/4-g),\qquad L>7/8 .
+\]
+If $\max(J,g)\le1/16$, then $L>9/10$ is necessary as well.
+The area criterion excludes further cases.
+These necessary conditions give no example of nonconvergence.
 
 \page{Slow autophosphorylation of EnvZ}
 \label{sec:autophos}
