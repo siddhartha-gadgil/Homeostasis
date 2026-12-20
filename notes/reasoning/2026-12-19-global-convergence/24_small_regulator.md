@@ -136,7 +136,7 @@ function G vanishing at one,
 \]
 Indeed the product for the clipped value is pointwise nonnegative.
 Now use the [chain proof](20_nonlinear_filter.md) with the list
-$Z+D,Z,T,B,C_1$ in place of $Z+D,Z,T,U,C_1$, since
+$C_1+D,Z,T,B,C_1$ in place of $C_1+D,Z,T,U,C_1$, since
 $[(B-C_1)G(C_1)]=0$ exactly. All functions used there extend
 monotonically and with bounded Lipschitz constant to negative B.
 The argument in the growth proof gives vanishing deviations of

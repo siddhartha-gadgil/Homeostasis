@@ -86,16 +86,17 @@ function $(v-1)_-^2$ and its nondecreasing derivative.
 
 ## A chain estimate for the current
 
-Adjoin the input $W=Z+D$ to the previous chain. It need not be
+Adjoin the input $W=C_1+D$ to the previous chain. It need not be
 positive. For a nondecreasing Lipschitz g on the real line vanishing
 at one we have
 \[
- [(W-Z)g(Z)]=[Dg(Z)]\ge-o(1).
+ [(W-Z)g(Z)]=d[(Z-T)g(Z)]\ge0.
 \]
-Indeed $D=zZ'+Z-C_1+d(Z-T)$. The derivative integrates to zero.
-With G a primitive as above, the other products dominate respectively
-$G(Z)-G(C_1)$ and $d(G(Z)-G(T))$, whose averages are nonnegative
-up to the stated errors by the chain.
+Indeed $W-Z=zZ'+d(Z-T)$, and the derivative integrates to zero.
+Also $[(Z-T)g(T)]=0$ by the T equation, so the last product can
+be written with $g(Z)-g(T)$ in place of $g(Z)$ and has the stated
+sign. In the growth extension the Z equation holds up to an error
+of vanishing norm, which costs $o(1)$ since $g(Z)$ has bounded norm.
 
 For any real list $x_0,\ldots,x_k$ and nondecreasing function g of
 Lipschitz constant L,
@@ -112,7 +113,7 @@ giving the claim by Cauchy–Schwarz. Removing repeated values is harmless.
 Apply this pointwise to $W,Z,T,U,C_1$ with
 $g(x)=\min(4x/3,\sqrt x)-1$ on $x\ge0$, extended linearly to the left
 with slope $4/3$. The four averaged terms are nonnegative up to
-vanishing errors. Hence
+vanishing errors. Since $W-C_1=D$, we obtain
 \[
                    \|D\|^2+2[Dg(C_1)]\ge-o(1).
 \]
