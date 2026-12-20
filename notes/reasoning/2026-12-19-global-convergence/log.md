@@ -763,3 +763,13 @@ part of its equation then controls all delayed terms even with dilution.
 The short-residence inverse uses a shifted cubic, and the long-residence
 estimate uses a small correction to a quadratic filter. Both sets of
 polynomial checks passed.
+
+### 108. Rapid transfer through a change of limiting reactant
+
+The fast perturbation pair tracks a common fraction of the pool
+difference. At simultaneous depletion its loss follows by comparison
+with the actual transfer complex. The remaining four rows contract
+area in a 44-vertex norm for arbitrary measurable fractions. The
+exact convex checks passed. This gives global convergence without
+a regulator reserve or a fast output binding condition near the
+six equal rates, by the basin boundary argument of 36.

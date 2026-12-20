@@ -440,3 +440,8 @@ proves convergence for large regulator-to-sensor ratio near the
 six equal rates. No binding or dilution condition is imposed.
 Use the [exact checks](computations/verify_regulator_excess.py)
 with SymPy and assertions enabled.
+
+[Rapid transfer by area contraction](108_rapid_area.md) removes
+the reserve and output binding conditions near six equal rates.
+Run the [norm checker](computations/verify_rapid_area.py) with
+SciPy, SymPy and assertions enabled.
