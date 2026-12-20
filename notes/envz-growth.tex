@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo f19ff0d98d54680e175270099b9157529d494385/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo d5a17d2b07a59f6ad293117c0ddfcfdad23b9761/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -1630,6 +1630,34 @@ $c$ at fixed $w$ loses weight at rate $U+J$ and generates
 $e_z-e_w$ at rate $J$. Its cost is covered exactly since
 $J(1+U/J)=U+J$. Checking the other generators gives the same
 decay bound in the new norm.
+
+\Needspace{13\baselineskip}
+\begin{proposition}[Why the examples vary phosphate supply]
+In physical units put $L_0=A\alpha/\beta$ and let $G$ be the
+$(a,z,t,h)$ block of $M_{L_0}$, restoring $A$ in the ADP
+release terms. Write $-\lambda<0$ for its dominant eigenvalue
+and $S(u)=\mathbf1^\top e^{Gu}e_z$. If a single norm makes
+both transfer updates and the flows of $M_L$ nonexpanding
+at $L_0$ and at one smaller $L$, then
+\[
+ U\ge\lambda+J\left(\sup_{u\ge0}e^{\lambda u}S(u)-1\right)
+ >\lambda .
+\]
+\end{proposition}
+Here $S(u)$ is the probability that a sensor starting free has
+yet to acquire phosphate by time $u$ in the frozen system.
+After normalizing $e_w$ to have norm one, the
+\gc{131_switch_floor.md}{proof} uses the face $W=1$ preserved by
+the transfer updates and the flow at $L_0$. The smaller $L$
+forces $a\ge0$ on this face by $WM_Lx=\beta(L-L_0)a$. Testing its
+slowest decay mode gives the bound, strict over $\lambda$ since
+$S(0)=1$ and $S'(0)=0$.
+
+Thus this norm construction cannot take $U$ to zero with the
+other first-order rates fixed. It permits switching between
+values of $L=ky_*$, whereas each autonomous trajectory has a
+fixed equilibrium coefficient. The bound gives no evidence of
+instability in the chemical system.
 
 \page{What changes when binding is fast?}
 \label{sec:qss}
