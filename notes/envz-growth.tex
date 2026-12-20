@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 0e30b83210a17074efdbf56b7e1abdc788b243a2/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo c18c61db3c7f70716245b8fb9d781c1649e79203/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -1749,6 +1749,35 @@ $(a,z,t,c,h,y)=(0.1,10,10,10,100,10)$ with $q=1$ and
 $k_4/k_5=k_{10}/k_{11}=0.1$ passes both displayed inequalities although
 the earlier kernel changes sign. Convergence for unrestricted rates and
 totals remains open.
+
+\Needspace{10\baselineskip}
+\begin{theorem}[Allocation of EnvZ]\label{thm:allocation}
+Fix $E$ and all rates except $k_6$. Global convergence holds
+for sufficiently large $I$ and $k_6 I$ and sufficiently small
+$m\ge0$ if the limiting balances above give $a\ge3\ell/5$. Equivalently,
+\[
+ \frac{5k_2}{3k_1}\ge
+  1+\frac{k_3}{k_4+k_5}\left(1+\frac{k_5}{k_8}\right).
+\]
+\end{theorem}
+Of the limiting EnvZ pool outside the dephosphorylation
+complex $h$, at least $3/8$ must be ADP-bound and available
+to bind OmpR-P for this test to apply. The fraction of
+\emph{total} EnvZ in that state can be much smaller. Neither $k_9$ nor the competing
+exit rates $k_{10},k_{11}$ enter the inequality, although the
+required OmpR abundance and growth bound can depend on them.
+
+The \gc{113_reservoir.md}{proof} follows a unit perturbation
+from ADP-bound EnvZ to free sensor in the four-state recycling
+system. Let $x$ be the combined perturbation in $z,t,c$. If
+$a/q\ge2\ell$, a three-dimensional invariant cone keeps
+$-x'$ nonnegative. Since $x$ decays from one to zero, this gives
+the probability kernel needed for the logarithmic estimate
+without requiring real poles. This suffices when
+$\beta+(1-\beta)h/E\ge3/4$. Where this pair of tests and the
+weighted estimate above both fail, the allocation inequality
+ensures positivity in the \gc{23_derivative.md}{derivative test}.
+See the \gc{computations/verify_reservoir.py}{algebra checks}.
 
 \page{When either protein is scarce}
 \label{sec:scarce}
