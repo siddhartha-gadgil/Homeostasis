@@ -474,3 +474,8 @@ Run the [algebra check](computations/verify_reservoir.py) with SymPy.
 the free phosphorylated sensor using occupation estimates on a
 four-state Markov chain. Run the [symbolic checks](computations/verify_finite_reservoir.py)
 with SymPy and assertions enabled.
+
+[Five-sevenths allocation](115_sharper_capture.md) strengthens the
+finite capture theorem with a larger shift and a reversed-chain
+estimate. Run [the checker](computations/verify_sharper_capture.py)
+with python-flint and assertions enabled.

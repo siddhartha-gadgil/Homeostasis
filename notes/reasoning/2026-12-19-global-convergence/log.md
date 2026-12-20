@@ -825,3 +825,11 @@ the four residence times. The complementary derivative multiplier
 closes the allocation criterion. Exact checks use a square to
 control a negative monomial and a surviving mass lower bound of
 9/20 on each block.
+
+### 115. Sharper allocation with finite capture
+
+The quartic shift now uses the harmonic combination of the two
+pool sizes in its exchange term. Reversing the killed chain bounds
+the subtraction at all four states. Exact polynomial and interval
+checks passed, including both endpoint margins. The sufficient
+allocation outside the removal complex drops from 6/7 to 5/7.
