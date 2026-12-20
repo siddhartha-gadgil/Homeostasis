@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 958abbc0d9c993f5789670b3db4fe1c1d315f0cd/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 4971998c2130155b9d95b9cec16ef1419f60c1ab/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -119,15 +119,12 @@ a sufficient reserve of OmpR provides a different route
 (Sections~\ref{sec:scarce} and~\ref{sec:transfer}).
 \item Put $\epsilon=k_3 k_5/(k_4+k_5)$, the rate of ATP binding
 per free sensor times the probability of phosphorylation before
-ATP release in the isolated pair of competing reactions. Under
-the bounds on the other rates in Section~\ref{sec:turnover},
-at positive dilution it suffices that both $\epsilon$ and
-$\epsilon/(k_7+k_8)$ be sufficiently small. The second condition
-compares phosphate production with transfer complex turnover.
-The relative condition can be dropped at zero dilution, for
-$m\ge\eta\epsilon$ with any fixed $\eta>0$, or for sufficiently
-small $k_8/\epsilon$
-(Sections~\ref{sec:closedtransfer} and~\ref{sec:jointslow}).
+ATP release in the isolated pair of competing reactions.
+Theorem~\ref{thm:uniformslow} gives a single upper bound on
+$\epsilon$ that ensures convergence at every growth rate,
+abundance and transfer speed. It keeps $k_1,k_2,k_{10},k_{11}$
+in compact positive ranges, $k_4+k_5$ bounded below by a
+positive constant and $k_3/(k_4+k_5)$ bounded above.
 \end{itemize}
 Even outside these regions, convergence of any one species forces
 all eight to settle (Section~\ref{sec:anyspecies}).
@@ -148,7 +145,7 @@ kinetic constants remain approximately fixed.
 
 \smallskip
 {\small\color{ink}\textbf{Evidence.} Teal theorem names link to the Lean source
-for the equilibrium results. Sections~\ref{sec:local}--\ref{sec:jointslow} distinguish the separate
+for the equilibrium results. Sections~\ref{sec:local}--\ref{sec:uniformslow} distinguish the separate
 computer-assisted stability proofs, Lean lemmas and open questions.}
 
 \page{Balanced growth and the closed threshold}
@@ -2108,7 +2105,9 @@ areas by a fixed factor even for arbitrarily large $g,v$.
 
 \page{Low effective phosphorylation}
 \label{sec:effective}
-What matters for the previous theorem is how often free EnvZ
+Sections~\ref{sec:effective}--\ref{sec:jointslow} develop the estimates
+for Theorem~\ref{thm:uniformslow}, progressively relaxing restrictions
+on transfer and growth. What matters for the previous theorem is how often free EnvZ
 enters the ATP-bound state and goes on to acquire a phosphate.
 In the absence of dilution, ATP binding occurs at rate $C$ per
 free sensor. Once bound, ATP dissociation competes with
@@ -2417,14 +2416,113 @@ In time units of $1/\epsilon$, feedback to the latter is
 proportional to $J/\epsilon$. A weighted maximum of the two area
 norms then contracts even if dissociation is very slow.
 
-\textbf{Remaining gap.} Under the fixed bounds above, any sequence
+\textbf{Reduction to the last case.} Under the fixed bounds above, any sequence
 of failures as $\epsilon\to0$ must have $m>0$ with
 $m/\epsilon\to0$, $J/\epsilon$ bounded above and away from zero,
 and $U/\epsilon$ bounded above. Thus catalytic release would
 have to stay comparable to effective phosphorylation while growth
-becomes much slower than both.
+becomes much slower than both. Section~\ref{sec:uniformslow}
+excludes this possibility.
 
-These are analytical results with auxiliary algebra checks in Python.
+\page{A single phosphorylation bound for all growth rates}
+\label{sec:uniformslow}
+We can now separate the supply of phosphorylated EnvZ from the
+entire subsequent transfer reaction. An OmpR molecule can bind
+slowly, dissociate repeatedly before acquiring phosphate, or
+remain in the transfer complex for a long time. The following
+threshold on phosphate supply works in all these regimes.
+
+\begin{theorem}[Low effective phosphorylation]\label{thm:uniformslow}
+Fix compact positive ranges for $A,B,N,O$ and two constants
+$\lambda_0,H>0$. There exists $\delta>0$ depending only on these
+choices such that
+\[
+ D+F\ge\lambda_0,\qquad
+ \frac{C}{D+F}\le H,\qquad
+ \epsilon=\frac{CF}{D+F}<\delta
+\]
+imply global convergence for every $b,k,U,J,E,I>0$ and $m\ge0$.
+At positive dilution every nonnegative start converges to the unique
+positive equilibrium. At zero dilution use the conserved totals.
+For $I\le Y$ every start converges to $P_0$. For $I>Y$ every
+start except $P_0$ converges to the positive equilibrium.
+\end{theorem}
+
+In the original reaction order, only $k_1,k_2,k_{10},k_{11}$
+must stay in compact positive ranges. No restriction on the
+relative speeds of growth, catalytic release and effective
+phosphorylation remains. In particular, the optimal abundance
+in Section~\ref{sec:cost} maximizes the eventual free OmpR-P
+concentration at positive growth throughout this regime. The
+theorem gives no numerical cutoff or common relaxation time.
+
+\textbf{Why the last case needs a different limit.}
+On a hypothetical sequence of failures in the remaining regime
+of Section~\ref{sec:jointslow}, scale the sensor total to one
+and measure time by $\epsilon t$. Use bars for rates divided by
+$\epsilon$ and write $s=(1+B/A+C/(D+F))^{-1}$. A basin boundary
+as in Section~\ref{sec:autophos} forces a record among the fifteen
+weighted determinants of two tangent vectors. The fast nucleotide
+and complex deviations from their tracked values contribute
+vanishing determinants. Only the three areas among variations
+of $Z$, $u-\beta h$ and $c$ can retain a record.
+
+If $\bar b(p+r)$ has diverging integral on every fixed past
+interval, the transfer variation relaxes so quickly that the
+other two areas involving $c$ add damping to the first.
+If $\bar b$ tends to zero the limiting area equations reduce
+to stable blocks. The difficult case retains a dynamic transfer
+complex. Here the active pool can shrink with the growth rate.
+After division by $Q=\max Z$, the loss coefficients from dilution
+vanish but the supply terms can survive.
+
+\Needspace{20\baselineskip}
+\textbf{How the correlations recover a constant limit.}
+Put $z_0=Z/Q$, $W=(r+c)/Q$, $c_0=c/Q$ and use the same
+symbols for limiting values. The
+\gc{96_uniform_phosphorylation.md}{limiting argument}
+derives the limiting equations
+\[
+\begin{aligned}
+ z_0'&=\bar Jc_0-sz_0+\mu,\\
+ W'&=(q_0-\lambda W)z_0-\bar Jc_0+\nu,\\
+ c_0'&=\bar b p(W-c_0)-(\bar U+\bar J)c_0,\qquad
+ p=1-Q(z_0+c_0).
+\end{aligned}
+\]
+Here $\mu,\nu$ are the limits of $\bar m/Q,\bar m u/Q$,
+respectively. The coefficient $q_0-\lambda W$ is the limit of
+$\beta (B/A)s k y/\epsilon$, with
+$\lambda=\lim\beta (B/A)s k Q/\epsilon$. The shifted weight
+gives $s-q_0+\lambda(W+z_0)\ge0$.
+
+The proof excludes an unbounded past for $W$ at an area record.
+For bounded complete solutions the two correlations of
+Section~\ref{sec:jointslow} again give opposite signs. If $Q=0$
+the transfer equation itself provides the second sign. The
+resulting square-integrability estimate forces every such solution
+to be constant. This step recovers constant coefficients for the
+limiting variations even when a residual supply is present.
+
+\textbf{Excluding the record.} Put $q=q_0-\lambda W_*\le s$,
+$w=\lambda z_{0*}$, $g=\bar b Q(W_*-c_{0*})$, $v=\bar b p_*$
+and $\Lambda=\bar U+\bar J+g+v$. The characteristic polynomial
+of the remaining three tangent coordinates is
+\[
+ (x+s)(x+w)(x+\Lambda)+\bar Jg(x+w)+\bar Jv(x+s-q).
+\]
+The quadratic and linear coefficients are positive and their
+product exceeds the constant term. The cubic stability criterion
+therefore leaves at most one simple zero eigenvalue, with all
+other roots strictly in the left half-plane. Every pairwise sum
+has strictly negative real part. The area equation then admits
+only the zero solution bounded over the entire past, contradicting
+the required record.
+
+The \gc{computations/verify_uniform_phosphorylation.py}{symbolic check}
+verifies the area equations, characteristic polynomial and correlation
+identities. The compactness and basin boundary arguments are analytical.
+
 The new convergence proofs have not been formalized in Lean. Global
 convergence for unrestricted rates and totals remains open.
 
