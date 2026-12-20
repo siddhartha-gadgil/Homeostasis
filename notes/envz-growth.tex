@@ -2744,17 +2744,17 @@ bound still holds.
 \clearpage
 \page{What sustained motion would require of the fluxes}
 \label{sec:fluxwindow}
-In a closed class, the model admits a steady flow of phosphate
-through all three catalytic steps even when every concentration is
-constant. The fluxes $Ft$, $Jc$ and $Oh$ measure acquisition of
-phosphate by EnvZ, transfer to OmpR and removal from OmpR,
-respectively. Since
+Even at constant concentrations, phosphate can flow through
+the circuit. The fluxes $Ft$, $Jc$ and $Oh$ measure acquisition
+of phosphate by EnvZ, transfer to OmpR and removal from OmpR.
+The exact pool balances are
 \[
- (p+c)'=Ft-Jc,\qquad (y+h)'=Jc-Oh,
+ (p+c)'=Ft-Jc-m(p+c),\qquad (y+h)'=Jc-Oh-m(y+h).
 \]
-their means agree on any periodic orbit. The same equality holds
-under an invariant probability measure. To test for sustained motion
-we therefore need information about how the fluxes change in time.
+In the closed system the three mean fluxes agree on every
+periodic orbit. During growth the differences replace the
+phosphorylated material lost through dilution. Thus a difference
+between mean rates need not indicate changing concentrations.
 
 \textbf{What mean rates can miss.} At any closed positive
 equilibrium, allowing the two association fluxes to be prescribed
@@ -2766,11 +2766,12 @@ paths illustrate a limitation of the averaging test and give no
 counterexample for the autonomous circuit.
 
 \begin{theorem}[Variation within a catalytic time window]
-At zero dilution fix compact positive ranges for
-$B/A,C/D,J/F,O/F$ and positive lower bounds for $A/F,D/F$.
-There exists a common $\delta_0>0$ with the following property.
-On any nonempty compact interior invariant set $\mathcal K$ in
-a class with $I>Y$, define
+Fix compact positive ranges for $B/A,C/D,J/F,O/F$ and positive
+lower bounds for $A/F,D/F$. There is a common $\delta_0>0$ for
+all $m\ge0$. Take the prescribed totals at positive growth and
+a conserved class with $I>Y$ at zero growth. On any nonempty
+compact interior invariant set $\mathcal K$ in this class define,
+relative to its positive equilibrium,
 \[
  q=J(c-c_*),\qquad d=O(h-h_*),\qquad
  M=\max_{\mathcal K}\max\{|q|,|d|\}.
@@ -2786,7 +2787,9 @@ Both totals and all four constants $b,k,U,N$ are unrestricted.
 Thus even arbitrarily fast nucleotide exchange at fixed ratios
 cannot make both fluxes drift uniformly slowly relative to their
 largest departure from equilibrium. If a trajectory fails to
-converge, apply the theorem to its omega limit set. By continuity
+converge, apply the theorem to its omega limit set. At positive growth
+this set has the prescribed totals even if the initial mixture does
+not. By continuity
 of the flow, windows with excursion at least $\delta_0M/2$ occur
 arbitrarily late along that trajectory. Long quiet intervals
 are possible under this estimate. It gives no upper bound on
@@ -2794,7 +2797,7 @@ an oscillation period or absolute lower bound on the signal
 detectable by an assay.
 
 \textbf{Why a peak matters.} The
-\gc{102_flux_motion.md}{proof} assumes vanishing relative
+\gc{102_flux_motion.md}{closed proof} assumes vanishing relative
 variation on every such window along a sequence of sets.
 After normalization by $M$, the nucleotide states track the
 transfer flux, and the bounded phosphorylated pool deviation
@@ -2805,6 +2808,19 @@ $b(pr-p_*r_*)=(U+J)(c-c_*)>0$. At a negative excursion
 of maximal size both signs reverse. This contradiction
 uses the instantaneous reaction law precisely where a mean
 flux constraint loses the information.
+
+\textbf{How the comparison changes with growth.}
+Write $V=\Delta(y+h)/M$. Then
+$V'=(q-d)/M-mV$. If growth stays bounded away from zero in
+units of $F$, this stable filter makes $mV$ track $(q-d)/M$
+under the same slow-variation hypothesis. The two binding laws
+then exclude a nonzero limiting peak. As $m/F\to0$ the bound
+on $mV$ alone loses control of $V$. The
+\gc{103_growth_motion.md}{uniform proof} compares points of the
+same invariant set. At extrema of $V$ both normalized flux
+deviations must tend to zero. Comparing a nonzero peak to one
+of these extrema then contradicts the ordering imposed by the
+two instantaneous association reactions.
 
 The new convergence proofs have not been formalized in Lean. Global
 convergence for unrestricted rates and totals remains open.
