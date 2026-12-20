@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 62a15310032eb73c567c486a9415a31ce728e094/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 958abbc0d9c993f5789670b3db4fe1c1d315f0cd/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -124,8 +124,9 @@ the bounds on the other rates in Section~\ref{sec:turnover},
 at positive dilution it suffices that both $\epsilon$ and
 $\epsilon/(k_7+k_8)$ be sufficiently small. The second condition
 compares phosphate production with transfer complex turnover.
-The relative condition can be dropped at zero dilution or when
-$m\ge\eta\epsilon$ for any fixed $\eta>0$
+The relative condition can be dropped at zero dilution, for
+$m\ge\eta\epsilon$ with any fixed $\eta>0$, or for sufficiently
+small $k_8/\epsilon$
 (Sections~\ref{sec:closedtransfer} and~\ref{sec:jointslow}).
 \end{itemize}
 Even outside these regions, convergence of any one species forces
@@ -2304,9 +2305,8 @@ guarantee global convergence for every $b,k,U,J,E,I>0$.
 For the example in Section~\ref{sec:closedtransfer}, growth at
 $m=1/n$ therefore gives convergence for sufficiently large $n$
 even though $\epsilon/(U+J)=n/2$. The threshold $\delta$ can
-depend on $\eta$. These results leave a gap when $m>0$,
-$m/\epsilon\to0$ and the relative smallness condition of
-Section~\ref{sec:turnover} fails. Setting $m=0$ exactly restores
+depend on $\eta$, so this theorem alone gives no common threshold
+as $m/\epsilon\to0$. Setting $m=0$ exactly restores
 the closed set point identity used in Section~\ref{sec:closedtransfer}.
 
 \textbf{A limit retaining the transfer complex.}
@@ -2382,6 +2382,47 @@ deviation of $u$ to vanish. These separate estimates make the
 conclusion uniform in the association rates. The
 \gc{computations/verify_two_correlations.py}{symbolic checks}
 verify the identities used in the proof.
+
+\subsection*{When release of OmpR-P is the slow step}
+Dissociation returns unphosphorylated OmpR to the free pool.
+Catalytic release instead produces OmpR-P. If the latter is
+sufficiently slow compared with the supply of phosphorylated
+EnvZ, convergence follows even when the total turnover of the
+complex is too slow for Section~\ref{sec:turnover} to apply.
+
+\begin{theorem}[Slow catalytic release at every growth rate]
+Keep the bounds on $A,B,N,O,D+F,C/(D+F)$ from
+Section~\ref{sec:closedtransfer}. There are $\delta_1,\delta_2>0$
+such that
+\[
+   \epsilon=\frac{CF}{D+F}<\delta_1,\qquad J/\epsilon<\delta_2
+\]
+guarantee global convergence for all $b,k,U,E,I>0$ and $m\ge0$.
+\end{theorem}
+
+For example, $C=2/n$, $D=F=1$ and $U=J=1/n^2$ now give
+convergence at every growth rate for sufficiently large $n$.
+This includes $m=1/n^3$, where dilution is even slower than
+either chemical exit from the complex.
+
+The \gc{95_slow_release.md}{proof} uses the maximum $Q$ of the
+active sensor pool $Z$ on a hypothetical invariant set and at
+equilibrium. If $kQ/\epsilon$ diverges, deviations in the
+phosphorylated regulator pool become negligible on the scale of
+the largest pool deviation. This restores the last-reset estimate
+of Section~\ref{sec:closedtransfer}. For bounded $kQ/\epsilon$,
+the argument separates tangent areas involving the transfer
+complex from those involving only the other coordinates.
+In time units of $1/\epsilon$, feedback to the latter is
+proportional to $J/\epsilon$. A weighted maximum of the two area
+norms then contracts even if dissociation is very slow.
+
+\textbf{Remaining gap.} Under the fixed bounds above, any sequence
+of failures as $\epsilon\to0$ must have $m>0$ with
+$m/\epsilon\to0$, $J/\epsilon$ bounded above and away from zero,
+and $U/\epsilon$ bounded above. Thus catalytic release would
+have to stay comparable to effective phosphorylation while growth
+becomes much slower than both.
 
 These are analytical results with auxiliary algebra checks in Python.
 The new convergence proofs have not been formalized in Lean. Global
