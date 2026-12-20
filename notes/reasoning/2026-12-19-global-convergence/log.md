@@ -691,3 +691,11 @@ in the limiting area dynamics. At diverging scaled output binding,
 one-sided comparison with a truncated binding rate recovers the
 pool estimate of 98. The argument is analytical. The remaining
 rate restriction enters when checking the upper face for q₂.
+
+## 100. Weighting by the shifted integrator
+
+The expansion on the second hexagon face requires a growing
+integrator. Its logarithmic weight controls every face, including
+the determinant comparison, up to arbitrarily small exponential
+growth. A strict finite-rate bound in the last-event calculation
+absorbs this loss. The proof is analytical.

@@ -399,3 +399,7 @@ dissociation and both association rates and totals are unrestricted.
 the condition that O does not exceed the limiting effective
 phosphorylation rate. An adjugate estimate excludes the area
 record on a basin boundary. Association rates and totals are free.
+
+[Weighted area at fast exchange](100_weighted_exchange.md)
+removes the comparison of catalytic rates from 99. This gives
+the full parameter scope of 98 at every dilution rate.
