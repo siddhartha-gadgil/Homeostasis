@@ -978,3 +978,12 @@ from the constrained integrator. Requiring nonexpansion also at
 lower output forces a sign throughout that face. A pair of transfer
 resets converts it to a positive response condition, which fails
 for sufficiently small dissociation with other rates fixed.
+
+### 132. A fixed transfer coefficient
+
+The obstruction of 131 uses a period with both transfer coefficients
+turned off. Keeping the equilibrium coefficient of the regulator
+deviation supplies the missing decay on the lower lifts and the
+pure c direction. The negative z contribution pays for the upper
+lift. Both sensor excess and a closed class near threshold supply
+examples with fixed phosphate supply.

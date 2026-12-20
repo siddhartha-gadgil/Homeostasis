@@ -549,3 +549,7 @@ first-order rate inequalities cover all totals and growth rates.
 [A necessary dissociation floor](131_switch_floor.md) limits
 common norms tested at two output coefficients. The switching
 schedule is external to the chemistry.
+
+[Retaining the chemical coefficient](132_chemical_coefficient.md)
+allows arbitrarily slow dissociation with all other rates and
+totals fixed. It includes two tests using totals directly.
