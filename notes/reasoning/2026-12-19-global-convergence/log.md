@@ -1127,3 +1127,7 @@ Closing a nearly recurrent segment in the maximum and sum norms forces both a bo
 ### 157. Uniformity in all intermediate rates
 
 Use a moving transfer graph to bound discounted delivery, then clip the removal complex deviation and compare with a four-state Markov chain.
+
+### 158. Effective phosphate supply
+
+A signed maximum in the output reaction and two nucleotide filters eliminate both catalytic release rates from the growth bound.
