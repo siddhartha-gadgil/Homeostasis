@@ -15,7 +15,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo e4f516241740911c6055636b1297a99ac52eb1f3/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo dcfa7ddc5c274447d598ffa9bee9592a7541a156/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -55,9 +55,10 @@ by $\OO(m)$. At total $Y$ the deficit is of order $\sqrt m$. The coefficient
 depends on sensor abundance and on which reaction causes the loss.
 In particular, observing a square root alone cannot identify dilution.
 
-\textbf{Long-time response.} At unit rates and unit EnvZ total, every positive
-dilution rate and OmpR total give convergence from every nonnegative start.
-At general rates, if free OmpR-P settles, every species settles (Sections 13--14).
+\textbf{Long-time response.} For rates near equality, every positive pair of
+protein totals and every positive dilution rate give convergence from
+every nonnegative start. At arbitrary rates, convergence of any one
+species forces convergence of all eight (Sections 9 and 16--18).
 
 \textbf{Interpretation.} The optimum concerns free output at fixed regulator
 supply. Fitness, protein production costs and the mapping from OmpR-P to
@@ -73,7 +74,7 @@ kinetic constants remain approximately fixed.
 
 \smallskip
 {\small\color{ink}\textbf{Evidence.} Teal theorem names link to the Lean source
-for the equilibrium results. Sections 7--15 distinguish the separate
+for the equilibrium results. Sections 7--18 distinguish the separate
 computer-assisted stability proofs, Lean lemmas and open questions.}
 
 \page{Balanced growth and the closed threshold}
@@ -486,58 +487,58 @@ the other free species are prescribed. The two factors bound the
 couplings of the pool errors in the sum norm, so a positive weighted
 sum contracts.
 
-\page{All regulator totals at unit rates}
-\textbf{Theorem.} Let $k_1=\cdots=k_{11}=E=1$. For every $I>0$ and
-$m>0$, every nonnegative initial state tends to the unique positive
-equilibrium. At $m=0$ take the prescribed totals. For $I\le1$ the limit
-is $P_0$. For $I>1$ the limit is the positive equilibrium except at
-the stationary start $P_0$.
+\page{All protein totals near equal rates}
+\textbf{Theorem.} There is an open neighbourhood of $(1,\ldots,1)$ in
+the eleven kinetic rates such that for \emph{every} $E,I>0$ and $m>0$
+every nonnegative start converges to the positive equilibrium. At $m=0$
+use the conserved totals and the closed set point $Y$ for the chosen
+rates. The limit is $P_0$ for $I\le Y$ and the positive equilibrium
+for $I>Y$, except for the stationary start $P_0$ above threshold.
 
-Thus one may vary regulator abundance through the threshold and out
-to arbitrarily large excess without changing the conclusion. In this
-normalization the crossover curve describes the eventual free output
-even for large perturbations of the initial concentrations.
+The same neighbourhood works at arbitrarily high or low abundance.
+By rescaling time and concentration one can centre the result at any
+common first-order rate and any common association rate. Thus the
+optimal sensor abundance in Section 3 maximizes the eventual free output
+even when the initial concentrations are far from equilibrium.
+The proof gives no numerical tolerance for rate variation.
 
-\textbf{Proof outline.} On a complete trajectory in the limit set,
-eliminate $p,y$ by the totals. The error vector $v$ in $(a,z,t,c,h,r)$
-satisfies $\dot v=(J-m\,\mathrm{Id})v$. The identities
+\textbf{Unit rates.} The dilution bound in Section 16 handles $m\ge1$.
+For $0\le m\le1$ work on an interior omega set as in Section 8.
+Write $H=p_*, M=a_*, G=r_*, g=M/H$. In the error coordinates
+$(a,z,t,c,h,r)$ eliminate $p,y$ by the totals. The two identities
 \[
- pr-p_*r_*=p_*\Delta r+r\Delta p,\qquad
- ay-a_*y_*=y\Delta a+a_*\Delta y
+ pr-p_*r_*=H\Delta r+r\Delta p=G\Delta p+p\Delta r,\qquad
+ ay-a_*y_*=y\Delta a+M\Delta y
 \]
-make $J$ affine in $(p_*,a_*,r,y)$. For each parameter region we seek
-a single positive definite $Q$ for which
-$2mQ-QJ-J^\top Q$ is strictly positive definite. The resulting
-exponential decay, applied from arbitrarily far in the past to the
-bounded error, forces $v=0$.
+give two matrices $J$ for the same error equation $\dot v=Jv$.
+We seek $Q\succ0$ depending only on parameters with
+$-QJ-J^\top Q\succ0$. At a maximum of $v^\top Qv$ on the set this
+forces $v=0$.
 
-For $I\le1$ and $0<m\le1$, the balances give
-$2a_*\le1-p_*\le6a_*$ and $y+r\le1$.
-The \gc{computations/verify_unit.py}{first certificate} checks all nine
-vertex pairs of these triangles, with dilution giving strictness.
-For $I>1$ put $\delta=I-1$, $V=W-\delta$ and $L=3a/2+z+t/2+h$.
-Then
+If $H\ge1$ or $g\le4$, the steady balances give $I\le1+M+g$.
+Use the first expansion on the triangle $r,y\ge0$, $r+y\le1+M+g$.
+After dropping dilution the loss is affine in $(r,y)$. At the vertex
+$(0,1+M+g)$ it can have a kernel spanned by
+$(H,H,H/2,H/2,H/2,1)^\top$. Strictness at the other vertices suffices
+since $r>0$. For $H\le1$, $g\ge4$ use the second expansion and
 \[
- y=1+L-V,\qquad \dot V=(a/2)(L-V)+m(2-V).
+ G\ge g-3/2,\qquad E\le(15/4+2m)M,\qquad y\le1+3(E-p)/2 .
 \]
-At a minimum $V>0$, hence $y\le5/2$ and $r\ge I-3$. A second
-bound matters close to threshold. For $1<I\le4$ and $m\le1$,
-integration backward from a minimum of $I-y$ gives
-$y\le1+19\delta/20$. On the equilibrium side,
-\[
- 2a_*\le1-p_*\le6a_*,\qquad a_*\ge \delta p_* /(1+p_*).
-\]
-The \gc{08_unit_all.md}{proof and interpolation bounds} enclose these
-two sets by polygons depending on $\delta$. Convex interpolation of
-their vertices reduces the continuum of totals to finitely many checks.
+The last inequality follows by minimizing $W-I+1$ as in Section 17.
+The \gc{42_unit_totals.md}{full proof} constructs polygons for $(p,y)$
+and interpolates forms in $1/M$ for $M\ge1/2$.
+The \gc{computations/verify_unit_totals.py}{rational checker} verifies
+163 semidefinite and 117 strict tests on
+\gc{computations/unit_totals.json}{integer data}.
 
-The \gc{computations/verify_unit_all.py}{extended certificate} checks
-36 rational forms and 1,104 vertex cases, including the regions
-$I\ge4$ and $m\ge1$. In the unbounded regions increasing $r$ adds
-a positive semidefinite rank-one term to the tested matrix. At the
-threshold endpoint a singular vertex is allowed since each $\delta>0$
-gives positive weight to a strict endpoint. Section 8 handles the
-closed threshold itself.
+\textbf{Perturbations.} The kernel at the artificial vertex prevents
+a direct strictness argument. Require $Q$ to send the right null vector
+of the vertex matrix to a multiple of its left null vector.
+The \gc{computations/verify_unit_open.py}{rank checks} attain structural
+upper bounds 106 and 72, so solving for pivot coefficients continues
+the forms locally. The \gc{43_open_rates.md}{continuation proof} controls
+the unbounded parameter regions by absorbing a mixed term with its two
+neighbouring powers. This step gives uniformity over both totals.
 
 \page{Convergence beyond unit rates}
 The following sufficient conditions apply to the full eight-species
@@ -909,6 +910,164 @@ $(q,d,i,n)=(1,0.001,1000,0.1)$ the
 \]
 Both signs persist on an interval, excluding every nonzero rational
 filter in this family. The autonomous convergence question remains open.
+\page{A dilution bound independent of abundance}
+\textbf{Theorem.} For arbitrary kinetic rates and arbitrary protein totals,
+every nonnegative start converges to the positive equilibrium when
+\[
+                  m\ge\max\{k_2,k_3,k_{11},k_{11}+k_3-k_2\}.
+\]
+Only the two rates of nucleotide binding to free EnvZ and the catalytic
+release rate from $h$ enter this bound. Neither bimolecular association
+constant needs to be small. This is a sufficient condition. It gives
+no estimate of the dilution at which living cells operate.
+
+\textbf{Proof.} Use deviations on a compact omega set. Introduce seven
+coordinates defined up to a common translation by
+\[
+\begin{aligned}
+ \Delta a&=u_7-u_5,&\Delta z&=u_4-u_1-u_7+u_6,&
+ \Delta t&=u_1-u_2,&\Delta p&=u_2-u_3,\\
+ \Delta r&=u_6-u_3,&\Delta c&=u_3-u_4,&
+ \Delta y&=u_4-u_5,&\Delta h&=u_5-u_6 .
+\end{aligned}
+\]
+The totals ensure consistency. Write $\dot u=H-mu$ modulo translations.
+Rows 2 through 6 of $H$ are sums of terms $b_{ij}(u_j-u_i)$ with
+$b_{ij}\ge0$ by expanding the two binding fluxes with coefficients
+$(r_*,p)$ and $(y_*,a)$. The two exceptional rows are
+\[
+\begin{aligned}
+ H_1&=k_3(u_4-u_1)+k_4(u_2-u_1)-k_3(u_7-u_6),\\
+ H_7&=k_2(u_4-u_1)+(k_{11}+k_1)(u_5-u_7)
+                  +(k_{11}-k_2)(u_7-u_6).
+\end{aligned}
+\]
+At a positive maximum of the diameter normalize the range to $[0,1]$.
+Every top and bottom pair satisfies $H_i-H_j=m$, by stationarity of
+each maximizing difference. Regular rows have the opposite weak signs.
+With just one exceptional row, put it on top by reversing differences
+if needed. Its upper bound is $k_3$ or $\max(k_2,k_{11})$. Equality
+requires $u_4=1$, giving a regular top as well, a contradiction.
+
+For $u_7=1,u_1=0$ the difference is bounded by
+$(k_2-k_3)_++(k_{11}-k_2+k_3)_+$, at most the stated threshold.
+Equality forces $u_5=1$, hence $H_7=H_5\le0$. Now $H_1\le-m$
+forces $u_4=0$, contradicting $H_1=H_4\ge0$.
+Thus the diameter vanishes.
+
+\proofs{\gc{lean/Diameter.lean\#L14}{firstRowStrict},
+\gc{lean/Diameter.lean\#L25}{seventhRowStrict},
+\gc{lean/Diameter.lean\#L38}{pairedRowsStrict} check the scalar inequalities.}
+The \gc{40_diameter.md}{full argument} permits a variable weight.
+An \gc{41_exchange_diameter.md}{alternative choice of coordinates}
+keeps the bound finite as $k_2,k_3$ grow at fixed ratio. For example,
+if $k_2=k_3$ and $k_1=k_4=k_5=k_{11}=1$, then $m\ge5/2$ suffices.
+
+\page{When both protein pools are large}
+\textbf{Theorem.} On any compact set of positive kinetic rates there
+exist $T,K$ such that global convergence holds whenever
+\[
+                \min(E,I)\ge T,\qquad \max(E/I,I/E)\ge K .
+\]
+This includes every $m\ge0$ with the boundary convention of Section 8.
+Both totals may grow without bound together. The result leaves open
+the case where they remain comparable at arbitrary rates.
+
+\textbf{Why a rapid binding approximation works.}
+Suppose convergence fails along a sequence with both totals tending
+to infinity. Section 16 bounds $m$. Take compact interior omega sets
+disjoint from equilibrium and let $M$ be the largest absolute deviation
+of any species on each set. With $W$ from Section 8 put
+\[
+ L=(1+\alpha)a+z+\theta t+(\alpha+\beta)h,\quad
+ V=W-I+Y=Y+L-y,\quad
+ \dot V=k_9\beta a(L-V)+m(E+Y-V).
+\]
+At its minimum $V>0$, so $W\ge I-Y$ and $y\le Y+C(E-p)$
+for a uniform constant $C$.
+
+The steady balances imply $c_*,h_*\to\infty$, so both equilibrium
+products $p_*r_*,a_*y_*$ diverge. For either pair $(u,v)=(p,r),(a,y)$
+write $D=u-v$, $\dot u=G-mu-\kappa uv$ with association constant
+$\kappa$. Binding cancels from $\dot D$, giving
+$|\dot D|+|G-G_*|=\OO(M)$. Set
+\[
+ \phi(D)=\tfrac12(D+\sqrt{D^2+4u_*v_*}),\qquad e=u-\phi(D).
+\]
+Since $0\le\phi'\le1$,
+$\dot e=-\kappa(v+\phi)e+\OO(M)$ and
+$v+\phi\ge\max(\phi,\phi-D)\ge\sqrt{u_*v_*}$.
+Integration from the past yields $e=o(M)$. Scaling by the deviation
+keeps even small excursions visible. In the limit the two free reactants
+are oppositely monotone functions of their difference.
+
+\textbf{Excluding the extreme ratios.}
+The \gc{44_fast_limits.md}{frequency argument} combines these monotone
+relations with the linear balances. Its
+\gc{computations/verify_large_limits.py}{three polynomial checks}
+exclude nonconstant limiting motion when any one of the normalized
+deviations of $y,p,r$ vanishes identically, once nonzero constant
+limits of translates have been excluded.
+For $I/E\to\infty$, free $r$ is at least $I-\OO(E)$ and the damping
+$k_6r+m$ forces $\Delta p=o(M)$. For $E/I\to\infty$, if $mE/I$
+diverges, free $a$ grows faster than $I$, forcing $\Delta y=o(M)$.
+Otherwise on a subsequence $p=E-\OO(I)$, forcing $\Delta r=o(M)$.
+The \gc{45_two_pools.md}{complete proof} rules out residual constant
+offsets, using $W\ge I-Y$ in the last case. Each alternative contradicts
+the choice of a trajectory attaining $M$.
+
+\page{What a failure of convergence would require}
+\textbf{One species suffices.} At all positive rates and totals and
+every $m\ge0$, if \emph{any one} of the eight concentrations has a
+limit, the entire trajectory converges. In particular a nonstationary
+periodic solution would oscillate in every species. This strengthens
+the output test in Sections 13--14. A finite experimental trace that
+looks flat does not establish existence of a limit.
+
+For example, suppose $r$ settles. It is constant on the omega set.
+In the interior the $c$ equation now expresses $p$ as a linear
+combination of $c$ and its derivative. The linear balances recover the
+other deviations from $c$, and the remaining $z$ equation gives a
+nonzero constant-coefficient differential equation. A bounded solution
+on the whole line has only finitely many frequencies. At the highest
+positive frequency the balances force nonzero amplitudes in both
+$a$ and $y$. Their product produces twice that frequency in the $h$
+equation, which is impossible. The
+\gc{34_any_species.md}{eight cases} include separate arguments for the
+two complexes and the nucleotide states.
+
+\proofs{\gc{lean/Observability.lean\#L20}{sectorPreserved},
+\gc{lean/Observability.lean\#L27}{transferImaginary} and
+\gc{lean/Observability.lean\#L40}{primitiveSign} verify auxiliary identities
+and inequalities. The dynamical arguments are analytical.}
+
+\textbf{Amplitude and stability.} On compact positive ranges of rates
+and totals and a compact range of nonnegative dilutions, there is an
+$\epsilon>0$ such that every invariant probability assigning zero mass
+to equilibria satisfies $\min_j\operatorname{Var}(x_j)\ge\epsilon$.
+The \gc{35_gap.md}{compactness proof} uses local attraction to exclude
+concentration at equilibrium. A failure also requires an invariant
+measure with \gc{36_transverse.md}{nonnegative mean transverse growth}
+on a basin boundary. These tests constrain possible recurrent behaviour
+even if the original trajectory approaches an attracting cycle.
+
+\textbf{Two more positive regimes.} In the flux units of Section 11
+keep $a_*,t_*,p_*,r_*,c_*,y_*,h_*,q,d,i,n$ in compact positive ranges.
+For sufficiently large free sensor $z_*$ either of
+\[
+ \gc{38_free_sensor.md}{Ih_*\le8a_*(y_*+h_*)},\qquad
+ \gc{39_comparison.md}{k_1 k_{10}\ge k_{11}(k_{10}+k_9 y_*)}
+\]
+suffices for convergence. Here the rates leaving free sensor change
+with its abundance.
+
+\textbf{Limits of two proof methods.} Even with stable frozen matrices,
+\gc{33_switching.md}{externally switching one binding coefficient}
+can produce growth. Also, for some rates,
+\gc{37_ellipse.md}{no sum of differentiable single-species penalties}
+with separate minima at equilibrium gives a local Lyapunov function
+with an isolated minimum. Neither example exhibits autonomous
+nonconvergence. Global convergence for unrestricted rates remains open.
 \clearpage
 \begin{thebibliography}{9}
 \bibitem{BG} E. Batchelor and M. Goulian.
