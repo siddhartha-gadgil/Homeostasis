@@ -577,3 +577,14 @@ contribution at the record itself, even if the transfer
 coefficients spike at the endpoint. This removes the bE bound
 in 87. The proof is analytical. Unbounded kE would require a
 replacement for the estimate that ky vanishes uniformly.
+
+## 89. Local scaling by active sensor
+
+Normalize each past interval by the active sensor amount at its
+endpoint. The transfer complex has bounded integrated input on
+that scale. Rigidity of the limiting past forces nucleotide
+equilibration unless the output binding coefficients are already
+small. A direct contraction of pair determinants when row 5 is
+fast completes the argument without bounds on either association
+rate, either total or dilution. The proof is analytical. The
+unrestricted global question remains open for intermediate F.

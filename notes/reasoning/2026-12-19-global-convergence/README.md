@@ -343,3 +343,7 @@ with SymPy and assertions enabled.
 [The record argument](88_transfer_records.md) removes the bE
 restriction for slow autophosphorylation. It uses the area of
 pairs of cumulative flux variations and allows unbounded bR and bE.
+
+[Local scaling by active sensor](89_active_scale.md) removes
+both association bounds. For sufficiently slow autophosphorylation
+only the other eight first-order rates need compact positive ranges.
