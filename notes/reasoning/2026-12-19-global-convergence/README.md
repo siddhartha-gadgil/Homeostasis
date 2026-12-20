@@ -347,3 +347,9 @@ pairs of cumulative flux variations and allows unbounded bR and bE.
 [Local scaling by active sensor](89_active_scale.md) removes
 both association bounds. For sufficiently slow autophosphorylation
 only the other eight first-order rates need compact positive ranges.
+
+[Effective phosphorylation](90_effective_phosphorylation.md)
+allows all ATP rates to vary, including diverging rates, when
+CF/(D+F) is sufficiently small, D+F is bounded below and C/(D+F)
+is bounded above. Both association rates, totals and dilution
+are unrestricted.

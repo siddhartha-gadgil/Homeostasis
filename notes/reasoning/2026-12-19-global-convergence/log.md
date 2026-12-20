@@ -588,3 +588,11 @@ small. A direct contraction of pair determinants when row 5 is
 fast completes the argument without bounds on either association
 rate, either total or dilution. The proof is analytical. The
 unrestricted global question remains open for intermediate F.
+
+## 90. Effective phosphorylation
+
+Rescaling the ATP-bound tangent row keeps the forcing in the
+core equations proportional to CF/(D+F). The exact active pool
+bound and a uniform estimate for the two nucleotide rows permit
+unbounded D+F. This yields a convergence test even along sequences
+where every elementary ATP rate grows. The proof is analytical.
