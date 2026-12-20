@@ -859,3 +859,13 @@ An explicit reset and hold period gives a growing area when
 J(I+J+O)>2(I+J)^2 under external switching. The physical free
 reactant balances give quantitative bounds on retention after a
 pulse, excluding the proposed schedule in the model itself.
+
+### 119–120. One threshold across all transfer rates in the closed case
+
+A cooperative two-flux bound on absolute concentrations and deviations
+controls rapid transfer. A free-reactant product comparison and a
+three-row area argument exhaust its large and bounded effective
+derivatives. At slow transfer the two stable modes of the corrected
+system give different bounds on the transfer input. All 17 rational
+sign checks passed. This gives a common nucleotide-exchange threshold
+for all J when the removal probability is at most one fifth.

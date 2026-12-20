@@ -492,3 +492,10 @@ with SciPy and assertions enabled, keeping the JSON certificate alongside it.
 [Stored transfer perturbations](118_storage.md) exhibit an obstruction
 to arbitrary switching in part of the remaining region and a time
 constraint imposed by the actual binding reaction.
+
+[Closed rapid transfer](119_rapid_closed.md) removes an upper bound
+on catalytic transfer at rapid nucleotide exchange. The
+[two relaxation rates](120_modal.md) give a common threshold down
+to arbitrarily slow transfer for removal probability at most one
+fifth. Run [the checker](computations/verify_modal.py) with SymPy
+and assertions enabled.
