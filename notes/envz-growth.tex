@@ -15,7 +15,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo a069fdadb58b361148ac8810b7a92224f8142eda/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo bdb2db0ee45e210d6ee34021b550d495b25cf050/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -79,7 +79,7 @@ kinetic constants remain approximately fixed.
 
 \smallskip
 {\small\color{ink}\textbf{Evidence.} Teal theorem names link to the Lean source
-for the equilibrium results. Sections 7--\ref{sec:turnover} distinguish the separate
+for the equilibrium results. Sections 7--\ref{sec:closedtransfer} distinguish the separate
 computer-assisted stability proofs, Lean lemmas and open questions.}
 
 \page{Balanced growth and the closed threshold}
@@ -1854,6 +1854,61 @@ $1/(U+J)$. On this scale the rates $N,O$ can diverge together.
 The fraction $O/(N+O)$ stays bounded below, giving a lower bound
 on expected occupation time in one state of the output pair.
 This preserves the mixing estimate.
+
+\page{Unrestricted transfer in the closed system}
+\label{sec:closedtransfer}
+At zero growth the comparison between phosphorylation and
+turnover can be dropped entirely. Keep $A,B,N,O$ in compact
+positive ranges, $D+F\ge\lambda_0>0$ and $C/(D+F)\le H$ for
+fixed $H>0$. There is a $\delta>0$ such that
+\[
+  m=0,\qquad \epsilon=\frac{CF}{D+F}<\delta
+\]
+give convergence for all positive $b,U,J,k,E,I$.
+
+In particular, fix the totals and put $Y=A\epsilon/(Bk\beta)$.
+At and below $I=Y$ all trajectories converge to $p=E$, $y=I$
+with the remaining species absent. Above the threshold all starts
+except that stationary point approach the positive equilibrium
+with free output $Y$. Thus even a transfer complex with very long
+residence cannot sustain oscillations in this regime. The theorem
+gives no uniform bound on the time needed to approach the limit.
+
+For example, in fixed time units take $D=F=1$, $C=2/n$ and
+$U=J=1/n^2$. Then $\epsilon=1/n$ and the ratio
+$\epsilon/(U+J)=n/2$ diverges. For sufficiently large $n$ the
+closed theorem applies even though the relative smallness condition
+of Section~\ref{sec:turnover} fails.
+
+\textbf{A bound on the active sensor pool.} The
+\gc{93_closed_resets.md}{proof} considers a hypothetical sequence
+of failures with $\epsilon\to0$. By Section~\ref{sec:turnover}
+we need only consider $U+J=\OO(\epsilon)$. Write $\Delta$ for
+deviations from the positive equilibrium and set
+\[
+ X=\Delta(a+h+z+t),\quad G=X-\Delta(y+h),\quad D_1=X+\Delta c .
+\]
+On a compact invariant set avoiding equilibrium, take
+$M=\max(\|X\|_\infty,\|\Delta(y+h)\|_\infty)>0$.
+The closed set point identity and a bound $\|\Delta h\|_\infty=o(M)$
+give $\|G\|_\infty\le\|X\|_\infty+o(M)$, so $M\le2\|X\|_\infty+o(M)$.
+
+\textbf{Conditioning on the last reset.} Put
+$s=\epsilon/(1+B/A+\theta_0)$. Tracking the nucleotide response
+gives, with $\|e\|_\infty=o(sM)$,
+\[
+ \begin{aligned}
+ X'&=J(D_1-X)-sX+e,\\
+ D_1'&=U(X-D_1)-sX+e-brD_1+bp_*(G-D_1).
+ \end{aligned}
+\]
+Along a fixed trajectory the last two terms are obtained in expectation
+by resetting $D_1$ to zero or $G$ at rates $br$ and $bp_*$, respectively.
+The random resets are a device for solving a deterministic equation.
+Between resets $D_1-X$ decays at rate $U+J$. Conditioning on the
+age $d>0$ of the last reset and its type bounds the absolute conditional
+mean of $X$ by $(1-c_0\min(sd,1))\|X\|_\infty$ for some $c_0>0$.
+Averaging contradicts attainment of the maximum of $|X|$.
 
 These are analytical results with auxiliary algebra checks in Python.
 The new convergence proofs have not been formalized in Lean. Global
