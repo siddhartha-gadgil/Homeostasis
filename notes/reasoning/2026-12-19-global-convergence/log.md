@@ -1139,3 +1139,7 @@ A symmetric resolvent gives two positive convolution operators and a growth boun
 ### 160. Nonlinear output correlation
 
 An exact logarithmic identity gives the opposite sign to the transfer estimate under an occupancy test at every growth rate.
+
+### 161. Two kinetic correlations
+
+Pair each complex balance with its own deviation and eliminate all free sensor motions by one killed-chain resolvent.

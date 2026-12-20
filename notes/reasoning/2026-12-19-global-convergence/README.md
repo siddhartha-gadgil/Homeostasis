@@ -647,3 +647,5 @@ without certified integration error bounds.
 [Three-mode filter](159_three_modes.md) removes ADP release from the phosphate supply test under an exchange comparison.
 
 [Output covariance](160_output_covariance.md) extends the large-free-sensor theorem using the relative occupancy of ADP-bound sensor.
+
+[Two-reaction test](161_flux_form.md) gives a two-dimensional quadratic test at any growth rate and an occupancy formula in a closed class.
