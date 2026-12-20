@@ -1111,3 +1111,7 @@ A complex pair in positions two and three excludes a proper invariant cone for t
 ### 153. Periodic response dichotomy
 
 Global convergence gives entrainment uniformly in the forcing period. Failure implies two responses to arbitrarily weak sparse changes of the two binding rates.
+
+### 154. Periodic threshold
+
+Order complete trajectories by the positive neutral coordinate and compare logarithmic growth via a stable shape estimate.

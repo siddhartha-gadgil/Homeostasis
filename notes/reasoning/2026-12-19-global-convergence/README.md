@@ -625,3 +625,5 @@ with Python 3.10 or later and assertions enabled.
 [Uniform global convergence](151_output_cover.md) completes the seven-rate neighbourhood using the [polytope checker](computations/verify_output_rows.py) with python-flint and assertions enabled.
 
 [Periodic response dichotomy](153_periodic.md) closes recurrent orbits by varying only the two association rates.
+
+[Periodic threshold theorem](154_periodic_threshold.md) covers small periodic binding changes near the closed threshold for arbitrary rates.
