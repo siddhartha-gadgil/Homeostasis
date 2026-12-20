@@ -559,3 +559,6 @@ and gives a joint test independent of the regulator total.
 
 [Total phosphorylation](134_total_phosphorylation.md) gives a growth-dependent
 reserve of free regulator and an exact inverse test for the measured pool.
+
+[Nucleotide-dependent costs](135_nucleotide_weights.md) give slow and rapid
+capture tests with arbitrarily efficient transfer.

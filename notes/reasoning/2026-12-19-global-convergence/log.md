@@ -1000,3 +1000,9 @@ for sufficiently large bE.
 Keeping the measured phosphorylated pool fixed makes sensor cost
 strictly increasing in bound output. Limited flux also bounds the
 combined use of regulator by transfer and phosphorylation.
+
+### 135. Nucleotide-dependent costs
+
+Opposite corrections to two simplex costs pay for the pure transfer
+direction even when transfer dissociation is arbitrarily slow.
+The lower lift now allows either side of the catalytic rate.
