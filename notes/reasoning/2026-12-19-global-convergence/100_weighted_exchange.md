@@ -117,3 +117,8 @@ and a divergent g again gives the decaying unscaled scalar equation
 on the limiting past, where the unscaled variables are bounded.
 Thus the area record is impossible. The large-binding proof of 99
 uses no comparison between O and f, completing the proof.
+
+The [symbolic check](computations/verify_weighted_exchange.py)
+verifies the adjugate equations used for the faces and the two
+lower bounds, and the identities for the integrator scaling.
+The compactness and last-event arguments are analytical.
