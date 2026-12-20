@@ -508,3 +508,8 @@ strongly coupled case.
 [Slow transfer with rapid exit](122_slow_exit.md) removes the
 remaining lower bound on J under the exit comparison, and relaxes
 that comparison at small J via a supremum over linear forms.
+
+[Uniform weak transfer](123_uniform_slow.md) removes the exit condition
+at small J. It also allows a small effective capture bound instead,
+with independently unbounded nucleotide and removal speeds. Run
+[the checks](computations/verify_uniform_slow.py) with SymPy.

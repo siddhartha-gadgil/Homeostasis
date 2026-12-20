@@ -895,3 +895,13 @@ A continuum of supporting forms indexed by hold time lowers the
 sufficient exit ratio from 0.618034 to just above 0.278465.
 A hold and two copies attain this growth exponent in the auxiliary
 switching limit. Sharpness for the physical circuit remains open.
+
+### 123. Weak transfer and fast internal reactions
+
+A path decomposition tracks normalized differences even when the
+removal and both nucleotide edges equilibrate at unrelated speeds.
+At positive active pool the diagonal energy survives the limit.
+For a vanishing pool, ordered backward responses bound the integral
+of the fast binding kernel in the area equations. This removes both
+bounds on N and the upper bounds on nucleotide exchange from 78.
+The symbolic identities and area checks passed.
