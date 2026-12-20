@@ -15,7 +15,8 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo main/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo e99decf2c1ac825ade35128e5234c276c275c34f/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
 \newcommand{\OO}{\mathcal O}
@@ -54,6 +55,10 @@ by $\OO(m)$. At total $Y$ the deficit is of order $\sqrt m$. The coefficient
 depends on sensor abundance and on which reaction causes the loss.
 In particular, observing a square root alone cannot identify dilution.
 
+\textbf{Long-time response.} At unit rates and unit EnvZ total, every positive
+dilution rate and OmpR total give convergence from every nonnegative start.
+For general rates this holds near threshold at slow growth and in other regimes below.
+
 \textbf{Interpretation.} The optimum concerns free output at fixed regulator
 supply. Fitness, protein production costs and the mapping from OmpR-P to
 porin expression would require additional models. No claim is made that
@@ -68,7 +73,7 @@ kinetic constants remain approximately fixed.
 
 \smallskip
 {\small\color{ink}\textbf{Evidence.} Teal theorem names link to the Lean source
-for the equilibrium results. Sections 7 and 8 distinguish the separate
+for the equilibrium results. Sections 7--12 distinguish the separate
 computer-assisted stability proofs, Lean lemmas and open questions.}
 
 \page{Balanced growth and the closed threshold}
@@ -474,38 +479,264 @@ scalar Lipschitz field makes both extrema equilibria. By the boundary
 classification and equilibrium uniqueness, these coincide. A singleton
 omega set implies convergence, a contradiction.
 
-\textbf{Other sufficient conditions.} For $m>0$, write stars for equilibrium
-values. A sufficient condition is
+\textbf{Fast dilution.} A further \gc{04_execution_trace.md}{sufficient condition} is
+$m^2>(k_6p_*+k_9a_*)(k_6r_*+k_9y_*)$.
+Each protein pool evolves by a Markov generator with dilution when
+the other free species are prescribed. The two factors bound the
+couplings of the pool errors in the sum norm, so a positive weighted
+sum contracts.
+
+\page{All regulator totals at unit rates}
+\textbf{Theorem.} Let $k_1=\cdots=k_{11}=E=1$. For every $I>0$ and
+$m>0$, every nonnegative initial state tends to the unique positive
+equilibrium. At $m=0$ take the prescribed totals. For $I\le1$ the limit
+is $P_0$. For $I>1$ the limit is the positive equilibrium except at
+the stationary start $P_0$.
+
+Thus one may vary regulator abundance through the threshold and out
+to arbitrarily large excess without changing the conclusion. In this
+normalization the crossover curve describes the eventual free output
+even for large perturbations of the initial concentrations.
+
+\textbf{Proof outline.} On a complete trajectory in the limit set,
+eliminate $p,y$ by the totals. The error vector $v$ in $(a,z,t,c,h,r)$
+satisfies $\dot v=(J-m\,\mathrm{Id})v$. The identities
 \[
- m^2>(k_6p_*+k_9a_*)(k_6r_*+k_9y_*).
+ pr-p_*r_*=p_*\Delta r+r\Delta p,\qquad
+ ay-a_*y_*=y\Delta a+a_*\Delta y
 \]
-Indeed, let $U,V$ be the sums of absolute deviations in the enzyme and
-regulator lists, counting shared complexes in both. On fixed totals each
-component deviation is at most half its list norm. Each list with the other
-free species prescribed has a Markov generator minus dilution. In the
-difference equation the two variable transitions give
-$D^+U\le-mU+(k_6p_*+k_9a_*)V$ and
-$D^+V\le-mV+(k_6r_*+k_9y_*)U$. A positive weighted sum contracts.
-On bounded complete trajectories this forces equality with equilibrium.
+make $J$ affine in $(p_*,a_*,r,y)$. For each parameter region we seek
+a single positive definite $Q$ for which
+$2mQ-QJ-J^\top Q$ is strictly positive definite. The resulting
+exponential decay, applied from arbitrarily far in the past to the
+bounded error, forces $v=0$.
 
-For unit rates, $E=1$, $0<I\le1$, the
-\record{global-convergence}{computations/verify_unit.py}{rational quadratic
-certificate} extends convergence to every $m>0$. For $0<m\le1$ the exact
-error equation replaces $pr-p_*r_*$ by $p_*\Delta r+r\Delta p$ and
-$ay-a_*y_*$ by $y\Delta a+a_*\Delta y$. Its matrix before dilution is
-affine in $(p_*,a_*)$ and $(y,r)$. The balances give
-$2a_*\le1-p_*\le6a_*$ and $y+r\le1$. The certificate checks a common
-positive quadratic form with nonpositive derivative at all nine vertex
-pairs of these triangles. Dilution makes the derivative strictly negative.
-For $m>1$ the previous bound applies.
+For $I\le1$ and $0<m\le1$, the balances give
+$2a_*\le1-p_*\le6a_*$ and $y+r\le1$.
+The \gc{computations/verify_unit.py}{first certificate} checks all nine
+vertex pairs of these triangles, with dilution giving strictness.
+For $I>1$ put $\delta=I-1$, $V=W-\delta$ and $L=3a/2+z+t/2+h$.
+Then
+\[
+ y=1+L-V,\qquad \dot V=(a/2)(L-V)+m(2-V).
+\]
+At a minimum $V>0$, hence $y\le5/2$ and $r\ge I-3$. A second
+bound matters close to threshold. For $1<I\le4$ and $m\le1$,
+integration backward from a minimum of $I-y$ gives
+$y\le1+19\delta/20$. On the equilibrium side,
+\[
+ 2a_*\le1-p_*\le6a_*,\qquad a_*\ge \delta p_* /(1+p_*).
+\]
+The \gc{08_unit_all.md}{proof and interpolation bounds} enclose these
+two sets by polygons depending on $\delta$. Convex interpolation of
+their vertices reduces the continuum of totals to finitely many checks.
 
-The \record{global-convergence}{04_execution_trace.md}{full convergence arguments}
-also cover sufficiently small enzyme totals uniformly in dilution, and
-sufficiently large enzyme totals at fixed positive dilution. The remaining
-difficulty is to exclude recurrent interior dynamics for arbitrary parameters.
-The \record{global-convergence}{05_failure_report.md}{exact obstructions} exclude
-certain polynomial proof strategies. They provide no counterexample to
-convergence.
+The \gc{computations/verify_unit_all.py}{extended certificate} checks
+36 rational forms and 1,104 vertex cases, including the regions
+$I\ge4$ and $m\ge1$. In the unbounded regions increasing $r$ adds
+a positive semidefinite rank-one term to the tested matrix. At the
+threshold endpoint a singular vertex is allowed since each $\delta>0$
+gives positive weight to a strict endpoint. Section 8 handles the
+closed threshold itself.
+
+\page{Convergence beyond unit rates}
+The following sufficient conditions apply to the full eight-species
+model. In each case positive dilution allows arbitrary nonnegative
+initial data. At zero dilution the limit and the exception are as in
+Section 8. The table gives bounds valid \emph{for every dilution rate}.
+Parameters held fixed may vary
+in compact subsets of their positive domains.
+\begin{center}
+\small
+\begin{tabular}{@{}p{.39\linewidth}p{.55\linewidth}@{}}
+\toprule
+Sufficient regime & Parameters held fixed\\
+\midrule
+\gc{04_execution_trace.md}{Small} or \gc{12_large_enzyme.md}{large} $E$
+ & All kinetic constants and $I$\\[3pt]
+\gc{07_reaction_coordinates.md}{Small $k_1+k_2$}
+ & Other rates and both totals, with unrestricted $k_1/k_2$\\[3pt]
+\gc{13_slow_binding.md}{Small $k_9$}
+ & Other rates and both totals\\[3pt]
+\gc{14_transfer.md}{Small $\min\{k_8,k_6k_8/(k_7+k_8)\}$}
+ & Both totals and rates outside $k_6,k_7,k_8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here small and large mean sufficiently small and sufficiently large,
+respectively. The last row allows inefficient transfer by rapid
+dissociation even if association is fast. The two EnvZ abundance extremes
+give a dynamical interpretation to both tails of the response curve.
+They leave open the intermediate abundances, including the optimum
+when it lies outside the proved regions.
+
+\textbf{Slow exchange.} The pool $a+h$ changes by nucleotide exchange
+and dilution. For two complete trajectories its difference satisfies
+\[
+ (\Delta(a+h))'=k_2\Delta z-k_1\Delta a-m\Delta(a+h).
+\]
+In six reaction coordinates the remaining differences, with this pool
+prescribed, evolve by a mixing matrix with zero row sums and the
+additional decay $m$. Mixing contracts the difference between the
+largest and smallest coordinates. When $k_1+k_2$ is sufficiently small,
+integrating backward for the pool and forward for the mixing coordinates
+gives an injective projection onto the pool on each limit set. The
+scalar argument of Section 8 applies.
+
+\textbf{Why uniformity in growth matters.} Sending $E$ to infinity
+with $m$ fixed also sends the supply $mE$ to infinity. If $m$ tends
+to zero, this supply can instead have a finite limit. The
+\gc{12_large_enzyme.md}{large-enzyme proof} compares correlations of
+free and bound ADP-associated enzyme along complete trajectories in
+this latter regime. Positivity of two successive linear filters and
+convexity force the normalized deviations to vanish. This rules out
+a sequence of failures even with bounded supply.
+
+\textbf{Excess regulator.} At fixed rates and $E$, four alternative
+tests give bounds $I_0,m_0>0$ valid throughout $I\ge I_0$,
+$0\le m\le m_0$. The \gc{09_projection.md}{projection test} includes
+all sufficiently large fixed $E$. The \gc{10_reciprocal.md}{reciprocal
+test} and \gc{23_derivative.md}{derivative test} include sufficiently
+small and sufficiently large fixed $k_{10}$, respectively, keeping
+the other rates and $E$ fixed. A \gc{11_kernel.md}{positive convolution
+test} covers additional cases. The bounds may depend on the fixed rates.
+
+\textbf{A different certificate.} Two parameter choices that defeat a
+\gc{05_failure_report.md}{cubic polynomial certificate} admit a
+\gc{06_logarithm.md}{strict Lyapunov function} on compact interior
+invariant sets after adding a multiple of
+$u^2/2-2u+\log u$, $u=y/y_*$. Its derivative with respect to $u$ is
+$(u-1)^2/u$. The \gc{computations/verify_log.py}{exact matrix identities}
+prove convergence at these points and strictness persists nearby.
+\page{A large pool of bound EnvZ and OmpR-P}
+Use the positive equilibrium to measure concentrations and time. Let
+$f=k_8c_*$ be the transfer current and define
+\[
+ q=k_1a_*/f,\quad d=k_4t_*/f,\quad i=k_7c_*/f,\quad
+ n=k_{10}h_*/f,\quad \mu=m/f.
+\]
+In particular $k_{11}h_*/f=1-\mu(y_*+h_*)>0$.
+
+\textbf{Uniform convergence theorem.} Confine
+$a_*,z_*,t_*,p_*,c_*,y_*,d,i,n$ to fixed compact positive ranges.
+For all sufficiently large $h_*$, convergence holds uniformly over
+\[
+ q>0,\qquad r_*>0,\qquad 0\le\mu<1/(y_*+h_*).
+\]
+Use the same initial conditions and closed boundary exception as above.
+Thus the dephosphorylation complex can contain nearly all the sensor
+while the unphosphorylated regulator pool varies freely. This theorem
+concerns a family of equilibria. Increasing $E$ at fixed kinetic
+constants need not keep the nine listed quantities in range.
+
+\textbf{Proof strategy.} Let $(A,Z,T,P,R,C,B,H)$ be the eight
+concentrations divided by their own equilibrium values, in the order
+of Section 2. Thus $B=y/y_*$ and $H=h/h_*$. Suppose there are compact
+invariant sets avoiding equilibrium along a sequence with $h_*\to\infty$.
+When $q$ is bounded below, bounds on the other enzyme pools give
+$H\to1$ by conservation. The \gc{21_growth_filter.md}{growth argument} controls the
+flux $U=PR$ directly. At zero dilution, for example, in time $f$ times
+physical time,
+\[
+ p_*P'=T+iC-(1+i)U,\qquad c_*C'=(1+i)(U-C).
+\]
+With $H$ close to one the \gc{20_nonlinear_filter.md}{nonlinear estimate}
+makes the average of $(T-U)g(U)$ nonnegative up to a vanishing
+normalized error for increasing Lipschitz $g$ with $g(1)=0$.
+
+For $g(v)=\min(4v/3,\sqrt v)-1$ on $v\ge0$, extended linearly
+to the left, the pointwise estimate used to combine four such steps is
+\[
+ \sum_{j=1}^4 (v_{j-1}-v_j)g(v_j)
+ \le (v_0-v_4)g(v_4)+\tfrac12(v_0-v_4)^2 .
+\]
+At zero dilution put $D=q(A-Z)$ and take
+$(v_0,\ldots,v_4)=(C+D,Z,T,U,C)$. The first difference is
+$C+D-Z=z_* Z'+d(Z-T)$. The derivative paired with $g(Z)$ averages
+to zero, as does $(Z-T)g(T)$ by the $T$ equation. Monotonicity gives
+$[(Z-T)g(Z)]\ge0$, with brackets denoting invariant averages.
+The remaining three steps give nonnegative averages up to vanishing
+errors. Since $v_0-v_4=D$, this yields
+$[D^2]+2[Dg(C)]\ge-o(1)$.
+Together with a \gc{19_two_large_pools.md}{scalar inequality} this
+forces the normalized mean squares to vanish, a contradiction.
+\proofs{\gc{lean/Filters.lean\#L136}{\texttt{envZChain}},
+\gc{lean/Filters.lean\#L62}{\texttt{reciprocalScalar}}. These two inequalities
+are formalized. The limiting arguments are analytic proofs.}
+
+For $r_*\to0$ the \gc{24_small_regulator.md}{fast binding estimate}
+uses the net transfer flux. For $q\to0$ and bounded $r_*$ a
+\gc{25_bounded_free.md}{change of coordinates} gives a scalar projection.
+When both $r_*,h_*$ diverge, the \gc{26_uniform_growth.md}{full proof}
+reduces possible recurrence to a planar system. A negative mean trace
+would make every periodic orbit attracting. Its open basin and the
+other open basins, including that of the equilibrium, would disconnect
+the positive class.
+
+\page{Why the general convergence problem remains open}
+At arbitrary positive rates the unresolved step is to exclude a
+compact interior invariant set disjoint from the equilibrium. Two
+tests show what a proof must address. We use the ratios of Section 11
+at zero dilution, writing $D=q(A-Z)$, $U=PR$ and $V=AB$.
+
+\textbf{A frequency inequality.} For a nonzero harmonic of the
+linearized balances with the output binding law omitted, let the
+letters denote complex amplitudes of deviations. Then
+\[
+ \operatorname{Re}\big((A-H)\overline{(C-H)}+A\overline D\big)
+                       >\tfrac12|C-H|^2 .
+\]
+Reinstating the linearized binding law gives the opposite bound.
+The \gc{22_frequency.md}{frequency proof} uses this exclusion of imaginary
+roots and continuation from one stable point. Its
+\gc{computations/verify_frequency.py}{exact check} treats 938 monomials
+with 25 arithmetic--geometric mean inequalities. This gives a second
+proof of local stability on the closed class.
+
+At finite amplitude the analogous upper bound includes the extra term
+$y_*[A'(B-1)^2]/2$, where brackets denote time averages.
+A \gc{28_exchange_obstruction.md}{periodic example} reverses the proposed
+upper sign when only $U$ is supplied externally. The complementary
+\gc{22_frequency.md}{example with external $V$} violates the sign of
+$[(T-U)(U-1)]$. Neither example satisfies both binding laws.
+
+\textbf{An autonomous test.} Consider weighted relative entropy
+\[
+ S_w=\sum_j w_j x_{j*}(X_j\log X_j-X_j+1),\qquad X_j=x_j/x_{j*}.
+\]
+Take equilibrium amounts $(12,1,1,1,4,1,1,1)$, $q=10^{-3}$
+and $d=i=n=1$. Two admissible ratio vectors in this same class are
+\[
+\begin{aligned}
+ X_0&=(1/2,2,2,4,1/2,2,2,1),\\
+ X_1&=(29/30,9/10,99/100,2,1/5,1/2,469/100,101/100).
+\end{aligned}
+\]
+Put $G_j(X)=x_{j*}X_j'\log X_j$. Direct substitution gives
+$25G(X_0)+G(X_1)>0$ componentwise. For instance the gain in the
+$Z$ coordinate at $X_1$ exceeds $3/100$ since
+$\log(10/9)\ge1/10$, whereas the weighted loss at $X_0$ is
+$(75/2000)\log2<3/100$. The \gc{29_entropy.md}{two-state calculation}
+therefore forces $S_w'>0$ at one of these points for every nonzero
+choice of nonnegative constant weights.
+
+\textbf{What averaging could add.} When each weight equals one, the entropy derivative
+equals $(C-H)\log B-(T-H)\log R$ minus nonnegative dissipation.
+For example the directed cycle contributes
+\[
+ Z\log(Z/T)+T\log(T/U)+U\log(U/C)+C\log(C/Z)\ge0
+\]
+by $x\log(x/y)\ge x-y$. On an invariant measure the mean entropy
+derivative vanishes. A nonpositive mean of $(C-H)\log B-(T-H)\log R$ would
+therefore force zero dissipation and hence stationarity.
+
+The two points
+do not form an invariant distribution. The \gc{27_open_step.md}{open
+question} is whether the exact dynamics, with both association laws
+in force, preclude persistent motion away from equilibrium.
+No counterexample to global convergence is known from these tests.
+
+\clearpage
 
 \begin{thebibliography}{9}
 \bibitem{BG} E. Batchelor and M. Goulian.
