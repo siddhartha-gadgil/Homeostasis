@@ -22,7 +22,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo bdb2db0ee45e210d6ee34021b550d495b25cf050/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 62a15310032eb73c567c486a9415a31ce728e094/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -124,8 +124,9 @@ the bounds on the other rates in Section~\ref{sec:turnover},
 at positive dilution it suffices that both $\epsilon$ and
 $\epsilon/(k_7+k_8)$ be sufficiently small. The second condition
 compares phosphate production with transfer complex turnover.
-At zero dilution only the first is needed
-(Section~\ref{sec:closedtransfer}).
+The relative condition can be dropped at zero dilution or when
+$m\ge\eta\epsilon$ for any fixed $\eta>0$
+(Sections~\ref{sec:closedtransfer} and~\ref{sec:jointslow}).
 \end{itemize}
 Even outside these regions, convergence of any one species forces
 all eight to settle (Section~\ref{sec:anyspecies}).
@@ -146,7 +147,7 @@ kinetic constants remain approximately fixed.
 
 \smallskip
 {\small\color{ink}\textbf{Evidence.} Teal theorem names link to the Lean source
-for the equilibrium results. Sections~\ref{sec:local}--\ref{sec:closedtransfer} distinguish the separate
+for the equilibrium results. Sections~\ref{sec:local}--\ref{sec:jointslow} distinguish the separate
 computer-assisted stability proofs, Lean lemmas and open questions.}
 
 \page{Balanced growth and the closed threshold}
@@ -2280,6 +2281,107 @@ Between resets $D_1-X$ decays at rate $U+J$. Conditioning on the
 age $d>0$ of the last reset and its type bounds the absolute conditional
 mean of $X$ by $(1-c_0\min(sd,1))\|X\|_\infty$ for some $c_0>0$.
 Averaging contradicts attainment of the maximum of $|X|$.
+
+\page{When growth and phosphorylation slow together}
+\label{sec:jointslow}
+At positive growth even a slowly turning transfer complex loses
+both proteins to dilution. At the same time synthesis supplies new
+free sensor and regulator. This changes the balance between the
+two routes out of the phosphorylated regulator pool, enzymatic
+removal and dilution. Growth itself can supply the comparison
+scale that complex turnover supplied in Section~\ref{sec:turnover}.
+
+\begin{theorem}[Eight species with unrestricted transfer]
+Fix compact positive ranges for $A,B,N,O$ and constants
+$\lambda_0,H,\eta>0$. For some $\delta>0$ the conditions
+\[
+ D+F\ge\lambda_0,\qquad \frac C{D+F}\le H,\qquad
+ \epsilon=\frac{CF}{D+F}<\delta,\qquad m\ge\eta\epsilon
+\]
+guarantee global convergence for every $b,k,U,J,E,I>0$.
+\end{theorem}
+
+For the example in Section~\ref{sec:closedtransfer}, growth at
+$m=1/n$ therefore gives convergence for sufficiently large $n$
+even though $\epsilon/(U+J)=n/2$. The threshold $\delta$ can
+depend on $\eta$. These results leave a gap when $m>0$,
+$m/\epsilon\to0$ and the relative smallness condition of
+Section~\ref{sec:turnover} fails. Setting $m=0$ exactly restores
+the closed set point identity used in Section~\ref{sec:closedtransfer}.
+
+\textbf{A limit retaining the transfer complex.}
+Write $Z=a+h+z+t$ for the sensor available outside the phosphorylated
+sensor pool and $u=y+h$ for phosphorylated regulator. On the time
+scale $\epsilon t$, the nucleotide fractions can equilibrate while
+the transfer complex still evolves. In the following reduced
+system, $sZ$ supplies phosphorylated sensor, $\kappa Zu$ removes
+phosphate from OmpR and the amount held in $h$ is neglected.
+Here $b,U,J,m$ denote rates in the new time units.
+
+\begin{theorem}[Three-dimensional model]
+For all positive $s,\kappa,b,U,J,m,E,I$, put $p=E-Z-c$ and
+$r=I-u-c$. Every solution in the region $Z,u,c,p,r\ge0$ of
+\[
+ Z'=Jc-sZ+m(E-Z),\qquad
+ u'=Jc-\kappa Zu-mu,\qquad
+ c'=bpr-(U+J+m)c
+\]
+converges to the unique positive equilibrium.
+\end{theorem}
+
+\textbf{Proof by opposing correlations.} At equilibrium
+$Z=(Jc+mE)/(s+m)$ and $u=Jc/(\kappa Z+m)$ increase with $c$.
+Hence $p,r$ decrease, giving one crossing of the transfer balance.
+The sources force every complete trajectory in the region into
+the interior. Write $X,Q,C_1,P,L$ for deviations of $Z,u,c,p,r$
+from equilibrium. Use $\simeq$ for equality up to the derivative
+of a bounded function of state on a compact invariant set.
+
+The product $PL$ measures whether free phosphorylated sensor and
+unphosphorylated regulator are simultaneously in excess. With
+$\gamma=1+(s+m)/J$ and $D_1=U+m+br_*$ the binding equation gives
+\[
+ bPL\simeq \frac{((s-U)X-D_1 P)P}{p_*+P}.
+\]
+At fixed $X$ this is concave in $P$. Its tangent at $-\gamma X$
+gives an upper bound with a strictly negative coefficient of $X^2$.
+The linear correction integrates to a bounded endpoint term
+because $P+\gamma X=-X'/J$.
+
+In the other direction set $G=X-Q$, $a_0=m+\kappa Z_*$
+and $d_0=m+s-\kappa u_*>0$. The output balance gives
+\[
+ (a_0+d_0+\kappa G)XQ-GG'=a_0Q^2+d_0X^2 .
+\]
+The coefficient on the left stays positive. Dividing by it
+turns the $GG'$ term into a derivative. Since $P=-X-C_1$ and
+$L=-Q-C_1$, the two pool equations then give
+\[
+ PL\simeq C_1^2+\frac{s+m}{J}X^2+\frac{m+\kappa Z}{J}Q^2+
+ \left(1+\frac{\kappa u_*}{J}\right)
+ \frac{a_0 Q^2+d_0X^2}{a_0+d_0+\kappa G}.
+\]
+Combining the two signs makes $X,Q,C_1$ square integrable along
+each complete trajectory. Uniform continuity forces them to
+vanish at both ends of time. The endpoint terms now cancel, so
+integrating once more forces every deviation to vanish.
+
+\textbf{Returning to eight species.} The
+\gc{94_two_correlations.md}{full argument} scales $E$ to one
+and studies a hypothetical sequence of failures as $\epsilon\to0$.
+Section~\ref{sec:turnover} reduces the problem to $U+J=\OO(\epsilon)$
+in physical units. Growth with $m/\epsilon\to\infty$ damps the pool
+deviations directly. At finite positive limiting $m/\epsilon$,
+normalize by the largest deviation in $Z,u$. For finite positive
+limiting $k/\epsilon$ the reduced coefficients are the limits of
+$\zeta=(1+B/A+C/(D+F))^{-1}$ and
+$(k/\epsilon)\beta(B/A)\zeta$ for $s$ and $\kappa$, respectively.
+The proof also treats vanishing and diverging binding rates.
+For instance, infinitely fast output binding forces the normalized
+deviation of $u$ to vanish. These separate estimates make the
+conclusion uniform in the association rates. The
+\gc{computations/verify_two_correlations.py}{symbolic checks}
+verify the identities used in the proof.
 
 These are analytical results with auxiliary algebra checks in Python.
 The new convergence proofs have not been formalized in Lean. Global
