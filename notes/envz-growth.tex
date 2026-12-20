@@ -15,7 +15,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo a3c549f315416495cc9df04848b281ad41cc805d/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 6861e8197055ec146e52e33785b44c08e2bddc08/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -60,9 +60,9 @@ every nonnegative start converges for all positive protein totals, dilution
 and independent association rates (Sections 19--21). At arbitrary rates,
 $4m\ge k_8+k_{11}$ suffices (Section~\ref{sec:area}). Convergence also holds when either
 protein pool is sufficiently small, however abundant the other is
-(Section~\ref{sec:scarce}). Sufficiently slow phosphotransfer or slow EnvZ
-autophosphorylation works at all abundances. Rapid transfer suffices
-with an OmpR reserve (Sections~\ref{sec:transfer} and~\ref{sec:autophos}). In general, convergence of any species
+(Section~\ref{sec:scarce}). Sufficiently slow phosphotransfer or low effective
+phosphorylation suffices at all abundances. Rapid transfer suffices
+with an OmpR reserve (Sections~\ref{sec:transfer} and~\ref{sec:effective}). In general, convergence of any species
 forces all eight to settle.
 
 \textbf{Interpretation.} The optimum concerns free output at fixed regulator
@@ -79,7 +79,7 @@ kinetic constants remain approximately fixed.
 
 \smallskip
 {\small\color{ink}\textbf{Evidence.} Teal theorem names link to the Lean source
-for the equilibrium results. Sections 7--27 distinguish the separate
+for the equilibrium results. Sections 7--\ref{sec:effective} distinguish the separate
 computer-assisted stability proofs, Lean lemmas and open questions.}
 
 \page{Balanced growth and the closed threshold}
@@ -1744,6 +1744,60 @@ subsequence either $w$ stays bounded on fixed past intervals and the
 record argument applies, or $w$ diverges uniformly there. In the
 latter case the four reaction coordinates mix or lose mass, contracting
 areas by a fixed factor even for arbitrarily large $g,v$.
+
+\page{Low effective phosphorylation}
+\label{sec:effective}
+What matters for the previous theorem is how often free EnvZ
+enters the ATP-bound state and goes on to acquire a phosphate.
+In the absence of dilution, ATP binding occurs at rate $C$ per
+free sensor. Once bound, ATP dissociation competes with
+autophosphorylation. The probability that phosphorylation occurs
+first is $F/(D+F)$. Define
+\[
+   \lambda=D+F,\qquad \theta_0=\frac C\lambda,\qquad
+   \epsilon=\frac{CF}{D+F}.
+\]
+The effective rate $\epsilon$ has an exact steady-state meaning.
+At zero growth $Ft=\epsilon z$. At positive growth the steady flux
+is $Ft=\epsilon z\,\lambda/(\lambda+m)$. Moreover the closed set
+point is $Y=A\epsilon/(Bk\beta)$.
+
+\textbf{Uniform theorem.} Fix compact positive ranges for $A,B,U,J,N,O$.
+For any fixed $\lambda_0,H>0$ there is a $\delta>0$ such that
+\[
+  \lambda\ge\lambda_0,\qquad \theta_0\le H,\qquad
+  0<\epsilon<\delta
+\]
+guarantee convergence for all $b,k,E,I>0$ and $m\ge0$.
+Section~\ref{sec:autophos} follows by keeping $C,D$ in compact
+positive ranges and decreasing $F$.
+
+For example, in fixed time units take $C=F=n$ and $D=n^3$.
+All three rates diverge, yet $\theta_0=1/(1+n^2)$ and
+$\epsilon=n/(1+n^2)$. Thus for sufficiently large $n$ the model
+converges at every abundance and dilution rate. The opposite
+limit of negligible dissociation is also covered, for example
+when $F=1$ and $D=C=1/n$.
+
+\textbf{How fast exchange enters the proof.} A steady flux estimate
+alone cannot bound transient motion. On complete trajectories in a
+putative recurrent set write $Z=a+h+z+t$ and $V=Z-t$. Then
+$Ft\le2\epsilon Z$. Indeed, for $\theta_0\ge1/2$ this follows from
+$F\le2\epsilon$. Otherwise $V'\ge-CV$, so integrating
+$t'=Cz-(\lambda+m)t$ from the past and using $z\le V$ yields
+$t\le CV/(\lambda-C)\le2\theta_0 Z$.
+
+The \gc{90_effective_phosphorylation.md}{area proof} rescales
+the variation of $t$ by dividing by $\theta_0$. This replaces the
+coefficient $F$ by $\epsilon$ in the feedback to the four reaction
+coordinates. Even as $\lambda\to\infty$, the rescaled variation
+tracks a stable linear response. With weight $e^{\epsilon^2 t}$
+the upper bound on normalized growth at a possible record becomes
+\[
+ \epsilon^2-2m-\epsilon\left((1+B/A+\theta_0)^{-1}+o(1)\right)<0 .
+\]
+The positive lower bound on the reciprocal is where the restriction
+on $\theta_0$ matters.
 
 These are analytical results with auxiliary algebra checks in Python.
 The new convergence proofs have not been formalized in Lean. Global
