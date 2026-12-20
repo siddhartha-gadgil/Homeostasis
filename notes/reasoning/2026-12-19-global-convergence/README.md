@@ -614,3 +614,5 @@ with Python 3.10 or later and assertions enabled.
 with Python 3.10 or later and assertions enabled.
 
 [Output deficit and growth tests](150_output_tiles.md) use the [polytope checker](computations/verify_output_rows.py) with python-flint and assertions enabled.
+
+[Uniform global convergence](151_output_cover.md) completes the seven-rate neighbourhood using the [polytope checker](computations/verify_output_rows.py) with python-flint and assertions enabled.

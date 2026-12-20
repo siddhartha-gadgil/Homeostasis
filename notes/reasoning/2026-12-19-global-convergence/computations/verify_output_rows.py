@@ -1,4 +1,4 @@
-"""Exact polytope checks for 143, 144 146 and 150. Requires python-flint."""
+"""Exact polytope checks for 143, 144, 146, 150 and 151. Requires python-flint."""
 import json
 from itertools import product
 from pathlib import Path
@@ -12,6 +12,10 @@ def check(name, box, face=None):
     assert bounds == box
     lo, hi, left, right = box
     unit = 100 if name == 'product' else 8
+    band = name.startswith('band')
+    if band:
+        unit = 800
+        assert hi == unit
     step = 100*unit
     assert all(len(row) == 7 and row[-1] > 0 for row in rows)
     assert fmpz_mat([row[:6] for row in rows]).rank() == 6
@@ -71,16 +75,20 @@ def check(name, box, face=None):
                 verify(tuple(200*x for x in (4*a-3*u,4*z-2*u,4*t-u,4*h-3*u,0,4*r)),800*d)
     else:
         def auxiliary(values):
+            if band:
+                verify(values,32000000)
+                return
             scale = 1 if name in ("near", "product") else 8
             assert all(x % scale == 0 for x in values)
             verify(tuple(x // scale for x in values),320000 // scale)
 
         for a,z,t,h,c,r,d in face:
-            for s in [0, {"near": 1, "product": 2}.get(name, 8)]:
-                A, Z, T = 480000-4*s*a, 320000-4*s*z, 160000-4*s*t
-                H, C = 640000-4*s*h, 320000-4*s*c
-                auxiliary((A,Z,T,A,C+A-H,320000+A-H))
-                u = 80000-s*c
+            factor = 100 if band else 1
+            for s in [0, unit-lo if band else {"near": 1, "product": 2}.get(name, 8)]:
+                A, Z, T = 480000*factor-4*s*a, 320000*factor-4*s*z, 160000*factor-4*s*t
+                H, C = 640000*factor-4*s*h, 320000*factor-4*s*c
+                auxiliary((A,Z,T,A,C+A-H,320000*factor+A-H))
+                u = 80000*factor-s*c
                 auxiliary((A-3*u,Z-2*u,T-u,H-3*u,0,0))
         for reset in range(4 if name == "product" else 3):
             for a,z,t,h,c,r,d in rows:
@@ -90,7 +98,10 @@ def check(name, box, face=None):
                           (a+b,z+b,t+b,h+b,r,r)][reset]
                 verify(tuple(step*v for v in target),step*d)
     lower = {"near": 7, "product": 75}.get(name, 0)
-    for j,g,L in product([left,right],[lo,hi],[lower,unit]):
+    corners = product([left,right],[lo,hi],[lower,unit])
+    if band:
+        corners = ((j,g,L) for j in (left,right) for g in (0,j) for L in (lo,unit))
+    for j,g,L in corners:
         if name == "product" and g != 0:
             continue
         for row in rows:
@@ -125,3 +136,6 @@ if __name__ == "__main__":
     check("tile5", [16,50,600,720])
     check("tile6", [50,100,600,700])
     check("tile7", [100,200,600,700])
+    check("band1", [700,800,100,200], face)
+    check("band2", [720,800,24,50], face)
+    check("band3", [700,800,50,100], face)

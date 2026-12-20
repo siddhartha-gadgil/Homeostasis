@@ -1099,3 +1099,7 @@ rates and raises the unrestricted cutoff to 1/50.
 ### 150. Output deficit and growth tests
 
 Seven primal polytopes give global convergence for L at most 7/8, hence also growth at least 1/54 at the equal centre.
+
+### 151. Uniform global convergence
+
+Three moving-face certificates complete the proof for all transfer kinetics, growth and totals in a single neighbourhood of six normalized ratios.
