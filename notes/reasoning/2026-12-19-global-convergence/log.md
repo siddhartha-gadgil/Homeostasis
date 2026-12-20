@@ -1006,3 +1006,9 @@ combined use of regulator by transfer and phosphorylation.
 Opposite corrections to two simplex costs pay for the pure transfer
 direction even when transfer dissociation is arbitrarily slow.
 The lower lift now allows either side of the catalytic rate.
+
+### 136. Fixed capture can still give switched expansion
+
+A dominant complex pair makes the response change sign. A short
+change in the output coefficient then raises the conserved projection.
+Keep the equilibrium coefficient fixed in the next tests.

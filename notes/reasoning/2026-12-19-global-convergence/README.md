@@ -562,3 +562,7 @@ reserve of free regulator and an exact inverse test for the measured pool.
 
 [Nucleotide-dependent costs](135_nucleotide_weights.md) give slow and rapid
 capture tests with arbitrarily efficient transfer.
+
+[Expansion at fixed capture](136_capture_gap.md) excludes uniform switching
+tests in the middle interval. Run the [checker](computations/verify_capture_gap.py)
+with SymPy and assertions enabled.
