@@ -603,3 +603,6 @@ with the near and far data files.
 
 [Explicit slow delivery near the set point](146_output_product.md) uses the product data
 with the [output checker](computations/verify_output_rows.py).
+
+[Two-block Bendixson test](147_block_area.md) uses the [area checker](computations/verify_block_area.py)
+with python-flint and block_area.json.

@@ -1075,3 +1075,10 @@ for sufficiently small positive J even without varying J.
 Bound the transfer complex independently on the fixed ball while
 retaining its full coupling on the moving face. This gives a
 numerical slow-delivery bound with an equilibrium output test.
+
+### 147. A two-block Bendixson proof
+
+Separate the mixed area involving the transfer complex from the
+other ten coordinates. A seven-direction norm and a finite dual
+area test give explicit gain bounds when the actual output stays
+below twice the set point. Cumulative comparison bounds that peak.
