@@ -409,3 +409,7 @@ a periodic path at every closed positive equilibrium even with
 both mean laws imposed. This is an obstruction for a relaxation.
 Run the [algebra check](computations/verify_mean_sectors.py)
 with assertions enabled.
+
+[Uniform motion of the catalytic fluxes](102_flux_motion.md)
+excludes simultaneous slow drift on recurrent sets independently
+of binding rates, dissociation rates and abundances at zero growth.

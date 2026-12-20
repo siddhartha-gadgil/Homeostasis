@@ -708,3 +708,12 @@ integrator gives the fourth sign. The two mean laws can be restored
 by an implicit constant correction. SymPy verified the signs and
 shifted identity. The construction loses the instantaneous size
 constraint on the gains.
+
+## 102. A finite window obstruction to slow motion
+
+The shifted integrator bounds output even with vanishing effective
+association. A reversible nucleotide filter controls deviations
+using only the modulus of the two catalytic fluxes. At a transfer
+peak both reactants have the wrong sign if both fluxes are uniformly
+slow. This analytical estimate remains uniform for fast nucleotide
+exchange and arbitrary totals and binding rates in the closed model.
