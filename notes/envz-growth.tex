@@ -15,7 +15,7 @@ pdftitle={Growth dilution and the limits of robustness in EnvZ--OmpR}]{hyperref}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 616ce6dea618d2c670b298610ae223798db7a4d2/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 225e1590f1069cc64149f93a4a45aced6997e5ed/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -1694,52 +1694,51 @@ $JF\le BD$, $C\le J+O$ and $m(J-B)(1+O/J)\le BO$.
 
 \page{Slow autophosphorylation of EnvZ}
 \label{sec:autophos}
-The preceding results kept $F=k_5$ away from zero. Now fix compact
-positive ranges for $A,B,C,D,U,J,N,O$ and upper bounds for $bE,kE$.
-For some $\delta>0$, convergence holds whenever $0<F<\delta$,
-for \emph{all} OmpR totals $I$ and all $m\ge0$. In particular,
-$bI$ and $kI$ can be arbitrarily large. Slowing the conversion
-of ATP-bound EnvZ to phosphorylated EnvZ changes the closed set
-point through the factor $F/(D+F)$. The regulator total can follow
-this moving threshold on either side. No lower bound on the
-association rates is needed.
+Fix compact positive ranges for $A,B,C,D,U,J,N,O$ and an upper bound
+on $kE$. For some $\delta>0$, slowing EnvZ autophosphorylation to
+$0<F<\delta$ guarantees convergence for \emph{all} $b,I>0$ and
+$m\ge0$. Thus even arbitrarily fast binding of OmpR to phosphorylated
+EnvZ is allowed. The regulator total can follow the moving closed set
+point, proportional to $F/(k(D+F))$, on either side.
 
-\textbf{Where topology enters.} A locally attracting equilibrium
-whose basin omits part of a connected region has a nonempty relative
-basin boundary. Here one takes the interior of the prescribed class,
-cutting off a neighbourhood of the exceptional boundary equilibrium
-at zero growth above threshold. If all transverse variations contracted
-uniformly along the basin boundary, small disks through its points,
-transverse to the velocity, would follow the boundary forever after
-small adjustments of time. Each disk meets the basin, a contradiction.
-Hence a \gc{36_transverse.md}{failure of convergence} precludes uniform
-exponential decay of tangent areas on a compact invariant set away
-from equilibria.
+\textbf{Where topology enters.} A proper basin of attraction in a
+connected region has a nonempty relative boundary. Use the interior
+of the prescribed class, cutting off a neighbourhood of the exceptional
+stationary point at zero growth above threshold. Uniform transverse
+contraction along the basin boundary would make small transverse disks
+follow it forever after small adjustments of time. Each disk meets the
+basin, a contradiction. Thus a \gc{36_transverse.md}{failure of convergence}
+precludes uniform exponential decay of tangent areas on a compact
+invariant set away from equilibria.
 
 \textbf{The last two directions.} In concentration units with $E=1$,
 write $g=br$, $v=bp$, $w=ka$, $q=ky$. On such sets as $F\to0$,
-the balances
+the shifted weight bound and balances of $p+c$ and $y+h$ force
+$q,h$ to vanish in the limit. For bounded $bE$, the coefficients
+$g/(1+g),v,w$ approach constants on fixed time intervals after
+passing to a subsequence. Two directions can stay undamped only
+if $g,v,w,m$ all tend to zero. For variations take $X=p+c-\ell c$,
+$Z=y+h+\ell c-\beta h$ with $\ell=J/(U+J)$. The trace on these
+slow coordinates, with dilution removed, is
 \[
- (p+c)'=Ft-Jc-m(p+c),\qquad
- (y+h)'=Jc-Oh-m(y+h)
+ -F\pi_t-\ell(g+v)-\beta w,\qquad
+ \pi_t=\frac{AC}{A(C+D)+BD}.
 \]
-and the shifted weight bound force $q,c,h$ to vanish in the limit.
-On each fixed time interval $g/(1+g),v,w$ approach constants after
-passing to a subsequence. The limiting transfer and output equations
-for variations have at most one undamped direction unless $g,v,w,m$
-all vanish. Near this degeneracy two directions can be slow.
-
-For variations take $X=p+c-\ell c$, $Z=y+h+\ell c-\beta h$
-with $\ell=J/(U+J)$. The trace on these slow coordinates,
-with dilution removed, is
-\[
- -F\frac{AC}{A(C+D)+BD}-\frac{J}{U+J}(g+v)-\frac{O}{N+O}w .
-\]
-The first fraction is the ATP-bound share of the isolated nucleotide
-chain. The \gc{87_slow_autophosphorylation.md}{area proof} controls
-couplings to the faster directions in a weighted norm, preserving
-decay even as this trace tends to zero. See the
+Here $\pi_t$ is the ATP-bound share of the isolated nucleotide chain.
+The \gc{87_slow_autophosphorylation.md}{bounded association proof}
+controls the faster directions in a weighted norm even as the trace
+tends to zero. See the
 \gc{computations/verify_autophosphorylation.py}{block identities}.
+
+\textbf{Removing the bound on $bE$.} When $bE\to\infty$, $g,v$ may
+spike. The \gc{88_transfer_records.md}{area argument} follows the
+six pairwise determinants of four reaction coordinates, weighted by
+$e^{F^2t}$. A failure would allow arbitrarily large first records.
+Near equality propagates backwards through the coupled equations,
+forcing the integrals of $g,v,w,m$ to vanish on fixed intervals in
+the open past of a limiting record. The nucleotide variations then
+recover the same share $\pi_t$. At the record the normalized growth
+is at most $F^2-2m-F(\pi_t+o(1))<0$, contradicting first attainment.
 
 These are analytical results with auxiliary algebra checks in Python.
 The new convergence proofs have not been formalized in Lean. Global
