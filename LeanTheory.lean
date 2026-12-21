@@ -84,6 +84,7 @@ public import LeanTheory.Design.EnvZOmpRATPStability
 public import LeanTheory.Design.EnvZOmpRPhosphatase
 public import LeanTheory.Design.EnvZStability
 public import LeanTheory.Design.EnvZStabilityAll
+public import LeanTheory.Design.EnvZTangent
 public import LeanTheory.Design.FutileCycle
 public import LeanTheory.Design.IDHGrowth
 public import LeanTheory.Design.IDHKP

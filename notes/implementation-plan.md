@@ -628,3 +628,8 @@ note 180 (1) for continuous signals on a compact measured space from
 pointwise derivative and relative error hypotheses. Verify the residuals
 for the actual EnvZ equations next. Existence of the invariant measure
 and convergence to the limiting configuration are separate tasks.
+
+LeanTheory.Design.EnvZTangent builds. Phase.nearby_estimate checks
+the coefficient neighborhood step of (1) with standard axioms. The
+bridge to the mass-action field and proof of entry into the neighborhood
+are separate.

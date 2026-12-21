@@ -309,3 +309,11 @@ and θ ≥ −1/8 imply the integrated 1/8 estimate and the integrated
 five-signal energy bound. The constants are independent of the space,
 the measure and the flow. The model-specific bound on the four
 residuals, compact invariant set and measure construction remain separate.
+
+[EnvZTangent](../../../LeanTheory/Design/EnvZTangent.lean) now supplies
+the pointwise error estimate by compactness on the unit sphere of
+signals. Phase.nearby_estimate concludes both integrated inequalities
+from the four differentiated equations with coefficient vectors in
+one neighborhood of the limiting vector. Each vector includes the
+two variable effective transfer speeds and the actual ratio O/A.
+The neighborhood is independent of the flow and invariant measure.
