@@ -657,3 +657,5 @@ without certified integration error bounds.
 [Variable growth and delivery](164_variable.md) proves synchronization for arbitrary shared waveforms at slow growth and delivery.
 
 [Output release](165_release.md) controls time variation of the free pool by delivery and dissociation during the memory of the sensor.
+
+[Fixed point index](166_index.md) forces robust triples of periodic responses and a negative index under arbitrarily weak two-rate interventions if convergence fails.

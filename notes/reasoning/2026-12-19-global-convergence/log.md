@@ -1159,3 +1159,7 @@ A corrected output difference and compactness of translated inputs prove attract
 ### 165. A time-dependent weight
 
 Averaging a delayed square against free output replaces its peak by the amount replenished during the delay.
+
+### 166. Index of the period map
+
+Interpolate association fluxes to move periodic solutions off the unit circle. Degree and transversality force a positive even number of remote responses.
