@@ -105,6 +105,9 @@ public import LeanTheory.Design.EnvZInitial
 public import LeanTheory.Theory.Stability.FamilyLimit
 public import LeanTheory.Design.EnvZUniform
 public import LeanTheory.Design.EnvZCritical
+public import LeanTheory.Design.EnvZCriticalCone
+public import LeanTheory.Design.EnvZCriticalLimit
+public import LeanTheory.Design.EnvZCriticalGlobal
 public import LeanTheory.Design.EnvZOutputTail
 public import LeanTheory.Design.EnvZComparisons
 public import LeanTheory.Design.EnvZTurnoverExample

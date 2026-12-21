@@ -693,3 +693,5 @@ without certified integration error bounds.
 [182](182_critical.md) proves convergence below and at the undiluted threshold, with matching reciprocal bounds for a weighted deficit at equality.
 
 [183](183_output.md) transfers the critical reciprocal decay to free OmpR-P itself.
+
+[184](184_critical_global.md) proves global asymptotic stability in the critical band at arbitrary positive kinetic rates by a quadratic cone and compactness.
