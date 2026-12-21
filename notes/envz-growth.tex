@@ -23,9 +23,9 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 826177893186d357c6598c13450d64fc8e9aaa26/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo dd0810de5123e37277a13bf51d6f9d4734d66db0/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 826177893186d357c6598c13450d64fc8e9aaa26/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo dd0810de5123e37277a13bf51d6f9d4734d66db0/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -8105,10 +8105,6 @@ them to data requires equilibrium phosphorylation and abundance
 in the same conditions as the kinetic test. The two published
 measurements above do not jointly verify these hypotheses.
 
-\textbf{Proof of Theorem~\ref{thm:measured}.}
-Suppose a compact interior invariant set on the prescribed
-totals avoids the equilibrium. Restrict to a minimal such set. Every point of it is an accumulation point
-of a forward trajectory there, so the preceding bounds apply.
 Retain $s,\Delta,g,\lambda,q,L,M,W$ and the other notation
 from the proof of Theorem~\ref{thm:measuredpools}.
 
@@ -8193,7 +8189,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 826177893186d357c6598c13450d64fc8e9aaa26/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo dd0810de5123e37277a13bf51d6f9d4734d66db0/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{124}{physical_feedback}.}
@@ -8393,24 +8389,88 @@ $\kappa\downarrow1.011$ is asserted. In the full circuit the
 substrate inputs depend on the sensor itself, so this estimate
 alone does not imply convergence.
 
-\textbf{Closing the estimates.}
-Lean verifies the separate sensor and feedback inequalities.
-Their assembly using centred forms and the final numerical
-convergence test remain analytic. Since $\sum_i\Delta\xi_i=0$,
-centring each linear form at the midrange of its coefficients gives
+\begin{theorem}[Global convergence by a scalar gain test]
+\label{thm:scalargain}
+Fix positive reaction rates, $m\ge0$, positive totals $E,I$
+and a positive equilibrium on these totals. Suppose the sensor
+potential equations above have a solution with $\lambda\ge0$.
+Choose $0\le\rho<1$ with $y_*+E\le\rho I$. Put
+$j=\rho(1-(1-\rho)h_*/E)$ and choose
 \[
- \|\Delta L\|\le IB_0T/2,\quad
- \|\Delta M\|\le IB_1T/2,\quad
- \|\Delta(M-L)\|\le IeT/2.
+ w_y\ge(1+\delta)/y_*,\quad w_r\ge1/r_*,\quad
+ w_2\ge\sqrt{w_y^2+w_r^2},\quad
+ B_s\ge(1+\alpha+\lambda/K)E .
 \]
-The pointwise pool estimates give $\|\eta_a\|\le IA_0T$ and
-$\|\eta_p\|\le IB_1T$. Set $Y_0=(x-et_0)^{-1}$ and
-$R_0=(1-\rho)^{-1}$. Then $I/y_*\le Y_0$ and $I/r_*\le R_0$.
-In Theorem~\ref{thm:feedback} choose
+For $U_s=B_s+\rho E$, $V_s=B_s+E$, set
+\[
+ \mathcal G(U_s,V_s)=
+ w_y\{B_s/2+j(E/2+V_s)\}
+ +w_r\{(B_s+E)/2+V_s+E/2\}+w_2U_s .
+\]
+If $1.011\,\mathcal G(U_s,V_s)<1$, every nonnegative solution
+on the prescribed totals converges to the reference equilibrium,
+excluding at $m=0$ only the stationary mixture $P_0$.
+\end{theorem}
+
+This test uses dimensional concentrations and the actual occupancy
+of the removal complex. It imposes no fixed abundance ratio or
+phosphorylation interval. A candidate equilibrium and kinetic
+parameters suffice to evaluate it before any trajectory is known.
+In particular it can exploit a substantial free OmpR pool through
+the factor $1/r_*$. Failure of the test gives no evidence for
+multiple long-term responses.
+
+\begin{proof}
+The extremum argument of Theorem~\ref{thm:measuredpools} applies
+directly with these hypotheses. The oscillation of $L$ is at
+most $B_s$, so every accumulation point has
+$|\Delta y|\le U_s$, $|\Delta r|\le V_s$.
+By strict slack choose $\kappa>1.011$ and $U'>U_s,V'>V_s$
+with $\kappa\mathcal G(U',V')<1$. The nonnegative class on the
+prescribed totals is compact. Eventually the solution stays in
+the closed subset given by the enlarged bounds, since otherwise
+a subsequence would accumulate outside the original bounds.
+
+Use any finite interval in that tail. Since
+$\sum_i\Delta\xi_i=0$, subtract the midrange of the coefficients
+of each linear form. Their ranges and the total sensor mass give
+\[
+ \|\Delta L\|\le B_sT/2,\quad
+ \|\Delta M\|\le(B_s+E)T/2,\quad
+ \|\Delta(M-L)\|\le ET/2 .
+\]
+Also $\|\eta_a\|\le U'T$ and $\|\eta_p\|\le V'T$. Combining
+Theorems~\ref{thm:feedback} and~\ref{thm:sensorwindow} yields
+\[
+ T\le\kappa\mathcal G(U',V')T+
+ \kappa(w_y+w_r)B_W+\max_i C_i/\xi_{i*}.
+\]
+Thus the integral of each squared sensor deviation on the tail
+is finite. Through every accumulation point take a complete
+limiting path by translating the solution. On each bounded
+interval the integrals of the squared deviations tend to zero
+along these translates. Local uniform convergence therefore
+fixes all six sensor concentrations at equilibrium on the
+limiting path. The equation $0=h'=ka_*y-(K+m)h_*$ fixes $y=y_*$,
+and the regulator total gives $r=r_*$. The solution has a
+single accumulation point in a compact set and converges to it.
+\end{proof}
+\proofs{\lean{EnvZPoolCluster}{22}{pool_cluster},
+\lean{EnvZCentered}{54}{potential_norms},
+\lean{EnvZCentered}{135}{product_norms},
+\lean{EnvZSmallGain}{33}{small_gain},
+\lean{EnvZGainConvergence}{21}{reconstruct},
+\lean{EnvZGainConvergence}{47}{gain_convergence}.}
+
+\textbf{Proof of Theorem~\ref{thm:measured}.}
+Lean verifies the dynamical implication of the scalar test.
+We now give the separate numerical argument for the simpler
+tradeoff. Take $\rho=x+e$, $B_s=IB_0$ using
+$\lambda E/K\le I\rho\delta$. Then $U_s\le IA_0$, $V_s\le IB_1$.
+Set $Y_0=(x-et_0)^{-1}$ and $R_0=(1-\rho)^{-1}$, so that
+$I/y_*\le Y_0$ and $I/r_*\le R_0$. Choose
 $(w_y,w_r,w_2)=((1+\delta)Y_0,R_0,(1+\delta)\sqrt{Y_0^2+R_0^2})/I$.
-Combining with Theorem~\ref{thm:sensorwindow} gives
-$T\le(\kappa/1.011)HT+C_*$, where $C_*$ is independent of the
-interval for fixed $\kappa>1.011$ and
+Since $E\le eI$, $1.011\,\mathcal G(U_s,V_s)\le H$ with
 \[
 \begin{aligned}
  H=1.011\Big(& (1+\delta)Y_0\{B_0/2+j(e/2+B_1)\}
@@ -8450,16 +8510,12 @@ $3/10$ & 1 & 4.03888 & 0.80370 & 0.85870 & 0.91748\\
 At $\delta=z d_0$ the coefficients have weights
 $(1-z)^2,2z(1-z),z^2$. The
 \gc{computations/verify_competition.py}{rational checks}
-therefore give $H<1$. Fix $\kappa>1.011$ sufficiently close
-to $1.011$ that $(\kappa/1.011)H<1$. Thus $T$ is bounded
-independently of interval length, as are the two input norms
-by Theorem~\ref{thm:feedback}. But $\sum_i Z_i^2+\gamma_h^2+
-\gamma_p^2$ has positive minimum on the compact set. Its
-vanishing would fix all six sensor concentrations and then both
-free regulator pools at equilibrium. Its integral must therefore
-grow at least linearly in interval length, a contradiction.
-This proves the \gc{176_competition.md}{tradeoff}
-by Section~\ref{sec:boundary} and local attraction.
+therefore give $H<1$. Theorem~\ref{thm:scalargain} gives
+convergence on the prescribed totals. At positive growth,
+Section~\ref{sec:boundary} and local attraction extend this
+conclusion to arbitrary nonnegative starts. This completes the
+\gc{176_competition.md}{tradeoff proof}. The numerical reduction
+and this last extension remain outside Lean.
 
 \page{When free EnvZ rarely binds ADP}
 \label{sec:rareadp}
@@ -9468,7 +9524,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 826177893186d357c6598c13450d64fc8e9aaa26/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo dd0810de5123e37277a13bf51d6f9d4734d66db0/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -9842,7 +9898,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 826177893186d357c6598c13450d64fc8e9aaa26/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo dd0810de5123e37277a13bf51d6f9d4734d66db0/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -9884,8 +9940,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 826177893186d357c6598c13450d64fc8e9aaa26/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 826177893186d357c6598c13450d64fc8e9aaa26/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo dd0810de5123e37277a13bf51d6f9d4734d66db0/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo dd0810de5123e37277a13bf51d6f9d4734d66db0/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -10112,7 +10168,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 826177893186d357c6598c13450d64fc8e9aaa26/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo dd0810de5123e37277a13bf51d6f9d4734d66db0/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
@@ -10184,8 +10240,8 @@ auxiliary systems and give no counterexample in the autonomous
 model. Lean verifies the compact-flow exclusion in
 Theorem~\ref{thm:compactexclusion} and the conditional convergence
 of individual trajectories in Theorem~\ref{thm:rareconvergence}.
-The full parameter-based global convergence proofs remain
-outside Lean.
+Theorem~\ref{thm:scalargain} gives a Lean-verified global
+test on prescribed totals. The unrestricted problem remains open.
 
 \clearpage
 \begin{thebibliography}{99}
