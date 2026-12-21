@@ -1163,3 +1163,7 @@ Averaging a delayed square against free output replaces its peak by the amount r
 ### 166. Index of the period map
 
 Interpolate association fluxes to move periodic solutions off the unit circle. Degree and transversality force a positive even number of remote responses.
+
+### 167. Least action near the last failure
+
+Minimize additive flux cost over free periods just above the last failure. The endpoint derivative gives normality and a uniform adjoint estimate.

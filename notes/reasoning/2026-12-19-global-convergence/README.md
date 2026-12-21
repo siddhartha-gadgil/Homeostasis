@@ -659,3 +659,5 @@ without certified integration error bounds.
 [Output release](165_release.md) controls time variation of the free pool by delivery and dissociation during the memory of the sensor.
 
 [Fixed point index](166_index.md) forces robust triples of periodic responses and a negative index under arbitrarily weak two-rate interventions if convergence fails.
+
+[Free-period action](167_action.md) converts a last failure to small-action periodic solutions of an autonomous polynomial Hamiltonian with a second variation inequality.
