@@ -23,9 +23,9 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 618b44ba13ce12193b5701a66bc33a83eaafbf78/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo f583994d0c940700948f258bccd3ddaf8b403473/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 618b44ba13ce12193b5701a66bc33a83eaafbf78/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo f583994d0c940700948f258bccd3ddaf8b403473/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -9144,6 +9144,32 @@ $2\varepsilon\|x\|\|u\|\le\|x\|^2+\varepsilon^2 S$.
 \lean{EnvZPerturbation}{66}{perturbation},
 \lean{EnvZPerturbation}{109}{recover}.}
 
+\begin{corollary}[From pointwise errors to invariant averages]
+On a compact space with a finite Borel measure, let the translates
+$\phi_t$ be jointly continuous, measure preserving and satisfy
+$\phi_0=\mathrm{id}$. Suppose each of the five continuous signals
+$f$ has a continuous derivative signal $q$ with
+$\partial_t f(\phi_t z)=q(\phi_t z)$. For the fixed rates of
+Theorem~\ref{thm:rareperturb} there are $\eta,M>0$ independent
+of the space, measure and translates such that the pointwise
+condition $R(z)\le\eta S(z)$ and $\theta\ge-1/8$ imply
+\[
+ \int\Re\bigl((x-u_{\rm phys})\overline x\bigr)\ge
+ \tfrac18\int |x|^2,\qquad \int S\le M\int |x|^2 .
+\]
+\end{corollary}
+\begin{proof}
+Integrating the continuous derivative along translates gives
+differentiability in the uniform norm and hence in $L^2$.
+Pullback acts isometrically, so differentiation at zero respects
+all almost-everywhere linear dependencies among the signals.
+Differentiating the invariant inner product gives the skew
+identity on their span. Integrate the residual inequality and
+apply Theorem~\ref{thm:rareperturb}.
+\end{proof}
+\proofs{\lean{EnvZInvariant}{114}{invariant_span},
+\lean{EnvZInvariant}{183}{observable_bound}.}
+
 \textbf{Application to the invariant average.}
 Use the limiting rates in the theorem. Write
 $\lambda_0=(O/A)_{\rm lim}=O\rho$ and
@@ -9159,24 +9185,19 @@ acts on $\widehat u+\lambda_0X'=V'$, so no error proportional
 to $X''$ occurs. Differentiating $b_0'=G(X,b_0)$ gives linear
 equations in the five signals with coefficients converging
 uniformly to the displayed rows, by smoothness of $G$ and
-uniform convergence of the states. Thus $R\le o(1)S$.
-
-Use the complex span of the five signals in $L^2$ of the
-invariant probability. They are smooth along the flow with
-bounded time derivatives on each compact invariant set.
-Time differentiation is well defined on their classes. Every
-translate of a zero class still has zero norm by invariance,
-and the difference quotients converge in $L^2$ by boundedness
-of the derivatives. Differentiating the invariant inner product
-gives the required integration by parts. Hence eventually
+uniform convergence of the states. Thus $R(z)\le o(1)S(z)$
+pointwise, uniformly on the compact invariant sets. The signals
+are smooth along the flow and $\theta\to0$. The corollary gives
+eventually
 \[
  [X'd']\ge D_0^2/8,\qquad
  \|b_0'\|+\|u'\|+\|z'\|\le C_0D_0 ,
 \]
-using $z=E-X-t-p-c$. Lean certifies the perturbation and
-recovery bounds for abstract signals. The application to
-invariant measures, convergence of the coefficients and the
-nonlinear proof of Theorem~\ref{thm:rarecomplete} remain informal.
+using $z=E-X-t-p-c$. Lean certifies the passage from pointwise
+hypotheses to both integrated inequalities in the corollary.
+The construction of the invariant sets and measures, the
+model-specific residual estimate and the nonlinear proof of
+Theorem~\ref{thm:rarecomplete} remain informal.
 
 \textbf{Controlling the nonlinear remainder.}
 Write $j=Bz+KX$, bounded away from zero. Differentiate
