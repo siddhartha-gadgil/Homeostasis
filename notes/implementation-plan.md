@@ -59,6 +59,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Donor speed](reasoning/2026-12-19-global-convergence/236_lag.md) gives a 92% supply criterion with unrestricted nucleotide order and no lower phosphorylation cutoff.
 [Supply excess](reasoning/2026-12-19-global-convergence/237_excess.md) compares unused capacity with both regulator pools and treats arbitrary ratios of totals.
 [ADP residence](reasoning/2026-12-19-global-convergence/238_recycle.md) replaces capacity by actual production per available sensor under a nucleotide exit ordering.
+[Reaction occupancy](reasoning/2026-12-19-global-convergence/239_occupancy.md) uses a one-sided regulator bound and controls donor peaks even with fast catalysis.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

@@ -242,6 +242,10 @@ public import LeanTheory.Design.EnvZDrivenExcessFamily
 public import LeanTheory.Design.EnvZDrivenRecycle
 public import LeanTheory.Design.EnvZDrivenRecycleGlobal
 public import LeanTheory.Design.EnvZDrivenRecycleFamily
+public import LeanTheory.Design.EnvZDrivenFloor
+public import LeanTheory.Design.EnvZDrivenOccupancy
+public import LeanTheory.Design.EnvZDrivenFluxPools
+public import LeanTheory.Design.EnvZDrivenFluxPoolsFamily
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay

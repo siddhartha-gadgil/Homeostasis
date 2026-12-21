@@ -958,3 +958,12 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.recycle_pools
 #print axioms LeanTheory.CRN.Design.Critical.Driven.recycle_family
 #print axioms LeanTheory.CRN.Design.Critical.Driven.recycle_unbounded
+#print axioms LeanTheory.CRN.Design.Critical.Driven.upper_rows
+#print axioms LeanTheory.CRN.Design.Critical.Driven.recycle_floor
+#print axioms LeanTheory.CRN.Design.Critical.Driven.donor_deviation
+#print axioms LeanTheory.CRN.Design.Critical.Driven.bounded_split
+#print axioms LeanTheory.CRN.Design.Critical.Driven.occupancy_stock
+#print axioms LeanTheory.CRN.Design.Critical.Driven.occupancy_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.occupancy_pools
+#print axioms LeanTheory.CRN.Design.Critical.Driven.turnover_family
+#print axioms LeanTheory.CRN.Design.Critical.Driven.turnover_unbounded
