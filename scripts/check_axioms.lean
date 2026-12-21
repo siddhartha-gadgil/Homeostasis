@@ -1106,3 +1106,13 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.residence_test
 #print axioms LeanTheory.CRN.Design.Critical.Driven.residence_family
 #print axioms LeanTheory.CRN.Design.Critical.Driven.residence_unbounded
+#print axioms LeanTheory.CRN.Design.Critical.Driven.matched_exists
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Matched.output_bound
+#print axioms LeanTheory.CRN.Design.Critical.Driven.matched_complex
+#print axioms LeanTheory.CRN.Design.Critical.Driven.matched_family
+#print axioms LeanTheory.CRN.Design.Critical.Driven.matched_unbounded
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Matched.weight
+#print axioms LeanTheory.CRN.Design.Critical.Driven.matched_fast
+#print axioms LeanTheory.CRN.Design.Critical.Driven.matched_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.matched_test
+#print axioms LeanTheory.CRN.Design.Critical.Driven.relative_excess

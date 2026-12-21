@@ -298,6 +298,9 @@ public import LeanTheory.Design.EnvZDrivenSupply
 public import LeanTheory.Design.EnvZDrivenSupplyFamily
 public import LeanTheory.Design.EnvZDrivenSupplyTest
 public import LeanTheory.Design.EnvZDrivenResidenceFamily
+public import LeanTheory.Design.EnvZDrivenMatched
+public import LeanTheory.Design.EnvZDrivenMatchedGlobal
+public import LeanTheory.Design.EnvZDrivenMatchedFamily
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay

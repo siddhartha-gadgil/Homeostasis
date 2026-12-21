@@ -18,20 +18,19 @@ open Phase Sensor Filters Damping Set
 variable {k : Fin 11 → ℝ} {m E R : ℝ} {y : State}
   {S : Set State} {M : Filters.Index → ℝ}
 
-/-- Control donor displacement relative to steady donor at either nucleotide ordering. -/
-theorem relative_stock (hk : ∀ i, 0 < k i) (hm : 0 < m)
+/-- The donor comparison only needs a bound on the excess ADP displacement. -/
+theorem relative_excess (hk : ∀ i, 0 < k i) (hm : 0 < m)
     (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
     (h : ∀ i, Peak S (obs y i) (M i))
     (hr : R ≤ 1.43 * y 4)
     (hq' : 20 * (y 3 + y 5) ≤ y 1 + y 2)
-    (hha : y 7 ≤ 0.04 * y 0)
     (hd : 1000 * (y 3 + y 5) ≤ y 4)
     (hmin : ∀ x ∈ S, 0.42 * y 4 ≤ x 4)
-    {B : ℝ} (hB : M 6 ≤ y 7 * B) (hV : 2.1 * M 4 ≤ (y 6 + y 7) * B) :
-    M 0 ≤ (y 7 + 2 * (y 3 + y 5)) * B ∧ M 3 ≤ (y 3 + y 5) * B ∧
+    {B : ℝ} (hn : 0 ≤ B)
+    (hw : M 0 - 2 * M 3 ≤ 0.04 * (y 1 + y 2) * B)
+    (hV : 2.1 * M 4 ≤ (y 6 + y 7) * B) :
+    M 3 ≤ (y 3 + y 5) * B ∧
       M 0 + M 3 ≤ 0.19 * (y 1 + y 2) * B := by
-  have hn : 0 ≤ B := nonneg_of_mul_nonneg_right ((h 6).pos.trans hB) (hy.1 7)
-  have hu := Lifted.nucleotide_stock hk hm hy hS h
   let V := min (M 4 + M 5) (0.58 * y 4)
   let D := y 3 + y 5
   let q := D / (y 1 + y 2)
@@ -70,12 +69,6 @@ theorem relative_stock (hk : ∀ i, 0 < k i) (hm : 0 < m)
       mul_le_mul_of_nonneg_right hd' (h 5).pos,mul_le_mul_of_nonneg_left hV hD.le,
       mul_le_mul_of_nonneg_right hr' (mul_nonneg hD.le hn),mul_nonneg (mul_pos hD (hy.1 4)).le hn]
   change M 3 ≤ q * (M 0 + M 3) + P * V / y 4 at hi
-  have hw : M 0 - 2 * M 3 ≤ 0.04 * (y 1 + y 2) * B := by
-    apply le_of_mul_le_mul_left _ (add_pos (hy.1 0) (add_pos (hy.1 1) (hy.1 2)))
-    have ht' : M 6 ≤ 0.04 * y 0 * B := hB.trans (mul_le_mul_of_nonneg_right hha hn)
-    have hs := add_pos (hy.1 1) (hy.1 2)
-    linarith only [attenuate hk hm hy hS h,mul_le_mul_of_nonneg_left ht' hs.le,
-      mul_nonneg (mul_pos hs hs).le hn]
   have hy' : M 3 ≤ D * B := by
     by_contra! ht'
     have hqS : q * (y 1 + y 2) = D :=
@@ -89,10 +82,31 @@ theorem relative_stock (hk : ∀ i, 0 < k i) (hm : 0 < m)
         mul_le_mul_of_nonneg_right hq₁ (h 3).pos,ht']
     linarith only [hi,hb,hc,ht',hq₂,(h 3).pos]
   change 20 * D ≤ _ at hq'
-  refine ⟨?_,hy',?_⟩
-  · unfold D at hy'
-    linarith only [hy',hu,hB]
-  linarith only [hw,hy',mul_le_mul_of_nonneg_right hq' hn]
+  exact ⟨hy',by linarith only [hw,hy',mul_le_mul_of_nonneg_right hq' hn]⟩
+
+/-- Control donor displacement relative to steady donor at either nucleotide ordering. -/
+theorem relative_stock (hk : ∀ i, 0 < k i) (hm : 0 < m)
+    (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
+    (h : ∀ i, Peak S (obs y i) (M i))
+    (hr : R ≤ 1.43 * y 4)
+    (hq' : 20 * (y 3 + y 5) ≤ y 1 + y 2)
+    (hha : y 7 ≤ 0.04 * y 0)
+    (hd : 1000 * (y 3 + y 5) ≤ y 4)
+    (hmin : ∀ x ∈ S, 0.42 * y 4 ≤ x 4)
+    {B : ℝ} (hB : M 6 ≤ y 7 * B) (hV : 2.1 * M 4 ≤ (y 6 + y 7) * B) :
+    M 0 ≤ (y 7 + 2 * (y 3 + y 5)) * B ∧ M 3 ≤ (y 3 + y 5) * B ∧
+      M 0 + M 3 ≤ 0.19 * (y 1 + y 2) * B := by
+  have hn : 0 ≤ B := nonneg_of_mul_nonneg_right ((h 6).pos.trans hB) (hy.1 7)
+  have hu := Lifted.nucleotide_stock hk hm hy hS h
+  have hw : M 0 - 2 * M 3 ≤ 0.04 * (y 1 + y 2) * B := by
+    apply le_of_mul_le_mul_left _ (add_pos (hy.1 0) (add_pos (hy.1 1) (hy.1 2)))
+    have ht' : M 6 ≤ 0.04 * y 0 * B := hB.trans (mul_le_mul_of_nonneg_right hha hn)
+    have hs := add_pos (hy.1 1) (hy.1 2)
+    linarith only [attenuate hk hm hy hS h,mul_le_mul_of_nonneg_left ht' hs.le,
+      mul_nonneg (mul_pos hs hs).le hn]
+  obtain ⟨hy',hs⟩ := relative_excess hk hm hy hS h hr hq' hd hmin hn hw hV
+  exact ⟨by linarith only [hy',hu,hB],hy',hs⟩
+
 
 /-- Relative errors close at either nucleotide ordering. -/
 theorem relative_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E) (hR : 0 < R)
