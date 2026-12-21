@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo fd430c479a553452b537a0fab0e7570d23f4e098/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 2135135e4cfbfc278c9483a8a4af226d368bfde7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo fd430c479a553452b537a0fab0e7570d23f4e098/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 2135135e4cfbfc278c9483a8a4af226d368bfde7/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -146,6 +146,9 @@ Every other reaction and the EnvZ abundance can vary freely.
 Even for large $kI/m$, Theorem~\ref{thm:liftexit} gives a
 dissociation threshold for the removal complex that works
 independently of all eight rates outside the removal branch.
+For dilute protein pools, Theorem~\ref{thm:liftradius} gives
+one concentration bound for every positive growth rate and
+every EnvZ to OmpR ratio.
 
 \textbf{How long can recovery take?} With both free regulator pools
 very large, Theorem~\ref{thm:tentdecay} bounds the time to a
@@ -365,9 +368,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo fd430c479a553452b537a0fab0e7570d23f4e098/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 2135135e4cfbfc278c9483a8a4af226d368bfde7/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo fd430c479a553452b537a0fab0e7570d23f4e098/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 2135135e4cfbfc278c9483a8a4af226d368bfde7/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9880,7 +9883,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo fd430c479a553452b537a0fab0e7570d23f4e098/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 2135135e4cfbfc278c9483a8a4af226d368bfde7/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10427,7 +10430,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo fd430c479a553452b537a0fab0e7570d23f4e098/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 2135135e4cfbfc278c9483a8a4af226d368bfde7/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -13039,6 +13042,65 @@ each parameter choice has its own equilibrium and may have a
 different relaxation time. The estimate gives no common settling
 time across rates or evidence that cells meet the threshold.
 
+\subsection*{One concentration bound for every positive growth rate}
+Lowering both protein totals reduces the frequency of encounters
+even when their ratio stays fixed. To test stability without
+estimating growth relative to any individual reaction, compare
+the sum of the target concentrations with two scales. One is the
+closed OmpR-P set point $Y$. The other is $K/k$, the free
+OmpR-P concentration at which association per ADP-bound sensor
+matches the chemical exit rate of the removal complex.
+
+\begin{theorem}[A common concentration radius]\label{thm:liftradius}
+For positive rates and targets $E,I>0$ put
+\[
+ K=N+O,\qquad \beta=O/K,\qquad \alpha=\frac{CF}{B(D+F)},
+ \qquad Y=\frac{A\alpha}{k\beta},\qquad w=\frac9Y+\frac{9k}K .
+\]
+Suppose $w(I+E)<1$ and $2kI\le A\alpha$. For every $m>0$
+the unique positive equilibrium is globally asymptotically stable
+from every nonnegative initial state. Attraction is uniform on
+compact sets of starts at fixed parameters and targets.
+
+In particular, fix only $A\alpha$ and $k,N,O$. The single bound
+\[
+              I+E<\min\left\{\frac1w,\frac{A\alpha}{2k}\right\}
+\]
+suffices simultaneously for all positive abundance ratios $E/I$,
+all positive transfer rates $b,U,J$, every positive choice of
+$A,B,C,D,F$ preserving $A\alpha$, and all $m>0$.
+\end{theorem}
+\begin{proof}
+Use the joint maximum of Theorem~\ref{thm:liftexit} with
+weight $\exp(-w\mathcal D)$. On the target totals,
+$9k(I+E)<K$ and $9I<Y$, so $8ka\le K$ and $9y<Y$.
+Writing $\xi=y_*/Y$ and $\rho=1+2kY/K$ as before,
+$2kI\le A\alpha=k\beta Y$ gives $2\xi\le\beta$, and
+$\rho\xi=\xi+2ky_*/K<1$. The potential satisfies
+\[
+ \mathcal D'=k\beta a(Y-y)-m\mathcal D
+ \ge \tfrac89 k\beta aY-m(I+E).
+\]
+Since $8wY/9=4(1+\rho)$, the effective loss obeys
+\[
+ m+w\mathcal D'\ge m[1-w(I+E)]+4(1+\rho)ka\beta
+                  >4(1+\rho)ka\beta .
+\]
+This excludes a positive weighted maximum for each positive $m$.
+The displayed radius implies both hypotheses and depends only
+on the four fixed quantities, since they determine $Y$ and $w$.
+\end{proof}
+\proofs{\lean{EnvZLiftedSmall}{21}{small_totals},
+\lean{EnvZLiftedSmall}{104}{common_radius},
+\gc{219_small.md}{concentration bound}.}
+
+Here $I<Y/9$ rules out a positive closed equilibrium.
+The result predicts convergence under growth in a system with
+little regulator relative to the set point. It gives no claim
+of perfect adaptation or experimental calibration. The strict
+margin $m[1-w(I+E)]$ vanishes as growth slows, so the proof
+gives no common relaxation time.
+
 \subsection*{A relaxation time when both free regulator pools are abundant}
 When both free OmpR and free OmpR-P greatly outnumber EnvZ,
 redistribution of sensor can change only a small fraction of
@@ -14228,7 +14290,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo fd430c479a553452b537a0fab0e7570d23f4e098/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 2135135e4cfbfc278c9483a8a4af226d368bfde7/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -14602,7 +14664,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo fd430c479a553452b537a0fab0e7570d23f4e098/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 2135135e4cfbfc278c9483a8a4af226d368bfde7/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -14644,8 +14706,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo fd430c479a553452b537a0fab0e7570d23f4e098/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo fd430c479a553452b537a0fab0e7570d23f4e098/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 2135135e4cfbfc278c9483a8a4af226d368bfde7/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 2135135e4cfbfc278c9483a8a4af226d368bfde7/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -14872,7 +14934,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo fd430c479a553452b537a0fab0e7570d23f4e098/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 2135135e4cfbfc278c9483a8a4af226d368bfde7/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
