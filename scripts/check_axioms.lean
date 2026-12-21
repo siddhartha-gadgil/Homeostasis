@@ -912,3 +912,9 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.reserve_cost
 #print axioms LeanTheory.CRN.Design.Critical.Driven.reserve_global
 #print axioms LeanTheory.CRN.Design.Critical.Driven.reserve_family
+#print axioms LeanTheory.CRN.Design.Critical.Driven.scaled_stock
+#print axioms LeanTheory.CRN.Design.Critical.Driven.scaled_return
+#print axioms LeanTheory.CRN.Design.Critical.Driven.reserve_flux
+#print axioms LeanTheory.CRN.Design.Critical.Driven.replacement
+#print axioms LeanTheory.CRN.Design.Critical.Driven.capacity_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.capacity_family
