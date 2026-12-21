@@ -7,6 +7,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 ## 0. Current status
 
 [Critical relaxation](reasoning/2026-12-19-global-convergence/182_critical.md) gives all-rate convergence on and below the undiluted threshold and sharp aggregate decay at equality.
+[Output tail](reasoning/2026-12-19-global-convergence/183_output.md) proves the same reciprocal order for free OmpR-P.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

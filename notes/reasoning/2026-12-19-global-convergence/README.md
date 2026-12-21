@@ -691,3 +691,5 @@ without certified integration error bounds.
 [181](181_turnover.md) gives two Lean-verified global asymptotic stability tests under the abundance and phosphorylation hypotheses, with no explicit dilution comparison. One is independent of the ADP binding rate. A checked family has unbounded competition at fixed growth and totals.
 
 [182](182_critical.md) proves convergence below and at the undiluted threshold, with matching reciprocal bounds for a weighted deficit at equality.
+
+[183](183_output.md) transfers the critical reciprocal decay to free OmpR-P itself.
