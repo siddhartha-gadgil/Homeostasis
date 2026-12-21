@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 4d20eca2426a5c86b45040f5f6a2a55494b75fe8/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 979e63787215e7f906d8c356cd5118fee9ec2bb7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 4d20eca2426a5c86b45040f5f6a2a55494b75fe8/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 979e63787215e7f906d8c356cd5118fee9ec2bb7/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -94,9 +94,8 @@ every species and synthesis replenishes both protein pools.
 Fixing the kinetic rates, including the effects of ATP and ADP,
 isolates changes in abundance from changes in osmotic stimulus.
 
-Mattison and Kenney found that phosphorylation of OmpR markedly
-reduced its affinity for EnvZ and questioned the contribution of
-EnvZ phosphatase activity in vivo \cite{MK}. We study the ADP-dependent
+Studies of soluble EnvZ disagree on how phosphorylation changes
+OmpR binding \cite{MK,YCI}. We study the ADP-dependent
 mechanism of Fig.~2D in \cite{SF} as a kinetic hypothesis and compare
 an alternative in Section~\ref{sec:alternatives}.
 
@@ -360,9 +359,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 4d20eca2426a5c86b45040f5f6a2a55494b75fe8/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 979e63787215e7f906d8c356cd5118fee9ec2bb7/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 4d20eca2426a5c86b45040f5f6a2a55494b75fe8/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 979e63787215e7f906d8c356cd5118fee9ec2bb7/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9652,6 +9651,32 @@ $30$ seconds would meet the time comparison at a doubling time
 of $32.5$ minutes or longer. This conditional calculation leaves
 the ADP release comparison to be checked independently.
 
+\begin{corollary}[Weak binding of phosphorylated regulator]
+For $xI\le12E$, the following comparisons suffice for (iv)
+of Theorem~\ref{thm:measured}.
+\[
+ K\ge65m,\qquad N/k\ge4xI,\qquad 4A\ge O+65m .
+\]
+\end{corollary}
+\begin{proof}
+More generally, suppose $d_m\le D_0\le N+K/5$,
+$xI\le\theta K/k$ and $D_0+\theta(O+D_0)\le A$.
+Then $w_m\le6/5$ and $kxI w_m\le\theta(O+D_0)$,
+so the two terms in (iv) are at most $1$ and $1/5$.
+Take $D_0=13m\le K/5$ and $\theta=1/4$, using $N\le K$.
+\end{proof}
+\proofs{\lean{EnvZRemovalAffinity}{18}{affinity_bound},
+\lean{EnvZRemovalAffinity}{42}{weak_binding}.}
+
+Here $N/k$ is the dissociation constant for OmpR-P binding to
+ADP-bound EnvZ. The effective constant $K/k$ includes catalytic
+exit. Mattison and Kenney found that phosphorylation weakened
+OmpR binding to the soluble cytoplasmic fragment EnvZc \cite{MK}.
+Yoshida et al.\ reported similar affinities for the two forms
+\cite{YCI}. Neither comparison alone identifies the absolute
+dissociation constant of the model's ADP-bound state under the
+conditions in which $xI$ is measured.
+
 \Needspace{12\baselineskip}
 \textbf{Bounding both free regulator pools.}
 The two free forms of OmpR determine how rapidly the sensor
@@ -9849,7 +9874,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 4d20eca2426a5c86b45040f5f6a2a55494b75fe8/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 979e63787215e7f906d8c356cd5118fee9ec2bb7/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{124}{physical_feedback}.}
@@ -10396,7 +10421,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 4d20eca2426a5c86b45040f5f6a2a55494b75fe8/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 979e63787215e7f906d8c356cd5118fee9ec2bb7/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{21}{pool_core},
 \lean{EnvZExcursion}{46}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -11599,7 +11624,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 4d20eca2426a5c86b45040f5f6a2a55494b75fe8/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 979e63787215e7f906d8c356cd5118fee9ec2bb7/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -11973,7 +11998,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 4d20eca2426a5c86b45040f5f6a2a55494b75fe8/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 979e63787215e7f906d8c356cd5118fee9ec2bb7/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -12015,8 +12040,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 4d20eca2426a5c86b45040f5f6a2a55494b75fe8/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 4d20eca2426a5c86b45040f5f6a2a55494b75fe8/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 979e63787215e7f906d8c356cd5118fee9ec2bb7/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 979e63787215e7f906d8c356cd5118fee9ec2bb7/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -12243,7 +12268,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 4d20eca2426a5c86b45040f5f6a2a55494b75fe8/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 979e63787215e7f906d8c356cd5118fee9ec2bb7/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
@@ -12372,6 +12397,10 @@ derivatives}. \emph{Biochemistry} 41 (2002), 13876--13882.
 \href{https://pubmed.ncbi.nlm.nih.gov/11799122/}{Phosphorylation alters
 the interaction of the response regulator OmpR with its sensor kinase
 EnvZ}. \emph{J. Biol. Chem.} (2002).
+\bibitem{YCI} T. Yoshida, S. Cai and M. Inouye.
+\href{https://pubmed.ncbi.nlm.nih.gov/12453215/}{Interaction of EnvZ,
+a sensory histidine kinase, with phosphorylated OmpR, the cognate
+response regulator}. \emph{Mol. Microbiol.} 46 (2002), 1283--1294.
 \bibitem{LLS} S. Liu, Y. Lou and P. Song.
 \href{https://doi.org/10.1137/20M1320973}{A new monotonicity for principal
 eigenvalues with applications to time-periodic patch models}.
