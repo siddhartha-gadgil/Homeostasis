@@ -639,3 +639,10 @@ derives (1) from the full balanced eight-species field on prescribed totals
 in a coefficient neighborhood, using Phase.velocity_tangent and
 Phase.signal_derivatives. Remaining steps include entry into this
 neighborhood, invariant measure existence and nonlinear estimates.
+
+LeanTheory.Theory.Stability.FlowMeasure and LeanTheory.Design.EnvZStationary
+build. LeanTheory.FlowMeasure.invariant_probability and Phase.strict_flow
+use only standard axioms. This includes invariant probability existence and
+positive input energy without a steady state. Still open in Lean are
+the construction and localization of the compact flow and the upper bound
+contradicting (1).

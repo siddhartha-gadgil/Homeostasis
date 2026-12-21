@@ -333,3 +333,24 @@ signals, and eliminates the two total derivatives. No residual or
 spectral hypothesis remains. The coefficient neighborhood condition
 and the existence of such a measured flow are explicit assumptions.
 This supersedes the earlier status of the pointwise and averaging steps.
+
+### Probability and strict positivity
+
+[FlowMeasure](../../../LeanTheory/Theory/Stability/FlowMeasure.lean)
+proves LeanTheory.FlowMeasure.invariant_probability for any continuous
+real flow on a nonempty compact metric space. The fixed sets in the
+space of probabilities for times 1/n (positive integers n) are closed
+and nonempty by the discrete Krylov–Bogolyubov theorem. Common
+denominators and compactness yield a common fixed measure, invariant
+at all rational times, then all real times by weak continuity.
+
+[EnvZStationary](../../../LeanTheory/Design/EnvZStationary.lean)
+proves Phase.stationary_ae and Phase.strict_flow. Zero energy in the
+five signals makes them vanish along almost every trajectory, using
+countably many rational times then continuity. Differentiating the
+vanishing first signal and using both totals forces every velocity
+to vanish. Thus a nonempty compact metric flow in the coefficient
+neighborhood on the prescribed totals with no steady state admits
+an invariant probability with positive input energy and (1) with 1/8.
+Entry into this neighborhood and the contradictory upper estimate
+remain separate.

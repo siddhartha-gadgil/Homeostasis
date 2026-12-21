@@ -85,6 +85,7 @@ public import LeanTheory.Design.EnvZOmpRATPStability
 public import LeanTheory.Design.EnvZOmpRPhosphatase
 public import LeanTheory.Design.EnvZStability
 public import LeanTheory.Design.EnvZStabilityAll
+public import LeanTheory.Design.EnvZStationary
 public import LeanTheory.Design.EnvZTangent
 public import LeanTheory.Design.FutileCycle
 public import LeanTheory.Design.IDHGrowth
@@ -175,6 +176,7 @@ public import LeanTheory.Theory.KAM.WeightedEll1Z2
 public import LeanTheory.Theory.Markov.FiniteChain
 public import LeanTheory.Theory.Stability.AbstractEnergy
 public import LeanTheory.Theory.Stability.BlockBounds
+public import LeanTheory.Theory.Stability.FlowMeasure
 public import LeanTheory.Theory.Stability.Newcomb
 public import LeanTheory.Theory.Stability.RiccatiComparison
 public import LeanTheory.Theory.Stability.Suydam
