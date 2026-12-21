@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 84f7d0f338054798550cc2c78ffb103958e61c44/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 965aba1944ee02d18c6d1b560e4c3981e5b5bc7c/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 84f7d0f338054798550cc2c78ffb103958e61c44/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 965aba1944ee02d18c6d1b560e4c3981e5b5bc7c/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -360,9 +360,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 84f7d0f338054798550cc2c78ffb103958e61c44/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 965aba1944ee02d18c6d1b560e4c3981e5b5bc7c/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 84f7d0f338054798550cc2c78ffb103958e61c44/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 965aba1944ee02d18c6d1b560e4c3981e5b5bc7c/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -1798,6 +1798,132 @@ these constants is established. The earlier
 \gc{70_frozen_copy.md}{analytic result} has broader uniformity
 in transfer kinetics and growth. The argument here gives explicit
 comparisons and a Lean proof of stability in the stated region.
+
+\subsection*{A growth bound proportional to EnvZ abundance}
+The transfer complex can release OmpR without transferring
+phosphate, or it can deliver phosphate before dissociation.
+In either case EnvZ must first acquire the phosphate from ATP.
+This supply limit provides a stability test that uses none of
+the three transfer parameters. It is useful when the available
+kinetic information concerns nucleotide exchange and OmpR-P
+removal.
+
+\begin{theorem}[Balanced and linear supply tests]\label{thm:centeredsupply}
+Fix positive reaction rates, $E,I>0$ and $m>0$. Write
+\[
+ K=k_{10}+k_{11},\quad \xi=y_*/Y,\quad
+ f=\frac{k_3 k_5}{k_3+k_4+k_5},\qquad
+ G=\max\{2,1+k_9Y/K\}.
+\]
+The positive equilibrium is globally asymptotically stable
+from every nonnegative start if $\xi<1$ and
+\[
+ k_9E(1+\xi)(K+m+k_9Y)
+    <(1-\xi)m(K+m+\xi k_9Y).
+\]
+A sufficient condition requiring no equilibrium concentrations is
+\[
+                   \boxed{m\ge E(f/Y+k_9G)} .
+\]
+The same linear bound works for all $I,k_6,k_7,k_8>0$.
+For unit values of the remaining eight rates it becomes
+$3m\ge7E$. For each fixed parameter choice attraction is uniform
+on compact sets of initial states.
+\end{theorem}
+\proofs{\lean{EnvZCopySupply}{50}{balanced_global},
+\lean{EnvZCopySupply}{104}{linear_global},
+\lean{EnvZCopySupply}{131}{uniform_transfer},
+\lean{EnvZCopySupply}{139}{normalized}.}
+
+\begin{proof}
+\textbf{Centering at equilibrium.}
+Compare a point $x$ on a compact invariant set on the prescribed
+totals with $x_*$. Use the preceding coordinates $X,D,A_1$
+for $\Delta x=x-x_*$. Define six new coordinates by
+\[
+ R_i=D+(1-\xi)(X_i-A_1)-(1-\xi)D\,\mathbf1_{\{i=H\}},
+ \qquad R=(Q,Z_c,A_c,T_c,H_c,V_c).
+\]
+These determine the displacement when $\xi<1$. Indeed $A_c=D$,
+and $X_0=0$ lets us recover $A_1$ from $Q$, then all of $X$.
+The definitions and totals recover $\Delta x$. In particular
+\[
+        (1-\xi)\beta\Delta y=\beta Q-\xi A_c+(1-\beta)H_c.
+\]
+Let $g=k_6 r$ and $v=k_6p_*$. The forcing in the preceding
+proof now has the form
+$\zeta=(1-\xi)k_1\alpha\Delta a-k_9a\beta\Delta y$.
+Substituting in the equations for $X,D$ gives
+$R'=F-mR-k_9a\beta\Delta y\,\mathbf1$ with
+\[
+\begin{aligned}
+ F_Q&=k_8(V_c-Q),\\
+ F_Z&=k_2(A_c-Z_c)+k_3\theta(T_c-Z_c)+k_2\alpha(Q-Z_c),\\
+ F_A&=k_1(Z_c-A_c)+k_9Y(H_c-\xi A_c),\\
+ F_T&=(k_4+k_5)(Z_c-T_c),\qquad F_H=K(\xi A_c-H_c),\\
+ F_V&=g(T_c-V_c)+v(H_c-V_c)+k_7(Q-V_c).
+\end{aligned}
+\]
+The last row has only nonnegative rates multiplying differences.
+Thus even very fast transfer association cannot amplify a
+maximum of these coordinates.
+\proofs{\lean{EnvZCopyCentered}{33}{evolution},
+\lean{EnvZCopyCentered}{62}{output},
+\lean{EnvZCopyCentered}{68}{injective}.}
+
+\textbf{Balancing the two removal terms.}
+Set $\lambda=\xi+m(1-\xi)/(K+m+k_9Y)$, so $\xi<\lambda<1$.
+Over the invariant set maximize absolute row values, dividing
+$|H_c|$ by $\lambda$ first. Call the maximum $U$. The output
+identity bounds the common forcing by $k_9E(1+\xi)U/(1-\xi)$.
+If $U>0$, fix the sign making an attaining row positive. For
+any such row other than $H_c$ the signed contribution from $F$
+is at most $k_9Y(\lambda-\xi)U$. At $H_c$ it is at most
+$-K(\lambda-\xi)U$. Including dilution, the two available
+decay coefficients agree since
+\[
+ m-k_9Y(\lambda-\xi)=m\lambda+K(\lambda-\xi)
+       =m\frac{K+m+\xi k_9Y}{K+m+k_9Y}.
+\]
+By the first test this coefficient exceeds $k_9E(1+\xi)/(1-\xi)$.
+The signed derivative would be negative at a maximum along a
+complete trajectory. Hence $U=0$ and the invariant set consists
+only of the equilibrium. The joint limit set argument of
+Theorem~\ref{thm:criticalglobal} gives global asymptotic stability.
+\proofs{\lean{EnvZCopySupply}{25}{balance},
+\lean{EnvZCopyCentered}{107}{forcing},
+\lean{EnvZCopyCentered}{127}{strict},
+\lean{EnvZCopyCentered}{178}{attract}.}
+
+\textbf{Eliminating the equilibrium input.}
+The balances of $p+c$ and $y+h$ give $my_*<k_5t_*$.
+Since $(k_4+k_5+m)t_*=k_3z_*$ and $z_*+t_*\le E$,
+\[
+                  my_*<k_5t_*< f E .
+\]
+The linear test therefore implies $m(1-\xi)>k_9EG>0$.
+For $0\le\xi\le1$,
+\[
+       (1+\xi)(K+m+k_9Y)\le G(K+m+\xi k_9Y).
+\]
+Both sides are affine in $\xi$ and the endpoint inequalities
+follow from the two terms defining $G$. This proves the balanced
+test including the equality case of the linear test.
+\end{proof}
+\proofs{\lean{EnvZCopySupply}{62}{supply_bound},
+\lean{EnvZCopySupply}{86}{gain_bound}.}
+
+The \gc{189_centered_supply.md}{linear cutoff} tends to zero
+with $E$ and applies even to abundant sensor if growth is fast
+enough. A small $E/I$ alone is insufficient to verify it.
+Theorem~\ref{thm:uniformbinding} instead covers small $m/E$
+near and above threshold, with constants depending on transfer
+dissociation and delivery. The two explicit comparisons can
+leave intermediate values of $m/E$ undecided. The earlier
+\gc{70_frozen_copy.md}{qualitative theorem} covers every growth
+rate for sufficiently small $k_9E$, uniformly in transfer rates,
+without giving this numerical bound. None of these sufficient
+conditions identifies a physiological onset of instability.
 
 \page{All protein totals near equal rates}
 \label{sec:equal}
@@ -9275,7 +9401,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 84f7d0f338054798550cc2c78ffb103958e61c44/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 965aba1944ee02d18c6d1b560e4c3981e5b5bc7c/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{124}{physical_feedback}.}
@@ -9808,7 +9934,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 84f7d0f338054798550cc2c78ffb103958e61c44/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 965aba1944ee02d18c6d1b560e4c3981e5b5bc7c/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{21}{pool_core},
 \lean{EnvZExcursion}{46}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -10831,7 +10957,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 84f7d0f338054798550cc2c78ffb103958e61c44/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 965aba1944ee02d18c6d1b560e4c3981e5b5bc7c/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -11205,7 +11331,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 84f7d0f338054798550cc2c78ffb103958e61c44/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 965aba1944ee02d18c6d1b560e4c3981e5b5bc7c/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -11247,8 +11373,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 84f7d0f338054798550cc2c78ffb103958e61c44/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 84f7d0f338054798550cc2c78ffb103958e61c44/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 965aba1944ee02d18c6d1b560e4c3981e5b5bc7c/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 965aba1944ee02d18c6d1b560e4c3981e5b5bc7c/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -11475,7 +11601,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 84f7d0f338054798550cc2c78ffb103958e61c44/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 965aba1944ee02d18c6d1b560e4c3981e5b5bc7c/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
