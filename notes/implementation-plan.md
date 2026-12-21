@@ -23,6 +23,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Slow and zero growth](reasoning/2026-12-19-global-convergence/200_slow_growth.md) removes the supply condition by using a preliminary pool estimate.
 [Catalytic damping](reasoning/2026-12-19-global-convergence/201_damping.md) gives a global theorem using a free ADP measurement and catalytic flux.
 [Joint dissipation](reasoning/2026-12-19-global-convergence/202_joint.md) removes the catalytic flux comparison from the free ADP occupancy theorem.
+[Transfer share](reasoning/2026-12-19-global-convergence/203_share.md) removes the sensor occupancy measurement, leaving two kinetic inequalities.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

@@ -121,11 +121,12 @@ theorem size_smul (ν : MeasureTheory.Measure Y) [MeasureTheory.IsFiniteMeasure 
 
 /-- Finite-time bound for both physical inputs, expressed in terms of
 sensor deviations and multiplicative errors. -/
-theorem physical_feedback (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
-    (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E) (hR : 0 < R)
+theorem feedback_share (k : Fin 11 → ℝ) (m E R J₀ : ℝ) (x : Fin 8 → ℝ)
+    (hk : ∀ i, 0 < k i) (hm : 0 ≤ m)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (l : Potential (freeze k x hk hx.1) (k 10))
-    (hρ : x 6 + E ≤ ρ * R) (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ < 1)
+    (hj : l.rate * x 3 / x 4 /
+      (m + k 8 * ((k 10 + l.rate) / (k 9 + k 10)) * x 0 + l.rate * x 3 / x 4) ≤ J₀)
     (y : C(Y, Fin 8 → ℝ)) (ty : ∀ z, envzCons (y z) = ![E, R])
     (a b N : ℝ) (ha : 1 / x 6 ≤ a) (hb : 1 / x 4 ≤ b)
     (hn : 0 ≤ N) (hN : a ^ 2 + b ^ 2 ≤ N ^ 2)
@@ -137,7 +138,7 @@ theorem physical_feedback (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → �
         (Phase.velocity k m E R (y (γ r)) i) r) →
       let ν := Phase.occupation γ s t
       energy s t (fun r => inputH x (y (γ r))) + energy s t (fun r => inputP x (y (γ r))) ≤
-        a * (size ν L + share ρ (x 7 / E) * (size ν (M - L) + size ν P)) +
+        a * (size ν L + J₀ * (size ν (M - L) + size ν P)) +
         b * (size ν M + size ν P + size ν (M - L)) + N * size ν A + C (γ s, γ t) := by
   let u := k 8 * ((k 10 + l.rate) / (k 9 + k 10)) * x 0
   let v := l.rate * x 3 / x 4
@@ -153,8 +154,6 @@ theorem physical_feedback (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → �
     rw [← add_div,div_le_one hd]
     unfold D
     linarith
-  have hj : v / D ≤ share ρ (x 7 / E) :=
-    equilibrium_share k m E R ρ u x hk hm hE hR hx tx l hρ hρ₀ hρ₁ hu
   have ha₀ := div_nonneg zero_le_one (hx.1 6).le
   have hb₀ := (one_div_pos.mpr (hx.1 4)).le
   refine ⟨⟨fun z => (a+b)*(‖W z.1‖ / Real.sqrt D),by fun_prop⟩,?_,?_⟩
@@ -198,5 +197,29 @@ theorem physical_feedback (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → �
     size_smul _ _ _ hb₀]
   exact add_le_add (mul_le_mul_of_nonneg_right ha (norm_nonneg _))
     (mul_le_mul_of_nonneg_right hb (norm_nonneg _))
+
+theorem physical_feedback (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
+    (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E) (hR : 0 < R)
+    (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
+    (l : Potential (freeze k x hk hx.1) (k 10))
+    (hρ : x 6 + E ≤ ρ * R) (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ < 1)
+    (y : C(Y, Fin 8 → ℝ)) (ty : ∀ z, envzCons (y z) = ![E, R])
+    (a b N : ℝ) (ha : 1 / x 6 ≤ a) (hb : 1 / x 4 ≤ b)
+    (hn : 0 ≤ N) (hN : a ^ 2 + b ^ 2 ≤ N ^ 2)
+    (L M A P : C(Y, ℝ))
+    (hL : ∀ z, L z = l.L (y z) - l.L x) (hM : ∀ z, M z = l.M (y z) - l.M x)
+    (hA : ∀ z, A z = errorH x (y z)) (hP : ∀ z, P z = errorP x (y z)) :
+    ∃ C : C(Y × Y, ℝ), (∀ z, y z = x → C (z,z) = 0) ∧ ∀ (γ : C(ℝ, Y)) (s t : ℝ), s ≤ t →
+      (∀ r ∈ Set.Ioo s t, ∀ i, HasDerivAt (fun u => y (γ u) i)
+        (Phase.velocity k m E R (y (γ r)) i) r) →
+      let ν := Phase.occupation γ s t
+      energy s t (fun r => inputH x (y (γ r))) + energy s t (fun r => inputP x (y (γ r))) ≤
+        a * (size ν L + share ρ (x 7 / E) * (size ν (M - L) + size ν P)) +
+        b * (size ν M + size ν P + size ν (M - L)) + N * size ν A + C (γ s, γ t) := by
+  apply feedback_share k m E R _ x hk hm hx tx l _ y ty a b N ha hb hn hN L M A P hL hM hA hP
+  exact equilibrium_share k m E R ρ _ x hk hm hE hR hx tx l hρ hρ₀ hρ₁
+    (mul_pos (mul_pos (hk 8) (div_pos (add_pos_of_pos_of_nonneg (hk 10) l.nonneg)
+      (add_pos (hk 9) (hk 10)))) (hx.1 0))
+
 
 end LeanTheory.CRN.Design.Sensor

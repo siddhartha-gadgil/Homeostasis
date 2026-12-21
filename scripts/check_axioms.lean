@@ -571,3 +571,12 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Damping.occupancy
 #print axioms LeanTheory.CRN.Design.Critical.Damping.weak_balances
 #print axioms LeanTheory.CRN.Design.Critical.Damping.weak_separation
+#print axioms LeanTheory.CRN.Design.Sensor.feedback_share
+#print axioms LeanTheory.CRN.Design.Sensor.endpoint_share
+#print axioms LeanTheory.CRN.Design.Sensor.Share.offset
+#print axioms LeanTheory.CRN.Design.Sensor.Share.band_gain
+#print axioms LeanTheory.CRN.Design.Sensor.Share.cover
+#print axioms LeanTheory.CRN.Design.Critical.Damping.from_endpoints
+#print axioms LeanTheory.CRN.Design.Critical.Damping.abundance
+#print axioms LeanTheory.CRN.Design.Critical.Damping.trace_balances
+#print axioms LeanTheory.CRN.Design.Critical.Damping.trace_separation

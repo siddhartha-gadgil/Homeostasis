@@ -17,20 +17,21 @@ namespace LeanTheory.CRN.Design.Critical.Damping
 open Phase Sensor Sensor.SectorEnergy Set Filter
 open scoped Topology
 
-/-- A scalar test using the equilibrium free ADP occupancy. -/
-theorem certified (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : State)
+/-- A continuous endpoint estimate on compact cores implies global stability. -/
+theorem from_endpoints (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : State)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E) (hr : 0 < R)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (l : Potential (freeze k x hk hx.1) (k 10))
     (hρ : x 6 + E ≤ ρ * R) (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ ≤ 1)
-    (B D j q c : ℝ) (hc : 1.011 < c)
-    (hD : 0 ≤ D) (hq : 0 ≤ q) (hd : E ≤ D * x 0)
-    (wgt δ : ℝ) (hw' : 0 < wgt) (hδ : 0 ≤ δ)
-    (hj : Certificate m (k 8 * ((k 10 + l.rate) / (k 9 + k 10)) * x 0)
-      (l.rate * x 3 / x 4) D j wgt δ)
-    (hQ : (D * B / 2) ^ 2 * (1 + 4 * δ) + (j * (3 * (B + E) / 2)) ^ 2 ≤ q ^ 2)
-    (hB : (1 + l.a + l.extra) * E ≤ B)
-    (hs : c * SectorEnergy.gain x B E (B + ρ * E) q < 1) : Cut.ClassGlobal k m E R := by
+    (B : ℝ) (hB : (1 + l.a + l.extra) * E ≤ B)
+    (Hend : ∀ {Y : Type} [TopologicalSpace Y] [CompactSpace Y] [MeasurableSpace Y] [BorelSpace Y]
+      (y : C(Y, State)), (∀ z, envzCons (y z) = ![E, R]) → (∀ z i, 0 ≤ y z i) →
+      (∀ z, |y z 6 - x 6| ≤ B + ρ * E ∧ |y z 4 - x 4| ≤ B + E) →
+      ∃ Q : C(Y × Y, ℝ), (∀ z, y z = x → Q (z, z) = 0) ∧ ∀ (γ : C(ℝ, Y)) (s t : ℝ), s ≤ t →
+        (∀ r ∈ Set.Ioo s t, ∀ i, HasDerivAt (fun a => y (γ a) i)
+          (velocity k m E R (y (γ r)) i) r) →
+        ∀ i : Fin 6, energy s t (fun a => y (γ a) (index i) - x (index i)) ≤
+          x (index i) * Q (γ s, γ t)) : Cut.ClassGlobal k m E R := by
   suffices hat : Attractor k m E R x by
     have ht : x 4 + x 5 + x 6 + x 7 = R := congrFun tx 1
     apply Cut.class_global hk hE hr hm
@@ -62,15 +63,12 @@ theorem certified (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : State)
   intro S hS hbar w hw
   have pool := pool_core k m E R ρ x hk hm hE hx tx l hρ hρ₀ hρ₁ S hS.compact
     hS.totals hS.nonneg (barrier hS hbar) (lift hS)
-  have hb : 0 ≤ B := le_trans (mul_nonneg (add_nonneg (add_nonneg zero_le_one
-    (l.bounds (hk 10).le).1) (le_max_left _ _)) hE.le) hB
   let _ : CompactSpace S := isCompact_iff_compactSpace.mp hS.compact
   let u : C(S, State) := ⟨Subtype.val,continuous_subtype_val⟩
-  obtain ⟨Q,hQ,H⟩ := endpoint k m E R x hk hm hE hx tx l u
+  obtain ⟨Q,hQ,H⟩ := Hend u
     (fun z => hS.totals _ z.property) (fun z => hS.nonneg _ z.property)
-    B (B + ρ * E) D j q c hc (by positivity) hb hD hq hd wgt δ hw' hδ hj hQ (.inl hB)
     (fun z => ⟨(pool _ z.property).2.1.trans (add_le_add hB le_rfl),
-      (pool _ z.property).2.2.trans (add_le_add hB le_rfl)⟩) hs
+      (pool _ z.property).2.2.trans (add_le_add hB le_rfl)⟩)
   have cv : Continuous (velocity k m E R) := by
     apply continuous_pi
     intro i
@@ -115,6 +113,27 @@ theorem certified (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : State)
     ⟨fun v => x (index i) * Q v,by fun_prop⟩ (by simp [hQ z rfl])
     (fun s => g s (index i) - x (index i)) (by fun_prop) _ t
   exact fun a b hab => H γ a b hab (fun s _ => hdg s) i
+
+/-- A scalar test using the equilibrium free ADP occupancy. -/
+theorem certified (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : State)
+    (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E) (hr : 0 < R)
+    (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
+    (l : Potential (freeze k x hk hx.1) (k 10))
+    (hρ : x 6 + E ≤ ρ * R) (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ ≤ 1)
+    (B D j q c : ℝ) (hc : 1.011 < c)
+    (hD : 0 ≤ D) (hq : 0 ≤ q) (hd : E ≤ D * x 0)
+    (wgt δ : ℝ) (hw' : 0 < wgt) (hδ : 0 ≤ δ)
+    (hj : Certificate m (k 8 * ((k 10 + l.rate) / (k 9 + k 10)) * x 0)
+      (l.rate * x 3 / x 4) D j wgt δ)
+    (hQ : (D * B / 2) ^ 2 * (1 + 4 * δ) + (j * (3 * (B + E) / 2)) ^ 2 ≤ q ^ 2)
+    (hB : (1 + l.a + l.extra) * E ≤ B)
+    (hs : c * SectorEnergy.gain x B E (B + ρ * E) q < 1) : Cut.ClassGlobal k m E R := by
+  have hb : 0 ≤ B := le_trans (mul_nonneg (add_nonneg (add_nonneg zero_le_one
+    (l.bounds (hk 10).le).1) (le_max_left _ _)) hE.le) hB
+  apply from_endpoints k m E R ρ x hk hm hE hr hx tx l hρ hρ₀ hρ₁ B hB
+  intro Y _ _ _ _ y ty nn hy
+  exact endpoint k m E R x hk hm hE hx tx l y ty nn
+    B (B + ρ * E) D j q c hc (by positivity) hb hD hq hd wgt δ hw' hδ hj hQ (.inl hB) hy hs
 
 /-- A scalar test using the equilibrium free ADP occupancy. -/
 theorem sector_global (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : State)
