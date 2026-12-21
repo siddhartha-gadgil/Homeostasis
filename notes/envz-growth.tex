@@ -23,9 +23,9 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 4a51e25b23c28d828ca0a8b6d7a307b1d5c2932a/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo ccd083553ca05a6a4c3ca2bd4b58ec219fa4b0df/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 4a51e25b23c28d828ca0a8b6d7a307b1d5c2932a/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo ccd083553ca05a6a4c3ca2bd4b58ec219fa4b0df/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -8237,12 +8237,86 @@ and hence invertibility for $s\ne0$, justifying superposition.
 \lean{EnvZSensorGain}{130}{static_gain},
 \lean{EnvZSensorGain}{223}{sensor_gain}.}
 
+\begin{theorem}[Sensor response on every finite interval]
+\label{thm:sensorwindow}
+Under the hypotheses of Theorem~\ref{thm:sensorgain}, fix a
+compact observation space carrying continuous concentrations on
+the equilibrium totals. Write $\|f\|_{[l,h]}^2=\int_l^h|f(t)|^2\,dt$.
+For every $\kappa>1.011$ and sensor coordinate $i$ there is a
+finite constant $C_i$ such that
+\[
+ \|\Delta\xi_i\|_{[l,h]}
+ \le\kappa\,\xi_{i*}
+       \big(\|\gamma_h\|_{[l,h]}+\|\gamma_p\|_{[l,h]}\big)+C_i
+\]
+for every $l\le h$ and every continuous path solving the
+balanced equations in the interior. The constant is independent
+of the path and interval.
+\end{theorem}
+
+\begin{proof}
+First allow a residual vector $e$ in the six frequency equations,
+retaining the zero total for $\mathbf d$. We claim that for some
+$M_i>0$ independent of frequency,
+\[
+ |d_i|\le \kappa\,\xi_{i*}(|\gamma_h|+|\gamma_p|)
+                     +M_i\|e\|_\infty .
+\]
+Homogenize the equations by replacing $i\omega$ by $i\lambda$
+and multiplying all other terms by $\sigma$. Normalize
+$(\sigma,\lambda)$ and the joint vector of deviations and
+inputs to unit norm. On the exact locus with $\sigma\ne0$,
+Theorem~\ref{thm:sensorgain} gives strict slack since zero
+inputs would force all deviations to vanish. For $\sigma=0$
+the deviations vanish directly, so the inputs again cannot
+both be zero. Compactness gives a uniform penalty for residuals
+away from this locus. Rescaling to $(1,\omega)$ can only
+increase that penalty.
+
+For signals satisfying the skew inner product identities,
+compress the proposed derivatives to the span of the six
+deviations and diagonalize as in the finite-interval Gram
+argument below. The inputs need no derivatives. Multiply the
+estimate in each mode by the modulus of its output and sum.
+Cauchy--Schwarz applied separately to each input gives the sum
+of their norms with the original coefficient $\kappa$, plus
+$M_i$ times the sum of the six residual norms.
+
+On the interval, integration by parts leaves the difference
+of the final and initial Gram matrices. Append the two endpoint
+values to each deviation, and half the initial and minus half
+the final value to its derivative. This cancels the boundary
+form and preserves the exact mass constraint. Append
+the endpoint values to both inputs as well. The residuals are
+confined to the two added coordinates, where the corrected
+derivatives differ from the actual endpoint velocities.
+Compactness bounds their norms and the extra input terms
+uniformly. Dropping the endpoint terms from the output norm
+proves the assertion.
+\end{proof}
+\proofs{\lean{EnvZSensorResidual}{120}{robust_gain},
+\lean{EnvZSensorAverage}{72}{gram_gain},
+\lean{EnvZSensorWindow}{72}{window_gain},
+\lean{EnvZSensorWindow}{155}{physical_gain}.}
+
+The estimate applies at any abundance ratio and includes zero
+growth. It bounds relative sensor deviations by the two
+substrate-dependent inputs over a single observation period.
+For root mean square deviations the additive term is
+$C_i/\sqrt{h-l}$ for $h>l$. No uniform size of $C_i$ as
+$\kappa\downarrow1.011$ is asserted. In the full circuit the
+substrate inputs depend on the sensor itself, so this estimate
+alone does not imply convergence.
+
 \textbf{Closing the estimates.}
-Lean verifies the physical equations and the algebraic frequency
-bound. Its application to invariant averages and the feedback
-argument below remain analytic. Applying the spectral representation
-of time translations to the separate response columns, including
-the static mode, gives
+Lean verifies the sensor bound on finite intervals. The feedback
+estimates and the resulting convergence test remain analytic.
+For the invariant probability take the $L^2$ norm over initial
+states of the finite-interval inequality. By the triangle
+inequality and invariance, dividing by $\sqrt{h-l}$ gives the
+same bound in invariant norms with error $C_i/\sqrt{h-l}$.
+First send $h-l$ to infinity at fixed $\kappa$, then let
+$\kappa\downarrow1.011$. Thus
 \[
  T\le1.011\big((1+\delta)\|R_y\|/y_*+\|R_r\|/r_*\big).
 \]
@@ -9300,7 +9374,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 4a51e25b23c28d828ca0a8b6d7a307b1d5c2932a/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo ccd083553ca05a6a4c3ca2bd4b58ec219fa4b0df/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -9674,7 +9748,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 4a51e25b23c28d828ca0a8b6d7a307b1d5c2932a/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo ccd083553ca05a6a4c3ca2bd4b58ec219fa4b0df/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -9716,8 +9790,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 4a51e25b23c28d828ca0a8b6d7a307b1d5c2932a/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 4a51e25b23c28d828ca0a8b6d7a307b1d5c2932a/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo ccd083553ca05a6a4c3ca2bd4b58ec219fa4b0df/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo ccd083553ca05a6a4c3ca2bd4b58ec219fa4b0df/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -9944,7 +10018,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 4a51e25b23c28d828ca0a8b6d7a307b1d5c2932a/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo ccd083553ca05a6a4c3ca2bd4b58ec219fa4b0df/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
