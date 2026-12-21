@@ -218,4 +218,3 @@ $1-e$, so division leaves affine terms and positive multiples
 of reciprocal affine functions. Both endpoint values ($2831826839/2875000000$ and $6735619/8000000$) are below
 0.99. Thus $T=0$, and (2) forces both inputs to vanish. This
 puts the invariant probability at equilibrium, a contradiction.
-
