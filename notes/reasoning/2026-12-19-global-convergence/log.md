@@ -1199,3 +1199,5 @@ A sharper information estimate and exponential factorization of the exit distrib
 176. Joint sensor input estimates and removal occupancy give alpha + 9m/(N+O) at most 6/5. Verified all twelve Bernstein coefficients exactly. Unrestricted convergence remains open.
 
 177. At the opposite extreme of nucleotide competition from 176, a corrected scalar balance handles singular fast binding, while a normally attracting graph and Bendixson exclude weak binding failures. Uniformity requires bounded ranges of the other rates. General convergence remains open.
+
+178. A stable foliation blocks recurrent crossings on one branch of the limiting equilibria. On the other the planar divergence estimate still applies. Arbitrary kinetics remain open.

@@ -681,3 +681,5 @@ without certified integration error bounds.
 [176](176_competition.md) replaces the two kinetic tests by one tradeoff at the same measured scales.
 
 [177](177_rare_adp.md) gives convergence for rare ADP binding, with unrestricted ADP release and removal association. The weak binding proof reduces to a planar flow.
+
+[178](178_rare_return.md) removes both free pool requirements for rare ADP capture with bounded kR/(F+A).
