@@ -25,7 +25,7 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 38e30f039c728c004c561a56d9d123426091b79e/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo fdd11646434e46d5e40be48ed33045aed49d7536/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -5530,7 +5530,7 @@ $z_1'=\rho(w-z_1)$, $\rho>0$. Write
 \]
 Then $J_0,D_0\ge0$ and
 \[
- \mathcal I(x)\le4J_0+10\rho^2D_0,\qquad
+ \mathcal I(x)\le\tfrac32J_0+3\rho^2D_0,\qquad
  [(x-z_1)x'/x]\le\rho D_0 .
 \]
 \end{lemma}
@@ -5547,16 +5547,21 @@ $\mathcal I(x)\ge\mathcal I(w)$. Expanding $w=z_1u$ gives
 $\mathcal I(w)-\mathcal I(z_1)=[z_1(u')^2/u]$ because
 $2[z_1'u']=-\rho^2[z_1(u-1)^3]$ by parts.
 
-For $0<u\le4$, $\phi''(u)=1/u$ gives
-$(u-1)^2\le8\phi(u)$. Above four use
-$(u-1)^2\le2(u-1)(u-2)$. On $u\ge2$, $u\le6\phi(u)$ by
-monotonicity of $\phi(u)/u$ and $\log2>2/3$. Integrating the
-positive part by parts and applying Cauchy--Schwarz on $u>2$,
+Set $G(u)=u-1-\log u$ for $u>1$ and zero otherwise.
+Then
+\[
+ (u-1)^2\le2\phi(u)+(u-1)G(u),\qquad
+ uG'(u)^2\le2\phi(u).
+\]
+Below one use $\phi''\ge1$. Above one the first inequality
+reduces to $(u+1)\log u\ge2(u-1)$ by differentiation, and
+the second follows from $\phi''(v)\ge1/u$ for $1\le v\le u$.
+Integrating by parts and using Cauchy--Schwarz gives
 \[
  \begin{aligned}
- \mathcal I(z_1)&\le8\rho^2D_0+2\rho[z_1'(u-2)_+]\\
- &\le8\rho^2D_0+2\rho\sqrt{6D_0J_0}
- \le10\rho^2D_0+3J_0 .
+ \mathcal I(z_1)&\le2\rho^2D_0+\rho[z_1'G(u)]\\
+ &\le2\rho^2D_0+\rho\sqrt{2D_0J_0}
+ \le3\rho^2D_0+J_0/2 .
  \end{aligned}
 \]
 Adding $J_0$ proves the lemma.
@@ -5575,16 +5580,18 @@ by parts give
 In the first line the omitted losses are
 $\eta[(h+xY_1)(x'/x)^2]/2$ and
 $f\eta^2[z_1(x'/x-z_1'/z_1)^2]/2$.
-For $f>78$ and $K<3/2$, take $\tau=1/(3/2+m)$ and
-$\delta=\eta-\tau=(3/2-K)\eta\tau$. Weighting the lines by
-$\tau/\eta,\delta/\eta$ and applying Lemma~\ref{lem:fisher} gives
+Whenever $\rho\le K+m$, take $0\le e\le f/3$ and set
+$\tau=1/(K+m+e)$, $\delta=\eta-\tau=e\eta\tau$.
+Weighting the lines by $\tau/\eta,\delta/\eta$ and applying
+Lemma~\ref{lem:fisher} gives
 \[
  [(x+\tau x')Y_1']\le
- (-f+f\delta\rho+10\delta\rho^2)D_0+
- (-f\eta\tau/2+4\delta)J_0\le0 ,
+ \big(-f(1-\delta\rho)+3\delta\rho^2\big)D_0+
+ \big(-f\eta\tau/2+3\delta/2\big)J_0\le0 ,
 \]
-since $\delta\rho\le1/3$, $\delta\rho^2\le1/2$ and
-$\delta\le\eta\tau/2$. In all other cases take $\tau=\eta$.
+since $1-\delta\rho\ge(K+m)^2\eta\tau$.
+Here $\rho\le1+m\le K+m$. For $f>78$ and $K<3/2$ take
+$e=3/2-K$. In all other cases take $e=0$.
 
 \textbf{Opposite sign at nonzero frequencies.}
 The transfer from $x$ to $y$ at nonzero frequencies is independent
@@ -5631,7 +5638,8 @@ in the chosen row imposed together.
 \[
 \begin{array}{cl}
  (1) & O\ge\max(A,F),\qquad (A\le F\ \text{or}\ C\le F\ \text{or}\ 2D\ge F)\\
- (2) & N\ge F+O,\qquad (A\le6F\ \text{or}\ C\le F\ \text{or}\ 2D\ge F).
+ (2) & N\ge F+O,\qquad (A\le6F\ \text{or}\ C\le F\ \text{or}\ 2D\ge F)\\
+ (3) & N+O\ge B+C,\qquad (A\le6F\ \text{or}\ C\le F\ \text{or}\ 2D\ge F).
 \end{array}
 \]
 There exists a finite $K$ depending only on the chosen ranges
@@ -5649,6 +5657,15 @@ $O/(N+O)<1/2$, so most binding events in the closed system
 release OmpR-P unchanged. These comparisons use rates per molecule
 in distinct states. They leave both association constants and the
 probability of successful phosphotransfer unrestricted.
+
+The third row compares the two exits from the removal complex
+together with the two ways free EnvZ can bind a nucleotide.
+If $C\le F$ or $2D\ge F$, it requires no separate comparison
+involving ADP release or the chance of catalytic removal.
+For example $B=C=D=F=N=O=1$ allows any fixed $A>0$, even
+when ADP release is much faster than the other six processes
+and half the removal complexes dephosphorylate OmpR at zero
+growth. The required abundance ratio may depend on $A$.
 
 The roughly $35$-fold OmpR excess observed in MC4100 \cite{CI}
 motivates this direction of the abundance comparison. Applying
@@ -5672,17 +5689,48 @@ kernel $\mathcal L$ of integral one. Consequently
  \big[(a+\eta a')y'\big]\le0,\qquad \eta=(N+O+m)^{-1}.
 \]
 The inequality uses nonlinear binding as in
-Theorem~\ref{thm:exchangeexcess}. The opposite sign at every
-nonzero frequency follows from a polynomial of degree five in
+Theorem~\ref{thm:exchangeexcess}. For the first two rows
+the opposite sign at every nonzero frequency follows from a polynomial of degree five in
 squared frequency. The
 \gc{computations/verify_finite_abundance.py}{exact checker}
 uses ten coefficient expansions, each retaining a positive term
 even when a rate comparison is an equality.
 
+\textbf{Using the total exit rate.} For the third row write
+$K_0=N+O$. In the response to a unit pulse entering free EnvZ,
+let $z_s,t_s$ denote free and ATP-bound sensor, $j_s$ the return
+flux from transfer and $S$ the total still in the chain.
+The exit density $l=Bz_s+mS$ satisfies $S'=-l$ and
+$z_s'=-(B+C+m)z_s+Dt_s+j_s$. Thus with $\rho=B+C+m$,
+\[
+ l'+\rho l=B(Dt_s+j_s)+m((B+C)S-Bz_s)\ge0 .
+\]
+Hence $l$ is an exponential filter of rate $\rho$ applied to
+a probability measure with atom $l(0)/\rho$ at zero and density
+$(l'+\rho l)/\rho$ thereafter. Since $\rho\le K_0+m$,
+the estimate following Lemma~\ref{lem:fisher} applies with
+$x=a$, $f=A$ and $Y_1=\eta ky$. It gives
+$[(a+\sigma a')y']\le0$ for $\sigma=1/(K_0+m+e)$,
+$0\le e\le A/3$.
+
+For $C\le F$ or $2D\ge F$ take $e=0$ if $A\le K_0$ and
+$e=A/3$ otherwise. In the remaining case take $e=A/3$.
+The \gc{173_finite.md}{phase argument} replaces $K_0$ by
+$K_0+e$ in the derivative test alone. The polynomial is affine
+in $O$ at fixed $K_0,e$. At $O=0,K_0$ the
+\gc{computations/verify_shorter.py}{exact coefficient checks}
+give nonnegative expansions after removing explicit squares
+where needed. At the upper endpoint a positive multiple of
+$B^4\min(C,F)^2$ remains. Since $O>0$, interpolation gives
+the strict sign for every nonzero frequency. The perturbation
+argument of Theorem~\ref{thm:exchangeexcess} also gives the
+test for linearized modes.
+
 When $k$ diverges, free ADP-bound EnvZ and free OmpR-P cannot
 both remain abundant in the limit. Their normalized deviations
 become oppositely monotone functions of the deviation in $a-y$.
-This gives the same integral sign. Applying the frequency bound
+This gives the same integral sign for any positive multiplier
+length, including $\sigma$. Applying the frequency bound
 on expanding intervals with vanishing endpoint errors rules out
 even a complete excursion returning to equilibrium at both ends.
 For bounded $k$, the same frequency test applied to the
