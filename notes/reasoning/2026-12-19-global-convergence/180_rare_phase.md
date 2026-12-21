@@ -497,3 +497,28 @@ probability with positive input energy in the absence of a steady
 state. This argument uses neither the stationary branch nor any
 unchecked spectral or asymptotic estimate. Constructing the compact
 flow and proving localization in this neighborhood remain separate.
+
+### A single forward trajectory
+
+[LimitPaths](../../../LeanTheory/Theory/Stability/LimitPaths.lean)
+proves LeanTheory.LimitPaths.forward. A positive-time trajectory of a
+continuous finite-dimensional field in a compact set has uniformly
+bounded velocity. Extend it constantly before time one. Its translates
+have compact closure in the compact-open topology by Arzelà–Ascoli.
+Their cluster paths for shifts tending to positive infinity form a
+nonempty compact metrizable space carrying the real translation flow.
+Local uniform convergence of paths and of the continuous field applied
+to them passes the ODE to each complete limiting path. Evaluation at
+zero belongs to the forward cluster set.
+
+[EnvZCluster](../../../LeanTheory/Design/EnvZCluster.lean)
+proves Phase.limit_flow and Phase.steady_cluster. For a nonnegative
+solution on the prescribed totals, assume its tail remains in a
+sufficiently small neighborhood of the limiting data of compact_exclusion
+augmented by X near X₀>0 with K₀>0. The compact flow above inherits
+a source lower bound K₀X₀/2 by first shrinking to a closed neighborhood.
+At a point with a=0, nonnegativity makes a'=0 on a limiting path,
+contradicting the source bound. Thus compact_exclusion gives a
+steady accumulation point. No two-sided existence is assumed for
+the original solution. Convergence still needs an attraction or
+no-return argument, and entry into this neighborhood is separate.

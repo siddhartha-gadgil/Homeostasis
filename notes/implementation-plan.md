@@ -694,3 +694,12 @@ branch tasks above. The full lower and upper estimates from the localized
 eight-species compact flow are now verified. Next prove localization,
 construct the compact flow from failure of convergence, and check the
 preceding regimes in the global argument. See the last section of note 180.
+
+### Limit trajectories and steady accumulation
+
+LeanTheory.LimitPaths.forward and Phase.steady_cluster (EnvZCluster)
+derive steady accumulation from a single nonnegative forward trajectory
+on prescribed totals with its tail in the coefficient neighborhood and
+X near a positive limit. The complete library builds and scripts/check_axioms.lean
+passes for 10,283 declarations. Remaining steps include excluding excursions
+from a steady accumulation point, localization, and the other regimes.

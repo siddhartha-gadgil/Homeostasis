@@ -68,6 +68,7 @@ public import LeanTheory.Design.EnvZBest
 public import LeanTheory.Design.EnvZBoundOutput
 public import LeanTheory.Design.EnvZBoxes
 public import LeanTheory.Design.EnvZBudget
+public import LeanTheory.Design.EnvZCluster
 public import LeanTheory.Design.EnvZEnergy
 public import LeanTheory.Design.EnvZExclusion
 public import LeanTheory.Design.EnvZFeasibility
@@ -185,6 +186,7 @@ public import LeanTheory.Theory.Markov.FiniteChain
 public import LeanTheory.Theory.Stability.AbstractEnergy
 public import LeanTheory.Theory.Stability.BlockBounds
 public import LeanTheory.Theory.Stability.FlowMeasure
+public import LeanTheory.Theory.Stability.LimitPaths
 public import LeanTheory.Theory.Stability.Newcomb
 public import LeanTheory.Theory.Stability.RiccatiComparison
 public import LeanTheory.Theory.Stability.Suydam

@@ -297,3 +297,13 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Phase.capped_lipschitz
 #print axioms LeanTheory.CRN.Design.Phase.capped_sign
 #print axioms LeanTheory.CRN.Design.Phase.weighted_flow
+#print axioms LeanTheory.CRN.Design.Phase.secant_uniform
+#print axioms LeanTheory.CRN.Design.Phase.pool_tracking
+#print axioms LeanTheory.CRN.Design.Phase.cap_tracking
+#print axioms LeanTheory.CRN.Design.Phase.tracked_pairing
+#print axioms LeanTheory.CRN.Design.Phase.nonlinear
+#print axioms LeanTheory.CRN.Design.Phase.integrated_pay
+#print axioms LeanTheory.CRN.Design.Phase.upper_flow
+#print axioms LeanTheory.CRN.Design.Phase.compact_exclusion
+#print axioms LeanTheory.LimitPaths.forward
+#print axioms LeanTheory.CRN.Design.Phase.steady_cluster
