@@ -217,6 +217,8 @@ public import LeanTheory.Design.EnvZFacetGlobal
 public import LeanTheory.Design.EnvZFacetCatalysis
 public import LeanTheory.Design.EnvZFacetPools
 public import LeanTheory.Design.EnvZFacetFamily
+public import LeanTheory.Design.EnvZFacetFlux
+public import LeanTheory.Design.EnvZFacetTurnover
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay

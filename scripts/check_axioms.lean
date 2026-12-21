@@ -893,3 +893,8 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Facet.scarce
 #print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Facet.catalytic
 #print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Facet.family
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Facet.balance
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Facet.highCompetition
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Facet.transfer
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Facet.pairedTransfer
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Facet.turnover
