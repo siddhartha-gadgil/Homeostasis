@@ -63,7 +63,7 @@ At E=1, R=35, m=1/1000 take
 
     rates=(4,69/100,64761/29000,1,50747/14000,6071/103230,
            1,507/100,20001/6950,10,10),
-    x*=(1/20,29/100,7/50,4/25,279/10,1/10,139/20,1/20).
+    x*=(1/20,29/100,7/50,37/100,279/10,1/10,139/20,1/20).
 
 Then f=1/5, α>5/2. Both the new comparison at Y=fR and the
 ordering test apply. The previous effective comparison using R fails,

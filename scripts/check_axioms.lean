@@ -616,3 +616,13 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Damping.assay_balances
 #print axioms LeanTheory.CRN.Design.Critical.Damping.assay_orderings
 #print axioms LeanTheory.CRN.Design.Critical.Damping.assay_separation
+#print axioms LeanTheory.CRN.Design.Critical.Damping.stock_time
+#print axioms LeanTheory.CRN.Design.Critical.Damping.stock_identity
+#print axioms LeanTheory.CRN.Design.Critical.Damping.flux_time
+#print axioms LeanTheory.CRN.Design.Critical.Damping.weighted_turnover
+#print axioms LeanTheory.CRN.Design.Critical.Damping.flux_budget
+#print axioms LeanTheory.CRN.Design.Critical.Damping.capacity
+#print axioms LeanTheory.CRN.Design.Critical.Damping.two_fluxes
+#print axioms LeanTheory.CRN.Design.Critical.Damping.minority
+#print axioms LeanTheory.CRN.Design.Critical.Damping.flux_balances
+#print axioms LeanTheory.CRN.Design.Critical.Damping.flux_separation

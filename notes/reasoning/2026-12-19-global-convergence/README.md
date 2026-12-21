@@ -741,3 +741,5 @@ without certified integration error bounds.
 [206](206_stock_cycle.md) gives a kinetic test independent of ADP capture, transfer kinetics and dilution.
 
 [207](207_peak.md) controls the free output peak and gives a stability test from two rate orderings and two sensor comparisons.
+
+[208](208_flux.md) compares steady fluxes using the full phosphorylation and transfer time.

@@ -31,13 +31,13 @@ theorem base_time (k : Fin 11 → ℝ) (x : State) (hk : ∀ i, 0 < k i)
 
 /-- When only a small fraction of the sensor can occupy the ADP branch,
 the effective width scales with this fraction. -/
-theorem local_stock (k : Fin 11 → ℝ) (m E R f Y σ : ℝ) (x : State)
+theorem stock_time (k : Fin 11 → ℝ) (m E R f Y σ : ℝ) (x : State)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (hR : 35 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
     (hy : x 6 ≤ Y) (hσ : adpFraction k m Y ≤ σ) (hs : σ ≤ 1 / 2)
     (ha : σ * Sensor.ratio k ≤ 1)
-    (hd : loadRate m E R f ≤ k 9 ∨ σ * productive k ≤ k 9 + k 10 + σ * k 9) :
+    (hd : loadRate m E R f ≤ k 9 ∨ σ ≤ (k 9 + k 10 + σ * k 9) * cycle (freeze k x hk hx.1)) :
     Cut.ClassGlobal k m E R := by
   have hr : 0 < R := by linarith
   have he : x 0 + x 1 + x 2 + x 3 + x 5 + x 7 = E := congrFun tx 0
@@ -84,15 +84,12 @@ theorem local_stock (k : Fin 11 → ℝ) (m E R f Y σ : ℝ) (x : State)
         linarith
       rw [show l.extra = 0 from max_eq_left (sub_nonpos.mpr hO),mul_zero]
       exact mul_nonneg l.nonneg hT
-    have hbudget : σ ≤ (k 9 + k 10 + σ*k 9) * cycle q := by
-      have ht' : 1 ≤ productive k * cycle q := base_time k x hk hx.1
-      linarith only [mul_le_mul_of_nonneg_left ht' hpos,mul_le_mul_of_nonneg_right hd hT]
     unfold Potential.extra
     rw [mul_max_of_nonneg _ _ hpos,mul_zero]
     apply max_le (mul_nonneg l.nonneg hT)
     rw [mul_sub,mul_one,← mul_div_assoc,sub_le_iff_le_add,div_le_iff₀ q.hK]
     change σ * (k 10 + l.rate) ≤ (l.rate * cycle q + σ) * (k 9 + k 10)
-    linarith only [mul_le_mul_of_nonneg_left hbudget l.nonneg,
+    linarith only [mul_le_mul_of_nonneg_left hd l.nonneg,
       mul_le_mul_of_nonneg_left hcap (mul_nonneg hpos (hk 9).le)]
   let z := 2 * σ * (l.a + l.extra)
   have hgap : z + 2 * (1 + l.p - l.rate / k 7) ≤ 2 := by
@@ -119,6 +116,36 @@ theorem local_stock (k : Fin 11 → ℝ) (m E R f Y σ : ℝ) (x : State)
     rw [max_eq_left h₇,zero_div,mul_zero,sub_zero]
     unfold z
     linarith only [mul_le_mul_of_nonneg_left stock hn]
+
+/-- When only a small fraction of the sensor can occupy the ADP branch,
+the effective width scales with this fraction. -/
+theorem local_stock (k : Fin 11 → ℝ) (m E R f Y σ : ℝ) (x : State)
+    (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
+    (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
+    (hR : 35 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
+    (hy : x 6 ≤ Y) (hσ : adpFraction k m Y ≤ σ) (hs : σ ≤ 1 / 2)
+    (ha : σ * Sensor.ratio k ≤ 1)
+    (hd : loadRate m E R f ≤ k 9 ∨ σ * productive k ≤ k 9 + k 10 + σ * k 9) :
+    Cut.ClassGlobal k m E R := by
+  apply stock_time k m E R f Y σ x hk hm hE hx tx hR hf hf₀ hf₁ hy hσ hs ha
+  apply hd.imp_right
+  intro h
+  have hpos : 0 ≤ σ := by
+    apply le_trans _ hσ
+    have := hk 0
+    have := hk 1
+    have := hk 8
+    have := hk 9
+    have := hk 10
+    have := (hx.1 6).trans_le hy
+    unfold adpFraction
+    positivity
+  let q := freeze k x hk hx.1
+  have hT : 0 ≤ cycle q := (add_pos (div_pos (add_pos (add_pos q.hC q.hD) q.hF)
+    (mul_pos q.hC q.hF)) (one_div_pos.mpr q.hJ)).le
+  change σ ≤ (k 9 + k 10 + σ * k 9) * cycle q
+  have ht' : 1 ≤ productive k * cycle q := base_time k x hk hx.1
+  linarith only [mul_le_mul_of_nonneg_left ht' hpos,mul_le_mul_of_nonneg_right h hT]
 
 /-- When only a small fraction of the sensor can occupy the ADP branch,
 the effective width scales with this fraction. -/
