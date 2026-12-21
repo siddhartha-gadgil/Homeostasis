@@ -1193,3 +1193,5 @@ One exponential stage bounds temporal Fisher information by its loss plus entrop
 A sharper information estimate and exponential factorization of the exit distribution allow a shorter derivative test at finite exchange rates.
 
 174. Cooperative comparison retains four successive reactions and two reverse steps. The sharp fourth-order onset gives a lower bound on response time independent of regulator abundance. Global convergence for arbitrary rates remains open.
+
+175. The two sensor input proof uses a Poisson equation, a uniform resolvent bound from first passage on reversible trees and an invariant mean-square estimate. No asymptotic cutoff or near-equality assumption enters. General global convergence remains open.

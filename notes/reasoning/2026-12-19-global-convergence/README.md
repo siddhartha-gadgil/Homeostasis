@@ -675,3 +675,5 @@ without certified integration error bounds.
 [Finite exchange](173_finite.md) adds a test on total exit from the removal complex independent of its branching probability.
 
 [174](174_latency.md) gives a four-step transient bound, a minimum response time and a ceiling at positive growth.
+
+[175](175_measured.md) proves a global theorem from a 30-fold abundance ratio, moderate phosphorylation and two kinetic comparisons.
