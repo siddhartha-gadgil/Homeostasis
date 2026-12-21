@@ -481,3 +481,16 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Copy.Center.uniform_sensor
 #print axioms LeanTheory.CRN.Design.Critical.Filters.track
 #print axioms LeanTheory.CRN.Design.Critical.Filters.collapse
+#print axioms LeanTheory.CRN.Design.Critical.Filters.equation
+#print axioms LeanTheory.CRN.Design.Critical.Filters.slow
+#print axioms LeanTheory.CRN.Design.Critical.Filters.fast
+#print axioms LeanTheory.CRN.Design.Critical.Filters.rapid
+#print axioms LeanTheory.CRN.Design.Critical.Filters.sensor
+#print axioms LeanTheory.CRN.Design.Critical.Filters.free
+#print axioms LeanTheory.CRN.Design.Critical.Filters.test
+#print axioms LeanTheory.CRN.Design.Critical.Filters.filter_global
+#print axioms LeanTheory.CRN.Design.Critical.Filters.supply
+#print axioms LeanTheory.CRN.Design.Critical.Filters.feedback_bound
+#print axioms LeanTheory.CRN.Design.Critical.Filters.regulator_test
+#print axioms LeanTheory.CRN.Design.Critical.Filters.regulator_floor
+#print axioms LeanTheory.CRN.Design.Critical.Filters.either_axis

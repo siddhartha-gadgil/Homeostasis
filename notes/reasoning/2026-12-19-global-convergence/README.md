@@ -711,3 +711,5 @@ without certified integration error bounds.
 [191](191_uniform_sensor.md) proves a single sensor cutoff for all transfer binding, regulator totals and growth.
 
 [192](192_filter_pair.md) proves a scalar feedback estimate for two first-order filters and outlines the low-regulator application.
+
+[193](193_either_axis.md) proves global stability near either abundance axis uniformly in growth and transfer association.

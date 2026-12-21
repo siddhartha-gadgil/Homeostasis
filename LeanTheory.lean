@@ -126,6 +126,9 @@ public import LeanTheory.Design.EnvZCopyInterior
 public import LeanTheory.Design.EnvZCopyResidual
 public import LeanTheory.Design.EnvZCopyAllGrowth
 public import LeanTheory.Design.EnvZFilterPair
+public import LeanTheory.Design.EnvZFilterRows
+public import LeanTheory.Design.EnvZFilterGain
+public import LeanTheory.Design.EnvZFilterScarcity
 public import LeanTheory.Design.EnvZFraction
 public import LeanTheory.Design.EnvZOutputTail
 public import LeanTheory.Design.EnvZComparisons
