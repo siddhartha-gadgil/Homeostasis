@@ -260,3 +260,33 @@ dissipation on its orthonormal eigenbasis. Theorem Phase.projected gives
 this implication for any finite K with a skew derivative into the ambient
 space, with no assumption that K is invariant. Application to invariant
 measures and control of residuals still need verification.
+
+### Direct perturbation proof of (1)
+
+[EnvZResidual](../../../LeanTheory/Design/EnvZResidual.lean) and
+[EnvZPerturbation](../../../LeanTheory/Design/EnvZPerturbation.lean)
+replace the comparison with exact filtered signals for (1).
+Freeze the limiting rates. Use x = X', w = (p+c)', and the corrected
+amplitude u = V' − (O/A)_lim x. The physical u' is u − θx where
+θ = (O/A)_actual − (O/A)_lim. This choice avoids any error term
+proportional to X''. Use t,c for their derivative amplitudes.
+Write S for the sum of the five squared norms and R for the sum of
+the four squared residual norms in the limiting rows.
+
+Phase.robust homogenizes the frequency to (a,b), with (1,ω) the usual
+chart, and takes unit spheres for frequency and amplitude. On zero residuals
+the supply Re⟨x,x−u⟩ − |x|²/4 is strictly positive. At a = 0 only
+u = −(O/A)_lim x survives alongside x. For a ≠ 0, zero x forces zero
+u by elimination and then zero c,w,t. Compactness gives a positive
+lower bound after adding M times the squared residual. Rescaling back
+only enlarges the available penalty since ‖(1,ω)‖ ≥ 1.
+Phase.energy_bound converts product norms to sums of squares.
+
+Phase.perturbation sums on the compressed spectral basis. For constants
+ε,η > 0 depending only on the frozen rates, R ≤ η S implies
+ε S + ‖x‖²/4 ≤ Re⟨x,x−u⟩. Phase.recover gives (1) with 1/8
+for θ ≥ −1/8 and bounds S by (3ε/2+1)‖x‖²/ε².
+The application uses uniform convergence of the differentiated row
+coefficients to give R = o(S) in the sense R ≤ o(1) S. This application
+and construction of the skew derivative on invariant averages are
+still informal. The stable exponential argument for (2) is separate.

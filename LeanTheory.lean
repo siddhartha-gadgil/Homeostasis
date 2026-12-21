@@ -73,6 +73,8 @@ public import LeanTheory.Design.EnvZInterior
 public import LeanTheory.Design.EnvZLoss
 public import LeanTheory.Design.EnvZOptimum
 public import LeanTheory.Design.EnvZPhase
+public import LeanTheory.Design.EnvZPerturbation
+public import LeanTheory.Design.EnvZResidual
 public import LeanTheory.Design.EnvZScaling
 public import LeanTheory.Design.EnvZSensitivity
 public import LeanTheory.Design.EnvZOmpR

@@ -614,3 +614,10 @@ exact averaged estimate on a finite signal span, with only the standard
 axioms. The ambient derivative is assumed linear and skew on this span.
 Outstanding steps include construction on invariant measures and errors
 in the four linear rows.
+
+LeanTheory.Design.EnvZResidual and LeanTheory.Design.EnvZPerturbation
+build. Phase.perturbation and Phase.recover use only standard axioms.
+The uniform relative residual estimate for note 180 (1) is proved on
+finite signal spans. Still needed are the skew derivative on invariant
+averages, identification of residuals and coefficient bounds, the limit
+argument, fixed-input branch estimate (2), and nonlinear estimates.
