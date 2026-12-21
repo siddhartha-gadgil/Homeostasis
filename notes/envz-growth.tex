@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 2135135e4cfbfc278c9483a8a4af226d368bfde7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 613cad8dc7611720a9d8ebb6d682f493a7f7ece3/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 2135135e4cfbfc278c9483a8a4af226d368bfde7/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 613cad8dc7611720a9d8ebb6d682f493a7f7ece3/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -134,21 +134,19 @@ growth rates and totals remains open.
 \textbf{Combining abundance and phosphorylation.}
 Theorem~\ref{thm:measured} combines $I/E\ge30$ and $20$--$30\%$
 equilibrium phosphorylation with one of four kinetic tests.
+Theorem~\ref{thm:assaywindows} checks the first using two finite
+observations if the rate comparisons carry over to the target.
 At $I/E\ge35$, total OmpR-P, relative sensor abundances or
 steady fluxes offer different tests (Theorems~\ref{thm:assayrelease},
 \ref{thm:assayorder} and~\ref{thm:fluxbudget}). Counts \cite{CI}
 and fractions \cite{BWS} come from different strains.
 
 \textbf{Without a phosphorylation measurement.}
-Theorem~\ref{thm:singlerate} requires only $64kI\le m$,
-comparing OmpR-P capture by ADP-bound EnvZ with dilution.
-Every other reaction and the EnvZ abundance can vary freely.
-Even for large $kI/m$, Theorem~\ref{thm:liftexit} gives a
-dissociation threshold for the removal complex that works
-independently of all eight rates outside the removal branch.
-For dilute protein pools, Theorem~\ref{thm:liftradius} gives
-one concentration bound for every positive growth rate and
-every EnvZ to OmpR ratio.
+Theorem~\ref{thm:singlerate} needs only $64kI\le m$.
+Rapid dissociation can allow larger $kI/m$
+(Theorem~\ref{thm:liftexit}). For dilute pools,
+Theorem~\ref{thm:liftradius} covers every positive growth rate
+and abundance ratio.
 
 \textbf{How long can recovery take?} With both free regulator pools
 very large, Theorem~\ref{thm:tentdecay} bounds the time to a
@@ -368,9 +366,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 2135135e4cfbfc278c9483a8a4af226d368bfde7/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 613cad8dc7611720a9d8ebb6d682f493a7f7ece3/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 2135135e4cfbfc278c9483a8a4af226d368bfde7/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 613cad8dc7611720a9d8ebb6d682f493a7f7ece3/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9686,6 +9684,112 @@ Yoshida et al.\ reported similar affinities for the two forms
 dissociation constant of the model's ADP-bound state under the
 conditions in which $xI$ is measured.
 
+\subsection*{Testing the kinetic condition with finite observations}
+One can bound nucleotide competition by observing EnvZ alone,
+then bound removal by following the total phosphorylated OmpR
+pool in a separate preparation. This gives a way to check
+condition (i) without identifying all the individual rates.
+It retains the same sufficient kinetic region.
+
+\begin{theorem}[Two closed observations]\label{thm:assaywindows}
+Take positive target kinetics, $m\ge0$, $I\ge30E>0$ and a
+positive equilibrium with $(y_*+h_*)/I\in[1/5,3/10]$.
+Consider two nonnegative solutions of the undiluted model on
+finite intervals of positive length. Their totals and kinetics
+may differ from each other and from the target.
+
+In the first preparation use positive rates and no regulator.
+Write $\Delta$ for final minus initial values. In the second,
+let $J_2,O_2\ge0$, allowing ATP binding to vanish, and write
+$E_2$ for its sensor total, $P=y+h$ and $s>0$ for elapsed time.
+Suppose the readings give numbers $u$ and $o>0$ with
+\[
+ \Delta a>0,\qquad \Delta p+\max\{0,\Delta t\}\le u\,\Delta a
+\]
+in the first preparation. In the second require either condition below.
+\[
+ \begin{aligned}
+ &P(0)>0,\quad 2P(s)\le P(0),\quad os\le\log 2,\\
+ &E_2>0,\quad P(0)-P(s)\ge o E_2s .
+ \end{aligned}
+\]
+Assume the target competition ratio $\alpha$ is at most the first
+preparation's $\alpha_1$, and target catalytic removal $O\ge O_2$.
+If $u+9m/o\le6/5$, the target equilibrium is globally
+asymptotically stable with compact-uniform attraction on the
+admissible domain of Theorem~\ref{thm:measured}. This includes
+all nonnegative starts for positive growth. At zero growth the
+initial totals must be $E,I$ and $P_0$ is excluded.
+\end{theorem}
+\begin{proof}
+Without regulator, the first preparation satisfies
+\[
+ \frac{d}{d\tau}\left(p+\frac{F_1}{D_1+F_1}t-\alpha_1 a\right)
+     =\alpha_1 A_1a\ge0 .
+\]
+Thus $\alpha_1\Delta a\le\Delta p+\max\{0,\Delta t\}$.
+In the second preparation $P'=J_2c-O_2h$ gives both
+$P'\ge-O_2P$ and $P'\ge-O_2E_2$. Integrating the first
+inequality with the exponential factor gives $O_2s\ge\log2$
+under the halving hypothesis. The second gives
+$P(0)-P(s)\le O_2E_2s$. Either way $o\le O_2$, so
+$\alpha+9m/(N+O)\le u+9m/o$. Apply Theorem~\ref{thm:measured}(i).
+\end{proof}
+\proofs{\lean{EnvZAssayWindow}{34}{sensor_window},
+\lean{EnvZAssayWindow}{69}{endpoints},
+\lean{EnvZAssayWindow}{92}{closed_half},
+\lean{EnvZAssayWindow}{122}{capacity},
+\lean{EnvZAssayWindow}{160}{capture_bound},
+\lean{EnvZAssayWindow}{165}{removal_bound},
+\lean{EnvZAssayWindow}{175}{observed_global}.}
+
+\begin{corollary}[ADP occupancy and OmpR-P halving]
+Keep the target and rate comparisons above with $m>0$. Suppose
+the first preparation starts with $a=0$ and ends with at least
+half its positive sensor total $E_1$ in state $a$. Suppose the
+second at least halves a positive initial $P$ in time $s$.
+The conclusion follows if the target doubling time is at least
+$45$ times $s$.
+\end{corollary}
+\begin{proof}
+By conservation and nonnegativity the first reading satisfies
+$\Delta p+\max(0,\Delta t)\le E_1-a_{\rm final}\le\Delta a$.
+Take $u=1$ and $o=45m$.
+\end{proof}
+\proofs{\lean{EnvZAssayWindow}{79}{occupancy},
+\lean{EnvZAssayWindow}{198}{capture_of_occupancy},
+\lean{EnvZAssayWindow}{215}{two_readings}.}
+
+\begin{proposition}[Sharpness of the endpoint estimates]
+If initially $a=0$, $z>0$ and $t'=0$ in the first preparation,
+every $u>\alpha_1$ satisfies the first reading for sufficiently
+short positive intervals. If initially $h=E_2>0$ in the second,
+every $0<o<O_2$ satisfies the second reading based on the absolute
+loss of $P$ for sufficiently short positive intervals.
+\end{proposition}
+\begin{proof}
+Initially $a'=B_1z>0$ and $p'=F_1t=\alpha_1a'$ since
+$(D_1+F_1)t=C_1z$. Thus $\Delta a>0$ for small positive times
+and $(\Delta p+\max(0,\Delta t))/\Delta a\to\alpha_1$.
+In the second preparation initially $c=0$ by conservation,
+so $-P'(0)=O_2E_2$. Divide the observed loss by $E_2s$
+and let $s$ decrease to zero.
+\end{proof}
+\proofs{\lean{EnvZAssayWindow}{234}{increasing_right},
+\lean{EnvZAssayWindow}{244}{short_capture},
+\lean{EnvZAssayWindow}{279}{short_removal},
+\lean{EnvZAssayWindow}{296}{restrict_window},
+\lean{EnvZAssayWindow}{303}{capture_exists},
+\lean{EnvZAssayWindow}{312}{removal_exists},
+\gc{220_windows.md}{finite observations}.}
+
+Sharpness here concerns ideal model observations. Preparing these
+initial states and resolving small changes are separate issues.
+The analogue measurements in \cite{Plesniak} do not supply the
+first reading. The half-life in \cite{Zhu} motivates the second
+under the assumed phosphate balance. Neither study establishes
+both rate comparisons between preparations and the target.
+
 \Needspace{12\baselineskip}
 \textbf{Bounding both free regulator pools.}
 The two free forms of OmpR determine how rapidly the sensor
@@ -9883,7 +9987,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 2135135e4cfbfc278c9483a8a4af226d368bfde7/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 613cad8dc7611720a9d8ebb6d682f493a7f7ece3/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10430,7 +10534,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 2135135e4cfbfc278c9483a8a4af226d368bfde7/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 613cad8dc7611720a9d8ebb6d682f493a7f7ece3/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -14290,7 +14394,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 2135135e4cfbfc278c9483a8a4af226d368bfde7/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 613cad8dc7611720a9d8ebb6d682f493a7f7ece3/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -14664,7 +14768,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 2135135e4cfbfc278c9483a8a4af226d368bfde7/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 613cad8dc7611720a9d8ebb6d682f493a7f7ece3/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -14706,8 +14810,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 2135135e4cfbfc278c9483a8a4af226d368bfde7/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 2135135e4cfbfc278c9483a8a4af226d368bfde7/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 613cad8dc7611720a9d8ebb6d682f493a7f7ece3/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 613cad8dc7611720a9d8ebb6d682f493a7f7ece3/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -14934,7 +15038,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 2135135e4cfbfc278c9483a8a4af226d368bfde7/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 613cad8dc7611720a9d8ebb6d682f493a7f7ece3/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
