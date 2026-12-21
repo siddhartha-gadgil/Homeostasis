@@ -767,3 +767,4 @@ without certified integration error bounds.
 [222](222_scaled.md) replaces a positive lower fraction by an absolute phosphorylated pool and permits competition growing with relative abundance.
 [223](223_output.md) replaces the chemical exit test by a comparison with a positive closed equilibrium.
 [224](224_paired.md) recovers all eleven rates relative to growth and certifies global stability from a closed and growing equilibrium pair.
+[225](225_sparse.md) weights the chemical exit requirement by the conditional occupancy of the removal complex.

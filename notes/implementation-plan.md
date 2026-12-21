@@ -45,6 +45,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Absolute phosphorylated pools](reasoning/2026-12-19-global-convergence/222_scaled.md) permit arbitrarily small phosphorylation fractions with a sufficient pool per sensor.
 [Closed output](reasoning/2026-12-19-global-convergence/223_output.md) gives a concentration-only test under explicit cross-condition assumptions.
 [Paired equilibria](reasoning/2026-12-19-global-convergence/224_paired.md) identify every rate and give a stability test from a subset of the concentrations.
+[Sparse removal](reasoning/2026-12-19-global-convergence/225_sparse.md) allows slow chemical exit at low conditional complex occupancy.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

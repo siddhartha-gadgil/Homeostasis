@@ -825,3 +825,7 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Paired.paired_global
 #print axioms LeanTheory.CRN.Design.Critical.Paired.odds_le
 #print axioms LeanTheory.CRN.Design.Critical.Paired.example_pair
+#print axioms LeanTheory.CRN.Design.Critical.Damping.sparse_peak
+#print axioms LeanTheory.CRN.Design.Critical.Damping.sparse_budget
+#print axioms LeanTheory.CRN.Design.Critical.Damping.sparse_global
+#print axioms LeanTheory.CRN.Design.Critical.Damping.sparse_separation
