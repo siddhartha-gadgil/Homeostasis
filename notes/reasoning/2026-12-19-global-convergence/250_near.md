@@ -103,3 +103,9 @@ unbounded for every fixed n. Both comparisons with sensor pools in
 * [Mix.near_output](../../../LeanTheory/Design/EnvZDrivenNearOutput.lean)
 * [near_global](../../../LeanTheory/Design/EnvZDrivenNearGlobal.lean)
 * [near_family and near_unbounded](../../../LeanTheory/Design/EnvZDrivenNearFamily.lean)
+
+**Corollary (partition_free).** In the same abundance and output band
+a different sufficient condition is 34h+350U≤a. No comparison of a
+with total enzyme or of U with free plus ATP-bound sensor is required.
+If 20U≤S apply 246 since 34(h+2U)≤a. Otherwise E−a≤h+21U≤0.06a.
+See [partition_free](../../../LeanTheory/Design/EnvZDrivenSplitFree.lean).

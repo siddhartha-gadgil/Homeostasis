@@ -1090,3 +1090,4 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.near_global
 #print axioms LeanTheory.CRN.Design.Critical.Driven.near_family
 #print axioms LeanTheory.CRN.Design.Critical.Driven.near_unbounded
+#print axioms LeanTheory.CRN.Design.Critical.Driven.partition_free
