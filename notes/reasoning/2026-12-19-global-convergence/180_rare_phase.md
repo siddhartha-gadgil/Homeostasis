@@ -236,3 +236,15 @@ Thus
 \]
 by (6), subtracting a function of X. It follows from (5) that
 $[X'd']\le o(D_0^2)$, contradicting (1). This completes the proof.
+
+## Lean verification of the linear calculation
+
+[EnvZPhase](../../../LeanTheory/Design/EnvZPhase.lean) proves more than
+the coefficient check. In LeanTheory.CRN.Design.Phase, certificates proves
+positivity of the pairing for Q/2 + JgCF and nonnegativity for T and sT.
+Thus frequency gives real part strictly greater than 1/2 for (3), even
+for O or inverse A zero. Theorem eliminate derives the numerator identity
+before division, and dissipation bounds the pairing with the input for
+any solution of the frequency equations. These statements concern the
+limiting rows. The passage to invariant averages, the limiting argument
+and nonlinear estimates require separate verification.

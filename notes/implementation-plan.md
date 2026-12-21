@@ -597,3 +597,14 @@ the physical model.
 
 ‹Technical notes: certificate formats, build time and memory, refactors and workstation runs. Keep
 these distinct from mathematical evidence. See `workstation/REVIEWED.md`.›
+
+### Global convergence formalization, 21 December 2026
+
+[Note 180](reasoning/2026-12-19-global-convergence/180_rare_phase.md)
+equation (3) is checked in LeanTheory.Design.EnvZPhase. Theorems
+LeanTheory.CRN.Design.Phase.frequency and dissipation cover all real
+frequencies and include zero inverse release rate. The module builds
+and both axiom checks give only the three standard foundations.
+Next derive the averaged inequality from skew symmetry, then address
+perturbation, compactness and nonlinear estimates. Earlier informal
+global results, including notes 175–179, also require Lean proofs.
