@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 1af5b91960b231191c91afb4e77f1e991c66d8cf/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 671b9f598da2e33450535c6c88b44a17d3528710/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 1af5b91960b231191c91afb4e77f1e991c66d8cf/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 671b9f598da2e33450535c6c88b44a17d3528710/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -354,9 +354,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 1af5b91960b231191c91afb4e77f1e991c66d8cf/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 671b9f598da2e33450535c6c88b44a17d3528710/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 1af5b91960b231191c91afb4e77f1e991c66d8cf/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 671b9f598da2e33450535c6c88b44a17d3528710/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -8009,7 +8009,8 @@ sucrose results concern different strains and media. The
 reported variation under procaine extends outside the interval.
 
 \textbf{ADP capture and phosphate supply.}
-The factor $F/(D+F)$ is the probability that ATP-bound EnvZ
+Assume competing exponential reaction times. Then $F/(D+F)$
+is the probability that ATP-bound EnvZ
 acquires phosphate before ATP dissociates in the closed model.
 Start with free EnvZ in an undiluted preparation at fixed
 nucleotide concentrations. Let $q_0$ be the probability of
@@ -8020,9 +8021,13 @@ ATP encounter returns the sensor to its starting state, so
    =\frac{\alpha}{1+\alpha}.
 \]
 Thus $\alpha$ gives the odds of phosphorylation in this
-competition. The ratio $\delta$ compares the mean chemical
+competition. Lean takes the stochastic first-step equation as
+a hypothesis and verifies its algebraic solution.
+\proofs{\lean{EnvZComparisons}{20}{competition_odds}.}
+At positive growth the ratio $\delta$ compares the mean chemical
 residence time $1/(N+O)$ of the removal complex with the
-growth time $1/m$. Either of the following pairs suffices.
+growth time $1/m$. Either pair below implies the kinetic
+inequality of Theorem~\ref{thm:measured}.
 \[
  \begin{array}{ccl}
  q_0\le1/2 &(\alpha\le1)& N+O\ge45m,\\
@@ -8033,6 +8038,7 @@ The \gc{175_measured.md}{earlier test} required $q_0\le1/3$
 and $N+O\ge50m$. At zero growth the new condition allows
 $q_0\le6/11$. These are sufficient comparisons. Crossing the
 line $\alpha+9\delta=6/5$ need not change the dynamics.
+\proofs{\lean{EnvZComparisons}{64}{kinetic_pairs}.}
 
 Plesniak et al.\ measured an association constant
 of $7\,\mu\mathrm M^{-1}\mathrm s^{-1}$ for fluorescent TNP-ADP
@@ -8046,11 +8052,32 @@ nor an affinity ratio determines it.
 Zhu et al.\ measured an OmpR-P half-life below $30$ seconds
 with the cytoplasmic portion of EnvZ and $1$ mM ADP \cite{Zhu}.
 A pool half-life and a complex residence time measure different
-processes. In the undiluted model $P'=Jc-Oh\ge-OP$ for $P=y+h$.
-Thus a half-life $t_{1/2}$ of total $P$ implies
-$O\ge(\log2)/t_{1/2}$. If this were the only phosphate loss
-and the same $O$ applied during growth with doubling time $T_d$,
-then $\delta\le t_{1/2}/T_d$. A half-life below $30$ seconds
+processes. The following inference relates them under explicit
+assumptions about phosphate loss.
+
+\begin{corollary}[A conditional half-life test]
+In a nonnegative solution of the undiluted model let $P=y+h$
+with $P(0)>0$ and $P(s)\le P(0)/2$ at time $s>0$. Then
+$O\ge(\log 2)/s$. If the same catalytic removal rate applies
+during balanced growth with doubling time $T_d=(\log 2)/m$,
+then $\delta\le s/T_d$. With times in the same units, either
+\[
+ (q_0\le1/2,\ T_d\ge45s)\qquad\text{or}\qquad
+ (q_0\le1/3,\ T_d\ge(90/7)s)
+\]
+suffices for the kinetic inequality, where $q_0$ uses the
+nucleotide rates of the target system.
+\end{corollary}
+\begin{proof}
+The closed balance $P'=Jc-Oh$ gives
+$(e^{O\tau}P)'=e^{O\tau}(Jc+Oy)\ge0$. Thus $e^{Os}\ge2$.
+Now $\delta=m/(N+O)\le m/O\le s/T_d$. Apply the preceding
+rate comparisons.
+\end{proof}
+\proofs{\lean{EnvZComparisons}{34}{half_life},
+\lean{EnvZComparisons}{84}{time_pairs}.}
+
+Under these assumptions a half-life below $30$ seconds
 would therefore suffice at $T_d\ge22.5$ minutes for $q_0\le1/2$,
 or $T_d\ge45/7$ minutes for $q_0\le1/3$. Other routes of
 phosphate loss or changes in sensor activity invalidate this
@@ -8252,7 +8279,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 1af5b91960b231191c91afb4e77f1e991c66d8cf/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 671b9f598da2e33450535c6c88b44a17d3528710/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{124}{physical_feedback}.}
@@ -8738,7 +8765,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 1af5b91960b231191c91afb4e77f1e991c66d8cf/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 671b9f598da2e33450535c6c88b44a17d3528710/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{21}{pool_core},
 \lean{EnvZExcursion}{46}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -9759,7 +9786,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 1af5b91960b231191c91afb4e77f1e991c66d8cf/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 671b9f598da2e33450535c6c88b44a17d3528710/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -10133,7 +10160,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 1af5b91960b231191c91afb4e77f1e991c66d8cf/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 671b9f598da2e33450535c6c88b44a17d3528710/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -10175,8 +10202,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 1af5b91960b231191c91afb4e77f1e991c66d8cf/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 1af5b91960b231191c91afb4e77f1e991c66d8cf/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 671b9f598da2e33450535c6c88b44a17d3528710/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 671b9f598da2e33450535c6c88b44a17d3528710/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -10403,7 +10430,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 1af5b91960b231191c91afb4e77f1e991c66d8cf/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 671b9f598da2e33450535c6c88b44a17d3528710/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
