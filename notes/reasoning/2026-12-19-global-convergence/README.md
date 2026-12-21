@@ -753,3 +753,5 @@ without certified integration error bounds.
 [212](212_lift.md) lifts complete trajectories and removes all auxiliary rate comparisons from a stability test uniform in sensor abundance.
 
 [213](213_release.md) removes the separate association ceiling under a bound on ADP release and gives a fast catalytic removal alternative.
+
+[214](214_separation.md) treats either ordering of ADP release and catalytic removal and confines possible failure at small binding product.

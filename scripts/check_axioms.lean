@@ -689,3 +689,12 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Lifted.release_global
 #print axioms LeanTheory.CRN.Design.Critical.Lifted.slow_release_global
 #print axioms LeanTheory.CRN.Design.Critical.Lifted.fast_removal_global
+#print axioms LeanTheory.CRN.Design.Critical.Lifted.augmented_peak
+#print axioms LeanTheory.CRN.Design.Critical.Lifted.augmented_rows
+#print axioms LeanTheory.CRN.Design.Critical.Lifted.augmented_direct
+#print axioms LeanTheory.CRN.Design.Critical.Lifted.augmented_excess
+#print axioms LeanTheory.CRN.Design.Critical.Lifted.augmented_return
+#print axioms LeanTheory.CRN.Design.Critical.Lifted.fast_global
+#print axioms LeanTheory.CRN.Design.Critical.Lifted.separation
+#print axioms LeanTheory.CRN.Design.Critical.Lifted.symmetric_global
+#print axioms LeanTheory.CRN.Design.Critical.Lifted.failure_window
