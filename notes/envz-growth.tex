@@ -25,7 +25,7 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 99f02b15b5049405e9cda237c9e1fbd61fc80d84/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 4672d5020a49e614a14e37a075835c22b7515582/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -133,9 +133,9 @@ Theorem~\ref{thm:measured} tests at least $30$ OmpR per EnvZ
 and $20$--$30\%$ phosphorylation at equilibrium. Faster complex
 turnover relative to growth allows stronger ATP competition.
 The counts \cite{CI} and fractions \cite{BWS} come from different
-strains. For rare ADP binding, Theorem~\ref{thm:unboundedcapture}
-drops the upper fraction bound. If ADP release is also slow,
-no fraction test remains.
+strains. For rare ADP binding, Theorem~\ref{thm:rarecomplete}
+requires no phosphorylation measurement and allows arbitrary
+ADP release, OmpR-P capture and growth rates.
 
 \textbf{Slow growth.} The sensor allocation tests in
 Sections~\ref{sec:slow} and~\ref{sec:unequal} allow rapid or finite
@@ -8239,7 +8239,9 @@ by Section~\ref{sec:boundary} and local attraction.
 The competition in Theorem~\ref{thm:measured} favours ATP
 as the effective ADP binding rate $B$ falls. At fixed $C,D,F$,
 the odds $\alpha=CF/(B(D+F))$ then grow without bound. The
-next result treats this opposite extreme. Here $B$ is the
+results of this section treat this opposite extreme.
+Theorem~\ref{thm:rarecomplete} removes all free-pool
+restrictions after several intermediate cases. Here $B$ is the
 first-order rate of ADP capture per free EnvZ in the model.
 Interpreting a small $B$ as a low ADP concentration would
 also require a binding constant for the native sensor
@@ -8881,6 +8883,228 @@ by backward integration. Thus projection onto $W$ has a
 Lipschitz inverse, giving the same scalar contradiction.
 See the \gc{179_unbounded_capture.md}{two projection arguments}.
 
+\Needspace{16\baselineskip}
+\subsection*{Rare ADP binding at every release and capture speed}
+Very fast capture of OmpR-P can leave little free output even
+while the removal complex holds appreciable amounts of both
+proteins. In this case neither free reactant in the association
+reaction need remain abundant. We now include this last case.
+
+\begin{theorem}[Rare ADP binding at all growth rates]\label{thm:rarecomplete}
+Fix compact positive ranges for $C,D,F,b,U,J,N,O,E,I$.
+There is a $B_0>0$ depending only on these ranges such that
+$0<B<B_0$ gives global convergence for all $A,k>0$ and $m\ge0$.
+At positive growth every nonnegative start converges to the
+positive equilibrium. At zero growth fix the conserved totals.
+If $I\le Y$ every start approaches $P_0$. If $I>Y$ every
+start except $P_0$ approaches the positive equilibrium.
+\end{theorem}
+
+No measurement of phosphorylation is needed. In particular
+a long or short wait for ADP release and a high or low rate
+of OmpR-P capture are compatible with the same sufficient
+bound on $B$. This does not determine how much OmpR carries
+phosphate. At zero growth the set point $Y=A\alpha/(k\beta)$
+still depends on both $A$ and $k$. The cutoff for $B$ is
+qualitative and need not remain fixed if the prescribed
+ranges of the other rates or totals expand.
+
+\textbf{Reduction to the last limit.}
+By Corollary~\ref{cor:rarepositive} and
+Theorems~\ref{thm:rarereturn} and~\ref{thm:unboundedcapture},
+any remaining failures have a subsequence with
+\[
+ B,m,y_*,1/k,A/k\longrightarrow0,\qquad A\ge A_0>0 .
+\]
+Pass to limits including that of $1/A$. Retain
+$X=a+h$, $Z=E-X$, $u=y+h$, $K=N+O$ and
+$W=X-L/\alpha$ with $L=u+p+c+Ft/(D+F)$,
+$\alpha=CF/(B(D+F))$. Since $Aa_*\le BE$, $a_*\to0$.
+In the limit $u_*=h_*=X_*$ and $0<X_*<E$. Indeed $h_*=0$
+would give $r_*=I$ and then vanishing sensor total by
+\eqref{balances}. Positive $h_*$ forces $c_*,t_*,z_*,p_*,r_*>0$.
+
+\textbf{Limiting trajectories.}
+On the compact interior invariant sets away from equilibrium
+we have $Aa\le BE+KE$ by the $a$ equation. Thus $X,t,p,c,u$
+have bounded derivatives. As before $\min(a,y)\to0$ uniformly.
+Every limiting translate has $X$ nonincreasing, $h=\min(X,u)$,
+and $(t,p,c,u)$ solve the four rows of the fixed-$X$ argument
+with this varying $X$. On any interval where $u>X$, $X$ is
+constant. Indeed on smaller compact intervals $y$ stays
+positive, so integration of the $a$ equation gives $Aa\to0$
+since $A/k\to0$.
+
+The limiting maximum of $X$ is strictly below $E$. At maximizers
+$Aa\le BE$ and $X'\le BE$ freezes the limiting past. If $X=E$
+there, the only bounded past solution has $u=0$, so $a=E$ at
+the maximum, impossible. Let $X_-$ be the past limit on any
+limiting trajectory. Translating further back and using diameter
+contraction at fixed $X_-$ gives convergence of the four other
+coordinates to the unique stationary values there. We must
+have $u_-\ge X_-$, since otherwise $a$ stays bounded below
+near the past end and $X$ decreases at a speed bounded away
+from zero. Thus $h_-=X_-$.
+
+Compare the four rows to this past stationary state in the
+reaction coordinates of Theorem~\ref{thm:rareadp}. Now
+$\Delta z=V_4-V_1-\Delta X$ and the first row gains
+$-C\Delta X\ge0$. Also $V_6'=O(h-h_-)\le0$ since
+$h\le X\le X_-$. Subtracting $V_6$ from the first four
+coordinates gives a cooperative system with nonpositive row
+sums and nonnegative forcing. Its differences from zero vanish
+at the past end, so comparison with constant negative vectors
+gives $u-u_-=V_4-V_6\ge0$. Wherever $X<X_-$ we would have
+$u>X$, forcing $X$ constant there. Continuity and the past limit
+exclude such an interval. Each limiting translate is therefore
+stationary with $h=X$.
+
+\textbf{Selecting the equilibrium.}
+On the stationary curve from the fast capture proof, $y$ decreases
+strictly from $I$ at $X=0$ to zero at the limiting $X_*$. Thus
+every limiting $X$ is at most $X_*$. At a minimum of $W$ a
+limiting value $0<X<X_*$ gives $ka\to KX/y$ while
+$ka_*/X_*\to\infty$. Also $L/X>L_*/X_*$ in the limit.
+The ratio formula for $W'$ gives strictly positive drift, a
+contradiction. If the limiting minimum gives $X=0$, minimize
+$\alpha W-\nu h$ with $y_0=I/2$ and
+$\nu=\alpha(A+m)/(ky_0)$. Since $\nu/\alpha\to0$ these points
+still have $X\to0$, $y\to I$, $L\to E+I$. As before the
+derivative is at least
+$\nu ka(y-y_0)+m(L-L_*h/h_*)>0$, also impossible.
+Thus the sets approach the limiting equilibrium uniformly.
+Moreover $ka\to\infty$ uniformly since the source $Bz+Kh$
+in the $a$ equation stays positive and the loss coefficient
+divided by $k$ tends uniformly to zero.
+
+\textbf{A positive correlation.}
+Take an invariant probability on each set with averages
+$[\,\cdot\,]$ and root mean square norms. Put
+$D_0=\|X'\|$ and $d=X-u=a-y$. We will obtain incompatible
+bounds on $[X'd']$. Since
+$h=X+(X'+mX-Bz)/A$, the variable $V=u+OX/A$ satisfies
+\[
+             V'=Jc-OX+OBz/A-mV .
+\]
+Consequently $b_0=(t,p,c,V)$ obeys smooth equations
+$b_0'=G(X,b_0)$ with bounded derivatives even as $1/A\to0$.
+At fixed $X$ the limiting derivative in $b_0$ is Hurwitz
+by the fixed-$X$ contraction with $h$ prescribed as $X$
+(take zero secant slope). Differentiating, integrating against
+the limiting stable exponential from the past and absorbing
+$o(1)\|b_0'\|$ gives
+\[
+             \|b_0'\|+\|u'\|+\|z'\|\le C_0D_0 .
+\]
+The derivative responses differ by $o(D_0)$ in norm from the
+limiting linear filters applied to $X'$ since the coefficients
+converge uniformly. The implicit function theorem also supplies
+a smooth stationary branch $b_s(X)$ for the actual parameters,
+with uniformly bounded derivatives. Subtract it and apply the
+same estimate with forcing $-b_s'(X)X'$ to get
+$\|b_0-b_s(X)\|\le C_0D_0$. Write $z_s,u_s,d_s$ for the
+corresponding functions. If $D_0=0$ these estimates and the
+$X$ balance imply stationarity almost surely, impossible.
+
+For $s=i\omega$ let $g=br_*$ and $v=bp_*$ at the limit. Put
+\[
+ l=C+D+F,\quad P=s(s+l)+CF,\quad
+ T=(s+g+v+U+J)P+gJ(s+l),\quad Q=sT+JvP .
+\]
+For input amplitude $x$ and derivative outputs denoted by
+$t,p,c,u$, the limiting rows give
+\[
+ \begin{aligned}
+ (s+l)t&=-C(x+p+c),&s(p+c)&=Ft-Jc,\\
+ (s+g+v+U+J)c&=g(p+c)-vu,&su&=Jc-O(1+s/A)x.
+ \end{aligned}
+\]
+Elimination gives the transfer from $X'$ to $d'$ as
+\[
+                \frac{Q+JgCF+OT+(O/A)sT}{Q}.
+\]
+Here $Q$ is the characteristic polynomial of the stable
+four-dimensional system. The
+\gc{computations/verify_rare_phase.py}{exact check} verifies this transfer directly from the four rows. Expanding
+$\Re(H\overline Q)$ in $\omega^2$, for
+$H=Q+JgCF,T,sT$ respectively, leaves nonnegative polynomial
+coefficients after subtracting $\tfrac12,0,1$ times
+$(CF-Jg)^2$ respectively from the $\omega^4$ coefficient.
+The first numerator has constant $J^2v(v+g)C^2F^2>0$ and
+leading coefficient one at $\omega^8$. Hence the real part
+of the transfer is bounded below by a positive constant at all
+frequencies. The spectral theorem for translations, absorbing
+$o(D_0^2)$, gives $[X'd']\ge c_0D_0^2$ for some $c_0>0$.
+
+\textbf{Controlling the nonlinear remainder.}
+Write $j=Bz+KX$, bounded away from zero. Differentiate
+$a'=j-(A+m+K+ky)a$, multiply by $a'/(ka)$ and use
+$y'=a'-d'$. Invariant integration by parts gives
+\[
+ \left[\left(1+\frac{A+m+K+ky}{ka}
+       +\frac{a'}{2ka^2}\right)(a')^2\right]
+ =[a'd']+\left[\frac{j'a'}{ka}\right].
+\]
+The coefficient is at least one since $a'\ge-(A+m+K+ky)a$.
+As $1/(ka)=o(1)$ we obtain $\|a'\|\le C_1 D_0$, and hence
+$\|u''\|\le C_2D_0$ from $u'=Jc-Oh-mu$. Multiplying the
+identity by $A$, use
+\[
+ A[a'd']=[(Bz'-mX')d']-[X'u'']
+\]
+by differentiating the $X$ balance. For the other term put
+$\ell_a=(\log a)'$. Differentiating
+$\ell_a=j/a-(A+m+K+ky)$ and multiplying by $a\ell_a$ gives
+\[
+ [(j-a'/2)\ell_a^2]=[(j'-kay')\ell_a].
+\]
+Since $a'\le j$ and $Aa$ is uniformly bounded, this gives
+$(A/k)\|\ell_a\|\le C_3D_0$. Consequently $A\|a'\|^2\le C_4D_0^2$.
+
+Now $d=a+(A+m+K)/k-j/(ka)+a'/(ka)$. Put $F_0=(A/k)\log a$.
+Using $X'=Bz-mX-Aa$ and integrating by parts gives
+\[
+ [X'd']=[(Bz-mX)d']+[j'F_0]+A[(a')^2/(ka)] .
+\]
+The last term is $o(D_0^2)$. The first is $\OO(B+m)D_0^2$
+by subtracting $z_s(X)$ from $z$ and integrating the remaining
+term against $(d-d_s(X))'$. Products of functions of $X$ with
+$X'$ average to zero.
+
+\textbf{Truncating the logarithm.}
+For $M>0$ put $F_M=(A/k)\log\min(a,M/A)$. There is a function
+$f_M$ of $X$ with
+\[
+ \|F_M-f_M(X)\|\le C_5(M+A/k)D_0,\qquad
+ \operatorname{Lip}(f_M)\le C_5(M+A/k)
+\]
+uniformly for bounded $M$. Indeed solve for the positive root of
+\[
+       a-j/(ka)=d-(A+m+K)/k-a'/(ka).
+\]
+As a function of the right side and $j$, the truncated logarithm
+has absolute partial derivatives bounded where active by
+\[
+ \frac{Aa}{ka^2+j}\le M/j,\qquad
+ \frac{A}{k(ka^2+j)}\le A/(kj)
+\]
+and zero above the cap. To obtain $f_M$ insert $d_s(X)$ for $d$,
+zero for $a'$ and $Bz_s(X)+KX$ for $j$. The stationary branch
+estimate and the bound on $\|a'\|$ prove both assertions.
+
+Choose $M$ fixed and large so $F_M=F_0$. Then
+$[z'F_0]=\OO(D_0^2)$ by the estimate and integration by parts
+against $z-z_s(X)$ for the term with $f_M(X)$. For the $KX'$
+part of $j'$ instead take $M=BE$. Wherever $Aa>BE$ we have
+$X'<0$. Hence
+\[
+ [X'F_0]\le[X'F_{BE}]\le C_5(BE+A/k)D_0^2
+\]
+after subtracting $f_{BE}(X)$. This gives
+$[X'd']\le o(D_0^2)$, contradicting the positive correlation.
+See the \gc{180_rare_phase.md}{complete frequency and nonlinear
+estimates}.
+
 \Needspace{32\baselineskip}
 \subsection*{Conclusions}
 Near the closed threshold, changing the rate at which a binding
@@ -8920,13 +9144,12 @@ Theorem~\ref{thm:measured} gives a separate, numerical route to
 global convergence using matched measurements of abundance,
 phosphorylation and kinetics. The cited measurements motivate
 the ranges but do not verify them together. In the opposite
-limit of rare ADP binding, Theorem~\ref{thm:rareadp} includes
-a planar exclusion of periodic orbits when binding of OmpR-P
-also becomes weak. Theorem~\ref{thm:rarereturn} combines that
-argument with a scalar projection to remove the free-pool
-requirements when $kI/(F+A)$ is bounded. Even with arbitrary
-capture speed, Theorem~\ref{thm:unboundedcapture} allows exhaustion
-of free unphosphorylated OmpR in the limit. These cutoffs are
+limit of rare ADP binding, Theorem~\ref{thm:rarecomplete}
+requires no output measurement, even with arbitrary ADP release,
+OmpR-P capture and growth rates. Its proof combines a planar
+exclusion of cycles at weak capture with scalar projections
+and a frequency estimate at strong capture. The cutoff depends
+on compact ranges of the other rates and totals and remains
 qualitative.
 
 The central remaining question
