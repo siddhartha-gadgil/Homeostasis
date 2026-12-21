@@ -49,3 +49,22 @@ For 0<u≤1/1000 and m=E=1, R=30, f=1/5 use
 All eight balances hold. The new test succeeds while α≥1/(20u),
 ν≥1/u and all three previous measured-pool tests fail. This is a
 mathematical family of models, without a claim of physiological calibration.
+
+## Affinity and ADP release
+
+[EnvZRemovalAffinity](../../../LeanTheory/Design/EnvZRemovalAffinity.lean)
+proves affinity_bound. For D≥d, D≤N+K/5, it suffices that
+fR≤θK/k and D+θ(O+D)≤A. Indeed k fR (O+d)/K≤θ(O+D).
+For fR≤12E one can take D=13m and θ=1/4. Thus weak_binding gives
+the following sufficient set of comparisons
+
+    K≥65m,    N/k≥4 fR,    4A≥O+65m.
+
+The chemical dissociation constant N/k is distinguished from the
+effective constant K/k. Neither can be identified unconditionally
+with binding to a soluble sensor fragment. The [Kenney and Anand
+review](https://doi.org/10.1128/ecosalplus.esp-0001-2019) reports
+weak binding of phosphorylated regulator to EnvZc, while
+[Yoshida et al.](https://pubmed.ncbi.nlm.nih.gov/12453215/) reported
+similar affinities for both regulator forms. The test makes the
+necessary comparison quantitative without resolving the discrepancy.
