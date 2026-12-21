@@ -1,14 +1,11 @@
 # Rare ADP capture at all removal and release speeds
 
-**Lean status, 21 December 2026.** The global theorem below remains
-informal. The checked results include the lower estimate (1) for
-the full balanced system on a compact flow in a coefficient neighborhood,
-invariant probability and strict positivity in the absence of steady
-states, the weighted inequality supporting (4), identity (5) and the
-two-point bound for (6). The verification sections at the end record
-successive steps in chronological order. Later entries supersede
-earlier lists of pending work. See the
-[implementation plan](../../implementation-plan.md) for remaining work.
+**Lean status, 21 December 2026.** Phase.compact_exclusion checks
+the proof from the localized compact flow to a contradiction in the
+absence of a steady state. See the last section for precise assumptions.
+The earlier verification sections record intermediate checkpoints.
+Construction and localization of the flow and the other regimes remain
+informal. See the [implementation plan](../../implementation-plan.md).
 
 **Theorem.** In [177](177_rare_adp.md) drop both free pool bounds.
 For compact positive ranges of $C,D,F,b,I,J,N,O,E,R$ there exists
@@ -458,3 +455,45 @@ an explicit coefficient Phase.loss multiplying [P²], plus the
 remaining positive term A[(a')²/(ka)]. The coefficient tends to
 zero with B,m,A/k when the other arguments stay in compact ranges
 with positive lower bound on j.
+
+### Verified compact-flow exclusion, 21 December 2026
+
+[EnvZBudget](../../../LeanTheory/Design/EnvZBudget.lean) and
+[EnvZExclusion](../../../LeanTheory/Design/EnvZExclusion.lean)
+now close the contradiction from the localized compact flow onwards.
+Phase.compact_exclusion is the main theorem. Let p be the limiting
+coefficient vector in EnvZTangent, with C,D,F,g,v,I,J positive,
+O nonnegative, inverse release r nonnegative, p₈=Or and B=m=0.
+Fix the limiting sensor total and K=N+O and a positive lower bound
+on j=Bz+KX. There is a neighborhood of
+(p,r,0,E,K,0) in which every nonempty compact metric real flow
+solving the eight-species equations on prescribed totals with
+positive rates, m≥0, E>0, nonnegative species, a>0 and this source
+bound has a steady state. The tested data at each state are its
+coefficient vector, 1/A, A/k, E, K and a. No measure is assumed.
+
+For the constants below J₀ is the lower source bound and T the
+transfer rate. Write r=1/A, q=A/k, ρ the limiting O/A and θ=Or−ρ.
+The base D is (3+|θ|+|Or|) times the Euclidean length of the
+five corrected velocities. It dominates the speeds in the secant
+bound as well as |X'|, |u'|, |z'|, |c'|, |d'|. Put P=D+|a'/(ka)|.
+The weighted cost W from Phase.weighted_flow satisfies
+\[
+ [W]\le C[D^2],\quad
+ C=B+m+T+O+m+O^2r/2+q(B+K)^2/J_0 .
+\]
+Then (a'/(ka))²≤4r²q W/J₀ and A(a')²/(ka)≤4α W/J₀ for
+α=max a. At that maximum Aa≤(B+K)E by the a equation.
+Use this last bound for the large logarithmic cap N.
+With l=Phase.loss from the preceding estimate the result is
+\[
+ [X'd']\le (2l+(8lr^2q+4α)C/J_0)[D^2].
+\]
+The full coefficient multiplying the sum of five mean squares is
+Phase.factor. It is continuous and zero at B=m=q=α=0. Shrinking the
+neighborhood makes the upper bound strictly below the lower bound
+for positive input energy. Phase.strict_flow supplies an invariant
+probability with positive input energy in the absence of a steady
+state. This argument uses neither the stationary branch nor any
+unchecked spectral or asymptotic estimate. Constructing the compact
+flow and proving localization in this neighborhood remain separate.

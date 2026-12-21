@@ -685,3 +685,12 @@ Phase.tracked_pairing and Phase.nonlinear in EnvZPairing and EnvZUpper
 check invariant integration of the Lipschitz approximants and the split
 caps estimate for note 180. Next control the majorant by the five signal
 energies and the weighted derivative cost.
+
+### Compact-flow exclusion checked in Lean
+
+Phase.compact_exclusion in LeanTheory.Design.EnvZExclusion builds with
+standard axioms. This supersedes the remaining upper-bound and stationary
+branch tasks above. The full lower and upper estimates from the localized
+eight-species compact flow are now verified. Next prove localization,
+construct the compact flow from failure of convergence, and check the
+preceding regimes in the global argument. See the last section of note 180.
