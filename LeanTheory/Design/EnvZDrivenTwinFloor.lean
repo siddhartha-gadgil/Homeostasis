@@ -24,7 +24,7 @@ theorem twin_floor (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     (hr : 35 * E ≤ R) (hp : y 6 + y 7 ≤ 0.30 * R)
     (hu : 100 * (y 3 + y 5) ≤ y 6 + y 7)
     (ha : ∀ v ∈ S, 0.68 * y 0 ≤ v 0)
-    (ht : ∀ v ∈ S, E - (v 0 + v 7) ≤ 1.2 * (y 1 + y 2))
+    (ht : ∀ v ∈ S, E - (v 0 + v 7) ≤ 1.24 * (y 1 + y 2))
     {x : State} (hx : x ∈ S) : 0.5 * y 4 ≤ x 4 := by
   let β := k 10 / (k 9 + k 10 + m)
   have hK := add_pos (add_pos (hk 9) (hk 10)) hm
@@ -52,16 +52,16 @@ theorem twin_floor (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
   norm_num [envz_field,velocity] at hs'
   have h₂ := hy.2 2
   norm_num [envz_field] at h₂
-  have hT : v 2 ≤ 1.2 * y 2 := by
+  have hT : v 2 ≤ 1.24 * y 2 := by
     apply hw'.trans
     apply le_of_mul_le_mul_left _ (add_pos (add_pos (add_pos (hk 2) (hk 3)) (hk 4)) hm)
-    have h₀ : w 1 + w 2 ≤ 1.2 * (y 1 + y 2) := by
+    have h₀ : w 1 + w 2 ≤ 1.24 * (y 1 + y 2) := by
       linarith only [ht w hw,hew,hS.nonneg w hw 3,hS.nonneg w hw 5]
     linarith only [hs',h₂,mul_le_mul_of_nonneg_left h₀ (hk 2).le]
   have nv := hS.nonneg v hv
-  have hy' : v 6 ≤ 1.8 * (y 6 + y 7) := by
+  have hy' : v 6 ≤ 1.85 * (y 6 + y 7) := by
     by_contra! h
-    have hw₀ : 1.8 * y 6 ≤ v 6 := by linarith only [h,hy.1 7]
+    have hw₀ : 1.85 * y 6 ≤ v 6 := by linarith only [h,hy.1 7]
     have hc := mul_le_mul_of_nonneg_left
       (mul_le_mul (ha v hv) hw₀ (mul_pos (by norm_num) (hy.1 6)).le (nv 0))
       (mul_pos hb (hk 8)).le
@@ -79,10 +79,10 @@ theorem twin_floor (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
 
 /-- No kinetic ordering, rate bound or flux comparison. The two
 occupancy tests and relative protein and output abundances suffice. -/
-theorem pools_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+theorem donor_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     (hy : Growth.PositiveSteady k m E R y)
     (hr : 35 * E ≤ R) (hp : y 6 + y 7 ≤ 0.30 * R)
-    (hh : 60 * (y 7 + 2 * (y 3 + y 5)) ≤ y 1 + y 2)
+    (hh : 120 * (y 3 + y 5) ≤ y 1 + y 2)
     (hx : 8 * R * (y 7 + 2 * (y 3 + y 5)) ≤ y 0 * (y 6 + y 7)) :
     Global k m E R := by
   have hR : 0 < R := by linarith only [hr,hE]
@@ -100,10 +100,10 @@ theorem pools_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
   have hi : 7 * R * y 7 ≤ y 0 * y 6 := by
     have ha : y 0 ≤ R := by linarith only [he,hr,hE,hy.1 1,hy.1 2,hy.1 3,hy.1 5,hy.1 7]
     linarith only [hd,mul_le_mul_of_nonneg_right ha (hy.1 7).le]
-  apply relative_of_floor hk hm hE hy hr hp hh hx
+  apply attenuated_floor hk hm hE hy hr hp hh hx
   intro S hS x hz
   rcases le_total (k 10 * y 7) (0.25 * m * R) with ho|ho
-  · exact modest_floor hk hm hE hy hS hr hp hh ho hz
+  · exact modest_floor hk hm hE hy hS hr hp (by linarith only [hl,hy.1 1,hy.1 2,hy.1 7]) ho hz
   rcases le_total (k 0) (k 3 + k 4) with ha|ha
   · have hs (v) (hv : v ∈ S) : v 0 + v 7 ≤ 1.2 * y 0 :=
       (ceiling_cases hk hm hy hS hi hl hu hv).1 ha
@@ -134,7 +134,7 @@ theorem pools_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
         mul_le_mul_of_nonneg_left hb hm.le,mul_le_mul_of_nonneg_left hr hm.le,
         mul_le_mul_of_nonneg_left hl (mul_pos hn hm).le,
         mul_pos (mul_pos hn (hk 0)) (hy.1 0),mul_pos (hk 10) (hy.1 7),mul_pos hm hE]
-    have hstock (v) (hv : v ∈ S) := twin_stock hk hm hE hy hS hr hp hh
+    have hstock (v) (hv : v ∈ S) := twin_stock hk hm hE hy hS hr hp hh hl
       (fun z h => by linarith only [hs z h,hS.nonneg z h 7]) hh₀ ho' hv
     have hlow (v) (hv : v ∈ S) : 0.68 * y 0 ≤ v 0 := by
       have hb := complex_ceiling hk hm hy hS hi hs hv
@@ -151,5 +151,14 @@ theorem pools_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
   rcases le_total (1.2 * E) (y 6) with hy'|hy'
   · exact wide_floor hk hm hE hy hS hr hp ho hs hy' hz
   exact narrow_floor hk hm hE hy hS hr ho hy' hz (hs hS x hz)
+
+/-- The previous joint test implies the donor-only test. -/
+theorem pools_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+    (hy : Growth.PositiveSteady k m E R y)
+    (hr : 35 * E ≤ R) (hp : y 6 + y 7 ≤ 0.30 * R)
+    (hh : 60 * (y 7 + 2 * (y 3 + y 5)) ≤ y 1 + y 2)
+    (hx : 8 * R * (y 7 + 2 * (y 3 + y 5)) ≤ y 0 * (y 6 + y 7)) :
+    Global k m E R := by
+  exact donor_global hk hm hE hy hr hp (by linarith only [hh,hy.1 7]) hx
 
 end LeanTheory.CRN.Design.Critical.Driven

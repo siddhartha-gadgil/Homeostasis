@@ -81,14 +81,14 @@ theorem brake_stock (hk : ∀ i, 0 < k i) (hm : 0 < m)
 
 /-- Subtract the fraction of bound phosphate destined for catalytic loss.
 This retains a positive damping coefficient even at low dilution. -/
-theorem brake_radius (hk : ∀ i, 0 < k i) (hm : 0 < m)
+theorem brake_input (hk : ∀ i, 0 < k i) (hm : 0 < m)
     (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
     (h : ∀ i, Peak S (obs y i) (M i)) {B : ℝ} (hx : M 0 ≤ B) (hu : M 3 ≤ B)
-    (hB : M 6 ≤ B)
+    (hB : M 6 ≤ B) {T : ℝ} (ht : k 4 * M 2 ≤ T)
     {β : ℝ} (hb : 0 < β) (hb' : β ≤ 1) (he : β * (k 9 + k 10) = k 10) :
     let b := β * k 8 * y 0
     (m + b) * M 4 ≤
-      (2 * cycleRate k m + 2 * β * k 8 * R + 2 * m + 4 * b) * B := by
+      T + (2 * β * k 8 * R + 2 * m + 4 * b) * B := by
   intro b
   have hb₀ : 0 < b := mul_pos (mul_pos hb (hk 8)) (hy.1 0)
   let L := fun x => obs y 3 x + obs y 4 x - β * obs y 6 x
@@ -120,11 +120,6 @@ theorem brake_radius (hk : ∀ i, 0 < k i) (hm : 0 < m)
       b * (obs y 3 x + (1 - β) * obs y 6 x) := by
     unfold b L
     linarith only [hs,congrArg (fun t => t * obs y 6 x) he]
-  have ht : k 4 * M 2 ≤ 2 * cycleRate k m * B := by
-    have ha := mul_le_mul_of_nonneg_left (nucleotide_atp hk hm hy hS h) (hk 4).le
-    rw [← mul_assoc,← mul_div_assoc,← cycle_balance hk hm hy,
-      mul_div_cancel_right₀ _ (add_pos (hy.1 1) (hy.1 2)).ne'] at ha
-    linarith only [ha,mul_le_mul_of_nonneg_left (add_le_add hx hu) (cycle_positive hk hm).le]
   have hr : x 4 + x 5 + x 6 + x 7 = R := congrFun (hS.totals x hx') 1
   have hyx : x 6 ≤ R := by
     linarith only [hr,hS.nonneg x hx' 4,hS.nonneg x hx' 5,hS.nonneg x hx' 7]
@@ -144,6 +139,26 @@ theorem brake_radius (hk : ∀ i, 0 < k i) (hm : 0 < m)
     mul_le_mul_of_nonneg_left (h₀.trans (add_le_add hx hB)) hp,
     mul_le_mul_of_nonneg_right hyx (mul_nonneg (mul_pos hb (hk 8)).le ((h 6).pos.trans hB)),
     mul_le_mul_of_nonneg_left hj hb₀.le]
+
+/-- A common radius also controls ATP input. -/
+theorem brake_radius (hk : ∀ i, 0 < k i) (hm : 0 < m)
+    (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
+    (h : ∀ i, Peak S (obs y i) (M i)) {B : ℝ} (hx : M 0 ≤ B) (hu : M 3 ≤ B)
+    (hB : M 6 ≤ B)
+    {β : ℝ} (hb : 0 < β) (hb' : β ≤ 1) (he : β * (k 9 + k 10) = k 10) :
+    let b := β * k 8 * y 0
+    (m + b) * M 4 ≤
+      (2 * cycleRate k m + 2 * β * k 8 * R + 2 * m + 4 * b) * B := by
+  have ht : k 4 * M 2 ≤ 2 * cycleRate k m * B := by
+    have ha := mul_le_mul_of_nonneg_left (nucleotide_atp hk hm hy hS h) (hk 4).le
+    rw [← mul_assoc,← mul_div_assoc,← cycle_balance hk hm hy,
+      mul_div_cancel_right₀ _ (add_pos (hy.1 1) (hy.1 2)).ne'] at ha
+    linarith only [ha,mul_le_mul_of_nonneg_left (add_le_add hx hu) (cycle_positive hk hm).le]
+  intro b
+  have hi := brake_input hk hm hy hS h hx hu hB ht hb hb' he
+  dsimp only at hi
+  unfold b
+  linarith only [hi]
 
 /-- Specialize to the peak error of the removal complex. -/
 theorem brake_output (hk : ∀ i, 0 < k i) (hm : 0 < m)

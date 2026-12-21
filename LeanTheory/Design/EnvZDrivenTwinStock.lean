@@ -59,10 +59,10 @@ theorem low_speed (hk : ∀ i, 0 < k i) (hm : 0 < m)
 including when one side of the partition is very small. -/
 theorem partition_bound (hk : ∀ i, 0 < k i) (hm : 0 < m)
     (hy : Growth.PositiveSteady k m E R y)
-    (hh : 60 * (y 7 + 2 * (y 3 + y 5)) ≤ y 1 + y 2)
+    (hh : 120 * (y 3 + y 5) ≤ y 1 + y 2) (hl₀ : y 7 ≤ 0.04 * y 0)
     {X : ℝ}
     (hs : 0.98 * cycleRate k m * (E - X) ≤ loadRatio k m * (k 0 + m) * X) :
-    0.98 * y 0 ≤ X ∧ E - X ≤ 1.05 * (y 1 + y 2) := by
+    0.98 * y 0 ≤ X ∧ E - X ≤ 1.08 * (y 1 + y 2) := by
   have he : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E :=
     congrFun (equilibrium_totals hm y hy.2) 0
   obtain ⟨hn,_,ht,_⟩ := load_eq hk hm hy
@@ -75,7 +75,7 @@ theorem partition_bound (hk : ∀ i, 0 < k i) (hm : 0 < m)
     linarith only [hs,hb,mul_le_mul_of_nonneg_left hw hf.le,
       mul_lt_mul_of_pos_left hx (mul_pos hn (add_pos (hk 0) hm))]
   by_contra! hx
-  have hw : X ≤ y 0 := by linarith only [he,hx,hh,hy.1 3,hy.1 5,hy.1 7]
+  have hw : X ≤ 1.04 * y 0 := by linarith only [he,hx,hh,hl₀,hy.1 3,hy.1 5,hy.1 7]
   linarith only [hs,hb,mul_lt_mul_of_pos_left hx hf,
     mul_le_mul_of_nonneg_left hw (mul_pos hn (add_pos (hk 0) hm)).le,
     mul_pos hf (add_pos (hy.1 1) (hy.1 2))]
@@ -85,11 +85,11 @@ pool translates into a small change of ADP occupancy on the whole core. -/
 theorem twin_stock (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
     (hr : 35 * E ≤ R) (hp : y 6 + y 7 ≤ 0.30 * R)
-    (hh : 60 * (y 7 + 2 * (y 3 + y 5)) ≤ y 1 + y 2)
+    (hh : 120 * (y 3 + y 5) ≤ y 1 + y 2) (hl₀ : y 7 ≤ 0.04 * y 0)
     (ha : ∀ v ∈ S, v 0 ≤ 1.2 * y 0)
     (hl : loadRatio k m * y 0 ≥ 7 * E) (ho : loadRatio k m * m ≤ k 10)
     {x : State} (hx : x ∈ S) :
-    0.83 * y 0 ≤ x 0 + x 7 ∧ E - (x 0 + x 7) ≤ 1.2 * (y 1 + y 2) := by
+    0.83 * y 0 ≤ x 0 + x 7 ∧ E - (x 0 + x 7) ≤ 1.24 * (y 1 + y 2) := by
   let n := loadRatio k m
   let γ := k 4 / (k 3 + k 4 + m)
   let δ := (k 10 - n * m) / (k 9 + k 10 + m)
@@ -128,9 +128,9 @@ theorem twin_stock (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
   obtain ⟨w,hw,hmax,hs,hmin⟩ := twin_peak hm hE hy hS hr hp ha h₁ hg hδe
     (mul_nonneg hδ (hk 8).le) hδ hδ' hb hb' hg' hd.le hd' hx
   have ew : w 0 + w 1 + w 2 + w 3 + w 5 + w 7 = E := congrFun (hS.totals w hw) 0
-  have h₄ := low_speed hk hm hy (by linarith only [hh,hy.1 7]) hn h₂ h₃ hd
+  have h₄ := low_speed hk hm hy hh hn h₂ h₃ hd
     (div_mul_cancel₀ _ hL.ne') (hS.nonneg w hw) ew hs hmin
-  obtain ⟨hw₀,hw₁⟩ := partition_bound hk hm hy hh h₄
+  obtain ⟨hw₀,hw₁⟩ := partition_bound hk hm hy hh hl₀ h₄
   have nx := hS.nonneg x hx
   have nw := hS.nonneg w hw
   have hi : n * ((w 0 + w 7) - (x 0 + x 7)) ≤ E - (w 0 + w 7) := by
@@ -150,7 +150,7 @@ theorem twin_stock (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     change n * y 0 ≥ 7 * E at hl
     linarith only [hl,hi,mul_le_mul_of_nonneg_left hw₀ hn.le,nw 0,nw 7,hE]
   by_contra! hbad
-  linarith only [hi,hw₁,hbad,mul_le_mul_of_nonneg_right en
+  linarith only [hi,hw₁,hbad,hy.1 1,hy.1 2,mul_le_mul_of_nonneg_right en
     (show 0 ≤ w 0 + w 7 - (x 0 + x 7) by linarith only [hw₁,hbad,hy.1 1,hy.1 2])]
 
 end LeanTheory.CRN.Design.Critical.Driven

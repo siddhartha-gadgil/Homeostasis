@@ -787,3 +787,4 @@ without certified integration error bounds.
 [242](242_relative.md) replaces the nucleotide ordering and donor-to-complex comparison by two bounds on combined occupancy.
 [243](243_release.md) controls ADP stock by signed nucleotide extrema and permits arbitrarily strong ATP competition.
 [244](244_twin.md) proves global convergence from four equilibrium comparisons with no kinetic or flux tests.
+[245](245_donor.md) removes the removal complex from the comparison with free plus ATP-bound sensor.

@@ -45,7 +45,8 @@ theorem release_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
   apply relative_of_floor hk hm hE hy hr hp hh hx
   intro S hS x hz
   rcases le_total (k 10 * y 7) (0.25 * m * R) with ho|ho
-  · exact modest_floor hk hm hE hy hS hr hp hh ho hz
+  · exact modest_floor hk hm hE hy hS hr hp
+      (by linarith only [hh,hy.1 0,hy.1 3,hy.1 5,hy.1 7]) ho hz
   rcases le_total (k 0) (k 3 + k 4) with ha|ha
   · have hs (v) (hv : v ∈ S) : v 0 + v 7 ≤ 1.2 * y 0 :=
       (ceiling_cases hk hm hy hS hi hl hu hv).1 ha

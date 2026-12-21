@@ -5,7 +5,7 @@ Authors: LeanTheory contributors
 -/
 module
 
-public import LeanTheory.Design.EnvZDrivenJointFixed
+public import LeanTheory.Design.EnvZDrivenAttenuation
 
 /-! # Relative errors at arbitrary nucleotide ordering -/
 
@@ -23,11 +23,13 @@ theorem relative_stock (hk : ∀ i, 0 < k i) (hm : 0 < m)
     (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
     (h : ∀ i, Peak S (obs y i) (M i))
     (hr : R ≤ 1.5 * y 4)
-    (hq' : 60 * (y 7 + 2 * (y 3 + y 5)) ≤ y 1 + y 2)
+    (hq' : 120 * (y 3 + y 5) ≤ y 1 + y 2)
+    (hha : y 7 ≤ 0.04 * y 0)
     (hd : 100 * (y 3 + y 5) ≤ y 4)
     (hmin : ∀ x ∈ S, 0.5 * y 4 ≤ x 4)
-    {B : ℝ} (hB : M 6 ≤ y 7 * B) (hV : 2 * M 4 ≤ (y 6 + y 7) * B) :
-    M 0 ≤ (y 7 + 2 * (y 3 + y 5)) * B ∧ M 3 ≤ (y 3 + y 5) * B := by
+    {B : ℝ} (hB : M 6 ≤ y 7 * B) (hV : 2.5 * M 4 ≤ (y 6 + y 7) * B) :
+    M 0 ≤ (y 7 + 2 * (y 3 + y 5)) * B ∧ M 3 ≤ (y 3 + y 5) * B ∧
+      M 0 + M 3 ≤ 0.065 * (y 1 + y 2) * B := by
   have hn : 0 ≤ B := nonneg_of_mul_nonneg_right ((h 6).pos.trans hB) (hy.1 7)
   have hu := Lifted.nucleotide_stock hk hm hy hS h
   let V := min (M 4 + M 5) (0.5 * y 4)
@@ -56,7 +58,7 @@ theorem relative_stock (hk : ∀ i, 0 < k i) (hm : 0 < m)
     positivity
   have hP (x) (hx : x ∈ S) : x 3 ≤ P := donor_deviation hk hm hy hS h hmin hx
   obtain ⟨hc,hi⟩ := bounded_split hk hm hy hS h hp hP hv₀ hv
-  have hb : P * V / y 4 ≤ D * B / 2 + 0.02 * M 5 + q * (M 0 + M 3) := by
+  have hb : P * V / y 4 ≤ 0.4 * D * B + 0.02 * M 5 + q * (M 0 + M 3) := by
     rw [div_le_iff₀ (hy.1 4)]
     have v₁ : V ≤ M 4 + M 5 := min_le_left _ _
     have v₂ : V ≤ 0.5 * y 4 := min_le_right _ _
@@ -68,38 +70,42 @@ theorem relative_stock (hk : ∀ i, 0 < k i) (hm : 0 < m)
       mul_le_mul_of_nonneg_right hd' (h 5).pos,mul_le_mul_of_nonneg_left hV hD.le,
       mul_le_mul_of_nonneg_right hr' (mul_nonneg hD.le hn)]
   change 3 * M 3 ≤ 5 * (q * (M 0 + M 3) + P * V / y 4) at hi
+  have hw : M 0 - 2 * M 3 ≤ 0.04 * (y 1 + y 2) * B := by
+    apply le_of_mul_le_mul_left _ (add_pos (hy.1 0) (add_pos (hy.1 1) (hy.1 2)))
+    have ht' : M 6 ≤ 0.04 * y 0 * B := hB.trans (mul_le_mul_of_nonneg_right hha hn)
+    have hs := add_pos (hy.1 1) (hy.1 2)
+    linarith only [attenuate hk hm hy hS h,mul_le_mul_of_nonneg_left ht' hs.le,
+      mul_nonneg (mul_pos hs hs).le hn]
   have hy' : M 3 ≤ D * B := by
     by_contra! ht'
     have hqS : q * (y 1 + y 2) = D :=
       div_mul_cancel₀ _ (add_pos (hy.1 1) (hy.1 2)).ne'
-    have hq₀ : 60 * q * (y 7 + 2 * D) ≤ D := by
-      change 60 * (y 7 + 2 * D) ≤ y 1 + y 2 at hq'
-      linarith only [hqS,mul_le_mul_of_nonneg_left hq' hq.le]
     have hq₁ : q ≤ 1 / 120 := by
       apply (div_le_iff₀ (add_pos (hy.1 1) (hy.1 2))).mpr
       unfold D
-      linarith only [hq',hy.1 7]
-    have hq₂ : q * (M 0 + M 3) ≤ 0.025 * M 3 := by
-      have hq₃ : 60 * q * y 7 + 180 * q * D ≤ 1.5 * D := by
-        linarith only [hq₀,mul_le_mul_of_nonneg_right hq₁ hD.le]
-      linarith only [mul_le_mul_of_nonneg_right hq₃ hn,
-        mul_le_mul_of_nonneg_left (show M 0 ≤ y 7 * B + 2 * M 3 by linarith only [hu,hB]) hq.le,
-        mul_le_mul_of_nonneg_right hq₁ (sub_nonneg.mpr ht'.le),ht']
+      linarith only [hq']
+    have hq₂ : q * (M 0 + M 3) ≤ 0.065 * M 3 := by
+      linarith only [congrArg (fun t => t * B) hqS,mul_le_mul_of_nonneg_left hw hq.le,
+        mul_le_mul_of_nonneg_right hq₁ (h 3).pos,ht']
     linarith only [hi,hb,hc,ht',hq₂,(h 3).pos]
-  change M 0 ≤ (y 7 + 2 * D) * B ∧ M 3 ≤ D * B
-  exact ⟨by linarith only [hy',hu,hB],hy'⟩
+  change 120 * D ≤ _ at hq'
+  refine ⟨?_,hy',?_⟩
+  · unfold D at hy'
+    linarith only [hy',hu,hB]
+  linarith only [hw,hy',mul_le_mul_of_nonneg_right hq' hn]
 
 /-- Relative errors close at either nucleotide ordering. -/
 theorem relative_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E) (hR : 0 < R)
     (hy : Growth.PositiveSteady k m E R y)
     (hr : R ≤ 1.5 * y 4)
-    (hq' : 60 * (y 7 + 2 * (y 3 + y 5)) ≤ y 1 + y 2)
+    (hq' : 120 * (y 3 + y 5) ≤ y 1 + y 2)
+    (hha : y 7 ≤ 0.04 * y 0)
     (hd : 100 * (y 3 + y 5) ≤ y 4)
     (hmin : ∀ {S : Set State}, Core k m E R S → ∀ x ∈ S, 0.5 * y 4 ≤ x 4)
     {β : ℝ} (hb : 0 < β) (hb' : β ≤ 1) (he : β * (k 9 + k 10) = k 10)
     (hkR : 4 * k 8 * R * (y 7 + 2 * (y 3 + y 5)) ≤ (k 9 + k 10 + m) * y 7)
-    (hs : 2 * (2 * cycleRate k m + 2 * β * k 8 * R + 2 * m + 4 * (β * k 8 * y 0)) *
-      (y 7 + 2 * (y 3 + y 5)) < (m + β * k 8 * y 0) * (y 6 + y 7)) :
+    (hs : 2.5 * (0.065 * (k 4 * y 2) + (2 * β * k 8 * R + 2 * m + 4 * (β * k 8 * y 0)) *
+      (y 7 + 2 * (y 3 + y 5))) < (m + β * k 8 * y 0) * (y 6 + y 7)) :
     Global k m E R := by
   have h₇ := hy.2 7
   norm_num [envz_field] at h₇
@@ -113,29 +119,35 @@ theorem relative_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E) (hR : 0 
     have hp := lt_of_le_of_ne (hu 6).pos (Ne.symm hn)
     let P := y 6 + y 7
     let L := y 7 + 2 * (y 3 + y 5)
-    let B := max (U 6 / y 7) (2 * U 4 / P)
+    let B := max (U 6 / y 7) (2.5 * U 4 / P)
     have hP : 0 < P := add_pos (hy.1 6) (hy.1 7)
     have hB : U 6 ≤ y 7 * B := by
       rw [mul_comm,← div_le_iff₀ (hy.1 7)]
       exact le_max_left _ _
     have hB' : 0 < B := (div_pos hp (hy.1 7)).trans_le (le_max_left _ _)
-    have h₄ : 2 * U 4 ≤ P * B := by
+    have h₄ : 2.5 * U 4 ≤ P * B := by
       rw [mul_comm P,← div_le_iff₀ hP]
       exact le_max_right _ _
-    obtain ⟨hX,hD⟩ := relative_stock hk hm hy hS hu hr hq' hd (hmin hS) hB h₄
+    obtain ⟨hX,hD,hW⟩ := relative_stock hk hm hy hS hu hr hq' hha hd (hmin hS) hB h₄
     have h₀ : (y 3 + y 5) * B ≤ L * B := by
       apply mul_le_mul_of_nonneg_right _ hB'.le
       unfold L
       linarith only [hy.1 7,hy.1 3,hy.1 5]
     have h₁ : U 6 ≤ L * B := hB.trans (mul_le_mul_of_nonneg_right
       (by unfold L; linarith only [hy.1 3,hy.1 5]) hB'.le)
-    have hV := brake_radius hk hm hy hS hu hX (hD.trans h₀) h₁ hb hb' he
-    have hl : 2 * U 4 < P * B := by
+    have ht₀ : k 4 * U 2 ≤ 0.065 * (k 4 * y 2) * B := by
+      have ha := mul_le_mul_of_nonneg_left (nucleotide_atp hk hm hy hS hu) (hk 4).le
+      rw [← mul_assoc,← mul_div_assoc,← cycle_balance hk hm hy,
+        mul_div_cancel_right₀ _ (add_pos (hy.1 1) (hy.1 2)).ne'] at ha
+      linarith only [ha,mul_le_mul_of_nonneg_left hW (cycle_positive hk hm).le,
+        congrArg (fun t => t * B) (cycle_balance hk hm hy)]
+    have hV := brake_input hk hm hy hS hu hX (hD.trans h₀) h₁ ht₀ hb hb' he
+    have hl : 2.5 * U 4 < P * B := by
       apply lt_of_mul_lt_mul_left _ (add_pos hm (mul_pos (mul_pos hb (hk 8)) (hy.1 0))).le
       unfold P
       linarith only [hV,mul_lt_mul_of_pos_right hs hB']
     have hEq : U 6 = y 7 * B := by
-      have hlt : 2 * U 4 / P < B := (div_lt_iff₀ hP).mpr (by rw [mul_comm B]; exact hl)
+      have hlt : 2.5 * U 4 / P < B := (div_lt_iff₀ hP).mpr (by rw [mul_comm B]; exact hl)
       have eq : B = U 6 / y 7 :=
         le_antisymm (le_of_not_gt fun hgt => (lt_irrefl B) (max_lt hgt hlt)) (le_max_left _ _)
       rw [eq,mul_div_cancel₀ _ (hy.1 7).ne']
@@ -152,6 +164,7 @@ theorem relative_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E) (hR : 0 
         (mul_pos hL hB').le
     rw [hEq] at heq hb₁
     change 4 * k 8 * R * L ≤ _ at hkR
+    have hl : 2 * U 4 < P * B := by linarith only [hl,(hu 4).pos]
     unfold P at hl
     linarith only [heq,hb₁,congrArg (fun t => t * B) h₇,
       mul_le_mul_of_nonneg_right hkR hB'.le,mul_pos (mul_pos hK (hy.1 7)) hB',

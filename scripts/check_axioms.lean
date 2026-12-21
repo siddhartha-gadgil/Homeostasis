@@ -1016,3 +1016,10 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.stimulated_pools
 #print axioms LeanTheory.CRN.Design.Critical.Driven.twin_family
 #print axioms LeanTheory.CRN.Design.Critical.Driven.twin_unbounded
+#print axioms LeanTheory.CRN.Design.Critical.Driven.brake_input
+#print axioms LeanTheory.CRN.Design.Critical.Driven.attenuate
+#print axioms LeanTheory.CRN.Design.Critical.Driven.attenuated_floor
+#print axioms LeanTheory.CRN.Design.Critical.Driven.donor_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.stimulated_donor
+#print axioms LeanTheory.CRN.Design.Critical.Driven.donor_family
+#print axioms LeanTheory.CRN.Design.Critical.Driven.donor_unbounded

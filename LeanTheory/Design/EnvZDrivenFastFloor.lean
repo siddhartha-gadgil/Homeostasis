@@ -130,7 +130,7 @@ theorem narrow_floor (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
 theorem modest_floor (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
     (hr : 35 * E ≤ R) (hp : y 6 + y 7 ≤ 0.30 * R)
-    (hh : 60 * (y 7 + 2 * (y 3 + y 5)) ≤ y 1 + y 2)
+    (hb : 20 * y 7 ≤ y 0 + y 1 + y 2)
     (ho : k 10 * y 7 ≤ 0.25 * m * R) {x : State} (hx : x ∈ S) :
     0.5 * y 4 ≤ x 4 := by
   have he : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E :=
@@ -143,8 +143,6 @@ theorem modest_floor (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     linarith only [h₃,h₅,GrowingPair.flux hy]
   have hi : recycle k y * (y 0 + y 1 + y 2) = k 4 * y 2 :=
     div_mul_cancel₀ _ (add_pos (add_pos (hy.1 0) (hy.1 1)) (hy.1 2)).ne'
-  have hb : 60 * y 7 ≤ y 0 + y 1 + y 2 := by
-    linarith only [hh,hy.1 0,hy.1 3,hy.1 5]
   have hu : y 3 + y 5 ≤ E := by linarith only [he,hy.1 0,hy.1 1,hy.1 2,hy.1 7]
   have hl : 0.65 * R ≤ y 4 := by linarith only [ht,hp,hu,hr,hE,hy.1 3]
   have hw := mul_le_mul_of_nonneg_left (recycle_floor hk hm hy hS hx) hm.le

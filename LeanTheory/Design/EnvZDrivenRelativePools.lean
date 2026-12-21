@@ -19,10 +19,10 @@ variable {k : Fin 11 → ℝ} {m E R : ℝ} {y : State}
   {S : Set State} {M : Filters.Index → ℝ}
 
 /-- Given a floor on every complete core, combined occupancy suffices. -/
-theorem relative_of_floor (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+theorem attenuated_floor (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     (hy : Growth.PositiveSteady k m E R y)
     (hr : 35 * E ≤ R) (hp : y 6 + y 7 ≤ 0.30 * R)
-    (hh : 60 * (y 7 + 2 * (y 3 + y 5)) ≤ y 1 + y 2)
+    (hh : 120 * (y 3 + y 5) ≤ y 1 + y 2)
     (hx : 8 * R * (y 7 + 2 * (y 3 + y 5)) ≤ y 0 * (y 6 + y 7))
     (hmin : ∀ {S : Set State}, Core k m E R S → ∀ x ∈ S, 0.5 * y 4 ≤ x 4) :
     Global k m E R := by
@@ -46,7 +46,11 @@ theorem relative_of_floor (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
   have hb : 0 < β := div_pos (hk 10) hK
   have hb' : β ≤ 1 := (div_le_one hK).mpr (by linarith only [hk 9])
   have hβ : β * (k 9 + k 10) = k 10 := div_mul_cancel₀ _ hK.ne'
-  refine relative_global hk hm hE hR hy ?_ hh ?_ hmin hb hb' hβ ?_ ?_
+  have hha : y 7 ≤ 0.04 * y 0 := by
+    apply le_of_mul_le_mul_left _ hR
+    linarith only [hx,mul_le_mul_of_nonneg_left hp (hy.1 0).le,
+      mul_pos hR (add_pos (hy.1 3) (hy.1 5)),mul_pos hR (hy.1 0)]
+  refine relative_global hk hm hE hR hy ?_ hh hha ?_ hmin hb hb' hβ ?_ ?_
   · linarith only [hr,hp,ht,hh,he,hE,hy.1 0,hy.1 3,hy.1 5,hy.1 7]
   · linarith only [hr,hp,ht,hh,he,hE,hy.1 0,hy.1 3,hy.1 5,hy.1 7]
   · have hi : y 6 + y 7 ≤ 2 * y 6 := by
@@ -57,12 +61,21 @@ theorem relative_of_floor (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
   have hl : k 10 * y 7 ≤ β * k 8 * y 0 * y 6 := by
     linarith only [congrArg (fun t => β * t) h₇,congrArg (fun t => t * y 7) hβ,
       mul_pos (mul_pos hb hm) (hy.1 7)]
-  linarith only [hl,hf,cycle_balance hk hm hy,mul_pos hm (hy.1 6),
-    mul_le_mul_of_nonneg_left hh (cycle_positive hk hm).le,
+  linarith only [hl,hf,mul_pos hm (hy.1 6),
     mul_le_mul_of_nonneg_left hx (mul_pos hb (hk 8)).le,
     mul_le_mul_of_nonneg_left hyh hm.le,mul_le_mul_of_nonneg_left hyh hb₀.le,
     mul_pos hm (hy.1 7),mul_pos hb₀ (hy.1 7),mul_pos hb₀ (hy.1 6),
     mul_pos hm (add_pos (hy.1 3) (hy.1 5)),mul_pos hb₀ (add_pos (hy.1 3) (hy.1 5))]
+
+/-- The combined occupancy criterion follows by discarding the removal term. -/
+theorem relative_of_floor (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+    (hy : Growth.PositiveSteady k m E R y)
+    (hr : 35 * E ≤ R) (hp : y 6 + y 7 ≤ 0.30 * R)
+    (hh : 60 * (y 7 + 2 * (y 3 + y 5)) ≤ y 1 + y 2)
+    (hx : 8 * R * (y 7 + 2 * (y 3 + y 5)) ≤ y 0 * (y 6 + y 7))
+    (hmin : ∀ {S : Set State}, Core k m E R S → ∀ x ∈ S, 0.5 * y 4 ≤ x 4) :
+    Global k m E R := by
+  exact attenuated_floor hk hm hE hy hr hp (by linarith only [hh,hy.1 7]) hx hmin
 
 /-- Any available upper bound for ADP stock suffices. -/
 theorem relative_pools (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
