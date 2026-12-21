@@ -204,6 +204,11 @@ public import LeanTheory.Design.EnvZGrowingExample
 public import LeanTheory.Design.EnvZPoolTilt
 public import LeanTheory.Design.EnvZExitFree
 public import LeanTheory.Design.EnvZExitExample
+public import LeanTheory.Design.EnvZEnergyCost
+public import LeanTheory.Design.EnvZEnergyPeak
+public import LeanTheory.Design.EnvZEnergyStock
+public import LeanTheory.Design.EnvZEnergyGlobal
+public import LeanTheory.Design.EnvZEnergyExample
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay

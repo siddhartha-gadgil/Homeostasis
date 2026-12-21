@@ -770,3 +770,4 @@ without certified integration error bounds.
 [225](225_sparse.md) weights the chemical exit requirement by the conditional occupancy of the removal complex.
 [226](226_growing.md) tests stability using two growing equilibria at a common dilution rate from totals, phosphorylated pools and complex concentrations.
 [227](227_exit_free.md) removes the exit comparison using a bound on the fraction of ADP-loaded sensors holding OmpR-P.
+[228](228_energy.md) uses a joint quadratic estimate and a cumulative ADP balance to allow one in 17 ADP-loaded sensors to hold OmpR-P.
