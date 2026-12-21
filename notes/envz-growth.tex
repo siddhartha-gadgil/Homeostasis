@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 6007f61aa9eecdabaaf4215ee5b4b1296af33078/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 1894f0987d2aa2676363ad2cb0c420c63c23b0bf/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 6007f61aa9eecdabaaf4215ee5b4b1296af33078/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 1894f0987d2aa2676363ad2cb0c420c63c23b0bf/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -135,9 +135,9 @@ growth rates and totals remains open.
 \textbf{Combining abundance and phosphorylation.}
 Theorem~\ref{thm:measured} combines $I/E\ge30$ and $20$--$30\%$
 equilibrium phosphorylation with one of four kinetic tests.
-At $I/E\ge35$, counting ATP-bound EnvZ gives a test when
-replacement of OmpR-P lost to growth uses at least $90\%$ of
-the supply bound and $A\le D+F$ (Theorem~\ref{thm:atpcycle}).
+At $I/E\ge35$, any positive phosphorylation fraction up to $30\%$ is
+covered if dilution consumes at least $92\%$ of the ATP branch's
+supply bound (Theorem~\ref{thm:lag}).
 Counts \cite{CI} and fractions \cite{BWS} come from different strains.
 
 \textbf{What equilibria reveal.} With shared kinetics, full closed
@@ -370,9 +370,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 6007f61aa9eecdabaaf4215ee5b4b1296af33078/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 1894f0987d2aa2676363ad2cb0c420c63c23b0bf/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 6007f61aa9eecdabaaf4215ee5b4b1296af33078/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 1894f0987d2aa2676363ad2cb0c420c63c23b0bf/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9991,7 +9991,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 6007f61aa9eecdabaaf4215ee5b4b1296af33078/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 1894f0987d2aa2676363ad2cb0c420c63c23b0bf/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10538,7 +10538,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 6007f61aa9eecdabaaf4215ee5b4b1296af33078/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 1894f0987d2aa2676363ad2cb0c420c63c23b0bf/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -14711,8 +14711,8 @@ $T\le t_*Z/z_*$ by the ATP equation and
 $Ft_*=(m+g)(p_*+c_*)$ by the transfer balances.
 \end{proof}
 \proofs{\lean{EnvZFilterPair}{56}{track},
-\lean{EnvZDrivenTransit}{23}{transit_filter},
-\lean{EnvZDrivenTransit}{96}{transit_split}.}
+\lean{EnvZDrivenTransit}{92}{transit_filter},
+\lean{EnvZDrivenTransit}{108}{transit_split}.}
 
 \begin{theorem}[A free sensor reading without a complex assay]\label{thm:reserve}
 For positive rates, targets and dilution suppose
@@ -14952,9 +14952,9 @@ remaining deviations vanish.
 \end{proof}
 \proofs{\lean{EnvZDrivenCycle}{22}{cycle_split},
 \lean{EnvZDrivenCycle}{64}{cycle_stock},
-\lean{EnvZDrivenCycleGlobal}{21}{cycle_return},
-\lean{EnvZDrivenCycleGlobal}{80}{cycle_flux},
-\lean{EnvZDrivenCycleGlobal}{116}{cycle_global}.}
+\lean{EnvZDrivenCycleGlobal}{96}{cycle_return},
+\lean{EnvZDrivenCycleGlobal}{109}{cycle_flux},
+\lean{EnvZDrivenCycleGlobal}{145}{cycle_global}.}
 
 \begin{proposition}[Nearly all EnvZ bound to ATP at fixed totals]
 With $E=m=1$, $I=35$ and $P=9.45$, the ATP-bound sensor
@@ -14982,6 +14982,127 @@ The additional rate ordering compares ADP release with ATP
 dissociation plus phosphorylation. The family varies multiple
 rates, and the pool measurements \cite{CI,BWS} alone establish
 neither the ordering nor the supply margin.
+
+\subsection*{Low phosphorylation and the response time of the ATP pool}
+A small phosphorylated pool can reflect a weak phosphate supply.
+Tracking how fast the donor pool changes allows for the delay
+in redistribution of ATP-bound EnvZ. This removes the comparison
+of ADP release with ATP turnover at the cost of a slightly
+stronger supply condition.
+
+\begin{theorem}[Replacement at arbitrary nucleotide rates]\label{thm:lag}
+For positive rates, targets and dilution set $f=CF/(C+D+F+m)$.
+The positive equilibrium is globally asymptotically stable from
+all nonnegative starts with uniform attraction on compact sets
+at fixed parameters if
+\[
+           I\ge35E,\qquad P=y_*+h_*\le0.30I,\qquad 92fE\le100mP .
+\]
+\end{theorem}
+\begin{proof}
+Use the notation of Lemma~\ref{lem:transit} and
+Theorem~\ref{thm:atpcycle}. On a compact set of complete
+trajectories with the prescribed totals, at the maximum $T_0$
+of ATP-bound EnvZ we have $(C+d)T_0\le CE$, where $d=D+F+m$.
+Thus $Ft\le fE$ throughout. The derivative of $p+c+y+h$ is
+$Ft-Oh-m(p+c+y+h)$. At its maximum this gives a bound on the
+whole set,
+\[
+ I-r\le p+c+y+h\le fE/m\le Y:=100P/92 .
+\]
+Hence $y\le Y$ and $r\ge I-Y\ge0.8r_*$ since $r_*\le I-P$.
+With $b_0=J/L$ and $g=b_0br_*$,
+\[
+ (p+c-b_0c)'=Ft-(m+g)(p+c)+b_0b(r_*-r)p .
+\]
+At the maximum of $p+c-b_0c$ the last term is at most $0.2gp$.
+Since $0<b_0<1$, this gives $(m+g)p\le1.25fE$ everywhere.
+\proofs{\lean{EnvZDrivenDelivery}{22}{core_supply},
+\lean{EnvZDrivenDelivery}{38}{core_load},
+\lean{EnvZDrivenDelivery}{54}{core_donor}.}
+
+In Lemma~\ref{lem:transit} this bound on $p$ replaces the
+forcing estimate $gW$ by $1.25fW$. Thus
+\[
+ 3(m+g)U_0\le5(FT+1.25fW),\qquad JC_0\le gU_0+1.25fW .
+\]
+Here $FT\le f(X+U_0)$ by the ATP peak estimate.
+Since $fS=Ft_*\ge mP+Oh_*$, we have $S\ge0.92E$ and
+$wh_*\le8P/92$ for $w=(f+O)/m$. Consequently
+$11(p_*+c_*)\le S$, so $(m+g)(p_*+c_*)=fS$ implies
+$m+g\ge11f$. Put $D_1=(FT+JC_0+mU_0)/d$.
+Then $|(p+c)'|\le dD_1$ and the preceding inequalities with
+$f\le d$ give
+\[
+ 33U_0\le5(X+U_0+1.25W),\qquad 3D_1\le8(X+U_0)+14W .
+\]
+\proofs{\lean{EnvZDrivenTransit}{23}{transfer_bound},
+\lean{EnvZDrivenSpeed}{23}{donor_speed}.}
+
+Write $\ell=C+d$ and $Q=\ell\Delta t+C\Delta(p+c)$.
+Conservation and the ATP equation give
+\[
+ Q'=-\ell Q-\ell C\Delta(a+h)+C\Delta(p+c)' .
+\]
+Thus $\max|Q|\le CX+dD_1$ and
+$\ell\max|\Delta t+\Delta(p+c)|\le CX+d(D_1+U_0)$.
+At the peak of $|\Delta(a+h)|$ substitute this bound into
+$(A+B+m)X\le AH+B\max|\Delta t+\Delta(p+c)|$.
+Using $Cz_*=dt_*$ gives
+\[
+ S[(A+m)X-AH]\le Bz_*(U_0+D_1) .
+\]
+Since $11(a_*+h_*)\le S$ and $Bz_*=(A+m)a_*+mh_*$,
+we obtain $11(X-H)\le U_0+D_1$.
+
+Take $\sigma=0.08E/h_*\ge1$. Then $Ew\le0.49r_*\sigma$
+by $2I\le3r_*$ and $P\le0.30I$. As $V\le wH$ and
+$C_0\le U_0+W$, we get $0.957W\le0.49\sigma H+0.043U_0$.
+Substituting this and $X\le\sigma H+(U_0+D_1)/11$ in the
+two bounds for $U_0,D_1$ yields $U_0+D_1\le9\sigma H$.
+The ADP estimate now gives $S(X-H)\le9a_*\sigma H$
+using $9\sigma h_*\le S$.
+\proofs{\lean{EnvZDrivenLag}{23}{lag_release},
+\lean{EnvZDrivenLag}{94}{lag_stock}.}
+
+At an oriented complex peak keep the loss $-ka_*H$ from
+$\Delta y=\Delta(y+h)-\Delta h$. Using $y\le Y$ gives
+\[
+ (N+O+m+ka_*)SH\le k(9\sigma Y+Sw)a_*H .
+\]
+Since $9\sigma h_*=0.72E$, $S\ge0.92E$ and $wh_*\le8P/92$,
+we have $(9\sigma Y+Sw)h_*<PS$.
+Now $(N+O+m+ka_*)h_*=ka_*P$ forces $H=0$ and the remaining
+deviations vanish. Retaining the loss brings the total
+phosphorylated pool into this comparison even for small $y_*$.
+\end{proof}
+\proofs{\lean{EnvZDrivenCycleGlobal}{21}{peak_close},
+\lean{EnvZDrivenLagGlobal}{21}{lag_global}.}
+
+\begin{proposition}[Every positive phosphorylated fraction through $30\%$]
+At $E=m=1$, $I=35$, each $0<P/I\le0.30$ occurs under
+Theorem~\ref{thm:lag} with $A>D+F$ and $19q_m E>20mP$.
+\end{proposition}
+\begin{proof}
+Take $0<u\le0.0105$, $D=U=N=O=1$, $J=1001$ and
+\[
+ A=\frac1u,\quad B=A+2,\quad C=\frac{2+993u}{u},\quad
+ F=\frac{1003u}{1-5u},\quad b=\frac{1003}{35-1001u},\quad
+ k=\frac3{999u}.
+\]
+Substitution gives
+$(a,z,t,p,r,c,y,h)_*=(u,u,1-5u,u,35-1001u,u,999u,u)$.
+Hence $P=1000u$, $f=1003u/(1-4u)\le100P/92$ and $q_m=1003$.
+The stated strict inequalities follow throughout.
+\end{proof}
+\proofs{\lean{EnvZDrivenLagFamily}{26}{lag_family},
+\gc{236_lag.md}{donor speed and ATP response}.}
+
+There is no fixed positive lower cutoff on the fraction across
+kinetic choices. The example varies rates with $u$. At fixed
+supply and growth, lowering $P$ can violate the $92\%$ test.
+The separate measurements \cite{CI,BWS} do not determine this
+supply margin.
 
 \subsection*{A relaxation time when both free regulator pools are abundant}
 When both free OmpR and free OmpR-P greatly outnumber EnvZ,
@@ -16172,7 +16293,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 6007f61aa9eecdabaaf4215ee5b4b1296af33078/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 1894f0987d2aa2676363ad2cb0c420c63c23b0bf/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -16546,7 +16667,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 6007f61aa9eecdabaaf4215ee5b4b1296af33078/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 1894f0987d2aa2676363ad2cb0c420c63c23b0bf/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -16588,8 +16709,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 6007f61aa9eecdabaaf4215ee5b4b1296af33078/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 6007f61aa9eecdabaaf4215ee5b4b1296af33078/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 1894f0987d2aa2676363ad2cb0c420c63c23b0bf/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 1894f0987d2aa2676363ad2cb0c420c63c23b0bf/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -16816,7 +16937,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 6007f61aa9eecdabaaf4215ee5b4b1296af33078/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 1894f0987d2aa2676363ad2cb0c420c63c23b0bf/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
