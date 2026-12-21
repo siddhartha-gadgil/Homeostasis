@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo b06ab78c46ac563c38b8d24b5cef0812244d880d/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 5629b61a9badbd948f0b8373e85cd0c8a06f9091/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo b06ab78c46ac563c38b8d24b5cef0812244d880d/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 5629b61a9badbd948f0b8373e85cd0c8a06f9091/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -144,7 +144,9 @@ all EnvZ abundances and catalytic removal rates using only
 ADP and OmpR-P capture, OmpR abundance and growth. Its simple
 test requires $kI<m/2$. With slow ADP release,
 Theorem~\ref{thm:releaseproduct} allows arbitrarily fast OmpR-P
-binding if ADP capture is correspondingly slow.
+binding if ADP capture is correspondingly slow. In sensor excess,
+Theorem~\ref{thm:liftseparation} also exploits fast ADP release
+relative to catalytic phosphate removal.
 
 \textbf{How long can recovery take?} With both free regulator pools
 very large, Theorem~\ref{thm:tentdecay} bounds the time to a
@@ -364,9 +366,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo b06ab78c46ac563c38b8d24b5cef0812244d880d/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 5629b61a9badbd948f0b8373e85cd0c8a06f9091/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo b06ab78c46ac563c38b8d24b5cef0812244d880d/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 5629b61a9badbd948f0b8373e85cd0c8a06f9091/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9879,7 +9881,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo b06ab78c46ac563c38b8d24b5cef0812244d880d/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 5629b61a9badbd948f0b8373e85cd0c8a06f9091/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10426,7 +10428,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo b06ab78c46ac563c38b8d24b5cef0812244d880d/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 5629b61a9badbd948f0b8373e85cd0c8a06f9091/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -12476,6 +12478,95 @@ rapid. Neither ordering follows from a protein count or a
 phosphorylation fraction. Stability for every EnvZ abundance
 also leaves room for different equilibrium outputs as $E$ varies.
 
+\subsection*{Either ordering of ADP release and catalytic removal}
+ADP release takes EnvZ out of the ADP-bound pool, whereas
+phosphate removal returns it to that pool. A symmetric rate
+comparison suffices even though these reactions have different
+roles. In particular, rapid ADP release can compensate for a
+slower catalytic return.
+
+\begin{theorem}[Separation of release and removal rates]\label{thm:liftseparation}
+Fix positive kinetics, $m>0$ and $I>0$. Put
+\[
+ \lambda=\frac{m\max\{0,2\min(A,O)-m\}}{\max(A,O)+m}.
+\]
+For every $E>0$, the unique positive equilibrium is globally
+asymptotically stable from all nonnegative starts if
+\[
+                    (6B+\lambda)kI\le m^2 .
+\]
+More generally $(6B+\lambda)kI(O+m)<m^2(N+O+m)$ suffices.
+At fixed parameters and totals, attraction is uniform on
+compact sets of starts.
+\end{theorem}
+\begin{proof}
+For $A\le O$ apply Theorem~\ref{thm:releaseproduct} since
+$(2A-m)(A+m)\ge2A^2-m^2$. For $O\le A$ and $2A\le m$
+the same theorem applies with zero allowance. Suppose now
+$O\le A$ and $m\le2A$. In the notation of
+Theorem~\ref{thm:filteredcapture} let $W=X+e$ and
+$W_0=\max|W|$. We show
+\[
+ m(A+m)W_0\le m(A+2O)L+4B(A+m)L .
+\]
+For $2q\ge m$, the unshifted comparison gives
+$|\bar w_z|\le C_0=2qL/m$. Shift only the ADP row by taking
+$u=\bar w_z-\alpha W$ ($\beta=-1$). Then
+\[
+ su=A(\bar w_z-u)-\alpha(AG+OH),\qquad
+ (A+m)\max|u|\le AC_0+\alpha(A+2O)L .
+\]
+Use $\alpha W=\bar w_z-u$, $q=B\alpha$ and
+$2(2A+m)\le4(A+m)$ to obtain the claim.
+
+For $2q\le m$ the unshifted comparison gives
+$|P|=|\Delta(p+c)|\le2L$, and the ATP equation gives
+$\max|T|\le\max|X|+2L\le W_0+3L$. At a peak of $|W|$ use
+\[
+ sW=A(G-W)+OH+B(-W+e-T-P)
+\]
+to obtain $(A+m)W_0\le(A+2O+6B)L$.
+Now $6m\le4(A+m)$ proves the claim.
+\proofs{\lean{EnvZLiftedFast}{22}{augmented_peak},
+\lean{EnvZLiftedFast}{29}{augmented_rows},
+\lean{EnvZLiftedFast}{74}{augmented_direct},
+\lean{EnvZLiftedFast}{146}{augmented_excess}.}
+
+At the oriented peak $G=L$ we have
+$m(X-H)=m(W-G)\le(4B+\lambda)L$. The transfer bound
+$ma_*(\max|\bar v|-L)\le2BIL$ is unchanged, so the peak
+argument of Theorem~\ref{thm:releaseproduct} forces $L=0$.
+The simple test implies the strict one by $N>0$.
+\end{proof}
+\proofs{\lean{EnvZLiftedSeparation}{20}{augmented_return},
+\lean{EnvZLiftedSeparation}{61}{fast_global},
+\lean{EnvZLiftedSeparation}{103}{separation},
+\lean{EnvZLiftedSeparation}{127}{symmetric_global},
+\gc{214_separation.md}{rate comparison}.}
+
+\begin{corollary}[Necessary conditions for failure]
+Under $12BkI\le m^2$, failure of the stability conclusion requires
+\[
+ E>7I,\quad 2A^2>m^2,\quad O>m,\quad
+ m(\max(A,O)+m)<2kI(2\min(A,O)-m).
+\]
+\end{corollary}
+\begin{proof}
+The first three conditions follow respectively from
+Theorems~\ref{thm:drivencapture}, \ref{thm:releaseproduct}
+and~\ref{thm:saturated}. If the last inequality fails,
+$\lambda kI\le m^2/2$ and $6BkI\le m^2/2$, so
+Theorem~\ref{thm:liftseparation} applies.
+\end{proof}
+\proofs{\lean{EnvZLiftedSeparation}{142}{failure_window}.}
+
+For fixed slower rate, increasing the faster rate decreases
+$\lambda$ whenever it is positive. No rate of phosphate supply
+or delivery enters this comparison. Its extra coverage concerns
+sensor excess. For $I\ge E$, Theorem~\ref{thm:drivencapture}
+already applies under $6BkI\le m^2$. The corollary gives no
+evidence for actual failure or for these rate orderings in cells.
+
 \subsection*{A relaxation time when both free regulator pools are abundant}
 When both free OmpR and free OmpR-P greatly outnumber EnvZ,
 redistribution of sensor can change only a small fraction of
@@ -13665,7 +13756,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo b06ab78c46ac563c38b8d24b5cef0812244d880d/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 5629b61a9badbd948f0b8373e85cd0c8a06f9091/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -14039,7 +14130,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo b06ab78c46ac563c38b8d24b5cef0812244d880d/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 5629b61a9badbd948f0b8373e85cd0c8a06f9091/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -14081,8 +14172,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo b06ab78c46ac563c38b8d24b5cef0812244d880d/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo b06ab78c46ac563c38b8d24b5cef0812244d880d/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 5629b61a9badbd948f0b8373e85cd0c8a06f9091/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 5629b61a9badbd948f0b8373e85cd0c8a06f9091/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -14309,7 +14400,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo b06ab78c46ac563c38b8d24b5cef0812244d880d/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 5629b61a9badbd948f0b8373e85cd0c8a06f9091/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
