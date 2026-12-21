@@ -579,3 +579,26 @@ Thus |T(b)−T(a)|≤|U(b)−U(a)| uniformly in the smoothing scale.
 Compactness now controls the endpoint cost before passing to the limit.
 Next assemble the nonlinear bound with these terms, absorb the small
 errors, and pass from finite integrated energy to convergence.
+
+### Uniform finite energy on physical windows
+
+EnvZWindowUpper proves nonlinear_window, pay_window and upper_window.
+The three tracking constants enter additively with weights 1,B,K.
+The decrement of storage is charged at the dissipation weight and
+the primitive decrement at unit weight. Both costs are bounded by
+compactness. The factor multiplying the sum of squared velocities
+is exactly the previous comparison factor.
+
+Phase.window_energy now combines the upper and lower estimates.
+For fixed limiting p,r,E₀,K₀ and source floor J>0 as in compact_exclusion,
+there is a neighborhood U of the limiting regime such that on each
+nonempty compact metric observation space with continuous nonnegative
+species, prescribed totals, positive rates, m≥0, E>0, a>0, j≥J,
+regime in U and A a ≤ (B+K) E, the integral of each squared grouped
+velocity along any solution on any finite interval has a common
+finite upper bound. Shrink U so |comparison|/ε<1/8 at the state
+maximizing a. Subtract the estimates and divide by the positive gap.
+The finite-window release cap is an explicit hypothesis. It should
+hold eventually by strict inward pointing at the cap or by applying
+the two-sided maximum argument on the omega limit with strict slack.
+Next derive velocity decay and convergence for one forward trajectory.

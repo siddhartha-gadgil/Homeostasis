@@ -320,3 +320,7 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Phase.primitive_increment
 #print axioms LeanTheory.CRN.Design.Phase.tracking_trace
 #print axioms LeanTheory.CRN.Design.Phase.tracked_window
+#print axioms LeanTheory.CRN.Design.Phase.nonlinear_window
+#print axioms LeanTheory.CRN.Design.Phase.pay_window
+#print axioms LeanTheory.CRN.Design.Phase.upper_window
+#print axioms LeanTheory.CRN.Design.Phase.window_energy

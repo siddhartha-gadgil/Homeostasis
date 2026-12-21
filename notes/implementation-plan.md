@@ -724,3 +724,10 @@ exact endpoint terms. EnvZTracePairing proves Phase.tracked_window
 with a uniform endpoint cost. The build and axiom audit pass for 10,321
 declarations. Next combine these estimates as in EnvZUpper and EnvZBudget,
 then prove decay of the velocities and convergence. See note 180.
+
+### Uniform integrated velocity bound
+
+EnvZWindowUpper proves Phase.window_energy on physical windows in
+the rare-capture neighborhood with a release cap. The build and
+axiom audit pass for 10,327 declarations. Next justify eventual
+bounds, velocity decay and convergence for a forward trajectory.
