@@ -67,3 +67,11 @@ The example violates both earlier comparisons with S.
 * [low_speed, partition_bound, twin_stock](../../../LeanTheory/Design/EnvZDrivenTwinStock.lean)
 * [twin_floor and cascade_global](../../../LeanTheory/Design/EnvZDrivenTwinFloor.lean)
 * [stimulated_cascade and cascade_example](../../../LeanTheory/Design/EnvZDrivenCascadeExample.lean)
+
+**Alternative (stimulated_exchange).** For the stimulated band keep
+34L≤a and replace 20U≤S by F≤6.8A. If S≤20U then 6.8t≤2a.
+Steady nucleotide balances give (A+m)αa≤(F+m)t, where α here
+denotes the competition ratio of 230. Thus α≤2 and the catalytic
+criterion applies. This trades a pool measurement for a kinetic
+assumption, without claiming the latter has been measured.
+See [stimulated_exchange](../../../LeanTheory/Design/EnvZDrivenExchange.lean).

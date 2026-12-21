@@ -1029,3 +1029,4 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.cascade_global
 #print axioms LeanTheory.CRN.Design.Critical.Driven.stimulated_cascade
 #print axioms LeanTheory.CRN.Design.Critical.Driven.cascade_example
+#print axioms LeanTheory.CRN.Design.Critical.Driven.stimulated_exchange
