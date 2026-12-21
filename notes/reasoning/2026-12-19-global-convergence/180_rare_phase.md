@@ -550,3 +550,32 @@ Gram boundary identity for any finite measure on a compact space.
 It retains ε times the integrated five-signal energy plus one eighth
 of the integrated input energy on the left. The trace charges on the
 right use the original margin coefficient 2ε.
+
+### Physical windows and nonlinear traces
+
+EnvZOccupation defines occupation as the pushforward of unnormalized
+Lebesgue measure on (l,h] along a continuous path into a compact
+observation space. Phase.occupation_gram derives the boundary identity
+using only interior derivatives. Phase.occupation_estimate applies the
+five-signal bound to the eight-species field. For fixed limiting p,r
+as in nearby_estimate there are N and ε>0 such that on each compact
+observation space with continuous species satisfying prescribed totals,
+k₀≠0 and coefficients in N, a single B works for all paths solving the
+equations on the window and all l≤h. With Sᵢ the integrated squares of
+the five grouped velocities, ε Σ Sᵢ + S₀/8 ≤ ∫ X′(a′−y′) + B.
+Here y in the formula denotes free OmpR-P.
+
+EnvZBoundary proves weighted_flow_window and removal_identity_window.
+Add the final minus initial storage to the left of the weighted estimate,
+and the final minus initial logarithmic primitive to the left of the
+removal identity. These require the stated positivity or nonvanishing
+conditions on the compact observation space.
+
+EnvZTracePairing proves tracked_window. For fixed observables tracking
+a scalar on a compact space the previous pairing bound holds with an
+additive constant independent of path and duration. Smooth G to H with
+|H′|≤M. For T′=F H′ and U′=M|F| both U+T and U−T are monotone.
+Thus |T(b)−T(a)|≤|U(b)−U(a)| uniformly in the smoothing scale.
+Compactness now controls the endpoint cost before passing to the limit.
+Next assemble the nonlinear bound with these terms, absorb the small
+errors, and pass from finite integrated energy to convergence.

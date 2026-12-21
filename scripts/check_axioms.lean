@@ -312,3 +312,11 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Phase.gram_margin
 #print axioms LeanTheory.CRN.Design.Phase.window_margin
 #print axioms LeanTheory.CRN.Design.Phase.window_bound
+#print axioms LeanTheory.CRN.Design.Phase.occupation_derivative
+#print axioms LeanTheory.CRN.Design.Phase.occupation_gram
+#print axioms LeanTheory.CRN.Design.Phase.occupation_estimate
+#print axioms LeanTheory.CRN.Design.Phase.weighted_flow_window
+#print axioms LeanTheory.CRN.Design.Phase.removal_identity_window
+#print axioms LeanTheory.CRN.Design.Phase.primitive_increment
+#print axioms LeanTheory.CRN.Design.Phase.tracking_trace
+#print axioms LeanTheory.CRN.Design.Phase.tracked_window

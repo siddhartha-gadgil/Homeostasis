@@ -71,6 +71,9 @@ public import LeanTheory.Design.EnvZBudget
 public import LeanTheory.Design.EnvZCluster
 public import LeanTheory.Design.EnvZWindow
 public import LeanTheory.Design.EnvZWindowIntegral
+public import LeanTheory.Design.EnvZOccupation
+public import LeanTheory.Design.EnvZBoundary
+public import LeanTheory.Design.EnvZTracePairing
 public import LeanTheory.Design.EnvZEnergy
 public import LeanTheory.Design.EnvZExclusion
 public import LeanTheory.Design.EnvZFeasibility

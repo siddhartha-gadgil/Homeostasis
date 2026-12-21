@@ -715,3 +715,12 @@ terms in the nonlinear estimate. See note 180.
 Phase.window_bound gives the integrated estimate with small pointwise
 residuals and the physical output correction under the L² boundary
 identity. The complete build and axiom audit pass (10,303 declarations).
+
+### Physical windows and nonlinear traces
+
+EnvZOccupation proves Phase.occupation_estimate for single paths on
+prescribed totals. EnvZBoundary verifies both nonlinear balances with
+exact endpoint terms. EnvZTracePairing proves Phase.tracked_window
+with a uniform endpoint cost. The build and axiom audit pass for 10,321
+declarations. Next combine these estimates as in EnvZUpper and EnvZBudget,
+then prove decay of the velocities and convergence. See note 180.
