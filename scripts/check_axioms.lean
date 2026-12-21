@@ -839,3 +839,14 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.GrowingPair.calibrated_global
 #print axioms LeanTheory.CRN.Design.Critical.GrowingPair.pair_balances
 #print axioms LeanTheory.CRN.Design.Critical.GrowingPair.pair_test
+#print axioms LeanTheory.CRN.Design.Critical.Damping.scaled_peak
+#print axioms LeanTheory.CRN.Design.Critical.Damping.scaled_sparse
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Pool.loss_lower
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Pool.local_test
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Pool.small_forcing
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Pool.tilt_attract
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Pool.tilted_global
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Pool.supply
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Pool.slow
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Pool.exit_free
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Pool.exit_separation

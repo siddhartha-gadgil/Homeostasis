@@ -47,6 +47,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Paired equilibria](reasoning/2026-12-19-global-convergence/224_paired.md) identify every rate and give a stability test from a subset of the concentrations.
 [Sparse removal](reasoning/2026-12-19-global-convergence/225_sparse.md) allows slow chemical exit at low conditional complex occupancy.
 [Two growing equilibria](reasoning/2026-12-19-global-convergence/226_growing.md) give a stability test without a closed reference or nucleotide occupancy readings.
+[Low occupancy](reasoning/2026-12-19-global-convergence/227_exit_free.md) gives global stability without a chemical exit bound by treating both sides of a growth threshold.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

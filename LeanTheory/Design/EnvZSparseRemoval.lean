@@ -17,14 +17,14 @@ namespace LeanTheory.CRN.Design.Critical.Damping
 open Phase Sensor Filters Set
 
 /-- Bootstrap from an unknown output maximum, uniformly in the removal rates. -/
-theorem sparse_peak (k : Fin 11 → ℝ) (m E R γ θ : ℝ) (x : State)
+theorem scaled_peak (k : Fin 11 → ℝ) (m E R γ θ : ℝ) (x : State)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (l : Potential (freeze k x hk hx.1) (k 10))
-    (hy : 6 * E ≤ x 6) (hr : x 6 + E ≤ R)
+    {W : ℝ} (he : E ≤ W) (hy : 6 * W ≤ x 6) (hr : x 6 + E ≤ R)
     (hg : γ = 1 / 2 ∨ (x 0 + x 7) / (x 0 + x 7 + x 1) ≤ γ)
     (hd : x 7 / (x 0 + x 7 + x 1) ≤ θ)
-    (hz : γ * l.a + θ * l.extra ≤ 1.2)
+    (hz : (γ * l.a + θ * l.extra) * E ≤ 1.2 * W)
     (S : Set State) (hS : Core k m E R S)
     (hb : m = 0 → ∀ u ∈ S, l.W u < R + E) (z : State) (hz' : z ∈ S) :
     z 6 ≤ 2 * x 6 ∧ l.L z ≤ 2 * (γ * l.a + θ * l.extra) * E := by
@@ -37,11 +37,11 @@ theorem sparse_peak (k : Fin 11 → ℝ) (m E R γ θ : ℝ) (x : State)
   have hmY : 1 ≤ M / x 6 := (one_le_div (hx.1 6)).mpr hM'
   have hK : k 10 ≤ (freeze k x hk hx.1).K := le_add_of_nonneg_left (hk 9).le
   have range {T : Set State} (ht : Core k m E R T) (hy' : ∀ y ∈ T, y 6 ≤ M)
-      (y : State) (h : y ∈ T) : -E ≤ l.L y ∧ l.L y ≤ -E + (E + M / x 6 * (1.2 * E)) := by
+      (y : State) (h : y ∈ T) : -E ≤ l.L y ∧ l.L y ≤ -E + (E + M / x 6 * (1.2 * W)) := by
     refine ⟨(l.range (hk 10).le hK y (ht.nonneg _ h) (ht.totals _ h)).1,?_⟩
     apply (split_upper k m E R M γ θ x hk hm hE hx hM l hg hd ht hy' h).trans
     linarith only [mul_le_mul_of_nonneg_left hz
-      (mul_nonneg (zero_le_one.trans hmY) hE.le)]
+      (zero_le_one.trans hmY)]
   have hX := range (stationary_core hx tx) (fun v (hv : v ∈ ({x} : Set State)) =>
     by rw [show v = x from hv]; exact hM') x rfl
   have pool := pool_core_width k m E R 1 x hk hm hE hx tx l (by simpa using hr)
@@ -56,10 +56,24 @@ theorem sparse_peak (k : Fin 11 → ℝ) (m E R γ θ : ℝ) (x : State)
     rcases le_total (u 6) (2 * x 6) with h|h
     · exact max_eq_left h
     have h₄ : M = u 6 := max_eq_right h
-    apply le_antisymm _ hM; linarith only [(abs_le.mp (pool u hu).2.1).2,hy,h₁,h₂,h₄,hM,hE]
+    apply le_antisymm _ hM; linarith only [(abs_le.mp (pool u hu).2.1).2,hy,h₁,h₂,h₄,hM,hE,he]
   refine ⟨(bound z hz').trans_eq htop,?_⟩
   apply (split_upper k m E R M γ θ x hk hm hE hx hM l hg hd hS bound hz').trans_eq
   rw [htop,mul_div_cancel_right₀ _ (hx.1 6).ne',mul_assoc]
+
+theorem sparse_peak (k : Fin 11 → ℝ) (m E R γ θ : ℝ) (x : State)
+    (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
+    (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
+    (l : Potential (freeze k x hk hx.1) (k 10))
+    (hy : 6 * E ≤ x 6) (hr : x 6 + E ≤ R)
+    (hg : γ = 1 / 2 ∨ (x 0 + x 7) / (x 0 + x 7 + x 1) ≤ γ)
+    (hd : x 7 / (x 0 + x 7 + x 1) ≤ θ)
+    (hz : γ * l.a + θ * l.extra ≤ 1.2)
+    (S : Set State) (hS : Core k m E R S)
+    (hb : m = 0 → ∀ u ∈ S, l.W u < R + E) (z : State) (hz' : z ∈ S) :
+    z 6 ≤ 2 * x 6 ∧ l.L z ≤ 2 * (γ * l.a + θ * l.extra) * E := by
+  exact scaled_peak k m E R γ θ x hk hm hE hx tx l le_rfl hy hr hg hd
+    (mul_le_mul_of_nonneg_right hz hE.le) S hS hb z hz'
 
 theorem sparse_budget (k : Fin 11 → ℝ) (m E R γ θ : ℝ) (x : State)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hs : 0 < γ)
@@ -102,14 +116,15 @@ theorem sparse_budget (k : Fin 11 → ℝ) (m E R γ θ : ℝ) (x : State)
 
 /-- At high phosphorylation the required exit rate decreases in proportion
 to the conditional occupancy of the removal complex. -/
-theorem sparse_global (k : Fin 11 → ℝ) (m E R f γ θ : ℝ) (x : State)
+theorem scaled_sparse (k : Fin 11 → ℝ) (m E R f γ θ : ℝ) (x : State)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
-    (hR : 35 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 0.24 ≤ f) (hf₁ : f ≤ 3 / 10)
+    {W : ℝ} (hew : E ≤ W) (hR : 35 * W ≤ R) (hf : x 6 + x 7 = f * R)
+    (hf₀ : 0.24 ≤ f) (hf₁ : f ≤ 3 / 10)
     (hg : γ = 1 / 2 ∨ (x 0 + x 7) / (x 0 + x 7 + x 1) ≤ γ)
     (hd : x 7 / (x 0 + x 7 + x 1) ≤ θ) (hs : θ ≤ 1 / 2)
-    (ha : γ * Sensor.ratio k ≤ 1)
-    (hslow : 2 * θ * m * (x 6 + E) ≤ (2 * θ * k 9 + 0.4 * (k 9 + k 10)) * E) :
+    (ha : γ * Sensor.ratio k * E ≤ W)
+    (hslow : 2 * θ * m * (x 6 + E) ≤ 2 * θ * k 9 * E + 0.4 * (k 9 + k 10) * W) :
     Cut.ClassGlobal k m E R := by
   have hr : 0 < R := by linarith
   have he : x 0 + x 1 + x 2 + x 3 + x 5 + x 7 = E := congrFun tx 0
@@ -133,7 +148,7 @@ theorem sparse_global (k : Fin 11 → ℝ) (m E R f γ θ : ℝ) (x : State)
       rcases hg with h|h
       · rw [h]; linarith [hx.1 1]
       linarith only [((div_le_iff₀ hZ).mp h).trans (mul_le_mul_of_nonneg_left hu hγ.le),hX]
-    linarith only [mul_le_mul_of_nonneg_left hb hα.le,mul_le_mul_of_nonneg_right ha hE.le,
+    linarith only [mul_le_mul_of_nonneg_left hb hα.le,ha,hew,
       lo,hf,hR,hh,hE]
   obtain ⟨l⟩ := occupied_potential k m E R x hk hm hx hsign
   have hl := (l.bounds (hk 10).le).1
@@ -143,44 +158,82 @@ theorem sparse_global (k : Fin 11 → ℝ) (m E R f γ θ : ℝ) (x : State)
   have hrate : l.rate * E ≤ m * (x 6 + E) := by
     rw [potential_rate k m E R x hk hx l tx]
     exact mul_le_mul_of_nonneg_left (by unfold Potential.W; linarith) hm
-  have hcost : 2 * θ * l.extra ≤ 0.4 := by
+  have hw₀ := hE.trans_le hew
+  let γ₀ := γ * E / W
+  let θ₀ := θ * E / W
+  have hγ₀ : 0 < γ₀ := div_pos (mul_pos hγ hE) hw₀
+  have hθ₀ : 0 ≤ θ₀ := div_nonneg (mul_nonneg hpos hE.le) hw₀.le
+  have eg : γ₀ * W = γ * E := div_mul_cancel₀ _ hw₀.ne'
+  have et : θ₀ * W = θ * E := div_mul_cancel₀ _ hw₀.ne'
+  have hcost : 2 * θ₀ * l.extra ≤ 0.4 := by
+    apply le_of_mul_le_mul_right _ hw₀
+    rw [show 2 * θ₀ * l.extra * W = 2 * θ * E * l.extra by
+      linarith only [congrArg (fun t => l.extra * t) et]]
     unfold Potential.extra
-    rw [mul_max_of_nonneg _ _ (by positivity : 0 ≤ 2 * θ),mul_zero]
-    apply max_le (by norm_num)
+    rw [mul_max_of_nonneg _ _ (by positivity : 0 ≤ 2 * θ * E),mul_zero]
+    apply max_le (by positivity)
     rw [mul_sub,mul_one,← mul_div_assoc,sub_le_iff_le_add,div_le_iff₀ (freeze k x hk hx.1).hK]
-    change 2 * θ * (k 10 + l.rate) ≤ (0.4 + 2 * θ) * (k 9 + k 10)
-    apply le_of_mul_le_mul_right _ hE
+    change 2 * θ * E * (k 10 + l.rate) ≤ (0.4 * W + 2 * θ * E) * (k 9 + k 10)
     linarith only [hslow,mul_le_mul_of_nonneg_left hrate hpos]
-  let z := 2 * (γ * l.a + θ * l.extra)
+  let z := 2 * (γ₀ * l.a + θ₀ * l.extra)
   have hz : 0 ≤ z := by unfold z; positivity
-  obtain ⟨hz',hj⟩ := sparse_budget k m E R γ θ x hk hm hγ hx l (G := 2) (Z := 2.4)
-    (by linarith only [ha]) hcost ⟨by norm_num,by norm_num,Or.inl le_rfl⟩
-    (by linarith [hx.1 2,hx.1 3,hx.1 7])
-  obtain ⟨ρ,Y,a,b,n,t,g⟩ := ScaledShare.sucrose E R (x 6) (x 4) (x 7)
-    (hx.1 7).le hE hR (by linarith) (by linarith) (by linarith [hx.1 0,hx.1 1,hx.1 2,hx.1 3,hx.1 7])
-  obtain ⟨h₁,h₂,h₃,h₄,hgain⟩ := ScaledShare.band_gain 2.4 E R (x 6) (x 4) (x 7) ρ Y a b n t z
-    hE (hx.1 6) (hx.1 4) (by linarith) hz hz' g
-  have hw : Width l x E ((1 + z - 2 * z * (max 0 (x 7 - E / 2) / E)) * E) := by
-    right; left; right
-    rw [max_eq_left (sub_nonpos.mpr hh),zero_div,mul_zero,sub_zero]
+  have ez : z * W = 2 * (γ * l.a + θ * l.extra) * E := by
     unfold z
+    linarith only [congrArg (fun t => l.a * t) eg,congrArg (fun t => l.extra * t) et]
+  have hb₀ : 2 * γ₀ * Sensor.ratio k ≤ 2 := by
+    apply le_of_mul_le_mul_right _ hw₀
+    linarith only [ha,congrArg (fun t => t * Sensor.ratio k) eg]
+  obtain ⟨hz',hj⟩ := sparse_budget k m E R γ₀ θ₀ x hk hm hγ₀ hx l (G := 2) (Z := 2.4)
+    hb₀ hcost ⟨by norm_num,by norm_num,Or.inl le_rfl⟩
+    (by linarith [hx.1 2,hx.1 3,hx.1 7])
+  obtain ⟨ρ,Y,a,b,n,t,g⟩ := ScaledShare.sucrose W R (x 6) (x 4) (x 7)
+    (hx.1 7).le hw₀ hR (by linarith) (by linarith)
+    (by linarith [hx.1 0,hx.1 1,hx.1 2,hx.1 3,hx.1 7])
+  obtain ⟨h₁,h₂,h₃,h₄,hgain⟩ := ScaledShare.band_gain 2.4 W R (x 6) (x 4) (x 7) ρ Y a b n t z
+    hw₀ (hx.1 6) (hx.1 4) (by linarith) hz hz' g
+  have hw : Width l x E ((1 + z - 2 * z * (max 0 (x 7 - W / 2) / W)) * W) := by
+    right; left; right
+    rw [max_eq_left (show x 7 - W / 2 ≤ 0 by linarith),zero_div,mul_zero,sub_zero]
     rcases hg with h|h
     · right
-      rw [h]
-      linarith only [mul_le_mul_of_nonneg_left h₇ hd']
+      rw [h] at ez
+      linarith only [mul_le_mul_of_nonneg_left h₇ hd',hew,ez]
     left
     have h₀ := ((div_le_iff₀ hZ).mp h).trans (mul_le_mul_of_nonneg_left hu hγ.le)
-    linarith only [mul_le_mul_of_nonneg_left h₇ hd',mul_le_mul_of_nonneg_left h₀ hl]
-  apply from_endpoints k m E R ρ x hk hm hE hr hx tx l g.pool g.low g.high ((1+z)*E)
+    linarith only [mul_le_mul_of_nonneg_left h₇ hd',mul_le_mul_of_nonneg_left h₀ hl,hew,ez]
+  apply from_endpoints k m E R ρ x hk hm hE hr hx tx l
+    (by linarith only [g.pool,hew]) g.low g.high ((1+z)*W)
   · intro S hS hb y hy'
-    have hupp := (sparse_peak k m E R γ θ x hk hm hE hx tx l (by linarith)
-      (by linarith [hx.1 7]) hg hd (by linarith only [hz']) S hS hb y hy').2
-    unfold z
-    linarith only [hupp]
+    have hupp := (scaled_peak k m E R γ θ x hk hm hE hx tx l hew (by linarith)
+      (by linarith [hx.1 7]) hg hd
+      (by linarith only [ez,mul_le_mul_of_nonneg_right hz' hw₀.le]) S hS hb y hy').2
+    linarith only [hupp,ez,hew]
   intro Y' _ _ _ _ y ty _ hy
   have hρ := g.low
-  exact endpoint_share k m E R _ x hk hm hE hx tx l hj y ty _ _ _ h₁ h₂ h₃ h₄
-    1.012 _ ((1+z)*E + ρ*E) ((1+z)*E + E) (by norm_num)
-    (by positivity) (by positivity) hw hy hgain
+  apply endpoint_share k m E R _ x hk hm hE hx tx l hj y ty _ _ _ h₁ h₂ h₃ h₄
+    1.012 _ ((1+z)*W + ρ*W) ((1+z)*W + W) (by norm_num)
+    (by positivity) (by positivity) hw
+  · intro i
+    obtain ⟨hy₁,hy₂⟩ := hy i
+    exact ⟨hy₁.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left hew hρ)),
+      hy₂.trans (add_le_add le_rfl hew)⟩
+  apply lt_of_le_of_lt _ hgain
+  exact mul_le_mul_of_nonneg_left (enlarge_gain ((one_div_pos.mpr (hx.1 6)).le.trans h₁)
+    ((one_div_pos.mpr (hx.1 4)).le.trans h₂)
+    (mul_nonneg (by norm_num) (sub_nonneg.mpr hz')) hew) (by norm_num)
+
+/-- At high phosphorylation the required exit rate decreases in proportion
+to the conditional occupancy of the removal complex. -/
+theorem sparse_global (k : Fin 11 → ℝ) (m E R f γ θ : ℝ) (x : State)
+    (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
+    (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
+    (hR : 35 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 0.24 ≤ f) (hf₁ : f ≤ 3 / 10)
+    (hg : γ = 1 / 2 ∨ (x 0 + x 7) / (x 0 + x 7 + x 1) ≤ γ)
+    (hd : x 7 / (x 0 + x 7 + x 1) ≤ θ) (hs : θ ≤ 1 / 2)
+    (ha : γ * Sensor.ratio k ≤ 1)
+    (hslow : 2 * θ * m * (x 6 + E) ≤ (2 * θ * k 9 + 0.4 * (k 9 + k 10)) * E) :
+    Cut.ClassGlobal k m E R := by
+  exact scaled_sparse k m E R f γ θ x hk hm hE hx tx le_rfl hR hf hf₀ hf₁ hg hd hs
+    (by linarith only [mul_le_mul_of_nonneg_right ha hE.le]) (by linarith only [hslow])
 
 end LeanTheory.CRN.Design.Critical.Damping
