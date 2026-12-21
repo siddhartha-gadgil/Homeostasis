@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo da0fc120e94f7c76d379b9cfed3c4a398a0d3e65/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo da8297d3d5093affa24b90ceb5b89aee2cd643db/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo da0fc120e94f7c76d379b9cfed3c4a398a0d3e65/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo da8297d3d5093affa24b90ceb5b89aee2cd643db/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -362,9 +362,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo da0fc120e94f7c76d379b9cfed3c4a398a0d3e65/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo da8297d3d5093affa24b90ceb5b89aee2cd643db/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo da0fc120e94f7c76d379b9cfed3c4a398a0d3e65/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo da8297d3d5093affa24b90ceb5b89aee2cd643db/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -2284,6 +2284,34 @@ analytic convergence theorem} allows both transfer exit rates
 to vary freely. A ratio of protein counts cannot verify a
 cutoff on absolute concentrations, and the conclusion about
 stability does not specify the phosphorylation level.
+
+\begin{corollary}[A common cutoff for both association rates]
+\label{cor:scaledaxes}
+Fix the nine positive first-order rates. There exists $\rho>0$
+such that for all $k_6,k_9,E,I,m>0$ with
+$k_9\min\{E,I\}<\rho$, the stability and compact uniform
+attraction conclusions of Theorem~\ref{thm:eitheraxis} hold.
+\end{corollary}
+\begin{proof}
+Multiply all concentrations and both totals by $k_9$, replacing
+$(k_6,k_9)$ by $(k_6/k_9,1)$. Each term of the field is then
+multiplied by $k_9$, so the scaled paths solve the new equations
+in the same time variable. Theorem~\ref{thm:eitheraxis} applies
+uniformly in the new transfer association rate. On the scaled
+image of any compact invariant set, start a complete path at
+time $-T$ and evaluate it at zero. Uniform attraction as
+$T\to\infty$ forces that point to equal the scaled equilibrium.
+Inverting the scaling gives the result.
+\end{proof}
+\proofs{\lean{EnvZFilterScaling}{32}{scale_field},
+\lean{EnvZFilterScaling}{39}{scale_global},
+\lean{EnvZFilterScaling}{77}{scaled_axes}.}
+
+Thus even at fixed protein abundances, sufficiently slow binding
+of OmpR-P to ADP-bound EnvZ guarantees stability at every positive
+growth rate. This concerns formation of the removal complex.
+The subsequent catalytic rate is among the fixed parameters,
+and the cutoff remains qualitative.
 
 \page{All protein totals near equal rates}
 \label{sec:equal}
@@ -9761,7 +9789,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo da0fc120e94f7c76d379b9cfed3c4a398a0d3e65/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo da8297d3d5093affa24b90ceb5b89aee2cd643db/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{124}{physical_feedback}.}
@@ -10294,7 +10322,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo da0fc120e94f7c76d379b9cfed3c4a398a0d3e65/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo da8297d3d5093affa24b90ceb5b89aee2cd643db/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{21}{pool_core},
 \lean{EnvZExcursion}{46}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -11317,7 +11345,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo da0fc120e94f7c76d379b9cfed3c4a398a0d3e65/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo da8297d3d5093affa24b90ceb5b89aee2cd643db/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -11691,7 +11719,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo da0fc120e94f7c76d379b9cfed3c4a398a0d3e65/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo da8297d3d5093affa24b90ceb5b89aee2cd643db/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -11733,8 +11761,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo da0fc120e94f7c76d379b9cfed3c4a398a0d3e65/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo da0fc120e94f7c76d379b9cfed3c4a398a0d3e65/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo da8297d3d5093affa24b90ceb5b89aee2cd643db/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo da8297d3d5093affa24b90ceb5b89aee2cd643db/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -11961,7 +11989,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo da0fc120e94f7c76d379b9cfed3c4a398a0d3e65/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo da8297d3d5093affa24b90ceb5b89aee2cd643db/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
