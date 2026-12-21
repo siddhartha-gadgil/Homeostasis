@@ -23,9 +23,9 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 99a812352dea895ca16e967b3867ddaa11a7d7ea/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo e4f166421534764aab318e58d6f9c150fae5fd7f/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 99a812352dea895ca16e967b3867ddaa11a7d7ea/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo e4f166421534764aab318e58d6f9c150fae5fd7f/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -8978,7 +8978,7 @@ in the $a$ equation stays positive and the loss coefficient
 divided by $k$ tends uniformly to zero.
 
 \textbf{A positive correlation.}
-Take an invariant probability on each set with averages
+Use an invariant probability on each set as justified by Corollary~\ref{cor:strictflow} below, with averages
 $[\,\cdot\,]$ and root mean square norms. Put
 $D_0=\|X'\|$ and $d=X-u=a-y$. We will obtain incompatible
 bounds on $[X'd']$. Since
@@ -8998,8 +8998,7 @@ with uniformly bounded derivatives. Subtract its equation,
 integrate against the limiting stable exponential from the past
 and absorb $o(1)\|b_0-b_s(X)\|$. The forcing $-b_s'(X)X'$ gives
 $\|b_0-b_s(X)\|\le C_0D_0$. Write $z_s,u_s,d_s$ for the
-corresponding functions. If $D_0=0$ these estimates and the
-$X$ balance imply stationarity almost surely, impossible.
+corresponding functions.
 
 For $s=i\omega$ let $g=br_*$ and $v=bp_*$ at the limit.
 Write $\rho$ for the limiting inverse release rate $1/A$,
@@ -9227,6 +9226,37 @@ speed of $X$. The test allows both effective transfer rates
 $br$ and $bp$ to vary within the neighbourhood. It constrains
 joint motion without specifying a phosphorylation level.
 
+\begin{corollary}[Positive variation on a compact flow]\label{cor:strictflow}
+Use the coefficient neighbourhood, field and prescribed totals
+of Theorem~\ref{thm:rareflow}. Suppose the translates form a
+continuous real flow on a nonempty compact metric space, and
+the concentrations are nowhere steady. Then there exists an
+invariant Borel probability satisfying
+\[
+           0<\tfrac18\int (X')^2\le\int X'(a'-y').
+\]
+\end{corollary}
+\begin{proof}
+In the weakly compact space of probabilities, those fixed by
+the time-$1/n$ map form a closed nonempty set for each positive
+integer $n$, by continuity and the discrete Krylov--Bogolyubov
+theorem. Common denominators give the finite intersection
+property. A probability in the intersection is invariant at
+every rational time by the flow law and invertibility, hence
+at every real time by weak continuity.
+
+If $\int (X')^2=0$, Theorem~\ref{thm:rareflow} makes all five
+signals vanish almost everywhere. By invariance they vanish
+simultaneously at all rational times along almost every
+trajectory, hence at all times by continuity. Thus
+$X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
+Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
+also $a'=h'=y'=0$, contradicting the absence of a steady state.
+\end{proof}
+\proofs{\href{\repo e4f166421534764aab318e58d6f9c150fae5fd7f/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\lean{EnvZStationary}{55}{stationary_ae},
+\lean{EnvZStationary}{89}{strict_flow}.}
+
 For Theorem~\ref{thm:rarecomplete}, the states converge uniformly
 on the sequence of invariant sets and the rate combinations in
 $\Pi$ converge, even when $A$ or $k$ diverges. Thus $\Pi$ lies
@@ -9236,10 +9266,10 @@ probability and $z=E-X-t-p-c$ we obtain
  [X'd']\ge D_0^2/8,\qquad
  \|b_0'\|+\|u'\|+\|z'\|\le C_0D_0 .
 \]
-Lean certifies Theorem~\ref{thm:rareflow} from the eight field
-equations. The construction of the invariant sets and measures,
-entry into the coefficient neighbourhood and the nonlinear
-proof of Theorem~\ref{thm:rarecomplete} remain informal.
+Lean certifies the invariant probability and strict pairing
+bound given such a compact flow. The construction of the
+invariant sets, entry into the coefficient neighbourhood and
+the contradictory nonlinear upper bound below remain informal.
 
 \textbf{Controlling the nonlinear remainder.}
 Write $j=Bz+KX$, bounded away from zero. Differentiate
