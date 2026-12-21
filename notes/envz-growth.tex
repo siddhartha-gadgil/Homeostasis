@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 0633d340d2dbf2c65566a01b32a9e8c51f900dba/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 7e7d90f64a47fd87bcc00ade4924e3ea128a400b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 0633d340d2dbf2c65566a01b32a9e8c51f900dba/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 7e7d90f64a47fd87bcc00ade4924e3ea128a400b/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -49,9 +49,10 @@ argument give global convergence for all growth rates, totals,
 association rates and transfer-complex exit rates. Both results
 allow arbitrary starting totals at positive growth. At zero growth
 the conserved totals and an exceptional stationary mixture matter.
-For any positive kinetics, Lean verifies global asymptotic stability
-throughout the small-dilution square-root crossover and inverse-time
-decay of free and total OmpR-P deficits at the closed threshold
+For any positive kinetics and EnvZ total, Lean verifies global
+asymptotic stability at sufficiently slow growth with one cutoff
+for all positive OmpR totals up to and slightly above threshold.
+At the closed threshold both OmpR-P deficits decay as inverse time
 from nonstationary starts.
 At positive growth a unique EnvZ abundance maximizes free OmpR-P.
 Near threshold a scalar periodic equation gives the leading
@@ -116,7 +117,9 @@ Thus a square root alone cannot identify dilution.
 For every fixed positive kinetic vector and sensor total,
 Theorem~\ref{thm:criticalglobal} verifies in Lean that the
 crossover predicts the eventual output from any initial mixture
-at sufficiently small positive growth.
+at sufficiently small positive growth. The same growth cutoff,
+after shrinking it if necessary, covers even arbitrarily small
+positive regulator totals (Theorem~\ref{thm:extendedglobal}).
 
 \textbf{Long-time response.} Theorem~\ref{thm:seven} allows the
 two protein abundances and growth to vary independently. The
@@ -173,9 +176,8 @@ and Corollary~\ref{cor:assaytail}). Near threshold,
 Theorem~\ref{thm:frequency} predicts a larger mean deficit at
 slower modulation of OmpR-P binding, to leading order in
 $\sqrt m$. Counting bound OmpR-P changes the coefficient.
-The predicted near-complete phosphorylation lies well above
-the fractions measured after sucrose or procaine treatment
-\cite{BWS}.
+The predicted saturation exceeds the sucrose and procaine
+measurements \cite{BWS}.
 
 \textbf{Mathematical benchmarks.} Nearly equal first-order rates,
 rapid dilution and EnvZ excess give further tests
@@ -360,9 +362,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 0633d340d2dbf2c65566a01b32a9e8c51f900dba/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 7e7d90f64a47fd87bcc00ade4924e3ea128a400b/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 0633d340d2dbf2c65566a01b32a9e8c51f900dba/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 7e7d90f64a47fd87bcc00ade4924e3ea128a400b/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -1128,12 +1130,185 @@ sphere thus apply also on its product with the parameter set.
 This extends the band width without asserting uniform attraction
 as parameters vary.
 
+\subsection*{One growth cutoff down to arbitrarily little OmpR}
+If the OmpR total is below $Y$, even complete phosphorylation
+cannot supply the closed set point. As the regulator pool shrinks,
+a bound requiring $I$ to stay away from zero could lose all
+predictive power. Here the sensor abundance and the kinetics
+stay fixed as the regulator total varies.
+
+\begin{theorem}[Uniform dilution cutoff below and through threshold]
+\label{thm:extendedglobal}
+For each positive kinetic vector and $E>0$ there exists
+$\delta>0$ such that whenever
+\[
+                0<m<\delta,\qquad 0<I<Y+\delta ,
+\]
+the unique positive equilibrium is globally asymptotically stable
+from all nonnegative starts. At $m=0$ this holds for
+$Y<I<Y+\delta$ on the class with totals $E,I$ excluding $P_0$.
+At fixed parameters attraction is uniform on compact subsets
+of the admissible domain.
+\end{theorem}
+\proofs{\lean{EnvZSubcritical}{430}{extended_global}.}
+
+\begin{proof}
+Fix $0<H<Y$. We first work uniformly on $0<I\le H$.
+In the precursor estimate of Theorem~\ref{thm:criticalestimate}
+take $Q=2H/E$ and $\ell=2/(k_6E)$ and choose $u,v,C_0$
+by the same inequalities. The estimate
+\[
+ \dot\Phi+m\Phi\ge W-C_0a,\qquad \Phi=ua+vz+\ell c,
+\]
+applies to the field evaluated on the physical class and also
+at any nonnegative vector with $p\ge E/2$ and $y\le H$.
+Indeed in both cases
+\[
+ r\le Q(a+z+t+c+h)+\ell k_6pr .
+\]
+On the class this follows from $r\le H$ and the sensor total.
+In the second case the final term alone dominates $r$.
+
+Choose $\varepsilon>0$ so that
+$\varepsilon(u+v+\ell)\le1/2$ and
+$\varepsilon C_0\le d(Y-H)$. For the linear form
+$\mathcal L=W-\varepsilon\Phi$ we obtain
+\[
+ W/2\le\mathcal L\le W,\qquad
+ \dot{\mathcal L}\le m(E+I)-\varepsilon W .
+\]
+The comparison holds on all nonnegative vectors. The derivative
+bound follows in both cases above from the exact drift, since
+$d a(y-Y)+\varepsilon C_0a\le0$ and $-m\mathcal L\le0$.
+Maximizing $\mathcal L$ on a compact invariant set $S$
+as in Theorem~\ref{thm:criticalglobal} gives
+\[
+          \varepsilon W(x)\le2m(E+H)\qquad(x\in S).
+\]
+Indeed the derivative vanishes at the maximizer, and
+$W\le2\mathcal L$ elsewhere.
+\proofs{\lean{EnvZSubcritical}{23}{precursor_bound},
+\lean{EnvZSubcritical}{89}{gauge},
+\lean{EnvZSubcritical}{127}{Gauge.trap}.}
+
+Now let $x_1,x_2$ maximize $\mathcal L(|D|)$ on $S\times S$,
+where $D=x_1-x_2$ and absolute values are coordinatewise.
+Fix signs $s_i=\operatorname{sgn}(D_i)$, taking $+1$ at zero.
+The linear functional $e\mapsto\mathcal L((s_i e_i)_i)$
+is bounded above by $\mathcal L(|e|)$ with equality at $D$.
+Consequently it has zero derivative along the difference of
+the two complete paths at the maximizing pair.
+
+To estimate that derivative, evaluate the closed field at
+the vector with entries $|D_i|$ on the six active coordinates
+and $p_1,y_1$ on the other two. With these two concentrations
+frozen the six rows are linear with nonnegative off-diagonal
+entries, so they majorize the signed differences for the
+frozen system. By the exact expansions of $\Delta(ay)$ and
+$\Delta(pr)$ in Theorem~\ref{thm:criticalglobal}, the extra
+cost is at most $k_9a_2|D_y|$ in each of the $a,h$ rows
+and $k_6r_2|D_p|$ in each of the $r,c$ rows. The totals give
+\[
+ |D_y|\le W(|D|),\qquad |D_p|\le(1+1/\theta)W(|D|).
+\]
+Weighting these four errors by $\mathcal L$, whose coefficients
+are bounded by those of $W$, costs at most
+$C_*W(x_2)W(|D|)$, where
+\[
+ C_*=(2+2\alpha+\beta)k_9+2k_6(1+1/\theta).
+\]
+Choose $m$ small enough that
+\[
+ (1+1/\theta)2m(E+H)\le\varepsilon E/2,\qquad
+ 2C_*m(E+H)<\varepsilon^2 .
+\]
+The first inequality and the distance estimate to $P_0$ give
+$p_1\ge E/2$. Since $y_1\le H$, the closed field at the test
+vector contributes at most $-\varepsilon W(|D|)$. Dilution
+contributes $-m\mathcal L(|D|)$. By the second inequality the
+signed derivative is strictly negative unless $W(|D|)=0$.
+Hence the maximum is zero and the totals force $S$ to be a
+singleton.
+\proofs{\lean{EnvZSubcritical}{241}{majorize},
+\lean{EnvZSubcritical}{276}{leakage_bound},
+\lean{EnvZSubcritical}{301}{Gauge.strict},
+\lean{EnvZSubcritical}{316}{Gauge.single},
+\lean{EnvZSubcritical}{366}{Gauge.isolate}.}
+
+Choose $H$ inside the lower half of the band in
+Theorem~\ref{thm:criticalglobal} and take the smaller of the
+two cutoffs. This covers all $0<I<Y+\delta$.
+The joint limit set and stability argument in that theorem
+now applies without any lower bound on the positive regulator
+total. For zero growth above threshold the original exception
+and proof apply unchanged.
+\end{proof}
+\proofs{\lean{EnvZSubcritical}{392}{subcritical},
+\lean{EnvZSubcritical}{410}{extended_isolation}.}
+
+Thus \gc{185_subcritical.md}{severe regulator limitation}
+introduces neither a second attracting output nor sustained
+oscillation in the slow-growth model. The cutoff gives no
+common settling time across abundances. When OmpR is scarce,
+even a small concentration error could represent most of the
+regulator pool. The following relative bounds resolve this issue.
+
+\begin{theorem}[Fractional saturation below threshold]\label{thm:fraction}
+Fix positive rates, $E>0$ and $0<H<Y$. There is a constant
+$C>0$ such that at equilibrium for every $m>0$ and $0<I\le H$,
+\[
+ \frac{m}{k_8+m}\le\frac{I-y_*-h_*}{I}
+      \le\frac{I-y_*}{I}\le Cm .
+\]
+The lower bound holds at every positive regulator total.
+\end{theorem}
+\begin{proof}
+The balances give
+\[
+ k_8c_*=k_{11}h_*+m(y_*+h_*),\qquad
+ (K+m)h_*=k_9a_*y_*,\qquad
+ k_6p_*r_*=(k_7+k_8+m)c_* ,
+\]
+where $K=k_{10}+k_{11}$. The first equality and
+$c_*\le I-y_*-h_*$ give the lower bound. For the upper bound,
+apply the estimate on $S$ in Theorem~\ref{thm:extendedglobal}
+to the equilibrium alone. Then
+$a_*\le W(x_*)\le A_0m$ with $A_0=2(E+H)/\varepsilon$.
+For $m\le1$ with $(1+1/\theta)A_0m\le E/2$ we have $p_*\ge E/2$.
+Using the three balances in the order second, first, third gives
+\[
+ \frac{h_*}{I}\le B_0m,\qquad
+ \frac{c_*}{I}\le C_0m,\qquad
+ \frac{r_*}{I}\le D_0m,
+\]
+where
+\[
+ B_0=\frac{k_9 A_0}{K},\qquad
+ C_0=\frac{k_{11} B_0+1}{k_8},\qquad
+ D_0=\frac{2(k_7+k_8+1) C_0}{k_6 E}.
+\]
+Since $I-y_*=h_*+c_*+r_*$, we may take
+$C=\max\{B_0+C_0+D_0,1,2(1+1/\theta)A_0/E\}$.
+For the remaining $m$, $Cm\ge1$ suffices.
+\end{proof}
+\proofs{\lean{EnvZFraction}{21}{pool_balance},
+\lean{EnvZFraction}{32}{fraction_floor},
+\lean{EnvZFraction}{43}{ceiling},
+\lean{EnvZFraction}{78}{fractional_saturation}.}
+
+At slow growth both fractional deficits are of order $m$
+uniformly even as $I$ tends to zero. Almost every OmpR molecule
+can therefore carry phosphate while the free OmpR-P concentration
+stays far below $Y$. The equilibrium bounds hold at every positive
+growth rate. The long-time interpretation from all starts follows
+for sufficiently slow growth by Theorem~\ref{thm:extendedglobal}.
+
 \textbf{Alternative scalar reduction.}
 A second argument for convergence will be useful below.
 For a hypothetical sequence of failures approaching threshold
 take a convergent subsequence of kinetics and sensor totals.
-The preceding localization forces the omega sets to shrink
-to the limiting corner.
+The localization in Theorem~\ref{thm:criticalglobal} forces
+the omega sets to shrink to the limiting corner.
 In the coordinates $(a,z,t,c,h,r)$ the limiting Jacobian at $P_0$ has
 nonnegative off-diagonal entries and a strongly connected graph containing
 $z\to a\to h\to r\to c\to z$ and $z\rightleftharpoons t$. The positive
@@ -8646,7 +8821,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 0633d340d2dbf2c65566a01b32a9e8c51f900dba/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 7e7d90f64a47fd87bcc00ade4924e3ea128a400b/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{124}{physical_feedback}.}
@@ -9179,7 +9354,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 0633d340d2dbf2c65566a01b32a9e8c51f900dba/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 7e7d90f64a47fd87bcc00ade4924e3ea128a400b/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{21}{pool_core},
 \lean{EnvZExcursion}{46}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -10202,7 +10377,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 0633d340d2dbf2c65566a01b32a9e8c51f900dba/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 7e7d90f64a47fd87bcc00ade4924e3ea128a400b/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -10576,7 +10751,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 0633d340d2dbf2c65566a01b32a9e8c51f900dba/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 7e7d90f64a47fd87bcc00ade4924e3ea128a400b/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -10618,8 +10793,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 0633d340d2dbf2c65566a01b32a9e8c51f900dba/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 0633d340d2dbf2c65566a01b32a9e8c51f900dba/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 7e7d90f64a47fd87bcc00ade4924e3ea128a400b/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 7e7d90f64a47fd87bcc00ade4924e3ea128a400b/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -10846,7 +11021,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 0633d340d2dbf2c65566a01b32a9e8c51f900dba/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 7e7d90f64a47fd87bcc00ade4924e3ea128a400b/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
@@ -10866,9 +11041,12 @@ of the \gc{180_rare_phase.md}{analytic argument}.
 
 \Needspace{32\baselineskip}
 \subsection*{Conclusions}
-For every positive kinetic vector, Theorem~\ref{thm:criticalglobal}
-establishes global asymptotic stability throughout the small-growth
-square-root crossover. At the closed threshold the free and total
+For every positive kinetic vector and fixed sensor abundance,
+Theorem~\ref{thm:extendedglobal} gives one growth cutoff for
+global asymptotic stability from severe regulator limitation
+through the square-root crossover. Strictly below threshold
+the fractional deficits remain of order $m$ even as the regulator
+pool vanishes (Theorem~\ref{thm:fraction}). At the closed threshold the free and total
 OmpR-P deficits decay as inverse time from every nonstationary start. Near
 that threshold, changing the rate at which a binding
 waveform repeats can change mean output while leaving the mean
