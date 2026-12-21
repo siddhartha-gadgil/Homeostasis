@@ -23,9 +23,9 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo dd0810de5123e37277a13bf51d6f9d4734d66db0/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 62f311efbb20c14582a7b7aa88144cb9fd57917e/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo dd0810de5123e37277a13bf51d6f9d4734d66db0/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 62f311efbb20c14582a7b7aa88144cb9fd57917e/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -46,10 +46,11 @@ positive equilibrium. At zero growth the limit depends on an
 OmpR threshold and an exceptional stationary mixture.
 The proof combines exact polyhedral certificates with a
 higher-dimensional Bendixson argument.
-At thirtyfold or greater OmpR excess and $20$--$30\%$
-phosphorylation, a separate test trades off nucleotide competition
-against complex lifetime relative to growth. Its conditions lack
-joint experimental verification.
+We also prove in Lean a global convergence test on prescribed
+totals. It combines at least thirtyfold OmpR excess and
+$20$--$30\%$ equilibrium phosphorylation with a tradeoff between
+nucleotide competition and complex turnover relative to growth.
+These hypotheses lack joint experimental verification.
 At positive growth a unique EnvZ abundance maximizes free
 OmpR-P. Near the closed abundance threshold, for arbitrary positive
 baseline kinetics, a scalar periodic equation gives the leading
@@ -129,11 +130,11 @@ remains open.
 
 \subsection*{Which convergence results matter for biology?}
 \textbf{Combining abundance and phosphorylation.}
-Theorem~\ref{thm:measured} tests at least $30$ OmpR per EnvZ
-and $20$--$30\%$ phosphorylation at equilibrium. Faster complex
-turnover relative to growth allows stronger ATP competition.
-The counts \cite{CI} and fractions \cite{BWS} come from different
-strains. For rare ADP binding, Theorem~\ref{thm:rarecomplete}
+The Lean proof of Theorem~\ref{thm:measured} combines
+$I/E\ge30$ and $20$--$30\%$ equilibrium phosphorylation with
+$CF/[B(D+F)]+9m/(N+O)\le6/5$. Faster complex turnover relative
+to growth allows stronger ATP competition. Counts \cite{CI}
+and fractions \cite{BWS} come from different strains. For rare ADP binding, Theorem~\ref{thm:rarecomplete}
 requires no phosphorylation measurement and allows arbitrary
 ADP release, OmpR-P capture and growth rates.
 
@@ -7923,10 +7924,18 @@ Suppose a positive equilibrium exists and
  \frac15\le\frac{y_*+h_*}{I}\le\frac3{10},\qquad
  \boxed{\alpha+9\delta\le6/5}.
 \]
-Then every nonnegative start converges to that equilibrium.
-At zero growth use the prescribed totals and exclude the
-stationary mixture $P_0$.
+Then every nonnegative forward solution on these prescribed
+totals converges to the reference equilibrium. At $m=0$ exclude
+only the stationary fully phosphorylated state $P_0$, equivalently
+require $y<I$ or $p<E$ at some positive time.
 \end{theorem}
+\proofs{\lean{EnvZMeasured}{53}{measured_convergence}.}
+
+The theorem predicts that cultures with the same totals and
+kinetics lose memory of the initial distribution of phosphate,
+including how much regulator was bound to sensor. At positive
+growth the synthesis rates must maintain those totals throughout.
+The conclusion gives no bound on the time needed for recovery.
 
 The fraction includes OmpR-P bound to EnvZ. At the stated
 abundance ratio $h_*+c_*\le E\le I/30$, so $y_*/I\ge1/6$
@@ -8189,7 +8198,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo dd0810de5123e37277a13bf51d6f9d4734d66db0/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 62f311efbb20c14582a7b7aa88144cb9fd57917e/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{124}{physical_feedback}.}
@@ -8463,9 +8472,8 @@ single accumulation point in a compact set and converges to it.
 \lean{EnvZGainConvergence}{47}{gain_convergence}.}
 
 \textbf{Proof of Theorem~\ref{thm:measured}.}
-Lean verifies the dynamical implication of the scalar test.
-We now give the separate numerical argument for the simpler
-tradeoff. Take $\rho=x+e$, $B_s=IB_0$ using
+The sign argument in Theorem~\ref{thm:measuredpools}
+supplies the required potential. Take $\rho=x+e$, $B_s=IB_0$ using
 $\lambda E/K\le I\rho\delta$. Then $U_s\le IA_0$, $V_s\le IB_1$.
 Set $Y_0=(x-et_0)^{-1}$ and $R_0=(1-\rho)^{-1}$, so that
 $I/y_*\le Y_0$ and $I/r_*\le R_0$. Choose
@@ -8478,44 +8486,50 @@ Since $E\le eI$, $1.011\,\mathcal G(U_s,V_s)\le H$ with
  &+(1+\delta)A_0\sqrt{Y_0^2+(R_0)^2}\Big).
 \end{aligned}
 \]
-By monotonicity take $\alpha=6/5-9\delta$. At fixed $x,\delta$
-the product $jY_0$ is affine in $Y_0$ since $et_0Y_0=xY_0-1$.
-Convexity of the Euclidean norm thus reduces the maximum to
-$t_0=0,1$. At fixed $t_0,\delta$ the first term divides a
-polynomial with nonnegative coefficients in $x-et_0$ by
-$x-et_0$, giving a convex function. The second divides an
-affine numerator positive at $1-e$ by $1-e-x$ and is convex
-as well. The same divisions show $A_0Y_0,A_0R_0$ are positive
-convex functions. Their Euclidean norm is convex by monotonicity
-in the positive quadrant. Only $x=1/5,3/10$ need be checked.
-
-At each corner replace the square root by the rational upper
-bound in the third column, verified by squaring. The result
-$h(\delta)$ is quadratic on $[0,d_0]$, $d_0=2/15$. The last
-three columns bound its Bernstein coefficients
-$h(0)$, $2h(d_0/2)-(h(0)+h(d_0))/2$ and $h(d_0)$ from above.
-\begin{center}
-\small
-\begin{tabular}{cccccc}
-\toprule
-$x$ & $t_0$ & Norm bound & First & Middle & Last\\
-\midrule
-$1/5$  & 0 & 5.16734 & 0.98754 & 0.98935 & 0.98059\\
-$1/5$  & 1 & 6.14015 & 0.99964 & 0.99942 & 0.98786\\
-$3/10$ & 0 & 3.65529 & 0.84210 & 0.89988 & 0.96152\\
-$3/10$ & 1 & 4.03888 & 0.80370 & 0.85870 & 0.91748\\
-\bottomrule
-\end{tabular}
-\end{center}
-At $\delta=z d_0$ the coefficients have weights
-$(1-z)^2,2z(1-z),z^2$. The
-\gc{computations/verify_competition.py}{rational checks}
-therefore give $H<1$. Theorem~\ref{thm:scalargain} gives
-convergence on the prescribed totals. At positive growth,
-Section~\ref{sec:boundary} and local attraction extend this
-conclusion to arbitrary nonnegative starts. This completes the
-\gc{176_competition.md}{tradeoff proof}. The numerical reduction
-and this last extension remain outside Lean.
+Because $H$ increases with the width $B_0$, replace $\alpha$
+there by $6/5-9\delta$. Set
+\[
+ z=10(x-1/5),\quad w=15\delta/2,\quad
+ d=x-t_0/30,\quad p=1-\rho .
+\]
+Then $z,w,t_0\in[0,1]$ and $d,p>0$. To bound the norm after
+multiplication by $dp$, use the bilinear chord
+\[
+ n=(1-t_0)(0.79233(1-z)+0.73106z)
+     +t_0(0.78458(1-z)+0.71803z).
+\]
+In exact rational arithmetic, $n^2-d^2-p^2$ is $10^{-6}$
+plus a sum of nonnegative multiples of
+$z^i(1-z)^{2-i}t_0^j(1-t_0)^{2-j}$ for $0\le i,j\le2$.
+Thus $n\ge\sqrt{d^2+p^2}$. With this substitution
+$dp(1-H)$ is bounded below by
+\[
+ \begin{aligned}
+ P=dp-1.011\Big(& (1+\delta)p\{B_0/2+j(e/2+B_1)\}\\
+                &+d(3B_1/2+e/2)+(1+\delta)n A_0\Big).
+ \end{aligned}
+\]
+Here $j=\rho(1-(1-\rho)t_0)$. Thus $P$ is affine in $t_0$.
+At each endpoint $t_0=i\in\{0,1\}$ the exact Bernstein
+expansion has the form
+\[
+ P(z,w,i)=10^{-6}+
+ \sum_{a=0}^4\sum_{b=0}^2 c^{(i)}_{ab}\,
+ z^a(1-z)^{4-a}w^b(1-w)^{2-b},
+ \qquad c^{(i)}_{ab}>0 .
+\]
+The linked Lean proofs give all coefficients and verify the
+polynomial identities, including the boundary faces. Hence
+$H<1$ throughout the allowed range. Theorem~\ref{thm:scalargain}
+proves convergence on the prescribed totals.
+\proofs{\lean{EnvZTradeoff}{33}{chord_sq},
+\lean{EnvZTradeoff}{54}{gap_0},
+\lean{EnvZTradeoff}{81}{gap_1},
+\lean{EnvZTradeoff}{110}{tradeoff},
+\lean{EnvZMeasured}{20}{scale_gain},
+\lean{EnvZMeasured}{53}{measured_convergence}.}
+The \gc{176_competition.md}{research note} also gives a
+convexity reduction with \gc{computations/verify_competition.py}{rational checks}.
 
 \page{When free EnvZ rarely binds ADP}
 \label{sec:rareadp}
@@ -9524,7 +9538,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo dd0810de5123e37277a13bf51d6f9d4734d66db0/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 62f311efbb20c14582a7b7aa88144cb9fd57917e/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -9898,7 +9912,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo dd0810de5123e37277a13bf51d6f9d4734d66db0/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 62f311efbb20c14582a7b7aa88144cb9fd57917e/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -9940,8 +9954,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo dd0810de5123e37277a13bf51d6f9d4734d66db0/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo dd0810de5123e37277a13bf51d6f9d4734d66db0/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 62f311efbb20c14582a7b7aa88144cb9fd57917e/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 62f311efbb20c14582a7b7aa88144cb9fd57917e/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -10168,7 +10182,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo dd0810de5123e37277a13bf51d6f9d4734d66db0/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 62f311efbb20c14582a7b7aa88144cb9fd57917e/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
@@ -10221,9 +10235,9 @@ attracting response would leave the possibility of other
 responses unresolved.
 
 The size of the neighbourhood of seven equal rates is unknown.
-Theorem~\ref{thm:measured} gives a separate, numerical route to
-global convergence using matched measurements of abundance,
-phosphorylation and kinetics. The cited measurements motivate
+Theorem~\ref{thm:measured} gives a Lean-verified global convergence
+test on prescribed totals using matched measurements of abundance,
+equilibrium phosphorylation and kinetics. The cited measurements motivate
 the ranges but do not verify them together. In the opposite
 limit of rare ADP binding, Theorem~\ref{thm:rarecomplete}
 requires no output measurement, even with arbitrary ADP release,
