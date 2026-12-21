@@ -1175,3 +1175,7 @@ A Metzler system for five transformed differences contracts and preserves order.
 ### 169. Repeated crossings
 
 Order of the driven chain and mean flux balance force two-sided excursions on every sufficiently late window of a nonconverging trajectory.
+
+### 170. One-input nondegeneracy
+
+Prescribe h locally, differentiate the period matrix on short bumps and use a logarithmic coordinate to exclude a persistent unit multiplier.
