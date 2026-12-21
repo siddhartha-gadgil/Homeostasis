@@ -683,3 +683,5 @@ without certified integration error bounds.
 [177](177_rare_adp.md) gives convergence for rare ADP binding, with unrestricted ADP release and removal association. The weak binding proof reduces to a planar flow.
 
 [178](178_rare_return.md) removes both free pool requirements for rare ADP capture with bounded kR/(F+A).
+
+[179](179_unbounded_capture.md) handles slow ADP exchange at every removal association speed and rare binding with a single lower bound on free output.

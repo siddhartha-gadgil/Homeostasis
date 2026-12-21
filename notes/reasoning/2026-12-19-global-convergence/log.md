@@ -1201,3 +1201,5 @@ A sharper information estimate and exponential factorization of the exit distrib
 177. At the opposite extreme of nucleotide competition from 176, a corrected scalar balance handles singular fast binding, while a normally attracting graph and Bendixson exclude weak binding failures. Uniformity requires bounded ranges of the other rates. General convergence remains open.
 
 178. A stable foliation blocks recurrent crossings on one branch of the limiting equilibria. On the other the planar divergence estimate still applies. Arbitrary kinetics remain open.
+
+179. Uniform propagation through an unbounded reaction row and projection at vanishing X remove the capture restriction at slow ADP exchange and the free r condition in 177. The unrestricted theorem remains open.
