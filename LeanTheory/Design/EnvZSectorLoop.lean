@@ -28,9 +28,10 @@ theorem endpoint (k : Fin 11 → ℝ) (m E R : ℝ) (x : Fin 8 → ℝ)
     (nn : ∀ z i, 0 ≤ y z i)
     (B U D j q c : ℝ) (hc : 1.011 < c) (hu : 0 ≤ U) (hb : 0 ≤ B)
     (hD : 0 ≤ D) (hq : 0 ≤ q) (hd : E ≤ D * x 0)
-    (hj : D * (l.rate * x 3 / x 4) ^ 2 ≤
-      2 * (m + l.rate * x 3 / x 4) * (k 8 * ((k 10 + l.rate) / (k 9 + k 10)) * x 0) * j ^ 2)
-    (hQ : (D * B / 2) ^ 2 + (j * (3 * (B + E) / 2)) ^ 2 ≤ q ^ 2)
+    (w δ : ℝ) (hw' : 0 < w) (hδ : 0 ≤ δ)
+    (hj : Certificate m (k 8 * ((k 10 + l.rate) / (k 9 + k 10)) * x 0)
+      (l.rate * x 3 / x 4) D j w δ)
+    (hQ : (D * B / 2) ^ 2 * (1 + 4 * δ) + (j * (3 * (B + E) / 2)) ^ 2 ≤ q ^ 2)
     (hB : Width l x E B)
     (hy : ∀ z, |y z 6 - x 6| ≤ U ∧ |y z 4 - x 4| ≤ B + E)
     (hs : c * gain x B E U q < 1) :
@@ -57,7 +58,7 @@ theorem endpoint (k : Fin 11 → ℝ) (m E R : ℝ) (x : Fin 8 → ℝ)
     have := (hx.1 0).ne'
     field_simp
     ring
-  let C₀ : C(Y × Y, ℝ) := ⟨fun z => (1 / x 6 + 1 / x 4) * (Real.sqrt (D/u) * |W z.1|),
+  let C₀ : C(Y × Y, ℝ) := ⟨fun z => (1 / x 6 + 1 / x 4) * (Real.sqrt (D/w) * |W z.1|),
     by fun_prop⟩
   choose F hF₀ hF using physical_gain k m E R x hk hm hE hx y
     (fun z => (ty z).trans tx.symm) hc
@@ -87,7 +88,7 @@ theorem endpoint (k : Fin 11 → ℝ) (m E R : ℝ) (x : Fin 8 → ℝ)
     x y E R T B tx ty L M (fun _ => rfl) (fun _ => rfl) hT hB ht
   obtain ⟨hA,hP⟩ := product_norms ν x y T U (B+E) hx.1 hu (by positivity) hy A P
     (fun _ => rfl) (fun _ => rfl) hT
-  have hwin := window γ s t hst W L (M+P) I m u v D j hm h₀ h₁ hD hj (by
+  have hwin := window γ s t hst W L (M+P) I m u v D j w δ hw' hD hj (by
     intro z
     refine ⟨_,div_nonneg (nn z 0) (hx.1 0).le,(div_le_iff₀ (hx.1 0)).mpr ?_,hI z⟩
     have he : y z 0 + y z 1 + y z 2 + y z 3 + y z 5 + y z 7 = E := congrFun (ty z) 0
@@ -102,7 +103,7 @@ theorem endpoint (k : Fin 11 → ℝ) (m E R : ℝ) (x : Fin 8 → ℝ)
     simp only [I,ContinuousMap.add_apply]
     field_simp
     ring)
-  have hU := root _ D j _ _ _ u B E T q h₀ hD ht hq (norm_nonneg _) (norm_nonneg _)
+  have hU := root _ D j _ _ _ w δ B E T q hw' hδ hD ht hq (norm_nonneg _) (norm_nonneg _)
     hl ((triangle ν M P).trans (by linarith only [hm',hP])) hwin hQ
   have hloop : S ≤ J * T + C₀ (γ s, γ t) := by
     let X : C(Y, ℝ) := ⟨fun z => inputH x (y z),by unfold inputH; fun_prop⟩
@@ -132,10 +133,10 @@ theorem endpoint (k : Fin 11 → ℝ) (m E R : ℝ) (x : Fin 8 → ℝ)
       size_smul _ _ _ h4]
     have hneg : size ν (-A) = size ν A := by unfold size; rw [map_neg,norm_neg]
     have hV : size ν (I + (M-L) + -A + P) ≤
-        (q + E / 2 + U + (B + E)) * T + Real.sqrt (D/u) * |W (γ s)| := by
+        (q + E / 2 + U + (B + E)) * T + Real.sqrt (D/w) * |W (γ s)| := by
       linarith only [triangle ν (I+(M-L)+ -A) P,triangle ν (I+(M-L)) (-A),
         triangle ν I (M-L),hU,hg,hneg,hA,hP]
-    change _ ≤ gain x B E U q * T + (1 / x 6 + 1 / x 4) * (Real.sqrt (D/u) * |W (γ s)|)
+    change _ ≤ gain x B E U q * T + (1 / x 6 + 1 / x 4) * (Real.sqrt (D/w) * |W (γ s)|)
     unfold gain
     linarith only [mul_le_mul_of_nonneg_left hU h6,mul_le_mul_of_nonneg_left hV h4]
   have hfin : T ≤ (c * C₀ (γ s, γ t) + C) / (1 - c * J) := by

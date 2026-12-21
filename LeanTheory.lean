@@ -140,6 +140,9 @@ public import LeanTheory.Design.EnvZSectorEnergy
 public import LeanTheory.Design.EnvZSectorLoop
 public import LeanTheory.Design.EnvZSectorGlobal
 public import LeanTheory.Design.EnvZSectorMeasured
+public import LeanTheory.Design.EnvZJointEnergy
+public import LeanTheory.Design.EnvZJointTransfer
+public import LeanTheory.Design.EnvZJointGlobal
 public import LeanTheory.Design.EnvZStockExample
 public import LeanTheory.Design.EnvZWeightedNorm
 public import LeanTheory.Design.EnvZFilterGain

@@ -564,3 +564,10 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Damping.measured
 #print axioms LeanTheory.CRN.Design.Critical.Damping.balances
 #print axioms LeanTheory.CRN.Design.Critical.Damping.separation
+#print axioms LeanTheory.CRN.Design.Sensor.SectorEnergy.joint
+#print axioms LeanTheory.CRN.Design.Sensor.SectorEnergy.cost
+#print axioms LeanTheory.CRN.Design.Critical.Damping.certified
+#print axioms LeanTheory.CRN.Design.Critical.Damping.transfer
+#print axioms LeanTheory.CRN.Design.Critical.Damping.occupancy
+#print axioms LeanTheory.CRN.Design.Critical.Damping.weak_balances
+#print axioms LeanTheory.CRN.Design.Critical.Damping.weak_separation

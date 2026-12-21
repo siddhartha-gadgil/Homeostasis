@@ -18,16 +18,17 @@ open Phase Sensor Sensor.SectorEnergy Set Filter
 open scoped Topology
 
 /-- A scalar test using the equilibrium free ADP occupancy. -/
-theorem sector_global (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : State)
+theorem certified (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : State)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E) (hr : 0 < R)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (l : Potential (freeze k x hk hx.1) (k 10))
     (hρ : x 6 + E ≤ ρ * R) (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ ≤ 1)
     (B D j q c : ℝ) (hc : 1.011 < c)
     (hD : 0 ≤ D) (hq : 0 ≤ q) (hd : E ≤ D * x 0)
-    (hj : D * (l.rate * x 3 / x 4) ^ 2 ≤
-      2 * (m + l.rate * x 3 / x 4) * (k 8 * ((k 10 + l.rate) / (k 9 + k 10)) * x 0) * j ^ 2)
-    (hQ : (D * B / 2) ^ 2 + (j * (3 * (B + E) / 2)) ^ 2 ≤ q ^ 2)
+    (wgt δ : ℝ) (hw' : 0 < wgt) (hδ : 0 ≤ δ)
+    (hj : Certificate m (k 8 * ((k 10 + l.rate) / (k 9 + k 10)) * x 0)
+      (l.rate * x 3 / x 4) D j wgt δ)
+    (hQ : (D * B / 2) ^ 2 * (1 + 4 * δ) + (j * (3 * (B + E) / 2)) ^ 2 ≤ q ^ 2)
     (hB : (1 + l.a + l.extra) * E ≤ B)
     (hs : c * SectorEnergy.gain x B E (B + ρ * E) q < 1) : Cut.ClassGlobal k m E R := by
   suffices hat : Attractor k m E R x by
@@ -67,7 +68,7 @@ theorem sector_global (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : State)
   let u : C(S, State) := ⟨Subtype.val,continuous_subtype_val⟩
   obtain ⟨Q,hQ,H⟩ := endpoint k m E R x hk hm hE hx tx l u
     (fun z => hS.totals _ z.property) (fun z => hS.nonneg _ z.property)
-    B (B + ρ * E) D j q c hc (by positivity) hb hD hq hd hj hQ (.inl hB)
+    B (B + ρ * E) D j q c hc (by positivity) hb hD hq hd wgt δ hw' hδ hj hQ (.inl hB)
     (fun z => ⟨(pool _ z.property).2.1.trans (add_le_add hB le_rfl),
       (pool _ z.property).2.2.trans (add_le_add hB le_rfl)⟩) hs
   have cv : Continuous (velocity k m E R) := by
@@ -114,5 +115,27 @@ theorem sector_global (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : State)
     ⟨fun v => x (index i) * Q v,by fun_prop⟩ (by simp [hQ z rfl])
     (fun s => g s (index i) - x (index i)) (by fun_prop) _ t
   exact fun a b hab => H γ a b hab (fun s _ => hdg s) i
+
+/-- A scalar test using the equilibrium free ADP occupancy. -/
+theorem sector_global (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : State)
+    (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E) (hr : 0 < R)
+    (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
+    (l : Potential (freeze k x hk hx.1) (k 10))
+    (hρ : x 6 + E ≤ ρ * R) (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ ≤ 1)
+    (B D j q c : ℝ) (hc : 1.011 < c)
+    (hD : 0 ≤ D) (hq : 0 ≤ q) (hd : E ≤ D * x 0)
+    (hj : D * (l.rate * x 3 / x 4) ^ 2 ≤
+      2 * (m + l.rate * x 3 / x 4) * (k 8 * ((k 10 + l.rate) / (k 9 + k 10)) * x 0) * j ^ 2)
+    (hQ : (D * B / 2) ^ 2 + (j * (3 * (B + E) / 2)) ^ 2 ≤ q ^ 2)
+    (hB : (1 + l.a + l.extra) * E ≤ B)
+    (hs : c * SectorEnergy.gain x B E (B + ρ * E) q < 1) : Cut.ClassGlobal k m E R := by
+  have hu := mul_pos (mul_pos (hk 8) (div_pos
+    (add_pos_of_pos_of_nonneg (hk 10) l.nonneg) (add_pos (hk 9) (hk 10)))) (hx.1 0)
+  have hv := div_nonneg (mul_nonneg l.nonneg (hx.1 3).le) (hx.1 4).le
+  apply certified k m E R ρ x hk hm hE hr hx tx l hρ hρ₀ hρ₁ B D j q c hc hD hq hd
+    _ 0 hu le_rfl _ _ hB hs
+  · intro a W L Z ha ha'
+    simpa using dissipate _ _ _ _ _ a W L Z hm hu hv ha ha' hj
+  · simpa using hQ
 
 end LeanTheory.CRN.Design.Critical.Damping

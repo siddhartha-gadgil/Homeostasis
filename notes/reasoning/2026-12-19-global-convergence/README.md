@@ -729,3 +729,5 @@ without certified integration error bounds.
 [200](200_slow_growth.md) extends the rapid return proof to zero growth using the initial free-pool estimate.
 
 [201](201_damping.md) uses catalytic removal as damping and proves a global test at intermediate free ADP occupancy.
+
+[202](202_joint.md) removes the catalytic flux comparison by combining dilution and catalytic damping.
