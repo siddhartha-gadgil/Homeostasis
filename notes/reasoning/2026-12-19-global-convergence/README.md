@@ -697,3 +697,5 @@ without certified integration error bounds.
 [184](184_critical_global.md) proves global asymptotic stability in the critical band at arbitrary positive kinetic rates by a quadratic cone and compactness.
 
 [185](185_subcritical.md) extends the small-dilution theorem uniformly to every positive regulator total below threshold.
+
+[186](186_pool_distance.md) proves an explicit growth test and a single low-regulator interval sufficient for every positive dilution rate.

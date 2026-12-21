@@ -109,6 +109,7 @@ public import LeanTheory.Design.EnvZCriticalCone
 public import LeanTheory.Design.EnvZCriticalLimit
 public import LeanTheory.Design.EnvZCriticalGlobal
 public import LeanTheory.Design.EnvZSubcritical
+public import LeanTheory.Design.EnvZPoolDistance
 public import LeanTheory.Design.EnvZFraction
 public import LeanTheory.Design.EnvZOutputTail
 public import LeanTheory.Design.EnvZComparisons

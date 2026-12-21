@@ -10,6 +10,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Output tail](reasoning/2026-12-19-global-convergence/183_output.md) proves the same reciprocal order for free OmpR-P.
 [Critical band](reasoning/2026-12-19-global-convergence/184_critical_global.md) gives global asymptotic stability throughout the small-dilution crossover for arbitrary positive kinetics.
 [Subcritical extension](reasoning/2026-12-19-global-convergence/185_subcritical.md) gives one small-dilution cutoff valid down to arbitrarily low positive regulator abundance.
+[Two pool distances](reasoning/2026-12-19-global-convergence/186_pool_distance.md) yields an all-growth scarcity regime and a flux-based global stability test.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

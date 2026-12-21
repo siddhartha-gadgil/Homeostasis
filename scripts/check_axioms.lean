@@ -425,3 +425,8 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Gauge.isolate
 #print axioms LeanTheory.CRN.Design.Critical.extended_global
 #print axioms LeanTheory.CRN.Design.Critical.fractional_saturation
+#print axioms LeanTheory.CRN.Design.Critical.variation
+#print axioms LeanTheory.CRN.Design.Critical.pool_test
+#print axioms LeanTheory.CRN.Design.Critical.caps
+#print axioms LeanTheory.CRN.Design.Critical.cap_global
+#print axioms LeanTheory.CRN.Design.Critical.scarce_global
