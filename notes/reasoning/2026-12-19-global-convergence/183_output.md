@@ -15,3 +15,7 @@ At t it is exactly the deficit. Thus
 At the threshold this rules out exponential decay of the measured model
 output even if all initial regulator is phosphorylated and only the enzyme
 distribution is perturbed. This is an idealized undiluted model statement.
+
+Critical.assay_tail transfers the bound to total phosphorylated regulator
+using the exact flux into r+c. Multiplication by an integrating factor
+and the mean value theorem over a unit time interval suffice.

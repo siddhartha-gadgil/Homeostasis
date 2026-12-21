@@ -163,4 +163,78 @@ theorem output_tail (hk : ∀ i, 0 < k i) (hE : 0 < E) (hR : 0 < R) (hs : R = Gr
   rw [le_div_iff₀ hb]
   linarith only [(hw t ht').2.1,mul_le_mul_of_nonneg_left hh (mul_nonneg hb.le ht')]
 
+
+/-- The tail persists when the assay counts bound phosphorylated regulator. -/
+theorem assay_tail (hk : ∀ i, 0 < k i) (hE : 0 < E) (hR : 0 < R) (hs : R = Growth.Y k) :
+    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ y : ℝ → Fin 8 → ℝ, envzCons (y 0) = ![E, R] →
+      (∀ t, 0 ≤ t → HasDerivAt y (velocity k 0 E R (y t)) t) →
+      (∀ t, 0 ≤ t → 0 ≤ y t) → ∀ t, 2 ≤ t →
+      c * W k (y 0) ≤ (1 + k 8 * β k * (t - 1) * W k (y 0)) * (R - (y t 6 + y t 7)) ∧
+      t * (R - (y t 6 + y t 7)) ≤ C := by
+  obtain ⟨c,C,hc,hC,h⟩ := output_tail hk hE hR hs
+  let a := k 10 + k 7
+  have ho := hk 10
+  have hj := hk 7
+  have ha : 0 < a := add_pos ho hj
+  refine ⟨k 10 * c / Real.exp a,C,by positivity,hC,?_⟩
+  intro y h₀ hd hn t ht
+  have hh := h y h₀ hd hn
+  have ht' : 0 ≤ t := by linarith
+  have hx (s) (hp : 0 ≤ s) : y s 4 + y s 5 + y s 6 + y s 7 = R := by
+    have eq := finite_totals k 0 E R y s hp (fun u hu => hd u hu.1) 1
+    rw [h₀,sub_self,zero_mul,add_zero] at eq
+    exact eq
+  refine ⟨?_,le_trans (mul_le_mul_of_nonneg_left (by
+    have h₇ : 0 ≤ y t 7 := hn t ht' 7
+    linarith) ht') (hh t (by linarith)).2⟩
+  let Q := fun s => R - (y s 6 + y s 7)
+  have hQ (s) (hp : 0 ≤ s) : 0 ≤ Q s := by
+    unfold Q
+    have h₄ : 0 ≤ y s 4 := hn s hp 4
+    have h₅ : 0 ≤ y s 5 := hn s hp 5
+    linarith [hx s hp]
+  let f := fun s => Q s * Real.exp (a * (s - (t - 1)))
+  let B := 1 + k 8 * β k * (t - 1) * W k (y 0)
+  have hw := (lower hk _ (hn 0 le_rfl)).1
+  have hd' := (coeff hk).2.2.2
+  have hp : 0 ≤ B := add_nonneg zero_le_one
+    (mul_nonneg (mul_nonneg hd'.le (by linarith)) hw)
+  have aux (s) (hu : s ∈ Icc (t - 1) t) :
+      ∃ b, HasDerivAt f b s ∧ k 10 * c * W k (y 0) ≤ B * b := by
+    have hu' : 1 ≤ s := by linarith [hu.1]
+    have hs' : 0 ≤ s := by linarith
+    have dy := hasDerivAt_pi.mp (hd s hs')
+    let e := Real.exp (a * (s - (t - 1)))
+    have he : 1 ≤ e := Real.one_le_exp_iff.mpr (mul_nonneg ha.le (sub_nonneg.mpr hu.1))
+    have h₇ : 0 ≤ y s 7 := hn s hs' 7
+    have h₄ : 0 ≤ y s 4 := hn s hs' 4
+    have hv : 0 ≤ R - y s 6 := by unfold Q at hQ; linarith [hQ s hs']
+    have hl : c * W k (y 0) ≤ B * (R - y s 6) := by
+      apply (hh s hu').1.trans
+      apply mul_le_mul_of_nonneg_right _ hv
+      unfold B
+      linarith only [mul_le_mul_of_nonneg_left hu.2 (mul_nonneg hd'.le hw)]
+    refine ⟨_,(((dy 6).add (dy 7)).const_sub R).mul
+      (((hasDerivAt_id' s).sub_const (t - 1)).const_mul a).exp,?_⟩
+    apply le_trans (b := B * (k 10 * (R - y s 6) * e))
+    · linarith only [mul_le_mul_of_nonneg_left hl ho.le,
+        mul_le_mul_of_nonneg_left he (mul_nonneg hp (mul_nonneg ho.le hv))]
+    apply mul_le_mul_of_nonneg_left _ hp
+    have hz : k 10 * (R - y s 6) ≤
+        -(velocity k 0 E R (y s) 6 + velocity k 0 E R (y s) 7) + Q s * a := by
+      norm_num [velocity,envz_field,Q,a]
+      linarith only [mul_nonneg hj.le h₄,congrArg (fun z => k 7 * z) (hx s hs')]
+    dsimp only [e,Q,Pi.add_apply] at *
+    linarith only [mul_le_mul_of_nonneg_right hz (zero_le_one.trans he)]
+  choose! b hb hu using aux
+  obtain ⟨s,hs',he⟩ := exists_hasDerivAt_eq_slope f b (show t - 1 < t by linarith)
+    (fun s h => (hb s h).continuousAt.continuousWithinAt)
+    (fun s h => hb s (Ioo_subset_Icc_self h))
+  have hl := hu s (Ioo_subset_Icc_self hs')
+  rw [he] at hl
+  rw [div_mul_eq_mul_div,div_le_iff₀ (Real.exp_pos _)]
+  change _ ≤ B * Q t * Real.exp a
+  simp [f] at hl
+  linarith only [hl,mul_nonneg hp (hQ (t - 1) (by linarith))]
+
 end LeanTheory.CRN.Design.Critical

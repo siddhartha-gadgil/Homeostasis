@@ -414,3 +414,4 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.estimate
 #print axioms LeanTheory.CRN.Design.Critical.critical_relaxation
 #print axioms LeanTheory.CRN.Design.Critical.output_tail
+#print axioms LeanTheory.CRN.Design.Critical.assay_tail
