@@ -188,6 +188,11 @@ public import LeanTheory.Design.EnvZLiftedRapid
 public import LeanTheory.Design.EnvZLiftedSmall
 public import LeanTheory.Design.EnvZAssayWindow
 public import LeanTheory.Design.EnvZShareFraction
+public import LeanTheory.Design.EnvZScaledShare
+public import LeanTheory.Design.EnvZScaledWidth
+public import LeanTheory.Design.EnvZScaledBudget
+public import LeanTheory.Design.EnvZScaledPools
+public import LeanTheory.Design.EnvZScaledFamily
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay

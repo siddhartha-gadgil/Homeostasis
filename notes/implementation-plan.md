@@ -42,6 +42,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Small protein totals](reasoning/2026-12-19-global-convergence/219_small.md) give a common concentration bound for every positive growth rate and arbitrary relative abundance.
 [Finite observations](reasoning/2026-12-19-global-convergence/220_windows.md) certify global stability from two closed traces and the measured pool ranges.
 [Transfer feedback](reasoning/2026-12-19-global-convergence/221_fraction.md) permits competition odds 8/5 with a removal exit rate of 35 times growth at the 35-fold abundance scale.
+[Absolute phosphorylated pools](reasoning/2026-12-19-global-convergence/222_scaled.md) permit arbitrarily small phosphorylation fractions with a sufficient pool per sensor.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal
