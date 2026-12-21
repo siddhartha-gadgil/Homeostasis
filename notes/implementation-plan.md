@@ -31,6 +31,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Steady fluxes](reasoning/2026-12-19-global-convergence/208_flux.md) give a stability test covering a dilution-dominated example.
 [Removal occupancy](reasoning/2026-12-19-global-convergence/209_complex.md) gives separate weights and an independent two-parameter limit.
 [Two binding steps](reasoning/2026-12-19-global-convergence/210_capture.md) give a global theorem without a phosphorylation or protein ratio assumption.
+[Transfer saturation](reasoning/2026-12-19-global-convergence/211_saturation.md) gives two stability criteria independent of sensor abundance.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

@@ -160,6 +160,9 @@ public import LeanTheory.Design.EnvZDrivenGlobal
 public import LeanTheory.Design.EnvZDrivenStock
 public import LeanTheory.Design.EnvZDrivenCapture
 public import LeanTheory.Design.EnvZDrivenFamily
+public import LeanTheory.Design.EnvZSaturatedTransfer
+public import LeanTheory.Design.EnvZSaturatedGlobal
+public import LeanTheory.Design.EnvZSaturatedFast
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay

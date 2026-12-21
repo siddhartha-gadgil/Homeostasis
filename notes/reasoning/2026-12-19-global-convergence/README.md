@@ -747,3 +747,5 @@ without certified integration error bounds.
 [209](209_complex.md) separates removal occupancy and ADP stock, allowing two independently slow reaction speeds.
 
 [210](210_capture.md) proves stability from the product of two binding rates with arbitrary other kinetics and totals.
+
+[211](211_saturation.md) removes the sensor total from two stability tests via transfer saturation.

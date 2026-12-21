@@ -647,3 +647,15 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.equilibrium_cost
 #print axioms LeanTheory.CRN.Design.Critical.Driven.capture_global
 #print axioms LeanTheory.CRN.Design.Critical.Driven.capture_family
+#print axioms LeanTheory.CRN.Design.Critical.Driven.atp_peak
+#print axioms LeanTheory.CRN.Design.Critical.Driven.transfer_peak
+#print axioms LeanTheory.CRN.Design.Critical.Driven.saturated_cost
+#print axioms LeanTheory.CRN.Design.Critical.Driven.return_cost
+#print axioms LeanTheory.CRN.Design.Critical.Driven.saturated_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.all_sensor_totals
+#print axioms LeanTheory.CRN.Design.Critical.Driven.feedback
+#print axioms LeanTheory.CRN.Design.Critical.Driven.free_budget
+#print axioms LeanTheory.CRN.Design.Critical.Driven.fast_peak
+#print axioms LeanTheory.CRN.Design.Critical.Driven.fast_cost
+#print axioms LeanTheory.CRN.Design.Critical.Driven.fast_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.fast_family
