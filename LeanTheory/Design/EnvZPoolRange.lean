@@ -115,7 +115,8 @@ theorem sample_control (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x y z : Fin 8 → 
     (hy : ∀ i, 0 ≤ y i) (hz : ∀ i, 0 ≤ z i)
     (hρ : x 6 + E ≤ ρ * R) (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ ≤ 1)
     (hpos : 0 < m ∨ 0 < y 0) (hstat : l.W (Phase.velocity k m E R y) = 0)
-    (B : ℝ) (ux : l.L x ≤ B - E) (uy : l.L y ≤ B - E) (uz : l.L z ≤ B - E) :
+    (B : ℝ) (s : ℝ) (ux : s ≤ l.L x ∧ l.L x ≤ s + B)
+    (uy : s ≤ l.L y ∧ l.L y ≤ s + B) (uz : s ≤ l.L z ∧ l.L z ≤ s + B) :
     |l.W y - l.W x + (l.L z - l.L x)| ≤ B + ρ * E ∧
     |l.W y - l.W x + (l.L z - l.L x) + (boundPool z - boundPool x)| ≤ B + E := by
   have hK : k 10 ≤ (freeze k x hk hx.1).K := le_add_of_nonneg_left (hk 9).le

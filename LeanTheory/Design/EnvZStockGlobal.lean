@@ -51,11 +51,13 @@ theorem stock_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     · rw [min_eq_left h] at hw
       exact Or.inl (by linarith only [hw,hbound])
     rw [min_eq_right h] at hw
-    right
+    right; left
     linarith only [hw,hbound,mul_le_mul_of_nonneg_left
       (adp_stock hk hm.le hr hX (show x ∈ ({x} : Set State) from rfl)) hu]
   have upper {S : Set State} (hS : Core k m E R S) (u : State) (hu' : u ∈ S) :
-      l.L u ≤ B - E := by
+      -E ≤ l.L u ∧ l.L u ≤ -E + B := by
+    refine ⟨(l.range (hk 10).le (le_add_of_nonneg_left (hk 9).le) u
+      (hS.nonneg u hu') (hS.totals u hu')).1,?_⟩
     rcases le_total 1 (2 * adpFraction k m R) with h|h
     · rw [min_eq_left h] at hw
       linarith only [hw,hbound,(l.range (hk 10).le (le_add_of_nonneg_left (hk 9).le)
@@ -66,7 +68,7 @@ theorem stock_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
   intro S hS _
   apply gain_core_width k m E R ρ x hk hm.le hE hr hx tx l hρ h₀ h₁ a b N ha hb hn hN
     B width hs S hS.compact (fun u h => ⟨hS.totals u h,hS.nonneg u h⟩)
-    (fun he => (hm.ne' he).elim) _ (by linarith) (upper hX x rfl) (upper hS)
+    (fun he => (hm.ne' he).elim) _ (by linarith) (-E) (upper hX x rfl) (upper hS)
   intro u h
   obtain ⟨g,hg,hcl,hd⟩ := hS.lift u h
   exact ⟨⟨g,continuous_iff_continuousAt.mpr fun t => (hd t).continuousAt⟩,hg,hcl,

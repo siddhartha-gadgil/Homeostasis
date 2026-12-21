@@ -132,6 +132,9 @@ public import LeanTheory.Design.EnvZFilterPair
 public import LeanTheory.Design.EnvZFilterRows
 public import LeanTheory.Design.EnvZADPStock
 public import LeanTheory.Design.EnvZStockGlobal
+public import LeanTheory.Design.EnvZResidence
+public import LeanTheory.Design.EnvZResidenceGlobal
+public import LeanTheory.Design.EnvZResidenceExample
 public import LeanTheory.Design.EnvZStockExample
 public import LeanTheory.Design.EnvZWeightedNorm
 public import LeanTheory.Design.EnvZFilterGain

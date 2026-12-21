@@ -19,14 +19,13 @@ variable {Y : Type*} [TopologicalSpace Y] [CompactSpace Y] [MeasurableSpace Y] [
   (ν : Measure Y) [IsFiniteMeasure ν]
 
 theorem weighted_center (d : Fin 6 → C(Y, ℝ)) (f : C(Y, ℝ)) (w c : Fin 6 → ℝ)
-    (a b U E T : ℝ) (he : ∑ i, w i = E)
-    (hc : ∀ i, a ≤ c i ∧ c i ≤ b + ![0, U, U, 0, 0, 0] i)
-    (hu : 0 ≤ U) (hs : ∀ z, ∑ i, d i z = 0)
+    (a b E T : ℝ) (he : ∑ i, w i = E)
+    (r : Fin 6 → ℝ) (hc : ∀ i, a - r i ≤ c i ∧ c i ≤ b + r i)
+    (hu : ∀ i, 0 ≤ r i) (hs : ∀ z, ∑ i, d i z = 0)
     (hf : ∀ z, f z = ∑ i, c i * d i z)
     (hd : ∀ i, size ν (d i) ≤ w i * T) :
-    size ν f ≤ ((b - a) * E + 2 * U * (w 1 + w 2)) * T / 2 := by
+    size ν f ≤ ((b - a) * E + 2 * ∑ i, r i * w i) * T / 2 := by
   let m := (a + b) / 2
-  let r : Fin 6 → ℝ := ![0,U,U,0,0,0]
   have h₀ : f = ∑ i, (c i - m) • d i := by
     ext1 z
     rw [hf,ContinuousMap.sum_apply]
@@ -39,7 +38,7 @@ theorem weighted_center (d : Fin 6 → C(Y, ℝ)) (f : C(Y, ℝ)) (w c : Fin 6 �
       apply Finset.sum_le_sum
       intro i _
       rw [map_smul,norm_smul,Real.norm_eq_abs]
-      have hr : 0 ≤ r i := by fin_cases i <;> norm_num [r] <;> assumption
+      have hr : 0 ≤ r i := hu i
       have h : |c i - m| ≤ (b - a) / 2 + r i := by
         have hi : c i ≤ b + r i := (hc i).2
         unfold m
@@ -47,12 +46,13 @@ theorem weighted_center (d : Fin 6 → C(Y, ℝ)) (f : C(Y, ℝ)) (w c : Fin 6 �
         constructor <;> linarith only [hr,hi,(hc i).1]
       exact mul_le_mul h (hd i) (norm_nonneg _) ((abs_nonneg _).trans h)
     _ = _ := by
-      rw [← he]
-      simp [Fin.sum_univ_succ,r]
+      simp only [add_mul,Finset.sum_add_distrib,← Finset.mul_sum,mul_assoc]
+      simp only [← mul_assoc,← Finset.sum_mul,he]
       ring
 
 def Width {q : Chain} {O : ℝ} (l : Potential q O) (x : Fin 8 → ℝ) (E B : ℝ) :=
-  (1 + l.a + l.extra) * E ≤ B ∨ E + 2 * (l.a + l.extra) * (x 0 + x 7) ≤ B
+  (1 + l.a + l.extra) * E ≤ B ∨ E + 2 * (l.a + l.extra) * (x 0 + x 7) ≤ B ∨
+    ((O + l.rate) / q.K ≤ 1 ∧ E + 2 * l.a * (E - (x 0 + x 7)) ≤ B)
 
 theorem width_norms {q : Chain} {O : ℝ} (l : Potential q O) (ho : 0 ≤ O)
     (hK : O ≤ q.K) (x : Fin 8 → ℝ) (y : C(Y, Fin 8 → ℝ)) (E R T B : ℝ)
@@ -83,25 +83,53 @@ theorem width_norms {q : Chain} {O : ℝ} (l : Potential q O) (ho : 0 ≤ O)
       by unfold H U; linarith only [h]⟩
   have hu : 0 ≤ U := add_nonneg ha h₃
   have hu' : l.a ≤ U := le_add_of_nonneg_right h₃
+  let r : Fin 6 → ℝ := if (E + 2 * U * (x 0 + x 7) ≤ B)
+    then ![0, U, U, 0, 0, 0] else ![l.a, 0, 0, l.a, l.a, l.a]
+  let m := if (E + 2 * U * (x 0 + x 7) ≤ B) then (0 : ℝ) else l.a
+  have hr (i) : 0 ≤ r i := by
+    unfold r
+    split <;> fin_cases i <;> norm_num <;> assumption
+  have hwidth : E + 2 * (∑ i, r i * x (index i)) ≤ B := by
+    unfold r
+    split
+    · rename_i h
+      simp [Fin.sum_univ_succ,index]
+      linarith only [h]
+    rename_i h
+    have hb := (hB.resolve_left h).2
+    simp [Fin.sum_univ_succ,index]
+    linarith only [hb,congrArg (fun z => l.a * z) he]
+  have hh₀ : l.a ≤ H := le_add_of_nonneg_right (div_nonneg (add_nonneg ho l.nonneg) q.hK.le)
+  have hh : H ≤ 1 + m + r 2 := by
+    unfold r m
+    split
+    · norm_num
+      linarith only [hH.2]
+    rename_i h
+    norm_num
+    unfold H
+    linarith only [(hB.resolve_left h).1]
   have bound := fun f c b h j => weighted_center ν (deviations x y) f (x ∘ index) c
-    (-1) b U E T hw h hu hs j hd
+    (m-1) b E T hw r h hr hs j hd
   refine ⟨?_,?_,hg⟩
-  · apply (bound L ![0,l.a,H-1,l.t,l.p,l.c] 0 ?_ ?_).trans
-    · change ( _ + 2 * U * (x 0 + x 7)) * T / 2 ≤ _
-      unfold U
-      linarith only [mul_le_mul_of_nonneg_right hB ht]
+  · apply (bound L ![0,l.a,H-1,l.t,l.p,l.c] m ?_ ?_).trans
+    · simp only [Function.comp_apply]
+      linarith only [mul_le_mul_of_nonneg_right hwidth ht]
     · intro i
-      fin_cases i <;> constructor <;> norm_num <;> linarith
+      unfold r m at hh ⊢
+      split at hh <;> simp_all only [ite_eq_left] <;>
+        fin_cases i <;> constructor <;> norm_num at hh ⊢ <;> linarith
     · intro z
       rw [hL]
       simp [deviations,index,Fin.sum_univ_succ,Potential.L,H]
       ring
-  · apply (bound M ![0,l.a,H,l.t,l.p,l.c+1] 1 ?_ ?_).trans
-    · change ( _ + 2 * U * (x 0 + x 7)) * T / 2 ≤ _
-      unfold U
-      linarith only [mul_le_mul_of_nonneg_right hB ht]
+  · apply (bound M ![0,l.a,H,l.t,l.p,l.c+1] (m+1) ?_ ?_).trans
+    · simp only [Function.comp_apply]
+      linarith only [mul_le_mul_of_nonneg_right hwidth ht]
     · intro i
-      fin_cases i <;> constructor <;> norm_num <;> linarith
+      unfold r m at hh ⊢
+      split at hh <;> simp_all only [ite_eq_left] <;>
+        fin_cases i <;> constructor <;> norm_num at hh ⊢ <;> linarith
     · intro z
       rw [hM]
       simp [deviations,index,Fin.sum_univ_succ,Potential.M,Potential.L,H]

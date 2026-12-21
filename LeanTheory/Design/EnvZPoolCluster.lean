@@ -28,7 +28,8 @@ theorem pool_core_width (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ
     (hbar : m = 0 → ∀ u ∈ S, l.W u < R + E)
     (lift : ∀ u ∈ S, ∃ g : C(ℝ, Fin 8 → ℝ), g 0 = u ∧ (∀ t, g t ∈ S) ∧
       ∀ t i, HasDerivAt (fun s => g s i) (Phase.velocity k m E R (g t) i) t)
-    (B : ℝ) (ux : l.L x ≤ B - E) (us : ∀ u ∈ S, l.L u ≤ B - E) :
+    (B : ℝ) (s : ℝ) (ux : s ≤ l.L x ∧ l.L x ≤ s + B)
+    (us : ∀ u ∈ S, s ≤ l.L u ∧ l.L u ≤ s + B) :
     ∀ z, z ∈ S → (0 < m ∨ 0 < z 0) ∧
       |z 6 - x 6| ≤ B + ρ * E ∧ |z 4 - x 4| ≤ B + E := by
   intro z hz
@@ -78,10 +79,10 @@ theorem pool_core_width (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ
       exact hh.hasDerivAt_eq_zero der
   have lo := sample_control k m E R ρ x a z hk hm hE hx l tx (ht _ ha) (ht _ hz)
     (hn' _ ha) (hn' _ hz) hρ hρ₀ hρ₁ (hp _ ha) (hstat _ ha (.inl hmin))
-    B ux (us _ ha) (us _ hz)
+    B s ux (us _ ha) (us _ hz)
   have hi := sample_control k m E R ρ x b z hk hm hE hx l tx (ht _ hb) (ht _ hz)
     (hn' _ hb) (hn' _ hz) hρ hρ₀ hρ₁ (hp _ hb) (hstat _ hb (.inr hmax))
-    B ux (us _ hb) (us _ hz)
+    B s ux (us _ hb) (us _ hz)
   have er : x 4 + x 5 + x 6 + x 7 = R := congrFun tx 1
   have ez : z 4 + z 5 + z 6 + z 7 = R := congrFun (ht z hz) 1
   have hl : l.W a ≤ l.W z := hmin hz
@@ -108,11 +109,14 @@ theorem pool_core (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
     ∀ z, z ∈ S → (0 < m ∨ 0 < z 0) ∧
       |z 6 - x 6| ≤ B + ρ * E ∧ |z 4 - x 4| ≤ B + E := by
   intro B
-  apply pool_core_width k m E R ρ x hk hm hE hx tx l hρ hρ₀ hρ₁ S hc ht hn' hbar lift B
-  · unfold B
+  apply pool_core_width k m E R ρ x hk hm hE hx tx l hρ hρ₀ hρ₁ S hc ht hn' hbar lift B (-E)
+  · refine ⟨(l.range (hk 10).le (le_add_of_nonneg_left (hk 9).le) x
+      (fun i => (hx.1 i).le) tx).1,?_⟩
+    unfold B
     linarith only [(l.range (hk 10).le (le_add_of_nonneg_left (hk 9).le) x
       (fun i => (hx.1 i).le) tx).2.1]
   intro u hu
+  refine ⟨(l.range (hk 10).le (le_add_of_nonneg_left (hk 9).le) u (hn' u hu) (ht u hu)).1,?_⟩
   unfold B
   linarith only [(l.range (hk 10).le (le_add_of_nonneg_left (hk 9).le) u
     (hn' u hu) (ht u hu)).2.1]

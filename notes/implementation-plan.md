@@ -19,6 +19,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Exponential relaxation](reasoning/2026-12-19-global-convergence/195_tent_decay.md) gives a uniform time estimate for abundant free pools using the [sensor comparison](reasoning/2026-12-19-global-convergence/194_tents.md).
 [Removal kinetics](reasoning/2026-12-19-global-convergence/196_removal.md) gives a fourth route to global stability with measured pools, independent of delivery kinetics.
 [ADP occupancy](reasoning/2026-12-19-global-convergence/198_occupancy.md) gives global stability even when both ADP exchange rates become small at positive growth.
+[Rapid ADP return](reasoning/2026-12-19-global-convergence/199_return.md) covers high ADP occupancy using a free-regulator floor and four linear inequalities.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

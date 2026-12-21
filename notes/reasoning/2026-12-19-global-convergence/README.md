@@ -723,3 +723,5 @@ without certified integration error bounds.
 [197](197_stock.md) bounds the ADP-side sensor pool and the positive part of the potential on compact cores.
 
 [198](198_occupancy.md) proves global stability with an occupancy correction and allows both ADP exchange rates to become small.
+
+[199](199_return.md) handles rapid return to the ADP branch using a phosphate supply bound.

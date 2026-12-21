@@ -57,11 +57,12 @@ theorem gain_core_width (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ
     (hbar : m = 0 → ∀ u ∈ S, l.W u < R + E)
     (lift : ∀ u ∈ S, ∃ g : C(ℝ, Fin 8 → ℝ), g 0 = u ∧ (∀ t, g t ∈ S) ∧
       ∀ t i, HasDerivAt (fun s => g s i) (Phase.velocity k m E R (g t) i) t)
-    (hB₀ : 0 ≤ B) (ux : l.L x ≤ B - E) (us : ∀ u ∈ S, l.L u ≤ B - E) :
+    (hB₀ : 0 ≤ B) (s : ℝ) (ux : s ≤ l.L x ∧ l.L x ≤ s + B)
+    (us : ∀ u ∈ S, s ≤ l.L u ∧ l.L u ≤ s + B) :
     ∀ w ∈ S, w = x := by
   intro w hw
   have pool := pool_core_width k m E R ρ x hk hm hE hx tx l hρ hρ₀ hρ₁.le S hS
-    (fun u hu => (ht u hu).1) (fun u hu => (ht u hu).2) hbar lift B ux us
+    (fun u hu => (ht u hu).1) (fun u hu => (ht u hu).2) hbar lift B s ux us
   let J := share ρ (x 7 / E)
   have slack : ∀ᶠ r : ℝ in 𝓝[>] 0,
       (1.011+r) * loopGain a b N J B E (B + ρ * E + r) (B + E + r) < 1 := by
@@ -130,14 +131,18 @@ theorem gain_core (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
     (lift : ∀ u ∈ S, ∃ g : C(ℝ, Fin 8 → ℝ), g 0 = u ∧ (∀ t, g t ∈ S) ∧
       ∀ t i, HasDerivAt (fun s => g s i) (Phase.velocity k m E R (g t) i) t) :
     ∀ w ∈ S, w = x := by
-  apply gain_core_width k m E R ρ x hk hm hE hR hx tx l hρ hρ₀ hρ₁ a b N ha hb hn hN
-    B (.inl hB) hs S hS ht hbar lift
+  refine gain_core_width k m E R ρ x hk hm hE hR hx tx l hρ hρ₀ hρ₁ a b N ha hb hn hN
+    B (.inl hB) hs S hS ht hbar lift ?_ (-E) ?_ ?_
   · have he : 0 ≤ l.extra := le_max_left _ _
     have ha₀ := (l.bounds (hk 10).le).1
     exact (mul_nonneg (add_nonneg (add_nonneg zero_le_one ha₀) he) hE.le).trans hB
-  · linarith only [hB,(l.range (hk 10).le (le_add_of_nonneg_left (hk 9).le) x
+  · refine ⟨(l.range (hk 10).le (le_add_of_nonneg_left (hk 9).le) x
+      (fun i => (hx.1 i).le) tx).1,?_⟩
+    linarith only [hB,(l.range (hk 10).le (le_add_of_nonneg_left (hk 9).le) x
       (fun i => (hx.1 i).le) tx).2.1]
   intro u hu
+  refine ⟨(l.range (hk 10).le (le_add_of_nonneg_left (hk 9).le) u
+    (ht u hu).2 (ht u hu).1).1,?_⟩
   linarith only [hB,(l.range (hk 10).le (le_add_of_nonneg_left (hk 9).le) u
     (ht u hu).2 (ht u hu).1).2.1]
 
