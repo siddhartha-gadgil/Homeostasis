@@ -1023,3 +1023,9 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.stimulated_donor
 #print axioms LeanTheory.CRN.Design.Critical.Driven.donor_family
 #print axioms LeanTheory.CRN.Design.Critical.Driven.donor_unbounded
+#print axioms LeanTheory.CRN.Design.Critical.Driven.transfer_roots
+#print axioms LeanTheory.CRN.Design.Critical.Driven.cascade_gain
+#print axioms LeanTheory.CRN.Design.Critical.Driven.cascade_split
+#print axioms LeanTheory.CRN.Design.Critical.Driven.cascade_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.stimulated_cascade
+#print axioms LeanTheory.CRN.Design.Critical.Driven.cascade_example

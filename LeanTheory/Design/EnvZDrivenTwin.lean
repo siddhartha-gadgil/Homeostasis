@@ -29,7 +29,7 @@ def high (n γ δ : ℝ) (x : State) :=
 
 /-- A smaller weight on donor probes the stock of sensor outside ADP. -/
 def low (n b d : ℝ) (x : State) :=
-  0.02 * (x 3 + x 5 - d * x 5) + b * x 2 - n * (x 0 + x 7)
+  0.091 * (x 3 + x 5 - d * x 5) + b * x 2 - n * (x 0 + x 7)
 
 theorem load_eq (hk : ∀ i, 0 < k i) (hm : 0 < m)
     (hy : Growth.PositiveSteady k m E R y) :
@@ -120,7 +120,7 @@ theorem twin_peak (hm : 0 < m) (hE : 0 < E) (hy : Growth.PositiveSteady k m E R 
   obtain ⟨w,hw,hl,hs⟩ := peak_linear hS hz (low n b d) (by unfold low; fun_prop) (by
     intro p r h
     have h' := hasDerivAt_pi.mp h
-    exact (((((h' 3).add (h' 5)).sub ((h' 5).const_mul d)).const_mul 0.02).add
+    exact (((((h' 3).add (h' 5)).sub ((h' 5).const_mul d)).const_mul 0.091).add
       ((h' 2).const_mul b)).sub (((h' 0).add (h' 7)).const_mul n))
   obtain ⟨v,hv,hv',hs'⟩ := peak_linear hS hw (high n γ δ) (by unfold high; fun_prop) (by
     intro p r h

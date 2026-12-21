@@ -22,9 +22,9 @@ variable {k : Fin 11 → ℝ} {m E R : ℝ} {y : State}
 theorem attenuated_floor (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     (hy : Growth.PositiveSteady k m E R y)
     (hr : 35 * E ≤ R) (hp : y 6 + y 7 ≤ 0.30 * R)
-    (hh : 120 * (y 3 + y 5) ≤ y 1 + y 2)
+    (hh : 20 * (y 3 + y 5) ≤ y 1 + y 2)
     (hx : 8 * R * (y 7 + 2 * (y 3 + y 5)) ≤ y 0 * (y 6 + y 7))
-    (hmin : ∀ {S : Set State}, Core k m E R S → ∀ x ∈ S, 0.5 * y 4 ≤ x 4) :
+    (hmin : ∀ {S : Set State}, Core k m E R S → ∀ x ∈ S, 0.42 * y 4 ≤ x 4) :
     Global k m E R := by
   have hR : 0 < R := by linarith only [hr,hE]
   have he : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E :=
@@ -50,9 +50,9 @@ theorem attenuated_floor (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     apply le_of_mul_le_mul_left _ hR
     linarith only [hx,mul_le_mul_of_nonneg_left hp (hy.1 0).le,
       mul_pos hR (add_pos (hy.1 3) (hy.1 5)),mul_pos hR (hy.1 0)]
-  refine relative_global hk hm hE hR hy ?_ hh hha ?_ hmin hb hb' hβ ?_ ?_
-  · linarith only [hr,hp,ht,hh,he,hE,hy.1 0,hy.1 3,hy.1 5,hy.1 7]
-  · linarith only [hr,hp,ht,hh,he,hE,hy.1 0,hy.1 3,hy.1 5,hy.1 7]
+  have hu : 1000 * (y 3 + y 5) ≤ y 4 ∧ R ≤ 1.43 * y 4 := by
+    constructor <;> linarith only [hyh,hp,ht,hy.1 3,hy.1 7,hR]
+  refine relative_global hk hm hE hR hy hu.2 hh hha hu.1 hmin hb hb' hβ ?_ ?_
   · have hi : y 6 + y 7 ≤ 2 * y 6 := by
       linarith only [hyh,hy.1 3,hy.1 5,hy.1 7]
     linarith only [h₇,mul_le_mul_of_nonneg_left hx (hk 8).le,
@@ -75,7 +75,9 @@ theorem relative_of_floor (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     (hx : 8 * R * (y 7 + 2 * (y 3 + y 5)) ≤ y 0 * (y 6 + y 7))
     (hmin : ∀ {S : Set State}, Core k m E R S → ∀ x ∈ S, 0.5 * y 4 ≤ x 4) :
     Global k m E R := by
-  exact attenuated_floor hk hm hE hy hr hp (by linarith only [hh,hy.1 7]) hx hmin
+  apply attenuated_floor hk hm hE hy hr hp (by linarith only [hh,hy.1 7,hy.1 3,hy.1 5]) hx
+  intro S hS x hz
+  linarith only [hmin hS x hz,hy.1 4]
 
 /-- Any available upper bound for ADP stock suffices. -/
 theorem relative_pools (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)

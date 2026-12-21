@@ -788,3 +788,4 @@ without certified integration error bounds.
 [243](243_release.md) controls ADP stock by signed nucleotide extrema and permits arbitrarily strong ATP competition.
 [244](244_twin.md) proves global convergence from four equilibrium comparisons with no kinetic or flux tests.
 [245](245_donor.md) removes the removal complex from the comparison with free plus ATP-bound sensor.
+[246](246_cascade.md) factors the transfer dynamics into two filters and permits six times the relative donor occupancy.

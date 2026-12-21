@@ -22,15 +22,15 @@ variable {k : Fin 11 → ℝ} {m E R : ℝ} {y : State}
 transfer fast enough to charge all non-ADP sensor at a common rate. -/
 theorem low_speed (hk : ∀ i, 0 < k i) (hm : 0 < m)
     (hy : Growth.PositiveSteady k m E R y)
-    (hu : 120 * (y 3 + y 5) ≤ y 1 + y 2)
+    (hu : 20 * (y 3 + y 5) ≤ y 1 + y 2)
     {n b d : ℝ} (hn : 0 < n)
-    (hb : b * k 2 - n * k 1 = -0.98 * cycleRate k m)
-    (ht : b * (k 3 + k 4 + m) = 0.02 * k 4 + 0.98 * cycleRate k m)
+    (hb : b * k 2 - n * k 1 = -0.909 * cycleRate k m)
+    (ht : b * (k 3 + k 4 + m) = 0.091 * k 4 + 0.909 * cycleRate k m)
     (hd : 0 < d) (he : d * (k 5 * y 4 + k 6 + k 7 + m) = k 7)
     {x : State} (hx : ∀ i, 0 ≤ x i)
     (hx' : x 0 + x 1 + x 2 + x 3 + x 5 + x 7 = E)
     (hs : low n b d (velocity k m E R x) = 0) (hr : 0.5 * y 4 ≤ x 4) :
-    0.98 * cycleRate k m * (E - (x 0 + x 7)) ≤ n * (k 0 + m) * (x 0 + x 7) := by
+    0.909 * cycleRate k m * (E - (x 0 + x 7)) ≤ n * (k 0 + m) * (x 0 + x 7) := by
   let g := d * (k 5 * y 4)
   have h₃ := hy.2 3
   have h₅ := hy.2 5
@@ -39,11 +39,11 @@ theorem low_speed (hk : ∀ i, 0 < k i) (hm : 0 < m)
     unfold g
     linarith only [h₃,h₅,congrArg (fun t => d * t) h₅,congrArg (fun t => t * y 5) he]
   have hf := cycle_positive hk hm
-  have hg : 120 * cycleRate k m ≤ m + g := by
+  have hg : 20 * cycleRate k m ≤ m + g := by
     apply le_of_mul_le_mul_right _ (add_pos (hy.1 3) (hy.1 5))
     linarith only [hi,cycle_balance hk hm hy,mul_le_mul_of_nonneg_left hu hf.le]
   norm_num [low,velocity,envz_field] at hs
-  have hw : 0.98 * cycleRate k m * (x 1 + x 2) + 0.01 * (m + g) * (x 3 + x 5) ≤
+  have hw : 0.909 * cycleRate k m * (x 1 + x 2) + 0.0455 * (m + g) * (x 3 + x 5) ≤
       n * (k 0 + m) * (x 0 + x 7) := by
     have hgp := mul_pos hd (mul_pos (hk 5) (hy.1 4))
     unfold g
@@ -59,10 +59,10 @@ theorem low_speed (hk : ∀ i, 0 < k i) (hm : 0 < m)
 including when one side of the partition is very small. -/
 theorem partition_bound (hk : ∀ i, 0 < k i) (hm : 0 < m)
     (hy : Growth.PositiveSteady k m E R y)
-    (hh : 120 * (y 3 + y 5) ≤ y 1 + y 2) (hl₀ : y 7 ≤ 0.04 * y 0)
+    (hh : 20 * (y 3 + y 5) ≤ y 1 + y 2) (hl₀ : y 7 ≤ 0.04 * y 0)
     {X : ℝ}
-    (hs : 0.98 * cycleRate k m * (E - X) ≤ loadRatio k m * (k 0 + m) * X) :
-    0.98 * y 0 ≤ X ∧ E - X ≤ 1.08 * (y 1 + y 2) := by
+    (hs : 0.909 * cycleRate k m * (E - X) ≤ loadRatio k m * (k 0 + m) * X) :
+    0.909 * y 0 ≤ X ∧ E - X ≤ 1.145 * (y 1 + y 2) := by
   have he : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E :=
     congrFun (equilibrium_totals hm y hy.2) 0
   obtain ⟨hn,_,ht,_⟩ := load_eq hk hm hy
@@ -85,16 +85,16 @@ pool translates into a small change of ADP occupancy on the whole core. -/
 theorem twin_stock (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
     (hr : 35 * E ≤ R) (hp : y 6 + y 7 ≤ 0.30 * R)
-    (hh : 120 * (y 3 + y 5) ≤ y 1 + y 2) (hl₀ : y 7 ≤ 0.04 * y 0)
+    (hh : 20 * (y 3 + y 5) ≤ y 1 + y 2) (hl₀ : y 7 ≤ 0.04 * y 0)
     (ha : ∀ v ∈ S, v 0 ≤ 1.2 * y 0)
     (hl : loadRatio k m * y 0 ≥ 7 * E) (ho : loadRatio k m * m ≤ k 10)
     {x : State} (hx : x ∈ S) :
-    0.83 * y 0 ≤ x 0 + x 7 ∧ E - (x 0 + x 7) ≤ 1.24 * (y 1 + y 2) := by
+    0.766 * y 0 ≤ x 0 + x 7 ∧ E - (x 0 + x 7) ≤ 1.31 * (y 1 + y 2) := by
   let n := loadRatio k m
   let γ := k 4 / (k 3 + k 4 + m)
   let δ := (k 10 - n * m) / (k 9 + k 10 + m)
   let d := k 7 / (k 5 * y 4 + k 6 + k 7 + m)
-  let b := γ - 0.98 * (k 4 / (k 2 + k 3 + k 4 + m))
+  let b := γ - 0.909 * (k 4 / (k 2 + k 3 + k 4 + m))
   have hD := add_pos (add_pos (hk 3) (hk 4)) hm
   have hC := add_pos (add_pos (add_pos (hk 2) (hk 3)) (hk 4)) hm
   have hK := add_pos (add_pos (hk 9) (hk 10)) hm
@@ -119,10 +119,10 @@ theorem twin_stock (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
   have hf : k 4 / (k 2 + k 3 + k 4 + m) * k 2 = cycleRate k m := by
     unfold cycleRate
     rw [div_mul_eq_mul_div,mul_comm (k 4)]
-  have h₂ : b * k 2 - n * k 1 = -0.98 * cycleRate k m := by
+  have h₂ : b * k 2 - n * k 1 = -0.909 * cycleRate k m := by
     unfold b
     linarith only [hf,h₁]
-  have h₃ : b * (k 3 + k 4 + m) = 0.02 * k 4 + 0.98 * cycleRate k m := by
+  have h₃ : b * (k 3 + k 4 + m) = 0.091 * k 4 + 0.909 * cycleRate k m := by
     unfold b
     linarith only [hf,hg,div_mul_cancel₀ (k 4) hC.ne']
   obtain ⟨w,hw,hmax,hs,hmin⟩ := twin_peak hm hE hy hS hr hp ha h₁ hg hδe

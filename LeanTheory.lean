@@ -266,6 +266,8 @@ public import LeanTheory.Design.EnvZDrivenTwinFloor
 public import LeanTheory.Design.EnvZDrivenTwinFamily
 public import LeanTheory.Design.EnvZDrivenAttenuation
 public import LeanTheory.Design.EnvZDrivenDonorFamily
+public import LeanTheory.Design.EnvZDrivenCascade
+public import LeanTheory.Design.EnvZDrivenCascadeExample
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay
