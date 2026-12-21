@@ -18,7 +18,7 @@ open scoped Topology
 
 /-- Free-pool control and exclusion of the closed boundary on a compact
 set swept out by complete orbits. -/
-theorem pool_core (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
+theorem pool_core_width (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (l : Potential (freeze k x hk hx.1) (k 10))
@@ -27,11 +27,11 @@ theorem pool_core (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
     (ht : ∀ u ∈ S, envzCons u = ![E, R]) (hn' : ∀ u ∈ S, ∀ i, 0 ≤ u i)
     (hbar : m = 0 → ∀ u ∈ S, l.W u < R + E)
     (lift : ∀ u ∈ S, ∃ g : C(ℝ, Fin 8 → ℝ), g 0 = u ∧ (∀ t, g t ∈ S) ∧
-      ∀ t i, HasDerivAt (fun s => g s i) (Phase.velocity k m E R (g t) i) t) :
-    let B := (1 + l.a + l.extra) * E
+      ∀ t i, HasDerivAt (fun s => g s i) (Phase.velocity k m E R (g t) i) t)
+    (B : ℝ) (ux : l.L x ≤ B - E) (us : ∀ u ∈ S, l.L u ≤ B - E) :
     ∀ z, z ∈ S → (0 < m ∨ 0 < z 0) ∧
       |z 6 - x 6| ≤ B + ρ * E ∧ |z 4 - x 4| ≤ B + E := by
-  intro B z hz
+  intro z hz
   have hne : S.Nonempty := ⟨z,hz⟩
   have hp (u) (hu : u ∈ S) : 0 < m ∨ 0 < u 0 := by
     rcases hm.eq_or_lt with hm' | hm'
@@ -78,8 +78,10 @@ theorem pool_core (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
       exact hh.hasDerivAt_eq_zero der
   have lo := sample_control k m E R ρ x a z hk hm hE hx l tx (ht _ ha) (ht _ hz)
     (hn' _ ha) (hn' _ hz) hρ hρ₀ hρ₁ (hp _ ha) (hstat _ ha (.inl hmin))
+    B ux (us _ ha) (us _ hz)
   have hi := sample_control k m E R ρ x b z hk hm hE hx l tx (ht _ hb) (ht _ hz)
     (hn' _ hb) (hn' _ hz) hρ hρ₀ hρ₁ (hp _ hb) (hstat _ hb (.inr hmax))
+    B ux (us _ hb) (us _ hz)
   have er : x 4 + x 5 + x 6 + x 7 = R := congrFun tx 1
   have ez : z 4 + z 5 + z 6 + z 7 = R := congrFun (ht z hz) 1
   have hl : l.W a ≤ l.W z := hmin hz
@@ -89,9 +91,31 @@ theorem pool_core (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
   have h₃ := abs_le.mp hi.1
   have h₄ := abs_le.mp hi.2
   unfold Potential.W boundPool at *
-  unfold B
   constructor <;> rw [abs_le] <;> constructor <;>
     linarith only [er,ez,hl,hh,h₁.1,h₂.1,h₃.2,h₄.2]
+
+theorem pool_core (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
+    (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
+    (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
+    (l : Potential (freeze k x hk hx.1) (k 10))
+    (hρ : x 6 + E ≤ ρ * R) (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ ≤ 1)
+    (S : Set (Fin 8 → ℝ)) (hc : IsCompact S)
+    (ht : ∀ u ∈ S, envzCons u = ![E, R]) (hn' : ∀ u ∈ S, ∀ i, 0 ≤ u i)
+    (hbar : m = 0 → ∀ u ∈ S, l.W u < R + E)
+    (lift : ∀ u ∈ S, ∃ g : C(ℝ, Fin 8 → ℝ), g 0 = u ∧ (∀ t, g t ∈ S) ∧
+      ∀ t i, HasDerivAt (fun s => g s i) (Phase.velocity k m E R (g t) i) t) :
+    let B := (1 + l.a + l.extra) * E
+    ∀ z, z ∈ S → (0 < m ∨ 0 < z 0) ∧
+      |z 6 - x 6| ≤ B + ρ * E ∧ |z 4 - x 4| ≤ B + E := by
+  intro B
+  apply pool_core_width k m E R ρ x hk hm hE hx tx l hρ hρ₀ hρ₁ S hc ht hn' hbar lift B
+  · unfold B
+    linarith only [(l.range (hk 10).le (le_add_of_nonneg_left (hk 9).le) x
+      (fun i => (hx.1 i).le) tx).2.1]
+  intro u hu
+  unfold B
+  linarith only [(l.range (hk 10).le (le_add_of_nonneg_left (hk 9).le) u
+    (hn' u hu) (ht u hu)).2.1]
 
 /-- Bounds for both free regulator pools on the cluster set of any
 bounded trajectory with prescribed limiting totals. In the closed system the trajectory

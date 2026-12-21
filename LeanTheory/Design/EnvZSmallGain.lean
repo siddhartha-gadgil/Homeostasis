@@ -5,7 +5,7 @@ Authors: LeanTheory contributors
 -/
 module
 
-public import LeanTheory.Design.EnvZCentered
+public import LeanTheory.Design.EnvZWeightedNorm
 
 /-! # Finite sensor energy under a scalar small-gain condition -/
 
@@ -42,7 +42,7 @@ theorem endpoint_gain {Y : Type*} [TopologicalSpace Y] [CompactSpace Y]
     (a b N : ℝ) (ha : 1 / x 6 ≤ a) (hb : 1 / x 4 ≤ b)
     (hn : 0 ≤ N) (hN : a ^ 2 + b ^ 2 ≤ N ^ 2)
     (c B U V : ℝ) (hc : 1.011 < c) (hu : 0 ≤ U) (hv : 0 ≤ V)
-    (hB : (1 + l.a + l.extra) * E ≤ B)
+    (hB : Width l x E B)
     (hy : ∀ z, |y z 6 - x 6| ≤ U ∧ |y z 4 - x 4| ≤ V)
     (hs : c * loopGain a b N (share ρ (x 7 / E)) B E U V < 1) :
     ∃ Q : C(Y × Y, ℝ), (∀ z, y z = x → Q (z,z) = 0) ∧ ∀ (γ : C(ℝ, Y)) (s t : ℝ), s ≤ t →
@@ -88,15 +88,13 @@ theorem endpoint_gain {Y : Type*} [TopologicalSpace Y] [CompactSpace Y]
     linarith only [hle]
   have ht : 0 ≤ T := nonneg_of_mul_nonneg_right ((show 0 ≤ size ν (deviations x y 0)
     from norm_nonneg _).trans (hT 0)) (hx.1 _)
-  obtain ⟨hl,hm',hg⟩ := potential_norms ν l (hk 10).le (le_add_of_nonneg_left (hk 9).le)
-    x y E R T tx ty L M (fun _ => rfl) (fun _ => rfl) hT
+  obtain ⟨hl,hm',hg⟩ := width_norms ν l (hk 10).le (le_add_of_nonneg_left (hk 9).le)
+    x y E R T B tx ty L M (fun _ => rfl) (fun _ => rfl) hT hB ht
   obtain ⟨hA,hP⟩ := product_norms ν x y T U V hx.1 hu hv hy A P
     (fun _ => rfl) (fun _ => rfl) hT
   have hloop : S ≤ J * T + D (γ s, γ t) := (H γ s t hst hd).trans (add_le_add
     (loop_bound a b N _ B E U V _ _ _ _ _ T h₀ h₁ hn h₂
-      (hl.trans (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hB ht) (by norm_num)))
-      (hm'.trans (div_le_div_of_nonneg_right
-        (mul_le_mul_of_nonneg_right (add_le_add hB le_rfl) ht) (by norm_num))) hg hP hA) le_rfl)
+      hl hm' hg hP hA) le_rfl)
   have hfin : T ≤ (c * D (γ s, γ t) + C) / (1 - c * J) := by
     rw [le_div_iff₀ (sub_pos.mpr hs)]
     linarith only [mul_le_mul_of_nonneg_left hloop (show 0 ≤ c by linarith),
@@ -118,7 +116,7 @@ theorem small_gain {Y : Type*} [TopologicalSpace Y] [CompactSpace Y]
     (a b N : ℝ) (ha : 1 / x 6 ≤ a) (hb : 1 / x 4 ≤ b)
     (hn : 0 ≤ N) (hN : a ^ 2 + b ^ 2 ≤ N ^ 2)
     (c B U V : ℝ) (hc : 1.011 < c) (hu : 0 ≤ U) (hv : 0 ≤ V)
-    (hB : (1 + l.a + l.extra) * E ≤ B)
+    (hB : Width l x E B)
     (hy : ∀ z, |y z 6 - x 6| ≤ U ∧ |y z 4 - x 4| ≤ V)
     (hs : c * loopGain a b N (share ρ (x 7 / E)) B E U V < 1) :
     ∃ C : ℝ, ∀ (γ : C(ℝ, Y)) (s t : ℝ), s ≤ t →

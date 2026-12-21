@@ -44,19 +44,20 @@ theorem reconstruct (k : Fin 11 → ℝ) (m E R : ℝ) (x : Fin 8 → ℝ)
 
 /-- A strict loop gain at the limiting pool bounds implies convergence.
 Only the equilibrium, parameters and conserved totals enter the test. -/
-theorem gain_convergence (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
+theorem gain_tail (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E) (hR : 0 < R)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (l : Potential (freeze k x hk hx.1) (k 10))
     (hρ : x 6 + E ≤ ρ * R) (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ < 1)
     (a b N : ℝ) (ha : 1 / x 6 ≤ a) (hb : 1 / x 4 ≤ b)
     (hn : 0 ≤ N) (hN : a ^ 2 + b ^ 2 ≤ N ^ 2)
-    (B : ℝ) (hB : (1 + l.a + l.extra) * E ≤ B)
+    (B : ℝ) (hB : Width l x E B)
     (hs : 1.011 * loopGain a b N (share ρ (x 7 / E)) B E (B + ρ * E) (B + E) < 1)
     (y : ℝ → Fin 8 → ℝ) (hy : ∀ t, 0 < t → envzCons (y t) = ![E, R])
     (hnn : ∀ t, 0 < t → ∀ i, 0 ≤ y t i)
     (hdy : ∀ t, 0 < t → ∀ i, HasDerivAt (fun s => y s i) (velocity k m E R (y t) i) t)
-    (hstart : m = 0 → ∃ t, 0 < t ∧ (y t 6 < R ∨ y t 3 < E)) :
+    (hB₀ : 0 ≤ B) (hpool : ∀ z, MapClusterPt z atTop y →
+      |z 6 - x 6| ≤ B + ρ * E ∧ |z 4 - x 4| ≤ B + E) :
     Tendsto y atTop (𝓝 x) := by
   let J := share ρ (x 7 / E)
   have slack : ∀ᶠ r : ℝ in 𝓝[>] 0,
@@ -72,10 +73,6 @@ theorem gain_convergence (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → �
   have hr' : 0 < r := hr
   let U := B + ρ * E + r
   let V := B + E + r
-  have hB₀ : 0 ≤ B := by
-    have he : 0 ≤ l.extra := le_max_left _ _
-    have ha₀ := (l.bounds (hk 10).le).1
-    exact (mul_nonneg (add_nonneg (add_nonneg zero_le_one ha₀) he) hE.le).trans hB
   let K : Set (Fin 8 → ℝ) := Icc 0 (fun _ => E + R)
   have hK : IsCompact K := isCompact_Icc
   have hmem : ∀ᶠ t in atTop, y t ∈ K :=
@@ -102,10 +99,9 @@ theorem gain_convergence (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → �
           fun e => ht.1 ⟨⟨ht.2.1,hy t ht.2.2⟩,e⟩
         simp only [mem_ofPred_eq]
         grind)
-    have hh := pool_cluster k m E R ρ x hk hm hE hx tx l hρ hρ₀ hρ₁.le y hy hnn hdy hstart z hcl
-    change (1 + l.a + l.extra) * E ≤ B at hB
+    have hh := hpool z hcl
     unfold U V at hz
-    rcases hz with h | h <;> linarith only [h,hh.1,hh.2,hB,hr']
+    rcases hz with h | h <;> linarith only [h,hh.1,hh.2,hr']
   obtain ⟨t₀,ht₀⟩ := eventually_atTop.mp (he.and (eventually_ge_atTop 1))
   have htime := (ht₀ t₀ le_rfl).2
   let _ : CompactSpace S := isCompact_iff_compactSpace.mp hS
@@ -152,5 +148,28 @@ theorem gain_convergence (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → �
   intro s hs'
   rw [uIcc_of_le hb'] at hs'
   exact congrArg (fun z => G z ^ 2) (eq s hs'.1).symm
+
+theorem gain_convergence (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
+    (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E) (hR : 0 < R)
+    (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
+    (l : Potential (freeze k x hk hx.1) (k 10))
+    (hρ : x 6 + E ≤ ρ * R) (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ < 1)
+    (a b N : ℝ) (ha : 1 / x 6 ≤ a) (hb : 1 / x 4 ≤ b)
+    (hn : 0 ≤ N) (hN : a ^ 2 + b ^ 2 ≤ N ^ 2)
+    (B : ℝ) (hB : (1 + l.a + l.extra) * E ≤ B)
+    (hs : 1.011 * loopGain a b N (share ρ (x 7 / E)) B E (B + ρ * E) (B + E) < 1)
+    (y : ℝ → Fin 8 → ℝ) (hy : ∀ t, 0 < t → envzCons (y t) = ![E, R])
+    (hnn : ∀ t, 0 < t → ∀ i, 0 ≤ y t i)
+    (hdy : ∀ t, 0 < t → ∀ i, HasDerivAt (fun s => y s i) (velocity k m E R (y t) i) t)
+    (hstart : m = 0 → ∃ t, 0 < t ∧ (y t 6 < R ∨ y t 3 < E)) :
+    Tendsto y atTop (𝓝 x) := by
+  apply gain_tail k m E R ρ x hk hm hE hR hx tx l hρ hρ₀ hρ₁ a b N ha hb hn hN
+    B (.inl hB) hs y hy hnn hdy
+  · have he : 0 ≤ l.extra := le_max_left _ _
+    have ha₀ := (l.bounds (hk 10).le).1
+    exact (mul_nonneg (add_nonneg (add_nonneg zero_le_one ha₀) he) hE.le).trans hB
+  intro z hcl
+  have hh := pool_cluster k m E R ρ x hk hm hE hx tx l hρ hρ₀ hρ₁.le y hy hnn hdy hstart z hcl
+  exact ⟨hh.1.trans (add_le_add hB le_rfl),hh.2.trans (add_le_add hB le_rfl)⟩
 
 end LeanTheory.CRN.Design.Sensor

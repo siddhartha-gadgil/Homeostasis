@@ -111,16 +111,12 @@ theorem Potential.bounds {k : Chain} {O : ℝ} (l : Potential k O) (ho : 0 ≤ O
 
 
 /-- The positive equilibrium supplies the sign condition when free
-OmpR-P is at least the competition ratio times the sensor total. -/
-theorem equilibrium_potential (k : Fin 11 → ℝ) (m E R : ℝ) (x : Fin 8 → ℝ)
+OmpR-P is at least the competition ratio times the ADP-side pool. -/
+theorem occupied_potential (k : Fin 11 → ℝ) (m E R : ℝ) (x : Fin 8 → ℝ)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hx : Growth.PositiveSteady k m E R x)
-    (ht : envzCons x = ![E, R])
-    (hy : competition (freeze k x hk hx.1) * E ≤ x 6) :
+    (hy : competition (freeze k x hk hx.1) * (x 0 + x 7) ≤ x 6) :
     Nonempty (Potential (freeze k x hk hx.1) (k 10)) := by
   let q := freeze k x hk hx.1
-  have he : x 0 + x 1 + x 2 + x 3 + x 5 + x 7 = E := congrFun ht 0
-  have hα : 0 < competition q := div_pos (mul_pos q.hC q.hF)
-    (mul_pos q.hB (add_pos q.hD q.hF))
   have eq := hx.2
   unfold Growth.Steady at eq
   rw [envz_field] at eq
@@ -141,12 +137,9 @@ theorem equilibrium_potential (k : Fin 11 → ℝ) (m E R : ℝ) (x : Fin 8 → 
   have hcat : k 10 * x 7 + m * (x 7 + x 6) ≤ k 4 * x 2 := by
     linarith only [h₃,h₅,h₆,h₇,mul_nonneg hm (hx.1 3).le,mul_nonneg hm (hx.1 5).le]
   have hrel : k 1 * x 1 = k 0 * x 0 + m * (x 0 + x 7) := by linarith only [h₀,h₇]
-  have hsmall : competition q * (x 0 + x 7) ≤ x 6 :=
-    (mul_le_mul_of_nonneg_left (show x 0 + x 7 ≤ E by
-      linarith [hx.1 1,hx.1 2,hx.1 3,hx.1 5]) hα.le).trans hy
   have hrem : (k 10 + m) * x 7 ≤ k 0 * competition q * x 0 := by
     rw [hrel] at hflux
-    linarith only [hcat,hflux,mul_le_mul_of_nonneg_left hsmall hm]
+    linarith only [hcat,hflux,mul_le_mul_of_nonneg_left hy hm]
   apply potential_exists
   apply le_of_mul_le_mul_right _ (hx.1 0)
   change k 8 * x 6 * (k 10 / (k 9 + k 10)) * x 0 ≤ k 0 * competition q * x 0
@@ -155,6 +148,21 @@ theorem equilibrium_potential (k : Fin 11 → ℝ) (m E R : ℝ) (x : Fin 8 → 
   linarith only [congrArg (fun z => k 10 * z) h₇,
     mul_nonneg (hk 9).le (mul_nonneg hm (hx.1 7).le)]
 
+
+/-- The positive equilibrium supplies the sign condition when free
+OmpR-P is at least the competition ratio times the sensor total. -/
+theorem equilibrium_potential (k : Fin 11 → ℝ) (m E R : ℝ) (x : Fin 8 → ℝ)
+    (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hx : Growth.PositiveSteady k m E R x)
+    (ht : envzCons x = ![E, R])
+    (hy : competition (freeze k x hk hx.1) * E ≤ x 6) :
+    Nonempty (Potential (freeze k x hk hx.1) (k 10)) := by
+  let q := freeze k x hk hx.1
+  have he : x 0 + x 1 + x 2 + x 3 + x 5 + x 7 = E := congrFun ht 0
+  have hα : 0 < competition q := div_pos (mul_pos q.hC q.hF)
+    (mul_pos q.hB (add_pos q.hD q.hF))
+  apply occupied_potential k m E R x hk hm hx
+  exact (mul_le_mul_of_nonneg_left (show x 0 + x 7 ≤ E by
+    linarith [hx.1 1,hx.1 2,hx.1 3,hx.1 5]) hα.le).trans hy
 
 variable {q : Chain} {O : ℝ}
 

@@ -114,11 +114,10 @@ theorem sample_control (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x y z : Fin 8 → 
     (tx : envzCons x = ![E, R]) (ty : envzCons y = ![E, R]) (tz : envzCons z = ![E, R])
     (hy : ∀ i, 0 ≤ y i) (hz : ∀ i, 0 ≤ z i)
     (hρ : x 6 + E ≤ ρ * R) (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ ≤ 1)
-    (hpos : 0 < m ∨ 0 < y 0) (hstat : l.W (Phase.velocity k m E R y) = 0) :
-    let B := (1 + l.a + l.extra) * E
+    (hpos : 0 < m ∨ 0 < y 0) (hstat : l.W (Phase.velocity k m E R y) = 0)
+    (B : ℝ) (ux : l.L x ≤ B - E) (uy : l.L y ≤ B - E) (uz : l.L z ≤ B - E) :
     |l.W y - l.W x + (l.L z - l.L x)| ≤ B + ρ * E ∧
     |l.W y - l.W x + (l.L z - l.L x) + (boundPool z - boundPool x)| ≤ B + E := by
-  intro B
   have hK : k 10 ≤ (freeze k x hk hx.1).K := le_add_of_nonneg_left (hk 9).le
   obtain ⟨xl,xu,xg,xg',_⟩ := l.range (hk 10).le hK x (fun i => (hx.1 i).le) tx
   obtain ⟨yl,yu,yg,yg',yp⟩ := l.range (hk 10).le hK y hy ty
@@ -148,12 +147,10 @@ theorem sample_control (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x y z : Fin 8 → 
   rw [hstat,he] at hb
   apply extremum m q d ρ E B _ (l.L y) (l.L x) (l.L z) (boundPool y) (boundPool x)
     (boundPool z) hm hq' hd hp hρ₀ hshare hE.le
-  · unfold B
-    rw [abs_le]
-    constructor <;> linarith only [yl,yu,zl,zu]
-  · unfold B
-    rw [abs_le]
-    constructor <;> linarith only [xl,xu,zl,zu]
+  · rw [abs_le]
+    constructor <;> linarith only [yl,uy,zl,uz]
+  · rw [abs_le]
+    constructor <;> linarith only [xl,ux,zl,uz]
   · rw [abs_le]; constructor <;> linarith only [yg,yg',xg,xg']
   · rw [abs_le]; constructor <;> linarith only [zg,zg',xg,xg']
   · rw [abs_le]; constructor <;> linarith only [zg,zg',yg,yg']

@@ -43,24 +43,25 @@ theorem no_excursion {Y : Type*} [TopologicalSpace Y] [FirstCountableTopology Y]
 
 /-- Under the gain condition a compact invariant set on the specified
 totals avoiding the closed boundary consists only of the equilibrium. -/
-theorem gain_core (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
+theorem gain_core_width (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E) (hR : 0 < R)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (l : Potential (freeze k x hk hx.1) (k 10))
     (hρ : x 6 + E ≤ ρ * R) (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ < 1)
     (a b N : ℝ) (ha : 1 / x 6 ≤ a) (hb : 1 / x 4 ≤ b)
     (hn : 0 ≤ N) (hN : a ^ 2 + b ^ 2 ≤ N ^ 2)
-    (B : ℝ) (hB : (1 + l.a + l.extra) * E ≤ B)
+    (B : ℝ) (hB : Width l x E B)
     (hs : 1.011 * loopGain a b N (share ρ (x 7 / E)) B E (B + ρ * E) (B + E) < 1)
     (S : Set (Fin 8 → ℝ)) (hS : IsCompact S)
     (ht : ∀ u ∈ S, envzCons u = ![E, R] ∧ ∀ i, 0 ≤ u i)
     (hbar : m = 0 → ∀ u ∈ S, l.W u < R + E)
     (lift : ∀ u ∈ S, ∃ g : C(ℝ, Fin 8 → ℝ), g 0 = u ∧ (∀ t, g t ∈ S) ∧
-      ∀ t i, HasDerivAt (fun s => g s i) (Phase.velocity k m E R (g t) i) t) :
+      ∀ t i, HasDerivAt (fun s => g s i) (Phase.velocity k m E R (g t) i) t)
+    (hB₀ : 0 ≤ B) (ux : l.L x ≤ B - E) (us : ∀ u ∈ S, l.L u ≤ B - E) :
     ∀ w ∈ S, w = x := by
   intro w hw
-  have pool := pool_core k m E R ρ x hk hm hE hx tx l hρ hρ₀ hρ₁.le S hS
-    (fun u hu => (ht u hu).1) (fun u hu => (ht u hu).2) hbar lift
+  have pool := pool_core_width k m E R ρ x hk hm hE hx tx l hρ hρ₀ hρ₁.le S hS
+    (fun u hu => (ht u hu).1) (fun u hu => (ht u hu).2) hbar lift B ux us
   let J := share ρ (x 7 / E)
   have slack : ∀ᶠ r : ℝ in 𝓝[>] 0,
       (1.011+r) * loopGain a b N J B E (B + ρ * E + r) (B + E + r) < 1 := by
@@ -76,20 +77,14 @@ theorem gain_core (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
   have ha' (g : ℝ → Fin 8 → ℝ) (hg : ∀ t, g t ∈ S)
       (hg' : ∀ t i, HasDerivAt (fun s => g s i) (velocity k m E R (g t) i) t) :
       Tendsto g atTop (𝓝 x) :=
-    gain_convergence k m E R ρ x hk hm hE hR hx tx l hρ hρ₀ hρ₁ a b N ha hb hn hN
+    gain_tail k m E R ρ x hk hm hE hR hx tx l hρ hρ₀ hρ₁ a b N ha hb hn hN
       B hB hs g (fun t _ => (ht _ (hg t)).1) (fun t _ => (ht _ (hg t)).2)
-      (fun t _ => hg' t) (by
-        intro e
-        have h₀ := (pool _ (hg 1)).1.resolve_left (by linarith)
-        have he : g 1 0 + g 1 1 + g 1 2 + g 1 3 + g 1 5 + g 1 7 = E :=
-          congrFun (ht _ (hg 1)).1 0
-        have hn := (ht _ (hg 1)).2
-        exact ⟨1,one_pos,Or.inr (by linarith [hn 1,hn 2,hn 5,hn 7])⟩)
+      (fun t _ => hg' t) hB₀ (fun z hz =>
+        (pool z (hS.isClosed.mem_of_mapClusterPt hz (Eventually.of_forall hg))).2)
   have hbnd (z) (hz : z ∈ S) :
       |z 6 - x 6| ≤ B + ρ * E + r ∧ |z 4 - x 4| ≤ B + E + r := by
     have he := (pool z hz).2
-    change (1 + l.a + l.extra) * E ≤ B at hB
-    constructor <;> linarith only [he.1,he.2,hB,hr']
+    constructor <;> linarith only [he.1,he.2,hr']
   obtain ⟨g,hg,hcl,hdg⟩ := lift w hw
   have cv : Continuous (velocity k m E R) := by
     apply continuous_pi
@@ -107,10 +102,6 @@ theorem gain_core (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
     obtain ⟨ψ,hψ,hψ'⟩ := hp.exists_seq_tendsto
     exact MapClusterPt.of_comp hψ' (show Tendsto (γ ∘ ψ) atTop (𝓝 z) from
       tendsto_subtype_rng.mpr hψ).mapClusterPt
-  have hB₀ : 0 ≤ B := by
-    have he : 0 ≤ l.extra := le_max_left _ _
-    have ha₀ := (l.bounds (hk 10).le).1
-    exact (mul_nonneg (add_nonneg (add_nonneg zero_le_one ha₀) he) hE.le).trans hB
   obtain ⟨Q,hQ,H⟩ := endpoint_gain k m E R ρ x hk hm hE hR hx tx l hρ hρ₀ hρ₁ u
     (fun v => (ht _ v.property).1) a b N ha hb hn hN (1.011+r) B (B + ρ * E + r)
     (B + E + r) (by linarith) (by positivity) (by positivity) hB
@@ -123,6 +114,32 @@ theorem gain_core (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
     ⟨fun v => x (index i) * Q v,by fun_prop⟩ (by simp [hQ z rfl])
     (fun s => g s (index i) - x (index i)) (by fun_prop) _ t
   exact fun a b hab => H γ a b hab (fun s _ => hdg s) i
+
+theorem gain_core (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
+    (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E) (hR : 0 < R)
+    (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
+    (l : Potential (freeze k x hk hx.1) (k 10))
+    (hρ : x 6 + E ≤ ρ * R) (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ < 1)
+    (a b N : ℝ) (ha : 1 / x 6 ≤ a) (hb : 1 / x 4 ≤ b)
+    (hn : 0 ≤ N) (hN : a ^ 2 + b ^ 2 ≤ N ^ 2)
+    (B : ℝ) (hB : (1 + l.a + l.extra) * E ≤ B)
+    (hs : 1.011 * loopGain a b N (share ρ (x 7 / E)) B E (B + ρ * E) (B + E) < 1)
+    (S : Set (Fin 8 → ℝ)) (hS : IsCompact S)
+    (ht : ∀ u ∈ S, envzCons u = ![E, R] ∧ ∀ i, 0 ≤ u i)
+    (hbar : m = 0 → ∀ u ∈ S, l.W u < R + E)
+    (lift : ∀ u ∈ S, ∃ g : C(ℝ, Fin 8 → ℝ), g 0 = u ∧ (∀ t, g t ∈ S) ∧
+      ∀ t i, HasDerivAt (fun s => g s i) (Phase.velocity k m E R (g t) i) t) :
+    ∀ w ∈ S, w = x := by
+  apply gain_core_width k m E R ρ x hk hm hE hR hx tx l hρ hρ₀ hρ₁ a b N ha hb hn hN
+    B (.inl hB) hs S hS ht hbar lift
+  · have he : 0 ≤ l.extra := le_max_left _ _
+    have ha₀ := (l.bounds (hk 10).le).1
+    exact (mul_nonneg (add_nonneg (add_nonneg zero_le_one ha₀) he) hE.le).trans hB
+  · linarith only [hB,(l.range (hk 10).le (le_add_of_nonneg_left (hk 9).le) x
+      (fun i => (hx.1 i).le) tx).2.1]
+  intro u hu
+  linarith only [hB,(l.range (hk 10).le (le_add_of_nonneg_left (hk 9).le) u
+    (ht u hu).2 (ht u hu).1).2.1]
 
 /-- The scalar gain test allows arbitrary starting totals for positive
 dilution. The closed system still requires the specified totals. -/

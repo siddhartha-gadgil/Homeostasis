@@ -131,6 +131,9 @@ public import LeanTheory.Design.EnvZCopyAllGrowth
 public import LeanTheory.Design.EnvZFilterPair
 public import LeanTheory.Design.EnvZFilterRows
 public import LeanTheory.Design.EnvZADPStock
+public import LeanTheory.Design.EnvZStockGlobal
+public import LeanTheory.Design.EnvZStockExample
+public import LeanTheory.Design.EnvZWeightedNorm
 public import LeanTheory.Design.EnvZFilterGain
 public import LeanTheory.Design.EnvZFilterScarcity
 public import LeanTheory.Design.EnvZFilterScaling

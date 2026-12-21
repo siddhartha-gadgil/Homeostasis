@@ -529,3 +529,16 @@ open LeanTheory.CRN.Design.Growth
 
 #print axioms LeanTheory.CRN.Design.Critical.Filters.adp_stock
 #print axioms LeanTheory.CRN.Design.Critical.Filters.stock_range
+#print axioms LeanTheory.CRN.Design.Sensor.occupied_potential
+#print axioms LeanTheory.CRN.Design.Sensor.pool_core_width
+#print axioms LeanTheory.CRN.Design.Sensor.weighted_center
+#print axioms LeanTheory.CRN.Design.Sensor.width_norms
+#print axioms LeanTheory.CRN.Design.Sensor.gain_tail
+#print axioms LeanTheory.CRN.Design.Sensor.gain_core_width
+#print axioms LeanTheory.CRN.Design.Sensor.measured_numbers
+#print axioms LeanTheory.CRN.Design.Critical.Filters.stationary_core
+#print axioms LeanTheory.CRN.Design.Critical.Filters.stock_global
+#print axioms LeanTheory.CRN.Design.Critical.Filters.stock_test_global
+#print axioms LeanTheory.CRN.Design.Critical.Filters.slow_capture
+#print axioms LeanTheory.CRN.Design.Critical.Filters.slowADP_balances
+#print axioms LeanTheory.CRN.Design.Critical.Filters.slowADP_strict

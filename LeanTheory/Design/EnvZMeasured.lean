@@ -48,6 +48,45 @@ private theorem scale_gain (R E d p δ n j ρ B : ℝ)
     field_simp
     linarith only [mul_pos hr hg,hg]
 
+theorem measured_numbers (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 → ℝ)
+    (hE : 0 < E)
+    (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
+    (hR : 30 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
+    (δ : ℝ) (hδ : 0 ≤ δ) (hδ' : δ ≤ 2 / 15) :
+    ∃ ρ a b N B : ℝ, x 6 + E ≤ ρ * R ∧ 0 ≤ ρ ∧ ρ < 1 ∧ 1 / x 6 ≤ a ∧
+      1 / x 4 ≤ b ∧ 0 ≤ N ∧ a ^ 2 + b ^ 2 ≤ N ^ 2 ∧
+      R * poolWidth (6 / 5 - 9 * δ) δ (f + 1 / 30) ≤ B ∧
+      1.011 * loopGain a b N (share ρ (x 7 / E)) B E (B + ρ * E) (B + E) < 1 := by
+  let ρ := f + 1 / 30
+  let t := x 7 / E
+  have hr : 0 < R := by linarith
+  have hρ : x 6 + E ≤ ρ * R := by unfold ρ; linarith [hx.1 7]
+  have hρ₀ : 0 ≤ ρ := by unfold ρ; linarith
+  have hρ₁ : ρ < 1 := by unfold ρ; linarith
+  have he : x 0 + x 1 + x 2 + x 3 + x 5 + x 7 = E := congrFun tx 0
+  let B := poolWidth (6 / 5 - 9 * δ) δ ρ
+  have ht : 0 ≤ t := div_nonneg (hx.1 7).le hE.le
+  have ht' : t ≤ 1 := by
+    apply (div_le_iff₀ hE).mpr
+    linarith [hx.1 0,hx.1 1,hx.1 2,hx.1 3,hx.1 5]
+  obtain ⟨n,hn₀,hsq,hg⟩ := tradeoff f t δ hf₀ hf₁ ht ht' hδ hδ'
+  have hj : 0 ≤ share ρ t := mul_nonneg hρ₀ (by nlinarith)
+  have hd' : 0 < f - t / 30 := by linarith
+  have hp : 0 < 1 - ρ := by linarith
+  obtain ⟨hN,hgain⟩ := scale_gain R E (f - t / 30) (1 - ρ) δ n (share ρ t) ρ B
+    hr hR hd' hp hδ hn₀ hj hρ₀ hsq hg
+  refine ⟨ρ,_,_,_,_,hρ,hρ₀,hρ₁,?_,?_,?_,hN,le_rfl,hgain⟩
+  · refine le_trans (div_le_div_of_nonneg_right (le_add_of_nonneg_right hδ) (hx.1 6).le) ?_
+    apply div_le_div_of_nonneg_left (add_nonneg zero_le_one hδ) (mul_pos hr hd')
+    have htE : t * E = x 7 := div_mul_cancel₀ _ hE.ne'
+    linarith [mul_le_mul_of_nonneg_left hR ht]
+  · apply div_le_div_of_nonneg_left zero_le_one (mul_pos hr hp)
+    have hu : x 4 + x 5 + x 6 + x 7 = R := congrFun tx 1
+    unfold ρ
+    linarith [hx.1 0,hx.1 1,hx.1 2,hx.1 3,hx.1 7]
+  · exact div_nonneg (mul_nonneg (add_nonneg zero_le_one hδ) hn₀)
+      (mul_pos (mul_pos hr hd') hp).le
+
 /-- The numerical hypotheses give explicit witnesses for the gain criterion. -/
 theorem measured_test (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 → ℝ)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
@@ -60,11 +99,8 @@ theorem measured_test (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 → ℝ)
       (1 + l.a + l.extra) * E ≤ B ∧
       1.011 * loopGain a b N (share ρ (x 7 / E)) B E (B + ρ * E) (B + E) < 1 := by
   let ρ := f + 1 / 30
-  let t := x 7 / E
   have hr : 0 < R := by linarith
   have hρ : x 6 + E ≤ ρ * R := by unfold ρ; linarith [hx.1 7]
-  have hρ₀ : 0 ≤ ρ := by unfold ρ; linarith
-  have hρ₁ : ρ < 1 := by unfold ρ; linarith
   have he : x 0 + x 1 + x 2 + x 3 + x 5 + x 7 = E := congrFun tx 0
   have ex : ∃ (l : Potential (freeze k x hk hx.1) (k 10)) (δ : ℝ),
       0 ≤ δ ∧ δ ≤ 2 / 15 ∧
@@ -105,28 +141,9 @@ theorem measured_test (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 → ℝ)
     unfold poolWidth
     linarith only [hR,mul_le_mul_of_nonneg_right hl hE.le]
   obtain ⟨l,δ,hδ,hδ',hB⟩ := ex
-  let B := poolWidth (6 / 5 - 9 * δ) δ ρ
-  have ht : 0 ≤ t := div_nonneg (hx.1 7).le hE.le
-  have ht' : t ≤ 1 := by
-    apply (div_le_iff₀ hE).mpr
-    linarith [hx.1 0,hx.1 1,hx.1 2,hx.1 3,hx.1 5]
-  obtain ⟨n,hn₀,hsq,hg⟩ := tradeoff f t δ hf₀ hf₁ ht ht' hδ hδ'
-  have hj : 0 ≤ share ρ t := mul_nonneg hρ₀ (by nlinarith)
-  have hd' : 0 < f - t / 30 := by linarith
-  have hp : 0 < 1 - ρ := by linarith
-  obtain ⟨hN,hgain⟩ := scale_gain R E (f - t / 30) (1 - ρ) δ n (share ρ t) ρ B
-    hr hR hd' hp hδ hn₀ hj hρ₀ hsq hg
-  refine ⟨l,ρ,_,_,_,_,hρ,hρ₀,hρ₁,?_,?_,?_,hN,hB,hgain⟩
-  · refine le_trans (div_le_div_of_nonneg_right (le_add_of_nonneg_right hδ) (hx.1 6).le) ?_
-    apply div_le_div_of_nonneg_left (add_nonneg zero_le_one hδ) (mul_pos hr hd')
-    have htE : t * E = x 7 := div_mul_cancel₀ _ hE.ne'
-    linarith [mul_le_mul_of_nonneg_left hR ht]
-  · apply div_le_div_of_nonneg_left zero_le_one (mul_pos hr hp)
-    have hu : x 4 + x 5 + x 6 + x 7 = R := congrFun tx 1
-    unfold ρ
-    linarith [hx.1 0,hx.1 1,hx.1 2,hx.1 3,hx.1 7]
-  · exact div_nonneg (mul_nonneg (add_nonneg zero_le_one hδ) hn₀)
-      (mul_pos (mul_pos hr hd') hp).le
+  obtain ⟨r,a,b,N,B,hr',h₀,h₁,ha,hb,hn,hN,hb',hs⟩ :=
+    measured_numbers k m E R f x hE hx tx hR hf hf₀ hf₁ δ hδ hδ'
+  exact ⟨l,r,a,b,N,B,hr',h₀,h₁,ha,hb,hn,hN,hB.trans hb',hs⟩
 
 /-- Global convergence from arbitrary starting totals at positive
 dilution under regulator excess, moderate equilibrium phosphorylation
