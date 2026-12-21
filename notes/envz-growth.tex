@@ -23,7 +23,7 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 897884a9a0fcd408429dc1575ae49a06040d703a/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
 \newcommand{\record}[3]{\href{\repo 4672d5020a49e614a14e37a075835c22b7515582/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
@@ -9006,7 +9006,9 @@ $\|b_0-b_s(X)\|\le C_0D_0$. Write $z_s,u_s,d_s$ for the
 corresponding functions. If $D_0=0$ these estimates and the
 $X$ balance imply stationarity almost surely, impossible.
 
-For $s=i\omega$ let $g=br_*$ and $v=bp_*$ at the limit. Put
+For $s=i\omega$ let $g=br_*$ and $v=bp_*$ at the limit.
+Write $\rho$ for the limiting inverse release rate $1/A$,
+which can be zero. Put
 \[
  l=C+D+F,\quad P=s(s+l)+CF,\quad
  T=(s+g+v+U+J)P+gJ(s+l),\quad Q=sT+JvP .
@@ -9016,25 +9018,56 @@ $t,p,c,u$, the limiting rows give
 \[
  \begin{aligned}
  (s+l)t&=-C(x+p+c),&s(p+c)&=Ft-Jc,\\
- (s+g+v+U+J)c&=g(p+c)-vu,&su&=Jc-O(1+s/A)x.
+ (s+g+v+U+J)c&=g(p+c)-vu,&su&=Jc-O(1+s\rho)x.
  \end{aligned}
 \]
-Elimination gives the transfer from $X'$ to $d'$ as
+
+\begin{theorem}[Uniform frequency bound]\label{thm:rarephase}
+For all $C,D,F,g,v,U,J>0$, $O,\rho\ge0$ and real $\omega$,
 \[
-                \frac{Q+JgCF+OT+(O/A)sT}{Q}.
+ Q\ne0,\qquad
+ \Re\frac{Q+JgCF+OT+O\rho sT}{Q}>\frac12 .
 \]
-Here $Q$ is the characteristic polynomial of the stable
-four-dimensional system. The
-\gc{computations/verify_rare_phase.py}{exact check} verifies this transfer directly from the four rows. Expanding
-$\Re(H\overline Q)$ in $\omega^2$, for
-$H=Q+JgCF,T,sT$ respectively, leaves nonnegative polynomial
-coefficients after subtracting $\tfrac12,0,1$ times
-$(CF-Jg)^2$ respectively from the $\omega^4$ coefficient.
-The first numerator has constant $J^2v(v+g)C^2F^2>0$ and
-leading coefficient one at $\omega^8$. Hence the real part
-of the transfer is bounded below by a positive constant at all
-frequencies. The spectral theorem for translations, absorbing
-$o(D_0^2)$, gives $[X'd']\ge c_0D_0^2$ for some $c_0>0$.
+The quotient transfers $X'$ to $d'$. Every solution of the four
+frequency rows satisfies $\Re((x-u)\overline x)\ge |x|^2/2$.
+\end{theorem}
+
+\begin{proof}
+Eliminating $t$ gives $P(p+c)=-CFx-J(s+l)c$, whence
+$Tc=-gCFx-vPu$. Using the last row gives
+$Q(x-u)=(Q+JgCF+OT+O\rho sT)x$ without division.
+Group the rates as $H=CF$, $a_0=g+v+U+J$, $\xi=gJ$ and
+$d_0=Jv$. The two differences
+\[
+ \begin{aligned}
+ l^2-2H &= C^2+D^2+F^2+2D(C+F),\\
+ a_0^2-2(\xi+d_0)&=(g+v+U)^2+J^2+2UJ
+ \end{aligned}
+\]
+are nonnegative. Expanding in $\omega^2$ using these differences
+and the square $(H-\xi)^2$ gives nonnegative coefficients in
+\[
+ |Q|^2+2\xi H\Re Q,\qquad
+ \Re(T\overline Q),\qquad \Re(sT\overline Q).
+\]
+The first polynomial has positive constant
+$d_0(d_0+2\xi)H^2$, so $Q\ne0$. Multiplying the quotient by
+$\overline Q/\overline Q$ now gives the strict bound. The
+amplitude estimate follows by multiplying by $|x|^2$.
+\end{proof}
+\proofs{\lean{EnvZPhase}{30}{certificates},
+\lean{EnvZPhase}{88}{frequency},
+\lean{EnvZPhase}{113}{eliminate},
+\lean{EnvZPhase}{132}{dissipation}.}
+
+The same factor $1/2$ works at every frequency, even for
+instantaneous ADP release in the limit. The
+\gc{computations/verify_rare_phase.py}{independent symbolic check}
+also recovers the transfer from the four-state matrix.
+Returning to the analytic proof of Theorem~\ref{thm:rarecomplete},
+the spectral theorem for translations gives
+$[X'd']\ge(1/2-o(1))D_0^2$ after the limiting filter error.
+This step and the nonlinear global argument remain outside Lean.
 
 \textbf{Controlling the nonlinear remainder.}
 Write $j=Bz+KX$, bounded away from zero. Differentiate
