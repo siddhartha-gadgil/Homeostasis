@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 965aba1944ee02d18c6d1b560e4c3981e5b5bc7c/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo acdb1911464c71bbbd9e2f237175018247a7ca1a/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 965aba1944ee02d18c6d1b560e4c3981e5b5bc7c/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo acdb1911464c71bbbd9e2f237175018247a7ca1a/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -118,6 +118,9 @@ At fixed rates and sensor total, Lean verifies global stability
 through the crossover at slow growth (Theorems~\ref{thm:criticalglobal}
 and~\ref{thm:extendedglobal}). For sufficiently little OmpR,
 Corollary~\ref{cor:scarceglobal} allows every positive growth rate.
+Conversely, sufficiently little EnvZ ensures stability at every
+OmpR abundance and growth rate, even with unknown transfer
+association (Theorem~\ref{thm:uniformsensor}).
 
 \textbf{Long-time response.} Theorem~\ref{thm:seven} allows the
 two protein abundances and growth to vary independently. The
@@ -360,9 +363,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 965aba1944ee02d18c6d1b560e4c3981e5b5bc7c/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo acdb1911464c71bbbd9e2f237175018247a7ca1a/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 965aba1944ee02d18c6d1b560e4c3981e5b5bc7c/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo acdb1911464c71bbbd9e2f237175018247a7ca1a/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -1148,7 +1151,7 @@ $Y<I<Y+\delta$ on the class with totals $E,I$ excluding $P_0$.
 At fixed parameters attraction is uniform on compact subsets
 of the admissible domain.
 \end{theorem}
-\proofs{\lean{EnvZSubcritical}{430}{extended_global}.}
+\proofs{\lean{EnvZSubcritical}{454}{extended_global}.}
 
 \begin{proof}
 Fix $0<H<Y$. We first work uniformly on $0<I\le H$.
@@ -1186,8 +1189,8 @@ as in Theorem~\ref{thm:criticalglobal} gives
 Indeed the derivative vanishes at the maximizer, and
 $W\le2\mathcal L$ elsewhere.
 \proofs{\lean{EnvZSubcritical}{23}{precursor_bound},
-\lean{EnvZSubcritical}{89}{gauge},
-\lean{EnvZSubcritical}{127}{Gauge.trap}.}
+\lean{EnvZSubcritical}{139}{gauge},
+\lean{EnvZSubcritical}{151}{Gauge.trap}.}
 
 Now let $x_1,x_2$ maximize $\mathcal L(|D|)$ on $S\times S$,
 where $D=x_1-x_2$ and absolute values are coordinatewise.
@@ -1227,11 +1230,11 @@ contributes $-m\mathcal L(|D|)$. By the second inequality the
 signed derivative is strictly negative unless $W(|D|)=0$.
 Hence the maximum is zero and the totals force $S$ to be a
 singleton.
-\proofs{\lean{EnvZSubcritical}{241}{majorize},
-\lean{EnvZSubcritical}{276}{leakage_bound},
-\lean{EnvZSubcritical}{301}{Gauge.strict},
-\lean{EnvZSubcritical}{316}{Gauge.single},
-\lean{EnvZSubcritical}{366}{Gauge.isolate}.}
+\proofs{\lean{EnvZSubcritical}{265}{majorize},
+\lean{EnvZSubcritical}{300}{leakage_bound},
+\lean{EnvZSubcritical}{325}{Gauge.strict},
+\lean{EnvZSubcritical}{340}{Gauge.single},
+\lean{EnvZSubcritical}{390}{Gauge.isolate}.}
 
 Choose $H$ inside the lower half of the band in
 Theorem~\ref{thm:criticalglobal} and take the smaller of the
@@ -1241,8 +1244,8 @@ now applies without any lower bound on the positive regulator
 total. For zero growth above threshold the original exception
 and proof apply unchanged.
 \end{proof}
-\proofs{\lean{EnvZSubcritical}{392}{subcritical},
-\lean{EnvZSubcritical}{410}{extended_isolation}.}
+\proofs{\lean{EnvZSubcritical}{416}{subcritical},
+\lean{EnvZSubcritical}{434}{extended_isolation}.}
 
 Thus \gc{185_subcritical.md}{severe regulator limitation}
 introduces neither a second attracting output nor sustained
@@ -1893,7 +1896,7 @@ Theorem~\ref{thm:criticalglobal} gives global asymptotic stability.
 \proofs{\lean{EnvZCopySupply}{25}{balance},
 \lean{EnvZCopyCentered}{107}{forcing},
 \lean{EnvZCopyCentered}{127}{strict},
-\lean{EnvZCopyCentered}{178}{attract}.}
+\lean{EnvZCopyCentered}{229}{attract}.}
 
 \textbf{Eliminating the equilibrium input.}
 The balances of $p+c$ and $y+h$ give $my_*<k_5t_*$.
@@ -1919,11 +1922,195 @@ enough. A small $E/I$ alone is insufficient to verify it.
 Theorem~\ref{thm:uniformbinding} instead covers small $m/E$
 near and above threshold, with constants depending on transfer
 dissociation and delivery. The two explicit comparisons can
-leave intermediate values of $m/E$ undecided. The earlier
+leave intermediate values of $m/E$ undecided. The next theorem
+covers these values for sufficiently little EnvZ. The earlier
 \gc{70_frozen_copy.md}{qualitative theorem} covers every growth
 rate for sufficiently small $k_9E$, uniformly in transfer rates,
 without giving this numerical bound. None of these sufficient
 conditions identifies a physiological onset of instability.
+
+\subsection*{A single sensor cutoff across all growth rates}
+Changing OmpR abundance changes the rate at which a molecule
+of EnvZ-P encounters a free acceptor. Growth changes the supply
+of acceptors as well. The next result allows these two effects
+and the association constant itself to vary together.
+
+\begin{theorem}[Uniform sensor scarcity]\label{thm:uniformsensor}
+Fix the positive kinetic rates other than $k_6$. There exists
+$\rho>0$ such that for every $0<E<\rho$ and every $k_6,I,m>0$,
+the positive equilibrium is globally asymptotically stable from
+all nonnegative starts. The same cutoff works for $m=0$, $I>Y$
+on the prescribed class excluding $P_0$. Attraction is uniform
+over compact sets of admissible starts at fixed parameters.
+At $m=0$, $I\le Y$ use Corollary~\ref{cor:critical}.
+\end{theorem}
+\proofs{\lean{EnvZCopyAllGrowth}{47}{all_growth},
+\lean{EnvZCopyAllGrowth}{87}{uniform_sensor}.}
+
+The \gc{191_uniform_sensor.md}{proof} allows $k_6$ to diverge
+as both totals and growth tend to zero. It uses a comparison
+between deficits at the same instant, inspired by Harnack
+inequalities for cooperative systems \cite{AGM}. We give the
+elementary argument for trajectories.
+
+\begin{lemma}[Propagation of small deficits]
+On a compact invariant set let $u,v$ be nonnegative continuous
+readings differentiable along complete paths, $u\le M$. Take
+$M,L,a>0$ and $J,C,\epsilon\ge0$.
+\begin{itemize}
+\item If $u'\le C$, $v'\ge au-Jv-\epsilon$ and
+$La\ge2C+JM+1$, then $u^2\le Lv+ML\epsilon$.
+\item If $u'\le-au+Cv+\epsilon$, $v'\ge-Jv-\epsilon$,
+$n\ge1$ is an integer, $na\ge J+2$ and $L\ge nM^{n-1}C$,
+then $u^n\le Lv+(nM^{n-1}+L)\epsilon$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+At a maximum of $u^2-Lv$ with positive value,
+$Lv\le u^2\le Mu$. Thus
+$0=2uu'-Lv'\le(2C-La+JM)u+L\epsilon$,
+giving $u\le L\epsilon$. For the second assertion maximize
+$u^n-Lv$. There
+\[
+ 0\le-na u^n+(nM^{n-1}C+LJ)v+(nM^{n-1}+L)\epsilon .
+\]
+At a positive maximum substitute $Lv\le u^n$ to conclude.
+\end{proof}
+\proofs{\lean{EnvZCopyDeficit}{49}{Pair.upstream},
+\lean{EnvZCopyDeficit}{69}{Pair.downstream}.}
+
+\begin{lemma}[Outputs separated from the set point]
+Fix $0<l<1$. For some $\rho_1>0$ independent of $k_6,I,m$,
+the positive-growth conclusion holds if
+$0<\xi=y_*/Y\le1-l$ and $E<\rho_1\xi$.
+\end{lemma}
+\begin{proof}
+Theorem~\ref{thm:centeredsupply} already covers
+$m\ge c_0E$, where $c_0=f/Y+k_9G$. Otherwise use its
+centered rows $R$ on a compact invariant set, with weights
+$w=(1,1,1,1,\xi,1)$. If the maximum of $|R_i|/w_i$ is
+positive, multiply the rows by a common signed constant $b_0$
+so $|b_0R_i|\le w_i$ and equality with positive sign holds
+at some point and row. Write
+\[
+ (q,z_0,r_0,t_0,h_0,v_0)=w-b_0R .
+\]
+These six deficits lie in $[0,2]$. In the first five rows
+the same linear expressions $F$ as in the preceding proof
+act on the deficits, with errors of modulus at most
+$\epsilon=2k_9E/l+m$. Indeed $F_i(w)=0$ there, the dilution
+term is $mb_0R_i$, and the output identity gives
+$|b_0\beta\Delta y|\le2/l$. In the sixth row the unbounded
+terms at $v_0=0$ are $g t_0+v(1-\xi+h_0)\ge0$.
+
+At the attaining point a zero deficit has zero derivative.
+For the last row this gives $k_7q\le\epsilon$.
+For a zero $t_0$ or $h_0$ we get respectively
+$(k_4+k_5)z_0\le\epsilon$ or $K\xi r_0\le\epsilon$.
+Thus at least one of $q,z_0,r_0$ tends uniformly to zero
+as $\epsilon/\xi\to0$. The first comparison in the lemma
+applied to $(q,z_0)$ and $(z_0,r_0)$ gives
+\[
+ q^2\le C_1(z_0+\epsilon),\qquad
+ z_0^2\le C_2(r_0+\epsilon).
+\]
+Indeed the input rates are $k_2\alpha$ and $k_1$, and the
+first five rows have uniformly bounded upward speeds for
+$\epsilon\le1$. Thus $q$ is small in every case.
+
+To control $h_0$, put $D=z_0+b_1r_0+c_1t_0+d_1h_0$ with
+\[
+ b_1 k_1=k_2+k_2\alpha/4,\quad
+ c_1(k_4+k_5)=k_3\theta+k_2\alpha/4,\quad
+ d_1 K=b_1k_9Y+k_2\alpha/8 .
+\]
+Writing $M_1=1+b_1+c_1+d_1$, direct addition gives
+\[
+ D'\le k_2\alpha q-\frac{k_2\alpha}{8M_1}D+M_1\epsilon,
+ \qquad q'\ge-k_8q-\epsilon .
+\]
+The second comparison applied to $(D,q)$ with error
+$M_1\epsilon$ gives $D^n\le C_3(q+\epsilon)$ for fixed
+$n,C_3$. Hence $h_0$ is small at the same point. These
+\gc{190_deficits.md}{comparisons} never require simultaneous
+extrema of different rows.
+\proofs{\lean{EnvZCopyDeficit}{129}{Weights.drain},
+\lean{EnvZCopyPropagation}{99}{follow_input},
+\lean{EnvZCopyPropagation}{144}{upstream},
+\lean{EnvZCopyPropagation}{237}{peak_sign}.}
+
+The signed output now satisfies
+\[
+ (1-\xi)b_0\beta\Delta y=
+ \beta(1-q)-\xi(1-r_0)+(1-\beta)(\xi-h_0)
+ \ge\beta l-\beta q-(1-\beta)h_0>0
+\]
+for sufficiently small $\epsilon/\xi$. At the zero deficit
+the common forcing $k_9a b_0\beta\Delta y$ is therefore
+nonnegative. The remaining transition terms are nonnegative
+and dilution contributes $mw_i>0$, contradicting zero
+derivative. Choosing $\rho_1$ small assures the required
+smallness since $\epsilon<(2k_9/l+c_0)E$. Thus every row
+vanishes identically and the set consists of the equilibrium.
+\end{proof}
+\proofs{\lean{EnvZCopyInterior}{37}{speed_eq},
+\lean{EnvZCopyInterior}{102}{exclude},
+\lean{EnvZCopyInterior}{190}{interior_attract},
+\lean{EnvZCopyInterior}{248}{interior_global}.}
+
+\textbf{Proof of Theorem~\ref{thm:uniformsensor}.}
+Suppose there are failures with $E\to0$ and $m>0$.
+By Theorems~\ref{thm:scarcesensor} and~\ref{thm:centeredsupply},
+$k_6 E\ge L_0>0$ eventually and $m<c_0E$. The equilibrium
+drift and $I-y_*\le W_*\le I-y_*+LE$ yield
+\[
+ m(y_*-LE)\le k_9\beta a_*(Y-y_*)\le m(E+y_*).
+\]
+If $\xi\ge1-l$ with $l>0$ sufficiently small, then $I\ge Y-lY$
+and $m(Y(1-l)-LE)\le k_9\beta E lY$. Choose $l$ and then $E$
+small enough to invoke Theorem~\ref{thm:uniformbinding}.
+This excludes that case. The preceding lemma therefore forces
+$y_*\le C E$ for some constant $C$. In particular the drift
+bound gives $a_*=\OO(E^2)$.
+
+If $r_*\ge E$, then $k_6 r_*\ge L_0$. Use the passage weights
+in the proof of Theorem~\ref{thm:uniformbinding} with $\ell=L_0$.
+At equilibrium $y_*\le Y$ and $E\le Na_*+mEw_z=\OO(E^2)$,
+impossible. Hence $r_*<E$ and $I\le(C+2)E$ since $c_*+h_*\le E$.
+\proofs{\lean{EnvZCopyResidual}{36}{steady_balance},
+\lean{EnvZCopyResidual}{52}{below_or_stable},
+\lean{EnvZCopyResidual}{110}{joint}.}
+
+Finally repeat the linear correction in
+Theorem~\ref{thm:extendedglobal} with $Q=2(C+2)$,
+$\ell=2/L_0$ and the fixed output ceiling $Y/2$.
+Indeed $I\le(C+2)E\le Y/2$ and $\ell k_6 E/2\ge1$, so the
+precursor estimate still holds. Its correction rate $\lambda>0$
+is now independent of $E$ and $k_6$. On every compact invariant
+set it gives
+\[
+                 a\le W\le B=2m(C+3)E/\lambda .
+\]
+In the balanced test of Theorem~\ref{thm:centeredsupply},
+$E$ was used only to bound $a$ in the common forcing.
+Replace it by $B$. Since $\xi\le1/2$ eventually,
+$k_9BG<m/2\le(1-\xi)m$ for small enough $E$. The same
+affine comparison proves the balanced inequality, excluding
+the last possible failures. For $m=0$ take the smaller of
+this cutoff and that of Theorem~\ref{thm:uniformbinding}.
+\proofs{\lean{EnvZSubcritical}{85}{uniform_gauge},
+\lean{EnvZCopyCentered}{178}{attract_bound},
+\lean{EnvZCopyAllGrowth}{21}{occupancy},
+\lean{EnvZCopyAllGrowth}{47}{all_growth},
+\lean{EnvZCopyAllGrowth}{87}{uniform_sensor}.}
+
+The earlier \gc{70_frozen_copy.md}{analytic theorem} also
+allows transfer dissociation and catalysis to vary freely.
+The present direct Lean proof includes Lyapunov stability,
+with a cutoff that can depend on $k_7,k_8$. It constrains
+absolute EnvZ concentration. A low EnvZ to OmpR ratio alone
+does not certify the hypothesis, and the proof gives no
+calibrated physiological range.
 
 \page{All protein totals near equal rates}
 \label{sec:equal}
@@ -9401,7 +9588,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 965aba1944ee02d18c6d1b560e4c3981e5b5bc7c/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo acdb1911464c71bbbd9e2f237175018247a7ca1a/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{124}{physical_feedback}.}
@@ -9934,7 +10121,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 965aba1944ee02d18c6d1b560e4c3981e5b5bc7c/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo acdb1911464c71bbbd9e2f237175018247a7ca1a/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{21}{pool_core},
 \lean{EnvZExcursion}{46}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -10957,7 +11144,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 965aba1944ee02d18c6d1b560e4c3981e5b5bc7c/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo acdb1911464c71bbbd9e2f237175018247a7ca1a/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -11331,7 +11518,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 965aba1944ee02d18c6d1b560e4c3981e5b5bc7c/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo acdb1911464c71bbbd9e2f237175018247a7ca1a/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -11373,8 +11560,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 965aba1944ee02d18c6d1b560e4c3981e5b5bc7c/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 965aba1944ee02d18c6d1b560e4c3981e5b5bc7c/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo acdb1911464c71bbbd9e2f237175018247a7ca1a/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo acdb1911464c71bbbd9e2f237175018247a7ca1a/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -11601,7 +11788,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 965aba1944ee02d18c6d1b560e4c3981e5b5bc7c/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo acdb1911464c71bbbd9e2f237175018247a7ca1a/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
@@ -11690,6 +11877,7 @@ test covers all positive kinetics.
 
 \clearpage
 \begin{thebibliography}{99}
+\small
 \setlength{\itemsep}{2pt}
 \bibitem{BWS} C. M. Barbieri, T. Wu and A. M. Stock.
 \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3646996/}{Comprehensive analysis
@@ -11764,5 +11952,7 @@ concentration disturbances}. arXiv:1910.05531.
 robustness survive weak reverse reactions?} arXiv:2612.01996 (2026).
 \bibitem{GQ} S. Gaubert and Z. Qu.
 \href{https://www.cmap.polytechnique.fr/~gaubert/PAPERS/GaubertQuIEOTD14QuFinal.pdf}{Dobrushin's ergodicity coefficient for Markov operators on cones}.
+\bibitem{AGM} A. Arapostathis, M. K. Ghosh and S. I. Marcus.
+\href{https://users.ece.utexas.edu/~ari/Papers/199901.pdf}{Harnack's inequality for cooperative weakly coupled elliptic systems}.
 \end{thebibliography}
 \end{document}
