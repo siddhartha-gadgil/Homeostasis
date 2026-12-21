@@ -81,13 +81,14 @@ theorem brake_stock (hk : ∀ i, 0 < k i) (hm : 0 < m)
 
 /-- Subtract the fraction of bound phosphate destined for catalytic loss.
 This retains a positive damping coefficient even at low dilution. -/
-theorem brake_output (hk : ∀ i, 0 < k i) (hm : 0 < m)
+theorem brake_radius (hk : ∀ i, 0 < k i) (hm : 0 < m)
     (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
-    (h : ∀ i, Peak S (obs y i) (M i)) (hx : M 0 ≤ M 6) (hu : M 3 ≤ M 6)
+    (h : ∀ i, Peak S (obs y i) (M i)) {B : ℝ} (hx : M 0 ≤ B) (hu : M 3 ≤ B)
+    (hB : M 6 ≤ B)
     {β : ℝ} (hb : 0 < β) (hb' : β ≤ 1) (he : β * (k 9 + k 10) = k 10) :
     let b := β * k 8 * y 0
     (m + b) * M 4 ≤
-      (2 * cycleRate k m + 2 * β * k 8 * R + 2 * m + 4 * b) * M 6 := by
+      (2 * cycleRate k m + 2 * β * k 8 * R + 2 * m + 4 * b) * B := by
   intro b
   have hb₀ : 0 < b := mul_pos (mul_pos hb (hk 8)) (hy.1 0)
   let L := fun x => obs y 3 x + obs y 4 x - β * obs y 6 x
@@ -95,13 +96,13 @@ theorem brake_output (hk : ∀ i, 0 < k i) (hm : 0 < m)
   have hc : Continuous L := ((Filters.cont y 3).add (Filters.cont y 4)).sub
     (continuous_const.mul (Filters.cont y 6))
   obtain ⟨V,hv⟩ := peak hS.compact ⟨z,hz⟩ hc.continuousOn
-  have hl : M 4 ≤ V + 2 * M 6 := by
+  have hl : M 4 ≤ V + 2 * B := by
     have hvz := abs_le.mp (hv.bound z hz)
     unfold L at hvz
     rw [← hez,abs_le]
     have hd := abs_le.mp ((h 6).bound z hz)
     constructor <;> linarith only [hvz.1,hvz.2,(abs_le.mp ((h 3).bound z hz)).1,
-      (abs_le.mp ((h 3).bound z hz)).2,hu,mul_le_mul_of_nonneg_left hd.1 hb.le,
+      (abs_le.mp ((h 3).bound z hz)).2,hu,hB,mul_le_mul_of_nonneg_left hd.1 hb.le,
       mul_le_mul_of_nonneg_left hd.2 hb.le,mul_le_mul_of_nonneg_right hb' (h 6).pos]
   obtain ⟨x,hx',hev⟩ := hv.attained
   obtain ⟨g,hg,hc',hd⟩ := hS.lift x hx'
@@ -119,7 +120,7 @@ theorem brake_output (hk : ∀ i, 0 < k i) (hm : 0 < m)
       b * (obs y 3 x + (1 - β) * obs y 6 x) := by
     unfold b L
     linarith only [hs,congrArg (fun t => t * obs y 6 x) he]
-  have ht : k 4 * M 2 ≤ 2 * cycleRate k m * M 6 := by
+  have ht : k 4 * M 2 ≤ 2 * cycleRate k m * B := by
     have ha := mul_le_mul_of_nonneg_left (nucleotide_atp hk hm hy hS h) (hk 4).le
     rw [← mul_assoc,← mul_div_assoc,← cycle_balance hk hm hy,
       mul_div_cancel_right₀ _ (add_pos (hy.1 1) (hy.1 2)).ne'] at ha
@@ -130,8 +131,8 @@ theorem brake_output (hk : ∀ i, 0 < k i) (hm : 0 < m)
   have h₀ := (abs_sub _ _).trans (add_le_add ((h 0).bound x hx') ((h 6).bound x hx'))
   have h₃ := (abs_add_le (obs y 3 x) ((1 - β) * obs y 6 x))
   rw [abs_mul,abs_of_nonneg (sub_nonneg.mpr hb')] at h₃
-  have hj : |obs y 3 x + (1 - β) * obs y 6 x| ≤ 2 * M 6 := by
-    linarith only [h₃,(h 3).bound x hx',hu,(h 6).bound x hx',mul_nonneg hb.le
+  have hj : |obs y 3 x + (1 - β) * obs y 6 x| ≤ 2 * B := by
+    linarith only [h₃,(h 3).bound x hx',hu,hB,(h 6).bound x hx',mul_nonneg hb.le
       (abs_nonneg (obs y 6 x))]
   have hp := mul_nonneg (mul_pos hb (hk 8)).le (hS.nonneg x hx' 6)
   have hh := (congrArg abs hi).le.trans ((abs_add_le _ _).trans
@@ -140,9 +141,19 @@ theorem brake_output (hk : ∀ i, 0 < k i) (hm : 0 < m)
     abs_mul (β * k 8 * x 6),abs_of_nonneg hp,abs_mul b,abs_of_pos hb₀] at hh
   linarith only [hh,ht,mul_le_mul_of_nonneg_left hl (add_pos hm hb₀).le,
     mul_le_mul_of_nonneg_left ((h 2).bound x hx') (hk 4).le,
-    mul_le_mul_of_nonneg_left (h₀.trans (add_le_add hx le_rfl)) hp,
-    mul_le_mul_of_nonneg_right hyx (mul_nonneg (mul_pos hb (hk 8)).le (h 6).pos),
+    mul_le_mul_of_nonneg_left (h₀.trans (add_le_add hx hB)) hp,
+    mul_le_mul_of_nonneg_right hyx (mul_nonneg (mul_pos hb (hk 8)).le ((h 6).pos.trans hB)),
     mul_le_mul_of_nonneg_left hj hb₀.le]
+
+/-- Specialize to the peak error of the removal complex. -/
+theorem brake_output (hk : ∀ i, 0 < k i) (hm : 0 < m)
+    (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
+    (h : ∀ i, Peak S (obs y i) (M i)) (hx : M 0 ≤ M 6) (hu : M 3 ≤ M 6)
+    {β : ℝ} (hb : 0 < β) (hb' : β ≤ 1) (he : β * (k 9 + k 10) = k 10) :
+    let b := β * k 8 * y 0
+    (m + b) * M 4 ≤
+      (2 * cycleRate k m + 2 * β * k 8 * R + 2 * m + 4 * b) * M 6 := by
+  exact brake_radius hk hm hy hS h hx hu le_rfl hb hb' he
 
 /-- Convergence using catalytic damping. -/
 theorem brake_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E) (hR : 0 < R)

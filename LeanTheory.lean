@@ -249,6 +249,10 @@ public import LeanTheory.Design.EnvZDrivenFluxPoolsFamily
 public import LeanTheory.Design.EnvZDrivenBrake
 public import LeanTheory.Design.EnvZDrivenBrakePools
 public import LeanTheory.Design.EnvZDrivenBrakeFamily
+public import LeanTheory.Design.EnvZDrivenPotential
+public import LeanTheory.Design.EnvZDrivenJoint
+public import LeanTheory.Design.EnvZDrivenJointPools
+public import LeanTheory.Design.EnvZDrivenJointFixed
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay

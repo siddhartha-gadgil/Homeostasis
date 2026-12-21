@@ -61,6 +61,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [ADP residence](reasoning/2026-12-19-global-convergence/238_recycle.md) replaces capacity by actual production per available sensor under a nucleotide exit ordering.
 [Reaction occupancy](reasoning/2026-12-19-global-convergence/239_occupancy.md) uses a one-sided regulator bound and controls donor peaks even with fast catalysis.
 [Catalytic damping](reasoning/2026-12-19-global-convergence/240_damping.md) compares removal with dilution of free OmpR and permits arbitrary ratios to OmpR-P dilution across output levels.
+[Joint output and removal control](reasoning/2026-12-19-global-convergence/241_joint.md) permits arbitrarily slow positive growth at fixed rates and a nonvanishing phosphorylated fraction.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

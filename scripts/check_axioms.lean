@@ -974,3 +974,14 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.brake_family
 #print axioms LeanTheory.CRN.Design.Critical.Driven.brake_fraction
 #print axioms LeanTheory.CRN.Design.Critical.Driven.brake_unbounded
+#print axioms LeanTheory.CRN.Design.Critical.Driven.brake_radius
+#print axioms LeanTheory.CRN.Design.Critical.Driven.potential_cap
+#print axioms LeanTheory.CRN.Design.Critical.Driven.potential_floor
+#print axioms LeanTheory.CRN.Design.Critical.Driven.joint_stock
+#print axioms LeanTheory.CRN.Design.Critical.Driven.joint_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.joint_pools
+#print axioms LeanTheory.CRN.Design.Critical.Driven.joint_total
+#print axioms LeanTheory.CRN.Design.Critical.Driven.joint_fraction
+#print axioms LeanTheory.CRN.Design.Critical.Driven.joint_range
+#print axioms LeanTheory.CRN.Design.Critical.Driven.joint_fixed
+#print axioms LeanTheory.CRN.Design.Critical.Driven.joint_dominance
