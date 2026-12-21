@@ -1147,3 +1147,7 @@ Pair each complex balance with its own deviation and eliminate all free sensor m
 ### 162. Total phosphorylated regulator
 
 Subtract the source response and compare two linear functionals to bound peaks without assuming convergence.
+
+### 163. Competing growth and delivery
+
+Track the transfer complex and driven sensor chain separately, then use scalar contraction through infinite slow time.
