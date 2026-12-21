@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo f5f5818a5c30a8513d7de3e8bd9f1c18b567ed64/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 15ab912a9f3531881673e2f8d5c7d6d9624afdc8/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo f5f5818a5c30a8513d7de3e8bd9f1c18b567ed64/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 15ab912a9f3531881673e2f8d5c7d6d9624afdc8/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -133,9 +133,9 @@ growth rates and totals remains open.
 \subsection*{Which convergence results matter for biology?}
 \textbf{Sensor occupancy.}
 For $m>0$, $I/E\ge35$ and $24$--$30\%$ phosphorylation,
-either $a_*/E\ge50/53$ or both $99(p_*+c_*)\le z_*+\rho t_*$ and
+either $a_*/E\ge50/53$ or both $99(p_*+c_*)\le z_*+t_*$ and
 $h_*\le0.018a_*$ suffice (Theorems~\ref{thm:near}
-and~\ref{thm:unliganded}, with $\rho$ set by nucleotide exit rates). Counts \cite{CI} and fractions
+and~\ref{thm:matched}). The entire ATP pool counts for any rates. Counts \cite{CI} and fractions
 \cite{BWS} leave these pools unresolved.
 
 \textbf{What equilibria reveal.} With shared kinetics, full closed
@@ -368,9 +368,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo f5f5818a5c30a8513d7de3e8bd9f1c18b567ed64/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 15ab912a9f3531881673e2f8d5c7d6d9624afdc8/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo f5f5818a5c30a8513d7de3e8bd9f1c18b567ed64/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 15ab912a9f3531881673e2f8d5c7d6d9624afdc8/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9989,7 +9989,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo f5f5818a5c30a8513d7de3e8bd9f1c18b567ed64/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 15ab912a9f3531881673e2f8d5c7d6d9624afdc8/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10536,7 +10536,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo f5f5818a5c30a8513d7de3e8bd9f1c18b567ed64/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 15ab912a9f3531881673e2f8d5c7d6d9624afdc8/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -15774,8 +15774,8 @@ which contradict the peak bound. Thus $B_0=0$ and
 reconstruction finishes the proof.
 \end{proof}
 \proofs{\lean{EnvZDrivenBrake}{84}{brake_input},
-\lean{EnvZDrivenRelative}{22}{relative_stock},
-\lean{EnvZDrivenRelative}{98}{relative_global},
+\lean{EnvZDrivenRelative}{88}{relative_stock},
+\lean{EnvZDrivenRelative}{112}{relative_global},
 \lean{EnvZDrivenRelativePools}{22}{attenuated_floor}.
 For the earlier $60L\le S$ case use $2M\le L$ and see
 \lean{EnvZDrivenRelativePools}{83}{relative_pools},
@@ -16788,12 +16788,12 @@ calibration.
 \subsection*{ATP residence and donor abundance}
 
 The sensor that can bind either nucleotide is $z$. The ADP-bound
-sensor $a$ can instead capture OmpR-P. If exit from the ATP state
-is at least as fast as ADP release, the entire ATP pool counts
-alongside unliganded EnvZ in the donor comparison. Otherwise we can
-count a fraction given by the ratio of exit rates including dilution.
-This still requires a separate bound on the removal complex relative
-to $a_*$.
+sensor $a$ can instead capture OmpR-P. We first count ATP-bound
+sensor according to its residence time. Theorem~\ref{thm:matched}
+below then counts the entire ATP pool even for fast ADP release,
+by cancelling the effect of ADP displacement on removal.
+Both arguments require a separate bound on the removal complex
+relative to $a_*$.
 
 \begin{theorem}[Two relative occupancies]\label{thm:unliganded}
 Let $m>0$, $I\ge35E$ and $0.24I\le P=y_*+h_*\le0.30I$.
@@ -16979,6 +16979,135 @@ the removal complex becomes scarce. Neither the sensor partition nor
 that kinetic compensation follows from the separate abundance and
 phosphorylation measurements \cite{CI,BWS}. Applying the theorem
 requires the occupancy bounds at the growth condition of interest.
+
+\subsection*{Counting the full ATP pool at all nucleotide rates}
+
+\begin{theorem}[Donor comparison without a nucleotide ordering]\label{thm:matched}
+For $m>0$, $I\ge35E$ and $0.24I\le P=y_*+h_*\le0.30I$,
+suppose the positive equilibrium satisfies
+\[
+ 99M\le S,\qquad h_*\le0.018a_*,
+ \qquad M=p_*+c_*,\quad S=z_*+t_* .
+\]
+For all positive kinetics the equilibrium is globally asymptotically
+stable, with uniform attraction on compact sets of nonnegative starts
+at fixed parameters.
+\end{theorem}
+
+\begin{proof}
+Write $\mathcal M=p+c$, $\mathcal P=y+h$, $\mathcal X=a+h$
+along a trajectory and $Q=N+O+m$, $d=D+F+m$. Match the weight
+$\nu$ to the catalytic removal flux alone, which can be smaller
+than the full phosphate supply $Ft_*$. Put
+\[
+ \nu=\frac{Oh_*}{Bz_*},\quad \gamma=\frac{\nu B}{C},\quad
+ \delta=\frac{\nu(A+m)}{ky_*},\quad f=F-\gamma d,\qquad
+ \mathcal L=\mathcal M+\mathcal P+\gamma t-\nu\mathcal X-\delta h .
+\]
+The steady identities $Bz_*=(A+m)a_*+mh_*$ and $Qh_*=ka_*y_*$
+give $\delta Q=O-\nu m$. Also $Cz_*=dt_*$, so
+$\gamma dt_*=Oh_*$ and $ft_*=m(M+P)$. Thus $f>0$ and
+$0<\gamma,\delta\le1$. Add the balances
+\[
+ \begin{aligned}
+ (\mathcal M+\mathcal P)'&=Ft-Oh-m(\mathcal M+\mathcal P),&
+ t'&=Cz-dt,\\
+ \mathcal X'&=Bz-(A+m)a-mh,& h'&=kay-Qh
+ \end{aligned}
+\]
+with the indicated weights. The $z,h$ terms cancel and
+\[
+ \mathcal L'=ft-\delta ka(y-y_*)-m(\mathcal M+\mathcal P).
+\]
+Even if the ADP-bound pool falls, the removal term still opposes
+a deviation of free output.
+\proofs{\lean{EnvZDrivenMatched}{38}{matched_exists}.}
+
+Theorem~\ref{thm:unliganded} covers $A\le D+F$ with $\rho=1$.
+Its first reduction to Theorem~\ref{thm:twin} also covers $a_*\ge2S$.
+Otherwise $A+m\ge d$ and $a_*\le2S$. The same fast release estimate
+$\alpha\max\mathcal X\le1.2E$ and regulator argument give
+$r\ge0.42r_*$ on every compact invariant core. Use the preceding
+peak notation and put
+\[
+ \ell=\max(1,\nu),\qquad
+ b_0=\max\{\ell H/(0.04S),\,2.1V/P\}.
+\]
+Then $\ell a_*\le2S$ since $\nu B\le C$ and
+$da_*\le Bz_*$ imply $\nu a_*\le t_*$. Also
+$\ell(X-H)\le2U_0$ by the unweighted stock estimate and the
+residence estimate with $w=1$, using $\nu B\le C$ again.
+
+Suppose $H>0$. The transfer argument of Theorem~\ref{thm:relative}
+needs only $X-2U_0\le0.04S b_0$, which follows from the bound
+on $H$. Thus $U_0\le M b_0$, $T\le0.19t_* b_0$ and
+$\ell(X-H)\le0.03S b_0$. At a signed complex peak
+\[
+ (Q+ka_*)\ell H\le 0.03kIS b_0+ka_*\ell V .
+\]
+Since $7kI\le Q$, $\ell h_*\le0.036S$ and $ka_*P=(Q+ka_*)h_*$,
+this gives $\ell H<0.04S b_0$ and $\nu X\le0.07S b_0$.
+\proofs{\lean{EnvZDrivenMatchedGlobal}{23}{Matched.weight},
+\lean{EnvZDrivenRelative}{22}{relative_excess},
+\lean{EnvZDrivenMatched}{160}{matched_complex}.}
+
+It follows that $2.1V=P b_0$. At any point
+$|\Delta\mathcal L-\Delta\mathcal P|\le U_0+T+H+\nu X
+\le0.32S b_0$. Apply this at an absolute peak of each deviation.
+Since $P\ge8S$, at the peak of $|\Delta\mathcal L|$ we get
+$|\Delta\mathcal P|\ge V-0.64S b_0\ge0.30P b_0$.
+With $\sigma$ the sign of $\Delta\mathcal P$ there,
+$\sigma\Delta y\ge0$ and
+$\sigma\Delta(\mathcal M+\mathcal P)>0.19(M+P)b_0$
+by $H\le0.04S b_0$ and $U_0\le M b_0$.
+Hence $\sigma\mathcal L'<0$ by $ft_*=m(M+P)$ and the bound on $T$,
+contradicting stationarity. Therefore $H=0$ and the previous
+reconstruction gives the result.
+\end{proof}
+\proofs{\lean{EnvZDrivenMatched}{82}{Matched.output_bound},
+\lean{EnvZDrivenMatchedGlobal}{55}{matched_fast},
+\lean{EnvZDrivenMatchedGlobal}{124}{matched_global}.}
+
+\begin{corollary}[A kinetic test independent of ADP exchange rates]
+Under the growth, abundance and phosphorylation hypotheses of
+Theorem~\ref{thm:matched}, its two sensor comparisons may be replaced by
+\[
+ 99\,\frac{CF}{C+D+F+m}\le m+g(0.67I),\qquad
+ 0.30kI\le0.018Q,\qquad g(r)=\frac{Jbr}{br+U+J+m}.
+\]
+\end{corollary}
+\begin{proof}
+As before $r_*\ge0.67I$ and $y_*\le0.30I$. Now
+$(m+g(r_*))M=Ft_*=CF S/(C+d)$, giving $99M\le S$.
+The complex balance gives $h_*\le0.018a_*$.
+\end{proof}
+\proofs{\lean{EnvZDrivenMatchedGlobal}{169}{matched_test}.}
+
+\begin{proposition}[Fast ADP release at fixed donor abundance]
+The kinetic corollary can hold when every admissible residence
+weight in Theorem~\ref{thm:unliganded} fails its donor comparison,
+with $M/a_*$, $M/z_*$ and $n=CF/(Bd)$ simultaneously unbounded.
+\end{proposition}
+\begin{proof}
+Take the preceding fixed-donor family with $A=100$ and $B=101.01$.
+The changes in $Aa_*$ and $Bz_*$ coincide, preserving the equilibrium.
+Since $F\le30$, every admissible $\rho$ satisfies
+$\rho\le d/101\le0.32$ and $z_*+\rho t_*<0.594=99M$.
+Yet $99CF/(C+d)\le2970<1+g(0.67I)$ by substitution,
+and $0.30kI/Q=10.5h_*/(a_*y_*)<0.018$.
+Now $M/a_*=M/z_*=0.006/u$ and $n=29.456/(101.01u)$.
+\end{proof}
+\proofs{\lean{EnvZDrivenMatchedFamily}{26}{matched_family},
+\lean{EnvZDrivenMatchedFamily}{91}{matched_unbounded},
+\gc{253_matched.md}{catalytic removal identity}.}
+
+Thus one can test stability without resolving ATP-bound from
+unliganded EnvZ if their sum is known. The kinetic version also
+dispenses with measuring either ADP exchange rate. Changes in those
+rates can still alter phosphorylation, so the output range must hold
+at the growth condition being tested. The separate data on abundance
+and phosphorylation \cite{CI,BWS} do not establish either set of
+additional hypotheses jointly.
 
 \subsection*{A relaxation time when both free regulator pools are abundant}
 When both free OmpR and free OmpR-P greatly outnumber EnvZ,
@@ -18169,7 +18298,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo f5f5818a5c30a8513d7de3e8bd9f1c18b567ed64/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 15ab912a9f3531881673e2f8d5c7d6d9624afdc8/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -18543,7 +18672,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo f5f5818a5c30a8513d7de3e8bd9f1c18b567ed64/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 15ab912a9f3531881673e2f8d5c7d6d9624afdc8/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -18585,8 +18714,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo f5f5818a5c30a8513d7de3e8bd9f1c18b567ed64/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo f5f5818a5c30a8513d7de3e8bd9f1c18b567ed64/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 15ab912a9f3531881673e2f8d5c7d6d9624afdc8/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 15ab912a9f3531881673e2f8d5c7d6d9624afdc8/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -18813,7 +18942,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo f5f5818a5c30a8513d7de3e8bd9f1c18b567ed64/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 15ab912a9f3531881673e2f8d5c7d6d9624afdc8/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
