@@ -396,3 +396,7 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Sensor.family_convergence
 #print axioms LeanTheory.CRN.Design.Sensor.measured_uniform
 #print axioms LeanTheory.CRN.Design.Sensor.measured_stable
+#print axioms LeanTheory.CRN.Design.Sensor.competition_odds
+#print axioms LeanTheory.CRN.Design.Sensor.half_life
+#print axioms LeanTheory.CRN.Design.Sensor.kinetic_pairs
+#print axioms LeanTheory.CRN.Design.Sensor.time_pairs

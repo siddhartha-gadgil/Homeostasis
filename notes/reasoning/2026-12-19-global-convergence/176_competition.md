@@ -210,3 +210,14 @@ uniform attraction. Apply it on a small closed ball intersected with
 the admissible class, and use Grönwall on the remaining finite time
 interval. The settling time need not be uniform in the reaction rates,
 dilution or distance to the excluded boundary.
+
+## Comparing the rates to experimental time scales
+
+EnvZComparisons solves the first-step equation in competition_odds.
+The stochastic interpretation assumes this equation. In half_life,
+the increasing quantity exp(Ot)(y+h) in the closed model bounds the
+catalytic rate O below by log(2)/s when a positive phosphorylated pool
+halves by time s. Theorem time_pairs gives the tradeoff from either
+of the two doubling-time comparisons in the paper, conditional on the
+same catalytic rate in both settings. Theorem kinetic_pairs gives the
+rate comparisons directly. The experimental premises remain external.

@@ -833,3 +833,6 @@ attraction on compact subsets of the basin and Lyapunov stability.
 FamilyLimit and gain_core treat compact invariant sets, see 176.
 Build and axiom audit pass for 10,717 declarations. Unrestricted rates
 and totals outside the sufficient hypotheses remain open.
+
+EnvZComparisons formalizes the conditional half-life and competition
+comparisons in 176. The build and axiom audit pass for 10,721 declarations.

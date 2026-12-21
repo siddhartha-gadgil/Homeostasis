@@ -102,6 +102,7 @@ public import LeanTheory.Theory.Stability.Forward
 public import LeanTheory.Design.EnvZInitial
 public import LeanTheory.Theory.Stability.FamilyLimit
 public import LeanTheory.Design.EnvZUniform
+public import LeanTheory.Design.EnvZComparisons
 public import LeanTheory.Design.EnvZEnergy
 public import LeanTheory.Design.EnvZExclusion
 public import LeanTheory.Design.EnvZFeasibility
