@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 26d6dd057828f25df6e8616b480626a0a2bd7074/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 9c375f20e2f578154be3386d27d2c5ccedcab216/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 26d6dd057828f25df6e8616b480626a0a2bd7074/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 9c375f20e2f578154be3386d27d2c5ccedcab216/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -136,8 +136,8 @@ Theorem~\ref{thm:measured} combines $I/E\ge30$ and $20$--$30\%$
 equilibrium phosphorylation with one of four kinetic tests.
 Theorem~\ref{thm:assaywindows} checks the first using two finite
 observations if the rate comparisons carry over to the target.
-At $I/E=35$ the ADP occupancy requirement falls from $1/2$
-to $5/13$ (Corollary~\ref{cor:fractionreadings}). The counts
+At $I/E\ge35$ Theorem~\ref{thm:absolutepool} allows a vanishing
+fraction if enough OmpR-P remains per sensor. The counts
 \cite{CI} and phosphorylation data \cite{BWS} come from different strains.
 
 \textbf{Without a phosphorylation measurement.}
@@ -365,9 +365,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 26d6dd057828f25df6e8616b480626a0a2bd7074/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 9c375f20e2f578154be3386d27d2c5ccedcab216/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 26d6dd057828f25df6e8616b480626a0a2bd7074/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 9c375f20e2f578154be3386d27d2c5ccedcab216/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9986,7 +9986,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 26d6dd057828f25df6e8616b480626a0a2bd7074/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 9c375f20e2f578154be3386d27d2c5ccedcab216/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10533,7 +10533,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 26d6dd057828f25df6e8616b480626a0a2bd7074/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 9c375f20e2f578154be3386d27d2c5ccedcab216/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -12130,6 +12130,153 @@ Theorem~\ref{thm:measured} and the stock and fast cycle tests.
 The example matches the abundance and phosphorylation scales
 of \cite{CI,BWS} by construction. It supplies neither fitted
 kinetics nor evidence that either closed observation was made.
+
+\subsection*{An absolute phosphorylated pool at high OmpR abundance}
+A small fraction of a large regulator pool can still provide
+many phosphorylated molecules per sensor. Scaling the feedback
+estimate by the amount available to the sensor removes the
+positive lower bound on the phosphorylated fraction.
+
+\begin{theorem}[Phosphorylated regulator per sensor]\label{thm:absolutepool}
+Let all rates and totals be positive with $m\ge0$, $I\ge35E$,
+and suppose a positive equilibrium on the prescribed totals
+has $P=y_*+h_*\le0.30I$. Put $K=N+O$ and $\alpha=CF/[B(D+F)]$.
+Either row suffices for global asymptotic stability with uniform
+attraction on compact sets of admissible starts.
+\[
+\begin{array}{c|c|c|c}
+\text{Pool}& S &\text{Competition}&\text{Chemical exit}\\ \hline
+ P\ge8.4E & \min(I/35,P/8.4) & \alpha E\le2S & K\ge29m\\
+ P\ge7E & \min(I/35,P/7) & \alpha E\le1.6S & K\ge35m
+\end{array}
+\]
+At positive growth allow all nonnegative starts. At zero
+growth use the prescribed totals and exclude $P_0$.
+\end{theorem}
+\begin{proof}
+In each row $E\le S\le I/35$ and $P\le10.5S$.
+Take $(Z,G,L)=(2.4,2,0.4)$ or $(2,1.6,1/3)$ respectively.
+Then $\alpha E\le GS$ and
+$m(y_*+E)\le11.5mS\le NE+LSK$. In the notation of
+Theorem~\ref{thm:fraction35}, the potential exists because
+$y_*\ge P-E\ge ZS\ge\alpha E$.
+The stationary identity gives $\lambda E\le m(y_*+E)$,
+hence $\chi E\le LS$. The time identity now yields
+\[
+ z_s=(\ell_a+\chi)E/S\le G(1-w)+L\le Z .
+\]
+As $c_*+P\le11.5S\le r_*/2$, the same transfer estimate gives
+\[
+ \frac{v}{m+u+v}\le\frac{w}{2+w}\le\frac{Z-z_s}{4}.
+\]
+For the first row $Z-z_s\ge2w$. For the second the quadratic
+comparison in Theorem~\ref{thm:fraction35} applies.
+\proofs{\lean{EnvZScaledBudget}{25}{scaled_cost},
+\lean{EnvZScaledBudget}{40}{scaled_budget},
+\lean{EnvZScaledBudget}{84}{scaled_global}.}
+
+Use $S,35S$ as comparison totals in the numerical estimates
+only. The actual free pool satisfies $r_*\ge35S-P-S$.
+The pointwise width is at most $(1+z_s)S$, and the centered
+width at most $(1+z_s-2z_sD_s)S$, with
+$D_s=\max\{0,h_*-S/2\}/S$.
+For $D_s>0$ this follows from the occupancy correction in
+Theorem~\ref{thm:abundance35}, since
+$z_s\le\ell_a+\chi$ and $h_*-E/2\ge h_*-S/2$.
+Replacing the remaining explicit $E$ in the gain by $S$
+only increases nonnegative terms.
+\proofs{\lean{EnvZScaledWidth}{20}{enlarge_gain},
+\lean{EnvZScaledWidth}{27}{scaled_width},
+\lean{EnvZScaledWidth}{44}{scaled_endpoints}.}
+
+With $A_0=a_0+t_0D_s$, $P_0'=n_0+t_0D_s$, use weights
+$(A_0,b_0,P_0')/S$ and transfer share bound $(Z-z_s)/4$.
+Expanding the gain as in Theorem~\ref{thm:abundance35} and
+using $0\le D_s\le1/2$, $0\le z_s\le Z\le2.4$ and $P_0'\ge A_0$ gives
+\[
+ \mathcal G\le ((1+Z)/2-D_s)A_0+
+ (3.5+1.5Z)b_0+(1+Z+\rho)P_0'.
+\]
+For $Z=2$ use the previous table at $P/(35S)\in[0.20,0.30]$.
+For $Z=2.4$ the exact decimals are
+\[
+\begin{array}{c|rrrrrr}
+ P/(35S)&\rho&Y&a_0&b_0&n_0&t_0\\ \hline
+ {[0.24,0.25]}&0.279&7.9&0.12659&0.03961&0.13265&0.0172\\
+ {[0.25,0.27]}&0.299&8.25&0.12122&0.04082&0.12792&0.0157\\
+ {[0.27,0.30]}&0.33&8.95&0.11174&0.04256&0.1196&0.0133
+\end{array}
+\]
+As before, $y_*+S\le\rho I$, $y_*\ge(Y-D_s)S$ and $b_0r_*\ge S$.
+The inequalities $a_0Y\ge1$, $a_0\le t_0(Y-1/2)$ and
+$a_0^2+b_0^2\le n_0^2$ justify the weights.
+Since $t_0[1.5(1+Z)+\rho]\le a_0$, the upper bound is
+largest at $D_s=0$, where direct substitution gives
+$1.012\mathcal G<1$. The same endpoint proof applies.
+\end{proof}
+\proofs{\lean{EnvZScaledShare}{17}{offset},
+\lean{EnvZScaledShare}{51}{band_gain},
+\lean{EnvZScaledShare}{95}{sucrose},
+\lean{EnvZScaledShare}{108}{moderate},
+\lean{EnvZScaledPools}{22}{extend_band},
+\lean{EnvZScaledPools}{29}{pool_scale},
+\lean{EnvZScaledPools}{56}{high_pool},
+\lean{EnvZScaledPools}{69}{abundant_regulator},
+\lean{EnvZScaledPools}{91}{moderate_regulator}.}
+
+For $24$--$30\%$ phosphorylation, the first row allows
+$\alpha\le2I/(35E)$. The second covers $20$--$30\%$ at
+$I=35E$ and removes the earlier ceiling of $10.5E$ on $P$
+when $I$ is larger.
+
+\begin{corollary}[Two observations for the higher pool]
+Under the first row's pool and abundance hypotheses, take $m>0$
+and the two closed preparations and rate comparisons of
+Theorem~\ref{thm:assaywindows}. It suffices for the first
+preparation to start with $a=0$ and end with at least one
+third of its positive sensor total ADP-bound, and for the
+second to halve its positive initial phosphorylated pool
+within $1/29$ of the target doubling time.
+\end{corollary}
+\begin{proof}
+The endpoint bounds give $\alpha\le\alpha_1\le2$ and
+$K\ge O_2\ge29m$. Use $E\le S$.
+\end{proof}
+\proofs{\lean{EnvZScaledPools}{116}{pool_readings}.}
+The roughly $35$-fold abundance \cite{CI} and $27\pm3\%$
+phosphorylation after sucrose treatment \cite{BWS} come from
+separate studies. They establish neither the two closed readings
+nor joint calibration in the target system.
+
+\begin{proposition}[A stable family with vanishing phosphorylated fraction]
+Let $m=E=1$ and $I\ge35$. Take
+\[
+\begin{gathered}
+ (A,B,C,D,F)=(672/67,759,1518,1,1516),\\
+ (b,U,J,k,N,O)=(150.7/(I-9.46),1,1505,2400/2479,1,28).
+\end{gathered}
+\]
+The positive equilibrium is globally asymptotically stable and
+$P/I\to0$ as $I\to\infty$. At $I=35$ even the general test of
+Theorem~\ref{thm:fraction35} fails.
+\end{proposition}
+\begin{proof}
+Substitution gives
+\[
+ (a,z,t,p,r,c,y,h)_*=(0.67,0.01,0.01,0.1,I-9.46,0.01,9.25,0.2).
+\]
+Thus $P=9.45$, $S\ge1$, $\alpha=3032/1517<2$ and $K=29$,
+so the first row applies throughout. At $I=35$ we have
+$P/I=0.27$ and $d_m=10.45$, requiring $L\ge9.45/29$.
+Then $G\ge\alpha$ precludes $G+L\le2$.
+\end{proof}
+\proofs{\lean{EnvZScaledFamily}{27}{balances},
+\lean{EnvZScaledFamily}{51}{separation},
+\lean{EnvZScaledFamily}{72}{stable},
+\lean{EnvZScaledFamily}{83}{vanishing},
+\gc{222_scaled.md}{scaled comparison}.}
+Here $b$ varies with $I$ to keep $br_*$ constant. The example
+shows the scope of the test without estimating cellular kinetics.
 
 \subsection*{Two consecutive binding steps at arbitrary protein totals}
 Formation of the removal complex requires ADP capture by free
@@ -14509,7 +14656,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 26d6dd057828f25df6e8616b480626a0a2bd7074/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 9c375f20e2f578154be3386d27d2c5ccedcab216/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -14883,7 +15030,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 26d6dd057828f25df6e8616b480626a0a2bd7074/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 9c375f20e2f578154be3386d27d2c5ccedcab216/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -14925,8 +15072,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 26d6dd057828f25df6e8616b480626a0a2bd7074/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 26d6dd057828f25df6e8616b480626a0a2bd7074/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 9c375f20e2f578154be3386d27d2c5ccedcab216/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 9c375f20e2f578154be3386d27d2c5ccedcab216/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -15153,7 +15300,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 26d6dd057828f25df6e8616b480626a0a2bd7074/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 9c375f20e2f578154be3386d27d2c5ccedcab216/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
