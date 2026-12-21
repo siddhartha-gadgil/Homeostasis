@@ -11,6 +11,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Critical band](reasoning/2026-12-19-global-convergence/184_critical_global.md) gives global asymptotic stability throughout the small-dilution crossover for arbitrary positive kinetics.
 [Subcritical extension](reasoning/2026-12-19-global-convergence/185_subcritical.md) gives one small-dilution cutoff valid down to arbitrarily low positive regulator abundance.
 [Two pool distances](reasoning/2026-12-19-global-convergence/186_pool_distance.md) yields an all-growth scarcity regime and a flux-based global stability test.
+[Sensor cuts](reasoning/2026-12-19-global-convergence/187_sensor_cuts.md) gives an explicit sensor scarcity cutoff uniform over regulator abundance and dilution.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

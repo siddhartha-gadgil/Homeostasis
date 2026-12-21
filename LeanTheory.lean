@@ -110,6 +110,9 @@ public import LeanTheory.Design.EnvZCriticalLimit
 public import LeanTheory.Design.EnvZCriticalGlobal
 public import LeanTheory.Design.EnvZSubcritical
 public import LeanTheory.Design.EnvZPoolDistance
+public import LeanTheory.Design.EnvZCuts
+public import LeanTheory.Design.EnvZCutProjection
+public import LeanTheory.Design.EnvZScarceSensor
 public import LeanTheory.Design.EnvZFraction
 public import LeanTheory.Design.EnvZOutputTail
 public import LeanTheory.Design.EnvZComparisons
