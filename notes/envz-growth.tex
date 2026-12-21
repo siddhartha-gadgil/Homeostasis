@@ -23,9 +23,9 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 4df8a28debbb3c43e973e6789f79f180dc9e774c/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 685ba179d11bc593f56c3d8976132186400705ac/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 4df8a28debbb3c43e973e6789f79f180dc9e774c/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 685ba179d11bc593f56c3d8976132186400705ac/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -9241,7 +9241,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 4df8a28debbb3c43e973e6789f79f180dc9e774c/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 685ba179d11bc593f56c3d8976132186400705ac/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -9615,7 +9615,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 4df8a28debbb3c43e973e6789f79f180dc9e774c/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 685ba179d11bc593f56c3d8976132186400705ac/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -9660,8 +9660,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 4df8a28debbb3c43e973e6789f79f180dc9e774c/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 4df8a28debbb3c43e973e6789f79f180dc9e774c/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 685ba179d11bc593f56c3d8976132186400705ac/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 685ba179d11bc593f56c3d8976132186400705ac/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -9752,10 +9752,75 @@ Theorem~\ref{thm:trackedpair}.
 \lean{EnvZTracePairing}{20}{primitive_increment},
 \lean{EnvZTracePairing}{76}{tracked_window}.}
 
-These bounds keep endpoint contributions bounded even on long
-intervals. Combining them to bound the total integrated squared
-velocities independently of duration, then excluding repeated
-excursions and proving convergence, remain separate steps.
+\begin{theorem}[Uniform finite energy on solution intervals]
+\label{thm:windowenergy}
+Fix $\Pi_0,\rho,E_0,K_0,J_0$ as in
+Theorem~\ref{thm:compactexclusion}. There is a neighbourhood
+of $(\Pi_0,\rho,0,E_0,K_0,0)$ with the following property.
+On a nonempty compact metric observation space fix continuous
+nonnegative concentrations with prescribed totals $E,I$,
+positive reaction rates, $E>0$ and $m\ge0$. Assume throughout
+the space that $(\Pi,1/A,A/k,E,K,a)$ lies in this neighbourhood
+and that
+\[
+   a>0,\qquad Bz+KX\ge J_0,\qquad Aa\le (B+K)E .
+\]
+There is a finite constant $C_3$ such that along every continuous
+path solving the balanced equations in the interior of a finite
+interval, each corrected velocity satisfies
+\[
+       \int_{t_0}^{t_1} f_i(t)^2\,dt\le C_3,\qquad
+       \mathbf f=(X',t',(p+c)',c',u'+\theta X').
+\]
+Here $C_3$ may depend on the fixed data and observation space
+but is independent of the path and interval.
+\end{theorem}
+\begin{proof}
+Take the neighbourhood small enough for the pool estimates and
+Theorem~\ref{thm:physicalwindow}. Write
+$S_T=\langle|\mathbf f|^2\rangle_T$ and use the coefficient
+$\Gamma$ from Theorem~\ref{thm:compactexclusion} evaluated at
+a maximizer of $a$ on the observation space. The release cap
+$Aa\le(B+K)E$ is an explicit hypothesis here. A maximum at an
+endpoint need not have vanishing derivative.
+
+Repeating the nonlinear upper estimate on a finite interval
+gives
+\[
+      \langle X'd'\rangle_T\le\Gamma S_T+C_4 .
+\]
+Indeed the three pairing errors of
+Theorem~\ref{thm:windowtraces} enter with weights $1,B,K$.
+The logarithmic primitive contributes $-\Delta\Psi$.
+The weighted estimate contributes
+$-(8\Lambda\tau^2q+4\alpha_a)\Delta\mathcal E/J_0$
+when bounding the two logarithmic errors. All these additional
+terms are bounded above uniformly by compactness and the
+endpoint estimates. The coefficient of $S_T$ is unchanged.
+
+Shrink the neighbourhood so $|\Gamma|/\varepsilon<1/8$,
+using continuity and vanishing at the reference point.
+Theorem~\ref{thm:physicalwindow} then gives
+\[
+ (\varepsilon-\Gamma)S_T+\tfrac18\langle(X')^2\rangle_T
+     \le C_1+C_4.
+\]
+Take $C_3=(C_1+C_4)/(\varepsilon-\Gamma)$.
+\end{proof}
+\proofs{\lean{EnvZWindowUpper}{51}{nonlinear_window},
+\lean{EnvZWindowUpper}{104}{pay_window},
+\lean{EnvZWindowUpper}{145}{upper_window},
+\lean{EnvZWindowUpper}{257}{window_energy}.}
+
+In particular $u'=f_5-\theta f_1$ also has bounded integrated
+square. Each change of total OmpR-P by at least $\delta>0$
+within time $T_*>0$ costs at least $\delta^2/T_*$ in that
+integral by Cauchy--Schwarz. Infinitely many disjoint such
+changes, including sustained oscillations of fixed amplitude and
+period, are therefore impossible while the assumptions hold.
+The estimate alone allows increasingly slow changes. Establishing
+the eventual bounds for a forward solution, decay of velocities
+and convergence remain separate steps.
 
 \Needspace{32\baselineskip}
 \subsection*{Conclusions}
