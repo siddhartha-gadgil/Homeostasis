@@ -23,9 +23,9 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo e4f166421534764aab318e58d6f9c150fae5fd7f/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo a0dc7aaf43f4bfc771bf8216601e6a2b14f475a2/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo e4f166421534764aab318e58d6f9c150fae5fd7f/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo a0dc7aaf43f4bfc771bf8216601e6a2b14f475a2/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -9253,7 +9253,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo e4f166421534764aab318e58d6f9c150fae5fd7f/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo a0dc7aaf43f4bfc771bf8216601e6a2b14f475a2/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -9297,35 +9297,63 @@ Since $a'\le j$ and $Aa$ is uniformly bounded, this gives
 $(A/k)\|\ell_a\|\le C_3D_0$. Consequently $A\|a'\|^2\le C_4D_0^2$.
 
 Now $d=a+(A+m+K)/k-j/(ka)+a'/(ka)$. Put $F_0=(A/k)\log a$.
-Using $X'=Bz-mX-Aa$ and integrating by parts gives
+A single primitive gives the removal identity. Indeed
+\[
+ \frac{d}{dt}\left[A\left(ad-\frac{a^2}{2}
+       -\frac{(A+m+K)a}{k}+\frac{j\log a}{k}\right)\right]
+       =Aa d'+j'F_0+\frac{A(a')^2}{ka}.
+\]
+Its derivative averages to zero. Substituting $Aa=Bz-mX-X'$
+gives
 \[
  [X'd']=[(Bz-mX)d']+[j'F_0]+A[(a')^2/(ka)] .
 \]
+\proofs{\lean{EnvZLog}{104}{removal_identity}.}
 The last term is $o(D_0^2)$. The first is $\OO(B+m)D_0^2$
 by subtracting $z_s(X)$ from $z$ and integrating the remaining
 term against $(d-d_s(X))'$. Products of functions of $X$ with
 $X'$ average to zero.
 
-\textbf{Truncating the logarithm.}
-For $M>0$ put $F_M=(A/k)\log\min(a,M/A)$. There is a function
-$f_M$ of $X$ with
+\begin{theorem}[Finite differences across the logarithmic cap]
+For $A,k,M>0$ set $F_M(a)=(A/k)\log\min(a,M/A)$ and
+$H(a,j)=a-j/(ka)$. For any $a,b>0$ and $j,l\ge L>0$,
+\[
+ |F_M(a)-F_M(b)|\le
+ \frac{M}{L}|H(a,j)-H(b,l)|+\frac{A}{kL}|j-l|.
+\]
+\end{theorem}
+\begin{proof}
+Interchange the pairs to assume $a\ge b$. The result is
+immediate if $b\ge M/A$. Otherwise $c=\min(a,M/A)\ge b$, so
+\[
+ \begin{aligned}
+ l(F_M(a)-F_M(b))
+   &\le \frac{Al}{k}(c/b-1)\\
+   &\le Ac\left(H(a,j)-H(b,l)+\frac{j-l}{ka}\right).
+ \end{aligned}
+\]
+The first inequality uses $\log s\le s-1$. The second has slack
+$Ac(a-b)+Al(a-c)/(ka)\ge0$. Use $Ac\le M$, $c/a\le1$ and
+$l\ge L$.
+\end{proof}
+\proofs{\lean{EnvZLog}{185}{capped_lipschitz}.}
+
+Apply the theorem to $a,j$ and the stationary comparison defined
+by $j_s=Bz_s(X)+KX$ and the unique positive solution $a_s$ of
+\[
+ H(a_s,j_s)=d_s(X)-(A+m+K)/k,\qquad
+ H(a,j)=d-(A+m+K)/k-a'/(ka).
+\]
+Both source terms have a common positive lower bound since
+$X$ approaches a positive limit. Write $F_M=F_M(a)$ and
+$f_M(X)=F_M(a_s)$. The stationary branch estimate,
+$\|a'\|=\OO(D_0)$ and $1/(ka)=o(1)$ give the first bound below.
+Comparing two points on the smooth stationary branch gives
+the second, uniformly for bounded $M$.
 \[
  \|F_M-f_M(X)\|\le C_5(M+A/k)D_0,\qquad
- \operatorname{Lip}(f_M)\le C_5(M+A/k)
+ \operatorname{Lip}(f_M)\le C_5(M+A/k).
 \]
-uniformly for bounded $M$. Indeed solve for the positive root of
-\[
-       a-j/(ka)=d-(A+m+K)/k-a'/(ka).
-\]
-As a function of the right side and $j$, the truncated logarithm
-has absolute partial derivatives bounded where active by
-\[
- \frac{Aa}{ka^2+j}\le M/j,\qquad
- \frac{A}{k(ka^2+j)}\le A/(kj)
-\]
-and zero above the cap. To obtain $f_M$ insert $d_s(X)$ for $d$,
-zero for $a'$ and $Bz_s(X)+KX$ for $j$. The stationary branch
-estimate and the bound on $\|a'\|$ prove both assertions.
 
 Choose $M$ fixed and large so $F_M=F_0$. Then
 $[z'F_0]=\OO(D_0^2)$ by the estimate and integration by parts
@@ -9337,8 +9365,10 @@ $X'<0$. Hence
 \]
 after subtracting $f_{BE}(X)$. This gives
 $[X'd']\le o(D_0^2)$, contradicting the positive correlation.
-See the \gc{180_rare_phase.md}{complete frequency and nonlinear
-estimates}.
+\proofs{\lean{EnvZLog}{201}{capped_sign}.}
+The stationary comparison, weighted derivative estimate and
+averaged logarithm bound, equations (2), (4) and (6) in the
+\gc{180_rare_phase.md}{complete proof}, remain informal.
 
 \Needspace{32\baselineskip}
 \subsection*{Conclusions}
