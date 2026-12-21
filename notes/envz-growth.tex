@@ -9,6 +9,8 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{indextheorem}{Theorem}
+\renewcommand{\theindextheorem}{\thetheorem\alph{indextheorem}}
 \definecolor{ink}{HTML}{16344B}
 \definecolor{link}{HTML}{00696C}
 \usepackage[colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
@@ -22,7 +24,7 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 1875985543371a80fb17236c9fe71b0b9b6e4dbd/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo a7ca6843634f1bc3dbd4ccc3dd44d14676df7373/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -5862,6 +5864,108 @@ least period can be smaller. The proof gives no uniform
 modulation tolerance across parameter choices, and makes no
 stability claim for the second periodic response in the event
 of failure.
+
+\Needspace{16\baselineskip}
+\subsection*{Counting periodic responses by their index}
+The preceding construction gives two responses to a short pulse.
+If the binding rates can instead vary throughout the period,
+topology forces additional responses in the event of failure.
+A single sign test on the linear response over a period then
+characterizes convergence of the unforced system.
+
+Let $P_T$ be the period map on the six-dimensional class of
+prescribed totals. At a fixed point write $M=DP_T$. Its eigenvalues
+are the multipliers. A response is hyperbolic if none has modulus one.
+
+\begin{indextheorem}[An index criterion for convergence]\label{thm:index}
+Under the hypotheses of Theorem~\ref{thm:entrainment}, unforced
+global convergence is equivalent to the existence of $\delta_0>0$,
+independent of period, such that no positive periodic response
+to a smooth modulation with $\delta<\delta_0$ has
+\[
+                       \det(\mathrm{Id}-M)<0.
+\]
+It suffices to test hyperbolic responses at integer periods.
+
+If convergence fails, there are modulations tending to zero in
+every fixed $C^r$ norm with integer periods tending to infinity
+for which all positive periodic responses are hyperbolic and
+finite in number. Besides the attracting response near $x_*$,
+there are a positive even number of others. Half have each
+determinant sign. Each of these additional responses has temporal
+variance bounded away from zero in every species along the sequence.
+At each chosen period these properties persist on an open set
+of inputs, allowing a smaller variance bound.
+\end{indextheorem}
+
+A negative sign requires an odd number of real multipliers
+greater than one, counted with algebraic multiplicity, since
+nonreal pairs contribute positive factors. Thus at least one
+additional response is unstable. Positive index alone does
+not imply stability. The result predicts neither coexistence
+of stable responses nor a way to produce these modulations
+by varying osmolarity.
+
+\textbf{Moving multipliers off the unit circle.}
+For a positive response $x$ interpolate $x_u=(1-u)x+u x_*$
+for $0\le u\le1$. Write $b_0,k_0$ for the baseline associations.
+Choose the new rates pointwise by
+\[
+ b_u=\frac{(1-u)b(\tau)pr+u b_0p_*r_*}{p_u r_u},\qquad
+ k_u=\frac{(1-u)k(\tau)ay+u k_0a_*y_*}{a_u y_u}.
+\]
+Treating the two association fluxes as independent makes the
+equations affine in state and fluxes, so $x_u$ solves them exactly.
+All denominators stay positive. The iterated integral series
+for the variational equation gives analytic dependence of $M_u$
+on $u$. At $u=1$ local exponential stability places the spectrum
+inside the unit disk. Thus $\det(\mathrm{Id}-M_u\otimes M_u)$
+is analytic and nonzero at one. A multiplier of modulus one
+would give a zero through its product with its conjugate.
+Arbitrarily small positive $u$ therefore give hyperbolicity.
+
+\textbf{Making the count finite.} Start with the two responses
+of Theorem~\ref{thm:entrainment} and make the distant one
+hyperbolic so it persists. At positive growth take the compact
+convex class of prescribed totals. At zero growth intersect it
+with $W\ge w_0$ for the small positive barrier used above.
+In both cases the map preserves this set and all positive
+periodic responses are interior. The production equations
+and the barrier exclude boundary fixed points.
+
+The endpoint derivative argument still applies along every
+positive forced response since the annihilating adjoint
+eliminates both binding terms. By compactness, finitely many
+pairs of smooth pulses together give surjectivity in their
+amplitudes at every fixed point, also for nearby amplitudes.
+Thus the joint zero set of $P_T(x)-x$ in states and amplitudes
+is a smooth manifold. Sard's theorem applied to its projection
+onto amplitudes gives arbitrarily small regular values.
+There $\mathrm{Id}-M$ is invertible at every fixed point.
+Isolation and compactness give finiteness. The implicit function
+theorem and compactness preserve the list under small changes.
+Apply the interpolation successively to make all responses
+hyperbolic, preserving those already treated. At period $n$
+the combined changes can be smaller than $1/n$ in the first
+$n$ smooth norms. They need no longer be confined to one pulse.
+
+\textbf{The index sum.} Deforming the period map by straight
+lines to a constant interior map preserves boundary exclusion.
+The Brouwer degree of $\mathrm{Id}-P_T$ at zero is therefore
+one. Each fixed point contributes the sign of its determinant.
+The local contraction contributes $+1$, so the remaining signs
+sum to zero. Conversely, unforced convergence leaves only the
+local contraction for sufficiently weak inputs.
+
+Every other response avoids the fixed local trapping ball at
+all phases. If a variance tended to zero along a subsequence,
+a weak limit of the uniform time distributions over the periods
+would have that variance zero. Periodicity and continuous
+dependence on each fixed time interval make the limit invariant
+for the unforced flow. It avoids the equilibrium and, at zero
+growth, $P_0$, contradicting the \gc{35_gap.md}{variance bound}.
+Hyperbolicity and continuity give persistence at each period.
+See the \gc{166_index.md}{index argument}.
 
 \Needspace{18\baselineskip}
 \subsection*{Periodic binding at the closed threshold}
