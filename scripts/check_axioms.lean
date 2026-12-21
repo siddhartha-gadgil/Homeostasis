@@ -939,3 +939,12 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.lag_stock
 #print axioms LeanTheory.CRN.Design.Critical.Driven.lag_global
 #print axioms LeanTheory.CRN.Design.Critical.Driven.lag_family
+#print axioms LeanTheory.CRN.Design.Critical.Driven.free_input
+#print axioms LeanTheory.CRN.Design.Critical.Driven.joint_speed
+#print axioms LeanTheory.CRN.Design.Critical.Driven.input_stock
+#print axioms LeanTheory.CRN.Design.Critical.Driven.joint_input
+#print axioms LeanTheory.CRN.Design.Critical.Driven.excess_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.thirty_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.excess_small
+#print axioms LeanTheory.CRN.Design.Critical.Driven.excess_family
+#print axioms LeanTheory.CRN.Design.Critical.Driven.realize_output

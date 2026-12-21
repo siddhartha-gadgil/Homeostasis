@@ -57,6 +57,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Supply near replacement](reasoning/2026-12-19-global-convergence/234_capacity.md) uses only bulk pools and an ATP branch rate comparison.
 [ATP occupancy](reasoning/2026-12-19-global-convergence/235_atp.md) counts free and ATP-bound EnvZ together in a 90% replacement test.
 [Donor speed](reasoning/2026-12-19-global-convergence/236_lag.md) gives a 92% supply criterion with unrestricted nucleotide order and no lower phosphorylation cutoff.
+[Supply excess](reasoning/2026-12-19-global-convergence/237_excess.md) compares unused capacity with both regulator pools and treats arbitrary ratios of totals.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

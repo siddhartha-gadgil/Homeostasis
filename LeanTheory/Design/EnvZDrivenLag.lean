@@ -91,13 +91,15 @@ theorem lag_release (hk : ∀ i, 0 < k i) (hm : 0 < m)
 
 
 /-- Replace the nucleotide ordering by donor speed control. -/
-theorem lag_stock (hk : ∀ i, 0 < k i) (hm : 0 < m)
+theorem input_stock (hk : ∀ i, 0 < k i) (hm : 0 < m)
     (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
     (h : ∀ i, Peak S (obs y i) (M i))
     (hmin : ∀ x ∈ S, 0.8 * y 4 ≤ x 4)
-    (hz : 0.92 * E ≤ y 1 + y 2) (hr : E ≤ 0.043 * y 4)
+    (hz : 0.92 * E ≤ y 1 + y 2)
     {σ : ℝ} (hσ : 1 ≤ σ) (hl : 9 * y 7 * σ ≤ y 1 + y 2)
-    (hv : E * M 4 ≤ 0.49 * y 4 * σ * M 6) :
+    {V : ℝ} (hv : 0 ≤ V) (hv₀ : ∀ x ∈ S, |x 4 - y 4| ≤ V)
+    (hw : E * V / y 4 ≤ 0.49 * σ * M 6 +
+      0.043 * (M 3 + E * V / y 4)) :
     (y 1 + y 2) * (M 0 - M 6) ≤ 9 * y 0 * σ * M 6 := by
   have he : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E :=
     congrFun (equilibrium_totals hm y hy.2) 0
@@ -108,20 +110,40 @@ theorem lag_stock (hk : ∀ i, 0 < k i) (hm : 0 < m)
   have hi : k 1 * y 1 = (k 0 + m) * y 0 + m * y 7 := by linarith only [h₀,h₇]
   have hb : 11 * k 1 * y 1 ≤ (k 0 + m) * (y 1 + y 2) := by
     linarith only [hi,mul_le_mul_of_nonneg_left hs (add_pos (hk 0) hm).le,mul_pos (hk 0) (hy.1 7)]
-  obtain ⟨D,hD,hd,hS₁,hS₂⟩ := donor_speed hk hm hy hS h hmin hz
+  obtain ⟨D,hD,hd,hS₁,hS₂⟩ := joint_speed hk hm hy hS h hmin hz hv hv₀
   have hn := lag_release hk hm hy hS h hD hd
   have hX : 11 * (M 0 - M 6) ≤ M 3 + D := by
     apply le_of_mul_le_mul_left _ (mul_pos (add_pos (hk 0) hm) (add_pos (hy.1 1) (hy.1 2)))
     linarith only [hn,mul_le_mul_of_nonneg_right hb (add_nonneg (h 3).pos hD),
       mul_nonneg (mul_pos hm (add_pos (hy.1 1) (hy.1 2))).le (h 6).pos]
+  have hU : M 3 + D ≤ 9 * σ * M 6 := by
+    linarith only [hX,hw,hS₁,hS₂,mul_le_mul_of_nonneg_right hσ (h 6).pos,(h 6).pos]
+  apply le_of_mul_le_mul_left _ (add_pos (hk 0) hm)
+  linarith only [hn,mul_le_mul_of_nonneg_left hU (mul_pos (hk 1) (hy.1 1)).le,
+    congrArg (fun t => t * σ * M 6) hi,mul_le_mul_of_nonneg_right hl (mul_nonneg hm.le (h 6).pos)]
+
+/-- Separate triangle comparison for the regulator input. -/
+theorem lag_stock (hk : ∀ i, 0 < k i) (hm : 0 < m)
+    (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
+    (h : ∀ i, Peak S (obs y i) (M i))
+    (hmin : ∀ x ∈ S, 0.8 * y 4 ≤ x 4)
+    (hz : 0.92 * E ≤ y 1 + y 2) (hr : E ≤ 0.043 * y 4)
+    {σ : ℝ} (hσ : 1 ≤ σ) (hl : 9 * y 7 * σ ≤ y 1 + y 2)
+    (hv : E * M 4 ≤ 0.49 * y 4 * σ * M 6) :
+    (y 1 + y 2) * (M 0 - M 6) ≤ 9 * y 0 * σ * M 6 := by
   have hw : E * (M 4 + M 5) / y 4 ≤ 0.49 * σ * M 6 + 0.043 * M 5 := by
     rw [div_le_iff₀ (hy.1 4)]
     linarith only [hv,mul_le_mul_of_nonneg_right hr (h 5).pos]
   have hc := (cycle_split hk hm hy hS h).1
-  have hU : M 3 + D ≤ 9 * σ * M 6 := by
-    linarith only [hc,hX,hw,hS₁,hS₂,mul_le_mul_of_nonneg_right hσ (h 6).pos,(h 6).pos]
-  apply le_of_mul_le_mul_left _ (add_pos (hk 0) hm)
-  linarith only [hn,mul_le_mul_of_nonneg_left hU (mul_pos (hk 1) (hy.1 1)).le,
-    congrArg (fun t => t * σ * M 6) hi,mul_le_mul_of_nonneg_right hl (mul_nonneg hm.le (h 6).pos)]
+  apply input_stock hk hm hy hS h hmin hz hσ hl (add_nonneg (h 4).pos (h 5).pos) _
+    (by linarith only [hw,hc])
+  intro x hx
+  have h₁ : x 4 + x 5 + x 6 + x 7 = R := congrFun (hS.totals x hx) 1
+  have h₂ : y 4 + y 5 + y 6 + y 7 = R := congrFun (equilibrium_totals hm y hy.2) 1
+  have hs : x 4 - y 4 = -(obs y 4 x + obs y 5 x) := by
+    norm_num [obs,Filters.read]
+    linarith only [h₁,h₂]
+  rw [hs,abs_neg]
+  exact (abs_add_le _ _).trans (add_le_add ((h 4).bound x hx) ((h 5).bound x hx))
 
 end LeanTheory.CRN.Design.Critical.Driven

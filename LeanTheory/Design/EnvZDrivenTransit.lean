@@ -20,12 +20,13 @@ variable {k : Fin 11 → ℝ} {m E R : ℝ} {y : State}
 
 /-- The transfer complex is driven by the donor stock and the free
 regulator error. Use instantaneous sensor and steady regulator. -/
-theorem transfer_bound (hk : ∀ i, 0 < k i) (hm : 0 < m)
+theorem free_input (hk : ∀ i, 0 < k i) (hm : 0 < m)
     (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
-    (h : ∀ i, Peak S (obs y i) (M i)) {P : ℝ} (hp : ∀ x ∈ S, x 3 ≤ P) :
+    (h : ∀ i, Peak S (obs y i) (M i)) {P : ℝ} (hp : ∀ x ∈ S, x 3 ≤ P)
+    {V : ℝ} (hv₀ : ∀ x ∈ S, |x 4 - y 4| ≤ V) :
     let L := k 5 * y 4 + k 6 + k 7 + m
     let g := k 7 * (k 5 * y 4) / L
-    let W := P * (M 4 + M 5) / y 4
+    let W := P * V / y 4
     k 7 * M 5 ≤ g * (M 3 + W) ∧
     3 * (m + g) * M 3 ≤ 5 * (k 4 * M 2 + g * W) := by
   intro L g W
@@ -51,14 +52,9 @@ theorem transfer_bound (hk : ∀ i, 0 < k i) (hm : 0 < m)
     have hp := hp x hx
     have hr : x 4 + x 5 + x 6 + x 7 = R := congrFun (hS.totals x hx) 1
     have hr' : y 4 + y 5 + y 6 + y 7 = R := congrFun (equilibrium_totals hm y hy.2) 1
-    have hs : x 4 - y 4 = -(obs y 4 x + obs y 5 x) := by
-      norm_num [obs,Filters.read]
-      linarith only [hr,hr']
-    have hb : |x 4 - y 4| ≤ M 4 + M 5 := by
-      rw [hs,abs_neg]
-      exact (abs_add_le _ _).trans (add_le_add ((h 4).bound x hx) ((h 5).bound x hx))
+    have hb := hv₀ x hx
     rw [equation hm hy hS x hx]
-    have hi : L * (g * W) = k 7 * k 5 * (P * (M 4 + M 5)) := by
+    have hi : L * (g * W) = k 7 * k 5 * (P * V) := by
       have hrp := hy.1 4
       unfold g W
       field_simp
@@ -87,6 +83,25 @@ theorem transfer_bound (hk : ∀ i, 0 < k i) (hm : 0 < m)
   constructor <;> linarith only [h₁,h₂ x hx,h₃,
     mul_le_mul_of_nonneg_left ((h 2).bound x hx) (hk 4).le]
 
+
+/-- Separate triangle bounds for the two parts of the regulator error. -/
+theorem transfer_bound (hk : ∀ i, 0 < k i) (hm : 0 < m)
+    (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
+    (h : ∀ i, Peak S (obs y i) (M i)) {P : ℝ} (hp : ∀ x ∈ S, x 3 ≤ P) :
+    let L := k 5 * y 4 + k 6 + k 7 + m
+    let g := k 7 * (k 5 * y 4) / L
+    let W := P * (M 4 + M 5) / y 4
+    k 7 * M 5 ≤ g * (M 3 + W) ∧
+    3 * (m + g) * M 3 ≤ 5 * (k 4 * M 2 + g * W) := by
+  apply free_input hk hm hy hS h hp
+  intro x hx
+  have hr : x 4 + x 5 + x 6 + x 7 = R := congrFun (hS.totals x hx) 1
+  have hr' : y 4 + y 5 + y 6 + y 7 = R := congrFun (equilibrium_totals hm y hy.2) 1
+  have hs : x 4 - y 4 = -(obs y 4 x + obs y 5 x) := by
+    norm_num [obs,Filters.read]
+    linarith only [hr,hr']
+  rw [hs,abs_neg]
+  exact (abs_add_le _ _).trans (add_le_add ((h 4).bound x hx) ((h 5).bound x hx))
 
 /-- The full sensor total bounds the available donor. -/
 theorem transit_filter (hk : ∀ i, 0 < k i) (hm : 0 < m)

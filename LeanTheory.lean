@@ -237,6 +237,8 @@ public import LeanTheory.Design.EnvZDrivenSpeed
 public import LeanTheory.Design.EnvZDrivenLag
 public import LeanTheory.Design.EnvZDrivenLagGlobal
 public import LeanTheory.Design.EnvZDrivenLagFamily
+public import LeanTheory.Design.EnvZDrivenExcess
+public import LeanTheory.Design.EnvZDrivenExcessFamily
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay
