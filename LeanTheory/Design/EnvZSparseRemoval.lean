@@ -116,11 +116,11 @@ theorem sparse_budget (k : Fin 11 → ℝ) (m E R γ θ : ℝ) (x : State)
 
 /-- At high phosphorylation the required exit rate decreases in proportion
 to the conditional occupancy of the removal complex. -/
-theorem scaled_sparse (k : Fin 11 → ℝ) (m E R f γ θ : ℝ) (x : State)
+theorem absolute_sparse (k : Fin 11 → ℝ) (m E R f γ θ : ℝ) (x : State)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     {W : ℝ} (hew : E ≤ W) (hR : 35 * W ≤ R) (hf : x 6 + x 7 = f * R)
-    (hf₀ : 0.24 ≤ f) (hf₁ : f ≤ 3 / 10)
+    (lo : 8.4 * W ≤ f * R) (hf₁ : f ≤ 3 / 10)
     (hg : γ = 1 / 2 ∨ (x 0 + x 7) / (x 0 + x 7 + x 1) ≤ γ)
     (hd : x 7 / (x 0 + x 7 + x 1) ≤ θ) (hs : θ ≤ 1 / 2)
     (ha : γ * Sensor.ratio k * E ≤ W)
@@ -129,7 +129,6 @@ theorem scaled_sparse (k : Fin 11 → ℝ) (m E R f γ θ : ℝ) (x : State)
   have hr : 0 < R := by linarith
   have he : x 0 + x 1 + x 2 + x 3 + x 5 + x 7 = E := congrFun tx 0
   have ht : x 4 + x 5 + x 6 + x 7 = R := congrFun tx 1
-  have lo := mul_le_mul_of_nonneg_right hf₀ hr.le
   have hi := mul_le_mul_of_nonneg_right hf₁ hr.le
   have hX := add_pos (hx.1 0) (hx.1 7)
   have hZ := add_pos hX (hx.1 1)
@@ -186,9 +185,18 @@ theorem scaled_sparse (k : Fin 11 → ℝ) (m E R f γ θ : ℝ) (x : State)
   obtain ⟨hz',hj⟩ := sparse_budget k m E R γ₀ θ₀ x hk hm hγ₀ hx l (G := 2) (Z := 2.4)
     hb₀ hcost ⟨by norm_num,by norm_num,Or.inl le_rfl⟩
     (by linarith [hx.1 2,hx.1 3,hx.1 7])
-  obtain ⟨ρ,Y,a,b,n,t,g⟩ := ScaledShare.sucrose W R (x 6) (x 4) (x 7)
-    (hx.1 7).le hw₀ hR (by linarith) (by linarith)
-    (by linarith [hx.1 0,hx.1 1,hx.1 2,hx.1 3,hx.1 7])
+  let R₀ := min R ((x 6 + x 7) * (25 / 6))
+  have hle : R₀ ≤ R := min_le_left _ _
+  have h₀ : 35 * W ≤ R₀ := le_min hR (by linarith only [lo,hf])
+  have hup : x 6 + x 7 ≤ 0.30 * R₀ := by
+    unfold R₀
+    rcases le_total R ((x 6 + x 7) * (25 / 6)) with hp|hp
+    · rw [min_eq_left hp]; linarith only [hi,hf]
+    rw [min_eq_right hp]; linarith only [hx.1 6,hx.1 7]
+  obtain ⟨ρ,Y,a,b,n,t,g₀⟩ := ScaledShare.sucrose W R₀ (x 6) (x 4) (x 7)
+    (hx.1 7).le hw₀ h₀ (by linarith only [show R₀ ≤ (x 6 + x 7) * (25 / 6) from min_le_right _ _])
+    hup (by linarith [hx.1 0,hx.1 1,hx.1 2,hx.1 3,hx.1 7])
+  have g := extend_band hle g₀
   obtain ⟨h₁,h₂,h₃,h₄,hgain⟩ := ScaledShare.band_gain 2.4 W R (x 6) (x 4) (x 7) ρ Y a b n t z
     hw₀ (hx.1 6) (hx.1 4) (by linarith) hz hz' g
   have hw : Width l x E ((1 + z - 2 * z * (max 0 (x 7 - W / 2) / W)) * W) := by
@@ -221,6 +229,20 @@ theorem scaled_sparse (k : Fin 11 → ℝ) (m E R f γ θ : ℝ) (x : State)
   exact mul_le_mul_of_nonneg_left (enlarge_gain ((one_div_pos.mpr (hx.1 6)).le.trans h₁)
     ((one_div_pos.mpr (hx.1 4)).le.trans h₂)
     (mul_nonneg (by norm_num) (sub_nonneg.mpr hz')) hew) (by norm_num)
+
+theorem scaled_sparse (k : Fin 11 → ℝ) (m E R f γ θ : ℝ) (x : State)
+    (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
+    (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
+    {W : ℝ} (hew : E ≤ W) (hR : 35 * W ≤ R) (hf : x 6 + x 7 = f * R)
+    (hf₀ : 0.24 ≤ f) (hf₁ : f ≤ 3 / 10)
+    (hg : γ = 1 / 2 ∨ (x 0 + x 7) / (x 0 + x 7 + x 1) ≤ γ)
+    (hd : x 7 / (x 0 + x 7 + x 1) ≤ θ) (hs : θ ≤ 1 / 2)
+    (ha : γ * Sensor.ratio k * E ≤ W)
+    (hslow : 2 * θ * m * (x 6 + E) ≤ 2 * θ * k 9 * E + 0.4 * (k 9 + k 10) * W) :
+    Cut.ClassGlobal k m E R := by
+  have hr : 0 < R := by linarith only [hE,hew,hR]
+  exact absolute_sparse k m E R f γ θ x hk hm hE hx tx hew hR hf
+    (by linarith only [hR,mul_le_mul_of_nonneg_right hf₀ hr.le]) hf₁ hg hd hs ha hslow
 
 /-- At high phosphorylation the required exit rate decreases in proportion
 to the conditional occupancy of the removal complex. -/

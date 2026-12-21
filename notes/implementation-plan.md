@@ -50,6 +50,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Low occupancy](reasoning/2026-12-19-global-convergence/227_exit_free.md) gives global stability without a chemical exit bound by treating both sides of a growth threshold.
 [Cumulative ADP control](reasoning/2026-12-19-global-convergence/228_energy.md) extends the exit-independent theorem to one complex in 17 ADP-loaded sensors.
 [Slow chemical exit](reasoning/2026-12-19-global-convergence/229_branch.md) requires no nucleotide competition test at low removal occupancy.
+[Catalysis and dissociation](reasoning/2026-12-19-global-convergence/230_catalysis.md) separates the two chemical exits using a piecewise linear norm.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

@@ -211,6 +211,12 @@ public import LeanTheory.Design.EnvZEnergyGlobal
 public import LeanTheory.Design.EnvZEnergyExample
 public import LeanTheory.Design.EnvZEnergyBranch
 public import LeanTheory.Design.EnvZEnergyFamily
+public import LeanTheory.Design.EnvZFacetCost
+public import LeanTheory.Design.EnvZFacetSupport
+public import LeanTheory.Design.EnvZFacetGlobal
+public import LeanTheory.Design.EnvZFacetCatalysis
+public import LeanTheory.Design.EnvZFacetPools
+public import LeanTheory.Design.EnvZFacetFamily
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay
