@@ -735,3 +735,5 @@ without certified integration error bounds.
 [203](203_share.md) removes the sensor occupancy hypothesis by compensating for bound OmpR-P in the sensor gain.
 
 [204](204_allocation.md) allows a kinetic turnover comparison in place of the growth load bound.
+
+[205](205_cycle.md) proves a residence time test independent of ADP capture and a fixed-total family with unbounded competition.

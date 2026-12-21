@@ -585,3 +585,13 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Damping.alternatives
 #print axioms LeanTheory.CRN.Design.Critical.Damping.slow_balances
 #print axioms LeanTheory.CRN.Design.Critical.Damping.slow_separation
+#print axioms LeanTheory.CRN.Design.Critical.Damping.share_of_width
+#print axioms LeanTheory.CRN.Design.Critical.Damping.share_global
+#print axioms LeanTheory.CRN.Design.Critical.Damping.accounting
+#print axioms LeanTheory.CRN.Design.Critical.Damping.time_bound
+#print axioms LeanTheory.CRN.Design.Critical.Damping.cycle_global
+#print axioms LeanTheory.CRN.Design.Critical.Damping.capture_independent
+#print axioms LeanTheory.CRN.Design.Critical.Damping.capture_range
+#print axioms LeanTheory.CRN.Design.Critical.Damping.capture_test
+#print axioms LeanTheory.CRN.Design.Critical.Damping.fixed_family
+#print axioms LeanTheory.CRN.Design.Critical.Damping.capture_separation

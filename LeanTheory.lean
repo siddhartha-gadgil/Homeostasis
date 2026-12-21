@@ -146,6 +146,9 @@ public import LeanTheory.Design.EnvZJointGlobal
 public import LeanTheory.Design.EnvZShareNumbers
 public import LeanTheory.Design.EnvZShareBudget
 public import LeanTheory.Design.EnvZShareGlobal
+public import LeanTheory.Design.EnvZCycleBalance
+public import LeanTheory.Design.EnvZCycleGlobal
+public import LeanTheory.Design.EnvZCycleFamily
 public import LeanTheory.Design.EnvZStockExample
 public import LeanTheory.Design.EnvZWeightedNorm
 public import LeanTheory.Design.EnvZFilterGain

@@ -17,12 +17,13 @@ namespace LeanTheory.CRN.Design.Critical.Damping
 open Phase Sensor
 
 /-- Arbitrary sensor occupancy and catalytic removal flux. -/
-theorem alternatives (k : Fin 11 → ℝ) (m E R f : ℝ) (x : State)
+theorem share_global (k : Fin 11 → ℝ) (m E R f : ℝ) (x : State)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (hR : 35 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
-    (ha : Sensor.ratio k ≤ 2) (hd : loadRate m E R f ≤ k 9 ∨
-      ceiling (k 2) (k 3) (k 4) (k 7) ≤ k 9 + 2 * (k 9 + k 10)) :
+    (l : Potential (freeze k x hk hx.1) (k 10))
+    (hboth : l.a + l.extra ≤ 2 ∧ l.rate * x 3 / x 4 ≤ 1 / 4 * (2 - (l.a + l.extra)) *
+      (m + k 8 * ((k 10 + l.rate) / (k 9 + k 10)) * x 0)) :
     Cut.ClassGlobal k m E R := by
   have hr : 0 < R := by linarith
   have he : x 0 + x 1 + x 2 + x 3 + x 5 + x 7 = E := congrFun tx 0
@@ -33,31 +34,8 @@ theorem alternatives (k : Fin 11 → ℝ) (m E R f : ℝ) (x : State)
   have hh : x 7 ≤ E := by linarith [hx.1 0,hx.1 1,hx.1 2,hx.1 3,hx.1 5]
   obtain ⟨ρ,Y,a,b,n,t,g⟩ := Share.cover E R (x 6) (x 4) (x 7) (hx.1 7).le hE hR
     (by linarith) (by linarith) (by linarith)
-  obtain ⟨l⟩ := equilibrium_potential k m E R x hk hm hx tx
-    (by change Sensor.ratio k * E ≤ x 6; linarith [mul_le_mul_of_nonneg_right ha hE.le])
   let z := l.a + l.extra
   have hz : 0 ≤ z := add_nonneg (l.bounds (hk 10).le).1 (le_max_left _ _)
-  have hboth : z ≤ 2 ∧ l.rate * x 3 / x 4 ≤ 1/4 * (2 - z) *
-      (m + k 8 * ((k 10 + l.rate) / (k 9 + k 10)) * x 0) := by
-    rcases hd with hd|hd
-    · have hK : k 10 ≤ (freeze k x hk hx.1).K := le_add_of_nonneg_left (hk 9).le
-      have hl := (l.range (hk 10).le hK x (fun i => (hx.1 i).le) tx).1
-      have hn : l.rate ≤ k 9 := by
-        apply le_trans _ hd
-        apply (le_div_iff₀ hE).mpr
-        rw [potential_rate k m E R x hk hx l tx]
-        apply mul_le_mul_of_nonneg_left _ hm
-        unfold Potential.W
-        linarith [hx.1 7]
-      have hO : (k 10 + l.rate) / (freeze k x hk hx.1).K ≤ 1 := by
-        apply (div_le_one (add_pos (hk 9) (hk 10))).mpr
-        linarith
-      have hex : l.extra = 0 := max_eq_left (sub_nonpos.mpr hO)
-      unfold z
-      rw [hex,add_zero]
-      exact ⟨le_trans (l.bounds (hk 10).le).2.1 ha,
-        transfer k m E R x hk hm hx l ha (1/4) (by linarith)⟩
-    exact budget k m E R x hk hm hx l ha hd (by linarith)
   obtain ⟨hz',htr⟩ := hboth
   obtain ⟨h₁,h₂,h₃,h₄,hs⟩ := Share.band_gain E R (x 6) (x 4) (x 7) ρ Y a b n t z
     hE (hx.1 6) (hx.1 4) hh hz hz' g
@@ -86,6 +64,48 @@ theorem alternatives (k : Fin 11 → ℝ) (m E R f : ℝ) (x : State)
   exact endpoint_share k m E R _ x hk hm hE hx tx l hj y ty _ _ _ h₁ h₂ h₃ h₄
     1.012 _ ((1+z)*E + ρ*E) ((1+z)*E + E) (by norm_num)
     (by positivity) (by positivity) hw hy hs
+
+/-- Arbitrary sensor occupancy and catalytic removal flux. -/
+theorem alternatives (k : Fin 11 → ℝ) (m E R f : ℝ) (x : State)
+    (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
+    (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
+    (hR : 35 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
+    (ha : Sensor.ratio k ≤ 2) (hd : loadRate m E R f ≤ k 9 ∨
+      ceiling (k 2) (k 3) (k 4) (k 7) ≤ k 9 + 2 * (k 9 + k 10)) :
+    Cut.ClassGlobal k m E R := by
+  have hr : 0 < R := by linarith
+  have he : x 0 + x 1 + x 2 + x 3 + x 5 + x 7 = E := congrFun tx 0
+  have ht : x 4 + x 5 + x 6 + x 7 = R := congrFun tx 1
+  have lo := mul_le_mul_of_nonneg_right hf₀ hr.le
+  have hi := mul_le_mul_of_nonneg_right hf₁ hr.le
+  have hc : x 5 ≤ E := by linarith [hx.1 0,hx.1 1,hx.1 2,hx.1 3,hx.1 7]
+  have hh : x 7 ≤ E := by linarith [hx.1 0,hx.1 1,hx.1 2,hx.1 3,hx.1 5]
+  obtain ⟨l⟩ := equilibrium_potential k m E R x hk hm hx tx
+    (by change Sensor.ratio k * E ≤ x 6; linarith [mul_le_mul_of_nonneg_right ha hE.le])
+  let z := l.a + l.extra
+  have hz : 0 ≤ z := add_nonneg (l.bounds (hk 10).le).1 (le_max_left _ _)
+  have hboth : z ≤ 2 ∧ l.rate * x 3 / x 4 ≤ 1/4 * (2 - z) *
+      (m + k 8 * ((k 10 + l.rate) / (k 9 + k 10)) * x 0) := by
+    rcases hd with hd|hd
+    · have hK : k 10 ≤ (freeze k x hk hx.1).K := le_add_of_nonneg_left (hk 9).le
+      have hl := (l.range (hk 10).le hK x (fun i => (hx.1 i).le) tx).1
+      have hn : l.rate ≤ k 9 := by
+        apply le_trans _ hd
+        apply (le_div_iff₀ hE).mpr
+        rw [potential_rate k m E R x hk hx l tx]
+        apply mul_le_mul_of_nonneg_left _ hm
+        unfold Potential.W
+        linarith [hx.1 7]
+      have hO : (k 10 + l.rate) / (freeze k x hk hx.1).K ≤ 1 := by
+        apply (div_le_one (add_pos (hk 9) (hk 10))).mpr
+        linarith
+      have hex : l.extra = 0 := max_eq_left (sub_nonpos.mpr hO)
+      unfold z
+      rw [hex,add_zero]
+      exact ⟨le_trans (l.bounds (hk 10).le).2.1 ha,
+        transfer k m E R x hk hm hx l ha (1/4) (by linarith)⟩
+    exact budget k m E R x hk hm hx l ha hd (by linarith)
+  exact share_global k m E R f x hk hm hE hx tx hR hf hf₀ hf₁ l hboth
 
 /-- Arbitrary sensor occupancy and catalytic removal flux. -/
 theorem abundance (k : Fin 11 → ℝ) (m E R f : ℝ) (x : State)
