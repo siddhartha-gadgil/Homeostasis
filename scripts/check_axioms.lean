@@ -1004,3 +1004,15 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.release_rates
 #print axioms LeanTheory.CRN.Design.Critical.Driven.release_family
 #print axioms LeanTheory.CRN.Design.Critical.Driven.release_unbounded
+#print axioms LeanTheory.CRN.Design.Critical.Driven.load_eq
+#print axioms LeanTheory.CRN.Design.Critical.Driven.high_speed
+#print axioms LeanTheory.CRN.Design.Critical.Driven.high_limit
+#print axioms LeanTheory.CRN.Design.Critical.Driven.twin_peak
+#print axioms LeanTheory.CRN.Design.Critical.Driven.low_speed
+#print axioms LeanTheory.CRN.Design.Critical.Driven.partition_bound
+#print axioms LeanTheory.CRN.Design.Critical.Driven.twin_stock
+#print axioms LeanTheory.CRN.Design.Critical.Driven.twin_floor
+#print axioms LeanTheory.CRN.Design.Critical.Driven.pools_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.stimulated_pools
+#print axioms LeanTheory.CRN.Design.Critical.Driven.twin_family
+#print axioms LeanTheory.CRN.Design.Critical.Driven.twin_unbounded

@@ -260,6 +260,10 @@ public import LeanTheory.Design.EnvZDrivenCeiling
 public import LeanTheory.Design.EnvZDrivenFastFloor
 public import LeanTheory.Design.EnvZDrivenRelease
 public import LeanTheory.Design.EnvZDrivenReleaseFamily
+public import LeanTheory.Design.EnvZDrivenTwin
+public import LeanTheory.Design.EnvZDrivenTwinStock
+public import LeanTheory.Design.EnvZDrivenTwinFloor
+public import LeanTheory.Design.EnvZDrivenTwinFamily
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay

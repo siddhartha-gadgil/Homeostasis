@@ -64,6 +64,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Joint output and removal control](reasoning/2026-12-19-global-convergence/241_joint.md) permits arbitrarily slow positive growth at fixed rates and a nonvanishing phosphorylated fraction.
 [Relative donor errors](reasoning/2026-12-19-global-convergence/242_relative.md) allow either ordering of nucleotide exit rates and an unbounded donor-to-complex ratio.
 [ADP release](reasoning/2026-12-19-global-convergence/243_release.md) removes the peak occupancy hypothesis and gives alternative comparisons between chemical exit rates.
+[Concentration-only theorem](reasoning/2026-12-19-global-convergence/244_twin.md) uses two phosphate maxima to dispense with all explicit rate and flux hypotheses.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal
