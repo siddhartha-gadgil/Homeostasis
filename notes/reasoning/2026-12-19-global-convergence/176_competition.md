@@ -135,4 +135,17 @@ of duration. Through every cluster point there is a complete solution
 with all sensor coordinates fixed at their equilibrium values. The
 removal-complex derivative then fixes free OmpR-P and the regulator
 total fixes free OmpR. No local stability result is required.
-The implication from the simple tradeoff still needs a Lean check.
+
+## Lean closure on prescribed totals
+
+Sensor.measured_convergence in EnvZMeasured proves the implication
+for every nonnegative forward solution on the prescribed totals.
+EnvZTradeoff uses exact Bernstein expansions on the unit square.
+Set z = 10(x − 1/5) and w = 15δ/2. A bilinear chord in z,t bounds
+the Euclidean norm of (x − t/30, 1 − ρ) from above, as certified by
+expanding the difference of squares. Take α at its allowed maximum
+6/5 − 9δ in the width. After clearing both positive free-pool
+denominators the resulting slack is affine in t. At each endpoint,
+a positive Bernstein expansion in z,w of bidegree (4,2) certifies
+strict positivity. The rational constants and all polynomial identities
+are checked in Lean. No sampling or floating point estimates are assumed.

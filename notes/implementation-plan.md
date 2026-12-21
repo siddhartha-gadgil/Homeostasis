@@ -790,3 +790,11 @@ closed boundary exception under a strict scalar gain test, without
 a tail assumption. EnvZCentered and EnvZSmallGain assemble the
 estimates. Build and axiom audit pass for 10,671 declarations.
 Next check that the abundance and kinetic tradeoff in 176 imply the test.
+
+### Prescribed-total convergence under the competition tradeoff
+
+EnvZMeasured proves Sensor.measured_convergence for the inequalities
+in 176, including zero dilution and its stationary exception. The exact
+polynomial certificates are in EnvZTradeoff. Both pass the axiom audit.
+The next extension is to remove the prescribed-total condition at
+positive dilution. The two totals relax exponentially to their targets.

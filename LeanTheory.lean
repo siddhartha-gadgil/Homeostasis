@@ -94,6 +94,8 @@ public import LeanTheory.Design.EnvZFeedbackInputs
 public import LeanTheory.Design.EnvZCentered
 public import LeanTheory.Design.EnvZSmallGain
 public import LeanTheory.Design.EnvZGainConvergence
+public import LeanTheory.Design.EnvZTradeoff
+public import LeanTheory.Design.EnvZMeasured
 public import LeanTheory.Design.EnvZEnergy
 public import LeanTheory.Design.EnvZExclusion
 public import LeanTheory.Design.EnvZFeasibility
