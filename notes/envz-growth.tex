@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 9f6d33b593ec3b23ece2889efd63676c68a0f627/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo d1bca8cae423008694f48d0a6feb9cacace71365/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 9f6d33b593ec3b23ece2889efd63676c68a0f627/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo d1bca8cae423008694f48d0a6feb9cacace71365/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -134,10 +134,10 @@ growth rates and totals remains open.
 The Lean stability proof of Theorem~\ref{thm:measured} combines
 $I/E\ge30$ and $20$--$30\%$ equilibrium phosphorylation with
 one of four tests, including one using only growth, ADP
-release and OmpR-P removal kinetics. At positive growth,
-Theorems~\ref{thm:stock} and~\ref{thm:residence} cover both
-low ADP occupancy and rapid return to ADP-bound states,
-even at $99\%$ occupancy in one model example. All require
+release and OmpR-P removal kinetics. Theorem~\ref{thm:stock} treats low
+ADP occupancy at positive growth. Rapid return to ADP-bound
+states can give stability even at zero growth and $99\%$
+occupancy in a model example (Theorem~\ref{thm:cycle}). All require
 the fraction at the growth rate tested. Counts \cite{CI}
 and fractions \cite{BWS} come from different strains. For rare ADP binding, Theorem~\ref{thm:rarecomplete}
 requires no phosphorylation measurement and allows arbitrary
@@ -361,9 +361,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 9f6d33b593ec3b23ece2889efd63676c68a0f627/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo d1bca8cae423008694f48d0a6feb9cacace71365/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 9f6d33b593ec3b23ece2889efd63676c68a0f627/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo d1bca8cae423008694f48d0a6feb9cacace71365/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9876,7 +9876,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 9f6d33b593ec3b23ece2889efd63676c68a0f627/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo d1bca8cae423008694f48d0a6feb9cacace71365/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{124}{physical_feedback}.}
@@ -10423,7 +10423,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 9f6d33b593ec3b23ece2889efd63676c68a0f627/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo d1bca8cae423008694f48d0a6feb9cacace71365/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -10628,9 +10628,9 @@ the integral bounds of Theorem~\ref{thm:stock} with width $W_b$.
 The same gain and limiting-path argument proves the conclusion.
 \end{proof}
 \proofs{\lean{EnvZResidence}{38}{free_floor},
-\lean{EnvZResidence}{90}{outside},
+\lean{EnvZResidence}{119}{outside},
 \lean{EnvZWeightedNorm}{57}{width_norms},
-\lean{EnvZResidenceGlobal}{23}{return_global},
+\lean{EnvZResidenceGlobal}{119}{return_global},
 \gc{199_return.md}{return argument}.}
 
 \begin{corollary}[An explicit return test]
@@ -10681,6 +10681,102 @@ $d=7$ and $V_0=\alpha$, so $E+V_0Z>2.9>11I/150$.
 \lean{EnvZResidenceExample}{63}{return_strict}.}
 This example separates the sufficient conditions. It provides
 no estimate of ADP occupancy in living cells.
+
+\subsection*{Rapid cycling without dilution}
+The lower bound on free OmpR obtained from $mS$ loses its force
+as growth slows with ADP release fixed. Instead, a first bound
+on the free pools can guarantee sufficient substrate for
+phosphate transfer. The resulting estimate for the return of
+EnvZ to the ADP-bound states then sharpens the original bound.
+
+\begin{theorem}[Rapid cycling down to zero growth]\label{thm:cycle}
+Let $m\ge0$ with positive kinetics, $I\ge30E>0$ and a positive
+equilibrium on these totals with $x=(y_*+h_*)/I\in[1/5,3/10]$.
+Assume $\alpha\le5$ and $d_m\le N$. Set $r_0=13I/30$.
+Suppose $v>0$ and $T\ge1$, $P\ge H\ge1$ satisfy the last
+four inequalities of Theorem~\ref{thm:residence} and
+\[
+ 2\alpha(A+m)E\le(11I/150-E)(m+v).
+\]
+Then the equilibrium is globally asymptotically stable with
+uniform attraction on compact sets of admissible starts. For
+$m>0$ all nonnegative starts are admissible. For $m=0$ prescribe
+the totals $E,I$ and exclude the stationary corner $P_0$.
+\end{theorem}
+\begin{proof}
+Since $y_*\ge I/5-E\ge5E$, the potential exists.
+Also $\lambda\le d_m\le N$, giving $\chi=0$. On any admissible
+compact set of complete trajectories the extremum argument
+of Theorem~\ref{thm:measuredpools} applies with the actual
+coefficient bound $\ell_a+\chi\le\alpha$. At zero growth,
+$a>0$ on these trajectories by the closed boundary argument,
+so $W<I+E$ and the extremum denominator is positive.
+The oscillations of $L,M$ are at most $(1+\alpha)E$ and
+$(2+\alpha)E$, respectively. Hence
+\[
+ |r-r_*|\le(2+\alpha)E,\qquad
+ r\ge (1-x)I-E-(2+\alpha)E\ge7I/10-8E\ge13I/30 .
+\]
+This estimate precedes the integral gain argument. With this
+lower bound, the maximum of $z+Tt+Pp+Hc$ gives the same
+control of $Y$ as in Theorem~\ref{thm:residence}, including
+when $m=0$ because $v>0$. The centered estimates therefore
+force each such set to consist of the equilibrium alone.
+At zero growth the closed drift identity at the positive
+equilibrium identifies $y_*$ with the set point, strictly below
+$I$. The closed barrier and the compact-family argument of
+Theorem~\ref{thm:measuredstable} give the stated conclusion.
+\end{proof}
+\proofs{\lean{EnvZCriticalLimit}{87}{Core.adp},
+\lean{EnvZPoolCluster}{98}{pool_core},
+\lean{EnvZResidence}{90}{outside_of_floor},
+\lean{EnvZResidenceGlobal}{23}{return_attractor},
+\lean{EnvZScarceSensor}{199}{class_global},
+\lean{EnvZResidenceClass}{23}{return_class},
+\gc{200_slow_growth.md}{closed and growing systems}.}
+
+\begin{corollary}[A test relative to ADP release and growth]
+Under the abundance and equilibrium fraction hypotheses of
+Theorem~\ref{thm:cycle}, set $q=2\alpha(A+m)$. It suffices that
+\[
+ \alpha\le5,\quad d_m\le N,\quad B\ge q+0.15C,\quad
+ F\ge23q,\quad bI\ge51q,\quad J\ge21q+U .
+\]
+\end{corollary}
+\begin{proof}
+Take $v=q$ and $(T,P,H)=(1.15,1.10,1.05)$. In particular
+$br_0(P-H)\ge51q(13/30)/20\ge1.10q$.
+The other return inequalities follow by substitution, and
+$qE\le(11I/150-E)(m+q)$ since $I\ge30E$.
+\end{proof}
+\proofs{\lean{EnvZResidenceClass}{58}{fast_cycle_global}.}
+At zero growth $q=2\alpha A$ remains positive. Neither OmpR-P
+binding $k$ nor catalytic removal $O$ appears explicitly,
+but the required phosphorylation fraction depends on both.
+
+\begin{corollary}[A closed example with high ADP occupancy]
+Take $m=0$, $E=1$, $I=30$ and
+\[
+ (A,B,C,D,F,b,U,J,k,N,O)=
+ \left(3,1068,2001,1,2000,\frac{800400}{9599},1,2000,
+ \frac{6000}{5251},10,50\right).
+\]
+The rapid cycling test applies while all four tests in
+Theorem~\ref{thm:measured} fail.
+\end{corollary}
+\begin{proof}
+Substitution gives the equilibrium vector of the preceding
+positive-growth example, with $x=1/5$ and $a_*+h_*=0.99$.
+Here $\alpha=2000/1068$ and $q=6\alpha<12$, verifying the
+cycling comparisons. Since $\alpha>6/5$, (i) and (ii) fail.
+The first terms in (iii) and (iv) are at least
+$kxI\,O/(KA)=10000/5251>6/5$.
+\end{proof}
+\proofs{\lean{EnvZResidenceClass}{82}{closed_balances},
+\lean{EnvZResidenceClass}{100}{closed_strict}.}
+The two examples use different kinetics. Their common equilibrium
+does not demonstrate preservation of the output as the growth
+rate changes in a single system.
 
 \subsection*{A relaxation time when both free regulator pools are abundant}
 When both free OmpR and free OmpR-P greatly outnumber EnvZ,
@@ -11871,7 +11967,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 9f6d33b593ec3b23ece2889efd63676c68a0f627/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo d1bca8cae423008694f48d0a6feb9cacace71365/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -12245,7 +12341,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 9f6d33b593ec3b23ece2889efd63676c68a0f627/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo d1bca8cae423008694f48d0a6feb9cacace71365/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -12287,8 +12383,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 9f6d33b593ec3b23ece2889efd63676c68a0f627/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 9f6d33b593ec3b23ece2889efd63676c68a0f627/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo d1bca8cae423008694f48d0a6feb9cacace71365/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo d1bca8cae423008694f48d0a6feb9cacace71365/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -12515,7 +12611,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 9f6d33b593ec3b23ece2889efd63676c68a0f627/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo d1bca8cae423008694f48d0a6feb9cacace71365/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
