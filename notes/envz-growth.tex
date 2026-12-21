@@ -23,9 +23,9 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 24396bf05a7f2eb2fa9e4821548f4cedcd0e5068/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 59d292d963b683d275c8890932af5b757e14f69e/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 24396bf05a7f2eb2fa9e4821548f4cedcd0e5068/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 59d292d963b683d275c8890932af5b757e14f69e/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -36,22 +36,21 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 {\small 21 December 2026 \qquad Mathematical biology \qquad N-008 / N-009}
 
 \begin{abstract}
-We prove global convergence in an eight-species model of
-EnvZ--OmpR signalling when seven first-order rates are sufficiently
-close to a common value. One neighbourhood works for every growth
-rate and all positive values of the protein totals, the two association
-constants and both exit rates of the transfer complex. At positive
-growth every nonnegative initial mixture approaches the unique
-positive equilibrium. At zero growth the limit depends on an
-OmpR threshold and an exceptional stationary mixture.
-The proof combines exact polyhedral certificates with a
-higher-dimensional Bendixson argument.
-We also prove in Lean a global convergence test combining
-at least thirtyfold OmpR excess and
-$20$--$30\%$ equilibrium phosphorylation with a tradeoff between
-nucleotide competition and complex turnover relative to growth.
-At positive growth initial protein totals are unrestricted.
-These hypotheses lack joint experimental verification.
+For the eight-species EnvZ--OmpR model we prove in Lean that
+every nonnegative initial mixture has a unique global nonnegative
+solution for all positive kinetics and nonnegative dilution.
+When seven first-order rates are near a common value, polyhedral
+certificates and a higher-dimensional Bendixson argument give
+global convergence uniformly in growth, protein totals, both
+association rates and both transfer-complex exit rates.
+Positive growth selects the unique positive equilibrium.
+At zero growth an OmpR threshold and an exceptional stationary
+mixture determine the limit.
+A second convergence test, verified in Lean, combines at least
+thirtyfold OmpR excess and $20$--$30\%$ equilibrium phosphorylation
+with a tradeoff between nucleotide competition and complex
+turnover relative to growth. Initial totals are unrestricted at
+positive growth. The hypotheses lack joint experimental verification.
 At positive growth a unique EnvZ abundance maximizes free
 OmpR-P. Near the closed abundance threshold, for arbitrary positive
 baseline kinetics, a scalar periodic equation gives the leading
@@ -322,6 +321,49 @@ limiting state has $p=E,\ y=Y$ and all other entries zero.
 \lean{EnvZOmpR}{109}{envz_steady_OmpRP},
 \lean{EnvZFeasibility}{16}{closed_feasible},
 \lean{EnvZGrowth}{23}{balances}.}
+
+\begin{theorem}[Global existence and uniqueness]\label{thm:initial}
+For all positive reaction rates and targets $E,I$, every $m\ge0$
+and every nonnegative initial vector $x_0$, there is a unique
+solution on $[0,\infty)$ starting at $x_0$. It remains
+nonnegative. Each protein total $P_x$ with target $P=E$ or $I$
+satisfies
+\[
+              P_{x(\tau)}=P+(P_{x_0}-P)e^{-m\tau}.
+\]
+\end{theorem}
+\begin{proof}
+The polynomial field $V$ including synthesis and dilution gives
+local existence and uniqueness. At any nonnegative state with
+$x_i=0$, every consumption term for species $i$ vanishes, so
+$V_i(x)\ge0$.
+
+On a finite solution interval choose a Lipschitz constant $L$
+in the maximum norm on a box containing the path and its
+coordinatewise positive part $x^+$. For $c>L$, suppose the
+minimum of $e^{-c\tau}x_i(\tau)$ over all coordinates and times
+is negative. It occurs at positive time. There
+$\|x-x^+\|_\infty=-x_i$ and $V_i(x)\ge Lx_i$ by the face
+inequality at $x^+$. The weighted coordinate thus has derivative
+at least $e^{-c\tau}(L-c)x_i>0$, impossible at the minimum
+even at the right endpoint.
+
+Solving the total balances gives the formula. Nonnegativity
+now bounds every coordinate in a fixed compact box. Uniform
+local existence on the box and uniqueness on overlaps continue
+the solution to every future time.
+\end{proof}
+\proofs{\lean{EnvZInitial}{28}{inward},
+\href{\repo 59d292d963b683d275c8890932af5b757e14f69e/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\lean{EnvZInitial}{41}{finite_totals},
+\href{\repo 59d292d963b683d275c8890932af5b757e14f69e/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\lean{EnvZInitial}{79}{initial_value}.}
+
+This covers preparations in which some species are absent,
+including initially empty pools. At zero growth the initial
+amounts fix the two totals. With positive growth each total
+approaches its synthesis target, even from zero. These facts
+alone leave open how phosphate is distributed at late times.
 
 \page{The exact cost of a prescribed free output}
 \label{sec:cost}
@@ -7925,23 +7967,24 @@ Suppose a positive equilibrium exists and
  \frac15\le\frac{y_*+h_*}{I}\le\frac3{10},\qquad
  \boxed{\alpha+9\delta\le6/5}.
 \]
-Then every nonnegative forward solution converges to the reference
-equilibrium. For $m>0$, $E,I$ are the synthesis targets and initial
-totals are arbitrary. For $m=0$ prescribe totals $E,I$ and exclude
-only the stationary fully phosphorylated state $P_0$, equivalently
-require $y<I$ or $p<E$ at some positive time.
+For each admissible nonnegative initial vector the unique global
+solution remains nonnegative and converges to this equilibrium.
+For $m>0$ every nonnegative vector is admissible, with $E,I$ the
+synthesis targets. For $m=0$ require initial totals $E,I$ and
+$y(0)<I$ or $p(0)<E$, excluding only the stationary state $P_0$.
 \end{theorem}
-\proofs{\lean{EnvZMeasured}{56}{measured_global}.}
+\proofs{\lean{EnvZInitial}{111}{measured_initial},
+\lean{EnvZMeasured}{56}{measured_global}.}
 
 The theorem predicts that cultures with the same totals and
 kinetics lose memory of the initial distribution of phosphate,
 including how much regulator was bound to sensor. At positive
 growth the initial protein abundances may also differ, provided
-the synthesis targets and kinetics are shared. The conclusion
-concerns forward solutions and gives no recovery time. It does
-not assert existence for every initial condition or Lyapunov
-stability, which asks how close trajectories starting near the
-equilibrium remain at all times.
+the synthesis targets and kinetics are shared. The kinetic test
+is sufficient for convergence. Existence and uniqueness already
+hold by Theorem~\ref{thm:initial}. The convergence proof supplies
+neither a recovery time nor a Lyapunov stability estimate for
+the largest transient displacement near equilibrium.
 
 The fraction includes OmpR-P bound to EnvZ. At the stated
 abundance ratio $h_*+c_*\le E\le I/30$, so $y_*/I\ge1/6$
@@ -8204,7 +8247,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 24396bf05a7f2eb2fa9e4821548f4cedcd0e5068/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 59d292d963b683d275c8890932af5b757e14f69e/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{124}{physical_feedback}.}
@@ -8530,8 +8573,11 @@ expansion has the form
 The linked Lean proofs give all coefficients and verify the
 polynomial identities, including the boundary faces. Hence
 $H<1$ throughout the allowed range. Theorem~\ref{thm:scalargain}
-proves the result, with the extension to arbitrary starting totals
-at positive growth detailed below.
+proves convergence, with the extension to arbitrary starting
+totals at positive growth detailed below. Theorem~\ref{thm:initial}
+supplies the unique nonnegative trajectory. In the closed case
+the strict initial inequality persists for some positive time
+by continuity.
 \proofs{\lean{EnvZTradeoff}{33}{chord_sq},
 \lean{EnvZTradeoff}{54}{gap_0},
 \lean{EnvZTradeoff}{81}{gap_1},
@@ -9640,7 +9686,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 24396bf05a7f2eb2fa9e4821548f4cedcd0e5068/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 59d292d963b683d275c8890932af5b757e14f69e/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -10014,7 +10060,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 24396bf05a7f2eb2fa9e4821548f4cedcd0e5068/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 59d292d963b683d275c8890932af5b757e14f69e/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -10056,8 +10102,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 24396bf05a7f2eb2fa9e4821548f4cedcd0e5068/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 24396bf05a7f2eb2fa9e4821548f4cedcd0e5068/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 59d292d963b683d275c8890932af5b757e14f69e/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 59d292d963b683d275c8890932af5b757e14f69e/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -10284,7 +10330,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 24396bf05a7f2eb2fa9e4821548f4cedcd0e5068/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 59d292d963b683d275c8890932af5b757e14f69e/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
@@ -10349,7 +10395,8 @@ and a frequency estimate at strong capture. The cutoff depends
 on compact ranges of the other rates and totals and remains
 qualitative.
 
-The central remaining question
+Theorem~\ref{thm:initial} settles global existence and uniqueness
+for all nonnegative initial data. The central remaining question
 is whether convergence holds for all positive kinetics, subject to
 the closed boundary convention. The switching obstructions concern
 auxiliary systems and give no counterexample in the autonomous
