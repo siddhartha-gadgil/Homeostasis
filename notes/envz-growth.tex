@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo a563fa90a4936f3117aa9afd376086a2a8a0492f/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 90be5fda519c04445e4f3be4efb119305edd047c/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo a563fa90a4936f3117aa9afd376086a2a8a0492f/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 90be5fda519c04445e4f3be4efb119305edd047c/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -368,9 +368,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo a563fa90a4936f3117aa9afd376086a2a8a0492f/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 90be5fda519c04445e4f3be4efb119305edd047c/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo a563fa90a4936f3117aa9afd376086a2a8a0492f/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 90be5fda519c04445e4f3be4efb119305edd047c/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9989,7 +9989,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo a563fa90a4936f3117aa9afd376086a2a8a0492f/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 90be5fda519c04445e4f3be4efb119305edd047c/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10536,7 +10536,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo a563fa90a4936f3117aa9afd376086a2a8a0492f/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 90be5fda519c04445e4f3be4efb119305edd047c/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -15763,7 +15763,7 @@ $\lambda=\beta ka_*$, yields
 \[
  (m+\lambda)V\le[0.19Ft_*+(2\beta kI+2m+4\lambda)L]B_0 .
 \]
-The bracket is strictly below $0.47(m+\lambda)P$ since
+The bracket is strictly below $(m+\lambda)P/2.1$ since
 $Ft_*=m(P+M)+Oh_*$, $Oh_*\le\lambda y_*$,
 $280L\le P$ and $8IL\le a_*P$.
 If $B_0>0$ then $2.1V<PB_0$ and $H=h_*B_0$.
@@ -16085,8 +16085,29 @@ The relative error argument now proves stability.
 \proofs{\lean{EnvZDrivenTwinFloor}{22}{twin_floor},
 \lean{EnvZDrivenRelativePools}{22}{attenuated_floor}.}
 
+\begin{corollary}[An alternative to measuring the free and ATP-bound pool]
+At positive growth, suppose $I\ge35E$, $0.24I\le P\le0.30I$
+and $34(h_*+2M)\le a_*$. If $F\le6.8A$, the conclusion of
+Corollary~\ref{cor:stimulatedpools} holds without testing $20M\le S$.
+\end{corollary}
+\begin{proof}
+When $20M\le S$ the previous corollary applies.
+Otherwise $t_*\le S\le20M$ and $68M\le a_*$ give
+$6.8t_*\le2a_*$. The nucleotide balances imply
+\[
+ (A+m)\alpha a_*\le\frac{CFz_*}{D+F}
+ \le(F+m)t_*\le2(A+m)a_* .
+\]
+Thus $\alpha\le2$. Since $P\ge8.4E$ and $16h_*\le a_*$,
+Theorem~\ref{thm:catalyticexit} applies.
+\end{proof}
+\proofs{\lean{EnvZDrivenExchange}{19}{stimulated_exchange}.}
+This option compares autophosphorylation with ADP release.
+It still requires a bound on the donor and removal pools
+relative to ADP-bound EnvZ outside the complex.
+
 \begin{proposition}[Fixed concentrations outside all five release tests]
-The corollary can hold at a single concentration vector for
+Corollary~\ref{cor:stimulatedpools} can hold at a single concentration vector for
 every $0<m\le0.001$ with suitable rates violating all five
 alternatives of Theorem~\ref{thm:releaseoccupancy}.
 \end{proposition}
@@ -17356,7 +17377,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo a563fa90a4936f3117aa9afd376086a2a8a0492f/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 90be5fda519c04445e4f3be4efb119305edd047c/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -17730,7 +17751,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo a563fa90a4936f3117aa9afd376086a2a8a0492f/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 90be5fda519c04445e4f3be4efb119305edd047c/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -17772,8 +17793,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo a563fa90a4936f3117aa9afd376086a2a8a0492f/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo a563fa90a4936f3117aa9afd376086a2a8a0492f/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 90be5fda519c04445e4f3be4efb119305edd047c/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 90be5fda519c04445e4f3be4efb119305edd047c/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -18000,7 +18021,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo a563fa90a4936f3117aa9afd376086a2a8a0492f/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 90be5fda519c04445e4f3be4efb119305edd047c/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
