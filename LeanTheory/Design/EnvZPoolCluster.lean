@@ -16,54 +16,33 @@ namespace LeanTheory.CRN.Design.Sensor
 open Set Filter
 open scoped Topology
 
-/-- Bounds for both free regulator pools on the cluster set of any
-bounded trajectory with prescribed limiting totals. In the closed system the trajectory
-must contain a point other than the fully phosphorylated boundary state. -/
-theorem pool_cluster_box (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
+/-- Free-pool control and exclusion of the closed boundary on a compact
+set swept out by complete orbits. -/
+theorem pool_core (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (l : Potential (freeze k x hk hx.1) (k 10))
     (hρ : x 6 + E ≤ ρ * R) (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ ≤ 1)
-    (y : ℝ → Fin 8 → ℝ) (hy₀ : m = 0 → ∀ t, 0 < t → envzCons (y t) = ![E, R])
-    (M : ℝ) (hbnd : ∀ t, 0 < t → y t ∈ Icc 0 (fun _ => M))
-    (htot : ∀ z, MapClusterPt z atTop y → envzCons z = ![E, R])
-    (hn : ∀ t, 0 < t → ∀ i, 0 ≤ y t i)
-    (hd : ∀ t, 0 < t → ∀ i, HasDerivAt (fun s => y s i) (Phase.velocity k m E R (y t) i) t)
-    (hs : m = 0 → ∃ t, 0 < t ∧ (y t 6 < R ∨ y t 3 < E)) :
+    (S : Set (Fin 8 → ℝ)) (hc : IsCompact S)
+    (ht : ∀ u ∈ S, envzCons u = ![E, R]) (hn' : ∀ u ∈ S, ∀ i, 0 ≤ u i)
+    (hbar : m = 0 → ∀ u ∈ S, l.W u < R + E)
+    (lift : ∀ u ∈ S, ∃ g : C(ℝ, Fin 8 → ℝ), g 0 = u ∧ (∀ t, g t ∈ S) ∧
+      ∀ t i, HasDerivAt (fun s => g s i) (Phase.velocity k m E R (g t) i) t) :
     let B := (1 + competition (freeze k x hk hx.1) + l.rate / (k 9 + k 10)) * E
-    ∀ z, MapClusterPt z atTop y → |z 6 - x 6| ≤ B + ρ * E ∧ |z 4 - x 4| ≤ B + E := by
+    ∀ z, z ∈ S → (0 < m ∨ 0 < z 0) ∧
+      |z 6 - x 6| ≤ B + ρ * E ∧ |z 4 - x 4| ≤ B + E := by
   intro B z hz
-  let K : Set (Fin 8 → ℝ) := Icc 0 (fun _ => M)
-  let S := {u | MapClusterPt u atTop y}
-  have hK : IsCompact K := isCompact_Icc
-  have he : ∀ᶠ t in atTop, y t ∈ K :=
-    (eventually_gt_atTop 0).mono hbnd
-  have hsub : S ⊆ K := fun _ hu => hK.isClosed.mem_of_mapClusterPt hu he
-  have hc : IsCompact S := hK.of_isClosed_subset isClosed_setOfPred_clusterPt hsub
   have hne : S.Nonempty := ⟨z,hz⟩
-  have hn' (u) (hu : u ∈ S) : ∀ i, 0 ≤ u i := (hsub hu).1
-  have ht (u) (hu : u ∈ S) : envzCons u = ![E, R] :=
-    htot u hu
-  have cv : Continuous (Phase.velocity k m E R) := by
-    apply continuous_pi
-    intro i
-    fin_cases i <;> simp only [Phase.velocity,envz_field,Fin.isValue] <;> fun_prop
-  have lift := LimitPaths.through_cluster _ cv y K hK
-    (hbnd) hd
   have hp (u) (hu : u ∈ S) : 0 < m ∨ 0 < u 0 := by
     rcases hm.eq_or_lt with hm' | hm'
     · right
       subst m
-      have hy := hy₀ rfl
-      obtain ⟨t,ht',hst⟩ := hs rfl
-      have hinit := l.start (hk 10).le (le_add_of_nonneg_left (hk 9).le)
-        _ (hn t ht') (hy t ht') hst
-      have hlt := closed_barrier k E R x hk hE hx l tx y hy hn hd t ht' hinit u hu
+      have hlt := hbar rfl u hu
       by_contra! ha
       apply hlt.ne
       apply boundary_value k E R x u hk hE hx tx l (ht u hu) (hn' u hu)
         _ (le_antisymm ha (hn' u hu 0))
-      obtain ⟨g,hg,hcl,hg',_⟩ := lift u hu
+      obtain ⟨g,hg,hcl,hg'⟩ := lift u hu
       intro i hi
       have hmin : IsLocalMin (fun t => g t i) 0 := by
         apply Eventually.of_forall
@@ -73,12 +52,13 @@ theorem pool_cluster_box (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → �
         exact hn' _ (hcl s) i
       simpa only [hg] using hmin.hasDerivAt_eq_zero (hg' 0 i)
     · exact Or.inl hm'
+  refine ⟨hp z hz,?_⟩
   have hW : Continuous l.W := by unfold Potential.W Potential.L; fun_prop
   obtain ⟨a,ha,hmin⟩ := hc.exists_isMinOn hne hW.continuousOn
   obtain ⟨b,hb,hmax⟩ := hc.exists_isMaxOn hne hW.continuousOn
   have hstat (u) (hu : u ∈ S) (hext : IsMinOn l.W S u ∨ IsMaxOn l.W S u) :
       l.W (Phase.velocity k m E R u) = 0 := by
-    obtain ⟨g,hg,hcl,hg',_⟩ := lift u hu
+    obtain ⟨g,hg,hcl,hg'⟩ := lift u hu
     have der := l.derivative _ _ 0 (hg' 0)
     rw [hg] at der
     rcases hext with h | h
@@ -112,6 +92,51 @@ theorem pool_cluster_box (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → �
   unfold B
   constructor <;> rw [abs_le] <;> constructor <;>
     linarith only [er,ez,hl,hh,h₁.1,h₂.1,h₃.2,h₄.2]
+
+/-- Bounds for both free regulator pools on the cluster set of any
+bounded trajectory with prescribed limiting totals. In the closed system the trajectory
+must contain a point other than the fully phosphorylated boundary state. -/
+theorem pool_cluster_box (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
+    (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
+    (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
+    (l : Potential (freeze k x hk hx.1) (k 10))
+    (hρ : x 6 + E ≤ ρ * R) (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ ≤ 1)
+    (y : ℝ → Fin 8 → ℝ) (hy₀ : m = 0 → ∀ t, 0 < t → envzCons (y t) = ![E, R])
+    (M : ℝ) (hbnd : ∀ t, 0 < t → y t ∈ Icc 0 (fun _ => M))
+    (htot : ∀ z, MapClusterPt z atTop y → envzCons z = ![E, R])
+    (hn : ∀ t, 0 < t → ∀ i, 0 ≤ y t i)
+    (hd : ∀ t, 0 < t → ∀ i, HasDerivAt (fun s => y s i) (Phase.velocity k m E R (y t) i) t)
+    (hs : m = 0 → ∃ t, 0 < t ∧ (y t 6 < R ∨ y t 3 < E)) :
+    let B := (1 + competition (freeze k x hk hx.1) + l.rate / (k 9 + k 10)) * E
+    ∀ z, MapClusterPt z atTop y → |z 6 - x 6| ≤ B + ρ * E ∧ |z 4 - x 4| ≤ B + E := by
+  intro B z hz
+  let K : Set (Fin 8 → ℝ) := Icc 0 (fun _ => M)
+  let S := {u | MapClusterPt u atTop y}
+  have hK : IsCompact K := isCompact_Icc
+  have he : ∀ᶠ t in atTop, y t ∈ K :=
+    (eventually_gt_atTop 0).mono hbnd
+  have hsub : S ⊆ K := fun _ hu => hK.isClosed.mem_of_mapClusterPt hu he
+  have hc : IsCompact S := hK.of_isClosed_subset isClosed_setOfPred_clusterPt hsub
+  have hn' (u) (hu : u ∈ S) : ∀ i, 0 ≤ u i := (hsub hu).1
+  have ht (u) (hu : u ∈ S) : envzCons u = ![E, R] :=
+    htot u hu
+  have cv : Continuous (Phase.velocity k m E R) := by
+    apply continuous_pi
+    intro i
+    fin_cases i <;> simp only [Phase.velocity,envz_field,Fin.isValue] <;> fun_prop
+  have lift := LimitPaths.through_cluster _ cv y K hK
+    hbnd hd
+  have hbar (hm' : m = 0) (u) (hu : u ∈ S) : l.W u < R + E := by
+    subst m
+    have hy := hy₀ rfl
+    obtain ⟨t,ht',hst⟩ := hs rfl
+    have hinit := l.start (hk 10).le (le_add_of_nonneg_left (hk 9).le)
+        _ (hn t ht') (hy t ht') hst
+    exact closed_barrier k E R x hk hE hx l tx y hy hn hd t ht' hinit u hu
+  apply (pool_core k m E R ρ x hk hm hE hx tx l hρ hρ₀ hρ₁ S hc ht hn' hbar
+    (fun u hu => ?_) z hz).2
+  obtain ⟨g,hg,hcl,hg',_⟩ := lift u hu
+  exact ⟨g,hg,hcl,hg'⟩
 
 /-- Bounds for both free regulator pools on the cluster set of any
 trajectory in the prescribed class. In the closed system the trajectory

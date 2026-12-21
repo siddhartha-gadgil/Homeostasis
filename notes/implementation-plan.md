@@ -825,3 +825,11 @@ Forward.nonnegative and Forward.continuation yield Sensor.initial_value
 without the gain test. Sensor.measured_initial proves existence, forward
 uniqueness, nonnegativity and convergence from a prescribed starting state.
 The audit passes for 10,704 declarations.
+
+### Global asymptotic stability under the measured inequalities
+
+Sensor.measured_uniform and measured_stable in EnvZUniform add uniform
+attraction on compact subsets of the basin and Lyapunov stability.
+FamilyLimit and gain_core treat compact invariant sets, see 176.
+Build and axiom audit pass for 10,717 declarations. Unrestricted rates
+and totals outside the sufficient hypotheses remain open.

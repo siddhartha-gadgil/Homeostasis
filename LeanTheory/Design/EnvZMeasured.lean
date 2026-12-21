@@ -47,22 +47,17 @@ private theorem scale_gain (R E d p δ n j ρ B : ℝ)
     field_simp
     linarith only [mul_pos hr hg,hg]
 
-/-- Global convergence from arbitrary starting totals at positive
-dilution under regulator excess, moderate
-equilibrium phosphorylation (including bound OmpR-P), and a tradeoff
-between nucleotide competition and dilution. At zero dilution the fully
-phosphorylated stationary boundary solution is excluded and the
-initial totals must be the prescribed ones. -/
-theorem measured_global (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 → ℝ)
+/-- The numerical hypotheses give explicit witnesses for the gain criterion. -/
+theorem measured_test (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 → ℝ)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (hR : 30 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
-    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5)
-    (y : ℝ → Fin 8 → ℝ) (hy : m = 0 → ∀ t, 0 < t → envzCons (y t) = ![E, R])
-    (hn : ∀ t, 0 < t → ∀ i, 0 ≤ y t i)
-    (hd : ∀ t, 0 < t → ∀ i, HasDerivAt (fun s => y s i) (Phase.velocity k m E R (y t) i) t)
-    (hs : m = 0 → ∃ t, 0 < t ∧ (y t 6 < R ∨ y t 3 < E)) :
-    Tendsto y atTop (𝓝 x) := by
+    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5) :
+    ∃ (l : Potential (freeze k x hk hx.1) (k 10)) (ρ a b N B : ℝ),
+      x 6 + E ≤ ρ * R ∧ 0 ≤ ρ ∧ ρ < 1 ∧ (1 + m / (k 9 + k 10)) / x 6 ≤ a ∧
+      1 / x 4 ≤ b ∧ 0 ≤ N ∧ a ^ 2 + b ^ 2 ≤ N ^ 2 ∧
+      (1 + ratio k + l.rate / (k 9 + k 10)) * E ≤ B ∧
+      1.011 * loopGain a b N (share ρ (x 7 / E)) B E (B + ρ * E) (B + E) < 1 := by
   let ρ := f + 1 / 30
   let δ := m / (k 9 + k 10)
   let t := x 7 / E
@@ -106,8 +101,7 @@ theorem measured_global (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 → ℝ)
   have hp : 0 < 1 - ρ := by linarith
   obtain ⟨hN,hgain⟩ := scale_gain R E (f - t / 30) (1 - ρ) δ n (share ρ t) ρ B
     hr hR hd' hp hδ hn₀ hj hρ₀ hsq hg
-  refine gain_relaxed k m E R ρ x hk hm hE hr hx tx l hρ hρ₀ hρ₁
-    _ _ _ ?_ ?_ ?_ hN _ hB hgain y hy hn hd hs
+  refine ⟨l,ρ,_,_,_,_,hρ,hρ₀,hρ₁,?_,?_,?_,hN,hB,hgain⟩
   · apply div_le_div_of_nonneg_left (add_nonneg zero_le_one hδ) (mul_pos hr hd')
     have htE : t * E = x 7 := div_mul_cancel₀ _ hE.ne'
     linarith [mul_le_mul_of_nonneg_left hR ht]
@@ -117,6 +111,27 @@ theorem measured_global (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 → ℝ)
     linarith [hx.1 0,hx.1 1,hx.1 2,hx.1 3,hx.1 7]
   · exact div_nonneg (mul_nonneg (add_nonneg zero_le_one hδ) hn₀)
       (mul_pos (mul_pos hr hd') hp).le
+
+/-- Global convergence from arbitrary starting totals at positive
+dilution under regulator excess, moderate
+equilibrium phosphorylation (including bound OmpR-P), and a tradeoff
+between nucleotide competition and dilution. At zero dilution the fully
+phosphorylated stationary boundary solution is excluded and the
+initial totals must be the prescribed ones. -/
+theorem measured_global (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 → ℝ)
+    (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
+    (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
+    (hR : 30 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
+    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5)
+    (y : ℝ → Fin 8 → ℝ) (hy : m = 0 → ∀ t, 0 < t → envzCons (y t) = ![E, R])
+    (hn : ∀ t, 0 < t → ∀ i, 0 ≤ y t i)
+    (hd : ∀ t, 0 < t → ∀ i, HasDerivAt (fun s => y s i) (Phase.velocity k m E R (y t) i) t)
+    (hs : m = 0 → ∃ t, 0 < t ∧ (y t 6 < R ∨ y t 3 < E)) :
+    Tendsto y atTop (𝓝 x) := by
+  obtain ⟨l,ρ,a,b,N,B,hρ,h₀,h₁,ha,hb,hn',hN,hB,hs'⟩ :=
+    measured_test k m E R f x hk hm hE hx tx hR hf hf₀ hf₁ hcomp
+  exact gain_relaxed k m E R ρ x hk hm hE (by linarith) hx tx l hρ h₀ h₁
+    a b N ha hb hn' hN B hB hs' y hy hn hd hs
 
 /-- Global convergence on prescribed totals under regulator excess, moderate
 equilibrium phosphorylation (including bound OmpR-P), and a tradeoff

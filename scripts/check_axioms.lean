@@ -388,3 +388,11 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Sensor.finite_totals
 #print axioms LeanTheory.CRN.Design.Sensor.initial_value
 #print axioms LeanTheory.CRN.Design.Sensor.measured_initial
+#print axioms LeanTheory.LimitPaths.family_lift
+#print axioms LeanTheory.CRN.Design.Sensor.pool_core
+#print axioms LeanTheory.CRN.Design.Sensor.gain_core
+#print axioms LeanTheory.CRN.Design.Sensor.measured_test
+#print axioms LeanTheory.CRN.Design.Sensor.common_box
+#print axioms LeanTheory.CRN.Design.Sensor.family_convergence
+#print axioms LeanTheory.CRN.Design.Sensor.measured_uniform
+#print axioms LeanTheory.CRN.Design.Sensor.measured_stable

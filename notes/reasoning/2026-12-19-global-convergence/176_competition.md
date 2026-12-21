@@ -189,3 +189,24 @@ strictly larger decay rate makes the derivative positive, contradicting
 minimality even at the right endpoint. Sensor.finite_totals bounds both
 totals and therefore every coordinate. Forward.continuation uses uniform
 local existence on that box and uniqueness to glue finite solutions.
+
+## Uniform attraction and Lyapunov stability
+
+Sensor.measured_uniform gives one settling time for any fixed tolerance
+and compact set of admissible starts. Sensor.measured_stable gives
+Lyapunov stability on the orthant at positive growth and relative
+to the conserved class at zero growth. Combined with measured_initial
+this proves global asymptotic stability on the stated domain.
+
+LimitPaths.family_lift lets the initial state vary as time tends to
+infinity. The joint omega-limit set is compact by Sensor.common_box.
+Every point lies on a complete orbit in that set, by Arzelà–Ascoli
+and convergence of the derivatives on compact time intervals.
+The totals converge uniformly. At zero growth compactness of the
+starting set and the upper barrier for W exclude the boundary
+uniformly. Sensor.pool_core and gain_core show any such compact
+invariant set is contained in the equilibrium singleton. This proves
+uniform attraction. Apply it on a small closed ball intersected with
+the admissible class, and use Grönwall on the remaining finite time
+interval. The settling time need not be uniform in the reaction rates,
+dilution or distance to the excluded boundary.
