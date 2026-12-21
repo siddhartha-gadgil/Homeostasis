@@ -67,6 +67,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Concentration-only theorem](reasoning/2026-12-19-global-convergence/244_twin.md) uses two phosphate maxima to dispense with all explicit rate and flux hypotheses.
 [Donor comparison](reasoning/2026-12-19-global-convergence/245_donor.md) permits arbitrarily large removal complex relative to free plus ATP-bound EnvZ.
 [Exact transfer gain](reasoning/2026-12-19-global-convergence/246_cascade.md) relaxes the donor comparison sixfold to 20U≤S.
+[Matched balances](reasoning/2026-12-19-global-convergence/247_mixed.md) allow unbounded donor relative to free plus ATP-bound sensor at high ADP occupancy and strong competition.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

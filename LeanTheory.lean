@@ -269,6 +269,14 @@ public import LeanTheory.Design.EnvZDrivenDonorFamily
 public import LeanTheory.Design.EnvZDrivenCascade
 public import LeanTheory.Design.EnvZDrivenCascadeExample
 public import LeanTheory.Design.EnvZDrivenExchange
+public import LeanTheory.Design.EnvZDrivenParallel
+public import LeanTheory.Design.EnvZDrivenMixed
+public import LeanTheory.Design.EnvZDrivenMixedReserve
+public import LeanTheory.Design.EnvZDrivenMixedBox
+public import LeanTheory.Design.EnvZDrivenMixedPeak
+public import LeanTheory.Design.EnvZDrivenMixedOutput
+public import LeanTheory.Design.EnvZDrivenMixedGlobal
+public import LeanTheory.Design.EnvZDrivenMixedFamily
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay
