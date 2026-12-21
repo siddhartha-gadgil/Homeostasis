@@ -818,3 +818,10 @@ See 176 for the topological argument and continuous endpoint estimate.
 The audit passes for 10,695 declarations. The zero-dilution assumptions
 are unchanged. Existence from every initial datum and convergence outside
 the sufficient tests are separate questions.
+
+### Initial-value version
+
+Forward.nonnegative and Forward.continuation yield Sensor.initial_value
+without the gain test. Sensor.measured_initial proves existence, forward
+uniqueness, nonnegativity and convergence from a prescribed starting state.
+The audit passes for 10,704 declarations.

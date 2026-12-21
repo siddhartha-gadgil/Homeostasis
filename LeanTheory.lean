@@ -98,6 +98,8 @@ public import LeanTheory.Design.EnvZTradeoff
 public import LeanTheory.Design.EnvZMeasured
 public import LeanTheory.Design.EnvZRelaxation
 public import LeanTheory.Design.EnvZExcursion
+public import LeanTheory.Theory.Stability.Forward
+public import LeanTheory.Design.EnvZInitial
 public import LeanTheory.Design.EnvZEnergy
 public import LeanTheory.Design.EnvZExclusion
 public import LeanTheory.Design.EnvZFeasibility

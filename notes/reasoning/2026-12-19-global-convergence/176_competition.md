@@ -175,3 +175,17 @@ assumption enters. The following steps are all checked in Lean.
 
 The proof does not assume Lyapunov stability or forward attraction from
 off-target totals. The closed case keeps the original hypotheses.
+
+## Initial data
+
+Sensor.measured_initial now starts from a nonnegative concentration
+vector. Sensor.initial_value proves global existence, nonnegativity
+and uniqueness on future times independently of the three inequalities.
+Forward.nonnegative minimizes exponentially weighted concentrations on
+a finite interval. At a negative minimum, clipping the vector to the
+orthant changes the field by at most the Lipschitz constant times the
+absolute minimum concentration there. An exponential weight with a
+strictly larger decay rate makes the derivative positive, contradicting
+minimality even at the right endpoint. Sensor.finite_totals bounds both
+totals and therefore every coordinate. Forward.continuation uses uniform
+local existence on that box and uniqueness to glue finite solutions.

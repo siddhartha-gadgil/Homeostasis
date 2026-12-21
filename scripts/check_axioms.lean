@@ -383,3 +383,8 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Sensor.no_excursion
 #print axioms LeanTheory.CRN.Design.Sensor.gain_relaxed
 #print axioms LeanTheory.CRN.Design.Sensor.measured_global
+#print axioms LeanTheory.Forward.nonnegative
+#print axioms LeanTheory.Forward.continuation
+#print axioms LeanTheory.CRN.Design.Sensor.finite_totals
+#print axioms LeanTheory.CRN.Design.Sensor.initial_value
+#print axioms LeanTheory.CRN.Design.Sensor.measured_initial
