@@ -763,3 +763,4 @@ without certified integration error bounds.
 [218](218_exit.md) proves a sufficient dissociation threshold independent of eight kinetic rates.
 [219](219_small.md) proves global stability at all positive growth rates for small totals with arbitrary relative abundance.
 [220](220_windows.md) certifies the measured-pool theorem from closed traces, with explicit assumptions across conditions.
+[221](221_fraction.md) improves the competition and residence comparisons at 35-fold regulator abundance.

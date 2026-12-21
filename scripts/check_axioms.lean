@@ -779,3 +779,11 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Assay.restrict_window
 #print axioms LeanTheory.CRN.Design.Critical.Assay.capture_exists
 #print axioms LeanTheory.CRN.Design.Critical.Assay.removal_exists
+#print axioms LeanTheory.CRN.Design.Critical.Damping.fraction_cost
+#print axioms LeanTheory.CRN.Design.Critical.Damping.fraction_share
+#print axioms LeanTheory.CRN.Design.Critical.Damping.fraction_budget
+#print axioms LeanTheory.CRN.Design.Critical.Damping.fraction_global
+#print axioms LeanTheory.CRN.Design.Critical.Damping.fraction_pair
+#print axioms LeanTheory.CRN.Design.Critical.Damping.fraction_readings
+#print axioms LeanTheory.CRN.Design.Critical.Damping.Fraction.balances
+#print axioms LeanTheory.CRN.Design.Critical.Damping.Fraction.separation
