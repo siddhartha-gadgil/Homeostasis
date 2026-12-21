@@ -2,7 +2,7 @@
 \usepackage[margin=24mm,headheight=14pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr}
-\usepackage{amsthm,needspace}
+\usepackage{amsthm,needspace,array}
 \newtheoremstyle{result}{5pt}{5pt}{\normalfont}{}{\color{ink}\bfseries}{.}{.5em}{}
 \theoremstyle{result}
 \newtheorem{theorem}{Theorem}[section]
@@ -184,6 +184,77 @@ OmpR-P binding alone can reproduce at fixed growth and abundance.
 {\small\color{ink}\textbf{Evidence.} Teal theorem names link to the Lean source
 for the equilibrium results. Sections~\ref{sec:local}--\ref{sec:fluxform} distinguish the separate
 computer-assisted stability proofs, Lean lemmas and open questions.}
+
+\subsection*{Reading the convergence results against measurements}
+In a fixed environment, global convergence means that the initial
+distribution of phosphate cannot select a different final output,
+apart from the closed exception. The table separates this conclusion
+from claims about the signal level, the time needed to reach it and
+the response to a changing environment.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.235\linewidth}
+>{\raggedright\arraybackslash}p{.34\linewidth}
+>{\raggedright\arraybackslash}p{.355\linewidth}@{}}
+\toprule
+Question & What the model predicts & What the comparison requires\\
+\midrule
+Is the sensor scarce relative to its substrate?
+& Excess OmpR can ensure settling even when transfer complexes
+usually dissociate (Sections~\ref{sec:regulatorexcess}
+and~\ref{sec:finiteabundance}).
+& Total counts constrain the abundance ratio. Capture depends
+on free, unphosphorylated OmpR. A large ratio need not mean
+rapid capture.\\[5pt]
+Can growth change a robust output?
+& At weak growth the deficit changes from linear to square
+root near the closed threshold (Section~\ref{sec:threshold}).
+& Compare total OmpR with the closed set point under the same
+kinetics. A ratio of regulator to sensor cannot locate that
+threshold.\\[5pt]
+Where does the phosphate supply slow down?
+& Slow acquisition by EnvZ and slow delivery to OmpR each
+give convergence regimes (Sections~\ref{sec:transfer}
+and~\ref{sec:uniformslow}).
+& Distinguish phosphorylation of the sensor from that of
+the regulator. The two steps can impose different limits
+on the time to a signal (Corollary~\ref{cor:risetime}).\\[5pt]
+Does initial phosphorylation matter under repeated stimuli?
+& A shared history can erase initial differences even for
+rapidly varying inputs (Theorem~\ref{thm:shared}).
+& Match the target totals and transfer kinetics as well as
+growth. For periodic changes in binding alone, use the
+different hypotheses of Section~\ref{sec:periodic}.\\[5pt]
+What if kinetic information is incomplete?
+& Some sufficient tests need only first-order rates.
+Others also predict a decay rate (Theorem~\ref{thm:rateorder}).
+& A failed test leaves convergence open. A theorem giving
+only existence of a cutoff cannot certify a particular
+measured value.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Three different clocks.} Single-turnover transfer in
+vitro took under $40$ ms under the conditions of Groban et al.\
+\cite{Groban}. In cells treated with procaine, Barbieri et al.\
+observed OmpR phosphorylation increasing within seconds and
+reaching a maximum in about two minutes \cite{BWS}. The latter
+measurement includes the cellular response to a stimulus.
+Neither interval is a doubling time or a bound on convergence
+from every initial mixture. Comparing rates across these
+experiments would require matching the preparation, inputs and
+observable.
+
+\textbf{Spatial resolution.} Foo et al.\ imaged fluorescently
+tagged OmpR near the inner membrane during acidic and low-osmolality
+growth \cite{Foo}. Our well-mixed equations use a single
+concentration for each chemical form. Whole-cell counts cannot
+establish the local concentration available to membrane-bound
+EnvZ, an important limitation when interpreting encounter rates.
+
+\clearpage
 
 \page{Balanced growth and the closed threshold}
 \label{sec:model}
@@ -733,7 +804,10 @@ $m^2>(k_6p_*+k_9a_*)(k_6r_*+k_9y_*)$.
 Each protein pool evolves by a Markov generator with dilution when
 the other free species are prescribed. The two factors bound the
 couplings of the pool errors in the sum norm, so a positive weighted
-sum contracts.
+sum contracts. Both factors use the predicted free pools.
+If much of either protein is sequestered, replacing each free
+concentration by its total can greatly overestimate the growth
+needed for this test.
 
 \page{All protein totals near equal rates}
 \label{sec:equal}
@@ -838,6 +912,14 @@ dissociation even if association is fast. The two EnvZ abundance extremes
 give a dynamical interpretation to both tails of the response curve.
 They leave open the intermediate abundances, including the optimum
 when it lies outside the proved regions.
+
+Changing both ADP exchange rates by a common factor preserves
+their ratio and hence the closed set point. The second row thus
+separates the time needed to redistribute EnvZ from its effect
+on the final free output at zero growth. Reducing $k_9$ instead
+raises $Y$ at fixed other rates. This can move the same regulator
+pool from above to below threshold, changing which equilibrium
+attracts it.
 
 \textbf{Slow exchange.} The pool $a+h$ changes by nucleotide exchange
 and dilution. For two complete trajectories its difference satisfies
@@ -1472,6 +1554,11 @@ rates? The next theorem allows either association constant to be arbitrarily
 large or small while the other stays fixed. This matters when comparing
 sensor abundances, since even a fixed bimolecular rate gives very different
 effective rates as the free protein pools change.
+The affinity change observed on phosphorylation of OmpR
+\cite{MK} makes it useful to separate the two binding reactions.
+An affinity measurement by itself cannot identify either
+association rate, since a dissociation rate also enters the
+binding equilibrium.
 
 Use $k_1$ as the unit of inverse time. To distinguish the regulator total
 $I$ from the transfer dissociation rate, write
@@ -2328,6 +2415,10 @@ there are $\epsilon>0$ and $K<\infty$ such that convergence holds for
 \end{theorem}
 This includes comparable large pools as well as rapid binding at fixed
 totals. Neither ratio $E/I$ nor $k_6/k_9$ needs to stay bounded.
+The comparison uses the smaller total as a concentration scale.
+It permits depletion of a free reactant in either binding step.
+Thus convergence does not rely on replacing both free
+concentrations by their totals during the transient.
 
 In a limiting failure, each free binding pair lies on a decreasing
 graph. Integrating one coordinate against the differential of its partner
@@ -2520,6 +2611,10 @@ See the \gc{computations/verify_slow_transfer.py}{area equations}.
 The roughly 35-fold excess of OmpR in one growth condition \cite{CI} motivates
 the first limit. This ratio alone gives neither $k_6 I$ nor the fraction
 phosphorylated. Reversing the ratio tests strong competition for regulator.
+For example, doubling total OmpR while halving $k_6$ preserves
+the same upper bound $k_6I$ on capture per EnvZ-P. This is a
+comparison of two kinetic settings. Changing expression alone
+at fixed $k_6$ would instead increase that bound.
 
 \Needspace{6\baselineskip}
 \begin{theorem}[Finite transfer speed]
@@ -3079,11 +3174,25 @@ conclusion persists when both protein concentrations change by
 the same factor, even though the binding rates per molecule can
 change. The proof supplies no numerical $K$, so the observed
 ratio of about $35$ cannot establish that the test applies.
-At this ratio, on the prescribed totals,
-$0\le (y+h)/I-y/I\le1/35$. Thus even sequestration of nearly
-all the sensor separates the two phosphorylated
-fractions by at most three percentage points.
 The six rates would also need independent estimates.
+
+\textbf{What matched measurements would tell us.}
+At any instant on the prescribed totals put $P=y+h$.
+Since $c+h\le E$ and $r=I-P-c$,
+\[
+ 0\le \frac PI-\frac yI\le\frac EI,\qquad
+ \frac rI\ge1-\frac PI-\frac EI .
+\]
+At $I/E=35$ sequestration by EnvZ alone therefore accounts
+for at most $2.86$ percentage points of uncertainty in the
+free phosphorylated fraction. If the \emph{same sample} had
+$P/I=0.27$, over $70\%$ of all OmpR would have to be free
+and unphosphorylated. At equilibrium this would give
+$br_*\ge0.70\,bI$ for the capture test in
+Theorem~\ref{thm:freecapture}, subject to its other rate
+conditions. The motivating abundance and phosphorylation
+measurements used different strains \cite{CI,BWS}.
+The model omits OmpR bound to DNA and other partners.
 
 \textbf{Limiting transfer dynamics.} The
 \gc{107_regulator_excess.md}{proof} takes $F=E=1$ by choice of
@@ -4443,6 +4552,15 @@ class of prescribed totals has a fixed point by Brouwer's
 theorem. The two sources and the reaction paths imply positivity.
 Synchronization gives uniqueness and attraction.
 
+\textbf{Which memory is lost?} Two cultures could enter the
+same sequence of conditions with different initial distributions
+of OmpR-P. In this model even their complex occupancies eventually
+agree under the specified common rates. A periodically driven
+culture may still show a phase lag, and a nonperiodic input need
+not yield a repeating signal. Variability in target expression
+levels or cell-specific kinetic constants lies outside this
+prediction.
+
 \page{Slow autophosphorylation of EnvZ}
 \label{sec:autophos}
 The supply of phosphorylated EnvZ limits how often transfer can start. We first
@@ -4635,6 +4753,11 @@ This preserves the mixing estimate.
 
 \page{Unrestricted transfer in the closed system}
 \label{sec:closedtransfer}
+Without growth, a transfer complex that dissociates returns both
+reactants to the available pools. Even if many encounters fail
+before one delivers phosphate, the proteins are retained. This
+makes it possible to separate persistence of the closed set point
+from the time needed to approach it.
 \Needspace{6\baselineskip}
 \begin{theorem}[Closed system with unrestricted transfer]
 At zero growth the comparison between phosphorylation and
@@ -4716,6 +4839,10 @@ even though $\epsilon/(U+J)=n/2$. The threshold $\delta$ can
 depend on $\eta$, so this theorem alone gives no common threshold
 as $m/\epsilon\to0$. Setting $m=0$ exactly restores
 the closed set point identity used in Section~\ref{sec:closedtransfer}.
+In this joint limit the ratio of growth to effective supply
+alone cannot predict the signal size. Even with the same
+supply, a small transfer rate can further limit the fraction
+reaching OmpR by Corollary~\ref{cor:delivery}.
 
 \textbf{A limit retaining the transfer complex.}
 Write $Z=a+h+z+t$ for the sensor available outside the phosphorylated
@@ -6461,6 +6588,14 @@ $T$-periodic response attracts every start except $P_0$.
 \end{itemize}
 \end{theorem}
 
+At zero growth a rare unphosphorylated pool can regenerate
+over successive periods only on the positive-exponent side.
+Even then the exactly arrested mixture remains stationary.
+With growth the two sources continually seed the cycle, so the
+periodic response attracts that initial mixture as well.
+This distinction depends on the absence of other routes out
+of the arrested state in the closed reaction list.
+
 The \gc{154_periodic_threshold.md}{proof} uses the threshold splitting
 of Section~\ref{sec:boundary}. On the prescribed totals write
 $X=(a,z,t,h,c,r)^\top$, $u=W(X)$ and $q=X/u$ for $u>0$.
@@ -7610,6 +7745,78 @@ if the corresponding forward rates are adjusted to preserve
 flux and occupancy. These amounts illustrate a sufficient
 condition without claiming that cells operate in this regime.
 
+\Needspace{14\baselineskip}
+\subsection*{How soon could a phosphorylated fraction appear?}
+Convergence alone does not imply that the eventual level can be
+reached within one generation. A complementary bound follows
+from counting all phosphates carried by either protein.
+Recombinant EnvZ and OmpR phosphorylation can be tracked
+separately by Phos-tag staining \cite{Kinoshita}. Distinguishing
+the two pools matters because phosphate already carried by EnvZ
+can be transferred before another ATP-dependent reaction occurs.
+
+\begin{corollary}[Lower bound on the time to a signal]\label{cor:risetime}
+Take the prescribed totals and an initially unphosphorylated
+mixture, $p(0)=c(0)=y(0)=h(0)=0$. Put
+$L=\min\{FE,J\min(E,I)\}$. For all positive kinetics,
+$m\ge0$ and time $s\ge0$,
+\[
+ y(s)+h(s)\le
+ \min\left\{L\int_0^s e^{-mv}\,dv,\ \frac{bIFEJ}{6}s^3\right\}.
+\]
+Accounting for acquisition and delivery in sequence gives
+\[
+ y(s)+h(s)\le\frac{EFJ}{F+J}
+ \int_0^s e^{-mv}\big(1-e^{-(F+J)v}\big)\,dv
+ \le\frac{EFJ}{2}s^2 .
+\]
+In particular a fraction $\varphi>0$ of total OmpR cannot be
+phosphorylated by time $s$ unless
+\[
+ s\ge\max\left\{\frac{\varphi I}{L},\sqrt{\frac{2\varphi I}{EFJ}},
+             \left(\frac{6\varphi}{bFEJ}\right)^{1/3}\right\}.
+\]
+For $m>0$, reaching that fraction by the first doubling requires
+$L\ge2m\varphi I$ and $EFJ/(F+J)>2m\varphi I$.
+\end{corollary}
+Indeed, $P=y+h$ satisfies $P'+mP=Jc-Oh\le J\min(E,I)$
+and $(p+c+P)'+m(p+c+P)=Ft-Oh\le FE$.
+Integration gives the first bound and $p(s)\le FEs$.
+Then $c'\le bIp$ and $P'\le Jc$ give the cubic bound
+by two more integrations. At $s=(\log2)/m$ the first integral
+is $1/(2m)$.
+
+For the sequential bound take $W=p+c+P$. Since $t\le E-(p+c)$
+and $c\le p+c$,
+\[
+ W'+mW\le F(E-W+P),\qquad P'+mP\le J(W-P).
+\]
+The matrix has nonnegative off-diagonal entries, so the solution
+with equality from zero bounds both quantities from above.
+For that solution the difference $Z=W-P$ satisfies
+$Z'=FE-(F+J+m)Z$. Substitution into $P'+mP=JZ$ gives the
+second integral. Use $1-e^{-v(F+J)}\le v(F+J)$ for its quadratic
+bound and $1-e^{-v(F+J)}<1$ for the doubling test.
+
+At $m>0$ integration to infinity gives the ceiling
+$EFJ/[m(m+F+J)]$. It also bounds the long-time upper limit
+from arbitrary starts. On the omega set the totals are prescribed,
+so compare from the distant past using decay of the two homogeneous
+modes at rates $m$ and $m+F+J$. One may take the smaller of
+this and the bound of Theorem~\ref{thm:peak}. The latter can
+also constrain output at zero growth and allows the initial
+sensor pool to carry phosphate.
+
+For instance, with $I/E=35$, a quarter of OmpR carrying
+phosphate within one doubling requires both $F/m$ and $J/m$
+to be at least $17.5$ by the first test. When $F=J$, accounting
+for both steps requires $J/m>35$. The steady requirement on $J/m$ in
+Section~\ref{sec:finiteabundance} was only $8.75$.
+This comparison uses the same hypothetical fraction and
+assumes no pre-existing phosphate on the proteins. A stimulus
+applied to a culture already carrying OmpR-P would need a
+different initial condition.
+
 \Needspace{32\baselineskip}
 \subsection*{Conclusions}
 Near the closed threshold, changing the rate at which a binding
@@ -7628,6 +7835,13 @@ the transfer complex to persist for a long time or to dissociate
 repeatedly before one encounter delivers phosphate. Neither
 convergence nor a high delivery probability alone guarantees a
 large free output.
+
+Changing inputs raise a separate question about memory.
+Theorem~\ref{thm:shared} gives agreement in all eight
+concentrations under shared changing growth and transfer
+kinetics when growth and delivery are sufficiently slow.
+The inputs may change rapidly. Applying this prediction requires
+the same target abundances and synthesis that tracks dilution.
 
 Theorem~\ref{thm:oneindex} reduces the unrestricted convergence
 question to one reaction. At fixed positive growth or above
@@ -7668,6 +7882,15 @@ of histidine kinase EnvZ without kinase catalytic domain}.
 multifactorial influences on the transcriptional control of
 \emph{ompF} and \emph{ompC} porin expression under nutrient limitation}.
 \emph{Microbiology} 147 (2001), 2981--2989.
+\bibitem{Foo} Y. H. Foo et al.
+\href{https://pubmed.ncbi.nlm.nih.gov/26156621/}{Single cell
+super-resolution imaging of E. coli OmpR during environmental stress}.
+\emph{Integr. Biol.} 7 (2015), 1297--1308.
+\bibitem{Kinoshita} E. Kinoshita-Kikuta et al.
+\href{https://pubmed.ncbi.nlm.nih.gov/31495938/}{Quantitative
+monitoring of His and Asp phosphorylation in a bacterial signaling
+system by using Phos-tag Magenta/Cyan fluorescent dyes}.
+\emph{Electrophoresis} 40 (2019), 3005--3013.
 \bibitem{MK} K. Mattison and L. J. Kenney.
 \href{https://pubmed.ncbi.nlm.nih.gov/11799122/}{Phosphorylation alters
 the interaction of the response regulator OmpR with its sensor kinase
