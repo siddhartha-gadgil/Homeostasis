@@ -25,7 +25,7 @@ abbrev Mode := Spectrum × ℂ × ℂ
 
 /-- Right hand side from the two perturbed fluxes. -/
 def forcing (k : Chain) (w : Fin 6 → ℝ) (a b : ℂ) : Spectrum :=
-  let H := (k.K : ℂ) * w 2 * a
+  let H := (k.H : ℂ) * w 1 * a
   let P := (k.g : ℂ) * w 4 * b
   ![0,-H,H,0,P,-P]
 

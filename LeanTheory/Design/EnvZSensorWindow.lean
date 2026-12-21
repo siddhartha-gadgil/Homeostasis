@@ -174,7 +174,7 @@ theorem physical_gain (k : Fin 11 → ℝ) (m E R : ℝ) (x : Fin 8 → ℝ)
       (∀ t ∈ Set.Ioo l h, ∀ i, HasDerivAt (fun s => y (γ s) i)
         (Phase.velocity k m E R (y (γ t)) i) t) →
       energy l h (fun t => y (γ t) (index j) - x (index j)) ≤
-        c * x (index j) * (energy l h (fun t => inputH k m x (y (γ t))) +
+        c * x (index j) * (energy l h (fun t => inputH x (y (γ t))) +
           energy l h (fun t => inputP x (y (γ t)))) + B (γ l, γ h) := by
   let f : Fin 6 → C(Y, ℂ) := fun i =>
     ⟨fun z => ↑(y z (index i) - x (index i)),by fun_prop⟩
@@ -182,9 +182,9 @@ theorem physical_gain (k : Fin 11 → ℝ) (m E R : ℝ) (x : Fin 8 → ℝ)
     fin_cases i <;> simp only [Phase.velocity,envz_field,Fin.isValue] <;> fun_prop
   let d : Fin 6 → C(Y, ℂ) := fun i =>
     ⟨fun z => ↑(Phase.velocity k m E R (y z) (index i)), Complex.continuous_ofReal.comp (cv _)⟩
-  have ca : Continuous (fun z => inputH k m x (y z)) := by unfold inputH; fun_prop
+  have ca : Continuous (fun z => inputH x (y z)) := by unfold inputH; fun_prop
   have cb : Continuous (fun z => inputP x (y z)) := by unfold inputP; fun_prop
-  let a : C(Y, ℂ) := ⟨fun z => ↑(inputH k m x (y z)),Complex.continuous_ofReal.comp ca⟩
+  let a : C(Y, ℂ) := ⟨fun z => ↑(inputH x (y z)),Complex.continuous_ofReal.comp ca⟩
   let b : C(Y, ℂ) := ⟨fun z => ↑(inputP x (y z)),Complex.continuous_ofReal.comp cb⟩
   obtain ⟨B,hB,H⟩ := window_gain hm (frozen_weights k m E R x hk hm he hx) hc j f d a b
     (fun z => (physical_rows k m E R x (y z) hk hx (ht z)).complex)

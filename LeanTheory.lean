@@ -80,6 +80,7 @@ public import LeanTheory.Design.EnvZConvergence
 public import LeanTheory.Design.EnvZSensorDisk
 public import LeanTheory.Design.EnvZReturn
 public import LeanTheory.Design.EnvZColumn
+public import LeanTheory.Design.EnvZEdgeGain
 public import LeanTheory.Design.EnvZSensorGain
 public import LeanTheory.Design.EnvZSensorInputs
 public import LeanTheory.Design.EnvZSensorResidual
@@ -95,6 +96,7 @@ public import LeanTheory.Design.EnvZCentered
 public import LeanTheory.Design.EnvZSmallGain
 public import LeanTheory.Design.EnvZGainConvergence
 public import LeanTheory.Design.EnvZTradeoff
+public import LeanTheory.Design.EnvZTurnover
 public import LeanTheory.Design.EnvZMeasured
 public import LeanTheory.Design.EnvZRelaxation
 public import LeanTheory.Design.EnvZExcursion

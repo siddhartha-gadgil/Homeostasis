@@ -39,10 +39,10 @@ theorem endpoint_gain {Y : Type*} [TopologicalSpace Y] [CompactSpace Y]
     (l : Potential (freeze k x hk hx.1) (k 10))
     (hρ : x 6 + E ≤ ρ * R) (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ < 1)
     (y : C(Y, Fin 8 → ℝ)) (ty : ∀ z, envzCons (y z) = ![E, R])
-    (a b N : ℝ) (ha : (1 + m / (k 9 + k 10)) / x 6 ≤ a) (hb : 1 / x 4 ≤ b)
+    (a b N : ℝ) (ha : 1 / x 6 ≤ a) (hb : 1 / x 4 ≤ b)
     (hn : 0 ≤ N) (hN : a ^ 2 + b ^ 2 ≤ N ^ 2)
     (c B U V : ℝ) (hc : 1.011 < c) (hu : 0 ≤ U) (hv : 0 ≤ V)
-    (hB : (1 + ratio k + l.rate / (k 9 + k 10)) * E ≤ B)
+    (hB : (1 + l.a + l.extra) * E ≤ B)
     (hy : ∀ z, |y z 6 - x 6| ≤ U ∧ |y z 4 - x 4| ≤ V)
     (hs : c * loopGain a b N (share ρ (x 7 / E)) B E U V < 1) :
     ∃ Q : C(Y × Y, ℝ), (∀ z, y z = x → Q (z,z) = 0) ∧ ∀ (γ : C(ℝ, Y)) (s t : ℝ), s ≤ t →
@@ -54,8 +54,7 @@ theorem endpoint_gain {Y : Type*} [TopologicalSpace Y] [CompactSpace Y]
   let M : C(Y, ℝ) := ⟨fun z => l.M (y z) - l.M x,by unfold Potential.M Potential.L; fun_prop⟩
   let A : C(Y, ℝ) := ⟨fun z => errorH x (y z),by unfold errorH; fun_prop⟩
   let P : C(Y, ℝ) := ⟨fun z => errorP x (y z),by unfold errorP; fun_prop⟩
-  have h₀ : 0 ≤ a := (div_nonneg (add_nonneg zero_le_one (div_nonneg hm
-    (add_pos (hk 9) (hk 10)).le)) (hx.1 6).le).trans ha
+  have h₀ : 0 ≤ a := (div_nonneg zero_le_one (hx.1 6).le).trans ha
   have h₁ : 0 ≤ b := (one_div_pos.mpr (hx.1 4)).le.trans hb
   have h₂ : 0 ≤ share ρ (x 7 / E) := by
     have he : x 0 + x 1 + x 2 + x 3 + x 5 + x 7 = E := congrFun tx 0
@@ -78,7 +77,7 @@ theorem endpoint_gain {Y : Type*} [TopologicalSpace Y] [CompactSpace Y]
     (le_abs_self _).trans (Finset.single_le_sum (f := fun i => |F i (γ s, γ t) / x (index i)|)
       (fun _ _ => abs_nonneg _) (Finset.mem_univ j))
   let ν := Phase.occupation γ s t
-  let S := energy s t (fun r => inputH k m x (y (γ r))) +
+  let S := energy s t (fun r => inputH x (y (γ r))) +
     energy s t (fun r => inputP x (y (γ r)))
   let T := c * S + C
   have hT (j : Fin 6) : size ν (deviations x y j) ≤ x (index j) * T := by
@@ -116,10 +115,10 @@ theorem small_gain {Y : Type*} [TopologicalSpace Y] [CompactSpace Y]
     (l : Potential (freeze k x hk hx.1) (k 10))
     (hρ : x 6 + E ≤ ρ * R) (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ < 1)
     (y : C(Y, Fin 8 → ℝ)) (ty : ∀ z, envzCons (y z) = ![E, R])
-    (a b N : ℝ) (ha : (1 + m / (k 9 + k 10)) / x 6 ≤ a) (hb : 1 / x 4 ≤ b)
+    (a b N : ℝ) (ha : 1 / x 6 ≤ a) (hb : 1 / x 4 ≤ b)
     (hn : 0 ≤ N) (hN : a ^ 2 + b ^ 2 ≤ N ^ 2)
     (c B U V : ℝ) (hc : 1.011 < c) (hu : 0 ≤ U) (hv : 0 ≤ V)
-    (hB : (1 + ratio k + l.rate / (k 9 + k 10)) * E ≤ B)
+    (hB : (1 + l.a + l.extra) * E ≤ B)
     (hy : ∀ z, |y z 6 - x 6| ≤ U ∧ |y z 4 - x 4| ≤ V)
     (hs : c * loopGain a b N (share ρ (x 7 / E)) B E U V < 1) :
     ∃ C : ℝ, ∀ (γ : C(ℝ, Y)) (s t : ℝ), s ≤ t →

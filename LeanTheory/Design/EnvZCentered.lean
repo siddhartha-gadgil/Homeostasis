@@ -52,13 +52,13 @@ def deviations (x : Fin 8 → ℝ) (y : C(Y, Fin 8 → ℝ)) (i : Fin 6) : C(Y, 
 
 /-- Midrange estimates for L, M and the difference M−L. -/
 theorem potential_norms {q : Chain} {O : ℝ} (l : Potential q O) (ho : 0 ≤ O)
-    (hK : O ≤ q.K) (x : Fin 8 → ℝ) (y : C(Y, Fin 8 → ℝ)) (E R T : ℝ)
+    (_hK : O ≤ q.K) (x : Fin 8 → ℝ) (y : C(Y, Fin 8 → ℝ)) (E R T : ℝ)
     (tx : envzCons x = ![E, R])
     (ty : ∀ z, envzCons (y z) = ![E, R])
     (L M : C(Y, ℝ)) (hL : ∀ z, L z = l.L (y z) - l.L x)
     (hM : ∀ z, M z = l.M (y z) - l.M x)
     (hd : ∀ i, size ν (deviations x y i) ≤ x (index i) * T) :
-    let B := (1 + competition q + l.rate / q.K) * E
+    let B := (1 + l.a + l.extra) * E
     size ν L ≤ B * T / 2 ∧ size ν M ≤ (B + E) * T / 2 ∧ size ν (M - L) ≤ E * T / 2 := by
   intro B
   have he : x 0 + x 1 + x 2 + x 3 + x 5 + x 7 = E := congrFun tx 0
@@ -69,18 +69,16 @@ theorem potential_norms {q : Chain} {O : ℝ} (l : Potential q O) (ho : 0 ≤ O)
     have he' : y z 0 + y z 1 + y z 2 + y z 3 + y z 5 + y z 7 = E := congrFun (ty z) 0
     simp [deviations,index,Fin.sum_univ_succ]
     linarith
-  obtain ⟨ha,ha',hc,hcp,hp,ht₁,ht₂⟩ := l.bounds ho
-  have h₁ := div_nonneg ho q.hK.le
-  have h₂ := (div_le_one q.hK).mpr hK
-  have h₃ := div_nonneg l.nonneg q.hK.le
-  let U := competition q + l.rate / q.K
+  obtain ⟨ha,_,hc,hcp,hp,ht₁,ht₂⟩ := l.bounds ho
+  let U := l.a + l.extra
   let H := l.a + (O + l.rate) / q.K
+  have h₃ : 0 ≤ l.extra := le_max_left _ _
   have hH : 0 ≤ H ∧ H ≤ 1 + U := by
-    unfold H U
-    rw [add_div]
-    constructor <;> linarith
-  have hu : 0 ≤ U := add_nonneg (ha.trans ha') h₃
-  have hu' : l.a ≤ U := ha'.trans (le_add_of_nonneg_right h₃)
+    have he : (O + l.rate) / q.K - 1 ≤ l.extra := le_max_right _ _
+    exact ⟨add_nonneg ha (div_nonneg (add_nonneg ho l.nonneg) q.hK.le),
+      by unfold H U; linarith only [he]⟩
+  have hu : 0 ≤ U := add_nonneg ha h₃
+  have hu' : l.a ≤ U := le_add_of_nonneg_right h₃
   have bound := fun f c a b h j => centered ν (deviations x y) f (x ∘ index) c
     a b E T hw h hs j hd
   refine ⟨?_,?_,?_⟩

@@ -5,7 +5,7 @@ Authors: LeanTheory contributors
 -/
 module
 
-public import LeanTheory.Design.EnvZColumn
+public import LeanTheory.Design.EnvZEdgeGain
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.Data.Fin.VecNotation
 
@@ -78,18 +78,19 @@ theorem solve (hr : 0 ≤ s.re) (hi : 0 ≤ s.im) (hs : s ≠ 0)
   exact ⟨x,balance_rows.mp hx⟩
 
 /-- Bound the combined signal without taking separate maxima over frequencies. -/
-theorem driven_gain {a b : ℂ} (hr : 0 ≤ s.re) (hi : 0 ≤ s.im) (hs : s ≠ 0)
-    (hw : Weights k s.re w) (hv : Rows k s v (s * (w 2 * a)) (s * (w 4 * b))) :
+theorem driven_gain {a b u : ℂ} (hr : 0 ≤ s.re) (hi : 0 ≤ s.im) (hs : s ≠ 0)
+    (hw : Weights k s.re w) (hu : (k.K : ℂ) * w 2 * u = k.H * w 1 * a)
+    (hv : Rows k s v (s * (w 2 * u)) (s * (w 4 * b))) :
     ∃ x y : Spectrum, v = x + y ∧
-      (∀ i, ‖x i - (if i = 2 then (w i : ℂ) * a else 0)‖ ≤ 1.011 * ‖a‖ * w i) ∧
+      (∀ i, ‖x i - (if i = 2 then (w i : ℂ) * u else 0)‖ ≤ 1.011 * ‖a‖ * w i) ∧
       (∀ i, ‖y i - (if i = 4 then (w i : ℂ) * b else 0)‖ ≤ 1.011 * ‖b‖ * w i) := by
-  obtain ⟨x,hx⟩ := solve hr hi hs hw (s * (w 2 * a)) 0
+  obtain ⟨x,hx⟩ := solve hr hi hs hw (s * (w 2 * u)) 0
   have hy : Rows k s (v - x) 0 (s * (w 4 * b)) := by
     rw [← balance_rows,map_sub,balance_rows.mpr hv,balance_rows.mpr hx]
     funext i
     fin_cases i <;> simp
   exact ⟨x,v-x,(add_sub_cancel _ _).symm.trans (by abel),
-    column hr hi hs hw (.inl ⟨rfl,hx⟩),column hr hi hs hw (.inr ⟨rfl,hy⟩)⟩
+    edge_column hr hi hs hw hx hu,column hr hi hs hw (.inr ⟨rfl,hy⟩)⟩
 
 
 /-- At zero dilution the row inequalities are necessarily equalities. -/
@@ -174,20 +175,32 @@ open scoped ComplexConjugate
 
 /-- Two-column estimate for every frequency, including the static mode
 where the conserved mass fixes the projection. -/
-theorem frequency_gain {a b : ℂ} (hr : 0 ≤ s.re) (hw : Weights k s.re w)
-    (hv : Rows k s v (s * (w 2 * a)) (s * (w 4 * b)))
-    (hm : mass v = w 2 * a + w 4 * b) :
+theorem frequency_gain {a b u : ℂ} (hr : 0 ≤ s.re) (hw : Weights k s.re w)
+    (hu : (k.K : ℂ) * w 2 * u = k.H * w 1 * a)
+    (hv : Rows k s v (s * (w 2 * u)) (s * (w 4 * b)))
+    (hm : mass v = w 2 * u + w 4 * b) :
     ∃ x y : Spectrum, v = x + y ∧
-      (∀ i, ‖x i - (if i = 2 then (w i : ℂ) * a else 0)‖ ≤ 1.011 * ‖a‖ * w i) ∧
+      (∀ i, ‖x i - (if i = 2 then (w i : ℂ) * u else 0)‖ ≤ 1.011 * ‖a‖ * w i) ∧
       (∀ i, ‖y i - (if i = 4 then (w i : ℂ) * b else 0)‖ ≤ 1.011 * ‖b‖ * w i) := by
   by_cases hs : s = 0
   · subst s
     simp only [zero_mul] at hv
-    exact static_gain hw hv hm
+    have hle : ‖u‖ ≤ ‖a‖ := by
+      have eq := congrArg norm hu
+      simp only [norm_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_pos k.hK,
+        abs_of_pos k.hH,abs_of_pos (hw.pos 2),abs_of_pos (hw.pos 1)] at eq
+      have hh := hw.removal
+      rw [Complex.zero_re,zero_add] at hh
+      apply le_of_mul_le_mul_left _ (mul_pos k.hK (hw.pos 2))
+      rw [eq]
+      exact mul_le_mul_of_nonneg_right hh (norm_nonneg _)
+    obtain ⟨x,y,e,hx,hy⟩ := static_gain hw hv hm
+    refine ⟨x,y,e,fun i => (hx i).trans ?_,hy⟩
+    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hle (by norm_num)) (hw.pos i).le
   rcases le_total 0 s.im with hi | hi
-  · exact driven_gain hr hi hs hw hv
+  · exact driven_gain hr hi hs hw hu hv
   have hc : Rows k (conj s) (fun i => conj (v i))
-      (conj s * (w 2 * conj a)) (conj s * (w 4 * conj b)) := by
+      (conj s * (w 2 * conj u)) (conj s * (w 4 * conj b)) := by
     constructor
     · simpa using congrArg (conj : ℂ → ℂ) hv.free
     · simpa using congrArg (conj : ℂ → ℂ) hv.adp
@@ -196,7 +209,7 @@ theorem frequency_gain {a b : ℂ} (hr : 0 ≤ s.re) (hw : Weights k s.re w)
     · simpa using congrArg (conj : ℂ → ℂ) hv.phospho
     · simpa using congrArg (conj : ℂ → ℂ) hv.transfer
   obtain ⟨x,y,e,hx,hy⟩ := driven_gain (s := conj s) hr (by simpa using hi)
-    (by simpa using hs) hw hc
+    (by simpa using hs) hw (a := conj a) (by simpa using congrArg (conj : ℂ → ℂ) hu) hc
   refine ⟨fun i => conj (x i),fun i => conj (y i),?_,?_,?_⟩
   · funext i
     simpa using congrArg (conj : ℂ → ℂ) (congrFun e i)
@@ -211,8 +224,8 @@ theorem frequency_gain {a b : ℂ} (hr : 0 ≤ s.re) (hw : Weights k s.re w)
 enter as opposite signed fluxes on the removal and transfer edges. -/
 structure Driven (k : Chain) (s : ℂ) (w : Fin 6 → ℝ) (d : Spectrum) (a b : ℂ) : Prop where
   free : (s + k.B + k.C) * d 0 = k.A * d 1 + k.D * d 3 + k.J * d 5
-  adp : (s + k.A + k.H) * d 1 = k.B * d 0 + k.K * d 2 - k.K * w 2 * a
-  removal : (s + k.K) * d 2 = k.H * d 1 + k.K * w 2 * a
+  adp : (s + k.A + k.H) * d 1 = k.B * d 0 + k.K * d 2 - k.H * w 1 * a
+  removal : (s + k.K) * d 2 = k.H * d 1 + k.H * w 1 * a
   atp : (s + k.D + k.F) * d 3 = k.C * d 0
   phospho : (s + k.g) * d 4 = k.F * d 3 + k.I * d 5 + k.g * w 4 * b
   transfer : (s + k.I + k.J) * d 5 = k.g * d 4 - k.g * w 4 * b
@@ -224,23 +237,27 @@ theorem sensor_gain {d : Spectrum} {a b : ℂ} (hr : 0 ≤ s.re) (hw : Weights k
     (hd : Driven k s w d a b) :
     ∃ x y : Spectrum, d = x + y ∧
       (∀ i, ‖x i‖ ≤ 1.011 * ‖a‖ * w i) ∧ (∀ i, ‖y i‖ ≤ 1.011 * ‖b‖ * w i) := by
-  let A : Spectrum := fun i => if i = 2 then (w i : ℂ) * a else 0
+  let r := (k.H : ℂ) * w 1 * a / (k.K * w 2)
+  have er : (k.K : ℂ) * w 2 * r = k.H * w 1 * a :=
+    mul_div_cancel₀ _ (mul_ne_zero (Complex.ofReal_ne_zero.mpr k.hK.ne')
+      (Complex.ofReal_ne_zero.mpr (hw.pos 2).ne'))
+  let A : Spectrum := fun i => if i = 2 then (w i : ℂ) * r else 0
   let B : Spectrum := fun i => if i = 4 then (w i : ℂ) * b else 0
   let u := A + B - d
-  have hv : Rows k s u (s * (w 2 * a)) (s * (w 4 * b)) := by
+  have hv : Rows k s u (s * (w 2 * r)) (s * (w 4 * b)) := by
     constructor <;> norm_num [u,A,B]
     · linear_combination -hd.free
-    · linear_combination -hd.adp
-    · linear_combination -hd.removal
+    · linear_combination -hd.adp - er
+    · linear_combination -hd.removal + er
     · linear_combination hd.atp
     · linear_combination -hd.phospho
     · linear_combination -hd.transfer
-  have hm : mass u = w 2 * a + w 4 * b := by
+  have hm : mass u = w 2 * r + w 4 * b := by
     norm_num [mass,u,A,B]
     have he := hd.total
     unfold mass at he
     linear_combination -he
-  obtain ⟨x,y,he,hx,hy⟩ := frequency_gain hr hw hv hm
+  obtain ⟨x,y,he,hx,hy⟩ := frequency_gain hr hw er hv hm
   refine ⟨A-x,B-y,?_,?_,?_⟩
   · change A + B - d = x + y at he
     rw [show d = A + B - (x + y) by rw [← he]; abel]

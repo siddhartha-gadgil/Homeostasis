@@ -65,10 +65,10 @@ theorem frozen_weights (k : Fin 11 → ℝ) (m E R : ℝ) (x : Fin 8 → ℝ)
     simp only [Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.cons_val,Fin.isValue] at *
     linarith only [hh,ha,hz,ht,hp,hc,mul_nonneg hm he.le]
 
-/-- Relative removal input with exit correction, in units of the
+/-- Relative removal input, in units of the
 reference free phosphorylated regulator. -/
-def inputH (k : Fin 11 → ℝ) (m : ℝ) (x y : Fin 8 → ℝ) : ℝ :=
-  (1 + m / (k 9 + k 10)) * (y 0 / x 0) * (y 6 - x 6) / x 6
+def inputH (x y : Fin 8 → ℝ) : ℝ :=
+  (y 0 / x 0) * (y 6 - x 6) / x 6
 
 /-- Relative transfer input with the sign of the free regulator deficit. -/
 def inputP (x y : Fin 8 → ℝ) : ℝ :=
@@ -77,12 +77,9 @@ def inputP (x y : Fin 8 → ℝ) : ℝ :=
 /-- The two substrate-dependent flux differences after removing their
 frozen linear parts. No linearization error is discarded. -/
 theorem edge_inputs (k : Fin 11 → ℝ) (m E R : ℝ) (x y : Fin 8 → ℝ)
-    (hk : ∀ i, 0 < k i) (hx : Growth.PositiveSteady k m E R x) :
-    (k 9 + k 10) * x 7 * inputH k m x y = k 8 * y 0 * (y 6 - x 6) ∧
+    (_hk : ∀ i, 0 < k i) (hx : Growth.PositiveSteady k m E R x) :
+    (k 8 * x 6) * x 0 * inputH x y = k 8 * y 0 * (y 6 - x 6) ∧
     (k 5 * x 4) * x 3 * inputP x y = k 5 * y 3 * (x 4 - y 4) := by
-  have h := hx.2 7
-  simp [envz_field] at h
-  have hn := (add_pos (hk 9) (hk 10)).ne'
   have ha := (hx.1 0).ne'
   have hp := (hx.1 3).ne'
   have hr := (hx.1 4).ne'
@@ -90,15 +87,14 @@ theorem edge_inputs (k : Fin 11 → ℝ) (m E R : ℝ) (x y : Fin 8 → ℝ)
   constructor
   · unfold inputH
     field_simp
-    linear_combination -y 0 * (y 6 - x 6) * h
   · unfold inputP
     field_simp
 
 /-- Time-domain equations for the sensor deviation d and its derivative q. -/
 structure TimeRows (k : Chain) (m : ℝ) (w d q : Fin 6 → ℝ) (a b : ℝ) : Prop where
   free : q 0 + (m + k.B + k.C) * d 0 = k.A * d 1 + k.D * d 3 + k.J * d 5
-  adp : q 1 + (m + k.A + k.H) * d 1 = k.B * d 0 + k.K * d 2 - k.K * w 2 * a
-  removal : q 2 + (m + k.K) * d 2 = k.H * d 1 + k.K * w 2 * a
+  adp : q 1 + (m + k.A + k.H) * d 1 = k.B * d 0 + k.K * d 2 - k.H * w 1 * a
+  removal : q 2 + (m + k.K) * d 2 = k.H * d 1 + k.H * w 1 * a
   atp : q 3 + (m + k.D + k.F) * d 3 = k.C * d 0
   phospho : q 4 + (m + k.g) * d 4 = k.F * d 3 + k.I * d 5 + k.g * w 4 * b
   transfer : q 5 + (m + k.I + k.J) * d 5 = k.g * d 4 - k.g * w 4 * b
@@ -109,7 +105,7 @@ theorem physical_rows (k : Fin 11 → ℝ) (m E R : ℝ) (x y : Fin 8 → ℝ)
     (hk : ∀ i, 0 < k i) (hx : Growth.PositiveSteady k m E R x)
     (ht : envzCons y = envzCons x) :
     TimeRows (freeze k x hk hx.1) m (x ∘ index) ((y - x) ∘ index)
-      (Phase.velocity k m E R y ∘ index) (inputH k m x y) (inputP x y) := by
+      (Phase.velocity k m E R y ∘ index) (inputH x y) (inputP x y) := by
   obtain ⟨h,p⟩ := edge_inputs k m E R x y hk hx
   have eq := hx.2
   unfold Growth.Steady at eq

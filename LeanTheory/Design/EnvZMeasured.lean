@@ -6,6 +6,7 @@ Authors: LeanTheory contributors
 module
 
 public import LeanTheory.Design.EnvZTradeoff
+public import LeanTheory.Design.EnvZTurnover
 public import LeanTheory.Design.EnvZExcursion
 
 /-! # Convergence under abundance and competition inequalities -/
@@ -52,57 +53,71 @@ theorem measured_test (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 → ℝ)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (hR : 30 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
-    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5) :
+    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5 ∨ turnoverTest k R) :
     ∃ (l : Potential (freeze k x hk hx.1) (k 10)) (ρ a b N B : ℝ),
-      x 6 + E ≤ ρ * R ∧ 0 ≤ ρ ∧ ρ < 1 ∧ (1 + m / (k 9 + k 10)) / x 6 ≤ a ∧
+      x 6 + E ≤ ρ * R ∧ 0 ≤ ρ ∧ ρ < 1 ∧ 1 / x 6 ≤ a ∧
       1 / x 4 ≤ b ∧ 0 ≤ N ∧ a ^ 2 + b ^ 2 ≤ N ^ 2 ∧
-      (1 + ratio k + l.rate / (k 9 + k 10)) * E ≤ B ∧
+      (1 + l.a + l.extra) * E ≤ B ∧
       1.011 * loopGain a b N (share ρ (x 7 / E)) B E (B + ρ * E) (B + E) < 1 := by
   let ρ := f + 1 / 30
-  let δ := m / (k 9 + k 10)
   let t := x 7 / E
-  have hK := add_pos (hk 9) (hk 10)
-  have hδ : 0 ≤ δ := div_nonneg hm hK.le
-  change ratio k + 9 * δ ≤ 6 / 5 at hcomp
-  have hα : ratio k ≤ 6 / 5 := by linarith
   have hr : 0 < R := by linarith
   have hρ : x 6 + E ≤ ρ * R := by unfold ρ; linarith [hx.1 7]
   have hρ₀ : 0 ≤ ρ := by unfold ρ; linarith
   have hρ₁ : ρ < 1 := by unfold ρ; linarith
   have he : x 0 + x 1 + x 2 + x 3 + x 5 + x 7 = E := congrFun tx 0
-  have hy' : competition (freeze k x hk hx.1) * E ≤ x 6 := by
-    change ratio k * E ≤ x 6
-    linarith [mul_le_mul_of_nonneg_right hα hE.le,mul_le_mul_of_nonneg_right hf₀ hr.le,
-      hx.1 0,hx.1 1,hx.1 2,hx.1 3,hx.1 5]
-  obtain ⟨l⟩ := equilibrium_potential k m E R x hk hm hx tx hy'
-  have hl := (l.range (hk 10).le (le_add_of_nonneg_left (hk 9).le) x
-    (fun i => (hx.1 i).le) tx).1
-  have hrate : l.rate * E ≤ m * (ρ * R) := by
-    rw [potential_rate k m E R x hk hx l tx]
-    exact mul_le_mul_of_nonneg_left (by unfold Potential.W; linarith) hm
-  have hα₀ : 0 < ratio k := div_pos (mul_pos (hk 2) (hk 4))
-    (mul_pos (hk 1) (add_pos (hk 3) (hk 4)))
+  have ex : ∃ (l : Potential (freeze k x hk hx.1) (k 10)) (δ : ℝ),
+      0 ≤ δ ∧ δ ≤ 2 / 15 ∧
+      (1 + l.a + l.extra) * E ≤ R * poolWidth (6 / 5 - 9 * δ) δ ρ := by
+    rcases hcomp with hcomp|hcomp
+    · -- Allow a nonzero interpolation parameter for the growth comparison.
+      let δ := m / (k 9 + k 10)
+      have hK := add_pos (hk 9) (hk 10)
+      have hδ : 0 ≤ δ := div_nonneg hm hK.le
+      change ratio k + 9 * δ ≤ 6 / 5 at hcomp
+      have hα : ratio k ≤ 6 / 5 := by linarith
+      have hy' : competition (freeze k x hk hx.1) * E ≤ x 6 := by
+        change ratio k * E ≤ x 6
+        linarith [mul_le_mul_of_nonneg_right hα hE.le,mul_le_mul_of_nonneg_right hf₀ hr.le,
+          hx.1 0,hx.1 1,hx.1 2,hx.1 3,hx.1 5]
+      obtain ⟨l⟩ := equilibrium_potential k m E R x hk hm hx tx hy'
+      have hl := (l.range (hk 10).le (le_add_of_nonneg_left (hk 9).le) x
+        (fun i => (hx.1 i).le) tx).1
+      have hrate : l.rate * E ≤ m * (ρ * R) := by
+        rw [potential_rate k m E R x hk hx l tx]
+        exact mul_le_mul_of_nonneg_left (by unfold Potential.W; linarith) hm
+      have hα₀ : 0 < ratio k := div_pos (mul_pos (hk 2) (hk 4))
+        (mul_pos (hk 1) (add_pos (hk 3) (hk 4)))
+      have h₁ : l.a ≤ ratio k := (l.bounds (hk 10).le).2.1
+      have h₂ : l.extra ≤ l.rate / (k 9 + k 10) := l.extra_le (le_add_of_nonneg_left (hk 9).le)
+      refine ⟨l,δ,hδ,by linarith,?_⟩
+      unfold poolWidth
+      have hh : l.rate / (k 9 + k 10) * E ≤ δ * (ρ * R) := by
+        unfold δ
+        rw [div_mul_eq_mul_div, div_mul_eq_mul_div]
+        exact div_le_div_of_nonneg_right hrate hK.le
+      linarith only [mul_le_mul_of_nonneg_right h₁ hE.le,mul_le_mul_of_nonneg_right h₂ hE.le,
+        hh,hR,mul_le_mul_of_nonneg_left hR hα₀.le,
+        mul_le_mul_of_nonneg_right hcomp hr.le]
+    obtain ⟨l,hl⟩ := turnover_potential k m E R f x hk hm hE hx tx hR hf hf₀ hf₁ hcomp
+    refine ⟨l,0,le_rfl,by norm_num,?_⟩
+    unfold poolWidth
+    linarith only [hR,mul_le_mul_of_nonneg_right hl hE.le]
+  obtain ⟨l,δ,hδ,hδ',hB⟩ := ex
   let B := poolWidth (6 / 5 - 9 * δ) δ ρ
-  have hB : (1 + ratio k + l.rate / (k 9 + k 10)) * E ≤ R * B := by
-    unfold B poolWidth
-    have hh : l.rate / (k 9 + k 10) * E ≤ δ * (ρ * R) := by
-      unfold δ
-      rw [div_mul_eq_mul_div, div_mul_eq_mul_div]
-      exact div_le_div_of_nonneg_right hrate hK.le
-    linarith only [hh,hR,mul_le_mul_of_nonneg_left hR hα₀.le,
-      mul_le_mul_of_nonneg_right hcomp hr.le]
   have ht : 0 ≤ t := div_nonneg (hx.1 7).le hE.le
   have ht' : t ≤ 1 := by
     apply (div_le_iff₀ hE).mpr
     linarith [hx.1 0,hx.1 1,hx.1 2,hx.1 3,hx.1 5]
-  obtain ⟨n,hn₀,hsq,hg⟩ := tradeoff f t δ hf₀ hf₁ ht ht' hδ (by linarith)
+  obtain ⟨n,hn₀,hsq,hg⟩ := tradeoff f t δ hf₀ hf₁ ht ht' hδ hδ'
   have hj : 0 ≤ share ρ t := mul_nonneg hρ₀ (by nlinarith)
   have hd' : 0 < f - t / 30 := by linarith
   have hp : 0 < 1 - ρ := by linarith
   obtain ⟨hN,hgain⟩ := scale_gain R E (f - t / 30) (1 - ρ) δ n (share ρ t) ρ B
     hr hR hd' hp hδ hn₀ hj hρ₀ hsq hg
   refine ⟨l,ρ,_,_,_,_,hρ,hρ₀,hρ₁,?_,?_,?_,hN,hB,hgain⟩
-  · apply div_le_div_of_nonneg_left (add_nonneg zero_le_one hδ) (mul_pos hr hd')
+  · refine le_trans (div_le_div_of_nonneg_right (le_add_of_nonneg_right hδ) (hx.1 6).le) ?_
+    apply div_le_div_of_nonneg_left (add_nonneg zero_le_one hδ) (mul_pos hr hd')
     have htE : t * E = x 7 := div_mul_cancel₀ _ hE.ne'
     linarith [mul_le_mul_of_nonneg_left hR ht]
   · apply div_le_div_of_nonneg_left zero_le_one (mul_pos hr hp)
@@ -122,7 +137,7 @@ theorem measured_global (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 → ℝ)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (hR : 30 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
-    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5)
+    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5 ∨ turnoverTest k R)
     (y : ℝ → Fin 8 → ℝ) (hy : m = 0 → ∀ t, 0 < t → envzCons (y t) = ![E, R])
     (hn : ∀ t, 0 < t → ∀ i, 0 ≤ y t i)
     (hd : ∀ t, 0 < t → ∀ i, HasDerivAt (fun s => y s i) (Phase.velocity k m E R (y t) i) t)
@@ -141,7 +156,7 @@ theorem measured_convergence (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 →
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (hR : 30 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
-    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5)
+    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5 ∨ turnoverTest k R)
     (y : ℝ → Fin 8 → ℝ) (hy : ∀ t, 0 < t → envzCons (y t) = ![E, R])
     (hn : ∀ t, 0 < t → ∀ i, 0 ≤ y t i)
     (hd : ∀ t, 0 < t → ∀ i, HasDerivAt (fun s => y s i) (Phase.velocity k m E R (y t) i) t)
@@ -158,7 +173,7 @@ theorem measured_return (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 → ℝ)
     (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (hR : 30 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
-    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5)
+    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5 ∨ turnoverTest k R)
     (y : ℝ → Fin 8 → ℝ)
     (hn : ∀ t, 0 < t → ∀ i, 0 ≤ y t i)
     (hd : ∀ t, 0 < t → ∀ i, HasDerivAt (fun s => y s i) (Phase.velocity k m E R (y t) i) t) :

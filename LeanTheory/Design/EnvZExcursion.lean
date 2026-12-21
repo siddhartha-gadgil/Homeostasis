@@ -48,9 +48,9 @@ theorem gain_core (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (l : Potential (freeze k x hk hx.1) (k 10))
     (hρ : x 6 + E ≤ ρ * R) (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ < 1)
-    (a b N : ℝ) (ha : (1 + m / (k 9 + k 10)) / x 6 ≤ a) (hb : 1 / x 4 ≤ b)
+    (a b N : ℝ) (ha : 1 / x 6 ≤ a) (hb : 1 / x 4 ≤ b)
     (hn : 0 ≤ N) (hN : a ^ 2 + b ^ 2 ≤ N ^ 2)
-    (B : ℝ) (hB : (1 + ratio k + l.rate / (k 9 + k 10)) * E ≤ B)
+    (B : ℝ) (hB : (1 + l.a + l.extra) * E ≤ B)
     (hs : 1.011 * loopGain a b N (share ρ (x 7 / E)) B E (B + ρ * E) (B + E) < 1)
     (S : Set (Fin 8 → ℝ)) (hS : IsCompact S)
     (ht : ∀ u ∈ S, envzCons u = ![E, R] ∧ ∀ i, 0 ≤ u i)
@@ -88,7 +88,7 @@ theorem gain_core (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
   have hbnd (z) (hz : z ∈ S) :
       |z 6 - x 6| ≤ B + ρ * E + r ∧ |z 4 - x 4| ≤ B + E + r := by
     have he := (pool z hz).2
-    change (1 + competition (freeze k x hk hx.1) + l.rate / (k 9 + k 10)) * E ≤ B at hB
+    change (1 + l.a + l.extra) * E ≤ B at hB
     constructor <;> linarith only [he.1,he.2,hB,hr']
   obtain ⟨g,hg,hcl,hdg⟩ := lift w hw
   have cv : Continuous (velocity k m E R) := by
@@ -108,10 +108,9 @@ theorem gain_core (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
     exact MapClusterPt.of_comp hψ' (show Tendsto (γ ∘ ψ) atTop (𝓝 z) from
       tendsto_subtype_rng.mpr hψ).mapClusterPt
   have hB₀ : 0 ≤ B := by
-    have hrk : 0 < ratio k := div_pos (mul_pos (hk 2) (hk 4))
-      (mul_pos (hk 1) (add_pos (hk 3) (hk 4)))
-    exact (mul_nonneg (add_nonneg (by positivity) (div_nonneg l.nonneg
-      (add_pos (hk 9) (hk 10)).le)) hE.le).trans hB
+    have he : 0 ≤ l.extra := le_max_left _ _
+    have ha₀ := (l.bounds (hk 10).le).1
+    exact (mul_nonneg (add_nonneg (add_nonneg zero_le_one ha₀) he) hE.le).trans hB
   obtain ⟨Q,hQ,H⟩ := endpoint_gain k m E R ρ x hk hm hE hR hx tx l hρ hρ₀ hρ₁ u
     (fun v => (ht _ v.property).1) a b N ha hb hn hN (1.011+r) B (B + ρ * E + r)
     (B + E + r) (by linarith) (by positivity) (by positivity) hB
@@ -132,9 +131,9 @@ theorem gain_relaxed (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (l : Potential (freeze k x hk hx.1) (k 10))
     (hρ : x 6 + E ≤ ρ * R) (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ < 1)
-    (a b N : ℝ) (ha : (1 + m / (k 9 + k 10)) / x 6 ≤ a) (hb : 1 / x 4 ≤ b)
+    (a b N : ℝ) (ha : 1 / x 6 ≤ a) (hb : 1 / x 4 ≤ b)
     (hn : 0 ≤ N) (hN : a ^ 2 + b ^ 2 ≤ N ^ 2)
-    (B : ℝ) (hB : (1 + ratio k + l.rate / (k 9 + k 10)) * E ≤ B)
+    (B : ℝ) (hB : (1 + l.a + l.extra) * E ≤ B)
     (hs : 1.011 * loopGain a b N (share ρ (x 7 / E)) B E (B + ρ * E) (B + E) < 1)
     (y : ℝ → Fin 8 → ℝ) (hy : m = 0 → ∀ t, 0 < t → envzCons (y t) = ![E, R])
     (hnn : ∀ t, 0 < t → ∀ i, 0 ≤ y t i)

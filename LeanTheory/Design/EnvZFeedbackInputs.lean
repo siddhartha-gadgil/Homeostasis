@@ -127,7 +127,7 @@ theorem physical_feedback (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → �
     (l : Potential (freeze k x hk hx.1) (k 10))
     (hρ : x 6 + E ≤ ρ * R) (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ < 1)
     (y : C(Y, Fin 8 → ℝ)) (ty : ∀ z, envzCons (y z) = ![E, R])
-    (a b N : ℝ) (ha : (1 + m / (k 9 + k 10)) / x 6 ≤ a) (hb : 1 / x 4 ≤ b)
+    (a b N : ℝ) (ha : 1 / x 6 ≤ a) (hb : 1 / x 4 ≤ b)
     (hn : 0 ≤ N) (hN : a ^ 2 + b ^ 2 ≤ N ^ 2)
     (L M A P : C(Y, ℝ))
     (hL : ∀ z, L z = l.L (y z) - l.L x) (hM : ∀ z, M z = l.M (y z) - l.M x)
@@ -136,7 +136,7 @@ theorem physical_feedback (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → �
       (∀ r ∈ Set.Ioo s t, ∀ i, HasDerivAt (fun u => y (γ u) i)
         (Phase.velocity k m E R (y (γ r)) i) r) →
       let ν := Phase.occupation γ s t
-      energy s t (fun r => inputH k m x (y (γ r))) + energy s t (fun r => inputP x (y (γ r))) ≤
+      energy s t (fun r => inputH x (y (γ r))) + energy s t (fun r => inputP x (y (γ r))) ≤
         a * (size ν L + share ρ (x 7 / E) * (size ν (M - L) + size ν P)) +
         b * (size ν M + size ν P + size ν (M - L)) + N * size ν A + C (γ s, γ t) := by
   let u := k 8 * ((k 10 + l.rate) / (k 9 + k 10)) * x 0
@@ -155,8 +155,7 @@ theorem physical_feedback (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → �
     linarith
   have hj : v / D ≤ share ρ (x 7 / E) :=
     equilibrium_share k m E R ρ u x hk hm hE hR hx tx l hρ hρ₀ hρ₁ hu
-  have ha₀ := div_nonneg (add_nonneg zero_le_one (div_nonneg hm
-    (add_pos (hk 9) (hk 10)).le)) (hx.1 6).le
+  have ha₀ := div_nonneg zero_le_one (hx.1 6).le
   have hb₀ := (one_div_pos.mpr (hx.1 4)).le
   refine ⟨⟨fun z => (a+b)*(‖W z.1‖ / Real.sqrt D),by fun_prop⟩,?_,?_⟩
   · intro z hz
@@ -172,9 +171,9 @@ theorem physical_feedback (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → �
       rw [eq] at hh
       exact hh)
   apply le_trans _ ht
-  let U : C(Y, ℝ) := ⟨fun z => inputH k m x (y z),by unfold inputH; fun_prop⟩
+  let U : C(Y, ℝ) := ⟨fun z => inputH x (y z),by unfold inputH; fun_prop⟩
   let V : C(Y, ℝ) := ⟨fun z => inputP x (y z),by unfold inputP; fun_prop⟩
-  have h₁ : U = ((1 + m / (k 9 + k 10)) / x 6) • (W + L + A) := by
+  have h₁ : U = (1 / x 6) • (W + L + A) := by
     ext1 z
     simp only [U,ContinuousMap.smul_apply,smul_eq_mul,ContinuousMap.add_apply,hL,hA,W,
       ContinuousMap.coe_mk,Potential.W,inputH,errorH]

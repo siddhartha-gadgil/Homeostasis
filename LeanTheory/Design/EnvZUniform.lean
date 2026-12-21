@@ -82,7 +82,7 @@ theorem family_convergence {ι : Type*} (k : Fin 11 → ℝ) (m E R f : ℝ) (x 
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (hR : 30 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
-    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5)
+    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5 ∨ turnoverTest k R)
     (A : Set (Fin 8 → ℝ)) (hc : IsCompact A) (ha : ∀ z ∈ A, admissible m E R z)
     (y : ι → ℝ → Fin 8 → ℝ) (hy : ∀ i, y i 0 ∈ A) (hn : ∀ i t, 0 ≤ t → 0 ≤ y i t)
     (hd : ∀ i t, 0 ≤ t → HasDerivAt (y i) (velocity k m E R (y i t)) t) :
@@ -153,7 +153,7 @@ theorem measured_uniform (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 → ℝ
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (hR : 30 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
-    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5)
+    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5 ∨ turnoverTest k R)
     (A : Set (Fin 8 → ℝ)) (hc : IsCompact A) (ha : ∀ z ∈ A, admissible m E R z)
     (ε : ℝ) (hε : 0 < ε) :
     ∃ T : ℝ, 0 ≤ T ∧ ∀ y : ℝ → Fin 8 → ℝ, y 0 ∈ A →
@@ -176,7 +176,7 @@ theorem measured_stable (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 → ℝ)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (hR : 30 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
-    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5)
+    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5 ∨ turnoverTest k R)
     (ε : ℝ) (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ y : ℝ → Fin 8 → ℝ, 0 ≤ y 0 →
       (m = 0 → envzCons (y 0) = ![E, R]) → dist (y 0) x < δ →

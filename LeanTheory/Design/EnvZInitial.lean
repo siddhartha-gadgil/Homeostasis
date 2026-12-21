@@ -112,7 +112,7 @@ theorem measured_initial (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 → ℝ
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (hR : 30 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
-    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5)
+    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5 ∨ turnoverTest k R)
     (z : Fin 8 → ℝ) (hz : 0 ≤ z)
     (hclosed : m = 0 → envzCons z = ![E, R] ∧ (z 6 < R ∨ z 3 < E)) :
     ∃ y : ℝ → Fin 8 → ℝ, y 0 = z ∧

@@ -28,7 +28,7 @@ theorem pool_core (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
     (hbar : m = 0 → ∀ u ∈ S, l.W u < R + E)
     (lift : ∀ u ∈ S, ∃ g : C(ℝ, Fin 8 → ℝ), g 0 = u ∧ (∀ t, g t ∈ S) ∧
       ∀ t i, HasDerivAt (fun s => g s i) (Phase.velocity k m E R (g t) i) t) :
-    let B := (1 + competition (freeze k x hk hx.1) + l.rate / (k 9 + k 10)) * E
+    let B := (1 + l.a + l.extra) * E
     ∀ z, z ∈ S → (0 < m ∨ 0 < z 0) ∧
       |z 6 - x 6| ≤ B + ρ * E ∧ |z 4 - x 4| ≤ B + E := by
   intro B z hz
@@ -107,7 +107,7 @@ theorem pool_cluster_box (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → �
     (hn : ∀ t, 0 < t → ∀ i, 0 ≤ y t i)
     (hd : ∀ t, 0 < t → ∀ i, HasDerivAt (fun s => y s i) (Phase.velocity k m E R (y t) i) t)
     (hs : m = 0 → ∃ t, 0 < t ∧ (y t 6 < R ∨ y t 3 < E)) :
-    let B := (1 + competition (freeze k x hk hx.1) + l.rate / (k 9 + k 10)) * E
+    let B := (1 + l.a + l.extra) * E
     ∀ z, MapClusterPt z atTop y → |z 6 - x 6| ≤ B + ρ * E ∧ |z 4 - x 4| ≤ B + E := by
   intro B z hz
   let K : Set (Fin 8 → ℝ) := Icc 0 (fun _ => M)
@@ -150,7 +150,7 @@ theorem pool_cluster (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
     (hn : ∀ t, 0 < t → ∀ i, 0 ≤ y t i)
     (hd : ∀ t, 0 < t → ∀ i, HasDerivAt (fun s => y s i) (Phase.velocity k m E R (y t) i) t)
     (hs : m = 0 → ∃ t, 0 < t ∧ (y t 6 < R ∨ y t 3 < E)) :
-    let B := (1 + competition (freeze k x hk hx.1) + l.rate / (k 9 + k 10)) * E
+    let B := (1 + l.a + l.extra) * E
     ∀ z, MapClusterPt z atTop y → |z 6 - x 6| ≤ B + ρ * E ∧ |z 4 - x 4| ≤ B + E := by
   apply pool_cluster_box k m E R ρ x hk hm hE hx tx l hρ hρ₀ hρ₁ y (fun _ => hy) (E + R)
     (fun t ht => Phase.species_bound E R _ (hy t ht) (hn t ht)) _ hn hd hs
@@ -199,14 +199,17 @@ theorem measured_pools (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 → ℝ)
   have hK := add_pos (hk 9) (hk 10)
   have hα₀ : 0 < ratio k := div_pos (mul_pos (hk 2) (hk 4))
     (mul_pos (hk 1) (add_pos (hk 3) (hk 4)))
-  have hB : (1 + ratio k + l.rate / (k 9 + k 10)) * E ≤ R * B := by
+  have he₁ : l.a ≤ ratio k := (l.bounds (hk 10).le).2.1
+  have he₂ : l.extra ≤ l.rate / (k 9 + k 10) := l.extra_le (le_add_of_nonneg_left (hk 9).le)
+  have hB : (1 + l.a + l.extra) * E ≤ R * B := by
     unfold B poolWidth
     have hh := div_le_div_of_nonneg_right hrate hK.le
     simp only [div_eq_mul_inv] at *
-    linarith only [hh,hR,mul_le_mul_of_nonneg_left hR hα₀.le]
+    linarith only [hh,hR,mul_le_mul_of_nonneg_left hR hα₀.le,
+      mul_le_mul_of_nonneg_right he₁ hE.le,mul_le_mul_of_nonneg_right he₂ hE.le]
   intro z hz
   obtain ⟨h₁,h₂⟩ := pool_cluster k m E R ρ x hk hm hE hx tx l hρ hρ₀ hρ₁ y hy hn hd hs z hz
-  change (1 + competition (freeze k x hk hx.1) + l.rate / (k 9 + k 10)) * E ≤ R * B at hB
+  change (1 + l.a + l.extra) * E ≤ R * B at hB
   constructor
   · linarith only [h₁,hB,mul_le_mul_of_nonneg_left hR hρ₀]
   · linarith only [h₂,hB,hR]

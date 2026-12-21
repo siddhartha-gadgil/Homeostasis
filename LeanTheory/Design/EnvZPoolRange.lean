@@ -16,17 +16,28 @@ namespace LeanTheory.CRN.Design.Sensor
 /-- Both regulator-bound complexes occupy sensor molecules. -/
 def boundPool (y : Fin 8 → ℝ) := y 5 + y 7
 
+/-- Additional upper range from the removal complex, after subtracting
+one unit for the bound regulator in L. -/
+def Potential.extra {q : Chain} {O : ℝ} (l : Potential q O) :=
+  max 0 ((O + l.rate) / q.K - 1)
+
+theorem Potential.extra_le {q : Chain} {O : ℝ} (l : Potential q O) (h : O ≤ q.K) :
+    l.extra ≤ l.rate / q.K := by
+  refine max_le (div_nonneg l.nonneg q.hK.le) ?_
+  rw [add_div]
+  linarith [(div_le_one q.hK).mpr h]
+
 /-- Bounds on the potential and the occupied sensor pool. -/
 theorem Potential.range {q : Chain} {O E R : ℝ} (l : Potential q O)
-    (ho : 0 ≤ O) (hK : O ≤ q.K) (y : Fin 8 → ℝ)
+    (ho : 0 ≤ O) (_hK : O ≤ q.K) (y : Fin 8 → ℝ)
     (hy : ∀ i, 0 ≤ y i) (ht : envzCons y = ![E, R]) :
-    -E ≤ l.L y ∧ l.L y ≤ (competition q + l.rate / q.K) * E ∧
+    -E ≤ l.L y ∧ l.L y ≤ (l.a + l.extra) * E ∧
     0 ≤ boundPool y ∧ boundPool y ≤ E ∧ y 3 ≤ E := by
   have he : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E := congrFun ht 0
-  obtain ⟨ha,ha',hc,hcp,hp,ht₁,ht₂⟩ := l.bounds ho
+  obtain ⟨ha,_,hc,hcp,hp,ht₁,ht₂⟩ := l.bounds ho
   have hh := div_nonneg (add_nonneg ho l.nonneg) q.hK.le
-  have hu := (div_le_one q.hK).mpr hK
-  have hr := div_nonneg l.nonneg q.hK.le
+  have hu : (O + l.rate) / q.K - 1 ≤ l.extra := le_max_right _ _
+  have hr : 0 ≤ l.extra := le_max_left _ _
   have hn (i : Fin 8) := hy i
   unfold L boundPool
   refine ⟨?_,?_,add_nonneg (hy 5) (hy 7),?_,?_⟩
@@ -35,9 +46,7 @@ theorem Potential.range {q : Chain} {O E R : ℝ} (l : Potential q O)
       mul_le_mul_of_nonneg_right (hc.trans hcp) (hn 3),
       mul_le_mul_of_nonneg_right hc (hn 5),hn 0,hn 1]
   · have hz : y 0 + y 7 ≤ E := by linarith [hn 1,hn 2,hn 3,hn 5]
-    rw [add_div]
-    linarith only [mul_le_mul_of_nonneg_left hz (add_nonneg (ha.trans ha') hr),
-      mul_le_mul_of_nonneg_right ha' (hn 0),mul_le_mul_of_nonneg_right ha' (hn 7),
+    linarith only [mul_le_mul_of_nonneg_left hz (add_nonneg ha hr),
       mul_le_mul_of_nonneg_right hu (hn 7),mul_nonneg hr (hn 0),
       mul_nonpos_of_nonneg_of_nonpos (hn 2) ht₂,
       mul_nonpos_of_nonneg_of_nonpos (hn 3) hp,
@@ -106,7 +115,7 @@ theorem sample_control (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x y z : Fin 8 → 
     (hy : ∀ i, 0 ≤ y i) (hz : ∀ i, 0 ≤ z i)
     (hρ : x 6 + E ≤ ρ * R) (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ ≤ 1)
     (hpos : 0 < m ∨ 0 < y 0) (hstat : l.W (Phase.velocity k m E R y) = 0) :
-    let B := (1 + competition (freeze k x hk hx.1) + l.rate / (k 9 + k 10)) * E
+    let B := (1 + l.a + l.extra) * E
     |l.W y - l.W x + (l.L z - l.L x)| ≤ B + ρ * E ∧
     |l.W y - l.W x + (l.L z - l.L x) + (boundPool z - boundPool x)| ≤ B + E := by
   intro B
@@ -140,11 +149,9 @@ theorem sample_control (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x y z : Fin 8 → 
   apply extremum m q d ρ E B _ (l.L y) (l.L x) (l.L z) (boundPool y) (boundPool x)
     (boundPool z) hm hq' hd hp hρ₀ hshare hE.le
   · unfold B
-    change _ ≤ (1 + competition (freeze k x hk hx.1) + l.rate / (freeze k x hk hx.1).K) * E
     rw [abs_le]
     constructor <;> linarith only [yl,yu,zl,zu]
   · unfold B
-    change _ ≤ (1 + competition (freeze k x hk hx.1) + l.rate / (freeze k x hk hx.1).K) * E
     rw [abs_le]
     constructor <;> linarith only [xl,xu,zl,zu]
   · rw [abs_le]; constructor <;> linarith only [yg,yg',xg,xg']

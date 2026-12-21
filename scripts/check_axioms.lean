@@ -400,3 +400,11 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Sensor.half_life
 #print axioms LeanTheory.CRN.Design.Sensor.kinetic_pairs
 #print axioms LeanTheory.CRN.Design.Sensor.time_pairs
+#print axioms LeanTheory.CRN.Design.Sensor.return_disk
+#print axioms LeanTheory.CRN.Design.Sensor.shifted_load
+#print axioms LeanTheory.CRN.Design.Sensor.edge_return
+#print axioms LeanTheory.CRN.Design.Sensor.outside_removal
+#print axioms LeanTheory.CRN.Design.Sensor.edge_column
+#print axioms LeanTheory.CRN.Design.Sensor.branch_budget
+#print axioms LeanTheory.CRN.Design.Sensor.turnover_width
+#print axioms LeanTheory.CRN.Design.Sensor.turnover_potential

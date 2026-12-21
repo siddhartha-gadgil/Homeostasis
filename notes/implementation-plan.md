@@ -836,3 +836,11 @@ and totals outside the sufficient hypotheses remain open.
 
 EnvZComparisons formalizes the conditional half-life and competition
 comparisons in 176. The build and axiom audit pass for 10,721 declarations.
+
+### Turnover tests without a direct growth comparison
+
+EnvZEdgeGain removes the dilution penalty on the physical association
+input. EnvZTurnover and the sharper range of L give two additional
+criteria in 181, one independent of the ADP capture rate. The entire
+global asymptotic stability theorem accepts these. Build and axiom
+audit passed for 10,738 declarations.

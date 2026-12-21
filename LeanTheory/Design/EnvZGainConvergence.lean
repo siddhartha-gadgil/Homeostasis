@@ -49,9 +49,9 @@ theorem gain_convergence (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → �
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (l : Potential (freeze k x hk hx.1) (k 10))
     (hρ : x 6 + E ≤ ρ * R) (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ < 1)
-    (a b N : ℝ) (ha : (1 + m / (k 9 + k 10)) / x 6 ≤ a) (hb : 1 / x 4 ≤ b)
+    (a b N : ℝ) (ha : 1 / x 6 ≤ a) (hb : 1 / x 4 ≤ b)
     (hn : 0 ≤ N) (hN : a ^ 2 + b ^ 2 ≤ N ^ 2)
-    (B : ℝ) (hB : (1 + ratio k + l.rate / (k 9 + k 10)) * E ≤ B)
+    (B : ℝ) (hB : (1 + l.a + l.extra) * E ≤ B)
     (hs : 1.011 * loopGain a b N (share ρ (x 7 / E)) B E (B + ρ * E) (B + E) < 1)
     (y : ℝ → Fin 8 → ℝ) (hy : ∀ t, 0 < t → envzCons (y t) = ![E, R])
     (hnn : ∀ t, 0 < t → ∀ i, 0 ≤ y t i)
@@ -73,10 +73,9 @@ theorem gain_convergence (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → �
   let U := B + ρ * E + r
   let V := B + E + r
   have hB₀ : 0 ≤ B := by
-    have hp : 0 < ratio k := div_pos (mul_pos (hk 2) (hk 4))
-      (mul_pos (hk 1) (add_pos (hk 3) (hk 4)))
-    exact (mul_nonneg (add_nonneg (by positivity) (div_nonneg l.nonneg
-      (add_pos (hk 9) (hk 10)).le)) hE.le).trans hB
+    have he : 0 ≤ l.extra := le_max_left _ _
+    have ha₀ := (l.bounds (hk 10).le).1
+    exact (mul_nonneg (add_nonneg (add_nonneg zero_le_one ha₀) he) hE.le).trans hB
   let K : Set (Fin 8 → ℝ) := Icc 0 (fun _ => E + R)
   have hK : IsCompact K := isCompact_Icc
   have hmem : ∀ᶠ t in atTop, y t ∈ K :=
@@ -104,7 +103,7 @@ theorem gain_convergence (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → �
         simp only [mem_ofPred_eq]
         grind)
     have hh := pool_cluster k m E R ρ x hk hm hE hx tx l hρ hρ₀ hρ₁.le y hy hnn hdy hstart z hcl
-    change (1 + competition (freeze k x hk hx.1) + l.rate / (k 9 + k 10)) * E ≤ B at hB
+    change (1 + l.a + l.extra) * E ≤ B at hB
     unfold U V at hz
     rcases hz with h | h <;> linarith only [h,hh.1,hh.2,hB,hr']
   obtain ⟨t₀,ht₀⟩ := eventually_atTop.mp (he.and (eventually_ge_atTop 1))
