@@ -23,9 +23,9 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo f5bf1622e93f1cfd7281e4ff748605ff5bcddde3/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 4e241309824a79351c15dce59814ae80f72f4f90/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo f5bf1622e93f1cfd7281e4ff748605ff5bcddde3/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 4e241309824a79351c15dce59814ae80f72f4f90/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -9241,7 +9241,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo f5bf1622e93f1cfd7281e4ff748605ff5bcddde3/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 4e241309824a79351c15dce59814ae80f72f4f90/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -9254,11 +9254,6 @@ probability and $z=E-X-t-p-c$ we obtain
  [X'd']\ge D_0^2/8,\qquad
  \|b_0'\|+\|u'\|+\|z'\|\le C_0D_0 .
 \]
-Lean certifies the invariant probability and strict pairing
-bound given such a compact flow. The construction of the
-invariant sets, entry into the coefficient neighbourhood and
-the contradictory nonlinear upper bound below remain informal.
-
 \begin{theorem}[Recovering pools from differences of velocities]
 Write $P=p+c$, $\mathbf q=(z,t,P,c,u)$ and
 $\mathbf v=(t',P',c',V')$. Consider a nonempty compact set of
@@ -9499,16 +9494,91 @@ gives $\Lambda$.
 \proofs{\lean{EnvZLog}{201}{capped_sign},
 \lean{EnvZUpper}{99}{nonlinear}.}
 
-Since $X$ approaches a positive limit we can fix $J_0>0$.
-The bound $Aa\le BE+KE$ permits a fixed $M_0$. Taking
-$\mathcal P$ equal to the displayed maximum, the grouped
-derivative and weighted estimates give
-$[\mathcal P^2]=\OO(D_0^2)$. As $B,m,A/k\to0$ the coefficient
-$\Lambda$ tends to zero. Thus $[X'd']\le o(D_0^2)$, contradicting
-$[X'd']\ge D_0^2/8$ since $D_0>0$.
-Lean verifies the pairing and nonlinear inequalities. The uniform
-energy estimates for the common bound and the limiting deductions in
-the \gc{180_rare_phase.md}{complete proof} remain informal.
+\begin{theorem}[Exclusion of compact flows without a steady state]
+\label{thm:compactexclusion}
+Fix $\Pi_0,\rho$ as in Theorem~\ref{thm:rareflow}, reference
+values $E_0,K_0$ and a source floor $J_0>0$. There is a
+neighbourhood of $(\Pi_0,\rho,0,E_0,K_0,0)$ with the following
+property. Let a continuous real flow on a nonempty compact metric
+space carry eight continuous nonnegative concentrations solving
+the balanced mass-action equations along every trajectory.
+Assume positive reaction rates, $m\ge0$, prescribed totals
+$E,I$ with $E>0$, and throughout the space
+\[
+ a>0,\qquad Bz+KX\ge J_0,\qquad
+ (\Pi,1/A,A/k,E,K,a)\ \text{in this neighbourhood}.
+\]
+Then some point has steady concentrations.
+\end{theorem}
+\begin{proof}
+Choose the neighbourhood first to secure the secant bound with
+constant $L$ and the two derivative estimates with constant $M$
+from Theorem~\ref{thm:rareflow}. If no point is steady,
+Corollary~\ref{cor:strictflow} supplies an invariant probability
+with $D_0^2>0$ and $[X'd']\ge D_0^2/8$.
+
+Write $\tau=1/A$, $q=A/k$, $\theta=O\tau-\lambda_0$ and
+$\alpha_a=\max a$. At a maximum the $a$ equation gives
+$A\alpha_a\le(B+K)E$. Use $M_0=(B+K)E$ in $\Lambda$.
+With the five corrected velocities $\mathbf f$ set
+\[
+ H=3+|\theta|+|O\tau|,\qquad
+ \mathcal D=H|\mathbf f|,\qquad
+ \mathcal P=\mathcal D+|a'/(ka)|.
+\]
+The totals give $z'=-X'-t'-(p+c)'$ and the correction gives
+$u'=f_5-\theta X'$ (numbering from one). Thus $\mathcal D$
+dominates $|X'|,|u'|,|z'|,|c'|,|d'|$ and $\|\mathbf v\|_\infty$.
+For $\mathcal W=A(a')^2/2+\mathcal L$, the weighted derivative
+bound and $|j'|\le(B+K)\mathcal D$ give
+\[
+ [\mathcal W]\le C_*[\mathcal D^2],\qquad
+ C_*=B+m+J+O+m+\frac{O^2\tau}{2}+\frac{q(B+K)^2}{J_0}.
+\]
+The logarithmic part of $\mathcal W$ yields
+\[
+ \left(\frac{a'}{ka}\right)^2\le\frac{4\tau^2q}{J_0}\mathcal W,
+ \qquad \frac{A(a')^2}{ka}\le\frac{4\alpha_a}{J_0}\mathcal W .
+\]
+Apply the nonlinear upper bound with
+$\mathcal P^2\le2\mathcal D^2+2(a'/(ka))^2$. This gives
+\[
+ [X'd']\le
+ \underbrace{\left(2\Lambda+
+   \frac{8\Lambda\tau^2q+4\alpha_a}{J_0}C_*\right)H^2}_{\displaystyle\Gamma}
+ [|\mathbf f|^2]\le\Gamma M D_0^2.
+\]
+Evaluated at a maximizer of $a$, $\Gamma$ is a continuous
+function of the tested data. It vanishes at the reference
+point since $B=m=q=\alpha_a=0$. Shrink the neighbourhood
+so that $\Gamma M<1/8$, contradicting the strict lower estimate.
+\end{proof}
+\proofs{\lean{EnvZBudget}{142}{base_bounds},
+\lean{EnvZBudget}{97}{integrated_pay},
+\lean{EnvZExclusion}{48}{upper_flow},
+\lean{EnvZExclusion}{153}{small_comparison},
+\lean{EnvZExclusion}{166}{release_bound},
+\lean{EnvZExclusion}{191}{compact_exclusion}.}
+
+When free ADP-bound EnvZ is scarce, dissociation and catalysis
+of the removal complex can still replenish it at rate $Kh$.
+The source $j=Bz+Kh+Ka$ includes this return flux. A periodic
+concentration orbit satisfying all the hypotheses would contain
+a steady state and hence be constant by uniqueness.
+Containment of a steady state in a general compact flow does not prove
+convergence of every trajectory.
+
+To finish Theorem~\ref{thm:rarecomplete}, recall that the
+hypothetical failures produced compact invariant sets disjoint
+from equilibrium. We proved that $X$ tends uniformly to a
+positive value, so $KX$ supplies a common $J_0>0$. The states
+and coefficients converge uniformly, $a\to0$ and $A/k\to0$.
+Thus these flows eventually meet every hypothesis of
+Theorem~\ref{thm:compactexclusion}, a contradiction.
+Lean verifies that theorem starting with the localized compact
+flow, including construction of the probability. Obtaining
+the flow from failure and proving this localization remain
+analytic arguments in the \gc{180_rare_phase.md}{complete proof}.
 
 \Needspace{32\baselineskip}
 \subsection*{Conclusions}
@@ -9561,8 +9631,9 @@ The central remaining question
 is whether convergence holds for all positive kinetics, subject to
 the closed boundary convention. The switching obstructions concern
 auxiliary systems and give no counterexample in the autonomous
-model. The global proofs are computer-assisted and have not been
-formalized in Lean.
+model. Lean verifies the compact-flow exclusion in
+Theorem~\ref{thm:compactexclusion}. The full global convergence
+proofs remain outside Lean.
 
 \clearpage
 \begin{thebibliography}{99}
