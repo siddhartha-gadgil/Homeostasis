@@ -25,7 +25,7 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo dca0ee218f4e6fb5a015a3e1fbde7b49e5250515/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 9182898b939a4c5f18b123d50b4d283fc97a988d/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -7060,6 +7060,96 @@ At a signed maximum of $W_1$ the signed value of $u_5$
 is at least $(m+O)r_0\|W_1\|>1$ by the second positive
 filter. Hence $m\|W_1\|\le L\|Z_1\|$. Multiplying by
 $Or_0$ gives $m<3q$, again impossible.
+
+\Needspace{15\baselineskip}
+\subsection*{When dilution also dominates phosphate removal}
+The preceding comparison restricts ADP binding. If dilution
+is faster than catalytic removal of phosphate, we can instead
+compare it with two measures of phosphate supply. At equilibrium
+$Ft_*=qz_*=q_0(z_*+t_*)$, where
+\[
+ q=\frac{FC}{D+F+m},\qquad q_0=\frac{FC}{C+D+F+m}.
+\]
+These are supply rates per free sensor and per sensor in the
+combined free and ATP-bound pool, respectively.
+
+\begin{theorem}[Dilution compared with supply and removal]\label{thm:supplyremoval}
+For arbitrary positive kinetic rates and totals every nonnegative
+start converges to the unique positive equilibrium if
+\[
+ m\ge O+q_0,\qquad m(m+O)\ge 2q(O+q_0).
+\]
+In particular $m\ge O+\sqrt{2}\,CF/(D+F)$ suffices.
+\end{theorem}
+Neither ADP exchange rate enters this test. With $C=F=1$,
+$D=999$ and $O=1/1000$, the two inequalities allow $m=1/500$.
+Rapid ATP release limits the production of EnvZ-P, so dilution
+can dominate the supply even when it is much slower than
+autophosphorylation of a sensor already carrying ATP.
+This is a sufficient kinetic regime without a claim about
+typical growth rates. The preceding tests can still apply
+when removal is faster than dilution.
+
+\textbf{Bounding the total phosphorylated pool.}
+On the compact omega set use the differences from equilibrium
+in Theorem~\ref{thm:single}, with $H=\Delta h$,
+$v=\Delta(y+h)$ and $s=\partial_\tau+m$. For its sensor
+matrix $M$ write $Q=(m\,\mathrm{Id}-M)^{-1}$. We claim
+\[
+ \|v\|_\infty\le V\|H\|_\infty,\qquad V=(O+q_0)/m\le1.
+\]
+Keep the coefficients $g,j$ of the difference equations fixed
+along each orbit. The positive system on $(w,v,d)$ is driven
+by $-H$. For $H=-1$ take constant comparison values
+\[
+ \begin{aligned}
+ C_1&=\frac{FQ_{ta}}{1+J\mathbf1^\top Qe_z},&
+ v_1&=(O+JC_1)/m,\quad d_1=v_1+C_1,\\
+ w_1&=Q(e_zv_1+e_a-OM^{-1}e_z).
+ \end{aligned}
+\]
+They are nonnegative and solve the $w,v$ rows with
+$F(w_1)_t=d_1$. Indeed the stationary sensor balances give
+$\Delta p=-(1+J\mathbf1^\top Qe_z)\Delta c-FQ_{ta}H=0$
+at $\Delta c=C_1$. The $d$ row has right side
+$-jd_1+U(v_1-d_1)+O\le O\le md_1$. Moreover
+$Q_{ta}=AQ_{tz}/(m+A)$ and $Q_{tz}=CQ_{zz}/(D+F+m)$, so
+\[
+ JC_1<\frac{FQ_{tz}}{Q_{zz}+Q_{tz}}=q_0 .
+\]
+Comparing from the past for both signs with these values
+scaled by $\|H\|_\infty$ proves the claim.
+
+\textbf{At a peak of the removal complex.}
+If $H$ vanishes, Theorem~\ref{thm:single} gives equilibrium.
+Otherwise scale and orient all deviations so $\|H\|_\infty=1$
+and $H=1$ at a point on a complete orbit. Keep the original
+concentrations in the coefficients. With
+$\mathcal Q=(s\,\mathrm{Id}-M)^{-1}$ the sensor balances and
+$J\Delta c=sv+OH$ give
+\[
+ \Delta a=O\mathcal Q_{az}H+s\mathcal Q_{az}v-s\mathcal Q_{aa}H.
+\]
+By diagonal similarity to a symmetric matrix each diagonal
+filter is a convex combination of $1/(s+\lambda)$, $\lambda>0$.
+At the peak $s\mathcal Q_{aa}H\ge mQ_{aa}$.
+Since $\mathcal Q_{az}=B\mathcal Q_{zz}/(s+A)$, applying
+$s/(s+\lambda)=1-\lambda/(s+\lambda)$ to the $z$ entry gives
+$\|s\mathcal Q_{az}\|_{\infty\to\infty}\le2B/(m+A)-mQ_{az}$.
+The coefficient $O-mV=-q_0$ of $Q_{az}$ is strictly negative.
+Consequently
+\[
+ \Delta a<\frac{2BV}{m+A}-mQ_{aa},\qquad
+ N+O+m=ky_*\Delta a+ka(v-H)\le ky_*\Delta a .
+\]
+Now $ky_*=(N+O+m)h_*/a_*$ and $Q_{aa}\ge1/(m+A)$ yield
+\[
+ Bz_*=(A+m)a_*+mh_*<2BVh_*,
+ \qquad (m+O)h_*\le Ft_*=qz_*.
+\]
+Thus $m+O<2Vq$, a contradiction. The simpler sufficient
+bound follows by expanding with $q_0\le q\le CF/(D+F)$.
+See the \gc{171_supply.md}{supply comparison}.
 
 \page{A two-variable convergence test from the binding reactions}
 \label{sec:fluxform}
