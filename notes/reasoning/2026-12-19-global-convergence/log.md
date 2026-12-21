@@ -1151,3 +1151,7 @@ Subtract the source response and compare two linear functionals to bound peaks w
 ### 163. Competing growth and delivery
 
 Track the transfer complex and driven sensor chain separately, then use scalar contraction through infinite slow time.
+
+### 164. Common inputs
+
+A corrected output difference and compactness of translated inputs prove attraction without any periodicity requirement.

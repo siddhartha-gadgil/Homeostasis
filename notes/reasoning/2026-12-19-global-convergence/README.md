@@ -653,3 +653,5 @@ without certified integration error bounds.
 [Total output ceiling](162_peak.md) bounds transient and limiting phosphorylation independently of global stability.
 
 [Competing growth and delivery](163_delivery.md) gives a uniform scalar slow-time approximation and the optimal sensor dose.
+
+[Variable growth and delivery](164_variable.md) proves synchronization for arbitrary shared waveforms at slow growth and delivery.
