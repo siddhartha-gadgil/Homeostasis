@@ -23,9 +23,9 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 6a7d91e2b88f65779297df5e6a585b2121bdcb75/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 826177893186d357c6598c13450d64fc8e9aaa26/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 6a7d91e2b88f65779297df5e6a585b2121bdcb75/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 826177893186d357c6598c13450d64fc8e9aaa26/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -8107,14 +8107,13 @@ measurements above do not jointly verify these hypotheses.
 
 \textbf{Proof of Theorem~\ref{thm:measured}.}
 Suppose a compact interior invariant set on the prescribed
-totals avoids the equilibrium. Take invariant averages on a
-minimal such set. Every point of it is an accumulation point
+totals avoids the equilibrium. Restrict to a minimal such set. Every point of it is an accumulation point
 of a forward trajectory there, so the preceding bounds apply.
 Retain $s,\Delta,g,\lambda,q,L,M,W$ and the other notation
 from the proof of Theorem~\ref{thm:measuredpools}.
 
 \textbf{Two inputs to the sensor dynamics.}
-Use root mean square norms for the invariant probability and put
+Use unnormalized $L^2$ norms on an arbitrary finite interval and put
 $Z_i=\Delta\xi_i/\xi_{i*}$ and $T=\max_i\|Z_i\|$.
 The two changes in binding, expressed in concentration units, are
 \[
@@ -8123,54 +8122,81 @@ The two changes in binding, expressed in concentration units, are
 \]
 Thus $R_y=\Delta W+\Delta L+\eta_a$ and
 $R_r=\Delta W+\Delta M+\eta_p$. With $u=qa_*$ and
-$v=\lambda p_*/r_*$ we have $s\Delta W=-uR_y-vR_r$, so
+$v=\lambda p_*/r_*$ we have $s\Delta W=-uR_y-vR_r$.
+Write $\gamma_h=(1+\delta)R_y/y_*$ and $\gamma_p=R_r/r_*$.
+The same binding error $\eta_a$ affects both outputs. We can
+bound its joint effect by using a single contraction on the
+time interval.
+
+\begin{theorem}[Finite-interval substrate feedback]\label{thm:feedback}
+Fix the positive equilibrium and compensated output above,
+with $0\le\rho<1$ and $y_*+E\le\rho I$. Put
+\[
+ D_1=m+u+v,\quad t_0=h_*/E,\quad
+ j=\rho(1-(1-\rho)t_0),\quad
+ B_W=\sup|\Delta W|/\sqrt{D_1},
+\]
+taking the supremum on a fixed compact observation space with
+continuous concentrations on the prescribed totals. For
+$w_y\ge(1+\delta)/y_*$, $w_r\ge1/r_*$ and
+$w_2\ge\sqrt{w_y^2+w_r^2}$, every solution interval satisfies
 \[
  \begin{aligned}
- (s+u+v)R_y&=s\Delta L+(s+v)\eta_a-v(\Delta(M-L)+\eta_p),\\
- (s+u+v)R_r&=s\Delta M+(s+u)\eta_p+u(\Delta(M-L)-\eta_a).
+ \|\gamma_h\|+\|\gamma_p\|
+ &\le w_y\{\|\Delta L\|+j(\|\Delta(M-L)\|+\|\eta_p\|)\}\\
+ &\quad+w_r\{\|\Delta M\|+\|\eta_p\|+\|\Delta(M-L)\|\}\\
+ &\quad+w_2\|\eta_a\|+(w_y+w_r)B_W .
  \end{aligned}
 \]
-On dividing by $s+u+v$ all the resulting operators have gain
-at most one, and the term with numerator $v$ has gain at most
-$\rho$ since $v\le\rho(m+v)$. Indeed the spectral theorem for
-time translations under the invariant probability represents
-$s$ by $m+i\omega$. Since $\sum_i\Delta\xi_i=0$, centring
-the coefficients of a linear form at their midrange gives
+\end{theorem}
+\begin{proof}
+Sensor bound to OmpR-P cannot simultaneously be free EnvZ-P.
+Thus $p_*\le(1-t_0)E$. Since $r_*\ge(1-\rho)I$ and
+$\lambda E\le m\rho I$, we get $v(1-\rho)\le m(1-t_0)\rho$.
+In particular $v=0$ at zero growth, and in all cases
 \[
- \|\Delta L\|\le IB_0T/2,\qquad
- \|\Delta M\|\le IB_1T/2,\qquad
- \|\Delta(M-L)\|\le IeT/2 .
+      v/D_1\le(1-t_0)\rho/(1-\rho t_0)\le j .
 \]
-The pointwise bounds give $\|\eta_a\|\le IA_0T$ and
-$\|\eta_p\|\le IB_1T$. Two refinements will be needed.
-First, sensor bound to OmpR-P cannot simultaneously be free
-EnvZ-P. Write
-\[
- t_0=h_*/E,\qquad Y_0=(x-et_0)^{-1},\qquad R_0=(1-\rho)^{-1}.
-\]
-Then $I/y_*\le Y_0$, $I/r_*\le R_0$ and
-$p_*\le(1-t_0)E$, so $v\le m(1-t_0)\rho/(1-\rho)$.
-For $m>0$ this gives
-\[
- \left|\frac{v}{s+u+v}\right|
- \le\frac{(1-t_0)\rho}{1-\rho t_0}
- \le j:=\rho(1-(1-\rho)t_0).
-\]
-The last bound is the tangent at zero of a concave function
-of $t_0$. For $m=0$ use $v=0$ directly.
+The second inequality uses the tangent at zero of the concave
+function of $t_0$. Thus greater occupancy of the removal
+complex reduces the upper bound on the transfer contribution.
 
-Second, both rows are driven by the same $\eta_a$. At every
-frequency,
+Put $\mu=u/D_1$, $\nu=v/D_1$ and
+$G_1=\mu(\Delta L+\eta_a)+\nu(\Delta M+\eta_p)$.
+Then $D_1>0$, $\mu+\nu\le1$ and
+$(\Delta W)'=-D_1(\Delta W+G_1)$. The difference
+$(2\Delta W+G_1)^2-G_1^2$ is $-2((\Delta W)^2)'/D_1$,
+so $\|2\Delta W+G_1\|\le\|G_1\|+2B_W$.
+In the real Hilbert space of signals choose a contraction $Q$
+of rank at most one taking $G_1$ to the projection of
+$2\Delta W+G_1$ onto the ball of radius $\|G_1\|$.
+Set it to zero on the orthogonal complement of $G_1$.
+With $\mathcal F=(\mathrm{Id}-Q)/2$ we have
 \[
- \frac{|s+v|^2+u^2}{|s+u+v|^2}\le1 .
+ \|\Delta W+\mathcal F G_1\|\le B_W,\qquad
+ \|z-t\mathcal F z\|^2+\|t\mathcal F z\|^2\le\|z\|^2
+ \quad(0\le t\le1),
 \]
-Hence the sum of squared norms of the two contributions
-from $\eta_a$ is at most $\|\eta_a\|^2$. After removing these
-contributions the remaining parts of $R_y,R_r$ have norms
-bounded respectively by
-\[
- IT\{B_0/2+j(e/2+B_1)\},\qquad IT(3B_1/2+e/2).
-\]
+the latter by expanding at $t=1$ and using convexity.
+
+Substitute $\Delta W=-\mathcal F G_1$ up to this common
+error. In $R_y$ the $\Delta L$ term becomes
+$(\mathrm{Id}-(\mu+\nu)\mathcal F)\Delta L$ and the remaining
+transfer terms are $-\nu\mathcal F(\Delta(M-L)+\eta_p)$.
+In $R_r$ the corresponding terms are
+$(\mathrm{Id}-(\mu+\nu)\mathcal F)\Delta M$,
+$(\mathrm{Id}-\nu\mathcal F)\eta_p$ and $\mu\mathcal F\Delta(M-L)$.
+Finally the two $\eta_a$ terms are
+$\eta_a-\mu\mathcal F\eta_a$ and $-\mu\mathcal F\eta_a$.
+Their squared norms sum to at most $\|\eta_a\|^2$, so
+Cauchy--Schwarz bounds their weighted contribution by
+$w_2\|\eta_a\|$. This proves the claim without differentiating
+either multiplicative error.
+\end{proof}
+\proofs{\href{\repo 826177893186d357c6598c13450d64fc8e9aaa26/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\lean{EnvZFeedback}{42}{reflection},
+\lean{EnvZFeedbackInputs}{37}{equilibrium_share},
+\lean{EnvZFeedbackInputs}{124}{physical_feedback}.}
 
 \textbf{A frequency bound uniform in the transfer rates.}
 Free OmpR and OmpR-P act at different sensor states. A bound
@@ -8368,20 +8394,23 @@ substrate inputs depend on the sensor itself, so this estimate
 alone does not imply convergence.
 
 \textbf{Closing the estimates.}
-Lean verifies the sensor bound on finite intervals. The feedback
-estimates and the resulting convergence test remain analytic.
-For the invariant probability take the $L^2$ norm over initial
-states of the finite-interval inequality. By the triangle
-inequality and invariance, dividing by $\sqrt{h-l}$ gives the
-same bound in invariant norms with error $C_i/\sqrt{h-l}$.
-First send $h-l$ to infinity at fixed $\kappa$, then let
-$\kappa\downarrow1.011$. Thus
+Lean verifies the separate sensor and feedback inequalities.
+Their assembly using centred forms and the final numerical
+convergence test remain analytic. Since $\sum_i\Delta\xi_i=0$,
+centring each linear form at the midrange of its coefficients gives
 \[
- T\le1.011\big((1+\delta)\|R_y\|/y_*+\|R_r\|/r_*\big).
+ \|\Delta L\|\le IB_0T/2,\quad
+ \|\Delta M\|\le IB_1T/2,\quad
+ \|\Delta(M-L)\|\le IeT/2.
 \]
-Apply Cauchy--Schwarz to the contributions of $\eta_a$ with
-weights $(1+\delta)Y_0,R_0$. Bounding the second weight in
-their Euclidean norm by $(1+\delta)R_0$ gives $T\le HT$ with
+The pointwise pool estimates give $\|\eta_a\|\le IA_0T$ and
+$\|\eta_p\|\le IB_1T$. Set $Y_0=(x-et_0)^{-1}$ and
+$R_0=(1-\rho)^{-1}$. Then $I/y_*\le Y_0$ and $I/r_*\le R_0$.
+In Theorem~\ref{thm:feedback} choose
+$(w_y,w_r,w_2)=((1+\delta)Y_0,R_0,(1+\delta)\sqrt{Y_0^2+R_0^2})/I$.
+Combining with Theorem~\ref{thm:sensorwindow} gives
+$T\le(\kappa/1.011)HT+C_*$, where $C_*$ is independent of the
+interval for fixed $\kappa>1.011$ and
 \[
 \begin{aligned}
  H=1.011\Big(& (1+\delta)Y_0\{B_0/2+j(e/2+B_1)\}
@@ -8421,9 +8450,15 @@ $3/10$ & 1 & 4.03888 & 0.80370 & 0.85870 & 0.91748\\
 At $\delta=z d_0$ the coefficients have weights
 $(1-z)^2,2z(1-z),z^2$. The
 \gc{computations/verify_competition.py}{rational checks}
-therefore give $H<1$. Thus $T=0$, forcing $R_y=R_r=0$ and
-the invariant probability to be supported at equilibrium.
-This contradiction proves the \gc{176_competition.md}{tradeoff}
+therefore give $H<1$. Fix $\kappa>1.011$ sufficiently close
+to $1.011$ that $(\kappa/1.011)H<1$. Thus $T$ is bounded
+independently of interval length, as are the two input norms
+by Theorem~\ref{thm:feedback}. But $\sum_i Z_i^2+\gamma_h^2+
+\gamma_p^2$ has positive minimum on the compact set. Its
+vanishing would fix all six sensor concentrations and then both
+free regulator pools at equilibrium. Its integral must therefore
+grow at least linearly in interval length, a contradiction.
+This proves the \gc{176_competition.md}{tradeoff}
 by Section~\ref{sec:boundary} and local attraction.
 
 \page{When free EnvZ rarely binds ADP}
@@ -9433,7 +9468,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 6a7d91e2b88f65779297df5e6a585b2121bdcb75/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 826177893186d357c6598c13450d64fc8e9aaa26/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -9807,7 +9842,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 6a7d91e2b88f65779297df5e6a585b2121bdcb75/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 826177893186d357c6598c13450d64fc8e9aaa26/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -9849,8 +9884,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 6a7d91e2b88f65779297df5e6a585b2121bdcb75/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 6a7d91e2b88f65779297df5e6a585b2121bdcb75/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 826177893186d357c6598c13450d64fc8e9aaa26/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 826177893186d357c6598c13450d64fc8e9aaa26/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -10077,7 +10112,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 6a7d91e2b88f65779297df5e6a585b2121bdcb75/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 826177893186d357c6598c13450d64fc8e9aaa26/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
