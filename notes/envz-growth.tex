@@ -23,9 +23,9 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 685ba179d11bc593f56c3d8976132186400705ac/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 0273f8d24af1dfb793704dbaffc342490d52e066/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 685ba179d11bc593f56c3d8976132186400705ac/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 0273f8d24af1dfb793704dbaffc342490d52e066/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -9241,7 +9241,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 685ba179d11bc593f56c3d8976132186400705ac/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 0273f8d24af1dfb793704dbaffc342490d52e066/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -9615,7 +9615,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 685ba179d11bc593f56c3d8976132186400705ac/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 0273f8d24af1dfb793704dbaffc342490d52e066/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -9623,12 +9623,9 @@ Thus one forward solution suffices. If the ADP-bound pool
 persists mostly in the removal complex and the other stated
 conditions hold, all eight concentrations must simultaneously
 approach their steady values along a sequence of late times.
-This statement does not bound the waiting time or exclude later
-departures. Lean verifies the construction of the limiting flow
-and the steady accumulation result. Proving that a trajectory
-eventually stays in this neighbourhood and using attraction to
-deduce convergence remain separate steps in the
-\gc{180_rare_phase.md}{analytic argument}.
+Accumulation alone leaves open the possibility of later
+departures. To exclude them, Theorem~\ref{thm:rareconvergence}
+below controls the motion on every sufficiently late interval.
 
 \begin{theorem}[Finite-interval Gram estimate]
 Under the rate hypotheses of Theorem~\ref{thm:rarephase}, there
@@ -9660,8 +9657,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 685ba179d11bc593f56c3d8976132186400705ac/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 685ba179d11bc593f56c3d8976132186400705ac/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 0273f8d24af1dfb793704dbaffc342490d52e066/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 0273f8d24af1dfb793704dbaffc342490d52e066/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -9818,9 +9815,93 @@ within time $T_*>0$ costs at least $\delta^2/T_*$ in that
 integral by Cauchy--Schwarz. Infinitely many disjoint such
 changes, including sustained oscillations of fixed amplitude and
 period, are therefore impossible while the assumptions hold.
-The estimate alone allows increasingly slow changes. Establishing
-the eventual bounds for a forward solution, decay of velocities
-and convergence remain separate steps.
+The estimate alone allows increasingly slow changes. To obtain
+convergence we use the chemical balances on every limiting path.
+
+\begin{theorem}[Conditional convergence of a forward trajectory]
+\label{thm:rareconvergence}
+Fix $\Pi_0,\rho,E_0,K_0,X_0$ as in Theorem~\ref{thm:steadycluster},
+in particular $K_0,X_0>0$. There is a neighbourhood of
+$(\Pi_0,\rho,0,E_0,K_0,0,X_0)$ such that the following holds.
+Take positive rates, $m\ge0$ and a nonnegative solution of the
+balanced equations for $t>0$ on prescribed totals $E,I$ with
+$E>0$. If
+\[
+       (\Pi,1/A,A/k,E,K,a,X)
+\]
+lies in this neighbourhood for all sufficiently large times, the
+solution converges to the unique positive equilibrium on those
+totals. This includes $m=0$.
+\end{theorem}
+
+\begin{proof}
+Set $J_0=K_0X_0/2$. Choose a closed neighbourhood inside the
+one required by Theorem~\ref{thm:windowenergy}, with $KX>J_0$
+and $br>\bar g/2$, where $\bar g>0$ is the fourth entry of
+$\Pi_0$. Then $j\ge J_0$ eventually. The cluster set is nonempty
+and compact by the two totals. Through any prescribed cluster
+point passes a complete limiting path in this set. Indeed take
+the translating times to approach that point at time zero in
+the compactness argument of Theorem~\ref{thm:steadycluster}.
+
+At a minimum of $a$ on the cluster set, $a=0$ would give
+$a'=j>0$ on this complete path, which is impossible. At a
+maximum, $a>0$ implies $z,h<E$, so
+\[
+         Aa\le Bz+Kh<(B+K)E
+\]
+by the $a$ balance. Compactness therefore gives some $\delta>0$
+such that eventually $a\ge\delta$ and $Aa\le(B+K)E$.
+In particular the release cap follows from the trajectory
+hypothesis. Intersect these closed bounds and the neighbourhood
+condition with the nonnegative class of the two totals.
+This compact observation space contains the entire trajectory
+after some time $t_0$. Extend that tail constantly before $t_0$
+and apply Theorem~\ref{thm:windowenergy} on $[t_0,t]$ for all
+$t\ge t_0$.
+
+For each corrected velocity, the integral of its square from
+$t_0$ to $t$ is increasing and bounded. Along any sequence of
+translates producing a complete limiting path, the translates
+of this integral converge pointwise to a constant. Their
+derivatives converge uniformly on compact intervals to the
+squared velocity on the limiting path, by continuity of the field.
+Integrating on any fixed interval now shows that this velocity
+vanishes everywhere on that path. Thus all five signals vanish
+on every limiting path. As in Corollary~\ref{cor:strictflow},
+the totals and differentiation of $X'=0$ give all eight
+velocities zero. Every cluster point is steady.
+
+At each such point $a>0$ and $br\ge\bar g/2>0$. The balances
+give successively $z,t,p,c,y,h>0$. For $m>0$ uniqueness follows
+from the positive-growth equilibrium theorem. For $m=0$ free
+OmpR-P is fixed at $Y$ and
+\[
+ Bz=Aa,\quad (D+F)t=Cz,\quad Jc=Ft=Oh,\quad (U+J)c=bpr .
+\]
+If one positive equilibrium had larger $a$, it would have
+larger $z,t,c,h$. The two totals would then force smaller
+$p$ and $r$, contradicting the last equality. Equal $a$ fixes
+all remaining concentrations. The trajectory therefore has just
+one cluster point in a compact set and converges to it.
+\end{proof}
+\proofs{\href{\repo 0273f8d24af1dfb793704dbaffc342490d52e066/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\lean{EnvZTail}{22}{tail_cap},
+\lean{EnvZTail}{102}{all_clusters_steady},
+\lean{EnvZConvergence}{21}{interior_steady},
+\lean{EnvZConvergence}{101}{closed_unique},
+\lean{EnvZConvergence}{144}{rare_convergence}.}
+
+Thus in this regime persistent occupancy of the removal complex
+can coexist with very little free ADP-bound sensor. Both free and
+total OmpR-P settle, even without dilution. At zero growth the
+hypothesis excludes the boundary state $P_0$ and entails $I>Y$
+by positive equilibrium feasibility. Lean verifies the implication
+from the eventual neighbourhood condition to convergence, without
+a local attraction assumption. The neighbourhood size is
+unspecified. Showing from kinetics and totals alone that the
+relevant trajectories eventually stay there is a separate part
+of the \gc{180_rare_phase.md}{analytic argument}.
 
 \Needspace{32\baselineskip}
 \subsection*{Conclusions}
@@ -9874,8 +9955,10 @@ is whether convergence holds for all positive kinetics, subject to
 the closed boundary convention. The switching obstructions concern
 auxiliary systems and give no counterexample in the autonomous
 model. Lean verifies the compact-flow exclusion in
-Theorem~\ref{thm:compactexclusion} and the forward-trajectory result in Theorem~\ref{thm:steadycluster}. The full global convergence
-proofs remain outside Lean.
+Theorem~\ref{thm:compactexclusion} and the conditional convergence
+of individual trajectories in Theorem~\ref{thm:rareconvergence}.
+The full parameter-based global convergence proofs remain
+outside Lean.
 
 \clearpage
 \begin{thebibliography}{99}
