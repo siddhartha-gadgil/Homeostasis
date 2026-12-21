@@ -25,7 +25,7 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 5b6711f83d7d7e6e0753f9475900b34e9fb13f0b/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 846989cbe0079413c4fa887e9f8e74b460225d3c/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -134,9 +134,9 @@ OmpR molecules per EnvZ and $20$--$30\%$ phosphorylation of
 total OmpR at equilibrium. Faster turnover of the removal complex relative to growth
 allows stronger competition from ATP for free EnvZ.
 The motivating counts \cite{CI} and fractions \cite{BWS}
-come from different strains. For rare ADP binding see
-Theorem~\ref{thm:rareadp}. Theorems~\ref{thm:ratio26}
-and~\ref{thm:freecapture} allow other output fractions.
+come from different strains. With rare ADP binding,
+Theorem~\ref{thm:rarereturn} gives an alternative requiring
+no measurement of phosphorylation.
 
 \textbf{Slow growth.} The sensor allocation tests in
 Sections~\ref{sec:slow} and~\ref{sec:unequal} allow rapid or finite
@@ -8274,7 +8274,7 @@ is unspecified and the argument leaves intermediate competition
 open. In contrast to the slow exchange test of
 Section~\ref{sec:regimes}, ADP release can be fast.
 
-\begin{corollary}[Growth bounded away from zero]
+\begin{corollary}[Growth bounded away from zero]\label{cor:rarepositive}
 For any fixed $m_0>0$ and the same compact ranges, sufficiently
 small $B>0$ gives global convergence for every $m\ge m_0$
 and $A,k>0$, without a test on $y_*,r_*$.
@@ -8589,6 +8589,140 @@ rectangle, but the outward flux along the curve is zero.
 Green's theorem contradicts the strictly negative divergence.
 This completes the \gc{177_rare_adp.md}{rare ADP binding proof}.
 
+\Needspace{16\baselineskip}
+\subsection*{A test without a phosphorylation measurement}
+Free OmpR and free OmpR-P may be difficult to distinguish from
+their complexes in a measurement of total protein. If the rate
+at which ADP-bound sensor captures OmpR-P can be bounded using
+the whole regulator pool, we can dispense with both free-pool
+conditions. This also covers the case in which almost all OmpR
+carries phosphate.
+
+\begin{theorem}[Rare ADP binding without free-pool bounds]\label{thm:rarereturn}
+Keep the compact positive ranges of Theorem~\ref{thm:rareadp}.
+For any fixed $M>0$ there exists $B_0>0$ such that
+\[
+              0<B<B_0,\qquad kI\le M(F+A)
+\]
+give global convergence for all $A,k>0$ and $m\ge0$ satisfying
+these inequalities. At positive growth every nonnegative start
+approaches the positive equilibrium. At zero growth on the
+prescribed totals every start approaches $P_0$ if $I\le Y$.
+For $I>Y$ all starts except $P_0$ approach the positive
+equilibrium.
+\end{theorem}
+
+The rate $ky$ per ADP-bound sensor is at most $kI$ on the
+prescribed totals. A fixed upper bound on $kI$ suffices here,
+since $F$ stays bounded below. Rapid ADP release even allows
+$kI$ to increase in proportion to $A$. The reference $F+A$
+compares time scales of two different sensor forms. It is
+not an exit rate from a single molecular state. The cutoff
+for $B$ may depend on $M$. Theorem~\ref{thm:rareadp} remains
+useful when this ratio is unbounded and both free pools persist.
+
+\textbf{Proof.} Suppose failures persist as $B\to0$.
+Choose compact minimal invariant sets disjoint from equilibria
+on the prescribed interior classes. By Corollary~\ref{cor:rarepositive}
+we can take $m\to0$. Retain $X,Z,u,w,K$ from the preceding proof.
+If $A$ stays bounded below, choose a fixed $\eta>0$ with
+$\eta kI\le A/2$. Then
+\[
+ (a+(1+\eta)h)'\le BE-Aa/2-\eta Kh.
+\]
+Thus $X=\OO(B)$ on these sets and at equilibrium. The fixed-$X$
+subsystem at $X=0$ contracts since $Z=E>0$. Its stationary
+balance $u'=Jc=0$ forces $c=0$, hence $p=E$ and $y=I$.
+All translates approach this state. Consequently $y$ stays
+bounded below and the $a$ equation gives $ka=\OO(B)$.
+For the homogeneous deviations with binding coefficient $ky_*$
+the weighted norm $|\Delta a|+(1+\eta)|\Delta h|$ decays
+uniformly by the same inequality. The forcing is $\OO(B)$ times
+the largest deviation. Normalization contradicts the Hurwitz
+property of the limiting four-dimensional linearization as before.
+
+We can therefore take $A\to0$ and $k$ bounded. If $k$ stays
+bounded below, apply the slow exchange test of
+Section~\ref{sec:regimes}. Otherwise $k\to0$. The translated
+limits of the weak capture argument up to the use of $W_0$
+required no free-pool bounds. They have constant $X$, $h=0$
+and $u'=Jc\ge0$. When $Z>0$ that argument gives $p=Z$ and
+$w=0$. When $Z=0$ the sensor is entirely ADP-bound. Thus all
+limits lie on two line segments of equilibria,
+\[
+ z=t=c=h=0,\quad p=Z,\quad a=E-Z,\quad
+ r=w,\quad y=I-w,\quad Zw=0 .
+\]
+We must first exclude recurrent excursions along $Z>0$ before
+applying the planar argument near $Z=0$.
+
+\textbf{Why a trajectory cannot return along the first segment.}
+Suppose some points on the minimal sets tend to $Z_0>0$.
+Choose nested intervals about $Z_0$ in $Z>0$, extending beyond
+$E$ if necessary. Over the larger interval the equilibrium line
+is uniformly normally attracting. Indeed $Z$ is constant,
+$h$ decays at rate $K$ and the transverse $(w,c)$ block is
+\[
+ \begin{pmatrix}0&-J\\ bZ&-bZ-U-J\end{pmatrix}.
+\]
+Its trace is negative and determinant $bZJ$ positive. The
+remaining $(z,t)$ block driven by $c$ has negative trace
+and determinant $CF$.
+
+Extend the base to a circle using a smooth periodic replacement
+for $Z$ in the vector field that agrees on the larger interval
+and remains positive. The limiting circle has zero base flow.
+Persistence and the local stable foliation of a normally
+attracting manifold (see
+\href{https://arxiv.org/abs/1711.03646}{Eldering, Kvalheim and Revzen})
+give a nearby invariant graph and a projection $Q$ in a common
+tube. Use the graph's $Z$ coordinate for $Q$ and an ordinary
+real chart over the intervals. The projection takes trajectories
+to solutions of a scalar autonomous equation. The distance to
+the projected trajectory decays exponentially while both remain
+in the tube. As above, small parameter changes can be included
+as frozen base coordinates. Over the larger interval the minimal
+sets approach the limiting line, so $Q-Z\to0$ uniformly there.
+
+Every point of a compact minimal set is recurrent. Start at one
+of the indicated points in the inner interval. If its projection
+is stationary, the gap between the intervals and the smallness
+of $Q-Z$ prevent exit. Attraction to that stationary projection
+and recurrence imply stationarity of the original point.
+Otherwise the scalar coordinate is strictly monotone up to exit.
+Reverse the real coordinate if necessary so it increases.
+Without exit this already contradicts recurrence. Any exit must
+be to the right. Choose a level just above the initial $Q$ where
+the scalar field is positive, below all projected values on the
+right endpoint and above all those on the left. Since the actual
+$Z$ is real, a return from the right must reenter there.
+Within the interval $Q$ cannot cross the chosen level downwards.
+Thus neither the left endpoint nor the starting neighbourhood
+can be reached. This contradicts recurrence and proves
+$\sup Z\to0$.
+
+\textbf{The second segment.} At a minimum of $Z$,
+\[
+                 Bz=A(E-Z-h)+m(E-Z).
+\]
+Both factors on the right stay bounded below, so
+$A+m\le C_0B\min Z$. The preceding attracting graph only
+required $A,m,B,k\to0$. On the rectangle between the minimum
+and maximum of $Z$ with $0\le w\le I$, its derivative estimates
+before using a relative rate bound are
+\[
+ \begin{aligned}
+ z_Z&\ge dw-\OO(Z+k+A+m),\\
+ c_w&\ge dZ-\OO(A+m+k^2),\qquad
+ h_w=-kE/K+o(k).
+ \end{aligned}
+\]
+Now $A+m=\OO(BZ)$ throughout that rectangle. The divergence
+$-A(1+h_Z)-Bz_Z-2m+Oh_w-Jc_w$ is therefore bounded above
+by a negative constant times $k+Z$. Poincaré--Bendixson and
+Green's theorem again exclude the proposed minimal sets.
+See the \gc{178_rare_return.md}{return argument}.
+
 \Needspace{32\baselineskip}
 \subsection*{Conclusions}
 Near the closed threshold, changing the rate at which a binding
@@ -8630,7 +8764,10 @@ phosphorylation and kinetics. The cited measurements motivate
 the ranges but do not verify them together. In the opposite
 limit of rare ADP binding, Theorem~\ref{thm:rareadp} includes
 a planar exclusion of periodic orbits when binding of OmpR-P
-also becomes weak. Its cutoff is qualitative.
+also becomes weak. Theorem~\ref{thm:rarereturn} combines that
+argument with a scalar projection to remove the free-pool
+requirements when $kI/(F+A)$ is bounded. Both cutoffs are
+qualitative.
 
 The central remaining question
 is whether convergence holds for all positive kinetics, subject to
