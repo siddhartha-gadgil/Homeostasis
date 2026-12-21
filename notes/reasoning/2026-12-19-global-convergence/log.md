@@ -1203,3 +1203,5 @@ A sharper information estimate and exponential factorization of the exit distrib
 178. A stable foliation blocks recurrent crossings on one branch of the limiting equilibria. On the other the planar divergence estimate still applies. Arbitrary kinetics remain open.
 
 179. Uniform propagation through an unbounded reaction row and projection at vanishing X remove the capture restriction at slow ADP exchange and the free r condition in 177. The unrestricted theorem remains open.
+
+180. Completed rare ADP binding by excluding fast excursions and proving opposing derivative estimates with a truncated logarithm and exact frequency signs. The full positive parameter problem remains open.

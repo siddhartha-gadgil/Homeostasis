@@ -685,3 +685,5 @@ without certified integration error bounds.
 [178](178_rare_return.md) removes both free pool requirements for rare ADP capture with bounded kR/(F+A).
 
 [179](179_unbounded_capture.md) handles slow ADP exchange at every removal association speed and rare binding with a single lower bound on free output.
+
+[180](180_rare_phase.md) proves global convergence for sufficiently rare ADP binding with no further tests on release, removal association, growth or equilibrium.

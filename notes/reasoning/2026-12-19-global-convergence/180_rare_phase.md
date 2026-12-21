@@ -1,0 +1,238 @@
+# Rare ADP capture at all removal and release speeds
+
+**Theorem.** In [177](177_rare_adp.md) drop both free pool bounds.
+For compact positive ranges of $C,D,F,b,I,J,N,O,E,R$ there exists
+$B_0>0$ such that $0<B<B_0$ gives global convergence for every
+$A,k>0$ and $m\ge0$. Use [04](04_execution_trace.md) at zero growth,
+including the boundary case without a positive equilibrium.
+
+Thus even if removal association is arbitrarily fast relative to
+ADP release, a sufficiently small effective ADP capture rate suffices
+without a phosphorylation measurement. As in 177 this is qualitative.
+We do not infer an intracellular nucleotide concentration.
+
+## The remaining corner
+
+Use 177, [178](178_rare_return.md) and [179](179_unbounded_capture.md).
+Otherwise take failures with compact interior invariant sets disjoint
+from equilibrium, along a subsequence satisfying
+\[
+ B,m,y_*,1/k,A/k\longrightarrow0,\qquad A\ge A_0>0.
+\]
+Use the notation $X=a+h,\ u=y+h,\ Z=E-X,\ K=N+O$ of 177 and
+$W=X-L/\alpha$ of its fast binding proof. Thus
+$\alpha=f/B,\ f=CF/(D+F),\ L=u+p+c+Ft/(D+F)$.
+Pass throughout to limits of parameters including $1/A$.
+By $Aa_*\le BE$, $a_*\to0$. The limiting equilibrium has
+$0<X_*<E$, $u_*=h_*=X_*$, $r_*,p_*>0$. Indeed if $h_*=0$
+in the limit then $r_*=R$, and the balances give zero sensor
+total. Positive $h_*$ forces positive c,t,z,p,r.
+
+### Complete translates cannot leave the saturated branch
+
+At any time $Aa\le BE+KE$ on the compact sets by the scalar
+a equation. Hence X and $(t,p,c,u)$ have uniformly bounded
+derivatives. Also $\min(a,y)\to0$ uniformly as in 177.
+Extract arbitrary complete limiting translates. Here X is
+nonincreasing, $h=\min(X,u)$ and the remaining four rows obey
+the fixed-X equations of 177 with this varying X. On an open
+interval with $u>X$, X is constant: on any smaller compact
+interval $y$ is bounded below, so $Aa\to0$ by integration in
+the a equation, using $A/k\to0$.
+
+In the limit X is bounded away from E. Indeed, at maxima of X
+on the original sets $Aa\le BE$, and on each fixed past interval
+X tends to the same constant since $X'\le BE$. If this constant
+were E, the bounded past equation $u'=-O\min(u,E)$ would force
+$u=0$, giving $a=E$ at the maximum, a contradiction.
+
+Let $X_-$ be the past limit along any limiting translate.
+The four other coordinates converge at the past end to the
+unique stationary state there, since translating further back
+gives only the constant past solutions of 177 with $Z>0$
+(uniqueness follows by the same diameter contraction).
+There $u_-\ge X_-$. Otherwise a would be bounded below at the
+past end, forcing X to decrease at a fixed positive speed by
+$A\ge A_0$. Write $h_-=X_-$.
+
+In fact $u\ge u_-$ on the whole limiting path. Compare the
+four rows with this stationary state as in 177. Use the same
+reaction coordinates but now $\Delta z=U_4-U_1-\Delta X$.
+The first row gains $-C\Delta X\ge0$, and $U_6'=O(h-h_-)\le0$
+since $h\le X\le X_-$. Subtract $U_6$ from rows 1 to 4.
+The result is a cooperative system with nonpositive row sums
+and nonnegative forcing. The four differences from row 6 tend
+to zero at the past end, hence remain nonnegative by comparison
+with constant negative vectors. In particular $u-u_-=U_4-U_6\ge0$.
+Wherever $X<X_-$ this gives $u>X$ and X is constant. Continuity
+and the past limit exclude any such interval. All limiting
+translates are thus stationary with $h=X$.
+
+### Selecting the stationary point
+
+On the saturated stationary curve of 177, free y strictly
+decreases with X down to zero at the limiting equilibrium.
+At $X=0$ we have $y=R$. It follows that all subsequential
+limiting X values are at most the limiting $X_*$.
+At a minimum of W, any limiting $0<X<X_*$ is impossible.
+Indeed $ka\to KX/y$ there while $ka_*/X_*\to\infty$,
+and $L/X>L_*/X_*$ in the limit by 177. Both terms in
+(2) of 177 give positive drift when present.
+
+If the limiting minimum X is zero, minimize instead
+$\alpha W-\nu h$ with $\nu=\alpha(A+m)/(k y_0)$ and
+$y_0=R/2$. Since $\nu/\alpha\to0$ these minimizing states
+still have $X\to0$, $y\to R$, $L\to E+R$. As in 177 the
+derivative is bounded below by
+\[
+ \nu k a(y-y_0)+m(L-L_*h/h_*),
+\]
+strictly positive for late members. Thus the sets converge
+uniformly to the limiting equilibrium. Also $ka\to\infty$
+uniformly: in $a'=Bz+Kh-(A+m+ky)a$ the source is bounded
+below and the loss coefficient divided by k tends uniformly
+to zero.
+
+## A strict frequency inequality
+
+On each compact invariant set take an invariant probability, brackets
+for its integral, and norms in its $L^2$. Put $D_0=\|X'\|$ and
+$d=X-u=a-y$. We prove
+\[
+                       [X'd']\ge c_0 D_0^2                     \tag{1}
+\]
+with a fixed $c_0>0$ for late members.
+
+Use $h=X+(X'+mX-Bz)/A$ and $V=u+OX/A$. Then
+\[
+ V'=Jc-OX+OBz/A-mV .
+\]
+Consequently the four coordinates $b_0=(t,p,c,V)$ satisfy smooth
+equations $b_0'=G(X,b_0)$ with bounded derivatives, including
+when $1/A\to0$. At fixed X the limiting matrix $G_b$ is Hurwitz
+by the fixed-X contraction of 177 with h prescribed as X
+(take the secant coefficient zero, also valid at the corner).
+The extra $OX/A$ is constant at fixed X. Differentiating,
+integrating against the limiting stable exponential from the
+past and absorbing $o(1)\|b_0'\|$ gives
+\[
+ \|b_0'\|+\|u'\|+\|z'\|\le C_0D_0 .
+\]
+More precisely the derivatives differ by $o(D_0)$ in norm from
+the outputs of the limiting linear filters on $X'$, since the
+coefficient matrices converge uniformly. We will also use the
+smooth fixed-input stationary branch $b_s(X)$ for the actual
+parameters near the limiting point, supplied by the implicit
+function theorem. Its derivatives are uniformly bounded and
+\[
+                        \|b_0-b_s(X)\|\le C_0D_0.              \tag{2}
+\]
+Indeed subtract this branch in the differential equation and
+apply the same stable exponential estimate to the forcing
+$-b_s'(X)X'$. Write $z_s,u_s,d_s$ for the corresponding functions.
+
+For the limiting derivative filters use $s=i\omega$ and put
+$g=br_*, v=bp_*$ at the limit. Let
+\[
+ l=C+D+F,\quad P=s(s+l)+CF,\quad
+ T=(s+g+v+I+J)P+gJ(s+l),\quad Q=sT+JvP.
+\]
+The transfer from $X'$ to $d'$ is
+\[
+                \frac{Q+JgCF+O T+(O/A)sT}{Q}.                \tag{3}
+\]
+Indeed for input amplitude x and output amplitudes t,p,c,u
+of the derivative rows, $(s+l)t=-C(x+p+c)$,
+$s(p+c)=Ft-Jc$, $(s+g+v+I+J)c=g(p+c)-v u$ and
+$su=Jc-O(1+s/A)x$. Elimination gives (3). Q is the monic
+characteristic polynomial of the four fixed-input rows.
+
+The [symbolic check](computations/verify_rare_phase.py) expands
+$\Re(N\overline Q)$ in $\omega^2$ for $N=Q+JgCF,T,sT$.
+In the coefficient of $\omega^4$ subtract respectively
+$1/2,0,1$ times $(CF-Jg)^2$. All remaining coefficients
+are polynomials with nonnegative coefficients. For the first
+case the constant is $J^2v(v+g)C^2F^2>0$ and the leading
+coefficient at $\omega^8$ is one. Hence (3) has real part
+bounded below by a positive constant at all frequencies.
+The spectral theorem for time translations as in 175, or
+Plancherel with long cutoffs, gives (1) after absorbing
+$o(D_0^2)$. If $D_0=0$ all four coordinates are constant
+along almost every path, and so is a by the X balance,
+contradicting disjointness.
+
+## Controlling the nonlinear error
+
+All integrations by parts below use invariant averages. First,
+\[
+                       A\|a'\|^2\le C_1D_0^2 .                \tag{4}
+\]
+Differentiate $a'=Bz+KX-(A+m+K+ky)a$, multiply by $a'/(ka)$
+and use $y'=a'-d'$ to obtain
+\[
+ \left[\left(1+\frac{A+m+K+ky}{ka}+
+                  \frac{a'}{2ka^2}\right)a'^2\right]
+ = [a'd']+\left[\frac{(Bz'+KX')a'}{ka}\right].
+\]
+The coefficient on the left is at least one since
+$a'\ge-(A+m+K+ky)a$. Initially this gives $\|a'\|\le C_2 D_0$
+by (1)'s derivative estimates and $1/(ka)=o(1)$ uniformly.
+Thus $\|u''\|\le C_3D_0$ from $u'=Jc-Oh-mu$.
+Now multiply the identity by A. For the first term use
+\[
+ A[a'd']=[(Bz'-mX')d']-[X'u'']
+\]
+by $Aa'=Bz'-mX'-X''$. For the other term put $j=Bz+KX$,
+bounded away from zero, and $l_a=(\log a)'$. Differentiating
+$l_a=j/a-(A+m+K+ky)$ and multiplying by $a l_a$ gives
+\[
+ [(j-a'/2)l_a^2]=[(j'-ka y')l_a].
+\]
+Since $a'\le j$ and $Aa$ is uniformly bounded,
+$(A/k)\|l_a\|\le C_4D_0$. This proves (4).
+
+Finally set $F_0=(A/k)\log a$ (the symbol F without a subscript
+still denotes autophosphorylation). The exact equation for a gives
+\[
+ d=a+(A+m+K)/k-j/(ka)+a'/(ka).
+\]
+Using $X'=Bz-mX-Aa$ and integrating by parts yields
+\[
+ [X'd']=[(Bz-mX)d']+[j' F_0]+A[a'^2/(ka)].                    \tag{5}
+\]
+The last term is $o(D_0^2)$ by (4). The first is
+$O(B+m)D_0^2$ by (2): write $z=z_s(X)+(z-z_s(X))$, and
+integrate by parts against $d-d_s(X)$ for the part depending
+only on X. Products of a function of X with $X'$ average to zero.
+
+### A truncated logarithm
+
+For fixed positive M let $F_M=(A/k)\log\min(a,M/A)$.
+We will use
+\[
+                  \|F_M-f_M(X)\|\le C_5 (M+A/k)D_0                 \tag{6}
+\]
+for a Lipschitz function $f_M$ with Lipschitz constant at most
+$C_5(M+A/k)$ on the interval in question. The estimates are uniform
+for M bounded above. Indeed regard a as the positive solution
+of $a-j/(ka)=d-(A+m+K)/k-a'/(ka)$. As a function of the right
+side and j the truncated logarithm has absolute partial derivatives
+at most
+\[
+       \frac{Aa}{ka^2+j}\le M/j,\qquad
+       \frac{A}{k}\frac{1}{ka^2+j}\le A/(kj)
+\]
+where active, and zero above the cap. For $f_M$ insert
+$d_s(X)$ for d, zero for $a'$, and $Bz_s(X)+KX$ for j.
+Then (2), the first bound on $\|a'\|$ and $1/(ka)=o(1)$ give (6).
+
+Choose a fixed large M so $F_M=F_0$. By (6),
+$[z' F_0]=O(D_0^2)$, using integration by parts for
+$[z'f_M(X)]$ with $z-z_s(X)$. For the part with $KX'$
+instead choose $M=BE$. Wherever $Aa>M$ one has $X'<0$.
+Thus
+\[
+          [X'F_0]\le[X'F_{BE}]\le C_5(BE+A/k)D_0^2
+\]
+by (6), subtracting a function of X. It follows from (5) that
+$[X'd']\le o(D_0^2)$, contradicting (1). This completes the proof.
