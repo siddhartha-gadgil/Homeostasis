@@ -25,7 +25,7 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 9182898b939a4c5f18b123d50b4d283fc97a988d/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 38e30f039c728c004c561a56d9d123426091b79e/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -130,8 +130,9 @@ MC4100 \cite{CI} motivates two explicit tests at a $35$-fold
 excess. Theorem~\ref{thm:ratio26} uses comparable first-order rates.
 Theorem~\ref{thm:freecapture} allows almost every transfer complex
 to deliver phosphate in the closed system. Both cover all growth
-rates. Theorem~\ref{thm:finiteabundance} allows more general rate
-ranges with an unspecified abundance cutoff.
+rates. For sufficiently abundant OmpR see Theorem~\ref{thm:finiteabundance}
+and, at fast nucleotide exchange, Theorem~\ref{thm:exchangeexcess}
+for any fixed ratio of phosphate supply to removal.
 
 \textbf{Slow growth.} The sensor allocation tests in
 Sections~\ref{sec:slow} and~\ref{sec:unequal} allow rapid or finite
@@ -174,9 +175,8 @@ using only rate comparisons. Theorem~\ref{thm:fluxform}
 instead uses the predicted equilibrium for a specified set of rates.
 At zero growth the convention of Section~\ref{sec:boundary} applies.
 
-\textbf{An abundance experiment.} Varying EnvZ at fixed OmpR
-and osmotic conditions while measuring both free and total OmpR-P
-could distinguish sequestration from a change in phosphorylation.
+\textbf{An abundance experiment.} Measuring free and total OmpR-P
+as EnvZ varies at fixed OmpR could reveal sequestration.
 Theorem~\ref{thm:totaloutput} tests which fractions a change in
 OmpR-P binding alone can reproduce at fixed growth and abundance.
 
@@ -5455,34 +5455,36 @@ Averaging contradicts attainment of the maximum.
 \subsection*{Fast nucleotide exchange with excess OmpR}
 At high regulator abundance the transfer complex can remain
 occupied for a long time, even when encounters with free OmpR
-are frequent. We can dispense with the comparison of exit rates
-in Theorem~\ref{thm:transferexit} under a condition involving
-the averaged supply of phosphorylated EnvZ,
-\[
-          f_\infty=F\pi_{\rm ATP}
-          =\frac{F(C/D)}{1+B/A+C/D}.
-\]
+are frequent. At sufficiently fast nucleotide exchange we
+can dispense with the comparison of exit rates in
+Theorem~\ref{thm:transferexit} and allow either direction
+of the catalytic cycle to be faster.
 
 \begin{theorem}[Abundant OmpR at every growth rate]\label{thm:exchangeexcess}
 Fix compact positive ranges for $B/A,C/D,F,O$. There exist
 finite thresholds $K_1,K_2$ depending only on those ranges
 such that
 \[
- \min(A,D)\ge K_1,\qquad I/E\ge K_2,\qquad
- f_\infty(1-2N/O)\le78O
+             \min(A,D)\ge K_1,\qquad I/E\ge K_2
 \]
 imply global convergence for every $m\ge0$ and all positive
-$b,k,U,J,N$ satisfying these conditions. At zero growth use
-the boundary classification of Section~\ref{sec:boundary}.
+$b,k,U,J,N$. At zero growth use the boundary classification
+of Section~\ref{sec:boundary}.
 \end{theorem}
 
-The last inequality holds automatically if $N\ge O/2$ or
-$f_\infty\le78O$. The first alternative is the same bound on
-removal probability as in Theorem~\ref{thm:modal}. With
-sufficient OmpR it now gives a conclusion at every growth rate.
-The second allows phosphate removal at almost every encounter
-in the closed system. It compares rates per molecule in different
-states, so it implies no corresponding ratio of total fluxes.
+The effective rate of phosphate supply per sensor in the rapidly
+exchanging pool is
+\[
+          f_\infty=F\pi_{\rm ATP}
+          =\frac{F(C/D)}{1+B/A+C/D}.
+\]
+The conclusion allows any fixed positive $f_\infty/O$, even
+when nearly every binding of OmpR-P to EnvZ leads to phosphate
+removal in the closed system. This ratio compares rates per
+molecule in different states. The total fluxes also depend on
+how much sensor occupies each state. The thresholds can depend
+on the kinetic ranges, but are uniform over both complexes'
+binding and dissociation rates and the catalytic transfer rate.
 
 Cai and Inouye measured roughly $35$ OmpR molecules per EnvZ
 molecule in exponentially growing MC4100 cells \cite{CI}.
@@ -5492,40 +5494,126 @@ It gives no numerical $K_1$ or $K_2$. The observed ratio alone
 therefore cannot establish that the cells meet the abundance
 and exchange hypotheses.
 
-\textbf{Why the result is uniform in growth.}
-The \gc{126_abundant_phase.md}{proof} scales $E=O=1$.
-Earlier tests reduce a putative failure sequence to $r/I\to1$.
-In the limiting circuit write $x=Z-h$ for sensor available
+\textbf{Why a delay estimate helps.} The
+\gc{126_abundant_phase.md}{limiting equations} use $E=O=1$.
+Earlier tests reduce a putative failure sequence to $J\le1$
+in the limit and $r/I\to1$. Write $x=Z-h$ for sensor available
 for nucleotide exchange and $f=f_\infty$. For finite capture
 $g=\lim bI>0$, put $d=g+U+J$, $j=gJ$ and $s=m+\partial_t$.
 The transfer balances give
 \[
- (p+c)'=f(x-\mathcal L x),\qquad
+ x'+h'=-f(x-z_1),\quad z_1=\mathcal L x,\quad
  \mathcal L=\frac{j+m(s+d)}{s^2+ds+j}.
 \]
-The kernel of $\mathcal L$ is nonnegative since $d^2\ge4j$,
-and has integral one for every $m$. Instantaneous capture gives
-$\mathcal L=(J+m)/(s+J)$ with the same properties.
+Here $z_1$ is a delayed average of $x$. Indeed factor the
+denominator as $(s+l)(s+L)$ with $0<l\le L$, using $d^2\ge4j$.
+Evaluating at $-J$ gives $-UJ\le0$, so $l\le J$. Then
+\[
+ \mathcal L=\frac{l+m}{s+l}
+ \left(\frac m{l+m}+\frac l{l+m}\frac{L+m}{s+L}\right).
+\]
+The bracket gives a probability convolution $w$ of $x$, and
+$z_1'=\rho(w-z_1)$ with $\rho=l+m\le1+m$.
+For instantaneous capture use $w=x$, $\rho=J+m$.
+The next estimate controls rapid relative changes of the sensor
+pool by how much this averaging smooths them.
 
-With $\eta=1/(1+N+m)$ this averaging property and nonlinear
-binding give the \gc{23_derivative.md}{derivative inequality}
-$[(x+\eta x')y']\le0$ under invariant averaging. On the other
-hand, eliminating both complexes gives a strictly positive
-contribution to this average at every nonzero frequency carrying
-variation in $x$. In the \gc{computations/verify_abundant_phase.py}{polynomial
-check}, adding dilution contributes only nonnegative terms.
-At zero dilution the remaining bound is affine in
-$f\max(1-2N,0)$. The endpoints $0$ and $78$ suffice, with
-the second reduced to positivity of a sextic on the nonnegative
-half-line.
+\begin{lemma}[Temporal Fisher information]\label{lem:fisher}
+Use invariant averages of smooth bounded positive signals bounded
+away from zero with bounded derivatives. Let $w$ be a probability
+convolution of $x$ and $z_1$ the bounded past solution of
+$z_1'=\rho(w-z_1)$, $\rho>0$. Write
+\[
+ \mathcal I(x)=[(x')^2/x],\quad
+ J_0=\mathcal I(x)-\mathcal I(z_1),\quad
+ D_0=[(x-z_1)\log x].
+\]
+Then $J_0,D_0\ge0$ and
+\[
+ \mathcal I(x)\le4J_0+10\rho^2D_0,\qquad
+ [(x-z_1)x'/x]\le\rho D_0 .
+\]
+\end{lemma}
+By Jensen and the tangent inequality for $x\log x$,
+$[(x-w)\log x]\ge0$ and likewise for $z_1$. Integration by
+parts gives the second estimate. Put $u=w/z_1$ and
+$\phi(u)=u\log u-u+1$. Since $[z_1'\log z_1]=0$,
+\[
+ [z_1\phi(u)]=[w\log w-z_1\log z_1]\le D_0
+\]
+by Jensen and $[z_1\log(z_1/x)]\ge0$.
+Convexity of $(x')^2/x$ in the pair $(x,x')$ gives
+$\mathcal I(x)\ge\mathcal I(w)$. Expanding $w=z_1u$ gives
+$\mathcal I(w)-\mathcal I(z_1)=[z_1(u')^2/u]$ because
+$2[z_1'u']=-\rho^2[z_1(u-1)^3]$ by parts.
 
-Thus every invariant probability of the limiting circuit is
-supported at equilibrium. The same frequency comparison excludes
-imaginary modes in its linearization. Stability then excludes
-a nonconstant complete trajectory returning arbitrarily close
-to equilibrium in backward time, while the linearized argument
-excludes deviations shrinking to zero before normalization.
+For $0<u\le4$, $\phi''(u)=1/u$ gives
+$(u-1)^2\le8\phi(u)$. Above four use
+$(u-1)^2\le2(u-1)(u-2)$. On $u\ge2$, $u\le6\phi(u)$ by
+monotonicity of $\phi(u)/u$ and $\log2>2/3$. Integrating the
+positive part by parts and applying Cauchy--Schwarz on $u>2$,
+\[
+ \begin{aligned}
+ \mathcal I(z_1)&\le8\rho^2D_0+2\rho[z_1'(u-2)_+]\\
+ &\le8\rho^2D_0+2\rho\sqrt{6D_0J_0}
+ \le10\rho^2D_0+3J_0 .
+ \end{aligned}
+\]
+Adding $J_0$ proves the lemma.
 
+\textbf{Using a shorter time in the derivative test.}
+Set $K=1+N$, $\eta=1/(K+m)$ and $Y_1=\eta\kappa y$,
+where $\kappa=k(B/A)/(1+B/A+C/D)$. Then $xY_1=h+\eta h'$.
+The \gc{23_derivative.md}{derivative identity} and integration
+by parts give
+\[
+ \begin{aligned}
+ {}[(x+\eta x')Y_1']&\le-fD_0-f\eta^2J_0/2,\\
+ [xY_1']&=-fD_0+\eta\{\mathcal I(x)+f[(x-z_1)x'/x]\}.
+ \end{aligned}
+\]
+In the first line the omitted losses are
+$\eta[(h+xY_1)(x'/x)^2]/2$ and
+$f\eta^2[z_1(x'/x-z_1'/z_1)^2]/2$.
+For $f>78$ and $K<3/2$, take $\tau=1/(3/2+m)$ and
+$\delta=\eta-\tau=(3/2-K)\eta\tau$. Weighting the lines by
+$\tau/\eta,\delta/\eta$ and applying Lemma~\ref{lem:fisher} gives
+\[
+ [(x+\tau x')Y_1']\le
+ (-f+f\delta\rho+10\delta\rho^2)D_0+
+ (-f\eta\tau/2+4\delta)J_0\le0 ,
+\]
+since $\delta\rho\le1/3$, $\delta\rho^2\le1/2$ and
+$\delta\le\eta\tau/2$. In all other cases take $\tau=\eta$.
+
+\textbf{Opposite sign at nonzero frequencies.}
+The transfer from $x$ to $y$ at nonzero frequencies is independent
+of $K$. The shorter test thus uses $K_{\rm test}=3/2$ in the
+phase polynomial without changing the chemical rates. Otherwise
+$K_{\rm test}=K$. In the \gc{computations/verify_abundant_phase.py}{polynomial
+check}, dilution adds only nonnegative terms. At zero growth
+the lower bound is affine in $f\max(3-2K_{\rm test},0)$, now
+always between zero and $78$. Positivity at the endpoints
+gives a strictly positive contribution to $[(x+\tau x')Y_1']$
+at every nonzero frequency carrying variation in $x$.
+Thus $x$ and then every other concentration are constant
+on the support of any invariant probability.
+
+The \gc{172_fisher.md}{same test} excludes imaginary modes
+of the linearization. For a real periodic mode $X,H$ perturb
+positive equilibrium levels to $x=x_*+\epsilon X$,
+$h=h_*+\epsilon H$ and define $Y_1=(h+\eta h')/x$.
+The transfer identity remains exact and the first variation
+of $Y_1$ is $\eta\kappa$ times that of $y$. Divide the averaged
+inequality by $\epsilon^2$ and pass to zero. The constant times
+a derivative averages to zero, leaving the same contradiction.
+The equilibrium balances exclude a zero mode by strict opposite
+slopes of delivery and removal as functions of $x$. Increasing
+$m$ at fixed linear coefficients shifts the spectrum to the
+left, giving stability by continuity. This excludes a nonconstant
+complete trajectory approaching equilibrium along a sequence in
+backward time and rules out bounded nonzero linearized deviations
+when the original variations shrink to zero.
 
 \clearpage
 \page{Abundant OmpR at finite nucleotide exchange rates}
