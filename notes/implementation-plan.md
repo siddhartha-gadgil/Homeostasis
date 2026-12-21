@@ -68,6 +68,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Donor comparison](reasoning/2026-12-19-global-convergence/245_donor.md) permits arbitrarily large removal complex relative to free plus ATP-bound EnvZ.
 [Exact transfer gain](reasoning/2026-12-19-global-convergence/246_cascade.md) relaxes the donor comparison sixfold to 20U≤S.
 [Matched balances](reasoning/2026-12-19-global-convergence/247_mixed.md) allow unbounded donor relative to free plus ATP-bound sensor at high ADP occupancy and strong competition.
+[Single sensor fraction](reasoning/2026-12-19-global-convergence/248_tight.md) allows every productive competition ratio and donor split at sufficiently high ADP occupancy.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

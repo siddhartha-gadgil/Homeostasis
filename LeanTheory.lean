@@ -277,6 +277,11 @@ public import LeanTheory.Design.EnvZDrivenMixedPeak
 public import LeanTheory.Design.EnvZDrivenMixedOutput
 public import LeanTheory.Design.EnvZDrivenMixedGlobal
 public import LeanTheory.Design.EnvZDrivenMixedFamily
+public import LeanTheory.Design.EnvZDrivenMixedReturn
+public import LeanTheory.Design.EnvZDrivenTight
+public import LeanTheory.Design.EnvZDrivenTightPeak
+public import LeanTheory.Design.EnvZDrivenTightGlobal
+public import LeanTheory.Design.EnvZDrivenTightFamily
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay

@@ -31,13 +31,14 @@ theorem Mix.range (q : Mix k m y n γ θ j l w β) {x : State} (hx : ∀ i, 0 �
   linarith only [mul_le_mul_of_nonneg_right q.t1 hi,mul_nonneg q.hj (hx 5),
     mul_le_mul_of_nonneg_right q.g1 (hx 2),mul_nonneg q.hl (hx 2),hx 1]
 
-theorem Mix.reserve (q : Mix k m y n γ θ j l w β)
+theorem Mix.general_reserve (q : Mix k m y n γ θ j l w β)
     (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
     (hr : 35 * E ≤ R) (hl : 0.24 * R ≤ y 6 + y 7) (hp : y 6 + y 7 ≤ 0.30 * R)
-    (ha : E ≤ 1.01 * y 0) (hn : 500 ≤ n) (ho : n * m ≤ k 10)
+    (ha : E ≤ 1.01 * y 0) (hn : 0 < n) {c : ℝ}
+    (hc₀ : 1.46 * (1 + n) ≤ c * n) (ho : n * m ≤ k 10)
     {x : State} (hx : x ∈ S) :
-    x 1 + x 2 + x 3 + x 5 ≤ 1.5 * (y 1 + y 2 + y 3 + y 5) := by
+    x 1 + x 2 + x 3 + x 5 ≤ c * (y 1 + y 2 + y 3 + y 5) := by
   let δ := (k 10 - n * m) / (k 9 + k 10 + m)
   have hn₀ : 0 < n := by linarith only [hn]
   have hK := add_pos (add_pos (hk 9) (hk 10)) hm
@@ -105,6 +106,16 @@ theorem Mix.reserve (q : Mix k m y n γ θ j l w β)
   unfold A D at *
   linarith only [(hmax hx).trans hu',(q.range (hS.nonneg x hx)).1,(q.range nu).2,hA,
     mul_le_mul_of_nonneg_left hA hn₀.le,congrArg (fun t => n * t) eu,
-    congrArg (fun t => n * t) ex,mul_le_mul_of_nonneg_right hn hD.le,hD]
+    congrArg (fun t => n * t) ex,mul_le_mul_of_nonneg_right hc₀ hD.le]
+
+theorem Mix.reserve (q : Mix k m y n γ θ j l w β)
+    (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+    (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
+    (hr : 35 * E ≤ R) (hl : 0.24 * R ≤ y 6 + y 7) (hp : y 6 + y 7 ≤ 0.30 * R)
+    (ha : E ≤ 1.01 * y 0) (hn : 500 ≤ n) (ho : n * m ≤ k 10)
+    {x : State} (hx : x ∈ S) :
+    x 1 + x 2 + x 3 + x 5 ≤ 1.5 * (y 1 + y 2 + y 3 + y 5) := by
+  exact q.general_reserve hk hm hE hy hS hr hl hp ha (by linarith only [hn])
+    (by linarith only [hn]) ho hx
 
 end LeanTheory.CRN.Design.Critical.Driven

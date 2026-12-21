@@ -1050,3 +1050,16 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.mixed_global
 #print axioms LeanTheory.CRN.Design.Critical.Driven.mixed_family
 #print axioms LeanTheory.CRN.Design.Critical.Driven.mixed_unbounded
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Mix.general_reserve
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Mix.return_gain
+#print axioms LeanTheory.CRN.Design.Critical.Driven.small_of
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Tight.regulator
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Small.medium
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Tight.donor
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Tight.removal
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Mix.slow_stock
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Mix.middle_stock
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Mix.high_error
+#print axioms LeanTheory.CRN.Design.Critical.Driven.tight_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.tight_family
+#print axioms LeanTheory.CRN.Design.Critical.Driven.tight_unbounded
