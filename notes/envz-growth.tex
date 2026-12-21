@@ -22,7 +22,7 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo eab2173c6cf266977d15d3a6691ea917859f68a3/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 8f4a66bf5a33da9bb31fd66ea08189b703b7ecfd/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -135,7 +135,9 @@ Sections~\ref{sec:slow} and~\ref{sec:unequal} allow rapid or finite
 capture of EnvZ-P under different rate assumptions. These tests
 require comparing doubling time $(\log 2)/m$ with reaction times.
 Even very slow growth can matter when phosphate delivery is
-slower still (Corollary~\ref{cor:delivery}).
+slower still. When both slow together, Theorem~\ref{thm:delivery}
+predicts the time course and Corollary~\ref{cor:dose} gives the
+optimal EnvZ abundance.
 
 \textbf{A mechanism suggested by osmosensing.} Osmolytes affect
 autophosphorylation of the cytoplasmic domain of EnvZ \cite{Wang}.
@@ -4165,6 +4167,157 @@ For example, at zero growth a complex delivers phosphate with
 probability $J/(U+J)$, arbitrarily close to one if $U/J$ is small.
 At positive growth, slow delivery limits the flux available to
 replace diluted OmpR-P even if dissociation is negligible.
+
+\Needspace{15\baselineskip}
+\subsection*{When growth and phosphate delivery slow together}
+If one delivery takes a substantial part of a generation, a
+small absolute dilution rate need not preserve the closed output.
+Here we fix the dissociation rate $U>0$, so delivery becomes
+rare per encounter. No comparison among the other fixed rates
+is required. Use physical time $s$ and let
+\[
+ J=\epsilon,\qquad m=\lambda\epsilon,\qquad
+ \tau=\epsilon s,\qquad K=U/b,\qquad \lambda>0 .
+\]
+For $0\le u\le I$, let $c_0(u)$ be the concentration of transfer
+complex in binding equilibrium when the entire sensor pool
+is either free EnvZ-P or in this complex and $I-u$ regulator
+is available for binding. Thus
+\[
+ (E-c_0)(I-u-c_0)=Kc_0,\qquad
+ 0\le c_0\le\min(E,I-u).
+\]
+The left side decreases with $c_0$ and the right side increases.
+Implicit differentiation gives $-1\le c_0'(u)\le0$.
+
+\begin{theorem}[Competition between dilution and delivery]\label{thm:delivery}
+Fix all other rates and totals at arbitrary positive values.
+From fixed initial data on these totals, both $y+h$ and $y$
+at time $s=\tau/\epsilon$ converge as $\epsilon\downarrow0$
+to the solution of
+\[
+ \frac{du}{d\tau}=f(u)=c_0(u)(1-u/Y)-\lambda u(1+E/Y).
+\]
+Use as $u(0)$ the limiting $y+h$ from the same initial data
+with $J=m=0$. Convergence is uniform on every $\tau\ge\tau_0>0$.
+If initially $a=z=t=h=0$, use $u(0)=y(0)$. Then the error is
+$\OO(\epsilon)$ uniformly on $\tau\ge0$, for any feasible initial $c$.
+
+For sufficiently small $\epsilon>0$ the eventual free output
+from every nonnegative mixture is $u_*+\OO(\epsilon)$, where
+$u_*$ is the unique solution of
+\[
+ \frac{\lambda u_*}{Y-u_*}=\frac{c_0(u_*)}{E+Y},
+ \qquad 0<u_*<\min(I,Y).
+\]
+\end{theorem}
+Thus the loss relative to the closed output stays positive as
+growth tends to zero at fixed $\lambda$. The term $\lambda u$
+accounts for direct dilution of phosphorylated regulator.
+Replenishing free EnvZ also feeds the ADP-bound pool that
+removes phosphate, accounting for the extra $\lambda uE/Y$.
+
+\textbf{Fast relaxation.} In the \gc{163_delivery.md}{reduction}
+write $P=y+h$ and $X=(a,z,t,h)^\top$. Let $L(y)$ describe
+the linear transitions among these four forms at fixed $y$,
+including $a\to h$ at rate $ky$, $h\to a$ at rate $N+O$
+and loss from $t$ at rate $F$. In physical time
+\[
+ X'=(L(y)-m\,\mathrm{Id})X+\epsilon(c+\lambda E)e_z,
+ \qquad P'=\epsilon(c-\lambda P)-Oh .
+\]
+The homogeneous evolution decays exponentially uniformly for
+$0\le y\le I$. Indeed, weight each coordinate by the mean time
+to loss starting in that state at $y=I$. These times are finite
+since all states have paths to loss. The weighted column sums
+of $L(I)$ are $-1$. The weight of $h$ exceeds that of $a$ by
+$1/(N+O)$, so lowering $y$ can only decrease the sums.
+Positivity gives the estimate in weighted absolute sum.
+Hence $X,P'=\OO(\epsilon+e^{-\gamma s})$ for some $\gamma>0$,
+proving in particular that the initial projection exists.
+
+Write $Z=\mathbf1^\top X$. The equation
+\[
+ c'=b(E-Z-c)(I-P-c)-(U+\epsilon+m)c
+\]
+gives $c-c_0(P)=\OO(\epsilon+e^{-\gamma s})$.
+Indeed, setting $Z=\epsilon=m=0$ at fixed $P$ gives slope
+at most $-U$ in $c$. The perturbation and the speed of the
+moving root have the stated bound. Reduce $\gamma$ as needed.
+For $\xi(u)=-L(u)^{-1}e_z(c_0(u)+\lambda E)$, subtract
+$\epsilon\xi(P)$ from $X$. Since $y=P-h$ and $\xi'$ is bounded,
+the remaining forcing is $\OO(\epsilon^2+\epsilon e^{-\gamma s})$.
+Consequently
+\[
+ X=\epsilon\xi(P)+\OO(\epsilon^2+e^{-\gamma s}).
+\]
+For $X(0)=0$ the exponential term improves to
+$\OO(\epsilon e^{-\gamma s})$.
+
+\textbf{Uniformity in time.} The frozen balances give
+$A\alpha\xi_a=c_0+\lambda E$ and
+$O\xi_h=(c_0+\lambda E)u/Y$. Thus
+$P'=\epsilon f(P)+\OO(\epsilon^2+e^{-\gamma s})$
+with the same improvement for $X(0)=0$.
+On bounded slow intervals the improved error integrates to
+$\OO(\epsilon)$, so Gronwall's inequality applies.
+For general starts first match to the zero-parameter solution
+at a large fixed physical time $T$ by continuous dependence.
+On $[T,L_0/\epsilon]$ the integrated error is
+$\OO_{L_0}(\epsilon+e^{-\gamma T})$. Send $\epsilon$ to zero
+and then $T$ to infinity.
+
+On $[0,\min(I,Y)]$, $f'\le-\lambda(1+E/Y)$ and the endpoint
+signs point inward. Above $Y$ the drift is negative.
+This proves uniqueness of $u_*$ and lets us choose $L_0$ with
+$u(L_0)$ strictly inside the contracting interval. Thereafter
+the inward signs persist and the error is bounded by its
+value at $L_0$ plus $\OO(\epsilon)$. The estimate on $h$
+transfers the conclusion to $y$. Theorem~\ref{thm:slowtransfer}
+gives global convergence for small $\epsilon$.
+Taking the long-time limit from $X(0)=0$ gives the stated
+equilibrium accuracy.
+
+\Needspace{13\baselineskip}
+\begin{corollary}[Optimal sensor dose at fixed growth-to-delivery ratio]\label{cor:dose}
+The maximum limiting free output $v$ over sensor totals and
+the unique maximizing dose satisfy
+\[
+ \frac{\lambda v}{Y-v}=
+ \frac{I-v}{I-v+(\sqrt Y+\sqrt K)^2},
+ \qquad
+ E_{\rm opt}=\sqrt{KY}+\frac{(I-v)\sqrt Y}{\sqrt Y+\sqrt K}.
+\]
+The maximizing doses at positive $\epsilon$ converge to $E_{\rm opt}$.
+At $I=Y$, subsequently letting $\lambda\downarrow0$ gives
+$Y-v\sim\sqrt{\lambda Y}(\sqrt Y+\sqrt K)$.
+\end{corollary}
+At fixed $u$, write $E=c+Kc/(I-u-c)$. Maximizing $c/(E+Y)$
+amounts to minimizing $Y/c+K/(I-u-c)$, with unique minimizer
+$c=(I-u)\sqrt Y/(\sqrt Y+\sqrt K)$. The resulting upper
+envelope decreases strictly in $u$ and crosses the increasing
+left side once. Substitution gives the dose and the iterated
+threshold asymptotic.
+
+The proof with $X(0)=0$, $y(0)=0$ is uniform on compact positive
+dose intervals. Escape to zero is excluded by
+$\lambda y_*\le c_*\le E$. For large doses,
+\[
+ a_*\ge\epsilon\lambda E
+ [(m\,\mathrm{Id}-L(y_*))^{-1}]_{az}.
+\]
+The entry is bounded below by a positive constant on the compact
+output and growth ranges, by the path from $z$ to $a$.
+Thus $ka_*y_*=(N+O+m)h_*$ and $Oh_*\le\epsilon I$ imply
+$y_*=\OO(1/E)$. The optimizers therefore stay in a compact
+positive interval and converge by uniqueness.
+
+The first term in the optimal dose depends only on the closed
+set point and the binding dissociation constant. The second
+depends on the remaining regulator pool. At fixed $I,Y,K$,
+increasing the growth-to-delivery ratio lowers $v$ and raises
+the optimal dose. This prediction concerns eventual free output.
+The calculation does not optimize the response time.
 
 \page{Slow autophosphorylation of EnvZ}
 \label{sec:autophos}
