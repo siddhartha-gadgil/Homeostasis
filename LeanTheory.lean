@@ -209,6 +209,8 @@ public import LeanTheory.Design.EnvZEnergyPeak
 public import LeanTheory.Design.EnvZEnergyStock
 public import LeanTheory.Design.EnvZEnergyGlobal
 public import LeanTheory.Design.EnvZEnergyExample
+public import LeanTheory.Design.EnvZEnergyBranch
+public import LeanTheory.Design.EnvZEnergyFamily
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay

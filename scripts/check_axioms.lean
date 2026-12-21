@@ -868,3 +868,9 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Energy.flux
 #print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Energy.occupancy_global
 #print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Energy.energy_separation
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Energy.pool_flux
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Energy.return_bound
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Energy.competition_floor
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Energy.slow_exit
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Energy.thirty
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Energy.loaded_global

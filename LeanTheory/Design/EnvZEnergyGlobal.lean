@@ -72,9 +72,9 @@ theorem averaged (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E) (hr : 0 < R)
     congrArg (fun t => t * k 8 * E) he]
 
 /-- The measured pool bounds the equilibrium flux needed in the energy test. -/
-theorem flux (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
-    (hy : Growth.PositiveSteady k m E R y) (hR : 35 * E ≤ R)
-    (hl : 0.24 * R ≤ y 6 + y 7) (hh : 16 * y 7 ≤ y 0)
+theorem pool_flux (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+    (hy : Growth.PositiveSteady k m E R y)
+    (hl : 7 * E ≤ y 6 + y 7) (hh : 16 * y 7 ≤ y 0)
     (hK : k 9 + k 10 ≤ 3.4 * m) :
     2 * k 8 * y 6 ≤ m ∧ 2.7 * k 8 * (k 0 * ratio k) * (y 0 + y 7) < m ^ 2 := by
   have ht := equilibrium_totals hm y hy.2
@@ -96,7 +96,7 @@ theorem flux (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
   rw [show velocity k m E R y = 0 from funext hy.2,
     show D k 0 = 0 by simp [D,Cut.total,H,A,Z,T]] at drift
   have hp : y 6 + y 7 + E + 4.4 * y 7 ≤ 1.2 * y 6 := by
-    linarith only [he,hh,hR,hl,hE,hy.1 1,hy.1 2,hy.1 3,hy.1 5]
+    linarith only [he,hh,hl,hE,hy.1 1,hy.1 2,hy.1 3,hy.1 5]
   have hu : k 0 * ratio k * y 0 ≤ 1.2 * m * y 6 := by
     linarith only [drift,mul_le_mul_of_nonneg_left hd hm.le,
       mul_le_mul_of_nonneg_left hp hm.le,mul_le_mul_of_nonneg_left hβ
@@ -106,6 +106,13 @@ theorem flux (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
   linarith only [mul_le_mul_of_nonneg_left hu (hk 8).le,mul_le_mul_of_nonneg_left hw hm.le,
     mul_le_mul_of_nonneg_left hh (mul_pos (hk 8) (mul_pos (hk 0) (coeff hk).1)).le,
     sq_pos_of_pos hm]
+
+theorem flux (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+    (hy : Growth.PositiveSteady k m E R y) (hR : 35 * E ≤ R)
+    (hl : 0.24 * R ≤ y 6 + y 7) (hh : 16 * y 7 ≤ y 0)
+    (hK : k 9 + k 10 ≤ 3.4 * m) :
+    2 * k 8 * y 6 ≤ m ∧ 2.7 * k 8 * (k 0 * ratio k) * (y 0 + y 7) < m ^ 2 :=
+  pool_flux hk hm hE hy (by linarith only [hE,hR,hl]) hh hK
 
 /-- No separate lower or upper bound on either removal exit rate. -/
 theorem occupancy_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
