@@ -759,3 +759,4 @@ without certified integration error bounds.
 [215](215_response.md) uses an adjoint to lower the growth coefficient to 2 exp(−2) without kinetic comparisons.
 
 [216](216_transit.md) gives tests independent of ADP binding using nucleotide cancellation and a transfer time comparison.
+[217](217_tilt.md) proves global stability from 64 k R ≤ m alone, uniformly in the choice of all other positive parameters.

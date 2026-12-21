@@ -733,3 +733,14 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Lifted.transit_stock
 #print axioms LeanTheory.CRN.Design.Critical.Lifted.transit_global
 #print axioms LeanTheory.CRN.Design.Critical.Lifted.slow_transfer_global
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.potential_drift
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.potential_upper
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.loss_lower
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.local_test
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.small_forcing
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.tilt_attract
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.tilted_global
+#print axioms LeanTheory.CRN.Design.Critical.Lifted.abundant
+#print axioms LeanTheory.CRN.Design.Critical.Lifted.phosphorylated_pool
+#print axioms LeanTheory.CRN.Design.Critical.Lifted.abundant_stock
+#print axioms LeanTheory.CRN.Design.Critical.Lifted.single_rate_global
