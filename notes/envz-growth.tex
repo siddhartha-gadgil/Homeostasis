@@ -23,9 +23,9 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo dc3a6a9642451b34a1fb41617be69401201e6703/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 24396bf05a7f2eb2fa9e4821548f4cedcd0e5068/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo dc3a6a9642451b34a1fb41617be69401201e6703/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 24396bf05a7f2eb2fa9e4821548f4cedcd0e5068/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -46,10 +46,11 @@ positive equilibrium. At zero growth the limit depends on an
 OmpR threshold and an exceptional stationary mixture.
 The proof combines exact polyhedral certificates with a
 higher-dimensional Bendixson argument.
-We also prove in Lean a global convergence test on prescribed
-totals. It combines at least thirtyfold OmpR excess and
+We also prove in Lean a global convergence test combining
+at least thirtyfold OmpR excess and
 $20$--$30\%$ equilibrium phosphorylation with a tradeoff between
 nucleotide competition and complex turnover relative to growth.
+At positive growth initial protein totals are unrestricted.
 These hypotheses lack joint experimental verification.
 At positive growth a unique EnvZ abundance maximizes free
 OmpR-P. Near the closed abundance threshold, for arbitrary positive
@@ -7924,18 +7925,23 @@ Suppose a positive equilibrium exists and
  \frac15\le\frac{y_*+h_*}{I}\le\frac3{10},\qquad
  \boxed{\alpha+9\delta\le6/5}.
 \]
-Then every nonnegative forward solution on these prescribed
-totals converges to the reference equilibrium. At $m=0$ exclude
+Then every nonnegative forward solution converges to the reference
+equilibrium. For $m>0$, $E,I$ are the synthesis targets and initial
+totals are arbitrary. For $m=0$ prescribe totals $E,I$ and exclude
 only the stationary fully phosphorylated state $P_0$, equivalently
 require $y<I$ or $p<E$ at some positive time.
 \end{theorem}
-\proofs{\lean{EnvZMeasured}{53}{measured_convergence}.}
+\proofs{\lean{EnvZMeasured}{56}{measured_global}.}
 
 The theorem predicts that cultures with the same totals and
 kinetics lose memory of the initial distribution of phosphate,
 including how much regulator was bound to sensor. At positive
-growth the synthesis rates must maintain those totals throughout.
-The conclusion gives no bound on the time needed for recovery.
+growth the initial protein abundances may also differ, provided
+the synthesis targets and kinetics are shared. The conclusion
+concerns forward solutions and gives no recovery time. It does
+not assert existence for every initial condition or Lyapunov
+stability, which asks how close trajectories starting near the
+equilibrium remain at all times.
 
 The fraction includes OmpR-P bound to EnvZ. At the stated
 abundance ratio $h_*+c_*\le E\le I/30$, so $y_*/I\ge1/6$
@@ -8105,7 +8111,7 @@ $|\Delta r|\le IB_1$.
 \proofs{\lean{EnvZPoolRange}{50}{transfer_share},
 \lean{EnvZPoolRange}{67}{extremum},
 \lean{EnvZPoolRange}{102}{sample_control},
-\lean{EnvZPoolCluster}{123}{measured_pools}.}
+\lean{EnvZPoolCluster}{145}{measured_pools}.}
 
 No upper bound on $\delta$ is needed here, though a large
 $\delta$ can make the bounds uninformative. They concern
@@ -8198,7 +8204,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo dc3a6a9642451b34a1fb41617be69401201e6703/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 24396bf05a7f2eb2fa9e4821548f4cedcd0e5068/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{124}{physical_feedback}.}
@@ -8387,7 +8393,7 @@ proves the assertion.
 \proofs{\lean{EnvZSensorResidual}{120}{robust_gain},
 \lean{EnvZSensorAverage}{72}{gram_gain},
 \lean{EnvZSensorWindow}{72}{window_gain},
-\lean{EnvZSensorWindow}{155}{physical_gain}.}
+\lean{EnvZSensorWindow}{169}{physical_gain}.}
 
 The estimate applies at any abundance ratio and includes zero
 growth. It bounds relative sensor deviations by the two
@@ -8417,8 +8423,9 @@ For $U_s=B_s+\rho E$, $V_s=B_s+E$, set
  +w_r\{(B_s+E)/2+V_s+E/2\}+w_2U_s .
 \]
 If $1.011\,\mathcal G(U_s,V_s)<1$, every nonnegative solution
-on the prescribed totals converges to the reference equilibrium,
-excluding at $m=0$ only the stationary mixture $P_0$.
+converges to the reference equilibrium. At $m>0$ starting totals
+are unrestricted. At $m=0$ use the prescribed totals and exclude
+only the stationary mixture $P_0$.
 \end{theorem}
 
 This test uses dimensional concentrations and the actual occupancy
@@ -8430,7 +8437,7 @@ the factor $1/r_*$. Failure of the test gives no evidence for
 multiple long-term responses.
 
 \begin{proof}
-The extremum argument of Theorem~\ref{thm:measuredpools} applies
+First take the prescribed totals. The extremum argument of Theorem~\ref{thm:measuredpools} applies
 directly with these hypotheses. The oscillation of $L$ is at
 most $B_s$, so every accumulation point has
 $|\Delta y|\le U_s$, $|\Delta r|\le V_s$.
@@ -8463,11 +8470,13 @@ fixes all six sensor concentrations at equilibrium on the
 limiting path. The equation $0=h'=ka_*y-(K+m)h_*$ fixes $y=y_*$,
 and the regulator total gives $r=r_*$. The solution has a
 single accumulation point in a compact set and converges to it.
+For positive growth and arbitrary starting totals, the remaining
+step is given in Theorem~\ref{thm:measuredreturn} below.
 \end{proof}
-\proofs{\lean{EnvZPoolCluster}{22}{pool_cluster},
+\proofs{\lean{EnvZPoolCluster}{119}{pool_cluster},
 \lean{EnvZCentered}{54}{potential_norms},
 \lean{EnvZCentered}{135}{product_norms},
-\lean{EnvZSmallGain}{33}{small_gain},
+\lean{EnvZSmallGain}{111}{small_gain},
 \lean{EnvZGainConvergence}{21}{reconstruct},
 \lean{EnvZGainConvergence}{47}{gain_convergence}.}
 
@@ -8521,55 +8530,108 @@ expansion has the form
 The linked Lean proofs give all coefficients and verify the
 polynomial identities, including the boundary faces. Hence
 $H<1$ throughout the allowed range. Theorem~\ref{thm:scalargain}
-proves convergence on the prescribed totals.
+proves the result, with the extension to arbitrary starting totals
+at positive growth detailed below.
 \proofs{\lean{EnvZTradeoff}{33}{chord_sq},
 \lean{EnvZTradeoff}{54}{gap_0},
 \lean{EnvZTradeoff}{81}{gap_1},
 \lean{EnvZTradeoff}{110}{tradeoff},
-\lean{EnvZMeasured}{20}{scale_gain},
-\lean{EnvZMeasured}{53}{measured_convergence}.}
+\lean{EnvZMeasured}{21}{scale_gain},
+\lean{EnvZMeasured}{56}{measured_global}.}
 The \gc{176_competition.md}{research note} also gives a
 convexity reduction with \gc{computations/verify_competition.py}{rational checks}.
 
-\begin{theorem}[Return after a change of protein totals]
-\label{thm:measuredreturn}
-Assume the rates, target totals and positive equilibrium
-$\mathbf x_*$ of Theorem~\ref{thm:measured} satisfy its hypotheses
-with $m>0$. Allow arbitrary initial totals. Every nonnegative
-forward solution approaches $\mathbf x_*$ arbitrarily closely
-at arbitrarily late times. Through each point of its cluster set
-passes a complete solution in that set which tends to
-$\mathbf x_*$ forward in time and has $\mathbf x_*$ as an
-accumulation point backward in time.
+\subsection*{Arbitrary initial abundances at positive growth}
+When synthesis targets change, both actual totals can initially
+differ from their targets. Relaxation of the totals alone does
+not exclude repeated changes in phosphorylation. The key is to
+keep the endpoint dependence of the finite-interval estimates.
+
+\begin{theorem}[Endpoint estimate]\label{thm:sensorendpoint}
+Under the parameter and equilibrium assumptions of
+Theorem~\ref{thm:scalargain}, choose $U',V'\ge0$ and
+$\kappa>1.011$ with $\kappa\mathcal G(U',V')<1$. On any
+compact subset of the prescribed class satisfying
+$|\Delta y|\le U'$, $|\Delta r|\le V'$, there is a continuous
+function $Q$ of two states with $Q(\mathbf x_*,\mathbf x_*)=0$
+if the equilibrium belongs to the set. For every solution segment
+$\mathbf x$ in the set,
+\[
+ \max_i\frac{\|\Delta\xi_i\|_{[l,h]}}{\xi_{i*}}
+       \le Q(\mathbf x(l),\mathbf x(h)).
+\]
 \end{theorem}
 \begin{proof}
-Summing the field over the two proteins gives actual totals
-$E+C_Ee^{-mt}$ and $I+C_Ie^{-mt}$ for constants $C_E,C_I$.
-Nonnegativity bounds the concentrations, and the nonempty
-compact cluster set lies on the target totals. Translating
-time along a sequence approaching any given cluster point and
-taking a locally uniform limit produces a complete solution
-through that point in the cluster set. By
-Theorem~\ref{thm:measured} this solution tends to $\mathbf x_*$,
-so the original cluster set contains $\mathbf x_*$ by closedness.
-The same argument on the backward accumulation set of the
-complete solution gives the last assertion. Indeed that set is
-again nonempty and compact, and translating toward negative
-infinity gives complete solutions there to which the same
-forward convergence theorem applies.
+In Theorem~\ref{thm:sensorwindow} retain the actual endpoint
+charges $F_i$ for the two added coordinates, instead of their
+suprema. They depend continuously on the endpoint concentrations
+and field values. Both inputs, the deviations and the field vanish
+at equilibrium, so each charge vanishes there. Likewise in
+Theorem~\ref{thm:feedback} the reflection identity permits the
+endpoint charge $D=(w_y+w_r)|\Delta W(l)|/\sqrt{D_1}$.
+Using the same centred linear forms as before gives the bound with
+\[
+ Q=\frac{\kappa D+\sum_i |F_i/\xi_{i*}|}
+           {1-\kappa\mathcal G(U',V')}.
+\]
+\end{proof}
+\proofs{\lean{EnvZSmallGain}{34}{endpoint_gain}.}
+
+\begin{lemma}[Excluding excursions]
+Let a complete path $\gamma$ in a metric space accumulate at
+$x$ in both time directions. Suppose a continuous real signal
+$f$ satisfies $\|f\|_{[l,h]}\le Q(\gamma(l),\gamma(h))$ on
+every interval, with $Q$ continuous and $Q(x,x)=0$. Then
+$f$ vanishes identically.
+\end{lemma}
+\begin{proof}
+Send $l\to-\infty$ and $h\to\infty$ along sequences returning
+to $x$. The norm on each fixed subinterval is at most the norm
+on the enclosing interval, which tends to zero. Use continuity.
+\end{proof}
+\proofs{\lean{EnvZExcursion}{22}{no_excursion}.}
+
+\begin{theorem}[Convergence after a change of protein totals]
+\label{thm:measuredreturn}
+Under the scalar test of Theorem~\ref{thm:scalargain}, hence also
+under the hypotheses of Theorem~\ref{thm:measured}, at $m>0$
+every nonnegative forward solution converges to $\mathbf x_*$
+regardless of the starting totals.
+\end{theorem}
+\begin{proof}
+Summing the field gives actual totals $E+C_Ee^{-mt}$ and
+$I+C_Ie^{-mt}$. Thus concentrations are bounded and the
+nonempty compact $\omega$-limit set $S$ lies on the target
+totals. Translating time along a sequence approaching any
+point of $S$ and taking a locally uniform limit gives a complete
+solution $\gamma$ in $S$ through that point. The extremum
+argument for the pool bounds applies on $S$ since $m>0$ and
+the totals there are exact. Hence $S$ satisfies the bounds
+for Theorem~\ref{thm:sensorendpoint} with the slight enlargements
+allowed by strict slack.
+
+The prescribed-total part of Theorem~\ref{thm:scalargain}
+gives $\gamma(t)\to\mathbf x_*$ as $t\to\infty$. Its
+$\alpha$-limit set, formed by accumulation as $t\to-\infty$,
+also contains $\mathbf x_*$. Indeed it is a nonempty compact
+subset of $S$, and translating toward negative infinity produces
+a complete solution in that subset. Apply the same forward
+convergence on the prescribed totals to this new solution and
+use closedness.
+
+The endpoint estimate and the lemma now make all six sensor
+deviations vanish along $\gamma$. The removal balance and
+regulator total again fix both free OmpR pools. Since the chosen
+point of $S$ was arbitrary, $S=\{\mathbf x_*\}$. Boundedness
+therefore gives convergence of the original solution.
 \end{proof}
 \proofs{\lean{EnvZRelaxation}{23}{relaxation},
 \lean{EnvZRelaxation}{52}{relaxed_box},
+\lean{EnvZPoolCluster}{22}{pool_cluster_box},
 \lean{EnvZRelaxation}{86}{past_return},
-\lean{EnvZRelaxation}{114}{measured_return}.}
-
-For example, a change in synthesis targets can leave a cell
-with excess EnvZ relative to the new target at the start of
-observation. Under the stated conditions all eight concentrations
-then approach their new steady values simultaneously along a
-sequence of late times. This return result alone allows later
-departures. A Lean proof of convergence from arbitrary initial
-totals still requires control of those excursions.
+\lean{EnvZMeasured}{142}{measured_return},
+\lean{EnvZExcursion}{46}{gain_relaxed},
+\lean{EnvZMeasured}{56}{measured_global}.}
 
 \page{When free EnvZ rarely binds ADP}
 \label{sec:rareadp}
@@ -9578,7 +9640,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo dc3a6a9642451b34a1fb41617be69401201e6703/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 24396bf05a7f2eb2fa9e4821548f4cedcd0e5068/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -9952,7 +10014,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo dc3a6a9642451b34a1fb41617be69401201e6703/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 24396bf05a7f2eb2fa9e4821548f4cedcd0e5068/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -9994,8 +10056,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo dc3a6a9642451b34a1fb41617be69401201e6703/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo dc3a6a9642451b34a1fb41617be69401201e6703/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 24396bf05a7f2eb2fa9e4821548f4cedcd0e5068/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 24396bf05a7f2eb2fa9e4821548f4cedcd0e5068/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -10222,7 +10284,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo dc3a6a9642451b34a1fb41617be69401201e6703/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 24396bf05a7f2eb2fa9e4821548f4cedcd0e5068/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
@@ -10276,7 +10338,7 @@ responses unresolved.
 
 The size of the neighbourhood of seven equal rates is unknown.
 Theorem~\ref{thm:measured} gives a Lean-verified global convergence
-test on prescribed totals using matched measurements of abundance,
+test using matched measurements of abundance,
 equilibrium phosphorylation and kinetics. The cited measurements motivate
 the ranges but do not verify them together. In the opposite
 limit of rare ADP binding, Theorem~\ref{thm:rarecomplete}
@@ -10295,7 +10357,8 @@ model. Lean verifies the compact-flow exclusion in
 Theorem~\ref{thm:compactexclusion} and the conditional convergence
 of individual trajectories in Theorem~\ref{thm:rareconvergence}.
 Theorem~\ref{thm:scalargain} gives a Lean-verified global
-test on prescribed totals. The unrestricted problem remains open.
+test allowing arbitrary initial totals at positive growth. Neither
+test covers all positive kinetics.
 
 \clearpage
 \begin{thebibliography}{99}
