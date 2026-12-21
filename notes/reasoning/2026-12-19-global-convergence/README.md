@@ -715,3 +715,5 @@ without certified integration error bounds.
 [193](193_either_axis.md) proves global stability near either abundance axis uniformly in growth and transfer association.
 
 [194](194_tents.md) bounds every sensor cut by two relative input amplitudes independently of rate ratios.
+
+[195](195_tent_decay.md) proves exponential relaxation with abundant free regulator pools.

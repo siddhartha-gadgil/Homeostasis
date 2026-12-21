@@ -132,6 +132,11 @@ public import LeanTheory.Design.EnvZFilterScarcity
 public import LeanTheory.Design.EnvZFilterScaling
 public import LeanTheory.Design.EnvZCutTent
 public import LeanTheory.Design.EnvZTentSensor
+public import LeanTheory.Design.EnvZTentDecay
+public import LeanTheory.Design.EnvZTentPotential
+public import LeanTheory.Design.EnvZTentEnvelope
+public import LeanTheory.Design.EnvZTentPath
+public import LeanTheory.Design.EnvZTentGlobal
 public import LeanTheory.Design.EnvZFraction
 public import LeanTheory.Design.EnvZOutputTail
 public import LeanTheory.Design.EnvZComparisons

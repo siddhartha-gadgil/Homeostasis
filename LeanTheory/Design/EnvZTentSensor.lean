@@ -94,6 +94,55 @@ private theorem bind_down {s : Group} {i : Label} {X Y U V a : ℝ}
   intro h
   linarith only [mul_lt_mul_of_pos_right (ho h) hv,(abs_le.mp he).2]
 
+theorem residual (hk : ∀ i, 0 < k i) (hm : 0 < m)
+    (hy : Growth.PositiveSteady k m E R y) (x : State) (ht : envzCons x = ![E, R])
+    (hδ : 0 ≤ δ) (hex : Exposure y x δ) (s : Group) (a : ℝ)
+    (hi : ∀ i ∈ s, (a + δ) * pool y i < pool (x - y) i)
+    (ho : ∀ i ∉ s, pool (x - y) i < (a - δ) * pool y i) :
+    mass (pool (velocity k m E R x)) s ≤
+      m * ∑ i, edge s i 1 (pool x i - (1+a) * pool y i) := by
+  have ht' := equilibrium_totals hm y hy.2
+  let v := fun i => pool x i - (1+a) * pool y i
+  have hp (i : Label) : 0 < pool y i := by fin_cases i <;> exact hy.1 _
+  have hb (i : Label) : pool (x - y) i = pool x i - pool y i := by fin_cases i <;> rfl
+  have h₁ (i) (h : i ∈ s) : 0 < v i := by
+    unfold v
+    linarith only [hi i h,hb i,mul_nonneg hδ (hp i).le]
+  have h₂ (i) (h : i ∉ s) : v i < 0 := by
+    unfold v
+    linarith only [ho i h,hb i,mul_nonneg hδ (hp i).le]
+  have h₃ (i j : Label) := down (h₁ i) (h₂ i) j
+  have h₅ := bind_down (X := x 3) (Y := y 3) (a := a) (hy.1 4) hex.1 (hi 3) (ho 3) 4
+  have h₈ := bind_down (X := x 0) (Y := y 0) (a := a) (hy.1 6) hex.2 (hi 0) (ho 0) 5
+  have hr : (∑ i, edge s i 1 (v i)) = (∑ i, edge s i 1 (pool x i)) -
+      (1+a) * ∑ i, edge s i 1 (pool y i) := by
+    rw [Finset.mul_sum,← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    unfold edge v
+    ring
+  rw [show (∑ i, edge s i 1 (pool x i - (1+a) * pool y i)) = _ from hr]
+  have hy' := balance k m s y ht'
+  rw [show velocity k m E R y = 0 from funext hy.2,expand] at hy'
+  norm_num at hy'
+  rw [balance k m s x ht]
+  have hneg (l : ℝ) (hl : 0 < l) (i j : Label) :=
+    mul_nonpos_of_nonneg_of_nonpos hl.le (h₃ i j)
+  have hneg' := mul_nonpos_of_nonneg_of_nonpos (hk 5).le h₅
+  have hneg'' := mul_nonpos_of_nonneg_of_nonpos (hk 8).le h₈
+  have h₀ := hneg _ (hk 0) 0 1
+  have h₁' := hneg _ (hk 1) 1 0
+  have h₂' := hneg _ (hk 2) 1 2
+  have h₃' := hneg _ (hk 3) 2 1
+  have h₄ := hneg _ (hk 4) 2 3
+  have h₆ := hneg _ (hk 6) 4 3
+  have h₇ := hneg _ (hk 7) 4 1
+  have h₉ := hneg _ (add_pos (hk 9) (hk 10)) 5 0
+  simp only [v,edge] at h₀ h₁' h₂' h₃' h₄ h₆ h₇ h₉ hy' hneg' hneg'' ⊢
+  norm_num [pool] at h₀ h₁' h₂' h₃' h₄ h₆ h₇ h₉
+  linarith only [congrArg (fun z => (1+a) * z) hy',h₀,h₁',h₂',h₃',h₄,h₆,h₇,h₉,
+    hneg',hneg'']
+
 theorem falling (hk : ∀ i, 0 < k i) (hm : 0 < m)
     (hy : Growth.PositiveSteady k m E R y) (x : State) (ht : envzCons x = ![E, R])
     (hδ : 0 ≤ δ) (hex : Exposure y x δ) (s : Group) (hs : 0 < mass (pool (x - y)) s)
@@ -120,38 +169,8 @@ theorem falling (hk : ∀ i, 0 < k i) (hm : 0 < m)
   have h₂ (i) (h : i ∉ s) : v i < 0 := by
     unfold v
     linarith only [ho i h,hb i,mul_nonneg hδ (hp i).le]
-  have h₃ (i j : Label) := down (h₁ i) (h₂ i) j
-  have h₅ := bind_down (X := x 3) (Y := y 3) (a := a) (hy.1 4) hex.1 (hi 3) (ho 3) 4
-  have h₈ := bind_down (X := x 0) (Y := y 0) (a := a) (hy.1 6) hex.2 (hi 0) (ho 0) 5
-  have hg := mul_neg_of_pos_of_neg hm (reset h₁ h₂ hn hu)
-  have hr : (∑ i, edge s i 1 (v i)) = (∑ i, edge s i 1 (pool x i)) -
-      (1+a) * ∑ i, edge s i 1 (pool y i) := by
-    rw [Finset.mul_sum,← Finset.sum_sub_distrib]
-    apply Finset.sum_congr rfl
-    intro i _
-    unfold edge v
-    ring
-  rw [hr] at hg
-  have hy' := balance k m s y ht'
-  rw [show velocity k m E R y = 0 from funext hy.2,expand] at hy'
-  norm_num at hy'
-  rw [balance k m s x ht] at hd
-  have hneg (l : ℝ) (hl : 0 < l) (i j : Label) :=
-    mul_nonpos_of_nonneg_of_nonpos hl.le (h₃ i j)
-  have hneg' := mul_nonpos_of_nonneg_of_nonpos (hk 5).le h₅
-  have hneg'' := mul_nonpos_of_nonneg_of_nonpos (hk 8).le h₈
-  have h₀ := hneg _ (hk 0) 0 1
-  have h₁' := hneg _ (hk 1) 1 0
-  have h₂' := hneg _ (hk 2) 1 2
-  have h₃' := hneg _ (hk 3) 2 1
-  have h₄ := hneg _ (hk 4) 2 3
-  have h₆ := hneg _ (hk 6) 4 3
-  have h₇ := hneg _ (hk 7) 4 1
-  have h₉ := hneg _ (add_pos (hk 9) (hk 10)) 5 0
-  simp only [v,edge] at h₀ h₁' h₂' h₃' h₄ h₆ h₇ h₉ hd hy' hneg' hneg'' hg
-  norm_num [pool] at h₀ h₁' h₂' h₃' h₄ h₆ h₇ h₉
-  linarith only [hg,hd,congrArg (fun z => (1+a) * z) hy',h₀,h₁',h₂',h₃',h₄,h₆,h₇,h₉,
-    hneg',hneg'']
+  have h := residual hk hm hy x ht hδ hex s a hi ho
+  exact (lt_irrefl 0) (hd ▸ h.trans_lt (mul_neg_of_pos_of_neg hm (reset h₁ h₂ hn hu)))
 
 
 theorem sensor_bound (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
