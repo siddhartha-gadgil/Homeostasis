@@ -49,7 +49,7 @@ theorem occupation_derivative {E : Type*} [NormedAddCommGroup E] [NormedSpace �
 variable [CompactSpace Y]
 
 /-- Integration by parts in the complex Hilbert space used by the phase estimate. -/
-theorem occupation_gram (hab : a ≤ b) (f q : Fin 5 → C(Y, ℂ))
+theorem occupation_gram {ι : Type*} (hab : a ≤ b) (f q : ι → C(Y, ℂ))
     (hd : ∀ i t, t ∈ Ioo a b → HasDerivAt (fun s => f i (γ s)) (q i (γ t)) t) :
     let A := ContinuousMap.toLp 2 (occupation γ a b) ℂ (E := ℂ)
     ∀ i j, ⟪A (q i), A (f j)⟫_ℂ + ⟪A (f i), A (q j)⟫_ℂ =

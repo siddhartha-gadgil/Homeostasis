@@ -82,6 +82,9 @@ public import LeanTheory.Design.EnvZReturn
 public import LeanTheory.Design.EnvZColumn
 public import LeanTheory.Design.EnvZSensorGain
 public import LeanTheory.Design.EnvZSensorInputs
+public import LeanTheory.Design.EnvZSensorResidual
+public import LeanTheory.Design.EnvZSensorAverage
+public import LeanTheory.Design.EnvZSensorWindow
 public import LeanTheory.Design.EnvZEnergy
 public import LeanTheory.Design.EnvZExclusion
 public import LeanTheory.Design.EnvZFeasibility

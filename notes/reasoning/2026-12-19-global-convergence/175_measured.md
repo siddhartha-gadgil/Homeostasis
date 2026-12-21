@@ -257,3 +257,28 @@ EnvZSensorInputs verifies frozen_weights and physical_rows for every
 positive equilibrium and every state on its sensor class. The two
 nonlinear flux differences are exact. Next convert these algebraic
 results to integrated estimates and control the two substrate signals.
+
+## Integrated gain on arbitrary finite windows
+
+Sensor.physical_gain in EnvZSensorWindow now gives, for every c>1.011,
+every positive equilibrium and m≥0, a finite constant for each sensor
+coordinate such that its unnormalized L² deviation norm is bounded by
+c times its equilibrium concentration times the sum of the two input
+norms, plus that constant. The constant works on every interval for
+every path solving the equations in a fixed compact observation space
+on the equilibrium totals. There is no abundance hypothesis here.
+
+Sensor.robust_gain charges additive errors in the six equations by
+compactifying the frequency. Joint normalization of both inputs and
+all six deviations gives strict slack on the zero-error locus, including
+infinite frequency where the six deviations vanish. The mass constraint
+is exact. Sensor.gram_gain applies this to the compressed derivative.
+Cauchy-Schwarz against the output magnitudes sums the modes without
+a factor of sqrt(2) on the two inputs. Sensor.window_gain attaches
+the endpoint values to the signals and corrects the derivatives by
+the half traces. The errors live only in the two endpoint coordinates
+and are uniformly bounded by compactness.
+
+This removes the need for an invariant measure for the sensor estimate.
+The strict numerical margin in 175 and 176 permits a gain slightly above
+1.011. The feedback and eventual pool estimates still need verification.

@@ -756,3 +756,11 @@ two simultaneous frequency gains and the exact physical deviation
 equations of note 175. The static projection handles m=ω=0 explicitly.
 The full build and axiom audit pass for 10,509 declarations. Next
 lift the estimate to integrated signals and close the substrate loop.
+
+### Finite-window gain in the measured-pool argument
+
+Sensor.physical_gain in EnvZSensorWindow now proves the integrated
+two-input bound with any gain c>1.011 and an additive constant uniform
+in duration, including m=0. The complete build and axiom audit pass
+for 10,548 declarations. Next formalize the scalar pool identity and
+bounds in note 175 and the feedback estimates in notes 175–176.

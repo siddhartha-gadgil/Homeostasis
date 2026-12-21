@@ -344,3 +344,8 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Sensor.frozen_weights
 #print axioms LeanTheory.CRN.Design.Sensor.edge_inputs
 #print axioms LeanTheory.CRN.Design.Sensor.physical_rows
+#print axioms LeanTheory.CRN.Design.Sensor.robust_gain
+#print axioms LeanTheory.CRN.Design.Sensor.sum_gain
+#print axioms LeanTheory.CRN.Design.Sensor.gram_gain
+#print axioms LeanTheory.CRN.Design.Sensor.window_gain
+#print axioms LeanTheory.CRN.Design.Sensor.physical_gain
