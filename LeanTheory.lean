@@ -152,6 +152,9 @@ public import LeanTheory.Design.EnvZCycleFamily
 public import LeanTheory.Design.EnvZStockCycle
 public import LeanTheory.Design.EnvZFluxBudget
 public import LeanTheory.Design.EnvZFluxSample
+public import LeanTheory.Design.EnvZComplexPeak
+public import LeanTheory.Design.EnvZComplexGlobal
+public import LeanTheory.Design.EnvZComplexFamily
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay

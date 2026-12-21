@@ -743,3 +743,5 @@ without certified integration error bounds.
 [207](207_peak.md) controls the free output peak and gives a stability test from two rate orderings and two sensor comparisons.
 
 [208](208_flux.md) compares steady fluxes using the full phosphorylation and transfer time.
+
+[209](209_complex.md) separates removal occupancy and ADP stock, allowing two independently slow reaction speeds.

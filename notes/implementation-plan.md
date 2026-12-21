@@ -29,6 +29,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [ADP stock and turnover](reasoning/2026-12-19-global-convergence/206_stock_cycle.md) remove transfer and ADP capture measurements from a growth-independent comparison.
 [Equilibrium substrate](reasoning/2026-12-19-global-convergence/207_peak.md) replaces the whole regulator pool in the binding comparison and yields an ordering test.
 [Steady fluxes](reasoning/2026-12-19-global-convergence/208_flux.md) give a stability test covering a dilution-dominated example.
+[Removal occupancy](reasoning/2026-12-19-global-convergence/209_complex.md) gives separate weights and an independent two-parameter limit.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

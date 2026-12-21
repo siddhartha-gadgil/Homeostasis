@@ -51,7 +51,10 @@ theorem weighted_center (d : Fin 6 → C(Y, ℝ)) (f : C(Y, ℝ)) (w c : Fin 6 �
       ring
 
 def Width {q : Chain} {O : ℝ} (l : Potential q O) (x : Fin 8 → ℝ) (E B : ℝ) :=
-  (1 + l.a + l.extra) * E ≤ B ∨ E + 2 * (l.a + l.extra) * (x 0 + x 7) ≤ B ∨
+  (1 + l.a + l.extra) * E ≤ B ∨
+    (E + 2 * (l.a + l.extra) * (x 0 + x 7) ≤ B ∨
+      E + 2 * l.a * (x 0 + x 7) + 2 * l.extra * x 7 ≤ B ∨
+      E + l.a * E + 2 * l.extra * x 7 ≤ B) ∨
     (E + 2 * (l.a + l.extra) * (E - (x 0 + x 7)) + 2 * l.extra * x 0 ≤ B)
 
 theorem width_norms {q : Chain} {O : ℝ} (l : Potential q O) (ho : 0 ≤ O)
@@ -83,57 +86,50 @@ theorem width_norms {q : Chain} {O : ℝ} (l : Potential q O) (ho : 0 ≤ O)
       by unfold H U; linarith only [h]⟩
   have hu : 0 ≤ U := add_nonneg ha h₃
   have hu' : l.a ≤ U := le_add_of_nonneg_right h₃
-  let r : Fin 6 → ℝ := if (E + 2 * U * (x 0 + x 7) ≤ B)
-    then ![0, U, U, 0, 0, 0] else ![U, l.extra, 0, U, U, U]
-  let m := if (E + 2 * U * (x 0 + x 7) ≤ B) then (0 : ℝ) else U
-  have hr (i) : 0 ≤ r i := by
-    unfold r
-    split <;> fin_cases i <;> norm_num <;> assumption
-  have hwidth : E + 2 * (∑ i, r i * x (index i)) ≤ B := by
-    unfold r
-    split
-    · rename_i h
-      simp [Fin.sum_univ_succ,index]
-      linarith only [h]
-    rename_i h
-    have hb := hB.resolve_left h
-    simp [Fin.sum_univ_succ,index,U]
-    linarith only [hb,congrArg (fun z => (l.a+l.extra) * z) he]
   have hh₀ : l.a ≤ H := le_add_of_nonneg_right (div_nonneg (add_nonneg ho l.nonneg) q.hK.le)
   have hU : U ≤ H := by
     unfold U H
     exact add_le_add le_rfl (max_le (div_nonneg (add_nonneg ho l.nonneg) q.hK.le)
       (sub_le_self _ zero_le_one))
   have hUa : U = l.a + l.extra := rfl
-  have hh : H ≤ 1 + m + r 2 := by
-    unfold r m
-    split
-    · norm_num
-      linarith only [hH.2]
-    rename_i h
-    norm_num
-    linarith only [hH.2]
+  have choose : ∃ (m b : ℝ) (r : Fin 6 → ℝ), (∀ i, 0 ≤ r i) ∧
+      (b - (m - 1)) * E + 2 * (∑ i, r i * x (index i)) ≤ B ∧
+      (∀ i, m-1-r i ≤ (![0,l.a,H-1,l.t,l.p,l.c] : Fin 6 → ℝ) i ∧
+        (![0,l.a,H-1,l.t,l.p,l.c] : Fin 6 → ℝ) i ≤ b+r i) ∧
+      (∀ i, m-1-r i ≤ (![0,l.a,H,l.t,l.p,l.c+1] : Fin 6 → ℝ) i ∧
+        (![0,l.a,H,l.t,l.p,l.c+1] : Fin 6 → ℝ) i ≤ b+1+r i) := by
+    rcases hB with (h|h|h)|h
+    · refine ⟨0,0,![0,U,U,0,0,0],?_,?_,?_,?_⟩
+      · intro i; fin_cases i <;> norm_num <;> assumption
+      · simp [Fin.sum_univ_succ,index,U]; linarith only [h]
+      all_goals intro i; fin_cases i <;> constructor <;> norm_num <;> linarith
+    · refine ⟨0,0,![0,l.a,U,0,0,0],?_,?_,?_,?_⟩
+      · intro i; fin_cases i <;> norm_num <;> assumption
+      · simp [Fin.sum_univ_succ,index,U]; linarith only [h]
+      all_goals intro i; fin_cases i <;> constructor <;> norm_num <;> linarith
+    · refine ⟨0,l.a,![0,0,l.extra,0,0,0],?_,?_,?_,?_⟩
+      · intro i; fin_cases i <;> norm_num; assumption
+      · simp [Fin.sum_univ_succ,index]; linarith only [h]
+      all_goals intro i; fin_cases i <;> constructor <;> norm_num <;> linarith
+    · refine ⟨U,U,![U,l.extra,0,U,U,U],?_,?_,?_,?_⟩
+      · intro i; fin_cases i <;> norm_num <;> assumption
+      · simp [Fin.sum_univ_succ,index,U]
+        linarith only [h,congrArg (fun z => (l.a+l.extra) * z) he]
+      all_goals intro i; fin_cases i <;> constructor <;> norm_num <;> linarith
+  obtain ⟨m,b,r,hr,hwidth,h₁,h₂⟩ := choose
   have bound := fun f c b h j => weighted_center ν (deviations x y) f (x ∘ index) c
     (m-1) b E T hw r h hr hs j hd
   refine ⟨?_,?_,hg⟩
-  · apply (bound L ![0,l.a,H-1,l.t,l.p,l.c] m ?_ ?_).trans
+  · apply (bound L _ b h₁ ?_).trans
     · simp only [Function.comp_apply]
       linarith only [mul_le_mul_of_nonneg_right hwidth ht]
-    · intro i
-      unfold r m at hh ⊢
-      split at hh <;> simp_all only [ite_eq_left] <;>
-        fin_cases i <;> constructor <;> norm_num at hh ⊢ <;> linarith
     · intro z
       rw [hL]
       simp [deviations,index,Fin.sum_univ_succ,Potential.L,H]
       ring
-  · apply (bound M ![0,l.a,H,l.t,l.p,l.c+1] (m+1) ?_ ?_).trans
+  · apply (bound M _ (b+1) h₂ ?_).trans
     · simp only [Function.comp_apply]
       linarith only [mul_le_mul_of_nonneg_right hwidth ht]
-    · intro i
-      unfold r m at hh ⊢
-      split at hh <;> simp_all only [ite_eq_left] <;>
-        fin_cases i <;> constructor <;> norm_num at hh ⊢ <;> linarith
     · intro z
       rw [hM]
       simp [deviations,index,Fin.sum_univ_succ,Potential.M,Potential.L,H]

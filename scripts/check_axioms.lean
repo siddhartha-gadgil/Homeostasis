@@ -626,3 +626,12 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Damping.minority
 #print axioms LeanTheory.CRN.Design.Critical.Damping.flux_balances
 #print axioms LeanTheory.CRN.Design.Critical.Damping.flux_separation
+#print axioms LeanTheory.CRN.Design.Critical.Damping.removal_peak
+#print axioms LeanTheory.CRN.Design.Critical.Damping.split_upper
+#print axioms LeanTheory.CRN.Design.Critical.Damping.split_peak
+#print axioms LeanTheory.CRN.Design.Critical.Damping.split_time
+#print axioms LeanTheory.CRN.Design.Critical.Damping.split_global
+#print axioms LeanTheory.CRN.Design.Critical.Damping.weak_capture
+#print axioms LeanTheory.CRN.Design.Critical.Damping.slow_range
+#print axioms LeanTheory.CRN.Design.Critical.Damping.slow_family
+#print axioms LeanTheory.CRN.Design.Critical.Damping.slow_separate

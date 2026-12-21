@@ -51,7 +51,7 @@ theorem stock_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     · rw [min_eq_left h] at hw
       exact Or.inl (by linarith only [hw,hbound])
     rw [min_eq_right h] at hw
-    right; left
+    right; left; left
     linarith only [hw,hbound,mul_le_mul_of_nonneg_left
       (adp_stock hk hm.le hr hX (show x ∈ ({x} : Set State) from rfl)) hu]
   have upper {S : Set State} (hS : Core k m E R S) (u : State) (hu' : u ∈ S) :

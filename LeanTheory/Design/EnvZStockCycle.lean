@@ -110,7 +110,7 @@ theorem stock_time (k : Fin 11 → ℝ) (m E R f Y σ : ℝ) (x : State)
     have hcost' : σ * (l.a + l.extra) ≤ 1 := by unfold z at hgap; linarith only [hgap,hw']
     exact (stock_peak k m E R Y σ x hk hm hE hx tx l hy (by linarith)
       (by linarith [hx.1 7]) hσ hcost' S hS hb y hy').2
-  · right; left
+  · right; left; left
     have h₇ : x 7 - E/2 ≤ 0 := by
       linarith only [stock,mul_le_mul_of_nonneg_right hs hE.le,hx.1 0]
     rw [max_eq_left h₇,zero_div,mul_zero,sub_zero]
