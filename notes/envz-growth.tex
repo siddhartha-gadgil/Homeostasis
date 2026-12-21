@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 5eab1d2040f9f663b1f3c3aaa34fd442015edd65/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 735e04a14fa319c424424653d5ec7b6575426db4/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 5eab1d2040f9f663b1f3c3aaa34fd442015edd65/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 735e04a14fa319c424424653d5ec7b6575426db4/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -135,10 +135,9 @@ growth rates and totals remains open.
 \textbf{Combining abundance and phosphorylation.}
 Theorem~\ref{thm:measured} combines $I/E\ge30$ and $20$--$30\%$
 equilibrium phosphorylation with one of four kinetic tests.
-At $I/E\ge35$ and $24$--$30\%$, occupancy up to one in $17$
-ADP-loaded sensors can suffice without exit rate data
-(Theorem~\ref{thm:energyoccupancy}). Counts \cite{CI} and
-fractions \cite{BWS} come from different strains.
+At low occupancy, slow chemical exit can remove the need for
+nucleotide competition data (Theorem~\ref{thm:energybranch}).
+Counts \cite{CI} and fractions \cite{BWS} come from different strains.
 
 \textbf{What equilibria reveal.} With shared kinetics, full closed
 and growing equilibria identify all rates relative to dilution
@@ -370,9 +369,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 5eab1d2040f9f663b1f3c3aaa34fd442015edd65/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 735e04a14fa319c424424653d5ec7b6575426db4/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 5eab1d2040f9f663b1f3c3aaa34fd442015edd65/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 735e04a14fa319c424424653d5ec7b6575426db4/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9991,7 +9990,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 5eab1d2040f9f663b1f3c3aaa34fd442015edd65/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 735e04a14fa319c424424653d5ec7b6575426db4/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10538,7 +10537,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 5eab1d2040f9f663b1f3c3aaa34fd442015edd65/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 735e04a14fa319c424424653d5ec7b6575426db4/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -14139,8 +14138,8 @@ where the last inequality uses $17h_*\le E$ and $P\ge8.4E$.
 Thus $2.7kA\alpha X\le2.7\cdot0.275\cdot1.2\cdot(17/16)m^2<m^2$.
 Apply Theorem~\ref{thm:energyaveraged}.
 \end{proof}
-\proofs{\lean{EnvZEnergyGlobal}{75}{flux},
-\lean{EnvZEnergyGlobal}{111}{occupancy_global},
+\proofs{\lean{EnvZEnergyGlobal}{110}{flux},
+\lean{EnvZEnergyGlobal}{118}{occupancy_global},
 \gc{228_energy.md}{quadratic estimate}.}
 
 \begin{proposition}[A larger admissible removal complex]
@@ -14172,6 +14171,101 @@ and $0.58\%$ among all sensors. The theorem requires no separate
 comparison of chemical exit times with growth. Its occupancy
 and competition hypotheses still require independent evidence
 alongside the abundance and phosphorylation measurements.
+
+\subsection*{Slow removal without a nucleotide competition test}
+If the removal complex persists on the growth timescale but
+few ADP-loaded sensors hold OmpR-P, the complex balance limits
+its rate of formation. A sufficiently large absolute pool of
+OmpR-P then allows us to dispense with a separate comparison
+of ATP and ADP capture.
+
+\begin{theorem}[All competition ratios at slow chemical exit]
+\label{thm:energybranch}
+Let reaction rates, target totals and $m$ be positive.
+Write $P=y_*+h_*$ and $K=N+O$. If
+\[
+ P\ge7E,\qquad r_*\ge2I/3,\qquad 16h_*\le a_*,\qquad K\le3.4m,
+\]
+the positive equilibrium is globally asymptotically stable from
+every nonnegative start. Attraction is uniform on compact sets
+of starts at fixed parameters and targets.
+The free regulator comparison follows in particular from
+$I\ge30E$ and $P\le0.30I$.
+\end{theorem}
+\begin{proof}
+Indeed $r_*=I-P-c_*\ge I-P-E$.
+First suppose $A\alpha\ge5m$. We need only $P\ge7E$ for
+the flux bound of Theorem~\ref{thm:energyoccupancy}, since
+$17h_*\le E$ gives $P+E+4.4h_*\le1.2y_*$.
+Thus $ky_*\le0.275m$ and $2.7kA\alpha(a_*+h_*)<m^2$ as
+before. Theorem~\ref{thm:energyaveraged} applies.
+\proofs{\lean{EnvZEnergyGlobal}{75}{pool_flux}.}
+
+Otherwise the phosphate balance gives
+$m\mathcal D_*\le A\alpha a_*\le5mE$, whereas
+$\mathcal D_*\ge P-\alpha E-h_*$. Thus
+$\alpha\ge2-1/17>1.8$.
+On a compact set of complete trajectories with the target
+totals put $H_0=\max|\Delta h|$. Whenever $O+A\alpha\le mC_0$,
+take all five comparison constants in Proposition~\ref{prop:driven}
+equal to $C_0$. Each peak is at most $C_0H_0$, giving
+\[
+ |\Delta(a+h)|\le 2C_0H_0/\alpha,\qquad
+ |\Delta(y+h)|\le C_0H_0 .
+\]
+At a peak of $|\Delta h|$ expand the association law as
+$\Delta(ay)=y_*\Delta a+a\Delta y$. The exact balance there is
+\[
+ [K+m+k(y_*+a)]\Delta h
+ =k[y_*\Delta(a+h)+a\Delta(y+h)].
+\]
+Take $C_0=8.4$, since $O\le3.4m$. Now
+$2C_0/\alpha\le10$, $6E\le y_*$ and
+$16ky_*\le K+m$ by the equilibrium complex balance. Hence
+\[
+ k(2C_0y_*/\alpha+C_0E)\le11.4ky_*<K+m .
+\]
+As $a\le E$, this forces $H_0=0$. The five bounds give
+vanishing of all the remaining coordinates. Reconstruction
+and the compact limit argument finish the proof.
+\end{proof}
+\proofs{\lean{EnvZEnergyBranch}{80}{competition_floor},
+\lean{EnvZEnergyBranch}{23}{return_bound},
+\lean{EnvZEnergyBranch}{105}{slow_exit},
+\lean{EnvZEnergyBranch}{130}{thirty},
+\gc{229_branch.md}{two supply regimes}.}
+
+\begin{proposition}[High competition with a fixed phosphorylated pool]
+For $E=m=1$ and every $I\ge35$ take
+\[
+ \begin{gathered}
+ (A,B,C,D,F)=(1/82,88,963,1,961),\\
+ (b,U,J,k,N,O)=(95.2/(I-9.46),1,950,0.15/(0.82\cdot9.4),1,1).
+ \end{gathered}
+\]
+The equilibrium is globally asymptotically stable throughout
+this family. At $I=35$ the competition test of
+Theorem~\ref{thm:energyoccupancy} fails.
+\end{proposition}
+\begin{proof}
+Substitution gives
+\[
+ (a,z,t,p,r,c,y,h)_*=(0.82,0.01,0.01,0.1,I-9.46,0.01,9.4,0.05).
+\]
+Thus $P=9.45\le0.30I$, $16h_*=0.8\le a_*$ and $K=2$.
+Theorem~\ref{thm:energybranch} applies. Yet $\alpha>10$,
+$A\alpha<1$, $kI>0.6$ and $\gamma=1/2$, so at $I=35$
+the condition $\gamma\alpha E\le I/35$ fails.
+\end{proof}
+\proofs{\lean{EnvZEnergyFamily}{27}{loaded_global}.}
+
+The fraction is $27\%$ at $I=35$ and tends to zero as $I$
+increases. The association rate $b$ varies to keep $br_*$ fixed.
+The test imposes no separate bound on phosphorylation, transfer
+or ADP release. Rapid chemical exit lies outside its scope, where
+Theorem~\ref{thm:energyoccupancy} provides an alternative with a
+competition hypothesis. The observed totals and fractions alone
+cannot establish the required occupancy or exit timescale.
 
 \subsection*{A relaxation time when both free regulator pools are abundant}
 When both free OmpR and free OmpR-P greatly outnumber EnvZ,
@@ -15362,7 +15456,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 5eab1d2040f9f663b1f3c3aaa34fd442015edd65/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 735e04a14fa319c424424653d5ec7b6575426db4/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -15736,7 +15830,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 5eab1d2040f9f663b1f3c3aaa34fd442015edd65/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 735e04a14fa319c424424653d5ec7b6575426db4/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -15778,8 +15872,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 5eab1d2040f9f663b1f3c3aaa34fd442015edd65/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 5eab1d2040f9f663b1f3c3aaa34fd442015edd65/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 735e04a14fa319c424424653d5ec7b6575426db4/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 735e04a14fa319c424424653d5ec7b6575426db4/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -16006,7 +16100,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 5eab1d2040f9f663b1f3c3aaa34fd442015edd65/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 735e04a14fa319c424424653d5ec7b6575426db4/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
