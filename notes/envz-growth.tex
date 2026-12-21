@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo d1bca8cae423008694f48d0a6feb9cacace71365/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo e8ca2fabaf8703c375f1bc8f55dc26388be6586c/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo d1bca8cae423008694f48d0a6feb9cacace71365/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo e8ca2fabaf8703c375f1bc8f55dc26388be6586c/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -131,17 +131,16 @@ growth rates and totals remains open.
 
 \subsection*{Which convergence results matter for biology?}
 \textbf{Combining abundance and phosphorylation.}
-The Lean stability proof of Theorem~\ref{thm:measured} combines
-$I/E\ge30$ and $20$--$30\%$ equilibrium phosphorylation with
-one of four tests, including one using only growth, ADP
-release and OmpR-P removal kinetics. Theorem~\ref{thm:stock} treats low
-ADP occupancy at positive growth. Rapid return to ADP-bound
-states can give stability even at zero growth and $99\%$
-occupancy in a model example (Theorem~\ref{thm:cycle}). All require
-the fraction at the growth rate tested. Counts \cite{CI}
-and fractions \cite{BWS} come from different strains. For rare ADP binding, Theorem~\ref{thm:rarecomplete}
-requires no phosphorylation measurement and allows arbitrary
-ADP release, OmpR-P capture and growth rates.
+Theorem~\ref{thm:measured} combines $I/E\ge30$ and $20$--$30\%$
+equilibrium phosphorylation with one of four kinetic tests.
+Other tests use low ADP occupancy or rapid return to ADP-bound
+states (Theorems~\ref{thm:stock} and~\ref{thm:cycle}).
+At $I/E\ge35$, free ADP-bound sensor and catalytic removal
+can certify stability without a return time bound
+(Theorem~\ref{thm:damping}). All require the fraction at the
+growth rate tested. Counts \cite{CI} and fractions \cite{BWS}
+come from different strains. For rare ADP binding,
+Theorem~\ref{thm:rarecomplete} needs no output measurement.
 
 \textbf{How long can recovery take?} With both free regulator pools
 very large, Theorem~\ref{thm:tentdecay} bounds the time to a
@@ -361,9 +360,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo d1bca8cae423008694f48d0a6feb9cacace71365/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo e8ca2fabaf8703c375f1bc8f55dc26388be6586c/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo d1bca8cae423008694f48d0a6feb9cacace71365/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo e8ca2fabaf8703c375f1bc8f55dc26388be6586c/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9876,7 +9875,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo d1bca8cae423008694f48d0a6feb9cacace71365/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo e8ca2fabaf8703c375f1bc8f55dc26388be6586c/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{124}{physical_feedback}.}
@@ -10423,7 +10422,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo d1bca8cae423008694f48d0a6feb9cacace71365/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo e8ca2fabaf8703c375f1bc8f55dc26388be6586c/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -10777,6 +10776,172 @@ $kxI\,O/(KA)=10000/5251>6/5$.
 The two examples use different kinetics. Their common equilibrium
 does not demonstrate preservation of the output as the growth
 rate changes in a single system.
+
+\subsection*{Catalytic removal as damping}
+Increasing free OmpR-P increases its rate of capture by a given
+pool of free ADP-bound EnvZ. The resulting loss opposes a rise
+in the output. In the compensated balance this effect has a
+definite sign even as sensor availability changes. Keeping the
+sign gives a stability test that needs no bound on the time
+for EnvZ to return to the ADP-bound states.
+
+\begin{theorem}[Damping criterion]\label{thm:sector}
+Take positive rates and totals, $m\ge0$ and a positive equilibrium
+on the prescribed totals. Suppose the potential $\ell,\lambda$
+of Theorem~\ref{thm:measuredpools} exists, with $\lambda\ge0$.
+Write
+\[
+ u=\frac{k(O+\lambda)a_*}{N+O},\qquad v=\frac{\lambda p_*}{r_*},
+ \qquad \chi=\max\{0,(O+\lambda)/(N+O)-1\}.
+\]
+Choose $0\le\rho\le1$ with $y_*+E\le\rho I$, and set
+$U_b=B_1+\rho E$ for $B_1\ge(1+\ell_a+\chi)E$.
+Suppose $D_1\ge E/a_*$, $j\in\mathbb R$, $q_1\ge0$ and
+$\kappa>1.011$ satisfy
+\[
+\begin{gathered}
+ D_1v^2\le2(m+v)u j^2,\qquad
+ q_1^2\ge(D_1B_1/2)^2+(3j(B_1+E)/2)^2,\\
+ \kappa G_d<1,\qquad
+ G_d=\frac{q_1}{y_*}+\frac{q_1+E/2+U_b+B_1+E}{r_*}.
+\end{gathered}
+\]
+Then the equilibrium is globally asymptotically stable with
+uniform attraction on compact sets of admissible starts.
+As in Theorem~\ref{thm:cycle}, these are all nonnegative states
+at positive growth and the prescribed class except $P_0$ at
+zero growth.
+\end{theorem}
+\begin{proof}
+On a compact set of complete admissible trajectories let
+$X=\Delta W$, $Z=\Delta M+\eta_p$, $\sigma=a/a_*$, using
+$\eta_a=(\sigma-1)\Delta y$ and $\eta_p=-\Delta p\,\Delta r/p_*$.
+The binding inputs in concentration units satisfy
+\[
+ R_y=\sigma(X+\Delta L),\qquad
+ R_r=X+Z=R_y+\Delta M-\Delta L-\eta_a+\eta_p .
+\]
+Indeed $W=y-L=I-r-M$, so $R_r=-(p/p_*)\Delta r$.
+The compensated balance is
+$X'=-(m+v)X-uR_y-vZ$. We claim
+\[
+ uR_y^2\le uD_1^2(\Delta L)^2+u j^2 Z^2-D_1(X^2)' .
+\]
+Subtracting the left side from the right gives
+\[
+\begin{aligned}
+ &u\{\sigma(D_1-\sigma)(X+\Delta L)^2
+       +D_1(D_1-\sigma)(\Delta L)^2+D_1\sigma X^2\}\\
+ &\qquad +2D_1(m+v)X^2+2D_1vXZ+uj^2 Z^2 .
+\end{aligned}
+\]
+The braces are nonnegative since $0\le\sigma\le D_1$.
+The last quadratic form is nonnegative by the condition on
+$j$, including when $m=v=0$.
+
+The pool comparison gives $|\Delta y|\le U_b$ and
+$|\Delta r|\le B_1+E$. On a finite interval starting at $s$,
+let $T$ bound all relative sensor deviations in $L^2$.
+Centering gives bounds $B_1T/2,(B_1+E)T/2,ET/2$ for
+$\Delta L,\Delta M,\Delta M-\Delta L$, respectively.
+The errors $\eta_a,\eta_p$ have norms at most $U_bT,(B_1+E)T$.
+Thus $\|Z\|\le3(B_1+E)T/2$. Integration gives
+\[
+ \|R_y\|\le q_1T+\sqrt{D_1/u}\,|X(s)|.
+\]
+The two normalized inputs therefore have sum of norms at most
+$G_dT+(1/y_*+1/r_*)\sqrt{D_1/u}\,|X(s)|$.
+Take $T$ to be the largest relative norm. The sensor estimate
+of Theorem~\ref{thm:sensorwindow} bounds $T$ by $\kappa$ times
+this expression plus continuous endpoint charges that vanish
+at the equilibrium pair. Since $\kappa G_d<1$, this gives the
+endpoint bound of Theorem~\ref{thm:sensorendpoint}.
+
+Compactness now bounds the integrated squared deviations on
+the entire forward half-line. Every forward limiting path has
+zero sensor deviations, so reconstruction gives convergence.
+The backward limit set of a complete path contains the
+equilibrium by applying forward convergence within that set.
+The endpoint bound excludes a nonconstant excursion with the
+equilibrium in both limit sets. The compact-family argument
+and closed barrier of Theorem~\ref{thm:measuredstable} finish
+the proof.
+\end{proof}
+\proofs{\lean{EnvZSectorEnergy}{20}{dissipate},
+\lean{EnvZSectorEnergy}{42}{window},
+\lean{EnvZSectorEnergy}{80}{root},
+\lean{EnvZSectorEnergy}{95}{triangle},
+\lean{EnvZSectorLoop}{23}{endpoint},
+\lean{EnvZSectorGlobal}{21}{sector_global}.}
+
+\begin{theorem}[Free ADP-bound EnvZ and catalytic flux]\label{thm:damping}
+For positive rates and totals and $m\ge0$, suppose a positive
+equilibrium on the prescribed totals satisfies
+\[
+ I\ge35E,\quad x=(y_*+h_*)/I\in[1/5,3/10],\quad
+ \alpha\le2,\quad d_m\le N,\quad a_*\ge E/2,\quad Oh_*\ge my_* .
+\]
+Then the conclusions of Theorem~\ref{thm:sector} hold.
+\end{theorem}
+\begin{proof}
+Since $a_*\ge E/2$, each of $p_*,h_*,c_*$ is at most $E/2$.
+Hence $y_*\ge6.5E$, $r_*\ge24E$, $r_*\ge2I/3$ and
+$y_*+E\le I/3$. The potential exists since $\alpha E\le y_*$.
+Now $\lambda\le d_m\le N$ gives $\chi=0$, and
+$\lambda E\le m(y_*+E)\le mI/3$ gives $v\le m/4$.
+By $ka_*y_*=(N+O+m)h_*$ we have $uy_*\ge Oh_*\ge my_*$.
+Take
+\[
+ B_1=3E,\quad \rho=1/3,\quad D_1=2,\quad j=1/4,\quad
+ q_1=3.36E,\quad \kappa=1.012 .
+\]
+Then $D_1v^2\le m^2/8\le2(m+v)uj^2$,
+$q_1^2\ge(9+2.25)E^2$ and
+$\kappa G_d\le1.012(0.517+0.467)<1$.
+\end{proof}
+\proofs{\lean{EnvZSectorMeasured}{20}{measured},
+\gc{201_damping.md}{damping argument}.}
+
+Here $a_*$ counts ADP-bound sensor available to bind OmpR-P,
+excluding the removal complex $h_*$. The flux comparison asks
+that catalytic removal at least match dilution of \emph{free}
+OmpR-P. It does not compare removal with dilution of the whole
+phosphorylated pool. At zero growth both inequalities involving
+$m$ are automatic. The separate measurements of abundance
+and phosphorylation \cite{CI,BWS} establish neither free
+sensor occupancy nor catalytic flux.
+
+\begin{corollary}[Separation from the occupancy and return tests]
+Take $m=E=1$, $I=35$ and
+\[
+ (A,B,C,D,F,b,U,J,k,N,O)=
+ (14,76,144,1,142,1420/279,1,140,54/23,10,70).
+\]
+Theorem~\ref{thm:damping} applies. The tests of
+Theorems~\ref{thm:measured}, \ref{thm:stock},
+\ref{thm:residence} and~\ref{thm:cycle} all fail.
+\end{corollary}
+\begin{proof}
+Substitution gives the equilibrium
+\[
+ (a,z,t,p,r,c,y,h)=(5,1,1,1,279,1,69,1)/10 .
+\]
+Thus $x=1/5$, $d_m=8$,
+$Oh_*=7>6.9=my_*$ and $1.88<\alpha<1.89$.
+The last inequality excludes (i) and (ii). Since $\nu>40$,
+(iii) fails. In (iv) the first term is
+$(8+7k\cdot78/80)/14>1.7$. In the occupancy test
+$\sigma>1/2$ and $d=8$, so $E+V_0 Z>2.7>11I/150$.
+For either return test let $v$ now denote the proposed return
+speed. The required width implies $v\ge35$. The first two
+return inequalities give $144(T-1)\le76-v\le41$ and
+$35T\le(T-1)+142(T-P)\le143(T-1)$. Thus
+$35/108\le T-1\le41/144$, impossible for any substrate floor.
+\end{proof}
+\proofs{\lean{EnvZSectorMeasured}{91}{balances},
+\lean{EnvZSectorMeasured}{107}{separation}.}
+This example establishes additional mathematical coverage.
+Its rate vector is not calibrated to a cell.
 
 \subsection*{A relaxation time when both free regulator pools are abundant}
 When both free OmpR and free OmpR-P greatly outnumber EnvZ,
@@ -11967,7 +12132,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo d1bca8cae423008694f48d0a6feb9cacace71365/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo e8ca2fabaf8703c375f1bc8f55dc26388be6586c/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -12341,7 +12506,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo d1bca8cae423008694f48d0a6feb9cacace71365/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo e8ca2fabaf8703c375f1bc8f55dc26388be6586c/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -12383,8 +12548,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo d1bca8cae423008694f48d0a6feb9cacace71365/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo d1bca8cae423008694f48d0a6feb9cacace71365/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo e8ca2fabaf8703c375f1bc8f55dc26388be6586c/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo e8ca2fabaf8703c375f1bc8f55dc26388be6586c/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -12611,7 +12776,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo d1bca8cae423008694f48d0a6feb9cacace71365/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo e8ca2fabaf8703c375f1bc8f55dc26388be6586c/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
