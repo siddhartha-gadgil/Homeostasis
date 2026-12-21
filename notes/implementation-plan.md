@@ -844,3 +844,8 @@ input. EnvZTurnover and the sharper range of L give two additional
 criteria in 181, one independent of the ADP capture rate. The entire
 global asymptotic stability theorem accepts these. Build and axiom
 audit passed for 10,738 declarations.
+
+EnvZTurnoverExample proves unbounded_competition at fixed growth, totals
+and equilibrium phosphorylation. The full build and audit passed for
+10,769 declarations. The additional tests still use an upper bound
+on transfer turnover relative to removal, or the older growth test.

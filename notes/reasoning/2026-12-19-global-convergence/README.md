@@ -687,3 +687,5 @@ without certified integration error bounds.
 [179](179_unbounded_capture.md) handles slow ADP exchange at every removal association speed and rare binding with a single lower bound on free output.
 
 [180](180_rare_phase.md) proves global convergence for sufficiently rare ADP binding with no further tests on release, removal association, growth or equilibrium.
+
+[181](181_turnover.md) gives two Lean-verified global asymptotic stability tests under the abundance and phosphorylation hypotheses, with no explicit dilution comparison. One is independent of the ADP binding rate. A checked family has unbounded competition at fixed growth and totals.
