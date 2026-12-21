@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 735e04a14fa319c424424653d5ec7b6575426db4/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 8870df9ece001b24be98ce73df95c5832b13c02c/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 735e04a14fa319c424424653d5ec7b6575426db4/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 8870df9ece001b24be98ce73df95c5832b13c02c/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -135,8 +135,8 @@ growth rates and totals remains open.
 \textbf{Combining abundance and phosphorylation.}
 Theorem~\ref{thm:measured} combines $I/E\ge30$ and $20$--$30\%$
 equilibrium phosphorylation with one of four kinetic tests.
-At low occupancy, slow chemical exit can remove the need for
-nucleotide competition data (Theorem~\ref{thm:energybranch}).
+At low occupancy a bound on catalytic removal can suffice even
+with rapid dissociation (Theorem~\ref{thm:catalyticexit}).
 Counts \cite{CI} and fractions \cite{BWS} come from different strains.
 
 \textbf{What equilibria reveal.} With shared kinetics, full closed
@@ -369,9 +369,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 735e04a14fa319c424424653d5ec7b6575426db4/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 8870df9ece001b24be98ce73df95c5832b13c02c/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 735e04a14fa319c424424653d5ec7b6575426db4/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 8870df9ece001b24be98ce73df95c5832b13c02c/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9990,7 +9990,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 735e04a14fa319c424424653d5ec7b6575426db4/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 8870df9ece001b24be98ce73df95c5832b13c02c/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10537,7 +10537,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 735e04a14fa319c424424653d5ec7b6575426db4/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 8870df9ece001b24be98ce73df95c5832b13c02c/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -12557,7 +12557,7 @@ Theorem~\ref{thm:absolutepool} with $S=E$.
 \end{proof}
 \proofs{\lean{EnvZSparseRemoval}{64}{sparse_peak},
 \lean{EnvZSparseRemoval}{78}{sparse_budget},
-\lean{EnvZSparseRemoval}{227}{sparse_global},
+\lean{EnvZSparseRemoval}{249}{sparse_global},
 \gc{225_sparse.md}{conditional occupancy argument}.}
 
 \begin{proposition}[Chemical exit slower than growth]
@@ -13946,7 +13946,7 @@ The centered width is at most $E+z_s S\le(1+z_s)S$.
 Now $h_*\le S/2$ and $P/(35S)\in[0.24,0.30]$, so the same
 gain estimates apply.
 \proofs{\lean{EnvZSparseRemoval}{20}{scaled_peak},
-\lean{EnvZSparseRemoval}{119}{scaled_sparse}.}
+\lean{EnvZSparseRemoval}{233}{scaled_sparse}.}
 
 \textbf{If $K\le0.9m$.}
 The balance $ka_*y_*=(K+m)h_*$ gives $64ky_*\le1.9m$.
@@ -14266,6 +14266,160 @@ or ADP release. Rapid chemical exit lies outside its scope, where
 Theorem~\ref{thm:energyoccupancy} provides an alternative with a
 competition hypothesis. The observed totals and fractions alone
 cannot establish the required occupancy or exit timescale.
+
+\subsection*{Distinguishing catalysis from reversible dissociation}
+Both chemical exits release the sensor, but only catalysis
+removes phosphate from OmpR-P. A short complex lifetime can
+therefore coexist with slow catalytic removal. We first give
+a comparison that keeps the two effects separate in the proof.
+
+\begin{theorem}[A weighted comparison for catalytic removal]
+\label{thm:facetaverage}
+For positive rates, targets and dilution, write $K=N+O$,
+$\beta=O/K$, $\alpha=CF/[B(D+F)]$, $Y=A\alpha/(k\beta)$,
+$\xi=y_*/Y$ and $X=a_*+h_*$. Suppose
+\[
+ \begin{gathered}
+ \xi\le0.2,\qquad 12ky_*\le K,\qquad 8E\le y_*,\qquad
+ \alpha\ge2,\qquad 2I\le3r_*,\\
+                  3k(O+A\alpha)X<mK .
+ \end{gathered}
+\]
+Then the positive equilibrium is globally asymptotically stable
+from every nonnegative start with uniform attraction on compact
+sets of starts at fixed parameters and targets.
+\end{theorem}
+\begin{proof}
+Take the centered rows $R_i$ of Theorem~\ref{thm:centeredsupply}.
+Write $\rho=kY/K$, $W=\max_i|R_i|$ and define on differences
+from equilibrium
+\[
+ \mathcal B=\max\{2|\Delta h|,\ W+\rho\max(\xi W,|H_c|)\}.
+\]
+This is a norm since the rows are injective on class differences.
+The identities
+\[
+ (1-\xi)(\Delta y+(1-\beta)\Delta h)=Q-\xi A_c,\qquad
+ (1-\xi)\alpha\Delta(a+h)=Z_c-A_c
+\]
+give $|\Delta y|\le2\mathcal B$ and
+$|\Delta(a+h)|\le1.25\mathcal B$ without dividing by $\beta$.
+If $2|\Delta h|$ attains the maximum, use
+\[
+ (\Delta h)'=ky_*\Delta(a+h)+ka\Delta y-(K+m+ky_*)\Delta h .
+\]
+As $a\le E\le y_*/8$, the two inputs together are bounded by
+$1.5ky_*\mathcal B$. Thus the derivative of the active signed
+form $2|\Delta h|$ with sign fixed is at most $-m\mathcal B$.
+\proofs{\lean{EnvZFacetCost}{31}{Regime.below},
+\lean{EnvZFacetCost}{35}{physical},
+\lean{EnvZFacetCost}{106}{complex}.}
+
+Otherwise choose a signed row attaining $W$. Apart from dilution
+and common forcing its derivative is at most
+$kY\max(0,|H_c|-\xi W)$. For $|H_c|\le\xi W$ take this
+row multiplied by $1+\rho\xi$. For $|H_c|>\xi W$ add $\rho$
+times the signed $H_c$ row instead. The latter contributes at
+most $\rho K(\xi W-|H_c|)$ apart from dilution and forcing,
+cancelling the excess since $\rho K=kY$. Thus a supporting
+linear form at each point has derivative at most
+$(C_0a-m)\mathcal B$, where $C_0=2(1+\rho)k\beta$, by the
+bound on $\Delta y$.
+\proofs{\lean{EnvZFacetCost}{65}{field_bound},
+\lean{EnvZFacetCost}{96}{support_sign},
+\lean{EnvZFacetCost}{99}{choose_sign},
+\lean{EnvZFacetSupport}{27}{lower},
+\lean{EnvZFacetSupport}{32}{touch}.}
+
+Take $\Phi,H$ from Theorem~\ref{thm:energyaveraged}.
+We have $E+\Phi'\ge Ha$ and $2E\le3HX$.
+Since $C_0K=2k(O+A\alpha)$, the last hypothesis gives
+$C_0E<mH$. At a positive maximum of
+$\exp(-C_0\Phi/H)\mathcal B$ on a compact set of complete
+trajectories, the weighted supporting form also has a maximum.
+Its derivative is at most $C_0E/H-m$ times that positive value,
+a contradiction. The compact limit argument applies.
+\end{proof}
+\proofs{\lean{EnvZFacetGlobal}{21}{attract},
+\lean{EnvZFacetGlobal}{66}{weighted},
+\lean{EnvZFacetGlobal}{87}{averaged}.}
+
+\begin{theorem}[No bound on reversible dissociation]\label{thm:catalyticexit}
+For positive rates, targets and dilution, suppose
+\[
+ I\ge35E,\qquad 8.4E\le P=y_*+h_*\le0.30I,\qquad
+ 16h_*\le a_*,\qquad
+ \alpha\le2\ \text{or}\ O\le15m .
+\]
+Then the stability conclusion of Theorem~\ref{thm:facetaverage}
+holds. The alternative $\alpha\le2$ can also be replaced by
+$\gamma\alpha E\le S$, with
+$\gamma=\min\{1/2,X/(X+z_*)\}$ and $S=\min\{I/35,P/8.4\}$.
+\end{theorem}
+\begin{proof}
+We have $17h_*\le E$, $y_*\ge8E$ and $2I\le3r_*$.
+For $K\le3.4m$, apply Theorem~\ref{thm:energybranch}.
+Otherwise if $\gamma\alpha E\le S$, use the scaled occupancy
+argument of Theorem~\ref{thm:energyoccupancy} at the comparison
+totals $S,35S$ as in Theorem~\ref{thm:absolutepool}.
+Indeed $8.4S\le P\le10.5S$, $E\le S$, and
+$2m(y_*+E)/17\le23mS/17\le0.4KS$.
+This includes $\alpha\le2$.
+\proofs{\lean{EnvZSparseRemoval}{119}{absolute_sparse},
+\lean{EnvZFacetPools}{25}{scarce}.}
+
+It remains to consider $O\le15m$, $K\ge3.4m$ and $\alpha\ge2$.
+The complex balance gives $16ky_*\le K+m$, hence
+$12ky_*\le K$ and $k\beta y_*\le(O+\beta m)/16\le m$.
+If $A\alpha\le5m$ the phosphate balance yields
+$y_*-\alpha E\le\mathcal D_*\le5E$, so $\alpha\ge3$.
+Use the return comparison of Theorem~\ref{thm:energybranch}
+with $C_0=20$, since $O+A\alpha\le20m$,
+$2C_0/\alpha\le13.4$, $C_0E\le2.5y_*$ and $13.4+2.5<16$.
+
+If $A\alpha\ge5m$, then $\xi=k\beta y_*/(A\alpha)\le0.2$.
+The phosphate balance gives
+$A\alpha a_*\le m(P+E)+k\beta y_*a_*\le1.25my_*$
+since $X\le E$. Therefore
+\[
+ (O+A\alpha)X\le15mE+1.25my_*(17/16)\le3.25my_* .
+\]
+As $3\cdot3.25<12$, Theorem~\ref{thm:facetaverage} applies.
+\end{proof}
+\proofs{\lean{EnvZFacetCatalysis}{23}{occupancy},
+\lean{EnvZFacetCatalysis}{39}{flow_bound},
+\lean{EnvZFacetCatalysis}{89}{limited},
+\lean{EnvZFacetCatalysis}{67}{rapid},
+\lean{EnvZFacetPools}{56}{catalytic},
+\gc{230_catalysis.md}{catalytic comparison}.}
+
+\begin{proposition}[Fixed occupancy with arbitrarily fast dissociation]
+For $E=m=1$, $I=35$ and every $N>0$, take
+\[
+ \begin{gathered}
+ (A,B,C,D,F)=(11.4375,10,41.1,1,100.75),\\
+ (b,U,J,k,O)=(9.8375/(0.3375\cdot25.45),1,96.375,(N+16)/151,15).
+ \end{gathered}
+\]
+The equilibrium is globally asymptotically stable throughout.
+\end{proposition}
+\begin{proof}
+The balances give
+\[
+ (a,z,t,p,r,c,y,h)_*=(0.2,0.25,0.1,0.3375,25.45,0.1,9.4375,0.0125).
+\]
+Thus $P=9.45$, $16h_*=a_*$ and $O=15m$.
+Theorem~\ref{thm:catalyticexit} applies despite $\alpha>4$,
+$\gamma\alpha>1$ and $K>15m$.
+\end{proof}
+\proofs{\lean{EnvZFacetFamily}{26}{family}.}
+
+Here association increases with dissociation, keeping the
+complex occupancy fixed while its residence time tends to zero.
+The catalytic alternative places no independent restriction on
+nucleotide competition. It still requires low occupancy and
+a comparison of catalytic activity with growth. Their joint
+validity in cells remains unestablished.
 
 \subsection*{A relaxation time when both free regulator pools are abundant}
 When both free OmpR and free OmpR-P greatly outnumber EnvZ,
@@ -15456,7 +15610,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 735e04a14fa319c424424653d5ec7b6575426db4/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 8870df9ece001b24be98ce73df95c5832b13c02c/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -15830,7 +15984,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 735e04a14fa319c424424653d5ec7b6575426db4/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 8870df9ece001b24be98ce73df95c5832b13c02c/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -15872,8 +16026,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 735e04a14fa319c424424653d5ec7b6575426db4/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 735e04a14fa319c424424653d5ec7b6575426db4/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 8870df9ece001b24be98ce73df95c5832b13c02c/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 8870df9ece001b24be98ce73df95c5832b13c02c/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -16100,7 +16254,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 735e04a14fa319c424424653d5ec7b6575426db4/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 8870df9ece001b24be98ce73df95c5832b13c02c/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
