@@ -1179,3 +1179,7 @@ Order of the driven chain and mean flux balance force two-sided excursions on ev
 ### 170. One-input nondegeneracy
 
 Prescribe h locally, differentiate the period matrix on short bumps and use a logarithmic coordinate to exclude a persistent unit multiplier.
+
+### 171. A gain from complex to output
+
+The positive system bounds the total output deviation by the bound output deviation. A diagonal resolvent estimate closes the return at a peak.
