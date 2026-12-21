@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 740a5b5031b2ac129effadf15990d924c292050a/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 8c1209c7c335ff24d7c0a56c6511511237a1f3c8/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 740a5b5031b2ac129effadf15990d924c292050a/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 8c1209c7c335ff24d7c0a56c6511511237a1f3c8/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -159,7 +159,9 @@ both complexes can dissociate slowly when $k_8\ge k_{11}$
 the transfer complex lifetime and delivery probability vary
 independently at zero growth.
 
-\textbf{Changing the stimulus period.} Near threshold,
+\textbf{Relaxation and stimulus period.} At the closed threshold,
+the Lean proof of Corollary~\ref{cor:critical} gives reciprocal decay of a weighted
+sum of sensor and regulator concentrations. Near threshold,
 Theorem~\ref{thm:frequency} predicts a larger mean deficit at
 slower modulation of OmpR-P binding, to leading order in
 $\sqrt m$. Counting bound OmpR-P changes the coefficient.
@@ -350,9 +352,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 740a5b5031b2ac129effadf15990d924c292050a/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 8c1209c7c335ff24d7c0a56c6511511237a1f3c8/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 740a5b5031b2ac129effadf15990d924c292050a/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 8c1209c7c335ff24d7c0a56c6511511237a1f3c8/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -796,6 +798,107 @@ constant. All forward trajectories in this class converge to $P_0$.
 For $I>Y$, $W\le(I-Y)/2$ implies $y\ge I-W>Y$. Hence $W$ cannot fall
 below the smaller of this bound and its initial value. Except for $P_0$,
 the omega limit set is interior.
+
+\subsection*{How slowly can a closed mixture relax?}
+At $I=Y$ the supply of free OmpR to accept phosphate and the
+amount of ADP-bound sensor available to remove it both vanish
+as the mixture approaches $P_0$. The drift of $W$ can vanish
+even away from $P_0$, for example when $a=0$. To quantify the
+slowdown we track species that can replenish $a$.
+
+\begin{theorem}[Uniform estimate near the fully phosphorylated state]
+\label{thm:criticalestimate}
+Fix positive reaction rates and $E>0$. Let $I$ vary in
+$[L,H]\subset(0,\infty)$ and $0\le m\le1$ in fixed time units.
+On the prescribed totals there are a single polynomial $V$ and
+a constant $\sigma>0$ such that, with $d=k_9\beta$,
+\[
+ \tfrac12 W\le V\le W,\qquad
+ \dot V\le d W\max\{I-Y,0\}+m(E+I)-\sigma W^2 .
+\]
+\end{theorem}
+\begin{proof}
+Including synthesis and dilution gives the exact identity
+$\dot W=da(y-Y)+m(E+I-W)$. Put $Q=H/E$,
+$\ell=1/(k_6 E)$ and $K=k_{10}+k_{11}$. Choose positive $v$
+and then $u$ large enough that
+\[
+\begin{aligned}
+ vk_8&\ge1+Q+\ell(k_7+k_8), & vk_4&\ge\theta+Q,\\
+ uk_2&\ge1+Q+v(k_2+k_3), & uK&\ge1+\alpha+\beta+Q .
+\end{aligned}
+\]
+Let $\Phi=ua+vz+\ell c$. Since $r\le H$,
+$r\le Q(E-p)+\ell k_6pr$. Substituting the three balances yields
+\[
+\begin{aligned}
+ \dot\Phi+m\Phi={}&vmE+[uk_2-v(k_2+k_3)]z+vk_4t+uKh\\
+ &+[vk_8-\ell(k_7+k_8)]c+\ell k_6pr
+   +[vk_1-u(k_1+k_9y)]a\\
+ \ge{}&W-C_0a,\qquad C_0=1+\alpha+Q+u(k_1+k_9H).
+\end{aligned}
+\]
+For $D_0=k_9E+k_1+k_9H+K+2$, use $h\le I-y$ and
+$a\le E$ to obtain
+\[
+ (ah)'=k_9a^2y+k_2zh+Kh^2-(k_1+k_9y+K+2m)ah
+       \ge k_9 L a^2-D_0a(I-y).
+\]
+Here $y=I-(I-y)$ isolates a positive quadratic term even
+when the free output is small.
+
+Choose $\varepsilon,\eta>0$ successively so that
+$\varepsilon h,\eta\Phi\le1/4$ throughout the common bounded
+box of concentrations, $\varepsilon D_0\le d/4$ and
+$\eta C_0^2\le\varepsilon k_9L$. Then
+$V=(1-\eta\Phi)W-\varepsilon ah$ satisfies the stated comparison
+since $a\le W$. On differentiating, the coefficient of
+$a(I-y)$ is at most $-d/2$, and the term
+$-mW(1-2\eta\Phi)$ is nonpositive. Thus
+\[
+ \dot V\le dW\max\{I-Y,0\}+m(E+I)
+ -\varepsilon k_9L a^2-\eta W^2+\eta C_0 aW .
+\]
+Use $2C_0aW\le W^2+C_0^2a^2$ to take $\sigma=\eta/2$.
+\end{proof}
+\proofs{\lean{EnvZCritical}{50}{drift},
+\lean{EnvZCritical}{97}{precursor},
+\lean{EnvZCritical}{152}{product},
+\lean{EnvZCritical}{211}{estimate}.}
+
+\begin{corollary}[Critical relaxation]\label{cor:critical}
+At $m=0$ and $I\le Y$ every nonnegative start on the prescribed
+totals converges to $P_0$. At elapsed time $\tau\ge0$,
+\[
+ W(\tau)\le2W(0),\qquad \sigma\tau W(\tau)\le2 .
+\]
+At $I=Y$ one also has
+\[
+ W(\tau)\ge\frac{W(0)}{1+d\tau W(0)} .
+\]
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:initial} supplies the solution. Since
+$\dot V\le-\sigma V^2$, scalar comparison gives
+$V(\tau)\le V(0)/(1+\sigma\tau V(0))$. This proves the upper
+estimates. The totals imply
+$\|x-P_0\|_\infty\le(1+1/\theta)W$, so every species converges.
+At equality $\dot W=-da(I-y)\ge-dW^2$, as both $a$ and
+$I-y=r+c+h$ are bounded by $W$. The reverse comparison gives
+the lower estimate.
+\end{proof}
+\proofs{\lean{EnvZCritical}{339}{corner_distance},
+\lean{EnvZCritical}{358}{critical_relaxation}.}
+
+The \gc{182_critical.md}{reciprocal decay law} holds for the
+weighted aggregate $W$ from every nonstationary start at
+threshold. Thus a uniform exponential description misses the
+late approach to saturation. For OmpR alone the estimates give
+$0\le I-(y+h)\le I-y\le W$. They supply only an upper bound
+on either deficit. A measurement of free OmpR-P cannot by
+itself test the two-sided law. The model predicts this slowdown
+at full phosphorylation, a regime far from the fractions
+reported in \cite{BWS}.
 
 \Needspace{6\baselineskip}
 \begin{theorem}[Global attraction near threshold]
@@ -8328,7 +8431,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 740a5b5031b2ac129effadf15990d924c292050a/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 8c1209c7c335ff24d7c0a56c6511511237a1f3c8/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{124}{physical_feedback}.}
@@ -8861,7 +8964,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 740a5b5031b2ac129effadf15990d924c292050a/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 8c1209c7c335ff24d7c0a56c6511511237a1f3c8/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{21}{pool_core},
 \lean{EnvZExcursion}{46}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -9884,7 +9987,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 740a5b5031b2ac129effadf15990d924c292050a/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 8c1209c7c335ff24d7c0a56c6511511237a1f3c8/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -10258,7 +10361,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 740a5b5031b2ac129effadf15990d924c292050a/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 8c1209c7c335ff24d7c0a56c6511511237a1f3c8/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -10300,8 +10403,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 740a5b5031b2ac129effadf15990d924c292050a/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 740a5b5031b2ac129effadf15990d924c292050a/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 8c1209c7c335ff24d7c0a56c6511511237a1f3c8/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 8c1209c7c335ff24d7c0a56c6511511237a1f3c8/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -10528,7 +10631,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 740a5b5031b2ac129effadf15990d924c292050a/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 8c1209c7c335ff24d7c0a56c6511511237a1f3c8/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
