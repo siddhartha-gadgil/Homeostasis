@@ -73,14 +73,24 @@ theorem window_gain (hm : 0 ≤ m) (hw : Weights k m w) {c : ℝ} (hc : 1.011 < 
     (j : Fin 6) (x d : Fin 6 → C(Y, ℂ)) (a b : C(Y, ℂ))
     (he : ∀ y, mass (fun i => x i y) = 0 ∧
       balance k m (fun i => x i y) - forcing k w (a y) (b y) + (fun i => d i y) = 0) :
-    ∃ C : ℝ, ∀ (γ : C(ℝ, Y)) (l h : ℝ), l ≤ h →
+    ∃ C : C(Y × Y, ℝ), (∀ z, (∀ i, x i z = 0) → (∀ i, d i z = 0) →
+      a z = 0 → b z = 0 → C (z,z) = 0) ∧ ∀ (γ : C(ℝ, Y)) (l h : ℝ), l ≤ h →
       (∀ i t, t ∈ Set.Ioo l h → HasDerivAt (fun s => x i (γ s)) (d i (γ t)) t) →
       windowNorm γ l h (x j) ≤
-        c * w j * (windowNorm γ l h a + windowNorm γ l h b) + C := by
+        c * w j * (windowNorm γ l h a + windowNorm γ l h b) + C (γ l, γ h) := by
   obtain ⟨M,hM,H⟩ := gram_gain hm hw hc j
-  let R := fun i => 2 * (‖x i‖ + ‖d i‖)
-  refine ⟨c * w j * (2 * ‖a‖ + 2 * ‖b‖) + M * ∑ i, R i, ?_⟩
+  let q := fun (f : C(Y, ℂ)) (z : Y × Y) => ‖f z.1‖ + ‖f z.2‖
+  let P := fun z => c * w j * (2 * q a z + 2 * q b z) +
+    M * ∑ i, 2 * (q (x i) z + q (d i) z)
+  refine ⟨⟨P,by unfold P q; fun_prop⟩,?_,?_⟩
+  · intro z hx hd ha hb
+    simp [P,q,hx,hd,ha,hb]
   intro γ l h hlh hd
+  let r₀ := fun f => q f (γ l, γ h)
+  have he₁ (f : C(Y, ℂ)) : ‖f (γ l)‖ ≤ r₀ f := le_add_of_nonneg_right (norm_nonneg _)
+  have he₂ (f : C(Y, ℂ)) : ‖f (γ h)‖ ≤ r₀ f := le_add_of_nonneg_left (norm_nonneg _)
+  have hp (f : C(Y, ℂ)) : 0 ≤ r₀ f := (norm_nonneg _).trans (he₁ f)
+  let R := fun i => 2 * (r₀ (x i) + r₀ (d i))
   let ν := Phase.occupation γ l h
   let A := ContinuousMap.toLp 2 ν ℂ (E := ℂ)
   let F : C(Y, ℂ) →ₗ[ℂ] Extended (Lp ℂ 2 ν) :=
@@ -101,15 +111,15 @@ theorem window_gain (hm : 0 ≤ m) (hw : Weights k m w) {c : ℝ} (hc : 1.011 < 
   have hg := H (fun i => F (x i)) D (F a) (F b) r
     (corrected _ _ _ _ (Phase.occupation_gram γ l h hlh x d hd)) ht
   have hnorm (f : C(Y, ℂ)) :
-      ‖A f‖ ≤ ‖F f‖ ∧ ‖F f‖ ≤ ‖A f‖ + 2 * ‖f‖ := by
+      ‖A f‖ ≤ ‖F f‖ ∧ ‖F f‖ ≤ ‖A f‖ + 2 * r₀ f := by
     have hh : ‖F f‖ ^ 2 = ‖A f‖ ^ 2 + (‖f (γ l)‖ ^ 2 + ‖f (γ h)‖ ^ 2) := attach_sq _ _ _
     constructor
     · exact le_of_sq_le_sq (by rw [hh]; exact le_add_of_nonneg_right (by positivity))
         (norm_nonneg _)
     · apply le_of_sq_le_sq _ (by positivity)
       rw [hh]
-      nlinarith [f.norm_coe_le_norm (γ l),f.norm_coe_le_norm (γ h),
-        norm_nonneg (f (γ l)),norm_nonneg (f (γ h)),norm_nonneg (A f),norm_nonneg f]
+      nlinarith [he₁ f,he₂ f,
+        norm_nonneg (f (γ l)),norm_nonneg (f (γ h)),norm_nonneg (A f),hp f]
   have hr (i : Fin 6) : ‖r i‖ ≤ R i := by
     have eq : r i = attach (0 : Lp ℂ 2 ν) (x i (γ l) / 2 - d i (γ l))
         (-x i (γ h) / 2 - d i (γ h)) := by
@@ -119,17 +129,21 @@ theorem window_gain (hm : 0 ≤ m) (hw : Weights k m w) {c : ℝ} (hc : 1.011 < 
     have h₂ := norm_sub_le (-x i (γ h) / 2) (d i (γ h))
     rw [norm_div,Complex.norm_ofNat] at h₁
     rw [norm_div,Complex.norm_ofNat,norm_neg] at h₂
-    have hs (u v : ℂ) (y : Y) (hu : ‖u‖ ≤ ‖x i y‖ / 2 + ‖v‖) (hv : v = d i y) :
-        ‖u‖ ^ 2 ≤ (‖x i‖ + ‖d i‖) ^ 2 := by
+    have hs (u v : ℂ) (y : Y) (hu : ‖u‖ ≤ ‖x i y‖ / 2 + ‖v‖) (hv : v = d i y)
+        (hy : ∀ f : C(Y, ℂ), ‖f y‖ ≤ r₀ f) :
+        ‖u‖ ^ 2 ≤ (r₀ (x i) + r₀ (d i)) ^ 2 := by
       apply pow_le_pow_left₀ (norm_nonneg _)
       rw [hv] at hu
-      linarith [(x i).norm_coe_le_norm y,(d i).norm_coe_le_norm y,norm_nonneg (x i)]
+      linarith [hy (x i),hy (d i),hp (x i)]
+    have := hp (x i)
+    have := hp (d i)
     unfold R
     apply le_of_sq_le_sq _ (by positivity)
     rw [eq,attach_sq,norm_zero]
-    linarith only [hs _ _ _ h₁ rfl,hs _ _ _ h₂ rfl,sq_nonneg (‖x i‖ + ‖d i‖)]
+    linarith only [hs _ _ _ h₁ rfl he₁,hs _ _ _ h₂ rfl he₂,sq_nonneg (r₀ (x i) + r₀ (d i))]
   refine (hnorm _).1.trans (hg.trans ?_)
   change _ ≤ c * w j * (‖A a‖ + ‖A b‖) + _
+  change _ ≤ _ + (c * w j * (2 * r₀ a + 2 * r₀ b) + M * ∑ i, R i)
   linarith only [mul_le_mul_of_nonneg_left (add_le_add (hnorm a).2 (hnorm b).2)
     (mul_nonneg (show 0 ≤ c by linarith) (hw.pos j).le),
     mul_le_mul_of_nonneg_left (Finset.sum_le_sum (s := Finset.univ) (fun i _ => hr i)) hM.le]
@@ -156,12 +170,12 @@ theorem physical_gain (k : Fin 11 → ℝ) (m E R : ℝ) (x : Fin 8 → ℝ)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E) (hx : Growth.PositiveSteady k m E R x)
     (y : C(Y, Fin 8 → ℝ)) (ht : ∀ z, envzCons (y z) = envzCons x)
     {c : ℝ} (hc : 1.011 < c) (j : Fin 6) :
-    ∃ B : ℝ, ∀ (γ : C(ℝ, Y)) (l h : ℝ), l ≤ h →
+    ∃ B : C(Y × Y, ℝ), (∀ z, y z = x → B (z,z) = 0) ∧ ∀ (γ : C(ℝ, Y)) (l h : ℝ), l ≤ h →
       (∀ t ∈ Set.Ioo l h, ∀ i, HasDerivAt (fun s => y (γ s) i)
         (Phase.velocity k m E R (y (γ t)) i) t) →
       energy l h (fun t => y (γ t) (index j) - x (index j)) ≤
         c * x (index j) * (energy l h (fun t => inputH k m x (y (γ t))) +
-          energy l h (fun t => inputP x (y (γ t)))) + B := by
+          energy l h (fun t => inputP x (y (γ t)))) + B (γ l, γ h) := by
   let f : Fin 6 → C(Y, ℂ) := fun i =>
     ⟨fun z => ↑(y z (index i) - x (index i)),by fun_prop⟩
   have cv (i : Fin 8) : Continuous (fun z => Phase.velocity k m E R (y z) i) := by
@@ -172,9 +186,17 @@ theorem physical_gain (k : Fin 11 → ℝ) (m E R : ℝ) (x : Fin 8 → ℝ)
   have cb : Continuous (fun z => inputP x (y z)) := by unfold inputP; fun_prop
   let a : C(Y, ℂ) := ⟨fun z => ↑(inputH k m x (y z)),Complex.continuous_ofReal.comp ca⟩
   let b : C(Y, ℂ) := ⟨fun z => ↑(inputP x (y z)),Complex.continuous_ofReal.comp cb⟩
-  obtain ⟨B,H⟩ := window_gain hm (frozen_weights k m E R x hk hm he hx) hc j f d a b
+  obtain ⟨B,hB,H⟩ := window_gain hm (frozen_weights k m E R x hk hm he hx) hc j f d a b
     (fun z => (physical_rows k m E R x (y z) hk hx (ht z)).complex)
-  refine ⟨B,?_⟩
+  refine ⟨B,?_,?_⟩
+  · intro z hz
+    apply hB
+    · simp [f,hz]
+    · intro i
+      have eq : Phase.velocity k m E R x (index i) = 0 := hx.2 _
+      simp [d,hz,eq]
+    · simp [a,inputH,hz]
+    · simp [b,inputP,hz]
   intro γ l h hlh hd
   have h₁ := H γ l h hlh fun i t ht' =>
     ((hd t ht' (index i)).sub_const (x (index i))).ofReal_comp

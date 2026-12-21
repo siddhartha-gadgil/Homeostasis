@@ -378,3 +378,8 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Sensor.relaxed_box
 #print axioms LeanTheory.CRN.Design.Sensor.past_return
 #print axioms LeanTheory.CRN.Design.Sensor.measured_return
+#print axioms LeanTheory.CRN.Design.Sensor.pool_cluster_box
+#print axioms LeanTheory.CRN.Design.Sensor.endpoint_gain
+#print axioms LeanTheory.CRN.Design.Sensor.no_excursion
+#print axioms LeanTheory.CRN.Design.Sensor.gain_relaxed
+#print axioms LeanTheory.CRN.Design.Sensor.measured_global

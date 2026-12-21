@@ -5,7 +5,7 @@ Authors: LeanTheory contributors
 -/
 module
 
-public import LeanTheory.Design.EnvZMeasured
+public import LeanTheory.Design.EnvZGainConvergence
 
 /-! # Relaxation of the protein totals under dilution -/
 
@@ -106,48 +106,5 @@ theorem past_return {n : ℕ} (F : (Fin n → ℝ) → Fin n → ℝ) (hc : Cont
   have hcl : IsClosed {z | MapClusterPt z atBot g} := isClosed_setOfPred_clusterPt
   exact hcl.mem_of_tendsto hv (Eventually.of_forall fun t =>
     MapClusterPt.of_comp tendsto_neg_atTop_atBot (hu (-t)))
-
-/-- With positive dilution the measured inequalities force repeated
-approach to the equilibrium from arbitrary initial protein totals.
-Every cluster point lies on a complete orbit that converges in forward
-time and has the equilibrium in its alpha-limit set. -/
-theorem measured_return (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 → ℝ)
-    (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
-    (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
-    (hR : 30 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
-    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5)
-    (y : ℝ → Fin 8 → ℝ)
-    (hn : ∀ t, 0 < t → ∀ i, 0 ≤ y t i)
-    (hd : ∀ t, 0 < t → ∀ i, HasDerivAt (fun s => y s i) (Phase.velocity k m E R (y t) i) t) :
-    MapClusterPt x atTop y ∧ ∀ z, MapClusterPt z atTop y →
-      ∃ g : C(ℝ, Fin 8 → ℝ), g 0 = z ∧ (∀ t, MapClusterPt (g t) atTop y) ∧
-        (∀ t i, HasDerivAt (fun s => g s i) (velocity k m E R (g t) i) t) ∧
-        Tendsto g atTop (𝓝 x) ∧ MapClusterPt x atBot g := by
-  obtain ⟨⟨M,hM⟩,ht⟩ := relaxed_box k m E R hm y hn hd
-  let K : Set (Fin 8 → ℝ) := Icc 0 (fun _ => M)
-  have hK : IsCompact K := isCompact_Icc
-  let S := {z | MapClusterPt z atTop y}
-  have hS : IsClosed S := isClosed_setOfPred_clusterPt
-  have hm' : ∀ᶠ t in atTop, y t ∈ K := (eventually_gt_atTop 0).mono hM
-  have hc : IsCompact S := hK.of_isClosed_subset hS
-    (fun _ hz => hK.isClosed.mem_of_mapClusterPt hz hm')
-  have cv : Continuous (velocity k m E R) := by
-    apply continuous_pi
-    intro i
-    fin_cases i <;> simp only [velocity,envz_field,Fin.isValue] <;> fun_prop
-  have lift := LimitPaths.through_cluster _ cv y K hK hM hd
-  have ha (g : ℝ → Fin 8 → ℝ) (hg : ∀ t, g t ∈ S)
-      (hg' : ∀ t i, HasDerivAt (fun s => g s i) (velocity k m E R (g t) i) t) :
-      Tendsto g atTop (𝓝 x) :=
-    measured_convergence k m E R f x hk hm.le hE hx tx hR hf hf₀ hf₁ hcomp g
-      (fun t _ => (ht _ (hg t)).1) (fun t _ => (ht _ (hg t)).2)
-      (fun t _ => hg' t) (fun e => (hm.ne' e).elim)
-  constructor
-  · obtain ⟨z,_,hz⟩ := hK.exists_mapClusterPt_of_frequently hm'.frequently
-    obtain ⟨g,_,hg,hg',_⟩ := lift z hz
-    exact hS.mem_of_tendsto (ha g hg hg') (Eventually.of_forall hg)
-  intro z hz
-  obtain ⟨g,hz',hg,hg',_⟩ := lift z hz
-  exact ⟨g,hz',hg,hg',ha g hg hg',past_return _ cv S hc x ha g hg hg'⟩
 
 end LeanTheory.CRN.Design.Sensor

@@ -132,13 +132,13 @@ theorem physical_feedback (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → �
     (L M A P : C(Y, ℝ))
     (hL : ∀ z, L z = l.L (y z) - l.L x) (hM : ∀ z, M z = l.M (y z) - l.M x)
     (hA : ∀ z, A z = errorH x (y z)) (hP : ∀ z, P z = errorP x (y z)) :
-    ∃ C : ℝ, ∀ (γ : C(ℝ, Y)) (s t : ℝ), s ≤ t →
+    ∃ C : C(Y × Y, ℝ), (∀ z, y z = x → C (z,z) = 0) ∧ ∀ (γ : C(ℝ, Y)) (s t : ℝ), s ≤ t →
       (∀ r ∈ Set.Ioo s t, ∀ i, HasDerivAt (fun u => y (γ u) i)
         (Phase.velocity k m E R (y (γ r)) i) r) →
       let ν := Phase.occupation γ s t
       energy s t (fun r => inputH k m x (y (γ r))) + energy s t (fun r => inputP x (y (γ r))) ≤
         a * (size ν L + share ρ (x 7 / E) * (size ν (M - L) + size ν P)) +
-        b * (size ν M + size ν P + size ν (M - L)) + N * size ν A + C := by
+        b * (size ν M + size ν P + size ν (M - L)) + N * size ν A + C (γ s, γ t) := by
   let u := k 8 * ((k 10 + l.rate) / (k 9 + k 10)) * x 0
   let v := l.rate * x 3 / x 4
   let D := m + u + v
@@ -158,7 +158,9 @@ theorem physical_feedback (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → �
   have ha₀ := div_nonneg (add_nonneg zero_le_one (div_nonneg hm
     (add_pos (hk 9) (hk 10)).le)) (hx.1 6).le
   have hb₀ := (one_div_pos.mpr (hx.1 4)).le
-  refine ⟨(a+b)*(‖W‖ / Real.sqrt D),?_⟩
+  refine ⟨⟨fun z => (a+b)*(‖W z.1‖ / Real.sqrt D),by fun_prop⟩,?_,?_⟩
+  · intro z hz
+    simp [W,hz]
   intro γ s t hst hdy ν
   have ht := feedback_window γ s t hst W L M A P D (u/D) (v/D) _ a b N hd
     (div_nonneg hu.le hd.le) (div_nonneg hv hd.le) hsum hj (ha₀.trans ha) (hb₀.trans hb) hn hN

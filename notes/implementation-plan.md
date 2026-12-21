@@ -809,3 +809,12 @@ cluster point. The topological step, Sensor.past_return, applies to
 any continuous finite-dimensional field on a compact set with forward
 attraction. Next retain endpoint dependence in the energy estimate
 to exclude a nonconstant excursion. Audit passes for 10,690 declarations.
+
+### Full global convergence under the measured tradeoff
+
+Sensor.measured_global and Sensor.gain_relaxed include every nonnegative
+forward solution at positive dilution, with arbitrary initial totals.
+See 176 for the topological argument and continuous endpoint estimate.
+The audit passes for 10,695 declarations. The zero-dilution assumptions
+are unchanged. Existence from every initial datum and convergence outside
+the sufficient tests are separate questions.

@@ -6,6 +6,7 @@ Authors: LeanTheory contributors
 module
 
 public import LeanTheory.Design.EnvZTradeoff
+public import LeanTheory.Design.EnvZExcursion
 
 /-! # Convergence under abundance and competition inequalities -/
 
@@ -46,16 +47,18 @@ private theorem scale_gain (R E d p δ n j ρ B : ℝ)
     field_simp
     linarith only [mul_pos hr hg,hg]
 
-/-- Global convergence on prescribed totals under regulator excess, moderate
+/-- Global convergence from arbitrary starting totals at positive
+dilution under regulator excess, moderate
 equilibrium phosphorylation (including bound OmpR-P), and a tradeoff
 between nucleotide competition and dilution. At zero dilution the fully
-phosphorylated stationary boundary solution is excluded. -/
-theorem measured_convergence (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 → ℝ)
+phosphorylated stationary boundary solution is excluded and the
+initial totals must be the prescribed ones. -/
+theorem measured_global (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 → ℝ)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (hR : 30 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
     (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5)
-    (y : ℝ → Fin 8 → ℝ) (hy : ∀ t, 0 < t → envzCons (y t) = ![E, R])
+    (y : ℝ → Fin 8 → ℝ) (hy : m = 0 → ∀ t, 0 < t → envzCons (y t) = ![E, R])
     (hn : ∀ t, 0 < t → ∀ i, 0 ≤ y t i)
     (hd : ∀ t, 0 < t → ∀ i, HasDerivAt (fun s => y s i) (Phase.velocity k m E R (y t) i) t)
     (hs : m = 0 → ∃ t, 0 < t ∧ (y t 6 < R ∨ y t 3 < E)) :
@@ -103,7 +106,7 @@ theorem measured_convergence (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 →
   have hp : 0 < 1 - ρ := by linarith
   obtain ⟨hN,hgain⟩ := scale_gain R E (f - t / 30) (1 - ρ) δ n (share ρ t) ρ B
     hr hR hd' hp hδ hn₀ hj hρ₀ hsq hg
-  refine gain_convergence k m E R ρ x hk hm hE hr hx tx l hρ hρ₀ hρ₁
+  refine gain_relaxed k m E R ρ x hk hm hE hr hx tx l hρ hρ₀ hρ₁
     _ _ _ ?_ ?_ ?_ hN _ hB hgain y hy hn hd hs
   · apply div_le_div_of_nonneg_left (add_nonneg zero_le_one hδ) (mul_pos hr hd')
     have htE : t * E = x 7 := div_mul_cancel₀ _ hE.ne'
@@ -114,5 +117,65 @@ theorem measured_convergence (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 →
     linarith [hx.1 0,hx.1 1,hx.1 2,hx.1 3,hx.1 7]
   · exact div_nonneg (mul_nonneg (add_nonneg zero_le_one hδ) hn₀)
       (mul_pos (mul_pos hr hd') hp).le
+
+/-- Global convergence on prescribed totals under regulator excess, moderate
+equilibrium phosphorylation (including bound OmpR-P), and a tradeoff
+between nucleotide competition and dilution. At zero dilution the fully
+phosphorylated stationary boundary solution is excluded. -/
+theorem measured_convergence (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 → ℝ)
+    (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
+    (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
+    (hR : 30 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
+    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5)
+    (y : ℝ → Fin 8 → ℝ) (hy : ∀ t, 0 < t → envzCons (y t) = ![E, R])
+    (hn : ∀ t, 0 < t → ∀ i, 0 ≤ y t i)
+    (hd : ∀ t, 0 < t → ∀ i, HasDerivAt (fun s => y s i) (Phase.velocity k m E R (y t) i) t)
+    (hs : m = 0 → ∃ t, 0 < t ∧ (y t 6 < R ∨ y t 3 < E)) :
+    Tendsto y atTop (𝓝 x) := by
+  exact measured_global k m E R f x hk hm hE hx tx hR hf hf₀ hf₁ hcomp y
+    (fun _ => hy) hn hd hs
+
+/-- With positive dilution the measured inequalities force repeated
+approach to the equilibrium from arbitrary initial protein totals.
+Every cluster point lies on a complete orbit that converges in forward
+time and has the equilibrium in its alpha-limit set. -/
+theorem measured_return (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 → ℝ)
+    (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+    (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
+    (hR : 30 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
+    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5)
+    (y : ℝ → Fin 8 → ℝ)
+    (hn : ∀ t, 0 < t → ∀ i, 0 ≤ y t i)
+    (hd : ∀ t, 0 < t → ∀ i, HasDerivAt (fun s => y s i) (Phase.velocity k m E R (y t) i) t) :
+    MapClusterPt x atTop y ∧ ∀ z, MapClusterPt z atTop y →
+      ∃ g : C(ℝ, Fin 8 → ℝ), g 0 = z ∧ (∀ t, MapClusterPt (g t) atTop y) ∧
+        (∀ t i, HasDerivAt (fun s => g s i) (velocity k m E R (g t) i) t) ∧
+        Tendsto g atTop (𝓝 x) ∧ MapClusterPt x atBot g := by
+  obtain ⟨⟨M,hM⟩,ht⟩ := relaxed_box k m E R hm y hn hd
+  let K : Set (Fin 8 → ℝ) := Icc 0 (fun _ => M)
+  have hK : IsCompact K := isCompact_Icc
+  let S := {z | MapClusterPt z atTop y}
+  have hS : IsClosed S := isClosed_setOfPred_clusterPt
+  have hm' : ∀ᶠ t in atTop, y t ∈ K := (eventually_gt_atTop 0).mono hM
+  have hc : IsCompact S := hK.of_isClosed_subset hS
+    (fun _ hz => hK.isClosed.mem_of_mapClusterPt hz hm')
+  have cv : Continuous (velocity k m E R) := by
+    apply continuous_pi
+    intro i
+    fin_cases i <;> simp only [velocity,envz_field,Fin.isValue] <;> fun_prop
+  have lift := LimitPaths.through_cluster _ cv y K hK hM hd
+  have ha (g : ℝ → Fin 8 → ℝ) (hg : ∀ t, g t ∈ S)
+      (hg' : ∀ t i, HasDerivAt (fun s => g s i) (velocity k m E R (g t) i) t) :
+      Tendsto g atTop (𝓝 x) :=
+    measured_convergence k m E R f x hk hm.le hE hx tx hR hf hf₀ hf₁ hcomp g
+      (fun t _ => (ht _ (hg t)).1) (fun t _ => (ht _ (hg t)).2)
+      (fun t _ => hg' t) (fun e => (hm.ne' e).elim)
+  constructor
+  · obtain ⟨z,_,hz⟩ := hK.exists_mapClusterPt_of_frequently hm'.frequently
+    obtain ⟨g,_,hg,hg',_⟩ := lift z hz
+    exact hS.mem_of_tendsto (ha g hg hg') (Eventually.of_forall hg)
+  intro z hz
+  obtain ⟨g,hz',hg,hg',_⟩ := lift z hz
+  exact ⟨g,hz',hg,hg',ha g hg hg',past_return _ cv S hc x ha g hg hg'⟩
 
 end LeanTheory.CRN.Design.Sensor

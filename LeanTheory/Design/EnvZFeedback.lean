@@ -44,7 +44,7 @@ theorem reflection (γ : C(ℝ, Y)) (l h : ℝ) (hlh : l ≤ h)
     (he : ∀ t ∈ Set.Ioo l h, HasDerivAt (fun s => W (γ s))
       (-D * (W (γ t) + G (γ t))) t) :
     let ν := Phase.occupation γ l h
-    size ν ((2 : ℝ) • W + G) ≤ size ν G + 2 * (‖W‖ / Real.sqrt D) := by
+    size ν ((2 : ℝ) • W + G) ≤ size ν G + 2 * (‖W (γ l)‖ / Real.sqrt D) := by
   intro ν
   have hi (f : Y → ℝ) (hf : Continuous f) : Integrable f ν :=
     hf.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
@@ -59,20 +59,19 @@ theorem reflection (γ : C(ℝ, Y)) (l h : ℝ) (hlh : l ≤ h)
       simp only [P,Q,ContinuousMap.add_apply,ContinuousMap.smul_apply,smul_eq_mul]
       ring)
   rw [integral_const_mul,integral_sub (hi _ hc) (hi _ hq)] at hp
-  have hs : D * (size ν ((2 : ℝ) • W + G) ^ 2 - size ν G ^ 2) ≤ 2 * ‖W‖ ^ 2 := by
+  have hs : D * (size ν ((2 : ℝ) • W + G) ^ 2 - size ν G ^ 2) ≤ 2 * ‖W (γ l)‖ ^ 2 := by
     rw [size_sq,size_sq]
     change D * ((∫ z, P z ∂ν) - ∫ z, Q z ∂ν) ≤ _
     rw [hp]
-    have hh := pow_le_pow_left₀ (norm_nonneg _) (W.norm_coe_le_norm (γ l)) 2
-    rw [Real.norm_eq_abs,sq_abs] at hh
+    have hh : ‖W (γ l)‖ ^ 2 = W (γ l) ^ 2 := by rw [Real.norm_eq_abs,sq_abs]
     linarith only [hh,sq_nonneg (W (γ h))]
   have ht : 0 ≤ size ν G := norm_nonneg _
   apply le_of_sq_le_sq _ (by positivity)
-  have hB : D * (‖W‖ / Real.sqrt D) ^ 2 = ‖W‖ ^ 2 := by
+  have hB : D * (‖W (γ l)‖ / Real.sqrt D) ^ 2 = ‖W (γ l)‖ ^ 2 := by
     rw [div_pow,Real.sq_sqrt hd.le,mul_div_cancel₀ _ hd.ne']
   apply le_of_mul_le_mul_left _ hd
-  linarith only [hs,hB,sq_nonneg ‖W‖,
-    show 0 ≤ D * size ν G * (‖W‖ / Real.sqrt D) by positivity]
+  linarith only [hs,hB,sq_nonneg ‖W (γ l)‖,
+    show 0 ≤ D * size ν G * (‖W (γ l)‖ / Real.sqrt D) by positivity]
 
 
 /-- The common-input bound of the measured-pool argument for any finite
@@ -87,13 +86,13 @@ theorem feedback_window (γ : C(ℝ, Y)) (l h : ℝ) (hlh : l ≤ h)
     a * size ν (W + L + A) + b * size ν (W + M + P) ≤
       a * (size ν L + j * (size ν (M - L) + size ν P)) +
       b * (size ν M + size ν P + size ν (M - L)) + N * size ν A +
-      (a + b) * (‖W‖ / Real.sqrt D) := by
+      (a + b) * (‖W (γ l)‖ / Real.sqrt D) := by
   intro ν
   let T := ContinuousMap.toLp 2 ν ℝ (E := ℝ)
   have hh := reflection γ l h hlh W (u • (L+A) + v • (M+P)) D hd he
   simp only [size,map_add,map_smul] at hh
   have hbound := SharedInput.feedback (T L) (T M) (T A) (T P) (T W)
-    u v j a b N (‖W‖ / Real.sqrt D) hu hv hs hj ha hb hn hN (by positivity) hh
+    u v j a b N (‖W (γ l)‖ / Real.sqrt D) hu hv hs hj ha hb hn hN (by positivity) hh
   simp only [size,map_add,map_sub]
   exact hbound
 

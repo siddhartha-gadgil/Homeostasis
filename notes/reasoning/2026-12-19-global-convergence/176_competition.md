@@ -149,3 +149,29 @@ denominators the resulting slack is affine in t. At each endpoint,
 a positive Bernstein expansion in z,w of bidegree (4,2) certifies
 strict positivity. The rational constants and all polynomial identities
 are checked in Lean. No sampling or floating point estimates are assumed.
+
+## Arbitrary starting totals at positive dilution
+
+Sensor.measured_global in EnvZMeasured and Sensor.gain_relaxed in
+EnvZExcursion remove the restriction on starting totals when m > 0.
+They quantify over all nonnegative forward solutions. No new rate
+assumption enters. The following steps are all checked in Lean.
+
+* Sensor.relaxation and relaxed_box put the omega-limit set S on the
+  prescribed totals. Sensor.pool_cluster_box applies the pool bounds
+  there. The full orbit through any point of S stays in S.
+* Forward attraction on the prescribed totals implies that this orbit
+  converges to x. By Sensor.past_return its alpha-limit set also contains
+  x. Indeed, reverse time, extract a complete limit trajectory, reverse
+  again and apply forward attraction within the closed alpha-limit set.
+* Sensor.endpoint_gain controls the square-integral norm of each sensor
+  deviation on [s,t] by a continuous function of the two endpoints that
+  vanishes at (x,x). Retain the endpoint evaluations in the compression
+  and reflection bounds and sum absolute relative errors over the six
+  coordinates. The old uniform bound follows by compactness.
+* Sensor.no_excursion sends s and t along returning sequences in opposite
+  time directions. The energy on every fixed subinterval must vanish.
+  Sensor.reconstruct fixes the remaining coordinates, so S is a singleton.
+
+The proof does not assume Lyapunov stability or forward attraction from
+off-target totals. The closed case keeps the original hypotheses.
