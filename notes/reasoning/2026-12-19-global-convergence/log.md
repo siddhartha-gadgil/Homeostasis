@@ -1143,3 +1143,7 @@ An exact logarithmic identity gives the opposite sign to the transfer estimate u
 ### 161. Two kinetic correlations
 
 Pair each complex balance with its own deviation and eliminate all free sensor motions by one killed-chain resolvent.
+
+### 162. Total phosphorylated regulator
+
+Subtract the source response and compare two linear functionals to bound peaks without assuming convergence.

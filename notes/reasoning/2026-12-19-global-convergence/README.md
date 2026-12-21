@@ -649,3 +649,5 @@ without certified integration error bounds.
 [Output covariance](160_output_covariance.md) extends the large-free-sensor theorem using the relative occupancy of ADP-bound sensor.
 
 [Two-reaction test](161_flux_form.md) gives a two-dimensional quadratic test at any growth rate and an occupancy formula in a closed class.
+
+[Total output ceiling](162_peak.md) bounds transient and limiting phosphorylation independently of global stability.
