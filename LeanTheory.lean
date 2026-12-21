@@ -80,6 +80,7 @@ public import LeanTheory.Design.EnvZPhase
 public import LeanTheory.Design.EnvZPerturbation
 public import LeanTheory.Design.EnvZResidual
 public import LeanTheory.Design.EnvZScaling
+public import LeanTheory.Design.EnvZSecant
 public import LeanTheory.Design.EnvZSensitivity
 public import LeanTheory.Design.EnvZOmpR
 public import LeanTheory.Design.EnvZOmpRATP
@@ -89,6 +90,7 @@ public import LeanTheory.Design.EnvZStability
 public import LeanTheory.Design.EnvZStabilityAll
 public import LeanTheory.Design.EnvZStationary
 public import LeanTheory.Design.EnvZTangent
+public import LeanTheory.Design.EnvZTracking
 public import LeanTheory.Design.FutileCycle
 public import LeanTheory.Design.IDHGrowth
 public import LeanTheory.Design.IDHKP

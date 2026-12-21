@@ -405,3 +405,40 @@ logarithmic derivative identity. Moreover (a'/(ka))² is bounded by
 4a/j times that term. This also avoids requiring a small pointwise
 1/(ka) in these two error estimates. The integrated inequality is checked.
 The uniform constant deductions here are still informal.
+
+### Replacing the stationary branch in (2) and (6)
+
+[EnvZSecant](../../../LeanTheory/Design/EnvZSecant.lean) and
+[EnvZTracking](../../../LeanTheory/Design/EnvZTracking.lean) give a
+direct alternative. Write W=p+c, V=u+OX/A. For two states with the same
+totals and rates, take differences denoted by lower-case z,t,w,c,u
+and x=−z−t−w. The differences of (X,t',W',c',V') are
+\[
+ (x,Cz-(D+F+m)t,Ft-Jc-mw,
+ g(w-c)-v(u+c)-(I+J+m)c,Jc-Ox+(O/A)Bz-m(u+(O/A)x).
+\]
+Here g uses free OmpR at the first state and v free phospho-EnvZ at
+the second, each times the association rate. At zero readout, z>0
+forces t>0,w<0,c>0,u<0, impossible in the last row. Negation then
+forces z=0 and all coordinates vanish. This holds with C,F,v,J
+positive and D,g,I,O/A,B,m nonnegative. Compactness on the unit
+sphere and continuity of splicing the v coordinate give one inverse
+bound L in neighborhoods of every point of a compact admissible
+set (Phase.secant_uniform). In particular with s the maximum of
+the four absolute velocities, the variation of free EnvZ is bounded
+by L times the sum of the absolute X difference and the two speeds.
+For d=a−y=X−u only the X coefficient changes to 1+L.
+
+For any observable f with pairwise bound
+$|f_i-f_j|\le H|X_i-X_j|+e_i+e_j$, take the infimum of
+$f_i+e_i+H|t-X_i|$ over i. This H-Lipschitz function approximates
+f within e at each state. Phase.pool_tracking supplies the two
+functions above with e=Ls. Phase.cap_tracking applies the same
+construction to the capped logarithm via the finite-difference theorem.
+Writing J₀ for a positive lower bound on j and K=N+O, its slope bound is
+$M(1+L)/J_0+A(BL+K)/(kJ_0)$ and pointwise error at most
+$M(e+|a'/(ka)|)/J_0+ABe/(kJ_0)$. This yields the needed versions of
+(2) and (6) without solving stationary equations. For invariant
+integration one may smooth a Lipschitz scalar function by averaging
+over an interval of length δ, preserving its slope bound with uniform
+error at most δ times that bound.

@@ -674,3 +674,9 @@ and energy theorems. The remaining proof obligations for note 180 are
 4. Construct and localize the compact limiting flows, and formalize
    the earlier regimes used to reach the remaining corner. The full
    global objective also includes the parameter ranges beyond note 180.
+
+Phase.secant_uniform, pool_tracking and cap_tracking build with standard
+axioms in EnvZSecant and EnvZTracking. The end of note 180 records
+the replacement for the stationary-branch construction. Pointwise
+tracking bounds now hold before integrating. The Lipschitz integration
+step and uniform estimates from the energy inequalities remain.
