@@ -18,3 +18,17 @@ for num, n in [(den+J*g*C*F,1),(ell,0),(s*ell,2)]:
         assert poly.nth(8)==1
         assert sp.expand(poly.nth(0)-J**2*v*(v+g)*C**2*F**2)==0
     print(n, 'passed')
+
+# Independent realization in t, p+c, c, V with V=u+OX/A.
+# The input is X and the output is X-u. Here a=1/A.
+O, a = sp.symbols('O a')
+matrix = sp.Matrix([[-L, -C, 0, 0],
+                    [F, 0, -J, 0],
+                    [0, g, -g-v-I-J, -v],
+                    [0, 0, J, 0]])
+forcing = sp.Matrix([-C, 0, O*a*v, -O])
+resolvent = s*sp.eye(4) - matrix
+assert sp.expand(resolvent.det() - den) == 0
+numerator = (1+O*a)*den - (resolvent.adjugate()*forcing)[3]
+assert sp.expand(numerator - den - J*g*C*F - O*(1+a*s)*ell) == 0
+print('four-state realization passed')
