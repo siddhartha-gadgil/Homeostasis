@@ -1093,6 +1093,8 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.partition_free
 #print axioms LeanTheory.CRN.Design.Critical.Driven.supply_input
 #print axioms LeanTheory.CRN.Design.Critical.Driven.supply_return
+#print axioms LeanTheory.CRN.Design.Critical.Driven.supply_ceiling
+#print axioms LeanTheory.CRN.Design.Critical.Driven.supply_partition
 #print axioms LeanTheory.CRN.Design.Critical.Driven.supply_global
 #print axioms LeanTheory.CRN.Design.Critical.Driven.supply_family
 #print axioms LeanTheory.CRN.Design.Critical.Driven.supply_unbounded

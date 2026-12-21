@@ -87,9 +87,9 @@ theorem supply_return (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E) (hR : 0 < 
     (hd : 1000 * (y 3 + y 5) ≤ y 4)
     (hmin : ∀ {S : Set State}, Core k m E R S → ∀ x ∈ S, 0.42 * y 4 ≤ x 4)
     {β : ℝ} (hb : 0 < β) (hb' : β ≤ 1) (he : β * (k 9 + k 10) = k 10)
-    (hz : 0.99 * E ≤ y 1) (ho : y 7 ≤ 0.018 * y 0)
+    (hz : 99 * (y 3 + y 5) ≤ y 1) (haS : y 0 ≤ 2 * (y 1 + y 2)) (ho : y 7 ≤ 0.018 * y 0)
     (hkR : 4 * k 8 * R * (0.04 * y 0) ≤ (k 9 + k 10 + m) * y 7)
-    (hs : 2.1 * (0.04 * (k 4 * y 2) + 2 * β * k 8 * R * (0.04 * y 0) +
+    (hs : 2.1 * (0.10 * (k 4 * y 2) + 2 * β * k 8 * R * (0.04 * y 0) +
       (m + 2 * (β * k 8 * y 0)) * (y 3 + y 5 + 0.04 * y 0)) < (m + β * k 8 * y 0) * (y 6 + y 7)) :
     Global k m E R := by
   have h₇ := hy.2 7
@@ -114,12 +114,10 @@ theorem supply_return (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E) (hR : 0 < 
       rw [mul_comm P,← div_le_iff₀ hP]
       exact le_max_right _ _
     obtain ⟨_,hD,_⟩ := relative_stock hk hm hy hS hu hr hq' hha hd (hmin hS) hB h₄
-    have ht : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E :=
-      congrFun (equilibrium_totals hm y hy.2) 0
     have h₀ := hy.2 0
     norm_num [envz_field] at h₀
     have ha : k 1 * y 1 = (k 0 + m) * y 0 + m * y 7 := by linarith only [h₀,h₇]
-    have hu' : 99 * (y 3 + y 5) ≤ y 1 := by linarith only [hz,ht,hy.1 0,hy.1 2,hy.1 7]
+    have hu' : 99 * (y 3 + y 5) ≤ y 1 := hz
     have hi : 2 * k 1 * (y 3 + y 5) ≤ 0.022 * (k 0 + m) * y 0 := by
       linarith only [ha,mul_le_mul_of_nonneg_left hu' (hk 1).le,
         mul_le_mul_of_nonneg_left ho hm.le,mul_pos (hk 0) (hy.1 0),mul_pos hm (hy.1 0)]
@@ -130,13 +128,13 @@ theorem supply_return (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E) (hR : 0 < 
         mul_le_mul_of_nonneg_right hi hB'.le,mul_le_mul_of_nonneg_left
           (hB.trans (mul_le_mul_of_nonneg_right ho hB'.le)) (hk 0).le,
         mul_pos (mul_pos hm (hy.1 0)) hB']
-    have hW : U 0 + U 3 ≤ 0.04 * (y 1 + y 2) * B := by
+    have hW : U 0 + U 3 ≤ 0.10 * (y 1 + y 2) * B := by
       unfold L at hX
-      have hj : 0.04 * y 0 + (y 3 + y 5) ≤ 0.04 * (y 1 + y 2) := by
-        linarith only [hz,ht,hy.1 0,hy.1 2,hy.1 7,hy.1 3,hy.1 5]
+      have hj : 0.04 * y 0 + (y 3 + y 5) ≤ 0.10 * (y 1 + y 2) := by
+        linarith only [hz,haS,hy.1 1,hy.1 2]
       linarith only [hX,hD,mul_le_mul_of_nonneg_right hj hB'.le]
     have h₁ : U 6 ≤ L * B := hB.trans (mul_le_mul_of_nonneg_right hha hB'.le)
-    have ht₀ : k 4 * U 2 ≤ 0.04 * (k 4 * y 2) * B := by
+    have ht₀ : k 4 * U 2 ≤ 0.10 * (k 4 * y 2) * B := by
       have ha := mul_le_mul_of_nonneg_left (nucleotide_atp hk hm hy hS hu) (hk 4).le
       rw [← mul_assoc,← mul_div_assoc,← cycle_balance hk hm hy,
         mul_div_cancel_right₀ _ (add_pos (hy.1 1) (hy.1 2)).ne'] at ha
@@ -185,23 +183,69 @@ theorem supply_return (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E) (hR : 0 < 
   fin_cases i <;> norm_num <;> first | assumption | exact hz.le
 
 
-/-- Global stability for a predominantly free sensor with a small
-removal complex relative to ADP-bound sensor. -/
-theorem supply_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+/-- A donor comparison with free sensor permits either nucleotide ordering. -/
+theorem supply_ceiling (hk : ∀ i, 0 < k i) (hm : 0 < m)
+    (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
+    (hh : 7 * R * y 7 ≤ y 0 * y 6) (hl : y 7 ≤ 0.018 * y 0)
+    (hu : 99 * (y 3 + y 5) ≤ y 1) {x : State} (hx : x ∈ S) :
+    (k 0 ≤ k 3 + k 4 → x 0 + x 7 ≤ 1.2 * y 0) ∧
+    (k 3 + k 4 ≤ k 0 → Sensor.ratio k * (x 0 + x 7) ≤ 1.2 * E) := by
+  obtain ⟨hs,hf⟩ := signed_ceiling hk hm hy hS hh hx
+  have he : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E :=
+    congrFun (equilibrium_totals hm y hy.2) 0
+  have hE : 0 < E := by linarith only [he,hy.1 0,hy.1 1,hy.1 2,hy.1 3,hy.1 5,hy.1 7]
+  constructor
+  · intro ha
+    let d := k 3 + k 4 + m
+    have hd : 0 < d := add_pos (add_pos (hk 3) (hk 4)) hm
+    have h₀ := hy.2 0
+    have h₂ := hy.2 2
+    have h₇ := hy.2 7
+    norm_num [envz_field] at h₀ h₂ h₇
+    have hi : k 1 * y 1 ≤ 1.018 * (k 0 + m) * y 0 := by
+      linarith only [h₀,h₇,mul_le_mul_of_nonneg_left hl hm.le,mul_pos (hk 0) (hy.1 0)]
+    have ht : k 1 * d * (y 1 + y 2) = (k 2 + d) * (k 1 * y 1) := by
+      unfold d
+      linarith only [congrArg (fun t => k 1 * t) h₂]
+    have hb : E ≤ 1.02 * (y 1 + y 2) + 1.2 * y 0 := by
+      linarith only [he,hl,hu,hy.1 0,hy.1 1,hy.1 2]
+    have hg := mul_pos (add_pos (hk 0) hm) (add_pos (hk 2) hd)
+    apply le_of_mul_le_mul_left _ (add_pos (mul_pos (by norm_num : (0:ℝ) < 0.875) hg)
+      (mul_pos (hk 1) hd))
+    have hm' := hs ha
+    change (0.875 * (k 0 + m) * (k 2 + d) + k 1 * d) * (x 0 + x 7) ≤ k 1 * d * E at hm'
+    linarith only [hm',ht,mul_le_mul_of_nonneg_left hi (add_pos (hk 2) hd).le,
+      mul_le_mul_of_nonneg_left hb (mul_pos (hk 1) hd).le,mul_pos hg (hy.1 0)]
+  intro ha
+  unfold Sensor.ratio
+  rw [div_mul_eq_mul_div,div_le_iff₀ (mul_pos (hk 1) (add_pos (hk 3) (hk 4)))]
+  linarith only [mul_le_mul_of_nonneg_left (hf ha) (hk 4).le,
+    mul_pos (mul_pos hE (hk 1)) (hk 3),mul_pos (mul_pos hE (hk 1)) (hk 4)]
+
+/-- No bound on the ATP-bound fraction or on free ADP occupancy. -/
+theorem supply_partition (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     (hy : Growth.PositiveSteady k m E R y)
     (hr : 35 * E ≤ R) (hp : y 6 + y 7 ≤ 0.30 * R)
     (hlow : 0.24 * R ≤ y 6 + y 7)
-    (hfz : 0.99 * E ≤ y 1) (ho₀ : y 7 ≤ 0.018 * y 0) :
+    (hfz : 99 * (y 3 + y 5) ≤ y 1) (ho₀ : y 7 ≤ 0.018 * y 0) :
     Global k m E R := by
   have hR : 0 < R := by linarith only [hr,hE]
   have he : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E :=
     congrFun (equilibrium_totals hm y hy.2) 0
   have hr' : y 4 + y 5 + y 6 + y 7 = R := congrFun (equilibrium_totals hm y hy.2) 1
-  have hd : y 0 + y 3 + y 5 + y 7 ≤ 0.01 * E := by linarith only [hfz,he,hy.1 2]
+  have hd : y 3 + y 5 ≤ 0.01 * E := by
+    linarith only [hfz,he,hy.1 2,hy.1 0,hy.1 7]
   have hh : 20 * (y 3 + y 5) ≤ y 1 + y 2 := by
-    linarith only [hd,hfz,hE,hy.1 0,hy.1 7,hy.1 2]
+    linarith only [hfz,hy.1 3,hy.1 5,hy.1 2]
+  rcases le_total (2 * (y 1 + y 2)) (y 0) with haS|haS
+  · apply cascade_global hk hm hE hy hr hp hh
+    have hsmall : y 7 + 2 * (y 3 + y 5) ≤ 0.03 * y 0 := by
+      linarith only [ho₀,hfz,haS,hy.1 2,hy.1 0]
+    linarith only [mul_le_mul_of_nonneg_left hsmall hR.le,
+      mul_le_mul_of_nonneg_left hlow (hy.1 0).le]
   have hl : y 7 ≤ 0.04 * y 0 := by linarith only [ho₀,hy.1 0]
-  have hy6 : 0.23 * R ≤ y 6 := by linarith only [hr,hd,hlow,hE,hy.1 0,hy.1 3,hy.1 5]
+  have hy6 : 0.23 * R ≤ y 6 := by
+    linarith only [hr,he,ho₀,hlow,hE,hy.1 0,hy.1 1,hy.1 2,hy.1 3,hy.1 5]
   have hi : 7 * R * y 7 ≤ y 0 * y 6 := by
     linarith only [mul_le_mul_of_nonneg_left ho₀ hR.le,
       mul_le_mul_of_nonneg_left hy6 (hy.1 0).le,mul_pos hR (hy.1 0)]
@@ -211,26 +255,15 @@ theorem supply_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     rcases le_total (k 10 * y 7) (0.25 * m * R) with ho|ho
     · exact relax <| modest_floor hk hm hE hy hS hr hp
         (by linarith only [hl,hy.1 1,hy.1 2,hy.1 7]) ho hz
-    have hs (v) (hv : v ∈ S) : v 0 + v 7 ≤ 1.2 * y 0 := by
-      obtain ⟨u,hu,hmax⟩ := hS.compact.exists_isMaxOn ⟨v,hv⟩
-        (show Continuous (fun w : State => w 0 + w 7) by fun_prop).continuousOn
-      obtain ⟨z,hz',hz₀,hs⟩ := peak_linear hS hu (fun w => w 0 + w 7) (by fun_prop)
-        (fun _ _ h => (hasDerivAt_pi.mp h 0).add (hasDerivAt_pi.mp h 7))
-      have hc := complex_ceiling hk hm hy hS hi (X := u 0 + u 7) (fun _ h => hmax h) hz'
-      have h₀ := hy.2 0
-      have h₇ := hy.2 7
-      norm_num [velocity,envz_field] at hs h₀ h₇
-      have hze : z 0 + z 1 + z 2 + z 3 + z 5 + z 7 = E := congrFun (hS.totals z hz') 0
-      have hn := hS.nonneg z hz'
-      have hb : 0.99 * z 1 ≤ y 1 := by linarith only [hfz,hze,hn 0,hn 2,hn 3,hn 5,hn 7]
-      apply le_of_mul_le_mul_left _ (add_pos (hk 0) hm)
-      have hv' : v 0 + v 7 ≤ u 0 + u 7 := hmax hv
-      linarith only [mul_nonneg hm.le (add_nonneg (hS.nonneg u hu 0) (hS.nonneg u hu 7)),
-        hs,h₀,h₇,mul_le_mul_of_nonneg_left hb (hk 1).le,
-        mul_le_mul_of_nonneg_left ho₀ hm.le,mul_le_mul_of_nonneg_left hc (hk 0).le,
-        mul_le_mul_of_nonneg_left hz₀ (hk 0).le,mul_le_mul_of_nonneg_left hz₀ hm.le,
-        mul_le_mul_of_nonneg_left hv' (add_pos (hk 0) hm).le,
-        mul_pos (hk 0) (hy.1 0),mul_pos hm (hy.1 0),mul_nonneg hm.le (hn 7)]
+    rcases le_total (k 0) (k 3 + k 4) with ha|ha
+    swap
+    · have hs {T : Set State} (hT : Core k m E R T) (v) (hv : v ∈ T) :
+          Sensor.ratio k * (v 0 + v 7) ≤ 1.2 * E :=
+        (supply_ceiling hk hm hy hT hi ho₀ hfz hv).2 ha
+      exact relax <| wide_floor hk hm hE hy hS hr hp ho hs
+        (by linarith only [hy6,hr,hE]) hz
+    have hs (v) (hv : v ∈ S) : v 0 + v 7 ≤ 1.2 * y 0 :=
+      (supply_ceiling hk hm hy hS hi ho₀ hfz hv).1 ha
     by_cases hc : Sensor.ratio k * y 0 ≤ 0.24 * R
     · have hα : 0 < Sensor.ratio k := div_pos (mul_pos (hk 2) (hk 4))
         (mul_pos (hk 1) (add_pos (hk 3) (hk 4)))
@@ -278,19 +311,34 @@ theorem supply_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
   norm_num [envz_field] at h₃ h₅ h₇
   have hf : k 4 * y 2 = m * (y 6 + y 7 + y 3 + y 5) + k 10 * y 7 := by
     linarith only [h₃,h₅,GrowingPair.flux hy]
-  refine supply_return hk hm hE hR hy ?_ hh hl ?_ hmin hb hb' hβ hfz ho₀ ?_ ?_
+  refine supply_return hk hm hE hR hy ?_ hh hl ?_ hmin hb hb' hβ hfz haS ho₀ ?_ ?_
   · linarith only [hr,hr',hp,hd,hE,hy.1 0,hy.1 3,hy.1 7]
   · linarith only [hr,hr',hp,hd,hE,hy.1 0,hy.1 3,hy.1 7]
   · linarith only [h₇,mul_le_mul_of_nonneg_left hy6 (mul_pos (hk 8) (hy.1 0)).le,
       mul_pos (mul_pos (hk 8) (hy.1 0)) hR]
   have hb₀ := mul_pos (mul_pos hb (hk 8)) (hy.1 0)
-  have hcost : y 3 + y 5 + y 0 ≤ 0.001 * R := by linarith only [hr,hd,hy.1 7,hE]
+  have hcost : y 3 + y 5 + 0.04 * y 0 ≤ 0.002 * R := by
+    linarith only [hr,hd,he,hy.1 7,hy.1 1,hy.1 2,hy.1 3,hy.1 5,hE]
   have hcat : k 10 * y 7 ≤ β * k 8 * y 0 * y 6 := by
     linarith only [congrArg (fun t => β * t) h₇,congrArg (fun t => t * y 7) hβ,
       mul_pos (mul_pos hb hm) (hy.1 7)]
   linarith only [hf,hcat,mul_le_mul_of_nonneg_left hcost hm.le,
+    mul_le_mul_of_nonneg_left hd hm.le,mul_le_mul_of_nonneg_left hr hm.le,
     mul_le_mul_of_nonneg_left hcost hb₀.le,mul_le_mul_of_nonneg_left hlow hb₀.le,
     mul_le_mul_of_nonneg_left hlow hm.le,mul_pos hb₀ (hy.1 7),
     mul_pos hm hR,mul_pos hb₀ hR,mul_pos hm (hy.1 0),mul_pos hb₀ (hy.1 0)]
+
+/-- Global stability for a predominantly free sensor with a small
+removal complex relative to ADP-bound sensor. -/
+theorem supply_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+    (hy : Growth.PositiveSteady k m E R y)
+    (hr : 35 * E ≤ R) (hp : y 6 + y 7 ≤ 0.30 * R)
+    (hlow : 0.24 * R ≤ y 6 + y 7)
+    (hfz : 0.99 * E ≤ y 1) (ho₀ : y 7 ≤ 0.018 * y 0) :
+    Global k m E R := by
+  have he : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E :=
+    congrFun (equilibrium_totals hm y hy.2) 0
+  exact supply_partition hk hm hE hy hr hp hlow
+    (by linarith only [he,hfz,hy.1 0,hy.1 2,hy.1 7]) ho₀
 
 end LeanTheory.CRN.Design.Critical.Driven

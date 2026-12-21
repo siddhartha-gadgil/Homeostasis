@@ -793,4 +793,4 @@ without certified integration error bounds.
 [248](248_tight.md) gives a single ADP-bound sensor fraction test at arbitrary positive kinetic rates.
 [249](249_passage.md) compares the whole sensor pool before ADP return and relaxes the single occupancy test twentyfold in (E−a)/a.
 [250](250_near.md) uses the joint sensor total to permit ADP occupancy down to 50/53 at all positive rates.
-[251](251_supply.md) permits arbitrarily large donor relative to ADP with predominantly free EnvZ.
+[251](251_supply.md) permits arbitrarily large donor relative to ADP when free EnvZ is at least 99 times the donor pool.

@@ -24,3 +24,17 @@ h = 0.01u and 0 < u ≤ 0.001. The catalytic flux is 20 and
 the load ratio is 29.456/(2.01u). This separates the result from
 the donor comparison of note 246 and allows arbitrarily strong
 competition. It does not imply that these occupancies occur in vivo.
+
+## Stronger partition theorem
+
+`supply_partition` replaces z ≥ 0.99E by 99U ≤ z. No lower bound
+on the overall free fraction remains. If a ≥ 2(z+t), note 246 applies
+directly because h+2U ≤ 0.03a. Otherwise the stock error 0.04aB
+and the donor error UB sum to at most 0.10(z+t)B. This gives the
+0.10 ATP coefficient in the generalized `supply_return`.
+
+For A ≤ D+F, use the signed contrast bound of `supply_ceiling`
+with E ≤ 1.02(z+t)+1.2a and B_rate z ≤ 1.018(A+m)a to retain the
+1.2a stock ceiling. For A ≥ D+F only the weighted stock ceiling
+is needed, since the wide output argument gives the regulator floor.
+The earlier 99 percent free theorem is now a direct corollary.
