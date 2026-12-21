@@ -494,3 +494,6 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Filters.regulator_test
 #print axioms LeanTheory.CRN.Design.Critical.Filters.regulator_floor
 #print axioms LeanTheory.CRN.Design.Critical.Filters.either_axis
+#print axioms LeanTheory.CRN.Design.Critical.Filters.scale_field
+#print axioms LeanTheory.CRN.Design.Critical.Filters.scale_global
+#print axioms LeanTheory.CRN.Design.Critical.Filters.scaled_axes

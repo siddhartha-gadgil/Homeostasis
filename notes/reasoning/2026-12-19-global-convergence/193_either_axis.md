@@ -61,3 +61,15 @@ floor divided by 2D₀. For R smaller than P₀ and the direct test
 cutoff, this covers all sensor levels above the floor uniformly in
 growth and transfer association (regulator_floor). Use the sensor
 cutoff in 191 as that floor to conclude.
+
+## Concentration units and uniformity in removal association
+
+[EnvZFilterScaling](../../../LeanTheory/Design/EnvZFilterScaling.lean)
+proves scaled_axes. For fixed positive first-order rates one threshold
+ρ>0 works whenever k min(E,R)<ρ, simultaneously for all b,k,m,E,R>0.
+Multiply the concentrations and both totals by k and use association
+rates b/k and 1. The scaled field is k times the original field.
+Uniform attraction on the scaled image of a compact core forces it to
+contain only the scaled equilibrium, by starting a complete path at
+time −T and evaluating it at time zero. This also covers slow removal
+association at fixed totals. The cutoff is qualitative.
