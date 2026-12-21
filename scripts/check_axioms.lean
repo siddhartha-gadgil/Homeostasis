@@ -807,3 +807,12 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Damping.ScaledFamily.separation
 #print axioms LeanTheory.CRN.Design.Critical.Damping.ScaledFamily.stable
 #print axioms LeanTheory.CRN.Design.Critical.Damping.ScaledFamily.vanishing
+#print axioms LeanTheory.CRN.Design.Critical.Damping.output_excess
+#print axioms LeanTheory.CRN.Design.Critical.Damping.output_budget
+#print axioms LeanTheory.CRN.Design.Critical.Damping.output_global
+#print axioms LeanTheory.CRN.Design.Critical.Damping.supply_output
+#print axioms LeanTheory.CRN.Design.Critical.Damping.output_scale
+#print axioms LeanTheory.CRN.Design.Critical.Damping.output_pools
+#print axioms LeanTheory.CRN.Design.Critical.Damping.concentration_readings
+#print axioms LeanTheory.CRN.Design.Critical.Damping.OutputExample.balances
+#print axioms LeanTheory.CRN.Design.Critical.Damping.OutputExample.separation
