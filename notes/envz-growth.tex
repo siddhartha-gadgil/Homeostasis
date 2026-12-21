@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 7b22861bd779ca73116103e1e3c80d32713b18c2/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 3d89a42909cc1a17f5b20c45d53ea5228bf510b1/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 7b22861bd779ca73116103e1e3c80d32713b18c2/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 3d89a42909cc1a17f5b20c45d53ea5228bf510b1/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -39,14 +39,14 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 For the eight-species EnvZ--OmpR model we verify in Lean global
 well-posedness from nonnegative data and global asymptotic stability
 under thirtyfold OmpR excess or greater, $20$--$30\%$ equilibrium
-phosphorylation and one of four kinetic tests. At thirty-fivefold
-excess another test omits ADP capture, transfer and growth rates. Attraction
+phosphorylation and one of four kinetic tests. At arbitrary totals, sufficiently
+slow consecutive binding relative to dilution also suffices. Attraction
 is uniform on compact sets of admissible starts at fixed parameters.
 The hypotheses lack joint experimental verification.
 Separately, when seven first-order rates are near a common value,
 polyhedral certificates and a higher-dimensional Bendixson
 argument give global convergence for all growth rates, totals,
-association rates and transfer-complex exit rates. Both results
+association rates and transfer-complex exit rates. These results
 allow arbitrary starting totals at positive growth. At zero growth
 the conserved totals and an exceptional stationary mixture matter.
 For any positive kinetics and EnvZ total, Lean verifies global
@@ -133,17 +133,17 @@ growth rates and totals remains open.
 \textbf{Combining abundance and phosphorylation.}
 Theorem~\ref{thm:measured} combines $I/E\ge30$ and $20$--$30\%$
 equilibrium phosphorylation with one of four kinetic tests.
-Other tests use low ADP occupancy or rapid return to ADP-bound
-states (Theorems~\ref{thm:stock} and~\ref{thm:cycle}).
-At $I/E\ge35$, Theorem~\ref{thm:assayrelease} uses total
-OmpR-P without transfer or ADP capture data. Relative sensor abundances can
-instead be combined with rate orderings or two steady fluxes
-(Theorems~\ref{thm:assayorder} and~\ref{thm:fluxbudget}).
-At fixed totals, Theorem~\ref{thm:slowchem} derives the fraction
-range even as ADP capture and removal chemistry independently
-slow down. Counts \cite{CI} and fractions
-\cite{BWS} come from different strains. For rare ADP binding,
-Theorem~\ref{thm:rarecomplete} needs no output measurement.
+At $I/E\ge35$, total OmpR-P, relative sensor abundances or
+steady fluxes offer different tests (Theorems~\ref{thm:assayrelease},
+\ref{thm:assayorder} and~\ref{thm:fluxbudget}). Counts \cite{CI}
+and fractions \cite{BWS} come from different strains.
+
+\textbf{Without a phosphorylation measurement.}
+At positive growth Theorem~\ref{thm:drivencapture} allows
+any protein ratio. It compares dilution with the product of
+ADP and OmpR-P capture rates. Slow ADP capture can compensate
+for fast OmpR-P binding. Theorem~\ref{thm:slowchem} also treats
+independently slow ADP capture and removal chemistry.
 
 \textbf{How long can recovery take?} With both free regulator pools
 very large, Theorem~\ref{thm:tentdecay} bounds the time to a
@@ -363,9 +363,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 7b22861bd779ca73116103e1e3c80d32713b18c2/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 3d89a42909cc1a17f5b20c45d53ea5228bf510b1/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 7b22861bd779ca73116103e1e3c80d32713b18c2/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 3d89a42909cc1a17f5b20c45d53ea5228bf510b1/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9878,7 +9878,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 7b22861bd779ca73116103e1e3c80d32713b18c2/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 3d89a42909cc1a17f5b20c45d53ea5228bf510b1/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10425,7 +10425,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 7b22861bd779ca73116103e1e3c80d32713b18c2/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 3d89a42909cc1a17f5b20c45d53ea5228bf510b1/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -11907,6 +11907,195 @@ endpoints and gives no uniform settling time over the parameter
 range. These rates illustrate the model without physiological
 calibration.
 
+\subsection*{Two consecutive binding steps at arbitrary protein totals}
+Formation of the removal complex requires ADP capture by free
+EnvZ followed by OmpR-P binding to ADP-bound EnvZ. Dilution
+acts during both waits. A bound on the product of these binding
+rates can therefore suffice without an abundance ratio, sensor
+distribution or phosphorylation measurement.
+
+\begin{theorem}[Two binding rates and dilution]\label{thm:drivencapture}
+For any positive kinetics, dilution $m>0$ and target totals
+$E,I>0$, suppose
+\[
+                         kB(5I+E)\le m^2 .
+\]
+Then the unique positive equilibrium is globally asymptotically
+stable from every nonnegative initial state, with uniform
+attraction on compact sets at fixed parameters.
+\end{theorem}
+
+We first prove a more flexible comparison using the equilibrium
+and individual rates. On a compact set of complete trajectories
+with the prescribed totals take differences from the positive
+equilibrium. Put
+\[
+\begin{aligned}
+ X&=\Delta(a+h),& H&=\Delta h,& v&=\Delta(y+h),&
+ d&=v+\Delta c,& T&=\Delta t,\\
+ q&=\frac{CF}{D+F},&\alpha&=q/B,& g&=br,& j&=bp_*,&
+ s&=\partial_\tau+m .
+\end{aligned}
+\]
+Only $g$ in the transfer row varies with the current substrate.
+Use the coordinates
+\[
+ w_t=\Delta(p+c)+v,\qquad w_z=w_t+\frac{F}{D+F}T,\qquad
+ w_a=w_z-\alpha X .
+\]
+Conservation gives $\Delta r=-d$ and
+$\Delta z=-X-T-\Delta(p+c)$. Substitution in the balances,
+using $b\Delta(pr)=g\Delta p+j\Delta r$, yields
+\[
+\begin{aligned}
+ s w_a&=A(w_z-w_a)-(O+A\alpha)H,\\
+ s w_z&=B(w_a-w_z)+\frac{CD}{D+F}(w_t-w_z)+q(v-w_z)-OH,\\
+ s w_t&=(D+F)(w_z-w_t)-OH,\\
+ s v&=J(d-v)-OH,\\
+ s d&=g(w_t-d)-jd+U(v-d)-OH,\\
+ s H&=ky(X-H)+ka_*(v-H)-(N+O)H .
+\end{aligned}
+\]
+The first five equations receive the same sign of forcing from
+the removal complex, as in the
+\gc{168_single_input.md}{single-input reduction}.
+\proofs{\lean{EnvZDrivenRows}{46}{transformed},
+\lean{EnvZDrivenRows}{59}{coordinates}.}
+
+\begin{proposition}[Comparison driven by the removal complex]
+\label{prop:driven}
+Keep positive kinetics, dilution and totals. Suppose constants
+$a_1,z_1,t_1,v_1,d_1$ satisfy
+\[
+\begin{aligned}
+ A(z_1-a_1)+O+A\alpha&\le ma_1,\\
+ B(a_1-z_1)+\frac{CD}{D+F}(t_1-z_1)+q(v_1-z_1)+O&\le mz_1,\\
+ (D+F)(z_1-t_1)+O&\le mt_1,\\
+ J(d_1-v_1)+O&\le mv_1,\\
+ t_1\le d_1,\qquad U(v_1-d_1)+O&\le md_1 .
+\end{aligned}
+\]
+Then the absolute maxima of $w_a,w_z,w_t,v,d$ on such a
+nonempty compact set are bounded respectively by these
+constants times $H_0=\max|H|$. The stability conclusion of
+Theorem~\ref{thm:drivencapture} follows if also
+\[
+ k\left[I\max\left\{0,\frac{z_1+a_1}{\alpha}-1\right\}
+            +a_*(v_1-1)\right]<N+O+m .
+\]
+\end{proposition}
+\begin{proof}
+Suppose the largest excess of an absolute maximum over its
+proposed bound is positive. At an attaining point multiply
+all deviations by the sign of the active coordinate, so it
+attains its positive maximum and has zero derivative along a
+complete trajectory. Each difference in its row is at most
+the difference of the corresponding constants times $H_0$,
+since the common excess cancels. At a peak of $d$ the terms
+$g(w_t-d)$ and $-jd$ are then nonpositive. The forcing is
+bounded above by substituting $H=-H_0$. The comparisons thus
+leave the strictly positive dilution loss on the excess
+uncompensated, a contradiction.
+
+If $H_0>0$, orient a peak of $H$ positively. Use
+$X=(w_z-w_a)/\alpha$ and $0\le y\le I$ in its equation.
+The right side of the strict comparison must then be at most
+the left side. Thus $H_0=0$. The other five maxima vanish,
+which recovers the equilibrium by conservation. The same
+holds on every compact set of complete limiting trajectories.
+The compact-family argument gives uniform attraction and
+stability, including from other initial totals since both totals
+relax to their targets.
+\end{proof}
+\proofs{\lean{EnvZDrivenRows}{71}{peaks_exist},
+\lean{EnvZDrivenRows}{79}{tangent},
+\lean{EnvZDrivenRows}{92}{oriented_peak},
+\lean{EnvZDrivenGlobal}{33}{comparison},
+\lean{EnvZDrivenRows}{116}{recover},
+\lean{EnvZDrivenGlobal}{105}{close}.}
+
+\begin{proof}[Proof of Theorem~\ref{thm:drivencapture}]
+Put $c_0=(q+O)/m$. Since $B\alpha=q$, the first five
+comparisons hold with $(c_0+\alpha,c_0,c_0,c_0,c_0)$.
+Write $X_0,T_0,P_0'$ for the absolute maxima of $X,T,\Delta(p+c)$.
+Then
+\[
+ \alpha(X_0-H_0)\le2c_0H_0,\qquad
+ P_0'\le2c_0H_0,\qquad \max|v|\le c_0H_0 .
+\]
+For small $q$ avoid division by $\alpha$. At separate peaks
+of $X$ and $T$, use $sX=B\Delta z-A(X-H)$ and
+$sT=C\Delta z-(D+F)T$ to obtain
+\[
+ (A+B+m)X_0\le AH_0+B(T_0+P_0'),\qquad T_0\le X_0+P_0' .
+\]
+Thus $m(X_0-H_0)\le2BP_0'$. If $q\le m$, this gives
+\[
+ m^2(X_0-H_0)\le4B(O+m)H_0 .
+\]
+If $q\ge m$, the first bound with $\alpha=q/B$ gives the
+same estimate using $m(q+O)\le q(m+O)$.
+
+At equilibrium $ma_*\le Bz_*$, and
+\[
+ qz_*\le(F+m)t_*=Oh_*+m(y_*+h_*+t_*+p_*+c_*)
+ \le OI+m(I+E).
+\]
+Since $z_*\le E$, we get $ma_*(q+O)\le B(I+E)(O+m)$.
+At a positive oriented peak $H_0$ multiply the last row by
+$m^2$ and use these estimates for the terms in $X-H$ and
+$v-H$. This gives
+\[
+ (N+O+m)m^2H_0\le kB(5I+E)(O+m)H_0
+ \le m^2(O+m)H_0 ,
+\]
+impossible since $N>0$. Hence $H_0=0$ and the preceding
+reconstruction proves the theorem.
+\end{proof}
+\proofs{\lean{EnvZDrivenStock}{20}{supply},
+\lean{EnvZDrivenStock}{28}{flat},
+\lean{EnvZDrivenStock}{40}{conservation},
+\lean{EnvZDrivenStock}{51}{stock_direct},
+\lean{EnvZDrivenStock}{96}{stock_uniform},
+\lean{EnvZDrivenCapture}{21}{equilibrium_cost},
+\lean{EnvZDrivenCapture}{54}{capture_global},
+\gc{210_capture.md}{two binding steps}.}
+
+Neither transfer kinetics, ADP release nor chemical exit rates
+of the removal complex enter the product comparison. One binding
+rate may grow without bound as the other decreases. The test is
+sufficient and gives no common relaxation time across such changes.
+
+\begin{corollary}[Fast OmpR-P association with slow ADP capture]
+Take $E=m=1$, $I=35$, $C=116$, $D=U=1$, $F=376/15$ and $J=14$.
+Assume all rates positive and
+\[
+ B\le1/100,\qquad b\ge160/11,\qquad kB\le1/176,\qquad OB\le1/100 .
+\]
+Then the equilibrium is globally asymptotically stable and
+$7\le y_*+h_*\le8.1$. If $A\le1$, the weight in
+Theorem~\ref{thm:splitweights} satisfies $\gamma\alpha>40$.
+\end{corollary}
+\begin{proof}
+Since $5I+E=176$, Theorem~\ref{thm:drivencapture} applies.
+Suppress equilibrium stars. As before,
+$14c=y+h+Oh$, $Ft=15c+p$, $z=7t/30$ and $bpr=16c$.
+The upper bound follows from $1\ge c+37t/30$ as in
+Theorem~\ref{thm:fixedcapture}. If $y+h<7$, then $r\ge27$,
+$a+h\le Bz\le z/100$ and $Oh\le OBz\le z/100$.
+Thus $27p\le1.1c$ and $14c<7+z$, giving the same contradiction
+to the sensor total as in Theorem~\ref{thm:fixedcapture}.
+When $A\le1$, $Bz=(A+1)a+h\le2(a+h)$, so
+$\gamma\ge B/(B+2)\ge10B/21$. Since $B\alpha>100$, this
+excludes the earlier condition $\gamma\alpha\le1$.
+\end{proof}
+\proofs{\lean{EnvZDrivenFamily}{21}{capture_family}.}
+The family permits arbitrarily fast transfer association and
+removal-complex dissociation even at fixed $B$. As $B$ decreases,
+$k$ can increase while the phosphorylated fraction stays in the
+stated range. These rates illustrate the model and have no joint
+experimental calibration.
+
 \subsection*{A relaxation time when both free regulator pools are abundant}
 When both free OmpR and free OmpR-P greatly outnumber EnvZ,
 redistribution of sensor can change only a small fraction of
@@ -13096,7 +13285,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 7b22861bd779ca73116103e1e3c80d32713b18c2/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 3d89a42909cc1a17f5b20c45d53ea5228bf510b1/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -13470,7 +13659,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 7b22861bd779ca73116103e1e3c80d32713b18c2/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 3d89a42909cc1a17f5b20c45d53ea5228bf510b1/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -13512,8 +13701,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 7b22861bd779ca73116103e1e3c80d32713b18c2/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 7b22861bd779ca73116103e1e3c80d32713b18c2/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 3d89a42909cc1a17f5b20c45d53ea5228bf510b1/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 3d89a42909cc1a17f5b20c45d53ea5228bf510b1/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -13740,7 +13929,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 7b22861bd779ca73116103e1e3c80d32713b18c2/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 3d89a42909cc1a17f5b20c45d53ea5228bf510b1/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
