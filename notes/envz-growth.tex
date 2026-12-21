@@ -23,9 +23,9 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 62f311efbb20c14582a7b7aa88144cb9fd57917e/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo dc3a6a9642451b34a1fb41617be69401201e6703/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 62f311efbb20c14582a7b7aa88144cb9fd57917e/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo dc3a6a9642451b34a1fb41617be69401201e6703/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -8198,7 +8198,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 62f311efbb20c14582a7b7aa88144cb9fd57917e/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo dc3a6a9642451b34a1fb41617be69401201e6703/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{124}{physical_feedback}.}
@@ -8530,6 +8530,46 @@ proves convergence on the prescribed totals.
 \lean{EnvZMeasured}{53}{measured_convergence}.}
 The \gc{176_competition.md}{research note} also gives a
 convexity reduction with \gc{computations/verify_competition.py}{rational checks}.
+
+\begin{theorem}[Return after a change of protein totals]
+\label{thm:measuredreturn}
+Assume the rates, target totals and positive equilibrium
+$\mathbf x_*$ of Theorem~\ref{thm:measured} satisfy its hypotheses
+with $m>0$. Allow arbitrary initial totals. Every nonnegative
+forward solution approaches $\mathbf x_*$ arbitrarily closely
+at arbitrarily late times. Through each point of its cluster set
+passes a complete solution in that set which tends to
+$\mathbf x_*$ forward in time and has $\mathbf x_*$ as an
+accumulation point backward in time.
+\end{theorem}
+\begin{proof}
+Summing the field over the two proteins gives actual totals
+$E+C_Ee^{-mt}$ and $I+C_Ie^{-mt}$ for constants $C_E,C_I$.
+Nonnegativity bounds the concentrations, and the nonempty
+compact cluster set lies on the target totals. Translating
+time along a sequence approaching any given cluster point and
+taking a locally uniform limit produces a complete solution
+through that point in the cluster set. By
+Theorem~\ref{thm:measured} this solution tends to $\mathbf x_*$,
+so the original cluster set contains $\mathbf x_*$ by closedness.
+The same argument on the backward accumulation set of the
+complete solution gives the last assertion. Indeed that set is
+again nonempty and compact, and translating toward negative
+infinity gives complete solutions there to which the same
+forward convergence theorem applies.
+\end{proof}
+\proofs{\lean{EnvZRelaxation}{23}{relaxation},
+\lean{EnvZRelaxation}{52}{relaxed_box},
+\lean{EnvZRelaxation}{86}{past_return},
+\lean{EnvZRelaxation}{114}{measured_return}.}
+
+For example, a change in synthesis targets can leave a cell
+with excess EnvZ relative to the new target at the start of
+observation. Under the stated conditions all eight concentrations
+then approach their new steady values simultaneously along a
+sequence of late times. This return result alone allows later
+departures. A Lean proof of convergence from arbitrary initial
+totals still requires control of those excursions.
 
 \page{When free EnvZ rarely binds ADP}
 \label{sec:rareadp}
@@ -9538,7 +9578,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 62f311efbb20c14582a7b7aa88144cb9fd57917e/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo dc3a6a9642451b34a1fb41617be69401201e6703/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -9912,7 +9952,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 62f311efbb20c14582a7b7aa88144cb9fd57917e/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo dc3a6a9642451b34a1fb41617be69401201e6703/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -9954,8 +9994,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 62f311efbb20c14582a7b7aa88144cb9fd57917e/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 62f311efbb20c14582a7b7aa88144cb9fd57917e/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo dc3a6a9642451b34a1fb41617be69401201e6703/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo dc3a6a9642451b34a1fb41617be69401201e6703/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -10182,7 +10222,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 62f311efbb20c14582a7b7aa88144cb9fd57917e/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo dc3a6a9642451b34a1fb41617be69401201e6703/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
