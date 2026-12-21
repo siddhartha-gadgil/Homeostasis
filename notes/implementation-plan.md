@@ -651,3 +651,8 @@ LeanTheory.Design.EnvZLog builds. Phase.removal_identity, capped_lipschitz
 and capped_sign have standard axioms only. This covers note 180 equation
 (5), the global finite difference bound used in (6), and the discarded
 tail sign. It does not yet establish (2), (4) or (6).
+
+LeanTheory.Design.EnvZEnergy builds. Phase.weighted_flow has only standard
+axioms. It replaces both differentiations in (4) with a single weighted
+inequality, also controlling a'/(ka). Deduction of uniform constants from
+the grouped estimates, (2) and (6) remains to be checked.

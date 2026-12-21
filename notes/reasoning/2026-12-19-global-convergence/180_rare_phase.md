@@ -373,3 +373,25 @@ A c (H(a,j) − H(b,l) + (j−l)/(ka)), since the difference is
 A c (a−b) + A l (a−c)/(ka) ≥ 0. Bound A c by M and c/a by 1,
 then interchange a,b and j,l. Phase.capped_sign proves the pointwise
 sign at M = BE. The averaged estimates (2), (4) and (6) are separate.
+
+### A shorter weighted estimate for (4)
+
+[EnvZEnergy](../../../LeanTheory/Design/EnvZEnergy.lean) proves
+Phase.weighted_flow for the eight-species equations. This supersedes
+the two successive multipliers in the proof of (4). Write x=X', U=u',
+b=Bz'−mx, w=Jc'−Ox−mU, ℓ=a'/a. Differentiate
+A(a')²/(2ka)+x²/2−xU. With j>0 and a'≤j, completing two squares gives
+\[
+ [A(a')^2/2+Aj\ell^2/(4k)]
+ \le [b(x-U)-xw+O^2 x^2/(2A)+A(j')^2/(kj)] .
+\]
+The exact pointwise gap after subtracting the derivative is
+$(Aa'+Ox)^2/(2A)+(A/k)((2j'-j\ell)^2/(4j)+(j-a')\ell^2/2)$.
+Thus (4) follows by Cauchy–Schwarz and the grouped derivative bounds,
+since A is bounded below, A/k bounded above and j bounded below.
+There is no need for preliminary control of u'' or a separate
+logarithmic derivative identity. Moreover (a'/(ka))² is bounded by
+4/(Akj) times the second cost term, and A(a')²/(ka) is exactly
+4a/j times that term. This also avoids requiring a small pointwise
+1/(ka) in these two error estimates. The integrated inequality is checked.
+The uniform constant deductions here are still informal.

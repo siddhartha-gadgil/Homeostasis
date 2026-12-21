@@ -67,6 +67,7 @@ public import LeanTheory.Design.EnvZAverage
 public import LeanTheory.Design.EnvZBest
 public import LeanTheory.Design.EnvZBoundOutput
 public import LeanTheory.Design.EnvZBoxes
+public import LeanTheory.Design.EnvZEnergy
 public import LeanTheory.Design.EnvZFeasibility
 public import LeanTheory.Design.EnvZFlow
 public import LeanTheory.Design.EnvZGrowth
