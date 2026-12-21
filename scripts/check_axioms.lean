@@ -411,3 +411,5 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Sensor.rare_balances
 #print axioms LeanTheory.CRN.Design.Sensor.rare_test
 #print axioms LeanTheory.CRN.Design.Sensor.unbounded_competition
+#print axioms LeanTheory.CRN.Design.Critical.estimate
+#print axioms LeanTheory.CRN.Design.Critical.critical_relaxation

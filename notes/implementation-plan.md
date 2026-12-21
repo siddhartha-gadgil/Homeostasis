@@ -6,6 +6,8 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 
 ## 0. Current status
 
+[Critical relaxation](reasoning/2026-12-19-global-convergence/182_critical.md) gives all-rate convergence on and below the undiluted threshold and sharp aggregate decay at equality.
+
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal
 homeostasis, robust perfect adaptation (RPA), persistence and stability of deterministic
