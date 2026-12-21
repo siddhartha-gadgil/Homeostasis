@@ -307,3 +307,7 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Phase.compact_exclusion
 #print axioms LeanTheory.LimitPaths.forward
 #print axioms LeanTheory.CRN.Design.Phase.steady_cluster
+#print axioms LeanTheory.SkewCompression.compress
+#print axioms LeanTheory.SkewCompression.corrected
+#print axioms LeanTheory.CRN.Design.Phase.gram_margin
+#print axioms LeanTheory.CRN.Design.Phase.window_margin

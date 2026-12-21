@@ -703,3 +703,11 @@ on prescribed totals with its tail in the coefficient neighborhood and
 X near a positive limit. The complete library builds and scripts/check_axioms.lean
 passes for 10,283 declarations. Remaining steps include excluding excursions
 from a steady accumulation point, localization, and the other regimes.
+
+### Finite-interval phase estimate
+
+SkewCompression.compress and Phase.window_margin (EnvZWindow) prove
+the five-signal estimate with explicit quadratic endpoint corrections
+under a Gram boundary identity. Next instantiate the identity on
+trajectories and control the storage, logarithm and tracking boundary
+terms in the nonlinear estimate. See note 180.

@@ -522,3 +522,24 @@ contradicting the source bound. Thus compact_exclusion gives a
 steady accumulation point. No two-sided existence is assumed for
 the original solution. Convergence still needs an attraction or
 no-return argument, and entry into this neighborhood is separate.
+
+### Finite intervals and boundary traces
+
+LeanTheory.SkewCompression.compress constructs a skew operator from
+pairwise skew identities alone. To see why dependence is harmless,
+pair a linear combination of proposed derivatives with the generators.
+If the original combination vanishes, the derivative combination is
+orthogonal to their span, so projecting removes the ambiguity.
+For data x,d with Gram boundary form b*b − a*a (outer products),
+attach the two traces a,b to x and a/2,−b/2 to d. The new boundary
+form is zero by SkewCompression.corrected.
+
+EnvZWindow proves Phase.window_margin. Write Q(x,d) for the pairing
+plus M times the four squared row residuals minus ε times the sum of
+the five squared norms and minus one quarter of the first squared
+norm. Then Q(x,d)+Q(a,a/2)+Q(b,−b/2) ≥ 0 under the Gram boundary
+identity, with ε,M uniform in the space. This gives an algebraic
+finite-interval alternative to using an invariant probability.
+The application to time integrals and nonlinear endpoint estimates
+remain to be proved. Aim to bound the total integrated squared
+velocity on long intervals and exclude recurrent excursions.
