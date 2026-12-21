@@ -635,3 +635,15 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Damping.slow_range
 #print axioms LeanTheory.CRN.Design.Critical.Damping.slow_family
 #print axioms LeanTheory.CRN.Design.Critical.Damping.slow_separate
+#print axioms LeanTheory.CRN.Design.Critical.Driven.transformed
+#print axioms LeanTheory.CRN.Design.Critical.Driven.coordinates
+#print axioms LeanTheory.CRN.Design.Critical.Driven.oriented_peak
+#print axioms LeanTheory.CRN.Design.Critical.Driven.recover
+#print axioms LeanTheory.CRN.Design.Critical.Driven.comparison
+#print axioms LeanTheory.CRN.Design.Critical.Driven.close
+#print axioms LeanTheory.CRN.Design.Critical.Driven.flat
+#print axioms LeanTheory.CRN.Design.Critical.Driven.stock_direct
+#print axioms LeanTheory.CRN.Design.Critical.Driven.stock_uniform
+#print axioms LeanTheory.CRN.Design.Critical.Driven.equilibrium_cost
+#print axioms LeanTheory.CRN.Design.Critical.Driven.capture_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.capture_family

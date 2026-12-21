@@ -30,6 +30,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Equilibrium substrate](reasoning/2026-12-19-global-convergence/207_peak.md) replaces the whole regulator pool in the binding comparison and yields an ordering test.
 [Steady fluxes](reasoning/2026-12-19-global-convergence/208_flux.md) give a stability test covering a dilution-dominated example.
 [Removal occupancy](reasoning/2026-12-19-global-convergence/209_complex.md) gives separate weights and an independent two-parameter limit.
+[Two binding steps](reasoning/2026-12-19-global-convergence/210_capture.md) give a global theorem without a phosphorylation or protein ratio assumption.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

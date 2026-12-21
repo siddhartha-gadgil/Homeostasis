@@ -155,6 +155,11 @@ public import LeanTheory.Design.EnvZFluxSample
 public import LeanTheory.Design.EnvZComplexPeak
 public import LeanTheory.Design.EnvZComplexGlobal
 public import LeanTheory.Design.EnvZComplexFamily
+public import LeanTheory.Design.EnvZDrivenRows
+public import LeanTheory.Design.EnvZDrivenGlobal
+public import LeanTheory.Design.EnvZDrivenStock
+public import LeanTheory.Design.EnvZDrivenCapture
+public import LeanTheory.Design.EnvZDrivenFamily
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay

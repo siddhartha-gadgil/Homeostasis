@@ -745,3 +745,5 @@ without certified integration error bounds.
 [208](208_flux.md) compares steady fluxes using the full phosphorylation and transfer time.
 
 [209](209_complex.md) separates removal occupancy and ADP stock, allowing two independently slow reaction speeds.
+
+[210](210_capture.md) proves stability from the product of two binding rates with arbitrary other kinetics and totals.
