@@ -25,7 +25,7 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo fdd11646434e46d5e40be48ed33045aed49d7536/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo aaa20689f0eb62cba256b6cd5a40fe75ac09b1de/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -7816,6 +7816,91 @@ This comparison uses the same hypothetical fraction and
 assumes no pre-existing phosphate on the proteins. A stimulus
 applied to a culture already carrying OmpR-P would need a
 different initial condition.
+
+\Needspace{18\baselineskip}
+\subsection*{Four steps from free EnvZ to phosphorylated OmpR}
+Corollary~\ref{cor:risetime} allows ATP to be bound initially.
+Starting instead with free EnvZ adds a wait for ATP binding
+before autophosphorylation, capture of OmpR and phosphate
+delivery. We can retain both ATP dissociation and unsuccessful
+capture in a comparison that also works during changing growth.
+
+\begin{theorem}[Four-step bound on total phosphorylation]\label{thm:latency}
+Start on prescribed totals $E,I$. Allow continuous positive
+kinetic rates and continuous $m\ge0$, with synthesis at the
+instantaneous rates $mE,mI$. Put $g=bI$, $L=\partial_s+m$ and
+\[
+ P=y+h,\quad V=c+P,\quad W=p+c+P,\quad X=t+p+c+P .
+\]
+A simultaneous upper bound on these four quantities at every
+time is the solution from their initial values with equality in
+\[
+ \begin{aligned}
+ LX&\le C(E-X+P)-D(X-W),& LW&\le F(X-W),\\
+ LV&\le g(W-V)-U(V-P),& LP&\le J(V-P).
+ \end{aligned}
+\]
+For constant rates and $z(0)=E$, $r(0)=I$,
+\[
+ P(s)\le \frac{ECFbIJ}{24}s^4 ,
+ \qquad
+ P(s)\ge\varphi I\ \Longrightarrow\
+ s\ge\left(\frac{24\varphi}{ECFbJ}\right)^{1/4}
+ \quad(0<\varphi\le1).
+\]
+The quartic coefficient is sharp at the start. For constant
+rates with $m>0$ and any initial allocation,
+\[
+ \limsup_{s\to\infty}P(s)\le\frac{ECFgJ}{Q_1Q_2-CFgJ},
+ \quad Q_1=(m+C)(m+F)+Dm,\quad Q_2=(m+g)(m+J)+Um .
+\]
+\end{theorem}
+
+\textbf{Proof.} The omitted losses in the $X,W,V,P$ equations
+are $C(a+h)+Oh$, $Oh$, $b(I-r)p+Oh$ and $Oh$ respectively.
+The equality system has nonnegative off-diagonal entries, so
+variation of constants proves the \gc{174_latency.md}{comparison}
+even for varying rates.
+
+In that system the four amounts
+$E-X+P,X-W,W-V,V-P$ sum to $E$. They describe a sensor
+cycling through the free, ATP-bound, phosphorylated and
+transfer-complex states, with reset to free sensor at rate $m$.
+They stay nonnegative. From the all-free start,
+$X-W\le CEs$, so $W-V\le W-P\le FCEs^2/2$ by integrating
+the supply into the two phosphorylated sensor states.
+Then $V-P\le gFCEs^3/6$. Integrating the delivery rate gives
+the quartic bound. In the original equations the leading terms
+of $t,p,c$ are respectively $CEs$, $FCEs^2/2$ and
+$gFCEs^3/6$ by Taylor expansion. Since $0\le h\le P$,
+$P'=Jc-Oh-mP$ gives the same leading coefficient.
+
+At fixed positive growth the equality matrix has row sums
+at most $-m$, so every solution approaches its stationary
+value. Eliminating $X,V$ there gives $Q_1W=CF(E+P)$ and
+$Q_2P=gJW$. Solving yields the ceiling.
+
+The regulator total cancels from the fractional rise bound
+because even the fastest allowed capture per EnvZ-P is $bI$.
+This cancellation gives no independence of the actual response
+from abundance. In particular, free substrate can be depleted.
+For positive growth $Q_1>C(m+F)$ and $Q_2>g(m+J)$, so the
+new ceiling is strictly below the two-step supply ceiling in
+Corollary~\ref{cor:risetime}. Neither estimate requires
+convergence or a measurement of the ADP-bound pool.
+
+\textbf{Using the ceiling to test convergence.}
+Denote the four-step ceiling by $P_b$. In the stationary
+comparison system $V=(1+m/J)P_b$. Hence
+$\limsup V\le(1+m/J)P_b$ in the original model and
+\[
+            br_*\ge b\big(I-(1+m/J)P_b\big)
+\]
+since $r=I-V$. This can certify the capture condition of
+Theorem~\ref{thm:freecapture} under its other hypotheses.
+Comparison from the infinite past gives the same bounds on
+compact invariant sets, so one can also take $Y_b=\min(I,P_b)$
+in Theorem~\ref{thm:fluxform}.
 
 \Needspace{32\baselineskip}
 \subsection*{Conclusions}
