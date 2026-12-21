@@ -38,3 +38,11 @@ with E ≤ 1.02(z+t)+1.2a and B_rate z ≤ 1.018(A+m)a to retain the
 1.2a stock ceiling. For A ≥ D+F only the weighted stock ceiling
 is needed, since the wide output argument gives the regulator floor.
 The earlier 99 percent free theorem is now a direct corollary.
+
+## Kinetic sufficient condition
+
+`supply_test` dispenses with individual sensor measurements. In the
+same stimulated range r ≥ 0.67R and y ≤ 0.30R. Set
+g(r) = Jbr/(br+I+J+m), increasing in r. Since (m+g(r))U = qₘz
+and Qh = kay, sufficient conditions are 99qₘ ≤ m+g(0.67R)
+and 0.30kR ≤ 0.018Q. These remain additional kinetic assumptions.
