@@ -829,3 +829,13 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Damping.sparse_budget
 #print axioms LeanTheory.CRN.Design.Critical.Damping.sparse_global
 #print axioms LeanTheory.CRN.Design.Critical.Damping.sparse_separation
+#print axioms LeanTheory.CRN.Design.Critical.GrowingPair.upper_strict
+#print axioms LeanTheory.CRN.Design.Critical.GrowingPair.flux
+#print axioms LeanTheory.CRN.Design.Critical.GrowingPair.exit_identity
+#print axioms LeanTheory.CRN.Design.Critical.GrowingPair.mass
+#print axioms LeanTheory.CRN.Design.Critical.GrowingPair.line
+#print axioms LeanTheory.CRN.Design.Critical.GrowingPair.bound_identity
+#print axioms LeanTheory.CRN.Design.Critical.GrowingPair.growing_global
+#print axioms LeanTheory.CRN.Design.Critical.GrowingPair.calibrated_global
+#print axioms LeanTheory.CRN.Design.Critical.GrowingPair.pair_balances
+#print axioms LeanTheory.CRN.Design.Critical.GrowingPair.pair_test

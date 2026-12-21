@@ -199,6 +199,8 @@ public import LeanTheory.Design.EnvZOutputExample
 public import LeanTheory.Design.EnvZPairedRates
 public import LeanTheory.Design.EnvZSparseRemoval
 public import LeanTheory.Design.EnvZSparseExample
+public import LeanTheory.Design.EnvZGrowingPair
+public import LeanTheory.Design.EnvZGrowingExample
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay
