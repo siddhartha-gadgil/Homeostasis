@@ -21,6 +21,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [ADP occupancy](reasoning/2026-12-19-global-convergence/198_occupancy.md) gives global stability even when both ADP exchange rates become small at positive growth.
 [Rapid ADP return](reasoning/2026-12-19-global-convergence/199_return.md) covers high ADP occupancy using a free-regulator floor and four linear inequalities.
 [Slow and zero growth](reasoning/2026-12-19-global-convergence/200_slow_growth.md) removes the supply condition by using a preliminary pool estimate.
+[Catalytic damping](reasoning/2026-12-19-global-convergence/201_damping.md) gives a global theorem using a free ADP measurement and catalytic flux.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

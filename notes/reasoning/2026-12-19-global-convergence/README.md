@@ -727,3 +727,5 @@ without certified integration error bounds.
 [199](199_return.md) handles rapid return to the ADP branch using a phosphate supply bound.
 
 [200](200_slow_growth.md) extends the rapid return proof to zero growth using the initial free-pool estimate.
+
+[201](201_damping.md) uses catalytic removal as damping and proves a global test at intermediate free ADP occupancy.

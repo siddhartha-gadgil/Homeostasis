@@ -136,6 +136,10 @@ public import LeanTheory.Design.EnvZResidence
 public import LeanTheory.Design.EnvZResidenceGlobal
 public import LeanTheory.Design.EnvZResidenceExample
 public import LeanTheory.Design.EnvZResidenceClass
+public import LeanTheory.Design.EnvZSectorEnergy
+public import LeanTheory.Design.EnvZSectorLoop
+public import LeanTheory.Design.EnvZSectorGlobal
+public import LeanTheory.Design.EnvZSectorMeasured
 public import LeanTheory.Design.EnvZStockExample
 public import LeanTheory.Design.EnvZWeightedNorm
 public import LeanTheory.Design.EnvZFilterGain

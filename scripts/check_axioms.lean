@@ -555,3 +555,12 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Filters.fast_cycle_global
 #print axioms LeanTheory.CRN.Design.Critical.Filters.closed_balances
 #print axioms LeanTheory.CRN.Design.Critical.Filters.closed_strict
+#print axioms LeanTheory.CRN.Design.Sensor.SectorEnergy.dissipate
+#print axioms LeanTheory.CRN.Design.Sensor.SectorEnergy.window
+#print axioms LeanTheory.CRN.Design.Sensor.SectorEnergy.root
+#print axioms LeanTheory.CRN.Design.Sensor.SectorEnergy.triangle
+#print axioms LeanTheory.CRN.Design.Sensor.SectorEnergy.endpoint
+#print axioms LeanTheory.CRN.Design.Critical.Damping.sector_global
+#print axioms LeanTheory.CRN.Design.Critical.Damping.measured
+#print axioms LeanTheory.CRN.Design.Critical.Damping.balances
+#print axioms LeanTheory.CRN.Design.Critical.Damping.separation
