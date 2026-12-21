@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 8dff72a26c7aff665a244b20829f3a54bfff37f9/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 12ffbdc04c4dfb5d304a5a27f10404f55a01a922/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 8dff72a26c7aff665a244b20829f3a54bfff37f9/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 12ffbdc04c4dfb5d304a5a27f10404f55a01a922/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -39,8 +39,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 For the eight-species EnvZ--OmpR model we verify in Lean global
 well-posedness from nonnegative data and global asymptotic stability
 under thirtyfold OmpR excess or greater, $20$--$30\%$ equilibrium
-phosphorylation and one of four kinetic tests. At arbitrary totals, sufficiently
-slow consecutive binding relative to dilution also suffices. Attraction
+phosphorylation and one of four kinetic tests. At arbitrary totals,
+stability also follows if the OmpR-P association constant times
+target OmpR abundance is at most $1/64$ of the dilution rate. Attraction
 is uniform on compact sets of admissible starts at fixed parameters.
 The hypotheses lack joint experimental verification.
 Separately, when seven first-order rates are near a common value,
@@ -139,12 +140,11 @@ steady fluxes offer different tests (Theorems~\ref{thm:assayrelease},
 and fractions \cite{BWS} come from different strains.
 
 \textbf{Without a phosphorylation measurement.}
-At every EnvZ abundance, slow ADP binding ($100B\le m$)
-allows the maximal OmpR-P association rate $kI$ to reach $3m$
-(Theorem~\ref{thm:liftresponse}). With slower OmpR-P association,
-Theorems~\ref{thm:liftbinding} and~\ref{thm:lifttransit}
-allow arbitrarily fast ADP binding if ADP release is slow
-or the combined time for phosphate delivery is long.
+Theorem~\ref{thm:singlerate} requires only $64kI\le m$,
+comparing OmpR-P capture by ADP-bound EnvZ with dilution.
+Every other reaction and the EnvZ abundance can vary freely.
+Theorem~\ref{thm:liftresponse} allows $kI$ as high as $3m$
+if ADP binding is sufficiently slow ($100B\le m$).
 
 \textbf{How long can recovery take?} With both free regulator pools
 very large, Theorem~\ref{thm:tentdecay} bounds the time to a
@@ -364,9 +364,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 8dff72a26c7aff665a244b20829f3a54bfff37f9/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 12ffbdc04c4dfb5d304a5a27f10404f55a01a922/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 8dff72a26c7aff665a244b20829f3a54bfff37f9/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 12ffbdc04c4dfb5d304a5a27f10404f55a01a922/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9879,7 +9879,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 8dff72a26c7aff665a244b20829f3a54bfff37f9/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 12ffbdc04c4dfb5d304a5a27f10404f55a01a922/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10426,7 +10426,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 8dff72a26c7aff665a244b20829f3a54bfff37f9/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 12ffbdc04c4dfb5d304a5a27f10404f55a01a922/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -12809,6 +12809,120 @@ and the time comparison can be restrictive for a rapidly
 signalling circuit. The model bounds do not establish that cells
 meet these conditions.
 
+\subsection*{Global stability from one association rate}
+How much kinetic information is needed if neither nucleotide
+exchange nor phosphate delivery is calibrated? At the target
+totals, the rate of removal complex formation per free ADP-bound
+sensor is $ky\le kI$. Comparing this upper bound with dilution
+alone suffices in the following regime.
+
+\begin{theorem}[One association rate]\label{thm:singlerate}
+For all positive reaction rates, dilution $m>0$ and target
+totals $E,I>0$, suppose
+\[
+                       \boxed{64kI\le m}.
+\]
+The unique positive equilibrium is globally asymptotically stable
+from every nonnegative initial state, including states off the
+target totals. At fixed parameters and targets attraction is
+uniform on compact sets of initial states.
+\end{theorem}
+\begin{proof}
+If $2A\alpha\le m$, Theorem~\ref{thm:liftbinding} applies.
+Assume henceforth $2A\alpha>m$. As in
+Theorem~\ref{thm:criticalglobal}, it suffices to show that on
+the target totals every compact set of complete trajectories
+consists only of the equilibrium.
+
+\textbf{At least as much OmpR as EnvZ.}
+Suppose $E\le I$. In the centered coordinates of
+Theorem~\ref{thm:centeredsupply}, take
+\[
+ \beta=\frac O{N+O},\qquad Y=\frac{A\alpha}{k\beta},
+ \qquad \xi=\frac{y_*}{Y},\qquad \lambda=\frac m{4kY}.
+\]
+Then $\xi\le\lambda$, $16\xi\le1$ and $2\lambda\le\beta$.
+Before subtracting the equilibrium, evaluate the linear function
+on the actual concentrations.
+\[
+ \mathcal D=y+h+p+c+\frac F{D+F}t-\alpha(a+h)-\beta h .
+\]
+The balances give $\mathcal D'=a(A\alpha-k\beta y)-m\mathcal D$
+and $\mathcal D\le E+I$. Multiply every centered row by
+$\exp(-16k\mathcal D/m)$. By the product rule, the dilution
+term at a weighted peak now has coefficient
+\[
+ \ell=m+\frac{16k}{m}\mathcal D'
+ \ge\frac m2+\frac{12kaA\alpha}{m},
+\]
+using $32k(E+I)\le m$ and $4k\beta y\le A\alpha$.
+\proofs{\lean{EnvZLiftedTilt}{20}{potential_drift},
+\lean{EnvZLiftedTilt}{29}{potential_upper},
+\lean{EnvZLiftedTilt}{45}{loss_lower}.}
+
+Divide the weighted $H_c$ row by $\lambda$ and maximize the
+absolute values of all six weighted rows. At an attaining point
+let $R_0$ be the maximum with the common exponential removed.
+The output identity
+$(1-\xi)\beta\Delta y=\beta Q-\xi A_c+(1-\beta)H_c$
+and $|H_c|\le\lambda R_0$ give
+\[
+ k a\beta|\Delta y|\le
+ \frac{2k\beta a(1+\xi)}{1-\xi}R_0
+ \le 3k\beta aR_0 .
+\]
+But $(\ell-m/4)\lambda>3k\beta a$, since
+$4A\alpha\lambda=m\beta$. In any row other than $H_c$
+the signed internal contribution is at most
+$kY(\lambda-\xi)R_0\le mR_0/4$.
+In $H_c$ it is nonpositive before dividing by $\lambda$.
+Thus for $R_0>0$ the oriented derivative would be negative at
+the maximum in either case. All rows vanish, determining the
+equilibrium.
+\proofs{\lean{EnvZLiftedTilt}{67}{local_test},
+\lean{EnvZLiftedTilt}{98}{small_forcing},
+\lean{EnvZLiftedTilt}{126}{tilt_attract},
+\lean{EnvZLiftedTilt}{204}{tilted_global}.}
+
+\textbf{At least as much EnvZ as OmpR.}
+Suppose $E\ge I$. If $6m\tau\ge1$, take $\xi=12$ in
+Theorem~\ref{thm:lifttransit}, since $56kI\le m$.
+Otherwise $\max(a_*,p_*)\ge I/6$. Indeed if both were smaller,
+\[
+ (O+m)h_*\le ka_*I\le mI/6,\qquad
+ Jc_*=Oh_*+m(y_*+h_*)\le2mI .
+\]
+Also $Ft_*=Oh_*+m(y_*+h_*+c_*+p_*)\le4mI/3$.
+Since $F\ge6m$, the ATP balance gives
+$qz_*\le Ft_*+mt_*\le2mI$. Hence
+$z_*+t_*+c_*\le2mI\tau\le I/3$ and $h_*\le I/6$,
+contradicting $E\ge I$.
+
+In the notation of Theorem~\ref{thm:liftbinding}, we already
+have $a_*(M_3-L)\le2IL$. Also $p_*(M_3-L)\le2IL$.
+Indeed if $M_3>L$ then $M_4\ge M_3$, and at the transfer
+peak
+\[
+ bp_*(M_4-L)\le bI\max(0,M_2-M_4)\le2bIL
+\]
+by $M_2\le M_3+2L$ from Theorem~\ref{thm:lifttransit}.
+The abundance bound gives $M_3\le13L$, hence $M_2\le15L$.
+Nucleotide cancellation gives $\|X\|\le2L+2(M_2+M_3)\le58L$.
+For $L>0$ the strict return inequality would imply
+$mL<60kIL$, a contradiction. Thus $L=0$, completing the proof.
+\end{proof}
+\proofs{\lean{EnvZLiftedAbundance}{22}{abundant},
+\lean{EnvZLiftedAbundance}{77}{phosphorylated_pool},
+\lean{EnvZLiftedAbundance}{117}{abundant_stock},
+\lean{EnvZLiftedAbundance}{157}{single_rate_global},
+\gc{217_tilt.md}{single-rate proof}.}
+
+The result allows an arbitrarily large initial OmpR pool because
+dilution restores the target totals. The factor $64$ is a
+sufficient bound whose sharpness and applicability to measured
+kinetics remain unknown. At fixed positive $k$ and $I$ this
+test gives no guarantee as growth slows to zero.
+
 \subsection*{A relaxation time when both free regulator pools are abundant}
 When both free OmpR and free OmpR-P greatly outnumber EnvZ,
 redistribution of sensor can change only a small fraction of
@@ -13998,7 +14112,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 8dff72a26c7aff665a244b20829f3a54bfff37f9/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 12ffbdc04c4dfb5d304a5a27f10404f55a01a922/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -14372,7 +14486,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 8dff72a26c7aff665a244b20829f3a54bfff37f9/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 12ffbdc04c4dfb5d304a5a27f10404f55a01a922/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -14414,8 +14528,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 8dff72a26c7aff665a244b20829f3a54bfff37f9/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 8dff72a26c7aff665a244b20829f3a54bfff37f9/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 12ffbdc04c4dfb5d304a5a27f10404f55a01a922/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 12ffbdc04c4dfb5d304a5a27f10404f55a01a922/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -14642,7 +14756,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 8dff72a26c7aff665a244b20829f3a54bfff37f9/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 12ffbdc04c4dfb5d304a5a27f10404f55a01a922/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
