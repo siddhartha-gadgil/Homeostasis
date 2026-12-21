@@ -87,9 +87,9 @@ structure ReturnBound (k : Fin 11 → ℝ) (r v t p c : ℝ) : Prop where
   exit : v * c + k 6 * (p - c) ≤ k 7 * (c - 1)
 
 /-- A uniform bound on occupancy of the four states outside the ADP branch. -/
-theorem outside {v t p c : ℝ} (hk : ∀ i, 0 < k i) (hm : 0 < m)
+theorem outside_of_floor {v t p c : ℝ} (hk : ∀ i, 0 < k i) (hm : 0 ≤ m)
     (hS : Core k m E R S) (hx : x ∈ S)
-    (hr : Sensor.ratio k * (k 0 + m) * E ≤ m * (R - r))
+    (hr : ∀ z ∈ S, r ≤ z 4)
     (hv : 0 < v) (h : ReturnBound k r v t p c) :
     (m + v) * (E - (x 0 + x 7)) ≤ (k 0 + m) * E := by
   let L := fun y : State => y 1 + t * y 2 + p * y 3 + c * y 5
@@ -97,7 +97,7 @@ theorem outside {v t p c : ℝ} (hk : ∀ i, 0 < k i) (hm : 0 < m)
     intro g w hg
     have d := hasDerivAt_pi.mp hg
     exact (((d 1).add ((d 2).const_mul t)).add ((d 3).const_mul p)).add ((d 5).const_mul c))
-  have hu := free_floor hk hm hS hz hr
+  have hu := hr z hz
   have hn := hS.nonneg z hz
   have hy := hS.nonneg x hx
   have hez : z 0 + z 1 + z 2 + z 3 + z 5 + z 7 = E := congrFun (hS.totals _ hz) 0
@@ -107,7 +107,7 @@ theorem outside {v t p c : ℝ} (hk : ∀ i, 0 < k i) (hm : 0 < m)
     unfold L
     linarith only [hex,mul_le_mul_of_nonneg_right h.ht (hy 2),
       mul_le_mul_of_nonneg_right (h.hc.trans h.hp) (hy 3),mul_le_mul_of_nonneg_right h.hc (hy 5)]
-  apply (mul_le_mul_of_nonneg_left (h₂.trans hle) (add_pos hm hv).le).trans
+  apply (mul_le_mul_of_nonneg_left (h₂.trans hle) (add_nonneg hm hv.le)).trans
   have hb := h.bind.trans (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_left hu (hk 5).le) (sub_nonneg.mpr h.hp))
   norm_num [L,velocity,envz_field] at he
@@ -115,5 +115,12 @@ theorem outside {v t p c : ℝ} (hk : ∀ i, 0 < k i) (hm : 0 < m)
   linarith only [he,mul_le_mul_of_nonneg_left h₁ (hk 0).le,
     mul_le_mul_of_nonneg_right h.free (hn 1),mul_le_mul_of_nonneg_right h.atp (hn 2),
     mul_le_mul_of_nonneg_right hb (hn 3),mul_le_mul_of_nonneg_right h.exit (hn 5)]
+
+theorem outside {v t p c : ℝ} (hk : ∀ i, 0 < k i) (hm : 0 < m)
+    (hS : Core k m E R S) (hx : x ∈ S)
+    (hr : Sensor.ratio k * (k 0 + m) * E ≤ m * (R - r))
+    (hv : 0 < v) (h : ReturnBound k r v t p c) :
+    (m + v) * (E - (x 0 + x 7)) ≤ (k 0 + m) * E := by
+  exact outside_of_floor hk hm.le hS hx (fun _ hz => free_floor hk hm hS hz hr) hv h
 
 end LeanTheory.CRN.Design.Critical.Filters

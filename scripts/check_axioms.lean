@@ -549,3 +549,9 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Filters.rapid_return_global
 #print axioms LeanTheory.CRN.Design.Critical.Filters.return_balances
 #print axioms LeanTheory.CRN.Design.Critical.Filters.return_strict
+#print axioms LeanTheory.CRN.Design.Critical.Filters.outside_of_floor
+#print axioms LeanTheory.CRN.Design.Critical.Filters.return_attractor
+#print axioms LeanTheory.CRN.Design.Critical.Filters.return_class
+#print axioms LeanTheory.CRN.Design.Critical.Filters.fast_cycle_global
+#print axioms LeanTheory.CRN.Design.Critical.Filters.closed_balances
+#print axioms LeanTheory.CRN.Design.Critical.Filters.closed_strict

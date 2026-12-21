@@ -725,3 +725,5 @@ without certified integration error bounds.
 [198](198_occupancy.md) proves global stability with an occupancy correction and allows both ADP exchange rates to become small.
 
 [199](199_return.md) handles rapid return to the ADP branch using a phosphate supply bound.
+
+[200](200_slow_growth.md) extends the rapid return proof to zero growth using the initial free-pool estimate.

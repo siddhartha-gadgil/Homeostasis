@@ -20,6 +20,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Removal kinetics](reasoning/2026-12-19-global-convergence/196_removal.md) gives a fourth route to global stability with measured pools, independent of delivery kinetics.
 [ADP occupancy](reasoning/2026-12-19-global-convergence/198_occupancy.md) gives global stability even when both ADP exchange rates become small at positive growth.
 [Rapid ADP return](reasoning/2026-12-19-global-convergence/199_return.md) covers high ADP occupancy using a free-regulator floor and four linear inequalities.
+[Slow and zero growth](reasoning/2026-12-19-global-convergence/200_slow_growth.md) removes the supply condition by using a preliminary pool estimate.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal
