@@ -55,20 +55,24 @@ theorem BalanceRow.stationary_bound (q : BalanceRow k m E y n γ θ j l w β s �
 
 /-- Interpolation keeps the nucleotide contrast intact. -/
 theorem BalanceRow.correction_bound (q : BalanceRow k m E y n γ θ j l w β s δ)
+    (hk : ∀ i, 0 < k i) (hm : 0 < m) {J : ℝ} (hJ : 7 * D ≤ J)
     (h : ∀ i, Peak S (obs y i) (M i)) {x : State} (hx : x ∈ S)
     (hc : |γ * obs y 2 x - n * obs y 0 x| ≤ M 2 + n * M 6)
-    (hY : M 3 ≤ 3 * D) (hC : M 5 ≤ 4 * D) (hT : M 2 ≤ 3.18 * D)
-    (hn : n * M 6 ≤ 1.2 * D) :
+    (hY : M 3 ≤ 3 * D) (hC : M 5 ≤ 4 * D) (hT : M 2 ≤ 4 * D)
+    (hn : M 2 + n * M 6 + 3 * D ≤ J) :
     |balancedRow n γ θ j l β s δ x - balancedRow n γ θ j l β s δ y - obs y 4 x| ≤
-      7.4 * D + δ * M 6 := by
+      J + δ * M 6 := by
   have hD : 0 ≤ D := by linarith only [(h 3).pos,hY]
   have h₃ := ((h 3).bound x hx).trans hY
   have h₅ := ((h 5).bound x hx).trans hC
   have h₂ := ((h 2).bound x hx).trans hT
-  have hL : |l * obs y 2 x| ≤ 3.18 * D := by
+  have hl : l ≤ 1 - θ := by
+    apply le_of_mul_le_mul_right _ (hk 4)
+    linarith only [q.wt,q.hw,mul_nonneg q.hl (hk 3).le,mul_nonneg q.hl hm.le]
+  have hL : |l * obs y 2 x| ≤ (1-θ) * (4 * D) := by
     rw [abs_mul,abs_of_nonneg q.hl]
-    exact (mul_le_of_le_one_left (abs_nonneg _) (q.lg.trans q.g1)).trans h₂
-  have hv : |(1-θ) * obs y 3 x + θ * j * obs y 5 x + l * obs y 2 x| ≤ 7.4 * D := by
+    exact mul_le_mul hl h₂ (abs_nonneg _) (sub_nonneg.mpr q.t1)
+  have hv : |(1-θ) * obs y 3 x + θ * j * obs y 5 x + l * obs y 2 x| ≤ J := by
     have hi := (abs_add_le _ _).trans (add_le_add (abs_add_le ((1-θ)*obs y 3 x)
       (θ*j*obs y 5 x)) hL)
     rw [abs_mul,abs_of_nonneg (sub_nonneg.mpr q.t1),abs_mul (θ*j),
@@ -76,10 +80,10 @@ theorem BalanceRow.correction_bound (q : BalanceRow k m E y n γ θ j l w β s �
     linarith only [hi,mul_le_mul_of_nonneg_left h₃ (sub_nonneg.mpr q.t1),
       mul_le_mul_of_nonneg_left h₅ (mul_nonneg q.ht q.hj),
       mul_le_mul_of_nonneg_left q.j1 (mul_nonneg q.ht hD),
-      mul_le_mul_of_nonneg_right q.t1 hD,hD]
-  have hw : |obs y 3 x + (γ * obs y 2 x - n * obs y 0 x)| ≤ 7.4 * D := by
+      mul_nonneg q.ht hD,hJ]
+  have hw : |obs y 3 x + (γ * obs y 2 x - n * obs y 0 x)| ≤ J := by
     apply (abs_add_le _ _).trans
-    linarith only [h₃,hc,hT,hn,hD]
+    linarith only [h₃,hc,hn]
   have he : balancedRow n γ θ j l β s δ x - balancedRow n γ θ j l β s δ y - obs y 4 x =
       s * ((1-θ)*obs y 3 x + θ*j*obs y 5 x + l*obs y 2 x) +
       (1-s) * (obs y 3 x + (γ*obs y 2 x - n*obs y 0 x)) - δ*obs y 6 x := by
@@ -99,10 +103,11 @@ theorem BalanceRow.correction_bound (q : BalanceRow k m E y n γ θ j l w β s �
 theorem BalanceRow.output_peak (q : BalanceRow k m E y n γ θ j l w β s δ)
     (hk : ∀ i, 0 < k i) (hm : 0 < m) (hy : Growth.PositiveSteady k m E R y)
     (hS : Core k m E R S) (h : ∀ i, Peak S (obs y i) (M i))
+    {J : ℝ} (hJ : 7 * D ≤ J)
     (ha : k 3 + k 4 ≤ k 0)
-    (hY : M 3 ≤ 3 * D) (hC : M 5 ≤ 4 * D) (hH : M 6 ≤ 0.18 * D)
-    (hn : n * M 6 ≤ 1.2 * D) :
-    M 4 ≤ 18.8 * D + 2 * δ * M 6 := by
+    (hY : M 3 ≤ 3 * D) (hC : M 5 ≤ 4 * D) (hH : M 6 ≤ D)
+    (hn : (1 + n) * M 6 + 6 * D ≤ J) :
+    M 4 ≤ 4 * D + 2 * J + 2 * δ * M 6 := by
   let L := balancedRow n γ θ j l β s δ
   obtain ⟨x,hx,hx'⟩ := (h 4).attained
   obtain ⟨u,hu,hu',hs⟩ := test_linear hS hx y L
@@ -117,11 +122,11 @@ theorem BalanceRow.output_peak (q : BalanceRow k m E y n γ θ j l w β s δ)
     exact (hv.add (hw.const_mul (1-s))).add ((h' 7).const_mul (β-δ)))
   obtain ⟨ht,_,hc⟩ := q.contrast_bound hk hm hy hS h ha
   have hD : 0 ≤ D := by linarith only [hY,(h 3).pos]
-  have hT : M 2 ≤ 3.18 * D := by linarith only [ht,hY,hH]
+  have hT : M 2 ≤ 4 * D := by linarith only [ht,hY,hH]
   have hv := q.stationary_bound hk hm hy hS h hu hs
     (by linarith only [hD,hY]) hC (by linarith only [hD,hH])
-  have corr (v) (h' : v ∈ S) : |L v - L y - obs y 4 v| ≤ 7.4 * D + δ * M 6 :=
-    q.correction_bound h h' (hc v h') hY hC hT hn
+  have corr (v) (h' : v ∈ S) : |L v - L y - obs y 4 v| ≤ J + δ * M 6 :=
+    q.correction_bound hk hm hJ h h' (hc v h') hY hC hT (by linarith only [ht,hY,hn])
   have ax := abs_sub (L x - L y) (L x - L y - obs y 4 x)
   rw [sub_sub_cancel,hx'] at ax
   have au := abs_add_le (L u - L y - obs y 4 u) (obs y 4 u)

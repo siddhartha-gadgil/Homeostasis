@@ -159,7 +159,8 @@ theorem balanced_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
         (show 0 ≤ U 0 - U 6 by linarith only [he,hH,hD])]
     have hw : E * (U 4 + U 5) / y 4 < D := by
       rw [div_lt_iff₀ (hy.1 4)]
-      have hv' := q.output_peak hk hm hy hS hu ha hY hC hH hb
+      have hv' := q.output_peak hk hm hy hS hu (J := 7.4 * D) (by linarith only [hD]) ha hY hC
+        (by linarith only [hH,hD]) (by linarith only [hH,hb,hD])
       linarith only [q.reserve hk hm hE hy hr hp' ho hD hH,
         mul_le_mul_of_nonneg_left hv' hE.le,mul_le_mul_of_nonneg_left hC hE.le]
     exact (lt_irrefl D) (max_lt hx hw)

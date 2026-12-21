@@ -797,3 +797,4 @@ without certified integration error bounds.
 [252](252_residence.md) includes ATP-bound EnvZ in the donor test according to relative nucleotide residence times.
 [253](253_matched.md) matches catalytic removal to include the entire ATP pool at every nucleotide ordering.
 [254](254_balanced.md) cancels both free sensor terms and allows unrestricted donor occupancy for fast ADP release and strong competition.
+[255](255_coupled.md) removes the competition condition by tracking the two nucleotide pools together.

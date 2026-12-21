@@ -75,6 +75,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [ATP residence](reasoning/2026-12-19-global-convergence/252_residence.md) allows simultaneous vanishing of free and ADP-bound EnvZ relative to donor.
 [Matched removal](reasoning/2026-12-19-global-convergence/253_matched.md) removes the ADP exchange rates from the kinetic comparisons.
 [Joint cancellation](reasoning/2026-12-19-global-convergence/254_balanced.md) removes donor restrictions for fast ADP release and strong competition.
+[Coupled tracking](reasoning/2026-12-19-global-convergence/255_coupled.md) removes the competition condition at fast ADP release.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

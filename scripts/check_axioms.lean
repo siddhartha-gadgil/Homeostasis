@@ -1126,3 +1126,14 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.stationary_bound
 #print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.correction_bound
 #print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.output_peak
+#print axioms LeanTheory.CRN.Design.Critical.Driven.joint_peak
+#print axioms LeanTheory.CRN.Design.Critical.Driven.coupled_track
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.weight_cap
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.free_cap
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.coupled_removal
+#print axioms LeanTheory.CRN.Design.Critical.Driven.load_lower
+#print axioms LeanTheory.CRN.Design.Critical.Driven.coupled_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.coupled_test
+#print axioms LeanTheory.CRN.Design.Critical.Driven.coupled_example
+#print axioms LeanTheory.CRN.Design.Critical.Driven.coupled_gain
+#print axioms LeanTheory.CRN.Design.Critical.Driven.coupled_stock
