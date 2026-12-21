@@ -608,3 +608,9 @@ and both axiom checks give only the three standard foundations.
 Next derive the averaged inequality from skew symmetry, then address
 perturbation, compactness and nonlinear estimates. Earlier informal
 global results, including notes 175–179, also require Lean proofs.
+
+LeanTheory.Design.EnvZAverage builds. Phase.projected checks the
+exact averaged estimate on a finite signal span, with only the standard
+axioms. The ambient derivative is assumed linear and skew on this span.
+Outstanding steps include construction on invariant measures and errors
+in the four linear rows.

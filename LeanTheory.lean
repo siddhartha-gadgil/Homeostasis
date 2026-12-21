@@ -63,6 +63,7 @@ public import LeanTheory.Design.ATPGrowth
 public import LeanTheory.Design.Abundance
 public import LeanTheory.Design.AntitheticMotif
 public import LeanTheory.Design.AntitheticStability
+public import LeanTheory.Design.EnvZAverage
 public import LeanTheory.Design.EnvZBest
 public import LeanTheory.Design.EnvZBoundOutput
 public import LeanTheory.Design.EnvZBoxes

@@ -248,3 +248,15 @@ before division, and dissipation bounds the pairing with the input for
 any solution of the frequency equations. These statements concern the
 limiting rows. The passage to invariant averages, the limiting argument
 and nonlinear estimates require separate verification.
+
+[EnvZAverage](../../../LeanTheory/Design/EnvZAverage.lean) proves the
+exact averaged inequality without the spectral theorem for the full flow.
+Take the complex span K of the five signals in the ambient inner product
+space and compress differentiation by orthogonal projection onto K.
+Integration by parts makes the compression skew symmetric. All four
+rows survive projection, including the derivative of the input in the
+last row. Diagonalize the compression multiplied by minus i and sum
+dissipation on its orthonormal eigenbasis. Theorem Phase.projected gives
+this implication for any finite K with a skew derivative into the ambient
+space, with no assumption that K is invariant. Application to invariant
+measures and control of residuals still need verification.
