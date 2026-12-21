@@ -72,6 +72,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Return comparison](reasoning/2026-12-19-global-convergence/249_passage.md) bounds sensor deviations independently of competition and permits E≤1.01a.
 [Joint sensor budget](reasoning/2026-12-19-global-convergence/250_near.md) proves global stability at ADP occupancy at least 50/53 in the stimulated range.
 [Free sensor supply](reasoning/2026-12-19-global-convergence/251_supply.md) separates donor and ADP displacements without imposing a minimum ADP fraction.
+[ATP residence](reasoning/2026-12-19-global-convergence/252_residence.md) allows simultaneous vanishing of free and ADP-bound EnvZ relative to donor.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

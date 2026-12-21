@@ -293,9 +293,11 @@ public import LeanTheory.Design.EnvZDrivenNearOutput
 public import LeanTheory.Design.EnvZDrivenNearGlobal
 public import LeanTheory.Design.EnvZDrivenNearFamily
 public import LeanTheory.Design.EnvZDrivenSplitFree
+public import LeanTheory.Design.EnvZDrivenResidence
 public import LeanTheory.Design.EnvZDrivenSupply
 public import LeanTheory.Design.EnvZDrivenSupplyFamily
 public import LeanTheory.Design.EnvZDrivenSupplyTest
+public import LeanTheory.Design.EnvZDrivenResidenceFamily
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay

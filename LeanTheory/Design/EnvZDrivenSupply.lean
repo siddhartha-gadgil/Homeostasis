@@ -5,7 +5,7 @@ Authors: LeanTheory contributors
 -/
 module
 
-public import LeanTheory.Design.EnvZDrivenSplitFree
+public import LeanTheory.Design.EnvZDrivenResidence
 
 /-! # Separate bounds for donor and ADP displacements -/
 
@@ -87,7 +87,9 @@ theorem supply_return (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E) (hR : 0 < 
     (hd : 1000 * (y 3 + y 5) ≤ y 4)
     (hmin : ∀ {S : Set State}, Core k m E R S → ∀ x ∈ S, 0.42 * y 4 ≤ x 4)
     {β : ℝ} (hb : 0 < β) (hb' : β ≤ 1) (he : β * (k 9 + k 10) = k 10)
-    (hz : 99 * (y 3 + y 5) ≤ y 1) (haS : y 0 ≤ 2 * (y 1 + y 2)) (ho : y 7 ≤ 0.018 * y 0)
+    {ρ : ℝ} (hρ : 0 ≤ ρ) (hρ' : ρ ≤ 1) (hρd : ρ * (k 0 + m) ≤ k 3 + k 4 + m)
+    (hz : 99 * (y 3 + y 5) ≤ y 1 + ρ * y 2)
+    (haS : y 0 ≤ 2 * (y 1 + y 2)) (ho : y 7 ≤ 0.018 * y 0)
     (hkR : 4 * k 8 * R * (0.04 * y 0) ≤ (k 9 + k 10 + m) * y 7)
     (hs : 2.1 * (0.10 * (k 4 * y 2) + 2 * β * k 8 * R * (0.04 * y 0) +
       (m + 2 * (β * k 8 * y 0)) * (y 3 + y 5 + 0.04 * y 0)) < (m + β * k 8 * y 0) * (y 6 + y 7)) :
@@ -114,24 +116,11 @@ theorem supply_return (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E) (hR : 0 < 
       rw [mul_comm P,← div_le_iff₀ hP]
       exact le_max_right _ _
     obtain ⟨_,hD,_⟩ := relative_stock hk hm hy hS hu hr hq' hha hd (hmin hS) hB h₄
-    have h₀ := hy.2 0
-    norm_num [envz_field] at h₀
-    have ha : k 1 * y 1 = (k 0 + m) * y 0 + m * y 7 := by linarith only [h₀,h₇]
-    have hu' : 99 * (y 3 + y 5) ≤ y 1 := hz
-    have hi : 2 * k 1 * (y 3 + y 5) ≤ 0.022 * (k 0 + m) * y 0 := by
-      linarith only [ha,mul_le_mul_of_nonneg_left hu' (hk 1).le,
-        mul_le_mul_of_nonneg_left ho hm.le,mul_pos (hk 0) (hy.1 0),mul_pos hm (hy.1 0)]
-    have hX : U 0 ≤ L * B := by
-      unfold L
-      apply le_of_mul_le_mul_left _ (add_pos (hk 0) hm)
-      linarith only [stock_release hk hm hy hS hu,mul_le_mul_of_nonneg_left hD (hk 1).le,
-        mul_le_mul_of_nonneg_right hi hB'.le,mul_le_mul_of_nonneg_left
-          (hB.trans (mul_le_mul_of_nonneg_right ho hB'.le)) (hk 0).le,
-        mul_pos (mul_pos hm (hy.1 0)) hB']
+    have hX : U 0 ≤ L * B := residence_gain hk hm hy hS hu hρ hρ' hρd hz ho hB' hB hD
     have hW : U 0 + U 3 ≤ 0.10 * (y 1 + y 2) * B := by
       unfold L at hX
       have hj : 0.04 * y 0 + (y 3 + y 5) ≤ 0.10 * (y 1 + y 2) := by
-        linarith only [hz,haS,hy.1 1,hy.1 2]
+        linarith only [hz,haS,hy.1 1,hy.1 2,mul_le_mul_of_nonneg_right hρ' (hy.1 2).le]
       linarith only [hX,hD,mul_le_mul_of_nonneg_right hj hB'.le]
     have h₁ : U 6 ≤ L * B := hB.trans (mul_le_mul_of_nonneg_right hha hB'.le)
     have ht₀ : k 4 * U 2 ≤ 0.10 * (k 4 * y 2) * B := by
@@ -187,7 +176,7 @@ theorem supply_return (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E) (hR : 0 < 
 theorem supply_ceiling (hk : ∀ i, 0 < k i) (hm : 0 < m)
     (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
     (hh : 7 * R * y 7 ≤ y 0 * y 6) (hl : y 7 ≤ 0.018 * y 0)
-    (hu : 99 * (y 3 + y 5) ≤ y 1) {x : State} (hx : x ∈ S) :
+    (hu : 99 * (y 3 + y 5) ≤ y 1 + y 2) {x : State} (hx : x ∈ S) :
     (k 0 ≤ k 3 + k 4 → x 0 + x 7 ≤ 1.2 * y 0) ∧
     (k 3 + k 4 ≤ k 0 → Sensor.ratio k * (x 0 + x 7) ≤ 1.2 * E) := by
   obtain ⟨hs,hf⟩ := signed_ceiling hk hm hy hS hh hx
@@ -222,13 +211,16 @@ theorem supply_ceiling (hk : ∀ i, 0 < k i) (hm : 0 < m)
   linarith only [mul_le_mul_of_nonneg_left (hf ha) (hk 4).le,
     mul_pos (mul_pos hE (hk 1)) (hk 3),mul_pos (mul_pos hE (hk 1)) (hk 4)]
 
-/-- No bound on the ATP-bound fraction or on free ADP occupancy. -/
-theorem supply_partition (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+/-- Credit any fraction of the ATP pool allowed by the exit rates. -/
+theorem residence_partition (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     (hy : Growth.PositiveSteady k m E R y)
     (hr : 35 * E ≤ R) (hp : y 6 + y 7 ≤ 0.30 * R)
     (hlow : 0.24 * R ≤ y 6 + y 7)
-    (hfz : 99 * (y 3 + y 5) ≤ y 1) (ho₀ : y 7 ≤ 0.018 * y 0) :
+    {ρ : ℝ} (hρ : 0 ≤ ρ) (hρ' : ρ ≤ 1) (hρd : ρ * (k 0 + m) ≤ k 3 + k 4 + m)
+    (hz₀ : 99 * (y 3 + y 5) ≤ y 1 + ρ * y 2) (ho₀ : y 7 ≤ 0.018 * y 0) :
     Global k m E R := by
+  have hfz : 99 * (y 3 + y 5) ≤ y 1 + y 2 := by
+    linarith only [hz₀,mul_le_mul_of_nonneg_right hρ' (hy.1 2).le]
   have hR : 0 < R := by linarith only [hr,hE]
   have he : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E :=
     congrFun (equilibrium_totals hm y hy.2) 0
@@ -311,7 +303,7 @@ theorem supply_partition (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
   norm_num [envz_field] at h₃ h₅ h₇
   have hf : k 4 * y 2 = m * (y 6 + y 7 + y 3 + y 5) + k 10 * y 7 := by
     linarith only [h₃,h₅,GrowingPair.flux hy]
-  refine supply_return hk hm hE hR hy ?_ hh hl ?_ hmin hb hb' hβ hfz haS ho₀ ?_ ?_
+  refine supply_return hk hm hE hR hy ?_ hh hl ?_ hmin hb hb' hβ hρ hρ' hρd hz₀ haS ho₀ ?_ ?_
   · linarith only [hr,hr',hp,hd,hE,hy.1 0,hy.1 3,hy.1 7]
   · linarith only [hr,hr',hp,hd,hE,hy.1 0,hy.1 3,hy.1 7]
   · linarith only [h₇,mul_le_mul_of_nonneg_left hy6 (mul_pos (hk 8) (hy.1 0)).le,
@@ -327,6 +319,29 @@ theorem supply_partition (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     mul_le_mul_of_nonneg_left hcost hb₀.le,mul_le_mul_of_nonneg_left hlow hb₀.le,
     mul_le_mul_of_nonneg_left hlow hm.le,mul_pos hb₀ (hy.1 7),
     mul_pos hm hR,mul_pos hb₀ hR,mul_pos hm (hy.1 0),mul_pos hb₀ (hy.1 0)]
+
+/-- No bound on the ATP-bound fraction or on free ADP occupancy. -/
+theorem supply_partition (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+    (hy : Growth.PositiveSteady k m E R y)
+    (hr : 35 * E ≤ R) (hp : y 6 + y 7 ≤ 0.30 * R)
+    (hlow : 0.24 * R ≤ y 6 + y 7)
+    (hfz : 99 * (y 3 + y 5) ≤ y 1) (ho₀ : y 7 ≤ 0.018 * y 0) :
+    Global k m E R := by
+  apply residence_partition hk hm hE hy hr hp hlow (ρ := 0) le_rfl zero_le_one _ _ ho₀
+  · rw [zero_mul]
+    exact (add_pos (add_pos (hk 3) (hk 4)) hm).le
+  · simpa using hfz
+
+/-- The entire ATP-bound pool counts for slow ADP release. -/
+theorem residence_slow (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+    (hy : Growth.PositiveSteady k m E R y)
+    (hr : 35 * E ≤ R) (hp : y 6 + y 7 ≤ 0.30 * R)
+    (hlow : 0.24 * R ≤ y 6 + y 7)
+    (ha : k 0 ≤ k 3 + k 4)
+    (hfz : 99 * (y 3 + y 5) ≤ y 1 + y 2) (ho₀ : y 7 ≤ 0.018 * y 0) :
+    Global k m E R := by
+  exact residence_partition hk hm hE hy hr hp hlow zero_le_one le_rfl
+    (by linarith only [ha]) (by simpa using hfz) ho₀
 
 /-- Global stability for a predominantly free sensor with a small
 removal complex relative to ADP-bound sensor. -/

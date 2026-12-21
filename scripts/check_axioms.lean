@@ -1099,3 +1099,10 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.supply_family
 #print axioms LeanTheory.CRN.Design.Critical.Driven.supply_unbounded
 #print axioms LeanTheory.CRN.Design.Critical.Driven.supply_test
+#print axioms LeanTheory.CRN.Design.Critical.Driven.residence_stock
+#print axioms LeanTheory.CRN.Design.Critical.Driven.residence_gain
+#print axioms LeanTheory.CRN.Design.Critical.Driven.residence_partition
+#print axioms LeanTheory.CRN.Design.Critical.Driven.residence_slow
+#print axioms LeanTheory.CRN.Design.Critical.Driven.residence_test
+#print axioms LeanTheory.CRN.Design.Critical.Driven.residence_family
+#print axioms LeanTheory.CRN.Design.Critical.Driven.residence_unbounded
