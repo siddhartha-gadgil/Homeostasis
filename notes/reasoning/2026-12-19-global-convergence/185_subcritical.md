@@ -32,3 +32,9 @@ inside the band of 184 covers all smaller totals with one dilution cutoff.
 The result says that even severe regulator limitation does not introduce a
 second long-term response or sustained oscillation in the slow-growth model.
 The limit is near full phosphorylation and need not equal the ACR set point.
+
+[Relative saturation](../../../LeanTheory/Design/EnvZFraction.lean) gives a
+uniform quantitative consequence at 0<R≤H<s. For every positive dilution,
+m/(J+m) ≤ (R−y−h)/R ≤ (R−y)/R ≤ C m. This two-sided statement for both
+readouts remains informative as R tends to zero where an absolute error
+estimate alone would lose its content.
