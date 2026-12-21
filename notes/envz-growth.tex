@@ -25,7 +25,7 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo e7495d969a7551f152633b8297dc701ec7efff3c/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo dca0ee218f4e6fb5a015a3e1fbde7b49e5250515/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -6015,8 +6015,8 @@ per unit time and volume. Increasing $k$ may change both $a$
 and $y$, so it does not by itself order those histories.
 An arbitrary prescribed flux may exhaust a reactant and leave
 the physical region. The construction below stays in the interior,
-but loses the single-pulse restriction. The index count in
-Theorem~\ref{thm:index} still uses both rates.
+but loses the single-pulse restriction. Theorem~\ref{thm:oneindex}
+below recovers the index count with this one rate.
 
 \textbf{A positive system for differences.}
 Let $n=(a,z,t)^\top$ and let $M$ now denote the three-state
@@ -6145,6 +6145,155 @@ trajectory is therefore compact, invariant and interior by
 Section~\ref{sec:boundary}. Continuity of the positive equilibrium
 gives the forbidden one-sided inequality there. See the
 \gc{169_crossings.md}{crossing proof}.
+
+\Needspace{16\baselineskip}
+\subsection*{A negative index from varying OmpR-P binding alone}
+Can the index test distinguish a failure of convergence without
+changing how EnvZ-P captures unphosphorylated OmpR? The earlier
+interpolation changed both associations. We now vary the history
+of the removal complex and recover the one required rate from it.
+
+\begin{indextheorem}[One-rate index criterion]\label{thm:oneindex}
+Under the hypotheses of Theorem~\ref{thm:entrainment}, unforced
+global convergence is equivalent to excluding a positive periodic
+response of negative index for all sufficiently small smooth
+relative changes of $k$ alone, uniformly in the period.
+It suffices to exclude $\det(\mathrm{Id}-DP_T)<0$ at integer
+periods.
+
+If convergence fails, the rates $k_n$ in Theorem~\ref{thm:single}
+can be chosen so that the positive responses are finite in number
+and all nondegenerate. Besides the attracting local response
+there are a positive even number of others, half of each index
+sign, with variance bounded away from zero in every species.
+This count persists on an open set of single-rate inputs at
+each chosen period.
+\end{indextheorem}
+Nondegeneracy excludes the multiplier $+1$. Other multipliers
+on the unit circle remain possible, so the stronger hyperbolicity
+conclusion of Theorem~\ref{thm:index} still uses two rates.
+Here a negative index detects an unstable response even with
+the transfer kinetics fixed. The count concerns the full
+period map. An output trace from one initial mixture need
+not reveal an unstable response.
+
+\textbf{Perturbing a chosen response.}
+The key \gc{170_one_index.md}{density argument} approximates
+any smooth positive periodic solution and its rate $k(\tau)>0$
+at fixed period by a nondegenerate pair in any fixed smooth norms.
+Set $X=a+h$, $V=y+h$, $x=(X,z,t,c,V)$, $D=V-X$ and
+$K=N+O+m$. Then $a=X-h$, $y=a+D$ and
+\[
+ x'=g(x)+(-A,A,0,0,O)^\top a,\qquad
+ D'=Q(x)+(A+O)a,\qquad Q=Jc-Bz-OX-mD .
+\]
+For prescribed $h$ the forcing is additive. By the exponential
+estimate of Theorem~\ref{thm:single} the periodic solution for
+$x$ depends locally smoothly on $h$ by the implicit function
+theorem. Recover $k=(h'+Kh)/(ay)$. Small smooth changes preserve
+positivity. Trigonometric approximation gives dense analytic
+$h$, for which $x$ and $k$ are analytic in time as well.
+
+Suppose an open patch of these pairs is degenerate. Restrict
+to a smaller patch of constant positive nullity of
+$\mathrm{Id}-DP_T$ at prescribed $k$, by choosing minimum
+nullity. We can select an analytic member with $D$ not identically
+zero. Indeed a unit-height bump of width $\epsilon$ in $h$
+has first variation of $x$ of order $\epsilon$ by the bounded
+periodic solution operator for localized forcing. The first
+variation of $D'$ at its peak therefore tends to $-(A+O)$.
+We can approximate by analytic functions after this variation.
+
+Use coordinates $(x,\eta)$ with
+\[
+ \eta=\frac{\log(1+D/a)}{D},\qquad \eta|_{D=0}=1/a .
+\]
+At fixed $D$, $\partial_a\eta=-1/(ay)$. With $P=Bz+(N+O)X$,
+the equation $a'=P-(A+K)a-kay$ gives
+\[
+ \eta'=k(\tau)-\frac P{ay}+\frac{A+K}{y}
+       +\frac{1/y-\eta}{D}\big(Q+(A+O)a\big),
+\]
+with removable extension at $D=0$. In these coordinates the
+Jacobian at fixed rate, evaluated at the state corresponding to
+$x,h$, is a matrix $L(x,h)$ with no explicit $k$ or $h'$.
+Choose nonzero periodic variation and adjoint solutions
+$w'=Lw$, $\pi'=-L^\top\pi$. Both are analytic.
+If $\pi_\eta$ vanished identically the adjoint would annihilate
+all $k$ variations and hence the additive flux direction since
+$ay>0$. This is impossible by the exponential estimate for the
+prescribed flux, applied to the adjoint backwards.
+
+\textbf{Localized variations.} At each fixed time $s$ the function
+\[
+ q\longmapsto \pi(s)^\top L(x(s),h(s)+q)w(s)
+\]
+must be affine near zero. To prove this, prescribe
+$h_q=h+q\phi_\epsilon$, where
+$\phi_\epsilon(\tau)=\phi((\tau-s)/\epsilon)$ on the time circle
+for a nonzero smooth nonnegative bump supported in $(-1,1)$.
+For each fixed width choose $q$ sufficiently small to stay in
+the patch. Constant nullity lets us continue $w$ to periodic
+solutions $w_q$ by solving for the initial value with a fixed
+invertible minor and fixed free entries.
+
+At $q=0$ the first derivative of $x_q$ is $\OO(\epsilon)$
+uniformly. Every fixed higher derivative is $\OO(\epsilon^2)$
+since the forcing is additive and these equations contain products
+of at least two lower derivatives. Positive-order derivatives of
+$L_q=L(x_q,h_q)$ have integral norm $\OO(\epsilon)$, hence the
+fundamental matrix and $w_q$ have derivatives of the same order
+in supremum norm by variation of constants and the fixed minor.
+Differentiate $\int\pi^\top(L_q-L)w_q=0$ over a period to any
+order $j\ge2$. The only term not already $\OO(\epsilon^2)$ is
+\[
+             \int\pi^\top(\partial_h^jL)w\,\phi_\epsilon^j .
+\]
+Indeed a derivative on $w_q$ multiplies an integral of order
+$\epsilon$, and a single first derivative on $x_q$ comes with
+a localized factor. Divide by $\epsilon$ and pass to the limit.
+Since $\int\phi^j>0$, analyticity in the state proves affinity.
+No uniform amplitude for the narrow bumps is needed.
+
+\textbf{The logarithmic coefficients.} At a time with
+$D\pi_\eta\ne0$, vary $a$ at fixed $x$ and keep the components
+of $w$, denoted by $\delta$, fixed in $(x,\eta)$ coordinates.
+Use
+\[
+ \delta a=ay\left(-\delta\eta+
+                    \frac{1/y-\eta}{D}\delta D\right).
+\]
+Then $\pi^\top Lw$ is quadratic at most in $\eta$, with rational
+coefficients in $a$. Affinity in $a$ forces both logarithmic
+coefficients to vanish. Indeed after subtracting the affine
+function and clearing denominators the identity extends to
+$a>\max(0,-D)$. At the left endpoint take the least order
+of vanishing among nonzero polynomial coefficients and the
+highest logarithmic power at that order. Its leading term
+cannot cancel.
+
+Only the last term in $\eta'$ contributes to the quadratic
+coefficient, $\pi_\eta(A+O)ay\,\delta D/D^2$, so $\delta D=0$.
+The linear coefficient is now
+$-\pi_\eta(\delta Q-(A+O)ay\,\delta\eta)/D$.
+Its vanishing on an interval of $a$ forces $\delta\eta=0$.
+Analyticity in time extends both conclusions throughout the
+period. Thus $\delta a=\delta y=0$, and
+$\delta h'=-K\delta h$ gives $\delta h=0$ by periodicity.
+The prescribed-$h$ estimate forces the remaining variation
+to vanish, contradicting $w\ne0$.
+
+\textbf{Counting.} Apply density to the distant responses of
+Theorem~\ref{thm:single}, keeping the changes small in period
+$L^2$ and successively more smooth norms. The chosen response
+now persists. At every positive fixed point the derivative of
+endpoint minus start in initial state and $k$ jointly is onto.
+Otherwise a nonzero periodic adjoint would annihilate the flux
+direction as above. Compactness gives finitely many rate bumps
+that suffice at all fixed points. The regular value argument
+of Theorem~\ref{thm:index} gives nondegeneracy at every response
+while preserving the chosen one. Its degree sum, variance and
+persistence arguments now apply unchanged.
 
 \Needspace{18\baselineskip}
 \subsection*{Periodic binding at the closed threshold}
@@ -7235,6 +7384,7 @@ if the corresponding forward rates are adjusted to preserve
 flux and occupancy. These amounts illustrate a sufficient
 condition without claiming that cells operate in this regime.
 
+\Needspace{32\baselineskip}
 \subsection*{Conclusions}
 Near the closed threshold, changing the rate at which a binding
 waveform repeats can change mean output while leaving the mean
@@ -7252,6 +7402,14 @@ the transfer complex to persist for a long time or to dissociate
 repeatedly before one encounter delivers phosphate. Neither
 convergence nor a high delivery probability alone guarantees a
 large free output.
+
+Theorem~\ref{thm:oneindex} reduces the unrestricted convergence
+question to one reaction. At fixed positive growth or above
+the closed threshold, failure would force an unstable periodic
+response to arbitrarily weak modulation of OmpR-P binding to
+ADP-bound EnvZ. The test is conditional. Observing just the
+attracting response would leave the possibility of other
+responses unresolved.
 
 The size of the neighbourhood of seven equal rates is unknown.
 The abundance and phosphorylation measurements discussed here
