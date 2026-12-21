@@ -74,6 +74,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Free sensor supply](reasoning/2026-12-19-global-convergence/251_supply.md) separates donor and ADP displacements without imposing a minimum ADP fraction.
 [ATP residence](reasoning/2026-12-19-global-convergence/252_residence.md) allows simultaneous vanishing of free and ADP-bound EnvZ relative to donor.
 [Matched removal](reasoning/2026-12-19-global-convergence/253_matched.md) removes the ADP exchange rates from the kinetic comparisons.
+[Joint cancellation](reasoning/2026-12-19-global-convergence/254_balanced.md) removes donor restrictions for fast ADP release and strong competition.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

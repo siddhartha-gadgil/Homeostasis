@@ -301,6 +301,10 @@ public import LeanTheory.Design.EnvZDrivenResidenceFamily
 public import LeanTheory.Design.EnvZDrivenMatched
 public import LeanTheory.Design.EnvZDrivenMatchedGlobal
 public import LeanTheory.Design.EnvZDrivenMatchedFamily
+public import LeanTheory.Design.EnvZDrivenBalanced
+public import LeanTheory.Design.EnvZDrivenBalancedOutput
+public import LeanTheory.Design.EnvZDrivenBalancedGlobal
+public import LeanTheory.Design.EnvZDrivenBalancedFamily
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay

@@ -1116,3 +1116,13 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.matched_global
 #print axioms LeanTheory.CRN.Design.Critical.Driven.matched_test
 #print axioms LeanTheory.CRN.Design.Critical.Driven.relative_excess
+#print axioms LeanTheory.CRN.Design.Critical.Driven.balanced_exists
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.contrast_bound
+#print axioms LeanTheory.CRN.Design.Critical.Driven.rich_family
+#print axioms LeanTheory.CRN.Design.Critical.Driven.rich_limit
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.removal_bound
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.reserve
+#print axioms LeanTheory.CRN.Design.Critical.Driven.balanced_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.stationary_bound
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.correction_bound
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.output_peak
