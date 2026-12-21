@@ -33,6 +33,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Two binding steps](reasoning/2026-12-19-global-convergence/210_capture.md) give a global theorem without a phosphorylation or protein ratio assumption.
 [Transfer saturation](reasoning/2026-12-19-global-convergence/211_saturation.md) gives two stability criteria independent of sensor abundance.
 [Filtered removal](reasoning/2026-12-19-global-convergence/212_lift.md) gives a two-rate stability test uniform in sensor abundance with no further kinetic comparisons.
+[ADP release](reasoning/2026-12-19-global-convergence/213_release.md) removes the separate OmpR-P association ceiling under a release condition.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

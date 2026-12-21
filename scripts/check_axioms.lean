@@ -680,3 +680,12 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Lifted.shifted_transfer
 #print axioms LeanTheory.CRN.Design.Critical.Lifted.shifted_cost
 #print axioms LeanTheory.CRN.Design.Critical.Lifted.pool
+#print axioms LeanTheory.CRN.Design.Critical.Lifted.scaled_filter
+#print axioms LeanTheory.CRN.Design.Critical.Lifted.release_rows
+#print axioms LeanTheory.CRN.Design.Critical.Lifted.release_direct
+#print axioms LeanTheory.CRN.Design.Critical.Lifted.release_stock
+#print axioms LeanTheory.CRN.Design.Critical.Lifted.release_peak
+#print axioms LeanTheory.CRN.Design.Critical.Lifted.release_excess
+#print axioms LeanTheory.CRN.Design.Critical.Lifted.release_global
+#print axioms LeanTheory.CRN.Design.Critical.Lifted.slow_release_global
+#print axioms LeanTheory.CRN.Design.Critical.Lifted.fast_removal_global

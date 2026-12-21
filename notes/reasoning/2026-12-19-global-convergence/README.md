@@ -751,3 +751,5 @@ without certified integration error bounds.
 [211](211_saturation.md) removes the sensor total from two stability tests via transfer saturation.
 
 [212](212_lift.md) lifts complete trajectories and removes all auxiliary rate comparisons from a stability test uniform in sensor abundance.
+
+[213](213_release.md) removes the separate association ceiling under a bound on ADP release and gives a fast catalytic removal alternative.
