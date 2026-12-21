@@ -311,3 +311,4 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.SkewCompression.corrected
 #print axioms LeanTheory.CRN.Design.Phase.gram_margin
 #print axioms LeanTheory.CRN.Design.Phase.window_margin
+#print axioms LeanTheory.CRN.Design.Phase.window_bound

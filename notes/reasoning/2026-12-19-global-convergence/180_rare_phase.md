@@ -543,3 +543,10 @@ finite-interval alternative to using an invariant probability.
 The application to time integrals and nonlinear endpoint estimates
 remain to be proved. Aim to bound the total integrated squared
 velocity on long intervals and exclude recurrent excursions.
+
+Phase.window_bound (EnvZWindowIntegral) now absorbs the pointwise
+residuals and the physical output correction θ ≥ −1/8 under the L²
+Gram boundary identity for any finite measure on a compact space.
+It retains ε times the integrated five-signal energy plus one eighth
+of the integrated input energy on the left. The trace charges on the
+right use the original margin coefficient 2ε.

@@ -711,3 +711,7 @@ the five-signal estimate with explicit quadratic endpoint corrections
 under a Gram boundary identity. Next instantiate the identity on
 trajectories and control the storage, logarithm and tracking boundary
 terms in the nonlinear estimate. See note 180.
+
+Phase.window_bound gives the integrated estimate with small pointwise
+residuals and the physical output correction under the L² boundary
+identity. The complete build and axiom audit pass (10,303 declarations).
