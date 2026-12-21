@@ -782,3 +782,4 @@ without certified integration error bounds.
 [237](237_excess.md) removes the abundance restriction and permits every interior phosphorylation fraction under two supply comparisons.
 [238](238_recycle.md) includes ADP residence and proves convergence with unbounded ATP-cycle capacity relative to replacement.
 [239](239_occupancy.md) bounds the two reaction pools and allows simultaneously unbounded catalytic speed and phosphorylation capacity at fixed removal flux.
+[240](240_damping.md) retains catalytic damping and permits removal faster than replacement of OmpR-P lost to growth.
