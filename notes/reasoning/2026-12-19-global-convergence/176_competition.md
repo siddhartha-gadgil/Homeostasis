@@ -107,3 +107,32 @@ The two weights are any upper bounds for (1+δ)/y* and 1/r*, with
 N any upper bound on their Euclidean length. The fixed endpoint cost
 is the sum of the weights times B. Still to verify are the centered
 linear-form estimates, the scalar closure and the final convergence step.
+
+## Global convergence from the scalar gain test
+
+Sensor.gain_convergence in EnvZGainConvergence now proves the full
+dynamical implication of a strict scalar test. Take the potential l
+constructed in note 175, a positive reference equilibrium x on the
+prescribed totals E,R and 0≤ρ<1 with x₆+E≤ρR. Put j=share(ρ,x₇/E).
+Choose a≥(1+m/K)/x₆, b≥1/x₄, N≥sqrt(a²+b²), and
+B≥(1+α+λ/K)E. Write U=B+ρE, V=B+E. If
+
+    1.011 [a(B/2+j(E/2+V)) + b((B+E)/2+V+E/2) + N U] < 1
+
+then every nonnegative forward solution on prescribed totals tends to
+x, excluding only the stationary fully phosphorylated start at m=0.
+The test permits actual dimensional concentrations and can be checked
+without knowing the trajectory. There is no tail hypothesis.
+
+Strict slack allows simultaneous slight increases in the sensor gain
+and both free-pool bounds. A compact observation set satisfying those
+enlarged bounds contains a tail by pool_cluster. EnvZCentered uses
+the zero sum to center L,M and their difference. EnvZSmallGain combines
+the two finite-window bounds into T ≤ c H T + constant by using the
+largest relative endpoint charge across the six coordinates. This
+bounds the integrated square of every sensor deviation independently
+of duration. Through every cluster point there is a complete solution
+with all sensor coordinates fixed at their equilibrium values. The
+removal-complex derivative then fixes free OmpR-P and the regulator
+total fixes free OmpR. No local stability result is required.
+The implication from the simple tradeoff still needs a Lean check.

@@ -781,3 +781,12 @@ the joint input estimate of note 176 on finite intervals, including
 the occupancy correction. Full build and axiom audit pass for 10,652
 declarations. Next assemble the centered sensor form bounds and prove
 the scalar numerical closure and convergence.
+
+### Global convergence under the scalar sensor test
+
+Sensor.gain_convergence in EnvZGainConvergence proves convergence
+for all nonnegative prescribed-total forward solutions with the
+closed boundary exception under a strict scalar gain test, without
+a tail assumption. EnvZCentered and EnvZSmallGain assemble the
+estimates. Build and axiom audit pass for 10,671 declarations.
+Next check that the abundance and kinetic tradeoff in 176 imply the test.

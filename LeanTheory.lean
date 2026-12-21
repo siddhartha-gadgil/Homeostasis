@@ -91,6 +91,9 @@ public import LeanTheory.Design.EnvZPoolBarrier
 public import LeanTheory.Design.EnvZPoolCluster
 public import LeanTheory.Design.EnvZFeedback
 public import LeanTheory.Design.EnvZFeedbackInputs
+public import LeanTheory.Design.EnvZCentered
+public import LeanTheory.Design.EnvZSmallGain
+public import LeanTheory.Design.EnvZGainConvergence
 public import LeanTheory.Design.EnvZEnergy
 public import LeanTheory.Design.EnvZExclusion
 public import LeanTheory.Design.EnvZFeasibility

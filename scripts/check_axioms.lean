@@ -366,3 +366,9 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Sensor.equilibrium_share
 #print axioms LeanTheory.CRN.Design.Sensor.filter_equation
 #print axioms LeanTheory.CRN.Design.Sensor.physical_feedback
+#print axioms LeanTheory.CRN.Design.Sensor.centered
+#print axioms LeanTheory.CRN.Design.Sensor.potential_norms
+#print axioms LeanTheory.CRN.Design.Sensor.product_norms
+#print axioms LeanTheory.CRN.Design.Sensor.small_gain
+#print axioms LeanTheory.CRN.Design.Sensor.reconstruct
+#print axioms LeanTheory.CRN.Design.Sensor.gain_convergence
