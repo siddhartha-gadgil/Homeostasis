@@ -1171,3 +1171,7 @@ Minimize additive flux cost over free periods just above the last failure. The e
 ### 168. Prescribed output association
 
 A Metzler system for five transformed differences contracts and preserves order. Replay of a single flux closes remote trajectories and gives a one-column action test.
+
+### 169. Repeated crossings
+
+Order of the driven chain and mean flux balance force two-sided excursions on every sufficiently late window of a nonconverging trajectory.
