@@ -22,7 +22,7 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 8f4a66bf5a33da9bb31fd66ea08189b703b7ecfd/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo a03922b3d91b61a3c289e88de3a4a718a4293cdd/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -137,7 +137,8 @@ require comparing doubling time $(\log 2)/m$ with reaction times.
 Even very slow growth can matter when phosphate delivery is
 slower still. When both slow together, Theorem~\ref{thm:delivery}
 predicts the time course and Corollary~\ref{cor:dose} gives the
-optimal EnvZ abundance.
+optimal EnvZ abundance. Theorem~\ref{thm:shared} allows arbitrarily
+rapid variation of these slow rates under a shared input.
 
 \textbf{A mechanism suggested by osmosensing.} Osmolytes affect
 autophosphorylation of the cytoplasmic domain of EnvZ \cite{Wang}.
@@ -4319,6 +4320,126 @@ increasing the growth-to-delivery ratio lowers $v$ and raises
 the optimal dose. This prediction concerns eventual free output.
 The calculation does not optimize the response time.
 
+\Needspace{14\baselineskip}
+\subsection*{Shared changes in growth and transfer}
+A changing environment may affect both growth and the transfer
+of phosphate. If two populations start with different amounts
+of phosphate on EnvZ and OmpR, will that difference persist
+under a common history of rates? The scalar approximation above
+used constant rates. The full reaction equations give an answer
+even for changes faster than relaxation of the transfer complex.
+
+\begin{theorem}[Synchronization under a common input]\label{thm:shared}
+Fix arbitrary positive target totals and rate constants except
+\[
+ m(s)=\epsilon\lambda(s),\qquad J(s)=\epsilon j(s),
+ \qquad b(s),\qquad U(s).
+\]
+Let $\lambda,j,b,U$ be continuous functions taking values in
+fixed compact positive intervals. Synthesis supplies free EnvZ
+at rate $m(s)E$ and free OmpR at rate $m(s)I$.
+For all sufficiently small $\epsilon>0$, any two nonnegative
+solutions driven by the same four functions approach one
+another in all eight concentrations. If the inputs have common
+period $T$, there is a unique positive $T$-periodic response
+attracting every start. The smallness bound is independent of
+the waveforms, their relative phases and $T$.
+\end{theorem}
+Growth and catalytic delivery must both be slow in magnitude.
+Their ratio may vary, as may the rate of capture and the chance
+of dissociation before transfer. Agreement under a common input
+allows a continuing time-dependent response. The assumption
+that synthesis tracks growth immediately excludes a separate
+delay in protein production. No particular osmotic treatment
+is identified with these four changes.
+
+Matching growth alone would be a much weaker comparison.
+In chemostats at the same growth rate, Liu and Ferenci found
+more than fortyfold higher \emph{ompF} expression under glucose
+limitation than under nitrogen limitation \cite{LF}.
+This measurement reflects transcriptional regulation beyond
+the eight concentrations studied here. The theorem requires
+the same transfer kinetics as well as the same dilution history
+and makes no prediction of equal porin expression across
+nutrient conditions.
+
+\textbf{Proof.} The \gc{164_variable.md}{argument} first proves
+uniqueness of bounded nonnegative solutions on the entire real
+line, allowing measurable inputs within the same intervals.
+Since $m\ge\epsilon\inf\lambda>0$, the totals of such a solution
+equal $E,I$ by their scalar balances. Retain $P=y+h$ and
+$X=(a,z,t,h)^\top$. Put
+\[
+ x=(a+h,z,t)^\top,\quad \ell=(1+\alpha,1,\theta),\quad
+ \mathcal D=\partial_s+m(s),\quad Z=\mathbf1^\top X .
+\]
+The exponential estimate of Theorem~\ref{thm:delivery} with
+forcing $Jc+mE$ gives $X=\OO(\epsilon)$ and hence
+$|P'|+|y'|=\OO(\epsilon)$ almost everywhere. Moreover
+\[
+ \mathcal D(P-Y-\beta h-\ell x)
+ =-m(E+Y)-k\beta a(y-Y).
+\]
+Where the expression in parentheses is positive, $y>Y$ since
+$\ell x\ge(1+\alpha)h$. Its positive part therefore decays
+at least at rate $\inf m$ and vanishes by boundedness in the
+past. This gives $y\le Y+\OO(\epsilon)$ uniformly.
+
+Take differences of two entire solutions in the order $1-2$
+and set $D_*=\|\Delta P\|_\infty$. The exact equation
+\[
+ (\mathcal D+U+J+b(r_1+p_2))\Delta c
+   =-b(r_1\Delta Z+p_2\Delta P)
+\]
+gives $\|\Delta c\|_\infty\le D_*+\|\Delta Z\|_\infty$.
+The equation for $\Delta X$ has the same stable evolution as
+for $X_1$, with forcing
+$J\Delta c\,e_z+ka_2\Delta y(e_h-e_a)$.
+Thus for a uniform constant $C_0$,
+\[
+ \|\Delta X\|_\infty\le C_0\epsilon
+ (D_*+\|\Delta X\|_\infty).
+\]
+Absorption gives $\Delta X=\OO(\epsilon D_*)$,
+$\Delta c=\OO(D_*)$ and $\Delta P'=\OO(\epsilon D_*)$.
+Whenever $\Delta P(s)\ge0$, we also have
+$\Delta c(s)\le C_1\epsilon D_*$. Indeed
+$\Delta P(s-v)\ge-C_2\epsilon D_*v$ for $v\ge0$, and the
+scalar equation for $\Delta c$ integrates this bound against
+a kernel decaying at least as fast as $e^{-v\inf U}$.
+
+Define $W=\Delta P-\beta\Delta h-(y_1/Y)\ell\Delta x$.
+Since $\mathcal D\ell\Delta x=J\Delta c-A\alpha\Delta a$,
+\[
+ \mathcal DW=J(1-y_1/Y)\Delta c-k\beta a_2\Delta y
+                   -(y_1'/Y)\ell\Delta x .
+\]
+If $D_*>0$, choose the order of subtraction so that
+$\sup\Delta P=D_*$. Then $\sup W\ge(1-C_3\epsilon)D_*$.
+Wherever $W>D_*/2$, both $\Delta P$ and $\Delta y$ are
+positive. If $y_1\le Y$ use the upper bound on $\Delta c$,
+and otherwise use $y_1-Y=\OO(\epsilon)$ and
+$|\Delta c|=\OO(D_*)$. In either case
+\[
+ W'\le-\epsilon(\inf\lambda)D_*/2+C_4\epsilon^2D_*<0 .
+\]
+Integration backwards would make $W$ unbounded. This contradicts
+the supremum estimate, so $D_*=0$. The difference bounds and
+totals recover equality in all species.
+
+Finally, if two solutions stay separated along a sequence of
+times tending to infinity, translate both to those times.
+Bounded totals and derivatives give locally uniform subsequential
+limits. On compact intervals take common weak-star limits of
+the inputs in $L^\infty$ by diagonal extraction. The bounds
+persist, and the equations are affine in the four inputs, so
+the integral equations pass to the limit. The two entire
+solutions for this limiting input contradict uniqueness.
+For periodic inputs the period map on the compact convex
+class of prescribed totals has a fixed point by Brouwer's
+theorem. The two sources and the reaction paths imply positivity.
+Synchronization gives uniqueness and attraction.
+
 \page{Slow autophosphorylation of EnvZ}
 \label{sec:autophos}
 The supply of phosphorylated EnvZ limits how often transfer can start. We first
@@ -6621,6 +6742,11 @@ of cross talk between bacterial two-component sensors}.
 \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC16626/}{Phosphatase activity
 of histidine kinase EnvZ without kinase catalytic domain}.
 \emph{PNAS} (2000).
+\bibitem{LF} X. Liu and T. Ferenci.
+\href{https://pubmed.ncbi.nlm.nih.gov/11700349/}{An analysis of
+multifactorial influences on the transcriptional control of
+\emph{ompF} and \emph{ompC} porin expression under nutrient limitation}.
+\emph{Microbiology} 147 (2001), 2981--2989.
 \bibitem{MK} K. Mattison and L. J. Kenney.
 \href{https://pubmed.ncbi.nlm.nih.gov/11799122/}{Phosphorylation alters
 the interaction of the response regulator OmpR with its sensor kinase
