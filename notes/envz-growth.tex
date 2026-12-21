@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 72f295ee7e248c1c840543357c8fd954c0813321/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 253938f0e6868b504e7a4e0b179d0d10d159c510/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 72f295ee7e248c1c840543357c8fd954c0813321/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 253938f0e6868b504e7a4e0b179d0d10d159c510/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -135,8 +135,8 @@ growth rates and totals remains open.
 At positive growth, $I/E\ge35$ and $24$--$30\%$ phosphorylation,
 the donor pool $M=p_*+c_*$ may reach $5\%$ of free plus ATP-bound
 EnvZ if $34(h_*+2M)\le a_*$ (Corollary~\ref{cor:stimulatedpools}).
-Theorem~\ref{thm:mixed} allows any $M/(z_*+t_*)$ at high ADP
-occupancy and strong ATP competition. Counts \cite{CI} and fractions \cite{BWS} leave these pools unresolved.
+A single sensor fraction suffices at extreme ADP occupancy
+(Theorem~\ref{thm:tight}). Counts \cite{CI} and fractions \cite{BWS} leave these pools unresolved.
 
 \textbf{What equilibria reveal.} With shared kinetics, full closed
 and growing equilibria identify all rates relative to dilution
@@ -368,9 +368,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 72f295ee7e248c1c840543357c8fd954c0813321/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 253938f0e6868b504e7a4e0b179d0d10d159c510/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 72f295ee7e248c1c840543357c8fd954c0813321/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 253938f0e6868b504e7a4e0b179d0d10d159c510/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9989,7 +9989,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 72f295ee7e248c1c840543357c8fd954c0813321/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 253938f0e6868b504e7a4e0b179d0d10d159c510/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10536,7 +10536,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 72f295ee7e248c1c840543357c8fd954c0813321/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 253938f0e6868b504e7a4e0b179d0d10d159c510/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -16251,7 +16251,7 @@ on the entire compact set of complete trajectories.
 \lean{EnvZDrivenMixed}{107}{Mix.source},
 \lean{EnvZDrivenMixed}{114}{Mix.stock},
 \lean{EnvZDrivenMixed}{122}{Mix.output},
-\lean{EnvZDrivenMixedReserve}{34}{Mix.reserve}.}
+\lean{EnvZDrivenMixedReserve}{111}{Mix.reserve}.}
 
 \emph{Two parallel responses.}
 Write $X_0,T,Y,V,C_0,H_0$ for the absolute peaks of changes in
@@ -16350,6 +16350,134 @@ the removal complex despite strong competition from productive
 ATP capture. The kinetics vary with $u$, and neither these
 conditions nor the constructed fluxes follow from the separate
 protein counts and phosphorylation data \cite{CI,BWS}.
+
+\subsection*{A single sensor fraction at extreme ADP occupancy}
+If almost all sensor carries ADP outside the removal complex,
+one can dispense with both the kinetic comparison of
+Theorem~\ref{thm:mixed} and a separate donor measurement.
+
+\begin{theorem}[Stability from one sensor fraction]\label{thm:tight}
+For arbitrary positive kinetics, targets and dilution suppose
+\[
+ I\ge35E,\qquad 0.24I\le P_*=y_*+h_*\le0.30I,\qquad
+ \frac{a_*}{E}\ge\frac{2000}{2001}.
+\]
+Then the positive equilibrium is globally asymptotically stable
+from every nonnegative start with uniform attraction on compact
+sets at fixed parameters.
+\end{theorem}
+\begin{proof}
+Keep the notation of Theorem~\ref{thm:mixed}.
+Now $G_*+h_*\le0.0005a_*$. We may assume $n\le500$ by that
+theorem and $\alpha>2$ by Theorem~\ref{thm:catalyticexit}.
+Since $\alpha a_*\le na_*+t_*$, we have $n\ge1.99$.
+The case $O\le nm$ follows as before from
+Theorem~\ref{thm:fluxfraction}. Otherwise the argument at a
+maximum of $Z$ still gives $G(v)\le1.46G_*$ and thus
+$G(x)\le1.46(1+1/n)G_*\le2.2G_*$.
+
+Set $\nu=0.008$ for $n\le25$ and $\nu=0.09$ for $n>25$.
+Take the least nonnegative $b_0$ satisfying
+\[
+ X_0\le G_*b_0,\qquad V\le\nu P_*b_0,\qquad
+ C_0\le5G_*b_0,\qquad H_0\le0.001a_*b_0 .
+\]
+Suppose $b_0>0$. By conservation,
+$|\Delta r|\le V+C_0\le\varepsilon r_*b_0$,
+where $\varepsilon=0.0037$ for $n\le25$ and $0.041$ otherwise.
+Taking $W_0=2.2\varepsilon G_*b_0$ in the parallel response
+estimate gives $Y\le3G_*b_0$ and $C_0,T\le4G_*b_0$.
+As before, $QH_0\le kIX_0+ka_*V$ and $ka_*y_*=Qh_*$
+give $H_0<0.001a_*b_0$.
+\proofs{\lean{EnvZDrivenMixedReserve}{34}{Mix.general_reserve},
+\lean{EnvZDrivenTight}{36}{small_of},
+\lean{EnvZDrivenTight}{46}{Tight.regulator},
+\lean{EnvZDrivenTight}{64}{Tight.donor},
+\lean{EnvZDrivenTight}{74}{Tight.removal}.}
+
+For $n>25$, at the absolute peak of $\Delta Z$ the same
+calculation as before yields
+$|\Delta X|\le(0.001+2.2\cdot0.041)G_*b_0<0.1G_*b_0$.
+The correction of at most $22G_*b_0/n$ gives $X_0<G_*b_0$.
+
+\emph{Return through free EnvZ for $n\le25$.}
+Write $Z_0=\max|\Delta z|$. At the free and ATP-bound peaks,
+\[
+ (B+C+m)Z_0\le A(X_0+H_0)+DT+JC_0,\qquad dT\le CZ_0 .
+\]
+The transfer comparison gives $JC_0\le g(Y+W_0)$ and
+$(m+g)Y\le FT+gW_0$. Consequently $JC_0\le FT+2gW_0$,
+so $BZ_0\le A(X_0+H_0)+2gW_0$. As $FT\le nBZ_0$ we obtain
+\[
+ (m+g)[Y-(2n+1)W_0]\le nA(X_0+H_0).
+\]
+Now $nAa_*\le Ft_*=(m+g)M_*$ gives the return inequality
+\[
+ a_*[Y-(2n+1)W_0]\le M_*(X_0+H_0).
+\]
+Using $M_*\le G_*\le0.0005a_*$ and
+$51\cdot2.2\cdot0.0037+0.0015<0.42$ gives $Y\le0.42G_*b_0$.
+With $S=z_*+t_*$, the attenuation bound
+$(a_*+S)(X_0-2Y)\le SH_0$ gives $X_0<G_*b_0$ here too.
+\proofs{\lean{EnvZDrivenMixedReturn}{24}{Mix.return_gain},
+\lean{EnvZDrivenTight}{103}{Mix.slow_stock},
+\lean{EnvZDrivenTightPeak}{23}{Mix.middle_stock}.}
+
+\emph{The output bound in both ranges.}
+If $V=\nu P_*b_0$, take an absolute peak of $\Delta\mathcal H$
+from Theorem~\ref{thm:twin}. At that point
+\[
+ |\Delta P|\ge V-2[(7+n)G_*+0.001a_*]b_0\ge0.003P_*b_0
+\]
+by $Y+T\le7G_*b_0$ and $P_*\ge8.4a_*$, using the two choices
+of $\nu$. For $s$ the sign of $\Delta P$ there,
+$s\Delta y\ge0$, $s\Delta a\le0.0015a_*b_0$ and
+$s\Delta(M+P)>0.0015(M_*+P_*)b_0$.
+But the stationary identities for $\mathcal H$ give
+\[
+ m(M_*+P_*)s\Delta a
+ =ma_*s\Delta(M+P)+\delta k a(x)a_*s\Delta y .
+\]
+This is impossible. All four bounds improve strictly, forcing
+$b_0=0$ and hence convergence by the compact set argument.
+\end{proof}
+\proofs{\lean{EnvZDrivenTightPeak}{81}{Mix.high_error},
+\lean{EnvZDrivenTightGlobal}{25}{tight_global}.}
+
+\begin{proposition}[Arbitrary productive competition at fixed concentrations]
+For every $n>0$ there are examples at $E=m=1$, $I=35$ and
+$P_*=9.45$ satisfying Theorem~\ref{thm:tight} with arbitrarily
+large $M_*/S$. At each constructed concentration vector $n$
+can also vary over the entire positive axis.
+\end{proposition}
+\begin{proof}
+For $0<u\le0.00005$ set $a_0=0.9997-2u$,
+$\xi=1+10.4502/n$, $D=U=N=1$ and
+\[
+\begin{gathered}
+ F=(n+10.4502)/u,\quad C=F+2,\quad B=\xi/u,\quad
+ A=(\xi-a_0-0.0001)/a_0,\\
+ b=\frac{n+10.4502}{0.0001\cdot25.5499},\quad J=\frac{n+10.45}{0.0001},
+ \quad k=\frac{n+1.0002}{a_0\cdot9.4499},\quad O=10^4(n+1).
+\end{gathered}
+\]
+Substitution gives $CF/[B(D+F+m)]=n$ and
+\[
+ (a,z,t,p,r,c,y,h)_*=(a_0,u,u,0.0001,25.5499,0.0001,9.4499,0.0001).
+\]
+Thus $a_*\ge0.9996$, $Oh_*=n+1$ and $M_*/S=0.0001/u$.
+\end{proof}
+\proofs{\lean{EnvZDrivenTightFamily}{30}{tight_family},
+\lean{EnvZDrivenTightFamily}{65}{tight_unbounded},
+\gc{248_tight.md}{single sensor fraction}.}
+
+The theorem needs only one sensor state in addition to the
+total abundances and phosphorylated fraction. It requires more
+than $99.95\%$ of EnvZ to be ADP-bound outside the removal
+complex. The separate measurements \cite{CI,BWS} provide no
+evidence for such extreme occupancy. Varying $n$ in the example
+changes several rates and the removal flux even at identical
+equilibrium concentrations.
 
 \subsection*{A relaxation time when both free regulator pools are abundant}
 When both free OmpR and free OmpR-P greatly outnumber EnvZ,
@@ -17540,7 +17668,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 72f295ee7e248c1c840543357c8fd954c0813321/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 253938f0e6868b504e7a4e0b179d0d10d159c510/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -17914,7 +18042,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 72f295ee7e248c1c840543357c8fd954c0813321/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 253938f0e6868b504e7a4e0b179d0d10d159c510/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -17956,8 +18084,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 72f295ee7e248c1c840543357c8fd954c0813321/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 72f295ee7e248c1c840543357c8fd954c0813321/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 253938f0e6868b504e7a4e0b179d0d10d159c510/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 253938f0e6868b504e7a4e0b179d0d10d159c510/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -18184,7 +18312,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 72f295ee7e248c1c840543357c8fd954c0813321/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 253938f0e6868b504e7a4e0b179d0d10d159c510/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
