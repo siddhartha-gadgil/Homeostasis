@@ -760,3 +760,4 @@ without certified integration error bounds.
 
 [216](216_transit.md) gives tests independent of ADP binding using nucleotide cancellation and a transfer time comparison.
 [217](217_tilt.md) proves global stability from 64 k R ≤ m alone, uniformly in the choice of all other positive parameters.
+[218](218_exit.md) proves a sufficient dissociation threshold independent of eight kinetic rates.

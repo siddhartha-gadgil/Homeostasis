@@ -181,6 +181,10 @@ public import LeanTheory.Design.EnvZLiftedBinding
 public import LeanTheory.Design.EnvZLiftedTransit
 public import LeanTheory.Design.EnvZLiftedTilt
 public import LeanTheory.Design.EnvZLiftedAbundance
+public import LeanTheory.Design.EnvZLiftedJoint
+public import LeanTheory.Design.EnvZLiftedFacet
+public import LeanTheory.Design.EnvZLiftedExit
+public import LeanTheory.Design.EnvZLiftedRapid
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay

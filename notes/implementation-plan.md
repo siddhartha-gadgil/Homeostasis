@@ -38,6 +38,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Two-stage response](reasoning/2026-12-19-global-convergence/215_response.md) permits maximal removal association three times growth in a uniform two-rate test.
 [Nucleotide cancellation](reasoning/2026-12-19-global-convergence/216_transit.md) permits unrestricted ADP binding and includes a test independent of both ADP rates.
 [A single association rate](reasoning/2026-12-19-global-convergence/217_tilt.md) suffices when 64 k R ≤ m, with arbitrary positive sensor abundance and other kinetics.
+[Fast dissociation](reasoning/2026-12-19-global-convergence/218_exit.md) suffices uniformly over all eight kinetic rates outside the removal branch.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal
