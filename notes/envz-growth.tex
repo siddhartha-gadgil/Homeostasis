@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 8c1209c7c335ff24d7c0a56c6511511237a1f3c8/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 00da8e198d1bf35004565e36b721d11b8a0146d1/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 8c1209c7c335ff24d7c0a56c6511511237a1f3c8/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 00da8e198d1bf35004565e36b721d11b8a0146d1/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -49,9 +49,10 @@ argument give global convergence for all growth rates, totals,
 association rates and transfer-complex exit rates. Both results
 allow arbitrary starting totals at positive growth. At zero growth
 the conserved totals and an exceptional stationary mixture matter.
-At positive growth a unique EnvZ abundance maximizes free
-OmpR-P. Near the closed abundance threshold, for arbitrary positive
-baseline kinetics, a scalar periodic equation gives the leading
+At the closed threshold, Lean verifies inverse-time decay of both
+free and total OmpR-P deficits from every nonstationary start.
+At positive growth a unique EnvZ abundance maximizes free OmpR-P.
+Near threshold a scalar periodic equation gives the leading
 square-root loss of free output. Slowing a fixed nonconstant
 modulation of OmpR-P binding increases that loss in the period
 mean to leading order.
@@ -160,8 +161,9 @@ the transfer complex lifetime and delivery probability vary
 independently at zero growth.
 
 \textbf{Relaxation and stimulus period.} At the closed threshold,
-the Lean proof of Corollary~\ref{cor:critical} gives reciprocal decay of a weighted
-sum of sensor and regulator concentrations. Near threshold,
+the deficits of free and total OmpR-P decay as inverse time
+from every nonstationary start (Theorem~\ref{thm:outputtail}
+and Corollary~\ref{cor:assaytail}). Near threshold,
 Theorem~\ref{thm:frequency} predicts a larger mean deficit at
 slower modulation of OmpR-P binding, to leading order in
 $\sqrt m$. Counting bound OmpR-P changes the coefficient.
@@ -352,9 +354,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 8c1209c7c335ff24d7c0a56c6511511237a1f3c8/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 00da8e198d1bf35004565e36b721d11b8a0146d1/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 8c1209c7c335ff24d7c0a56c6511511237a1f3c8/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 00da8e198d1bf35004565e36b721d11b8a0146d1/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -890,15 +892,81 @@ the lower estimate.
 \proofs{\lean{EnvZCritical}{339}{corner_distance},
 \lean{EnvZCritical}{358}{critical_relaxation}.}
 
-The \gc{182_critical.md}{reciprocal decay law} holds for the
-weighted aggregate $W$ from every nonstationary start at
-threshold. Thus a uniform exponential description misses the
-late approach to saturation. For OmpR alone the estimates give
-$0\le I-(y+h)\le I-y\le W$. They supply only an upper bound
-on either deficit. A measurement of free OmpR-P cannot by
-itself test the two-sided law. The model predicts this slowdown
-at full phosphorylation, a regime far from the fractions
-reported in \cite{BWS}.
+The \gc{182_critical.md}{weighted estimate} includes sensor
+states invisible to a phosphorylation assay. A stronger
+conclusion follows by tracing how these states affect free
+OmpR-P over one time unit.
+
+\begin{theorem}[Reciprocal decay of the free output deficit]
+\label{thm:outputtail}
+Fix positive rates, $E>0$, $m=0$ and $I=Y$. There are
+$C_1,C_2>0$ independent of the initial mixture on these totals
+such that for all $\tau\ge1$,
+\[
+ \frac{C_1 W(0)}{1+d(\tau-1)W(0)}
+       \le I-y(\tau)\le\frac{C_2}{\tau}.
+\]
+\end{theorem}
+\begin{proof}
+Write $D=I-y=r+c+h$ and let
+\[
+ M=k_9E+k_8+k_{10}+k_1+k_9I+k_2+k_3+k_4+k_5 .
+\]
+The balances give, with $\mathcal D=\partial_s+M$,
+\[
+ \mathcal D D\ge k_9Ia,\qquad
+ \mathcal D a\ge k_2z,\qquad
+ \mathcal D z\ge k_4t,\qquad
+ \mathcal D t\ge0 .
+\]
+Indeed $D'=k_9a(I-D)-k_8c-k_{10}h$ and $a\le E$,
+$c,h\le D$. For the other three rows $M$ bounds each
+loss coefficient. At $s\in[\tau-1,\tau]$ put $u=\tau-s$ and
+\[
+ P(s)=D(s)+k_9 I\left(ua(s)+\tfrac12 k_2u^2z(s)+
+                     \tfrac16 k_2k_4u^3t(s)\right).
+\]
+Differentiating the powers of $u$ cancels each successive
+production term in the lower bounds. Hence $\mathcal D P\ge0$.
+At $u=1$ all six species in $W$ have positive coefficients in
+$P$. Taking $q>0$ to be the smallest ratio of corresponding
+coefficients yields
+\[
+ qW(\tau-1)\le P(\tau-1)\le e^M P(\tau)=e^M D(\tau).
+\]
+Apply Corollary~\ref{cor:critical} at $\tau-1$ and use
+$D(\tau)\le W(\tau)$ at $\tau$. Thus $C_1=qe^{-M}$
+and $C_2=2/\sigma$ suffice.
+\end{proof}
+\proofs{\lean{EnvZOutputTail}{30}{probe_drift},
+\lean{EnvZOutputTail}{78}{observe},
+\lean{EnvZOutputTail}{107}{visible},
+\lean{EnvZOutputTail}{135}{output_tail}.}
+
+\begin{corollary}[Reciprocal decay in the total phosphorylated pool]
+\label{cor:assaytail}
+With the same hypotheses and $\tau\ge2$, the bounds hold for
+$Q=I-(y+h)$ with $C_1$ replaced by
+$k_{11}e^{-(k_8+k_{11})}C_1$.
+\end{corollary}
+\begin{proof}
+$Q=r+c$ satisfies $Q'=k_{11}h-k_8c\ge k_{11}D-(k_8+k_{11})Q$.
+On $[\tau-1,\tau]$, $D$ is at least the lower bound in
+Theorem~\ref{thm:outputtail} evaluated at $\tau$. Call it $b_0$.
+Then $e^{(k_8+k_{11})(s-\tau+1)}Q(s)$ has derivative at least
+$k_{11}b_0$. The mean value theorem gives
+$e^{k_8+k_{11}}Q(\tau)\ge k_{11}b_0$. The upper bound follows
+from $Q\le D$.
+\end{proof}
+\proofs{\lean{EnvZOutputTail}{168}{assay_tail}.}
+
+Even with all OmpR initially phosphorylated, changing only the
+sensor distribution away from $P_0$ makes $W(0)>0$. Thus the
+\gc{183_output.md}{reciprocal tail} rules out exponential
+relaxation for either readout. The bounds determine the order
+of decay, leaving the asymptotic coefficients unspecified.
+This prediction concerns an ideal closed mixture approaching
+full phosphorylation, far above the fractions in \cite{BWS}.
 
 \Needspace{6\baselineskip}
 \begin{theorem}[Global attraction near threshold]
@@ -8431,7 +8499,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 8c1209c7c335ff24d7c0a56c6511511237a1f3c8/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 00da8e198d1bf35004565e36b721d11b8a0146d1/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{124}{physical_feedback}.}
@@ -8964,7 +9032,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 8c1209c7c335ff24d7c0a56c6511511237a1f3c8/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 00da8e198d1bf35004565e36b721d11b8a0146d1/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{21}{pool_core},
 \lean{EnvZExcursion}{46}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -9987,7 +10055,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 8c1209c7c335ff24d7c0a56c6511511237a1f3c8/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 00da8e198d1bf35004565e36b721d11b8a0146d1/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -10361,7 +10429,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 8c1209c7c335ff24d7c0a56c6511511237a1f3c8/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 00da8e198d1bf35004565e36b721d11b8a0146d1/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -10403,8 +10471,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 8c1209c7c335ff24d7c0a56c6511511237a1f3c8/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 8c1209c7c335ff24d7c0a56c6511511237a1f3c8/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 00da8e198d1bf35004565e36b721d11b8a0146d1/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 00da8e198d1bf35004565e36b721d11b8a0146d1/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -10631,7 +10699,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 8c1209c7c335ff24d7c0a56c6511511237a1f3c8/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 00da8e198d1bf35004565e36b721d11b8a0146d1/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
@@ -10651,7 +10719,9 @@ of the \gc{180_rare_phase.md}{analytic argument}.
 
 \Needspace{32\baselineskip}
 \subsection*{Conclusions}
-Near the closed threshold, changing the rate at which a binding
+At the closed threshold the free and total OmpR-P deficits
+decay as inverse time from every nonstationary start. Near
+that threshold, changing the rate at which a binding
 waveform repeats can change mean output while leaving the mean
 binding rate unchanged. The frequency ordering is proved for the
 leading square-root term. It does not establish monotonicity
