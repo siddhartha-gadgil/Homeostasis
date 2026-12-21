@@ -89,6 +89,8 @@ public import LeanTheory.Design.EnvZPotential
 public import LeanTheory.Design.EnvZPoolRange
 public import LeanTheory.Design.EnvZPoolBarrier
 public import LeanTheory.Design.EnvZPoolCluster
+public import LeanTheory.Design.EnvZFeedback
+public import LeanTheory.Design.EnvZFeedbackInputs
 public import LeanTheory.Design.EnvZEnergy
 public import LeanTheory.Design.EnvZExclusion
 public import LeanTheory.Design.EnvZFeasibility
@@ -209,6 +211,7 @@ public import LeanTheory.Theory.Stability.FlowMeasure
 public import LeanTheory.Theory.Stability.LimitPaths
 public import LeanTheory.Theory.Stability.LimitDecay
 public import LeanTheory.Theory.Stability.SkewCompression
+public import LeanTheory.Theory.Stability.SharedInput
 public import LeanTheory.Theory.Stability.Newcomb
 public import LeanTheory.Theory.Stability.RiccatiComparison
 public import LeanTheory.Theory.Stability.Suydam

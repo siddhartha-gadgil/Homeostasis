@@ -359,3 +359,10 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Sensor.boundary_value
 #print axioms LeanTheory.CRN.Design.Sensor.pool_cluster
 #print axioms LeanTheory.CRN.Design.Sensor.measured_pools
+#print axioms LeanTheory.SharedInput.feedback
+#print axioms LeanTheory.CRN.Design.Sensor.reflection
+#print axioms LeanTheory.CRN.Design.Sensor.feedback_window
+#print axioms LeanTheory.CRN.Design.Sensor.share_le
+#print axioms LeanTheory.CRN.Design.Sensor.equilibrium_share
+#print axioms LeanTheory.CRN.Design.Sensor.filter_equation
+#print axioms LeanTheory.CRN.Design.Sensor.physical_feedback

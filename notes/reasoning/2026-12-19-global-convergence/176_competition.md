@@ -84,3 +84,26 @@ upper bounds rounded up for its three Bernstein coefficients.
 The quadratic at $\delta=zd$ is the weighted average with
 weights $(1-z)^2,2z(1-z),z^2$. Hence $H<1$ and 175 concludes.
 See the [rational checks](computations/verify_competition.py).
+
+## Lean verification of finite-window substrate feedback
+
+LeanTheory.SharedInput.feedback replaces the second spectral argument
+by a scalar energy identity. Write D=m+u+v and normalize u,v by D.
+In this paragraph W,L,M denote deviations, A,P the two multiplicative
+errors, and G=(u/D)(L+A)+(v/D)(M+P). Then W'=-D(W+G), so
+the integral of (2W+G)²−G² equals twice the decrement of W² divided
+by D. Thus ||2W+G|| ≤ ||G||+2B with B=sup|W|/√D.
+
+For any such pair in a real Hilbert space, a rank-one contraction Q
+maps G to within 2B of 2W+G. Set F=(I−Q)/2. Then ||W+FG||≤B
+and ||x−tFx||²+||tFx||²≤||x||² for 0≤t≤1. Split the two outputs
+W+L+A and W+M+P using this same F and charge the pair of contributions
+of A jointly. The construction can depend on the interval. No derivative
+of the multiplicative errors or separate frequency calculation is needed.
+
+EnvZFeedback and EnvZFeedbackInputs check the scalar identity, the
+occupancy correction and the full physical bound Sensor.physical_feedback.
+The two weights are any upper bounds for (1+δ)/y* and 1/r*, with
+N any upper bound on their Euclidean length. The fixed endpoint cost
+is the sum of the weights times B. Still to verify are the centered
+linear-form estimates, the scalar closure and the final convergence step.

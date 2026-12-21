@@ -773,3 +773,11 @@ The proof includes the Poisson potential, a closed boundary barrier
 and the extrema on complete limiting trajectories. Full build and
 axiom audit pass for 10,606 declarations. Remaining work includes
 the finite-window substrate feedback bound and numerical closure.
+
+### Time-domain substrate feedback
+
+LeanTheory.SharedInput.feedback and Sensor.physical_feedback prove
+the joint input estimate of note 176 on finite intervals, including
+the occupancy correction. Full build and axiom audit pass for 10,652
+declarations. Next assemble the centered sensor form bounds and prove
+the scalar numerical closure and convergence.
