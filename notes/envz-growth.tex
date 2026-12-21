@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo da8297d3d5093affa24b90ceb5b89aee2cd643db/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 377e3487c9a07a99967e93bd6a0b989c2b22c29d/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo da8297d3d5093affa24b90ceb5b89aee2cd643db/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 377e3487c9a07a99967e93bd6a0b989c2b22c29d/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -144,6 +144,12 @@ and fractions \cite{BWS} come from different strains. For rare ADP binding, Theo
 requires no phosphorylation measurement and allows arbitrary
 ADP release, OmpR-P capture and growth rates.
 
+\textbf{How long can recovery take?} With both free regulator pools
+very large, Theorem~\ref{thm:tentdecay} bounds the time to a
+given accuracy independently of the initial partition at fixed
+totals. This stronger hypothesis requires $I/E>4096$, far above
+the ratio of about $35$ reported in \cite{CI}.
+
 \textbf{Slow growth.} The sensor allocation tests in
 Sections~\ref{sec:slow} and~\ref{sec:unequal} allow rapid or finite
 capture of EnvZ-P under different rate assumptions. These tests
@@ -198,11 +204,8 @@ for the equilibrium results. Sections~\ref{sec:local}--\ref{sec:rareadp} disting
 computer-assisted stability proofs, Lean lemmas and open questions.}
 
 \subsection*{Reading the convergence results against measurements}
-In a fixed environment, global convergence means that the initial
-distribution of phosphate cannot select a different final output,
-apart from the closed exception. The table separates this conclusion
-from claims about the signal level, the time needed to reach it and
-the response to a changing environment.
+At fixed inputs, global convergence makes the final output independent of initial
+phosphorylation apart from the closed exception. Its value and timing require separate tests.
 
 \begin{center}
 \small
@@ -252,12 +255,9 @@ measured value.\\
 vitro took under $40$ ms under the conditions of Groban et al.\
 \cite{Groban}. In cells treated with procaine, Barbieri et al.\
 observed OmpR phosphorylation increasing within seconds and
-reaching a maximum in about two minutes \cite{BWS}. The latter
-measurement includes the cellular response to a stimulus.
-Neither interval is a doubling time or a bound on convergence
-from every initial mixture. Comparing rates across these
-experiments would require matching the preparation, inputs and
-observable.
+reaching a maximum in about two minutes \cite{BWS}. Neither interval measures doubling time
+or bounds convergence from every initial mixture. Rate comparisons
+require matched preparations, inputs and observables.
 
 \textbf{Spatial resolution.} Foo et al.\ imaged fluorescently
 tagged OmpR near the inner membrane during acidic and low-osmolality
@@ -362,9 +362,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo da8297d3d5093affa24b90ceb5b89aee2cd643db/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 377e3487c9a07a99967e93bd6a0b989c2b22c29d/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo da8297d3d5093affa24b90ceb5b89aee2cd643db/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 377e3487c9a07a99967e93bd6a0b989c2b22c29d/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9789,7 +9789,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo da8297d3d5093affa24b90ceb5b89aee2cd643db/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 377e3487c9a07a99967e93bd6a0b989c2b22c29d/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{124}{physical_feedback}.}
@@ -10322,7 +10322,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo da8297d3d5093affa24b90ceb5b89aee2cd643db/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 377e3487c9a07a99967e93bd6a0b989c2b22c29d/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{21}{pool_core},
 \lean{EnvZExcursion}{46}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -10335,6 +10335,186 @@ of OmpR between free and bound forms varies. The proof gives no
 numerical time or common bound as rates or growth vary, or as
 closed preparations approach $P_0$. It does not require monotone
 recovery of the output.
+
+\subsection*{A relaxation time when both free regulator pools are abundant}
+When both free OmpR and free OmpR-P greatly outnumber EnvZ,
+redistribution of sensor can change only a small fraction of
+either pool through binding. To quantify the resulting feedback,
+we compare the sensor mass in every subset of its six states.
+The use of concave functions of equilibrium mass is related to
+continuous thermomajorization \cite{LK}. Here we use stationarity
+of the sensor fluxes without requiring detailed balance.
+
+Write $w=\xi_*$ for the positive equilibrium sensor vector,
+$d=\xi-w$ for its displacement and $w(S),d(S)$ for subset sums.
+For $0\le u\le E$ define
+\[
+ \mathcal F(u)=\sum_T\min\{(E-w(T))u,\ w(T)(E-u)\},
+ \qquad C_S=\frac{\mathcal F(w(S))}{64E},
+\]
+where $T$ runs over all $64$ subsets. Each summand is at most
+$u(E-u)$, so $C_S\le\min\{w(S),E-w(S)\}$. For nonempty proper
+$S$ the summand indexed by $S$ makes $C_S>0$.
+
+\begin{theorem}[A comparison independent of sensor rate ratios]
+\label{thm:tentcomparison}
+Let $m>0$. On a compact invariant set with the prescribed
+totals, suppose the two changes in binding due to free
+regulator displacements obey, for some $\varepsilon\ge0$,
+\[
+ |p(r-r_*)|\le\varepsilon p_*r_*,
+ \qquad |a(y-y_*)|\le\varepsilon a_*y_* .
+\]
+Then at every point and for every subset $S$,
+\[
+ d(S)\le\frac{2\varepsilon}{E}\mathcal F(w(S)),
+ \qquad |d(S)|\le32\varepsilon E .
+\]
+\end{theorem}
+\begin{proof}
+If the first inequality fails, choose $c_0>2\varepsilon/E$
+so that $d(S)-c_0\mathcal F(w(S))$ still has a positive
+maximum over points and subsets. The maximizing subset is
+nonempty and proper. At $u=w(S)$ its own summand drops in
+slope by $E$. Taking the midpoint of those two slopes and
+adding supporting slopes for the other concave terms gives
+a number $\gamma$ with
+\[
+ \mathcal F(u')\le\mathcal F(u)+\gamma(u'-u)
+                           -\tfrac E2|u'-u| .
+\]
+Removing one member or adding one nonmember at the maximum
+now gives
+\[
+ d_i/w_i\ge c_0\gamma+c_0E/2\quad(i\in S),\qquad
+ d_i/w_i\le c_0\gamma-c_0E/2\quad(i\notin S).
+\]
+\proofs{\lean{EnvZCutTent}{48}{pointed},
+\lean{EnvZCutTent}{83}{separation},
+\lean{EnvZCutTent}{120}{comparison}.}
+
+On the prescribed sensor total, synthesis and dilution are
+equivalent to transitions from every state to free EnvZ at rate
+$m$. Subtract $1+c_0\gamma$ times the equilibrium flux on
+every edge. This leaves the derivative of the subset mass
+unchanged. Every residual outgoing flux from a member is
+positive, and from a nonmember negative. Indeed the two
+binding edges can change their relative fluxes by at most
+$\varepsilon<c_0E/2$ beyond the relative sensor displacement.
+All crossing edges therefore decrease the subset mass, and
+some dilution transition crosses. This contradicts stationarity
+at the maximum along a complete path. Applying the estimate
+also to the complementary subset and using
+$\mathcal F(u)\le64u(E-u)\le16E^2$ proves the absolute bound.
+\end{proof}
+\proofs{\lean{EnvZTentSensor}{97}{residual},
+\lean{EnvZTentSensor}{146}{falling},
+\lean{EnvZTentSensor}{176}{sensor_bound},
+\lean{EnvZTentSensor}{198}{uniform_bound}.}
+
+We now combine the \gc{194_tents.md}{subset comparison} with the
+compensated output $W=y-L=I-r-M$ of
+Theorem~\ref{thm:measuredpools}. As there, $K=N+O$,
+$\chi=\max\{0,(O+\lambda)/K-1\}$ and $\ell$ denotes the
+sensor potential with rate $\lambda\ge0$.
+
+\begin{theorem}[Exponential relaxation with abundant free OmpR pools]
+\label{thm:tentdecay}
+Fix positive kinetics, $m>0$ and $E,I>0$. Suppose the potential
+exists and put
+\[
+ \mathcal B=(2+\ell_a+\chi)E,\qquad
+ T=\frac1m\log\frac{I+\mathcal B}{\mathcal B},\qquad
+ \mathcal U=\max\left\{1,\max_{0<w(S)<E}\frac{E}{C_S}\right\}.
+\]
+If $\min\{r_*,y_*\}\ge1024\mathcal B$, then for any nonnegative
+start with the prescribed totals,
+\[
+ \|x(\tau)-x_*\|_\infty
+ \le 2\mathcal B\mathcal U\exp[-m(\tau-T)/256]\qquad(\tau\ge T).
+\]
+The equilibrium is globally asymptotically stable from arbitrary
+nonnegative starts, with uniform attraction over compact sets
+at fixed parameters. A sufficient condition for the hypotheses is
+\[
+ \min\{r_*,y_*\}\ge1024(2+\alpha+\nu/K)E,\qquad
+ \nu=\frac{CFJ}{(C+D+F)J+CF}.
+\]
+\end{theorem}
+\begin{proof}
+Put $z_0=\Delta W$. The coefficient ranges of $L,M$ give
+$|\Delta L|,|\Delta M|\le\mathcal B$.
+Whenever $|z_0|$ dominates both changes, $\Delta y=z_0+\Delta L$
+and $\Delta r=-z_0-\Delta M$ have the corresponding weak signs.
+The compensated balance therefore gives
+$z_0 z_0'\le-m z_0^2$. Initially $|z_0|\le I+\mathcal B$,
+so $|z_0|\le\mathcal B$ from time $T$ onward.
+\proofs{\lean{EnvZTentPotential}{32}{window},
+\lean{EnvZTentPotential}{125}{restoring},
+\lean{EnvZTentPath}{27}{entry},
+\lean{EnvZTentGlobal}{77}{enter}.}
+
+For $\tau\ge T$ take $D_0$ to be the largest of
+$|z_0|/\mathcal B$ and $d(S)/C_S$ over nonempty proper
+subsets. At $T$ it is at most $\mathcal U$. Singletons and
+their complements give $|d_i|\le D_0w_i$. Comparing $d+D_0w$
+and $D_0w$, nonnegative vectors of equal mass $D_0E$, gives
+$|\Delta L|,|\Delta M|\le D_0\mathcal B$ as well. Hence
+\[
+ |\Delta r|,|\Delta y|\le2\mathcal B\min\{1,D_0\}.
+\]
+Both sensor binding factors are at most $1+D_0$ times their
+equilibrium values. Thus the relative binding changes of
+Theorem~\ref{thm:tentcomparison} are at most
+$2(1+D_0)\min\{1,D_0\}/1024\le D_0/256$.
+\proofs{\lean{EnvZTentDecay}{74}{Controlled.relative},
+\lean{EnvZTentPotential}{43}{relative_window},
+\lean{EnvZTentPotential}{83}{free_pools},
+\lean{EnvZTentPotential}{107}{exposure}.}
+
+At a positive maximum attained by a subset, use the separation
+argument with $c_0=D_0/(64E)$. The margin is $D_0/128$ on
+each side. The residual binding fluxes point inward, and the
+dilution transitions alone give
+\[
+ d(S)'\le-\frac{mD_0}{128}\min\{w(S),E-w(S)\}
+          \le-\frac m{128}d(S).
+\]
+If $|z_0|/\mathcal B$ attains the maximum, the restoring
+inequality applies instead. These bounds hold for every tied
+component. On any finite interval starting at $T$, multiply
+each component by $\exp[m(\tau-T)/256]$. A positive maximum
+above the initial bound after $T$ would have strictly negative
+derivative even at the right endpoint, a contradiction.
+This proves the exponential estimate for $D_0$, and the
+coordinate bounds give the stated distance estimate.
+\proofs{\lean{EnvZTentDecay}{92}{loss},
+\lean{EnvZTentDecay}{123}{active},
+\lean{EnvZTentEnvelope}{31}{envelope},
+\lean{EnvZTentPath}{115}{decay},
+\lean{EnvZTentGlobal}{101}{exponential}.}
+
+Applying this estimate arbitrarily far back on a complete
+path in a compact invariant set forces its present state to
+equal $x_*$. The joint limit set argument proves the global
+conclusion for arbitrary starting totals. Finally the sufficient
+test gives $y_*\ge\alpha E$, ensuring existence of the potential
+by the balance argument in Theorem~\ref{thm:measuredpools}.
+Then $\ell_a\le\alpha$ and $\chi\le\lambda/K\le\nu/K$ by the
+turnover bound.
+\end{proof}
+\proofs{\lean{EnvZTentGlobal}{127}{tent_global},
+\lean{EnvZTentGlobal}{150}{abundant_global}.}
+
+The \gc{195_tent_decay.md}{time estimate} is uniform over initial
+partitions of the two target totals. It can be conservative
+when a sensor state has very low equilibrium occupancy, since
+$\mathcal U$ then can be large. Off the target totals the proof
+gives convergence without this time estimate. Since
+$\mathcal B\ge2E$ and $I>r_*+y_*$, the hypothesis requires
+$I/E>4096$. In particular this is a mathematical benchmark
+for large free pools. It supplies no relaxation time at the
+roughly $35$-fold abundance ratio in \cite{CI}.
 
 \page{When free EnvZ rarely binds ADP}
 \label{sec:rareadp}
@@ -11345,7 +11525,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo da8297d3d5093affa24b90ceb5b89aee2cd643db/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 377e3487c9a07a99967e93bd6a0b989c2b22c29d/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -11719,7 +11899,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo da8297d3d5093affa24b90ceb5b89aee2cd643db/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 377e3487c9a07a99967e93bd6a0b989c2b22c29d/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -11761,8 +11941,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo da8297d3d5093affa24b90ceb5b89aee2cd643db/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo da8297d3d5093affa24b90ceb5b89aee2cd643db/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 377e3487c9a07a99967e93bd6a0b989c2b22c29d/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 377e3487c9a07a99967e93bd6a0b989c2b22c29d/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -11989,7 +12169,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo da8297d3d5093affa24b90ceb5b89aee2cd643db/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 377e3487c9a07a99967e93bd6a0b989c2b22c29d/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
@@ -12155,5 +12335,8 @@ robustness survive weak reverse reactions?} arXiv:2612.01996 (2026).
 \href{https://www.cmap.polytechnique.fr/~gaubert/PAPERS/GaubertQuIEOTD14QuFinal.pdf}{Dobrushin's ergodicity coefficient for Markov operators on cones}.
 \bibitem{AGM} A. Arapostathis, M. K. Ghosh and S. I. Marcus.
 \href{https://users.ece.utexas.edu/~ari/Papers/199901.pdf}{Harnack's inequality for cooperative weakly coupled elliptic systems}.
+\bibitem{LK} M. Lostaglio and K. Korzekwa.
+\href{https://doi.org/10.1103/PhysRevA.106.012426}{Continuous thermomajorization and a complete set of laws for Markovian thermal processes}.
+\emph{Phys. Rev. A} 106 (2022), 012426.
 \end{thebibliography}
 \end{document}
