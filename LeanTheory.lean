@@ -228,6 +228,10 @@ public import LeanTheory.Design.EnvZDrivenReserve
 public import LeanTheory.Design.EnvZDrivenReserveFamily
 public import LeanTheory.Design.EnvZDrivenCapacity
 public import LeanTheory.Design.EnvZDrivenCapacityFamily
+public import LeanTheory.Design.EnvZDrivenNucleotide
+public import LeanTheory.Design.EnvZDrivenCycle
+public import LeanTheory.Design.EnvZDrivenCycleGlobal
+public import LeanTheory.Design.EnvZDrivenCycleFamily
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay

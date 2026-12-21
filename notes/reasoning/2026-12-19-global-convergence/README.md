@@ -777,3 +777,4 @@ without certified integration error bounds.
 [232](232_free.md) allows nearly complete occupancy among ADP-loaded sensors and gives a combined pool test.
 [233](233_reserve.md) uses the stationary transfer split to eliminate the complex reading when at least 95% of sensor is free.
 [234](234_capacity.md) dispenses with individual sensor measurements when phosphate supply is near replacement of dilution loss.
+[235](235_atp.md) includes ATP residence time in the supply bound and permits high ATP occupancy under a rate ordering.

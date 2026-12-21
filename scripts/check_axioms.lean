@@ -918,3 +918,14 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.replacement
 #print axioms LeanTheory.CRN.Design.Critical.Driven.capacity_global
 #print axioms LeanTheory.CRN.Design.Critical.Driven.capacity_family
+#print axioms LeanTheory.CRN.Design.Critical.Driven.nucleotide_release
+#print axioms LeanTheory.CRN.Design.Critical.Driven.nucleotide_atp
+#print axioms LeanTheory.CRN.Design.Critical.Driven.cycle_positive
+#print axioms LeanTheory.CRN.Design.Critical.Driven.cycle_balance
+#print axioms LeanTheory.CRN.Design.Critical.Driven.cycle_bounds
+#print axioms LeanTheory.CRN.Design.Critical.Driven.cycle_split
+#print axioms LeanTheory.CRN.Design.Critical.Driven.cycle_stock
+#print axioms LeanTheory.CRN.Design.Critical.Driven.cycle_return
+#print axioms LeanTheory.CRN.Design.Critical.Driven.cycle_flux
+#print axioms LeanTheory.CRN.Design.Critical.Driven.cycle_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.atp_family
