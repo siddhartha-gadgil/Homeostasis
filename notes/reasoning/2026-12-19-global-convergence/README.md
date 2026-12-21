@@ -703,3 +703,5 @@ without certified integration error bounds.
 [187](187_sensor_cuts.md) gives an explicit sensor cutoff uniform in regulator abundance and growth, via projection onto total phosphorylated regulator.
 
 [188](188_copy_projection.md) gives a single stability region near threshold for every transfer association rate.
+
+[189](189_centered_supply.md) gives an explicit growth bound linear in EnvZ and uniform over regulator abundance and all three transfer rates.

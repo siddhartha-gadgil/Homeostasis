@@ -449,3 +449,15 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Copy.Passage.global_test
 #print axioms LeanTheory.CRN.Design.Critical.Copy.narrow
 #print axioms LeanTheory.CRN.Design.Critical.Copy.uniform_binding
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.evolution
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.output
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.injective
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.strict
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.attract
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.balance
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.balanced_global
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.supply_bound
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.gain_bound
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.linear_global
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.uniform_transfer
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.normalized

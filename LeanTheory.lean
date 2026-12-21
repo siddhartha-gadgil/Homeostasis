@@ -118,6 +118,8 @@ public import LeanTheory.Design.EnvZCopyLift
 public import LeanTheory.Design.EnvZCopyProjection
 public import LeanTheory.Design.EnvZCopyTrap
 public import LeanTheory.Design.EnvZCopyUniform
+public import LeanTheory.Design.EnvZCopyCentered
+public import LeanTheory.Design.EnvZCopySupply
 public import LeanTheory.Design.EnvZFraction
 public import LeanTheory.Design.EnvZOutputTail
 public import LeanTheory.Design.EnvZComparisons
