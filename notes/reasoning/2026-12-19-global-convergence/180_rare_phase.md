@@ -317,3 +317,19 @@ from the four differentiated equations with coefficient vectors in
 one neighborhood of the limiting vector. Each vector includes the
 two variable effective transfer speeds and the actual ratio O/A.
 The neighborhood is independent of the flow and invariant measure.
+
+### Eight-species theorem for (1)
+
+[EnvZFlow](../../../LeanTheory/Design/EnvZFlow.lean) proves
+Phase.flow_estimate from the mass-action field plus balanced synthesis
+and dilution. For every limiting coefficient vector as in
+Phase.nearby_estimate there is a neighborhood and a finite energy
+constant. On any compact continuous realization with finite invariant
+Borel measure, prescribed totals, nonzero ADP release and coefficients
+in this neighborhood throughout, the eight scalar derivative equations
+imply (1) with 1/8 and an upper bound on the five corrected energies.
+The model bridge uses envz_field, differentiates the five polynomial
+signals, and eliminates the two total derivatives. No residual or
+spectral hypothesis remains. The coefficient neighborhood condition
+and the existence of such a measured flow are explicit assumptions.
+This supersedes the earlier status of the pointwise and averaging steps.

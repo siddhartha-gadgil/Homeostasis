@@ -633,3 +633,9 @@ LeanTheory.Design.EnvZTangent builds. Phase.nearby_estimate checks
 the coefficient neighborhood step of (1) with standard axioms. The
 bridge to the mass-action field and proof of entry into the neighborhood
 are separate.
+
+LeanTheory.Design.EnvZFlow builds. Phase.flow_estimate (standard axioms)
+derives (1) from the full balanced eight-species field on prescribed totals
+in a coefficient neighborhood, using Phase.velocity_tangent and
+Phase.signal_derivatives. Remaining steps include entry into this
+neighborhood, invariant measure existence and nonlinear estimates.
