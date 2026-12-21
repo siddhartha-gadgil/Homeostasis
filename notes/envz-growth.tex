@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 671b9f598da2e33450535c6c88b44a17d3528710/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 740a5b5031b2ac129effadf15990d924c292050a/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 671b9f598da2e33450535c6c88b44a17d3528710/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 740a5b5031b2ac129effadf15990d924c292050a/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -36,15 +36,13 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 {\small 21 December 2026 \qquad Mathematical biology \qquad N-008 / N-009}
 
 \begin{abstract}
-For the eight-species EnvZ--OmpR model we prove in Lean that
-every nonnegative initial mixture has a unique global nonnegative
-solution for all positive kinetics and nonnegative dilution.
-We also verify global asymptotic stability in Lean under a
-test combining thirtyfold or greater OmpR excess, $20$--$30\%$
-equilibrium phosphorylation and a tradeoff between nucleotide
-competition and complex turnover relative to growth. Attraction
-is uniform on compact sets of admissible starts at fixed kinetics
-and growth. The hypotheses lack joint experimental verification.
+For the eight-species EnvZ--OmpR model we verify in Lean global
+well-posedness from nonnegative data and global asymptotic stability
+under thirtyfold OmpR excess or greater, $20$--$30\%$ equilibrium
+phosphorylation and one of three kinetic tests. Two avoid an explicit
+growth bound and one also allows any ADP capture rate. Attraction
+is uniform on compact sets of admissible starts at fixed parameters.
+The hypotheses lack joint experimental verification.
 Separately, when seven first-order rates are near a common value,
 polyhedral certificates and a higher-dimensional Bendixson
 argument give global convergence for all growth rates, totals,
@@ -70,19 +68,13 @@ sides of the cycle. Batchelor and Goulian found that the ratio of
 \emph{ompC} to \emph{ompF} transcription changed little over a
 substantial range of EnvZ and OmpR expression \cite{BG}.
 
-How much OmpR carries phosphate, and how much is available to
-regulate transcription? EnvZ acquires phosphate from ATP and
-transfers it to OmpR. In the model, phosphorylated OmpR can bind
-EnvZ again before losing its phosphate. While bound it contributes
-to the phosphorylated pool. Our principal output counts only free
-OmpR-P.
-
-Barbieri, Wu and Stock measured OmpR phosphorylation in cell
-lysates and studied dimerization and DNA binding \cite{BWS}.
-Phosphorylation promotes dimerization and thereby enhances DNA
-binding. The model omits these steps. Inferring free OmpR-P
-from the phosphorylated fraction also requires information about
-sequestration.
+EnvZ acquires phosphate from ATP and transfers it to OmpR.
+Phosphorylated OmpR can bind EnvZ again before losing phosphate.
+This bound fraction counts toward total phosphorylation. Our
+principal output is free OmpR-P. Barbieri, Wu and Stock measured
+OmpR phosphorylation in cell lysates and showed how phosphorylation
+promotes dimerization and thereby DNA binding \cite{BWS}. The
+model omits dimerization and DNA binding.
 
 Quantitative immunoblots in strain MC4100 grown exponentially in
 L-broth gave about 3500 OmpR and 100 EnvZ molecules per cell
@@ -132,8 +124,12 @@ remains open.
 \textbf{Combining abundance and phosphorylation.}
 The Lean stability proof of Theorem~\ref{thm:measured} combines
 $I/E\ge30$ and $20$--$30\%$ equilibrium phosphorylation with
-$CF/[B(D+F)]+9m/(N+O)\le6/5$. Faster complex turnover relative
-to growth allows stronger ATP competition. Counts \cite{CI}
+one of three kinetic comparisons. One trades nucleotide
+competition against turnover relative to growth. Two compare
+phosphate delivery with removal kinetics directly. Fast ADP
+release can make the latter test independent of ADP capture.
+All three require the phosphorylation fraction at the growth
+rate being tested. Counts \cite{CI}
 and fractions \cite{BWS} come from different strains. For rare ADP binding, Theorem~\ref{thm:rarecomplete}
 requires no phosphorylation measurement and allows arbitrary
 ADP release, OmpR-P capture and growth rates.
@@ -354,9 +350,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 671b9f598da2e33450535c6c88b44a17d3528710/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 740a5b5031b2ac129effadf15990d924c292050a/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 671b9f598da2e33450535c6c88b44a17d3528710/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 740a5b5031b2ac129effadf15990d924c292050a/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -7950,7 +7946,7 @@ compact invariant sets, so one can also take $Y_b=\min(I,P_b)$
 in Theorem~\ref{thm:fluxform}.
 
 \Needspace{15\baselineskip}
-\subsection*{An explicit test using abundance and phosphorylation}
+\subsection*{Three kinetic tests using abundance and phosphorylation}
 When many OmpR molecules share a sensor, a moderate phosphorylated
 fraction leaves a substantial pool of free substrate. The two
 quantities can constrain the binding reactions even if individual
@@ -7959,13 +7955,19 @@ association and dissociation rates are hard to measure.
 \begin{theorem}[Abundant, partially phosphorylated OmpR]\label{thm:measured}
 For arbitrary positive kinetics and totals and $m\ge0$, let
 \[
- \alpha=\frac{CF}{B(D+F)},\qquad \delta=\frac{m}{N+O}.
+ K=N+O,\quad \delta=m/K,\quad \alpha=\frac{CF}{B(D+F)},\quad
+ \nu=\frac{CFJ}{(C+D+F)J+CF},\quad H_0=3kI/10 .
 \]
-Suppose a positive equilibrium exists and
+Suppose $I\ge30E$ and a positive equilibrium exists with
+$x=(y_*+h_*)/I\in[1/5,3/10]$. Assume any one of
 \[
- \frac IE\ge30,\qquad
- \frac15\le\frac{y_*+h_*}{I}\le\frac3{10},\qquad
- \boxed{\alpha+9\delta\le6/5}.
+\begin{array}{ll}
+ \text{(i)} & \alpha+9\delta\le6/5,\\[2pt]
+ \text{(ii)} & \alpha\le6/5\quad\text{and}\quad \nu\le N+6K/5,\\[2pt]
+ \text{(iii)} & \displaystyle
+ \frac{\nu+H_0(O+\nu)/K}{A}
+ +\max\{0,(O+\nu)/K-1\}\le6/5.
+\end{array}
 \]
 This equilibrium is globally asymptotically stable on the
 admissible domain. The unique solution from each admissible
@@ -7977,7 +7979,7 @@ synthesis targets. For $m=0$ require initial totals $E,I$ and
 $y(0)<I$ or $p(0)<E$, excluding only the stationary state $P_0$.
 \end{theorem}
 \proofs{\lean{EnvZInitial}{111}{measured_initial},
-\lean{EnvZMeasured}{121}{measured_global},
+\lean{EnvZMeasured}{136}{measured_global},
 \lean{EnvZUniform}{152}{measured_uniform},
 \lean{EnvZUniform}{175}{measured_stable}.}
 
@@ -7996,7 +7998,52 @@ abundance ratio $h_*+c_*\le E\le I/30$, so $y_*/I\ge1/6$
 and $r_*/I\ge2/3$. The test uses an equilibrium fraction, which
 can be calculated from the balances without assuming global
 attraction. A transient measurement in the interval cannot
-establish the hypothesis.
+establish the hypothesis. Even in (ii) and (iii), where $m$
+does not occur explicitly, one must check $x$ at each growth
+rate. For example $mxI\le Jc_*\le JE$ eventually rules out
+the stated range as $m$ increases with other inputs fixed.
+
+\textbf{Why compare turnover rates?}
+The ideal mean time to deliver phosphate from free sensor is
+$1/\nu=(C+D+F)/(CF)+1/J$ when ADP capture is omitted and
+OmpR binding is instantaneous. Indeed each ATP attempt takes
+mean time $1/C+1/(D+F)$ and succeeds with probability $F/(D+F)$.
+The remaining mean catalytic time is $1/J$. Test (ii) limits
+this ideal delivery rate relative to removal-complex exit.
+Test (iii) uses $ky_*\le H_0$ and compares the resulting load
+with ADP release $A$. It applies even at unknown ADP capture
+rate $B$ provided the fraction and remaining comparisons hold.
+The ideal time is a kinetic reference. Actual turnover also
+depends on substrate availability and sensor sequestration.
+
+\begin{corollary}[Stability with arbitrarily large phosphorylation odds]
+Let $0<u\le10^{-3}$, $m=E=1$, $I=30$ and $z_0=2/5-2u$.
+Set
+\[
+\begin{aligned}
+ &A=300,\quad B=302u/z_0,\quad C=(34+5u)/(5z_0),\quad
+ D=U=O=1,\quad N=4,\\
+ &F=32+5u,\qquad J=30+5u,\qquad b=5F/119,\qquad k=6/(6-u).
+\end{aligned}
+\]
+Then (iii) gives global asymptotic stability while both
+(i) and (ii) fail.
+\end{corollary}
+\begin{proof}
+Direct substitution gives the equilibrium
+\[
+ (a,z,t,p,r,c,y,h)=(u,z_0,1/5,1/5,119/5,1/5,6-u,u).
+\]
+Thus $x=1/5$ and $\alpha\ge1/(50u)\ge20$. Since
+$C\le18$, $F\le33$ and $J\le31$, the formula for $1/\nu$
+gives $\nu\le9$. Also $H_0\le10$, so the left side of (iii)
+is at most $29/300+1<6/5$.
+\end{proof}
+\proofs{\lean{EnvZTurnoverExample}{28}{rare_balances},
+\lean{EnvZTurnoverExample}{53}{rare_test},\lean{EnvZTurnoverExample}{97}{unbounded_competition}.}
+This family keeps one fifth of OmpR phosphorylated as ADP
+capture becomes rare. Several rates vary together, so it does
+not predict the effect of changing the ADP concentration alone.
 
 \textbf{How close are the measurements?}
 Cai and Inouye found about $35$ OmpR per EnvZ in exponentially
@@ -8027,7 +8074,7 @@ a hypothesis and verifies its algebraic solution.
 At positive growth the ratio $\delta$ compares the mean chemical
 residence time $1/(N+O)$ of the removal complex with the
 growth time $1/m$. Either pair below implies the kinetic
-inequality of Theorem~\ref{thm:measured}.
+inequality (i) of Theorem~\ref{thm:measured}.
 \[
  \begin{array}{ccl}
  q_0\le1/2 &(\alpha\le1)& N+O\ge45m,\\
@@ -8035,7 +8082,7 @@ inequality of Theorem~\ref{thm:measured}.
  \end{array}
 \]
 The \gc{175_measured.md}{earlier test} required $q_0\le1/3$
-and $N+O\ge50m$. At zero growth the new condition allows
+and $N+O\ge50m$. At zero growth (i) allows
 $q_0\le6/11$. These are sufficient comparisons. Crossing the
 line $\alpha+9\delta=6/5$ need not change the dynamics.
 \proofs{\lean{EnvZComparisons}{64}{kinetic_pairs}.}
@@ -8165,9 +8212,11 @@ $r=0$. Hence $y=I$ and $W=I+E$, impossible.
 \lean{EnvZPoolBarrier}{97}{Potential.start},
 \lean{EnvZPoolBarrier}{126}{boundary_value}.}
 
-The coefficient ranges of $L,M$ lie within
-$[-1,\alpha+\lambda/K]$ and $[-1,1+\alpha+\lambda/K]$
-respectively. Their oscillations on the sensor simplex are
+Set $\chi=\max\{0,(O+\lambda)/K-1\}$. The coefficients of
+$L,M$ lie in $[-1,\ell_a+\chi]$ and $[-1,1+\ell_a+\chi]$,
+respectively, since the coefficient of $h$ in $L$ is
+$\ell_a+(O+\lambda)/K-1$. Here $\ell_a\le\alpha$ and
+$\chi\le\lambda/K$. Their oscillations on the sensor simplex are
 therefore at most $IB_0,IB_1$, using $\lambda E/K\le I\rho\delta$.
 Since $r_*+y_*+E\ge I$ we have $d\le\rho(m+d)$ and
 \[
@@ -8183,9 +8232,9 @@ gives $|\Delta y|\le IA_0$. Adding $\Delta M$ instead gives
 $|\Delta r|\le IB_1$.
 
 \end{proof}
-\proofs{\lean{EnvZPoolRange}{50}{transfer_share},
-\lean{EnvZPoolRange}{67}{extremum},
-\lean{EnvZPoolRange}{102}{sample_control},
+\proofs{\lean{EnvZPoolRange}{59}{transfer_share},
+\lean{EnvZPoolRange}{76}{extremum},
+\lean{EnvZPoolRange}{111}{sample_control},
 \lean{EnvZPoolCluster}{170}{measured_pools}.}
 
 No upper bound on $\delta$ is needed here, though a large
@@ -8209,7 +8258,7 @@ The two changes in binding, expressed in concentration units, are
 Thus $R_y=\Delta W+\Delta L+\eta_a$ and
 $R_r=\Delta W+\Delta M+\eta_p$. With $u=qa_*$ and
 $v=\lambda p_*/r_*$ we have $s\Delta W=-uR_y-vR_r$.
-Write $\gamma_h=(1+\delta)R_y/y_*$ and $\gamma_p=R_r/r_*$.
+Write $\gamma_h=R_y/y_*$ and $\gamma_p=R_r/r_*$.
 The same binding error $\eta_a$ affects both outputs. We can
 bound its joint effect by using a single contraction on the
 time interval.
@@ -8224,7 +8273,7 @@ with $0\le\rho<1$ and $y_*+E\le\rho I$. Put
 \]
 taking the supremum on a fixed compact observation space with
 continuous concentrations on the prescribed totals. For
-$w_y\ge(1+\delta)/y_*$, $w_r\ge1/r_*$ and
+$w_y\ge1/y_*$, $w_r\ge1/r_*$ and
 $w_2\ge\sqrt{w_y^2+w_r^2}$, every solution interval satisfies
 \[
  \begin{aligned}
@@ -8247,9 +8296,9 @@ The second inequality uses the tangent at zero of the concave
 function of $t_0$. Thus greater occupancy of the removal
 complex reduces the upper bound on the transfer contribution.
 
-Put $\mu=u/D_1$, $\nu=v/D_1$ and
-$G_1=\mu(\Delta L+\eta_a)+\nu(\Delta M+\eta_p)$.
-Then $D_1>0$, $\mu+\nu\le1$ and
+Put $\mu=u/D_1$, $\nu_1=v/D_1$ and
+$G_1=\mu(\Delta L+\eta_a)+\nu_1(\Delta M+\eta_p)$.
+Then $D_1>0$, $\mu+\nu_1\le1$ and
 $(\Delta W)'=-D_1(\Delta W+G_1)$. The difference
 $(2\Delta W+G_1)^2-G_1^2$ is $-2((\Delta W)^2)'/D_1$,
 so $\|2\Delta W+G_1\|\le\|G_1\|+2B_W$.
@@ -8267,11 +8316,11 @@ the latter by expanding at $t=1$ and using convexity.
 
 Substitute $\Delta W=-\mathcal F G_1$ up to this common
 error. In $R_y$ the $\Delta L$ term becomes
-$(\mathrm{Id}-(\mu+\nu)\mathcal F)\Delta L$ and the remaining
-transfer terms are $-\nu\mathcal F(\Delta(M-L)+\eta_p)$.
+$(\mathrm{Id}-(\mu+\nu_1)\mathcal F)\Delta L$ and the remaining
+transfer terms are $-\nu_1\mathcal F(\Delta(M-L)+\eta_p)$.
 In $R_r$ the corresponding terms are
-$(\mathrm{Id}-(\mu+\nu)\mathcal F)\Delta M$,
-$(\mathrm{Id}-\nu\mathcal F)\eta_p$ and $\mu\mathcal F\Delta(M-L)$.
+$(\mathrm{Id}-(\mu+\nu_1)\mathcal F)\Delta M$,
+$(\mathrm{Id}-\nu_1\mathcal F)\eta_p$ and $\mu\mathcal F\Delta(M-L)$.
 Finally the two $\eta_a$ terms are
 $\eta_a-\mu\mathcal F\eta_a$ and $-\mu\mathcal F\eta_a$.
 Their squared norms sum to at most $\|\eta_a\|^2$, so
@@ -8279,7 +8328,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 671b9f598da2e33450535c6c88b44a17d3528710/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 740a5b5031b2ac129effadf15990d924c292050a/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{124}{physical_feedback}.}
@@ -8297,8 +8346,10 @@ equilibrium. On its class of prescribed totals the exact
 time-domain equation for $\mathbf d=\Delta\xi$ is
 \[
   (\partial_\tau+m-G)\mathbf d=-G\mathbf b,\qquad
-  \mathbf b=e_h h_*\gamma_h+e_p p_*\gamma_p,\qquad
-  \gamma_h=(1+m/K)R_y/y_*,\quad \gamma_p=R_r/r_* .
+  \mathbf b=e_h(1+m/K)h_*\gamma_h+e_p p_*\gamma_p,
+\]
+\[
+  \gamma_h=R_y/y_*,\qquad \gamma_p=R_r/r_* .
 \]
 Here and below scalar shifts of matrices use the identity.
 For $s=m+i\omega$ and any complex amplitudes $\gamma_h,\gamma_p$,
@@ -8313,14 +8364,14 @@ $\mathbf d=\mathbf b-\xi_*\,(\mathbf1^\top \mathbf b)/E$.
 \end{theorem}
 \begin{proof}
 Subtract the equilibrium equations and freeze $r,y$ in the
-linear terms. The remaining fluxes are $ka\Delta y=K h_*\gamma_h$
+linear terms. The remaining fluxes are $ka\Delta y=(K+m)h_*\gamma_h$
 and $bp\Delta r=-g p_*\gamma_p$, by $ka_*y_*=(K+m)h_*$ and
 $g=br_*$. This proves the time-domain identity without dropping
 any products of deviations. The frozen weights satisfy
 $(m-G)\xi_*=mEe_z$.
 \proofs{\lean{EnvZSensorInputs}{46}{frozen_weights},
 \lean{EnvZSensorInputs}{79}{edge_inputs},
-\lean{EnvZSensorInputs}{108}{physical_rows}.}
+\lean{EnvZSensorInputs}{104}{physical_rows}.}
 
 Set $v=\mathbf b-\mathbf d$, so $(s-G)v=s\mathbf b$. For a single input at $j$ the
 largest $|v_i|/\xi_{i*}$ occurs at $j$. Indeed at a maximum
@@ -8398,15 +8449,33 @@ $\pi/2+\arctan(1/7)$. Thus
 $\max(|s|,|L_j|)\le(\sqrt{50}/7)|s+L_j|$ by perpendicular
 projection in the obtuse case. This bounds both $|v_j|$ and
 $|\mathbf b_j-v_j|$ by $1.011|\mathbf b_j|$. The maximum principle bounds
-the other coordinates. With zero input it gives injectivity
+the other coordinates for the $p$ input.
+
+For the $h$ input we must remove the factor $1+m/K$.
+Put $z_0=q_{ah}=H/(H+Z)$ where $Z=s+A(1-q_{za})$ lies
+in the same sector. Thus $|z_0|\le1$ and $D_0=1-z_0$ satisfies
+$|D_0|^2\le\Re D_0$. Expanding squares and applying the angle
+estimate to $i\omega$ and $m+KD_0$ gives
+\[
+ (m+K)|D_0|\le |m+KD_0|\le1.011|s+KD_0| .
+\]
+Consequently $|d_h|=|KD_0\mathbf b_h/(s+KD_0)|
+\le1.011h_*|\gamma_h|$. From $(s+K)v_h-Hv_a=s\mathbf b_h$
+and $H a_*=(K+m)h_*$,
+$(s+KD_0)v_a=s z_0 a_*\gamma_h$. This gives the same relative
+bound at $a$. Outside $h$, the remaining four rows receive
+input only through $a$, so the weighted maximum principle
+propagates its bound. With zero input it gives injectivity
 and hence invertibility for $s\ne0$, justifying superposition.
 \end{proof}
 \proofs{\lean{EnvZSensorDisk}{82}{triple_sector},
 \lean{EnvZSensorDisk}{98}{sector_squares},
 \lean{EnvZColumn}{32}{maximum},
 \lean{EnvZColumn}{145}{column},
-\lean{EnvZSensorGain}{130}{static_gain},
-\lean{EnvZSensorGain}{223}{sensor_gain}.}
+\lean{EnvZEdgeGain}{38}{shifted_load},
+\lean{EnvZEdgeGain}{151}{edge_column},
+\lean{EnvZSensorGain}{131}{static_gain},
+\lean{EnvZSensorGain}{236}{sensor_gain}.}
 
 \begin{theorem}[Sensor response on every finite interval]
 \label{thm:sensorwindow}
@@ -8487,9 +8556,9 @@ potential equations above have a solution with $\lambda\ge0$.
 Choose $0\le\rho<1$ with $y_*+E\le\rho I$. Put
 $j=\rho(1-(1-\rho)h_*/E)$ and choose
 \[
- w_y\ge(1+\delta)/y_*,\quad w_r\ge1/r_*,\quad
+ w_y\ge1/y_*,\quad w_r\ge1/r_*,\quad
  w_2\ge\sqrt{w_y^2+w_r^2},\quad
- B_s\ge(1+\alpha+\lambda/K)E .
+ B_s\ge(1+\ell_a+\chi)E .
 \]
 For $U_s=B_s+\rho E$, $V_s=B_s+E$, set
 \[
@@ -8550,30 +8619,57 @@ step is given in Theorem~\ref{thm:measuredreturn} below.
 \end{proof}
 \proofs{\lean{EnvZPoolCluster}{144}{pool_cluster},
 \lean{EnvZCentered}{54}{potential_norms},
-\lean{EnvZCentered}{135}{product_norms},
-\lean{EnvZSmallGain}{111}{small_gain},
+\lean{EnvZCentered}{133}{product_norms},
+\lean{EnvZSmallGain}{110}{small_gain},
 \lean{EnvZGainConvergence}{21}{reconstruct},
 \lean{EnvZGainConvergence}{47}{gain_convergence}.}
 
 \textbf{Proof of Theorem~\ref{thm:measured}.}
-The sign argument in Theorem~\ref{thm:measuredpools}
-supplies the required potential. Take $\rho=x+e$, $B_s=IB_0$ using
-$\lambda E/K\le I\rho\delta$. Then $U_s\le IA_0$, $V_s\le IB_1$.
+Take $\rho=x+e$. When $\alpha\le6/5$ the sign argument of
+Theorem~\ref{thm:measuredpools} supplies the potential. Otherwise
+(iii) holds, so $ky_*O/K\le H_0 O/K\le6A/5<A\alpha$,
+which gives the same sign at $\lambda=0$ and hence existence.
+
+To treat (ii) and (iii), use $\ell_p\ge\ell_c\ge-1+\lambda/J$
+in the ATP and free sensor equations. This yields
+\[
+ B(D+F)J\ell_a+((C+D+F)J+CF)\lambda\le CFJ .
+\]
+Hence $\lambda\le\nu$ and $\nu\ell_a\le\alpha(\nu-\lambda)$.
+In (ii), $\nu\chi\le6\lambda/5$ since for $\lambda>N$
+we have $\nu(\lambda-N)\le\lambda(\nu-N)\le6\lambda K/5$.
+Thus $\ell_a+\chi\le6/5$. In (iii) the ADP equation gives
+$A\ell_a=\lambda+ky_*(O+\lambda)/K$.
+Replacing $\lambda$ by $\nu$ and $ky_*$ by $H_0$ gives
+the same bound on $\ell_a+\chi$.
+\proofs{\lean{EnvZTurnover}{22}{branch_budget},
+\lean{EnvZTurnover}{70}{turnover_width},
+\lean{EnvZTurnover}{100}{turnover_potential}.}
+See also the \gc{181_turnover.md}{turnover argument}.
+
+For the following polynomial comparison only, use an
+interpolation parameter $\delta'=m/K$ in (i) and $\delta'=0$
+in (ii) and (iii). In (i), $\ell_a\le\alpha$ and
+$\chi E\le\lambda E/K\le I\rho\delta'$. Thus in all cases
+\[
+ B_s=IB_0,\qquad B_0=(1+6/5-9\delta')e+\rho\delta',
+ \qquad B_1=B_0+e,\qquad A_0=B_0+\rho e
+\]
+give $B_s\ge(1+\ell_a+\chi)E$, $U_s\le IA_0$ and $V_s\le IB_1$.
 Set $Y_0=(x-et_0)^{-1}$ and $R_0=(1-\rho)^{-1}$, so that
 $I/y_*\le Y_0$ and $I/r_*\le R_0$. Choose
-$(w_y,w_r,w_2)=((1+\delta)Y_0,R_0,(1+\delta)\sqrt{Y_0^2+R_0^2})/I$.
+$(w_y,w_r,w_2)=((1+\delta')Y_0,R_0,(1+\delta')\sqrt{Y_0^2+R_0^2})/I$.
 Since $E\le eI$, $1.011\,\mathcal G(U_s,V_s)\le H$ with
 \[
 \begin{aligned}
- H=1.011\Big(& (1+\delta)Y_0\{B_0/2+j(e/2+B_1)\}
+ H=1.011\Big(& (1+\delta')Y_0\{B_0/2+j(e/2+B_1)\}
  +R_0(3B_1/2+e/2)\\
- &+(1+\delta)A_0\sqrt{Y_0^2+(R_0)^2}\Big).
+ &+(1+\delta')A_0\sqrt{Y_0^2+(R_0)^2}\Big).
 \end{aligned}
 \]
-Because $H$ increases with the width $B_0$, replace $\alpha$
-there by $6/5-9\delta$. Set
+Set
 \[
- z=10(x-1/5),\quad w=15\delta/2,\quad
+ z=10(x-1/5),\quad w=15\delta'/2,\quad
  d=x-t_0/30,\quad p=1-\rho .
 \]
 Then $z,w,t_0\in[0,1]$ and $d,p>0$. To bound the norm after
@@ -8589,8 +8685,8 @@ Thus $n\ge\sqrt{d^2+p^2}$. With this substitution
 $dp(1-H)$ is bounded below by
 \[
  \begin{aligned}
- P=dp-1.011\Big(& (1+\delta)p\{B_0/2+j(e/2+B_1)\}\\
-                &+d(3B_1/2+e/2)+(1+\delta)n A_0\Big).
+ P=dp-1.011\Big(& (1+\delta')p\{B_0/2+j(e/2+B_1)\}\\
+                &+d(3B_1/2+e/2)+(1+\delta')n A_0\Big).
  \end{aligned}
 \]
 Here $j=\rho(1-(1-\rho)t_0)$. Thus $P$ is affine in $t_0$.
@@ -8614,9 +8710,9 @@ by continuity.
 \lean{EnvZTradeoff}{54}{gap_0},
 \lean{EnvZTradeoff}{81}{gap_1},
 \lean{EnvZTradeoff}{110}{tradeoff},
-\lean{EnvZMeasured}{21}{scale_gain},
-\lean{EnvZMeasured}{51}{measured_test},
-\lean{EnvZMeasured}{121}{measured_global}.}
+\lean{EnvZMeasured}{22}{scale_gain},
+\lean{EnvZMeasured}{52}{measured_test},
+\lean{EnvZMeasured}{136}{measured_global}.}
 The \gc{176_competition.md}{research note} also gives a
 convexity reduction with \gc{computations/verify_competition.py}{rational checks}.
 
@@ -8708,9 +8804,9 @@ therefore gives convergence of the original solution.
 \lean{EnvZRelaxation}{52}{relaxed_box},
 \lean{EnvZPoolCluster}{99}{pool_cluster_box},
 \lean{EnvZRelaxation}{86}{past_return},
-\lean{EnvZMeasured}{157}{measured_return},
-\lean{EnvZExcursion}{130}{gain_relaxed},
-\lean{EnvZMeasured}{121}{measured_global}.}
+\lean{EnvZMeasured}{172}{measured_return},
+\lean{EnvZExcursion}{129}{gain_relaxed},
+\lean{EnvZMeasured}{136}{measured_global}.}
 
 \begin{theorem}[Uniform attraction and Lyapunov stability]
 \label{thm:measuredstable}
@@ -8765,7 +8861,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 671b9f598da2e33450535c6c88b44a17d3528710/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 740a5b5031b2ac129effadf15990d924c292050a/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{21}{pool_core},
 \lean{EnvZExcursion}{46}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -8784,7 +8880,9 @@ recovery of the output.
 The competition in Theorem~\ref{thm:measured} favours ATP
 as the effective ADP binding rate $B$ falls. At fixed $C,D,F$,
 the odds $\alpha=CF/(B(D+F))$ then grow without bound. The
-results of this section treat this opposite extreme.
+release test (iii) still allows such competition but requires
+moderate phosphorylation and high regulator abundance. The
+results here remove both requirements in the rare binding limit.
 Theorem~\ref{thm:rarecomplete} removes all free-pool
 restrictions after several intermediate cases. Here $B$ is the
 first-order rate of ADP capture per free EnvZ in the model.
@@ -9786,7 +9884,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 671b9f598da2e33450535c6c88b44a17d3528710/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 740a5b5031b2ac129effadf15990d924c292050a/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -10160,7 +10258,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 671b9f598da2e33450535c6c88b44a17d3528710/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 740a5b5031b2ac129effadf15990d924c292050a/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -10202,8 +10300,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 671b9f598da2e33450535c6c88b44a17d3528710/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 671b9f598da2e33450535c6c88b44a17d3528710/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 740a5b5031b2ac129effadf15990d924c292050a/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 740a5b5031b2ac129effadf15990d924c292050a/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -10430,7 +10528,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 671b9f598da2e33450535c6c88b44a17d3528710/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 740a5b5031b2ac129effadf15990d924c292050a/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
@@ -10486,8 +10584,10 @@ The size of the neighbourhood of seven equal rates is unknown.
 Theorem~\ref{thm:measured} gives a Lean-verified global asymptotic
 stability test using matched measurements of abundance,
 equilibrium phosphorylation and kinetics. The cited measurements motivate
-the ranges but do not verify them together. In the opposite
-limit of rare ADP binding, Theorem~\ref{thm:rarecomplete}
+the ranges but do not verify them together. Two turnover tests
+avoid an explicit growth bound and one also allows any ADP
+capture rate. Each requires the equilibrium fraction at the
+specified growth rate. In the limit of rare ADP binding, Theorem~\ref{thm:rarecomplete}
 requires no output measurement, even with arbitrary ADP release,
 OmpR-P capture and growth rates. Its proof combines a planar
 exclusion of cycles at weak capture with scalar projections
