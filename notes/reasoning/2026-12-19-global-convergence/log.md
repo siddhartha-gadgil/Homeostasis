@@ -1183,3 +1183,7 @@ Prescribe h locally, differentiate the period matrix on short bumps and use a lo
 ### 171. A gain from complex to output
 
 The positive system bounds the total output deviation by the bound output deviation. A diagonal resolvent estimate closes the return at a peak.
+
+### 172. A shorter multiplier
+
+One exponential stage bounds temporal Fisher information by its loss plus entropy dissipation. This frees the phase comparison from the physical removal branching probability.

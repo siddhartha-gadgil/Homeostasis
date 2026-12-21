@@ -669,3 +669,5 @@ without certified integration error bounds.
 [Single-rate index test](170_one_index.md) forces robust triples with both signs by changing the OmpR-P association alone.
 
 [Effective supply and removal](171_supply.md) gives an explicit growth condition independent of ADP exchange, binding, transfer and totals.
+
+[Temporal Fisher estimate](172_fisher.md) removes the supply restriction from the abundant regulator and fast exchange theorem for every growth rate.
