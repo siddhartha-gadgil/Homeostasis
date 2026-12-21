@@ -420,3 +420,7 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.isolation
 #print axioms LeanTheory.CRN.Design.Critical.persistence
 #print axioms LeanTheory.CRN.Design.Critical.critical_global
+#print axioms LeanTheory.CRN.Design.Critical.Gauge.trap
+#print axioms LeanTheory.CRN.Design.Critical.Gauge.single
+#print axioms LeanTheory.CRN.Design.Critical.Gauge.isolate
+#print axioms LeanTheory.CRN.Design.Critical.extended_global

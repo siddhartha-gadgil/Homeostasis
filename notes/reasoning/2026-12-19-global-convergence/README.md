@@ -695,3 +695,5 @@ without certified integration error bounds.
 [183](183_output.md) transfers the critical reciprocal decay to free OmpR-P itself.
 
 [184](184_critical_global.md) proves global asymptotic stability in the critical band at arbitrary positive kinetic rates by a quadratic cone and compactness.
+
+[185](185_subcritical.md) extends the small-dilution theorem uniformly to every positive regulator total below threshold.
