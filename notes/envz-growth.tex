@@ -23,9 +23,9 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 4e241309824a79351c15dce59814ae80f72f4f90/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 9fc44d5a6c3a5c3484b4e97c06ba1bba46d5fd6f/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 4e241309824a79351c15dce59814ae80f72f4f90/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 9fc44d5a6c3a5c3484b4e97c06ba1bba46d5fd6f/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -9241,7 +9241,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 4e241309824a79351c15dce59814ae80f72f4f90/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 9fc44d5a6c3a5c3484b4e97c06ba1bba46d5fd6f/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -9575,10 +9575,60 @@ positive value, so $KX$ supplies a common $J_0>0$. The states
 and coefficients converge uniformly, $a\to0$ and $A/k\to0$.
 Thus these flows eventually meet every hypothesis of
 Theorem~\ref{thm:compactexclusion}, a contradiction.
-Lean verifies that theorem starting with the localized compact
-flow, including construction of the probability. Obtaining
-the flow from failure and proving this localization remain
-analytic arguments in the \gc{180_rare_phase.md}{complete proof}.
+
+\begin{theorem}[Steady accumulation along a forward trajectory]
+\label{thm:steadycluster}
+Fix $\Pi_0,\rho,E_0$ as in Theorem~\ref{thm:compactexclusion}
+and $K_0,X_0>0$. There is a neighbourhood of
+$(\Pi_0,\rho,0,E_0,K_0,0,X_0)$ with the following property.
+Consider a nonnegative solution of the balanced equations for
+$t>0$ with positive reaction rates, $m\ge0$ and prescribed
+totals $E,I$ with $E>0$. If
+\[
+       (\Pi,1/A,A/k,E,K,a,X)
+\]
+stays in that neighbourhood for all sufficiently large times,
+there are times $t_n\to\infty$ at which the concentrations converge
+to a nonnegative steady state with those totals.
+\end{theorem}
+\begin{proof}
+The totals bound all eight concentrations, so the continuous
+field bounds the speed. Extend the trajectory constantly to
+the left of time one. Its translates have compact closure
+for uniform convergence on compact time intervals by
+Arzel\`a--Ascoli. The paths obtained as limits along shifts
+tending to infinity form a nonempty compact metric space.
+Translation by any real time acts continuously on this space
+and preserves it. On each bounded time interval the shifted
+paths eventually solve the equations. Local uniform convergence
+of the paths and their field values passes the integral equations
+to the limit. Thus every limiting path solves the equations for
+all real times. Evaluation at zero gives an accumulation point
+of the original solution, preserving nonnegativity and totals.
+
+Set $J_0=K_0X_0/2$. Choose a closed neighbourhood inside the
+conditions of Theorem~\ref{thm:compactexclusion} on the first
+six entries and small enough that $KX>J_0$. All limiting paths
+inherit this constraint, so $j=Bz+KX\ge J_0$. If $a=0$ at
+any point of a limiting path, nonnegativity and two-sided
+existence give $a'=0$, contradicting $a'=j>0$.
+Theorem~\ref{thm:compactexclusion} applied to the translation
+flow now gives the required steady accumulation point.
+\end{proof}
+\proofs{\href{\repo 9fc44d5a6c3a5c3484b4e97c06ba1bba46d5fd6f/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\lean{EnvZCluster}{36}{limit_flow},
+\lean{EnvZCluster}{65}{steady_cluster}.}
+
+Thus one forward solution suffices. If the ADP-bound pool
+persists mostly in the removal complex and the other stated
+conditions hold, all eight concentrations must simultaneously
+approach their steady values along a sequence of late times.
+This statement does not bound the waiting time or exclude later
+departures. Lean verifies the construction of the limiting flow
+and the steady accumulation result. Proving that a trajectory
+eventually stays in this neighbourhood and using attraction to
+deduce convergence remain separate steps in the
+\gc{180_rare_phase.md}{analytic argument}.
 
 \Needspace{32\baselineskip}
 \subsection*{Conclusions}
@@ -9632,7 +9682,7 @@ is whether convergence holds for all positive kinetics, subject to
 the closed boundary convention. The switching obstructions concern
 auxiliary systems and give no counterexample in the autonomous
 model. Lean verifies the compact-flow exclusion in
-Theorem~\ref{thm:compactexclusion}. The full global convergence
+Theorem~\ref{thm:compactexclusion} and the forward-trajectory result in Theorem~\ref{thm:steadycluster}. The full global convergence
 proofs remain outside Lean.
 
 \clearpage
