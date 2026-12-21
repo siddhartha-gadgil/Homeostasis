@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 9e56d20c81452b6011346227bcb24f916874ca17/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 84f7d0f338054798550cc2c78ffb103958e61c44/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 9e56d20c81452b6011346227bcb24f916874ca17/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 84f7d0f338054798550cc2c78ffb103958e61c44/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -360,9 +360,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 9e56d20c81452b6011346227bcb24f916874ca17/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 84f7d0f338054798550cc2c78ffb103958e61c44/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 9e56d20c81452b6011346227bcb24f916874ca17/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 84f7d0f338054798550cc2c78ffb103958e61c44/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -1596,6 +1596,208 @@ twice. A large measured OmpR to EnvZ ratio alone does not
 establish either test. The scalar description concerns complete
 motions in the limiting set. It does not make transient sensor
 concentrations functions of a single assay reading.
+
+\subsection*{Fast capture even when free acceptor is scarce}
+Near the closed threshold almost all OmpR can carry phosphate.
+The second test of Theorem~\ref{thm:scarcesensor} then loses
+its guaranteed reserve of free OmpR. The first test requires
+$k_6E$ small. We can remove both requirements if dilution is
+sufficiently slow relative to sensor abundance.
+
+\begin{theorem}[Uniformity in transfer association]\label{thm:uniformbinding}
+Fix all positive kinetic rates except $k_6$. There exist
+$\rho,\delta,\sigma>0$ such that for every $k_6>0$,
+\[
+ 0<E<\rho,\qquad I>0,\qquad I\ge Y-\delta,\qquad 0<m<\sigma E
+\]
+imply global asymptotic stability of the positive equilibrium
+from all nonnegative initial states. At $m=0$ the conclusion
+holds for $I>Y$ on the prescribed class excluding $P_0$.
+At fixed parameters attraction is uniform on compact subsets
+of the admissible domain.
+\end{theorem}
+\proofs{\lean{EnvZCopyUniform}{46}{uniform_binding}.}
+
+We give the \gc{188_copy_projection.md}{proof} with explicit
+sufficient inequalities. Write $K=k_{10}+k_{11}$, $L=1+\alpha+\beta$
+as above and define
+\[
+\begin{aligned}
+ M_0&=k_8+(k_2+k_3\theta+k_2\alpha)+(k_1+k_9Y)+(k_4+k_5)+K,\\
+ q&=\min\left\{\tfrac12,
+ \frac{\min\{k_2\alpha,k_1,k_4+k_5,K\}}{2M_0+k_7}\right\},
+ \qquad \pi_0=q^8,\\
+ C(E,B)&=k_9\beta\left[B(1/\alpha+1/\beta)+E(2+1/\beta)\right].
+\end{aligned}
+\]
+
+\begin{lemma}[Projection onto the weighted deficit]
+Let $S$ be a compact invariant set as in the preceding proof.
+If $|y-Y|\le B$ on $S$ and
+\[
+               (2\pi_0+1)C(E,B)<k_7\pi_0^2 ,
+\]
+then $S$ contains at most one point.
+\end{lemma}
+\begin{proof}
+For a pair of trajectories in $S$ denote differences by $\Delta$
+and put
+\[
+\begin{aligned}
+ T&=\Delta(p+c),& Z&=T+(1-\theta)\Delta t,&
+ A_1&=Z-\alpha\Delta(a+h),\\
+ H&=A_1-\beta\Delta h,& V&=\Delta c,&
+ D&=\Delta(y+h)+H=-\Delta W .
+\end{aligned}
+\]
+The last identity uses both totals. Write $X=(0,Z,A_1,T,H,V)$,
+$g=k_6r_1$, $v=k_6p_2$ and
+$\zeta=-k_9\beta[(y_1-Y)\Delta a+a_2\Delta y]$.
+Then $D'=\zeta-mD$ and $X'=F-k_8V\mathbf1-mX$, where
+\[
+\begin{aligned}
+ F_0&=k_8V,\\
+ F_Z&=k_2(A_1-Z)+k_3\theta(T-Z)-k_2\alpha Z,\\
+ F_{A_1}&=k_1(Z-A_1)+k_9Y(H-A_1),\\
+ F_T&=(k_4+k_5)(Z-T),\qquad F_H=K(A_1-H)+\zeta,\\
+ F_V&=g(T-V)+v(H-D-V)-k_7V .
+\end{aligned}
+\]
+These follow by substitution using
+$k_2\alpha=k_3(1-\theta)$, $k_9\beta Y=k_1\alpha$ and
+$\Delta(pr)=r_1(T-V)+p_2(H-D-V)$.
+\proofs{\lean{EnvZCopyLift}{55}{lift_eq},
+\lean{EnvZCopyDiameter}{113}{flow}.}
+
+Following the use of Hopf's oscillation seminorm in consensus
+dynamics by Gaubert and Qu \cite{GQ}, compare the largest
+differences between rows. Assign the first five rows ranks
+$(1,2,3,3,4)$. Let $w_{ij}=1-q^{r_i+r_j}$ for their pairs,
+where $r_i$ denotes rank, and $w_{ij}=1$ if either row is $V$.
+Set $U=\max_{i,j}(X_i-X_j)/w_{ij}$. Suppose $U>0$ and
+$|D|\le\pi_0 U$. For a maximizing pair we claim
+\[
+                   F_i-F_j\le 2|\zeta|-k_7\pi_0 U.
+\]
+If $V$ is one endpoint, every other row lies at least $\pi_0 U$
+inward from that endpoint, by comparison with the opposite
+endpoint. The shift $D$ cannot make either of the terms with
+coefficients $g,v$ point outward. The term $-k_7V$ alone
+gives the claimed decrease, and the opposite endpoint can
+move outward only through the forcing.
+
+Otherwise put $s=q^{r_i+r_j}$. Each term copying another row
+can contribute at most $sU$ per unit rate outward. At least one
+endpoint has rank above one and receives a term from a lower
+rank at rate at least $q(2M_0+k_7)$. The narrower comparison
+with the opposite endpoint improves $sU$ to $sU-sU/q$ for
+this term. The two rows have combined rate at most $2M_0$.
+This gives a net contribution at most $-k_7sU$, proving the
+claim since $s\ge\pi_0$.
+\proofs{\lean{EnvZCopyDiameter}{88}{Face.strong},
+\lean{EnvZCopyDiameter}{100}{Face.fast},
+\lean{EnvZCopyDiameter}{210}{contract},
+\lean{EnvZCopyDiameter}{253}{budget}.}
+
+In this range $|\Delta h|\le U/\beta$,
+$|\Delta a|\le U(1/\alpha+1/\beta)$ and
+$|\Delta y|\le U(2+1/\beta)$, so $|\zeta|\le C(E,B)U$.
+Maximize $(\pi_0(X_i-X_j)/w_{ij})^2-D^2$ over all state
+pairs and row pairs. At a positive maximum orient the pair
+so that $X_i-X_j=w_{ij}U>0$. The strict hypothesis gives
+$\pi_0(F_i-F_j)/w_{ij}<-|\zeta|$. Since $|D|<\pi_0 U$,
+differentiating the maximized expression along the paths
+gives a negative derivative, including the nonpositive
+dilution term. This contradiction proves $\pi_0 U\le|D|$.
+All row differences and hence all concentrations are Lipschitz
+functions of $W$ on $S$, by the definitions and totals. As in
+Theorem~\ref{thm:scarcesensor}, both extrema of this scalar
+are equilibria and uniqueness gives the result.
+\end{proof}
+\proofs{\lean{EnvZCopyLift}{134}{error_bound},
+\lean{EnvZCopyProjection}{102}{projection},
+\lean{EnvZCopyProjection}{171}{collapse}.}
+
+\begin{proposition}[Tests for the output range]
+The projection inequality above suffices for global asymptotic
+stability in the closed supercritical class excluding $P_0$
+with $B=LE$. At positive growth use any $B>0$. Choose $\ell>0$
+and define
+\[
+ u=1/\ell,\quad v=(1+k_7u)/k_8,\quad
+ w=\frac{1+k_5(v+u)}{k_4+k_5},\quad w_z=(1+k_3 w)/k_2 .
+\]
+Take $(w_t,w_p,w_c,w_h)=(w_z+w,w_z+v+u,w_z+v,1/K)$,
+$M=w_z+w_t+w_p+w_c+w_h$ and $N=1+k_1w_z+k_9Yw_h$.
+In addition to the projection inequality require some $\varepsilon>0$
+such that
+\[
+\begin{gathered}
+ \ell\le k_6B/4,\qquad I\ge Y-B/4,\qquad (L+\varepsilon M)E\le B/2,\\
+ \varepsilon N\le k_9\beta B/2,\qquad
+ m(E+Y+\varepsilon E w_z)<\varepsilon E .
+\end{gathered}
+\]
+Then global asymptotic stability holds for all nonnegative starts.
+\end{proposition}
+\begin{proof}
+At zero growth both extrema of $W$ on $S$ have $y=Y$ since
+$a>0$. The inequalities $I-y\le W\le r+LE\le I-y+LE$
+give $|y-Y|\le LE$ throughout $S$.
+
+At positive growth let $G=w_zz+w_tt+w_pp+w_cc+w_hh$.
+Its weights are mean passage times to ADP-bound sensor in
+the closed sensor chain with $k_6r$ frozen at $\ell$.
+Indeed for each state except $a$, the rate-weighted sum of
+changes in weight on leaving it is $-1$, taking $w_a=0$.
+Increasing $k_6r$ can only lower this sum for $p$, since
+$w_p-w_c=1/\ell$. Hence when $k_6r\ge\ell$ and $y\le Y$,
+\[
+       0\le G\le ME,\qquad G'\le-E+Na+mEw_z .
+\]
+If $y<Y-B$ anywhere, the maximum of $W+\varepsilon G$ exceeds
+$I-Y+B$. At that maximum $r>I-Y+B/2\ge B/4$, so $k_6r\ge\ell$,
+$y<Y-B/2$ and $E+I-W\le E+Y$. Thus
+\[
+ (W+\varepsilon G)'
+ \le(\varepsilon N-k_9\beta B/2)a+
+ m(E+Y+\varepsilon Ew_z)-\varepsilon E<0,
+\]
+which is impossible. The upper estimate $y\le Y+LE$ follows
+from Theorem~\ref{thm:scarcesensor}. Apply the lemma and the
+joint limit set argument to conclude.
+\end{proof}
+\proofs{\lean{EnvZCopyTrap}{41}{closed_range},
+\lean{EnvZCopyTrap}{66}{closed_global},
+\lean{EnvZCopyTrap}{90}{passage},
+\lean{EnvZCopyTrap}{144}{drift_le},
+\lean{EnvZCopyTrap}{180}{trap},
+\lean{EnvZCopyTrap}{229}{global_test}.}
+
+\textbf{Proof of Theorem~\ref{thm:uniformbinding}.}
+Choose $B>0$ small enough for the projection inequality at $E=B$.
+Set $\delta=B/4$, $\ell=k_9B/4$,
+$\varepsilon=k_9\beta B/(2N)$ and
+$\sigma=\varepsilon/(B+Y+\varepsilon Bw_z)$. Take
+\[
+ \rho=\min\{B,\ B/[2(L+\varepsilon M)],\ Y/L,\ \Lambda(2Y)/k_9\},
+\]
+where $\Lambda$ uses the cut weights of
+Theorem~\ref{thm:scarcesensor}. For $k_6\ge k_9$ the preceding
+proposition applies, using $LE\le B$ at zero growth. For
+$k_6\le k_9$ the first cut test applies directly. All choices
+precede the choice of $k_6$.
+\proofs{\lean{EnvZCopyUniform}{20}{narrow},
+\lean{EnvZCopyUniform}{46}{uniform_binding}.}
+
+The \gc{188_copy_projection.md}{weighted diameter proof} allows
+arbitrarily rapid capture of EnvZ-P even as the supply of free
+OmpR dwindles. The restriction $m<\sigma E$ matters when sensor
+abundance and growth both decrease. No physiological range for
+these constants is established. The earlier
+\gc{70_frozen_copy.md}{analytic result} has broader uniformity
+in transfer kinetics and growth. The argument here gives explicit
+comparisons and a Lean proof of stability in the stated region.
 
 \page{All protein totals near equal rates}
 \label{sec:equal}
@@ -9073,7 +9275,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 9e56d20c81452b6011346227bcb24f916874ca17/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 84f7d0f338054798550cc2c78ffb103958e61c44/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{124}{physical_feedback}.}
@@ -9606,7 +9808,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 9e56d20c81452b6011346227bcb24f916874ca17/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 84f7d0f338054798550cc2c78ffb103958e61c44/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{21}{pool_core},
 \lean{EnvZExcursion}{46}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -10629,7 +10831,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 9e56d20c81452b6011346227bcb24f916874ca17/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 84f7d0f338054798550cc2c78ffb103958e61c44/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -11003,7 +11205,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 9e56d20c81452b6011346227bcb24f916874ca17/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 84f7d0f338054798550cc2c78ffb103958e61c44/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -11045,8 +11247,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 9e56d20c81452b6011346227bcb24f916874ca17/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 9e56d20c81452b6011346227bcb24f916874ca17/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 84f7d0f338054798550cc2c78ffb103958e61c44/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 84f7d0f338054798550cc2c78ffb103958e61c44/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -11273,7 +11475,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 9e56d20c81452b6011346227bcb24f916874ca17/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 84f7d0f338054798550cc2c78ffb103958e61c44/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
@@ -11434,5 +11636,7 @@ concentration disturbances}. arXiv:1910.05531.
 \bibitem{PDZL} S. Peng, C. Deng, Y. Zou and R. Li.
 \href{https://arxiv.org/abs/2612.01996}{How far does absolute concentration
 robustness survive weak reverse reactions?} arXiv:2612.01996 (2026).
+\bibitem{GQ} S. Gaubert and Z. Qu.
+\href{https://www.cmap.polytechnique.fr/~gaubert/PAPERS/GaubertQuIEOTD14QuFinal.pdf}{Dobrushin's ergodicity coefficient for Markov operators on cones}.
 \end{thebibliography}
 \end{document}
