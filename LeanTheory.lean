@@ -219,6 +219,10 @@ public import LeanTheory.Design.EnvZFacetPools
 public import LeanTheory.Design.EnvZFacetFamily
 public import LeanTheory.Design.EnvZFacetFlux
 public import LeanTheory.Design.EnvZFacetTurnover
+public import LeanTheory.Design.EnvZDrivenFree
+public import LeanTheory.Design.EnvZDrivenReading
+public import LeanTheory.Design.EnvZDrivenLoaded
+public import LeanTheory.Design.EnvZDrivenCombined
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay

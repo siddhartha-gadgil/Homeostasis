@@ -48,10 +48,10 @@ theorem conservation (hm : 0 < m) (hy : Growth.PositiveSteady k m E R y)
 
 /-- At low productive ATP capture use the two nucleotide balances
 directly. The opposing peak appears with coefficient at most one. -/
-theorem stock_direct (hk : ∀ i, 0 < k i) (hm : 0 < m)
+theorem stock_release (hk : ∀ i, 0 < k i) (hm : 0 < m)
     (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
     {U : Filters.Index → ℝ} (h : ∀ i, Peak S (obs y i) (U i)) :
-    m * (U 0 - U 6) ≤ 2 * k 1 * U 3 := by
+    (k 0 + m) * U 0 - k 0 * U 6 ≤ 2 * k 1 * U 3 := by
   have h₀ : (k 0 + k 1 + m) * U 0 ≤ k 0 * U 6 + k 1 * (U 2 + U 3) := by
     obtain ⟨x,hx,he,hd⟩ := at_peak hS (h 0)
     rw [equation hm hy hS x hx] at hd
@@ -84,12 +84,18 @@ theorem stock_direct (hk : ∀ i, 0 < k i) (hm : 0 < m)
     rw [abs_of_nonpos hp] at hs ⊢
     linarith only [hd,hl,hs,mul_le_mul_of_nonneg_left
       (add_le_add (abs_le.mp ((h 0).bound x hx)).2 (abs_le.mp ((h 3).bound x hx)).2) (hk 2).le]
+  linarith only [h₀,mul_le_mul_of_nonneg_left h₂ (hk 1).le]
+
+/-- Discard the additional loss when the ADP excursion exceeds the complex excursion. -/
+theorem stock_direct (hk : ∀ i, 0 < k i) (hm : 0 < m)
+    (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
+    {U : Filters.Index → ℝ} (h : ∀ i, Peak S (obs y i) (U i)) :
+    m * (U 0 - U 6) ≤ 2 * k 1 * U 3 := by
   rcases le_total (U 0) (U 6) with h'|h'
   · exact (mul_nonpos_of_nonneg_of_nonpos hm.le (sub_nonpos.mpr h')).trans
       (mul_nonneg (by have := hk 1; positivity) (h 3).pos)
-  linarith only [h₀,mul_le_mul_of_nonneg_left h₂ (hk 1).le,
-    mul_le_mul_of_nonneg_left h' (hk 0).le,mul_nonneg hm.le (h 6).pos]
-
+  linarith only [stock_release hk hm hy hS h,mul_le_mul_of_nonneg_left h' (hk 0).le,
+    mul_nonneg hm.le (h 6).pos]
 
 /-- Across both ATP regimes the excess ADP displacement has a bound
 involving only ADP capture, dilution and catalytic removal. -/

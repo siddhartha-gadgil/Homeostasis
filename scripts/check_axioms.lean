@@ -898,3 +898,11 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Facet.transfer
 #print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Facet.pairedTransfer
 #print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Facet.turnover
+#print axioms LeanTheory.CRN.Design.Critical.Driven.stock_release
+#print axioms LeanTheory.CRN.Design.Critical.Driven.free_stock
+#print axioms LeanTheory.CRN.Design.Critical.Driven.free_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.free_supply
+#print axioms LeanTheory.CRN.Design.Critical.Driven.free_flux
+#print axioms LeanTheory.CRN.Design.Critical.Driven.free_reading
+#print axioms LeanTheory.CRN.Design.Critical.Driven.loaded_free
+#print axioms LeanTheory.CRN.Design.Critical.Driven.combined
