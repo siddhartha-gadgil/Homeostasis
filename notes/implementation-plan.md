@@ -40,6 +40,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [A single association rate](reasoning/2026-12-19-global-convergence/217_tilt.md) suffices when 64 k R ≤ m, with arbitrary positive sensor abundance and other kinetics.
 [Fast dissociation](reasoning/2026-12-19-global-convergence/218_exit.md) suffices uniformly over all eight kinetic rates outside the removal branch.
 [Small protein totals](reasoning/2026-12-19-global-convergence/219_small.md) give a common concentration bound for every positive growth rate and arbitrary relative abundance.
+[Finite observations](reasoning/2026-12-19-global-convergence/220_windows.md) certify global stability from two closed traces and the measured pool ranges.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

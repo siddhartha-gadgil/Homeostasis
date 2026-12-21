@@ -762,3 +762,4 @@ without certified integration error bounds.
 [217](217_tilt.md) proves global stability from 64 k R ≤ m alone, uniformly in the choice of all other positive parameters.
 [218](218_exit.md) proves a sufficient dissociation threshold independent of eight kinetic rates.
 [219](219_small.md) proves global stability at all positive growth rates for small totals with arbitrary relative abundance.
+[220](220_windows.md) certifies the measured-pool theorem from closed traces, with explicit assumptions across conditions.
