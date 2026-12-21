@@ -58,3 +58,12 @@ argument for $α≤6/5$. Otherwise condition 2 implies $HO/K≤Aα$,
 so potential_exists applies directly. The entire chain of theorems
 from measured_test through measured_stable now accepts either the old
 inequality or turnoverTest.
+
+## Strict extension
+
+EnvZTurnoverExample proves unbounded_competition. At E = 1, R = 30,
+m = 1 and 20% phosphorylation, take the sensor ADP state and removal
+complex both at u for 0 < u ≤ 1/1000. The rates in rareRates give a
+positive steady state with K = 5, ν ≤ 9 and H₀ ≤ 10, so condition 2
+holds. The ratio is at least 1/(50u). It can exceed any finite bound.
+This is a mathematical example, without a claim of physiological calibration.
