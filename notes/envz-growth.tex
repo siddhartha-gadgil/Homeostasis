@@ -23,9 +23,9 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 897884a9a0fcd408429dc1575ae49a06040d703a/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 8521e185c3bb30c9a4e793df54c1a803dfa744ac/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 4672d5020a49e614a14e37a075835c22b7515582/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 8521e185c3bb30c9a4e793df54c1a803dfa744ac/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -9064,10 +9064,57 @@ The same factor $1/2$ works at every frequency, even for
 instantaneous ADP release in the limit. The
 \gc{computations/verify_rare_phase.py}{independent symbolic check}
 also recovers the transfer from the four-state matrix.
-Returning to the analytic proof of Theorem~\ref{thm:rarecomplete},
-the spectral theorem for translations gives
-$[X'd']\ge(1/2-o(1))D_0^2$ after the limiting filter error.
-This step and the nonlinear global argument remain outside Lean.
+To average this inequality we need only the span of five signals.
+
+\begin{theorem}[Dissipation on a finite span]\label{thm:rareaverage}
+Under the rate hypotheses of Theorem~\ref{thm:rarephase},
+let $\mathcal K$ be a finite-dimensional subspace of a complex
+inner product space $\mathcal H$. Let $\mathcal D\colon\mathcal K
+\to\mathcal H$ be linear with $\langle\mathcal D f,g\rangle
+=-\langle f,\mathcal D g\rangle$ on $\mathcal K$.
+Suppose $x,t,w,c,u\in\mathcal K$ satisfy
+\[
+ \begin{aligned}
+ \mathcal D t+lt&=-C(x+w),&\mathcal D w&=Ft-Jc,\\
+ \mathcal D c+(g+v+U+J)c&=gw-vu,&
+ \mathcal D u&=Jc-O(x+\rho\mathcal D x).
+ \end{aligned}
+\]
+Then $\Re\langle x,x-u\rangle\ge\|x\|^2/2$.
+\end{theorem}
+\begin{proof}
+Project the four equations orthogonally onto $\mathcal K$.
+Every undifferentiated term stays fixed. Each derivative,
+including $\mathcal D x$ in the last row, becomes the action
+of the same skew-adjoint compression $\delta$. In an orthonormal
+eigenbasis of $-i\delta$, each coordinate satisfies the frequency
+rows with $s=i\omega$ for a real eigenvalue $\omega$ and
+$w=p+c$. Summing the amplitude inequalities proves the claim.
+\end{proof}
+\proofs{\lean{EnvZAverage}{36}{averaged},
+\lean{EnvZAverage}{83}{projected}.}
+
+\textbf{Application to the invariant average.}
+Take $x=X'$ and the exact outputs $t,w,c,u$ of the limiting
+linear filter driven by this input, with $w$ the combined
+$p+c$ response. Equivalently one first filters for
+$u+O\rho x$ to remove the input derivative, then subtracts
+$O\rho x$. The stable convolution from the past gives signals
+smooth along the flow, with bounded time derivatives on each
+compact invariant set. Take their complex span together with
+$x$ in $L^2$ of its invariant probability. Time differentiation
+is well defined on these classes. Indeed every time translate
+of a zero class still has zero norm by invariance, and the
+difference quotients converge in $L^2$ by boundedness of the
+derivatives. Differentiating the invariant inner product gives
+the required integration by parts.
+
+Thus $[x(x-u)]\ge D_0^2/2$ for the exact filter. Its $u$ output
+differs from the actual derivative of total phosphorylated
+regulator by $o(D_0)$ in norm. Cauchy--Schwarz gives
+$[X'd']\ge(1/2-o(1))D_0^2$. This application to invariant
+measures, the error estimate and the nonlinear proof of
+Theorem~\ref{thm:rarecomplete} remain outside Lean.
 
 \textbf{Controlling the nonlinear remainder.}
 Write $j=Bz+KX$, bounded away from zero. Differentiate
