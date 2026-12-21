@@ -749,3 +749,5 @@ without certified integration error bounds.
 [210](210_capture.md) proves stability from the product of two binding rates with arbitrary other kinetics and totals.
 
 [211](211_saturation.md) removes the sensor total from two stability tests via transfer saturation.
+
+[212](212_lift.md) lifts complete trajectories and removes all auxiliary rate comparisons from a stability test uniform in sensor abundance.
