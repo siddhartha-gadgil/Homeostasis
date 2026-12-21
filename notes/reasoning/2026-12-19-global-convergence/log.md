@@ -1155,3 +1155,7 @@ Track the transfer complex and driven sensor chain separately, then use scalar c
 ### 164. Common inputs
 
 A corrected output difference and compactness of translated inputs prove attraction without any periodicity requirement.
+
+### 165. A time-dependent weight
+
+Averaging a delayed square against free output replaces its peak by the amount replenished during the delay.

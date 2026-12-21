@@ -655,3 +655,5 @@ without certified integration error bounds.
 [Competing growth and delivery](163_delivery.md) gives a uniform scalar slow-time approximation and the optimal sensor dose.
 
 [Variable growth and delivery](164_variable.md) proves synchronization for arbitrary shared waveforms at slow growth and delivery.
+
+[Output release](165_release.md) controls time variation of the free pool by delivery and dissociation during the memory of the sensor.
