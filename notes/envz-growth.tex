@@ -23,9 +23,9 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 90880f416ccb1b471fbae4cce236c8afad137e94/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 3c08220762b97c74b334fd134294948f894b14c5/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 90880f416ccb1b471fbae4cce236c8afad137e94/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 3c08220762b97c74b334fd134294948f894b14c5/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -8988,18 +8988,6 @@ $h=X+(X'+mX-Bz)/A$, the variable $V=u+OX/A$ satisfies
 \]
 Consequently $b_0=(t,p,c,V)$ obeys smooth equations
 $b_0'=G(X,b_0)$ with bounded derivatives even as $1/A\to0$.
-At fixed $X$ the limiting derivative in $b_0$ is Hurwitz
-by the fixed-$X$ contraction with $h$ prescribed as $X$
-(take zero secant slope). We use this stability to
-control distance to the stationary curve. The implicit function
-theorem supplies
-a smooth stationary branch $b_s(X)$ for the actual parameters,
-with uniformly bounded derivatives. Subtract its equation,
-integrate against the limiting stable exponential from the past
-and absorb $o(1)\|b_0-b_s(X)\|$. The forcing $-b_s'(X)X'$ gives
-$\|b_0-b_s(X)\|\le C_0D_0$. Write $z_s,u_s,d_s$ for the
-corresponding functions.
-
 For $s=i\omega$ let $g=br_*$ and $v=bp_*$ at the limit.
 Write $\rho$ for the limiting inverse release rate $1/A$,
 which can be zero. Put
@@ -9253,7 +9241,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 90880f416ccb1b471fbae4cce236c8afad137e94/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 3c08220762b97c74b334fd134294948f894b14c5/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -9270,6 +9258,68 @@ Lean certifies the invariant probability and strict pairing
 bound given such a compact flow. The construction of the
 invariant sets, entry into the coefficient neighbourhood and
 the contradictory nonlinear upper bound below remain informal.
+
+\begin{theorem}[Recovering pools from differences of velocities]
+Write $P=p+c$, $\mathbf q=(z,t,P,c,u)$ and
+$\mathbf v=(t',P',c',V')$. Consider a nonempty compact set of
+reference vectors in the order of $\Pi$ above, with $C,F,bp,J$
+positive and $D,br,U,O/A,B,m$ nonnegative. There is one
+$L>0$ and, about each reference vector, a neighbourhood such
+that any two states with the same prescribed totals and rates,
+$A\ne0$ and both coefficient vectors in that neighbourhood satisfy
+\[
+ \|\Delta\mathbf q\|_\infty
+ \le L\max\{|\Delta X|,\|\Delta\mathbf v\|_\infty\}.
+\]
+On any nonempty such family of states there are functions
+$Z_s,D_s$ of one real variable with Lipschitz constants at most
+$L,1+L$ respectively, satisfying
+\[
+ |z-Z_s(X)|,\ |d-D_s(X)|\le e,\qquad
+ e=L\|\mathbf v\|_\infty .
+\]
+\end{theorem}
+\begin{proof}
+For this calculation write $(z,t,w,c,u)$ for the differences
+of the five pools and $x=-z-t-w=\Delta X$. Use $g=br$ at
+the first state and $v=bp$ at the second to expand the
+association flux difference exactly. The observed differences
+are $x$ and
+\[
+ \begin{pmatrix}
+ Cz-(D+F+m)t\\
+ Ft-Jc-mw\\
+ g(w-c)-v(u+c)-(U+J+m)c\\
+ Jc-Ox+(O/A)Bz-m(u+(O/A)x)
+ \end{pmatrix}.
+\]
+At a reference vector, if these five outputs vanish and $z>0$,
+the first three rows force successively $t>0$, $w=-z-t<0$,
+$c>0$ and $u<0$. The last row is then positive. Negation
+excludes $z<0$, and $z=0$ forces every difference to vanish.
+The output norm therefore has a positive minimum over the
+compact reference set and the unit sphere. By continuity the
+inverse bound persists, with a common enlarged constant, in
+neighbourhoods small enough to allow $v$ from the second state.
+
+For any family with $|f_i-f_j|\le H|X_i-X_j|+e_i+e_j$ and
+$H\ge0$, the function
+$\inf_i(f_i+e_i+H|s-X_i|)$ is $H$-Lipschitz and differs from
+$f_j$ by at most $e_j$ at $s=X_j$. Apply this construction to
+$z$ and $d=X-u$ using the inverse bound.
+\end{proof}
+\proofs{\lean{EnvZSecant}{151}{secant},
+\lean{EnvZSecant}{196}{secant_uniform},
+\lean{EnvZTracking}{30}{tracks_of_pairwise},
+\lean{EnvZTracking}{81}{pool_tracking}.}
+
+Thus when the four velocities are small, two mixtures with
+the same ADP-bound sensor pool $X$ have nearly the same free
+EnvZ and nearly the same difference $a-y$. These comparisons
+require common kinetics and totals. They do not identify all
+eight concentrations from a single measurement. On our sequence
+the limiting $bp_*$ is positive, and the derivative estimate
+gives $\|e\|=\OO(D_0)$ with a common $L$.
 
 \begin{theorem}[Weighted derivative bound]
 For the eight-species field on a compact invariant set with an
@@ -9335,10 +9385,26 @@ gives
  [X'd']=[(Bz-mX)d']+[j'F_0]+A[(a')^2/(ka)] .
 \]
 \proofs{\lean{EnvZLog}{104}{removal_identity}.}
-The last term is $o(D_0^2)$. The first is $\OO(B+m)D_0^2$
-by subtracting $z_s(X)$ from $z$ and integrating the remaining
-term against $(d-d_s(X))'$. Products of functions of $X$ with
-$X'$ average to zero.
+The last term is $o(D_0^2)$. To bound the first we record
+a rule for averaging Lipschitz approximations. If
+$f\approx f_s(X)$ in root mean square and $G$ is Lipschitz, then
+\[
+ |[f'G(X)]|\le\|f-f_s(X)\|\operatorname{Lip}(G)D_0
+\]
+for smooth observables $f$ and continuous $f_s$. Indeed set
+$G_\delta(s)=\delta^{-1}\int_s^{s+\delta}G(r)\,dr$. This
+$C^1$ function converges uniformly to $G$ with derivative
+bounded by $\operatorname{Lip}(G)$. Invariance gives
+\[
+ [f'G_\delta(X)]=-
+ [(f-f_s(X))G_\delta'(X)X']
+\]
+since the term with $f_s(X)$ is the mean derivative of a
+primitive of $f_s G_\delta'$ evaluated at $X$. Pass to the
+limit by Cauchy--Schwarz. Subtract $B(z-Z_s(X))$ from
+$Bz-mX$, at a cost $\OO(B)\|e\|\|d'\|$ in the pairing.
+Apply the rule to $f=d$, $f_s=D_s$ and $G(s)=BZ_s(s)-ms$
+to obtain $[(Bz-mX)d']=\OO(B+m)D_0^2$.
 
 \begin{theorem}[Finite differences across the logarithmic cap]
 For $A,k,M>0$ set $F_M(a)=(A/k)\log\min(a,M/A)$ and
@@ -9364,26 +9430,39 @@ $l\ge L$.
 \end{proof}
 \proofs{\lean{EnvZLog}{185}{capped_lipschitz}.}
 
-Apply the theorem to $a,j$ and the stationary comparison defined
-by $j_s=Bz_s(X)+KX$ and the unique positive solution $a_s$ of
+\begin{corollary}[Approximation of the capped logarithm]
+With the two pool estimates above, $B,K\ge0$, $a>0$ and
+$j=Bz+KX\ge J_0>0$, there exists a scalar function $f_M$ with
 \[
- H(a_s,j_s)=d_s(X)-(A+m+K)/k,\qquad
- H(a,j)=d-(A+m+K)/k-a'/(ka).
+ \begin{aligned}
+ \operatorname{Lip}(f_M)&\le
+ \frac{M(1+L)}{J_0}+\frac{A(BL+K)}{kJ_0},\\
+ |F_M(a)-f_M(X)|&\le
+ \frac M{J_0}\left(e+\left|\frac{a'}{ka}\right|\right)
+ +\frac{ABe}{kJ_0}.
+ \end{aligned}
 \]
-Both source terms have a common positive lower bound since
-$X$ approaches a positive limit. Write $F_M=F_M(a)$ and
-$f_M(X)=F_M(a_s)$. The stationary branch estimate,
-together with $\|a'/(ka)\|=o(D_0)$, gives the first bound below.
-Comparing two points on the smooth stationary branch gives
-the second, uniformly for bounded $M$.
+\end{corollary}
+\begin{proof}
+Use $H(a,j)=d-(A+m+K)/k-a'/(ka)$ and $j=Bz+KX$
+in the finite-difference bound. The estimates for $d$ and $z$
+give the pairwise inequality with the indicated slope and errors.
+Apply the same infimum construction.
+\end{proof}
+\proofs{\lean{EnvZTracking}{126}{cap_tracking}.}
+
+Since $X$ approaches a positive limit we can fix $J_0>0$.
+Writing $F_M=F_M(a)$, the weighted bound and $\|e\|=\OO(D_0)$
+give, uniformly for bounded $M$,
 \[
  \|F_M-f_M(X)\|\le C_5(M+A/k)D_0,\qquad
  \operatorname{Lip}(f_M)\le C_5(M+A/k).
 \]
-
-Choose $M$ fixed and large so $F_M=F_0$. Then
-$[z'F_0]=\OO(D_0^2)$ by the estimate and integration by parts
-against $z-z_s(X)$ for the term with $f_M(X)$. For the $KX'$
+Choose $M$ fixed and large so $F_M=F_0$, using $Aa\le BE+KE$.
+Pairing $z'$ with $F_0-f_M(X)$ costs $\OO(D_0^2)$. Apply
+the averaging rule to $z,Z_s,f_M$ to bound the remaining
+term by $\|e\|\operatorname{Lip}(f_M)D_0$. Thus
+$[z'F_0]=\OO(D_0^2)$. For the $KX'$
 part of $j'$ instead take $M=BE$. Wherever $Aa>BE$ we have
 $X'<0$. Hence
 \[
@@ -9392,10 +9471,10 @@ $X'<0$. Hence
 after subtracting $f_{BE}(X)$. This gives
 $[X'd']\le o(D_0^2)$, contradicting the positive correlation.
 \proofs{\lean{EnvZLog}{201}{capped_sign}.}
-Lean verifies the integrated weighted inequality. The stationary
-comparison, the uniform estimates deduced from that inequality
-and the averaged logarithm bound, equations (2), (4) and (6) of
-the \gc{180_rare_phase.md}{complete proof}, remain informal.
+Lean verifies the pointwise approximations and the integrated
+weighted inequality. The uniform norm estimates and the
+integration with scalar approximations in the
+\gc{180_rare_phase.md}{complete proof} remain informal.
 
 \Needspace{32\baselineskip}
 \subsection*{Conclusions}
