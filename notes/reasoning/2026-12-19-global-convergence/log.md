@@ -1197,3 +1197,5 @@ A sharper information estimate and exponential factorization of the exit distrib
 175. The two sensor input proof uses a Poisson equation, a uniform resolvent bound from first passage on reversible trees and an invariant mean-square estimate. No asymptotic cutoff or near-equality assumption enters. General global convergence remains open.
 
 176. Joint sensor input estimates and removal occupancy give alpha + 9m/(N+O) at most 6/5. Verified all twelve Bernstein coefficients exactly. Unrestricted convergence remains open.
+
+177. At the opposite extreme of nucleotide competition from 176, a corrected scalar balance handles singular fast binding, while a normally attracting graph and Bendixson exclude weak binding failures. Uniformity requires bounded ranges of the other rates. General convergence remains open.
