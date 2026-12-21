@@ -22,7 +22,7 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo a03922b3d91b61a3c289e88de3a4a718a4293cdd/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 1875985543371a80fb17236c9fe71b0b9b6e4dbd/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -6697,6 +6697,98 @@ convergence. Using $Y_b=I=10003$ would give a negative second
 diagonal coefficient, and the earlier estimate requires $M_1<1$
 whereas here $M_1\ge1.1$. The example illustrates the gain
 from bounding the phosphorylated pool separately.
+
+\Needspace{14\baselineskip}
+\subsection*{How rapidly can the free pool be replenished?}
+A large pool of free OmpR-P may change slowly. Its only gains
+come from transfer and from dissociation of the removal complex.
+Over a short interval, much of the bound pool may have no time
+to dissociate. Accounting for these delays improves the test
+even when we know the exact peak concentration.
+
+\begin{theorem}[Replenishment bound]\label{thm:release}
+In Theorem~\ref{thm:fluxform} put
+\[
+ j_c=J\min(E,I),\quad a_b=\frac{j_c+mE}{A\alpha},\quad
+ h_b=\min\left\{E,I,\frac{kY_ba_b}{N+O}\right\},\quad
+ Q_+=((m+N+O)\mathrm{Id}-M)^{-1}.
+\]
+Global convergence with the same boundary convention follows
+if the form is positive definite after replacing its last term by
+\[
+ -\frac{O}{a_*}\left(Y_bgde+
+ e^2\min\left\{\frac{Y_b}{8},
+       \frac{j_cQ_{aa}+h_bN(Q_+)_{aa}}2\right\}\right).
+\]
+\end{theorem}
+The cumulative comparison above gives $h\le h_b$.
+For a time increment $w\ge0$,
+\[
+ y(\tau+w)-y(\tau)\le j_cw+
+ h(\tau)\frac{N}{N+O}(1-e^{-(N+O)w}).
+\]
+Indeed each new binding removes one free molecule and returns
+at most one. Of the initially bound pool, at most the displayed
+fraction can reappear through dissociation. This follows by
+integrating the $h$ equation without dilution as an upper
+comparison in the $y$ balance.
+
+For a spectral component $V_\lambda=sH/(s+\lambda)$ of $V$
+as above, put $\kappa(w)=\lambda e^{-(m+\lambda)w}$. Then
+$V_\lambda=H-\kappa*H$. Bounding twice the product of present
+and past $H$ by the sum of their squares, using invariance of
+the average and $\int_0^\infty\kappa\le1$, gives
+\[
+\begin{aligned}
+ -2[yHV_\lambda]
+ &\le\int_0^\infty\kappa(w)
+ [H(\tau)^2(y(\tau+w)-y(\tau))]\,dw\\
+ &\le\frac{\lambda}{m+\lambda}
+ \left(\frac{j_c}{m+\lambda}+
+       \frac{h_bN}{m+\lambda+N+O}\right)e^2 .
+\end{aligned}
+\]
+Dropping the leading fraction and averaging with the spectral
+weights proves the \gc{165_release.md}{sharper test}. In particular
+$N(Q_+)_{aa}\le1$, so one can also use $(j_cQ_{aa}+h_b)/2$.
+
+\Needspace{12\baselineskip}
+\begin{corollary}[High occupancy of the transfer complex]
+At zero growth write positive equilibrium amounts without stars.
+All starts except $P_0$ on the prescribed totals converge to
+this equilibrium if
+\[
+ \begin{aligned}
+ y&\ge10\big((1+\alpha)(a+h)+z+t+h^2/a\big),\\
+ c&\ge4y,\qquad r\le c,\qquad
+ p\ge5\big((a+z+t)^2/c+h^2/y\big).
+ \end{aligned}
+\]
+\end{corollary}
+Here $j_c/(Jc)\le I/c\le5/2$, so $M_0\le5y/4$, $M_1\le1/4$,
+and we can take $Y_b=5y/3$, giving $h_b\le25h/6$.
+Solving the three linear equations for $Qe_a$ yields
+$JcQ_{aa}=(1+\alpha)a$. Thus in the rescaled form the new
+diagonal loss multiplying $H_1^2$ is at most
+\[
+ \frac{h}{2a}\left(\frac52(1+\alpha)a+\frac{25}6h\right)
+ \le\frac5{24}y .
+\]
+Weighted Cauchy--Schwarz and the bound on $p$ limit the transfer
+square to $(cD_1^2+yH_1^2)/8$. Finally
+$Y_b|D_1H_1|\le2yD_1^2+(25/72)yH_1^2$.
+Both diagonal margins are strictly positive.
+
+For example, $a=z=t=p=1$, $\alpha=1$, $h=16$, $y=3000$
+and $c=r=12000$ meet these tests. The transfer complex holds
+almost all sensor and a substantial share of the regulator.
+The removal complex can greatly outnumber free ADP-bound EnvZ.
+At $h/a\ge16$ the original $Y_bh/(8a)$ penalty alone exceeds
+$y+h$ under these hypotheses. The new result permits arbitrary
+dissociation rates for both complexes and arbitrary ATP release
+if the corresponding forward rates are adjusted to preserve
+flux and occupancy. These amounts illustrate a sufficient
+condition without claiming that cells operate in this regime.
 
 \subsection*{Conclusions}
 Near the closed threshold, changing the rate at which a binding
