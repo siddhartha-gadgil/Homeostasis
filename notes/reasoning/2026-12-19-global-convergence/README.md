@@ -707,3 +707,5 @@ without certified integration error bounds.
 [189](189_centered_supply.md) gives an explicit growth bound linear in EnvZ and uniform over regulator abundance and all three transfer rates.
 
 [190](190_deficits.md) proves pointwise propagation estimates for the intermediate growth regime.
+
+[191](191_uniform_sensor.md) proves a single sensor cutoff for all transfer binding, regulator totals and growth.

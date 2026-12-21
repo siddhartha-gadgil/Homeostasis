@@ -175,7 +175,8 @@ theorem no_peak (hk : ∀ i, 0 < k i) (c : Test k m E θ t) {g v z : ℝ}
   rw [hf,Pi.neg_apply] at hh
   linarith
 
-theorem attract (hk : ∀ i, 0 < k i) (c : Test k m E θ t)
+theorem attract_bound {B : ℝ} (hk : ∀ i, 0 < k i) (c : Test k m B θ t)
+    (hb : ∀ S, Core k m E R S → ∀ x ∈ S, x 0 ≤ B)
     (y : State) (hy : Growth.PositiveSteady k m E R y) (ht : envzCons y = ![E, R])
     (ho : y 6 = θ * Growth.Y k) : Attractor k m E R y := by
   intro S hS _ z hz
@@ -201,8 +202,7 @@ theorem attract (hk : ∀ i, 0 < k i) (c : Test k m E θ t)
   have heq : |row k θ (x-y) i| = weight t i * U :=
     (mul_div_cancel₀ _ (weight_pos c.pos i).ne').symm
   have hn := hS.nonneg x (hw i)
-  have he : x 0 + x 1 + x 2 + x 3 + x 5 + x 7 = E := congrFun (hS.totals x (hw i)) 0
-  have ha : x 0 ≤ E := by linarith only [he,hn 1,hn 2,hn 3,hn 5,hn 7]
+  have ha := hb S hS x (hw i)
   obtain ⟨g,hg,hcl,dg⟩ := hS.lift x (hw i)
   have hloc : IsLocalMax (fun l => row k θ (g l-y) i ^ 2) 0 := by
     apply Eventually.of_forall
@@ -220,10 +220,19 @@ theorem attract (hk : ∀ i, 0 < k i) (c : Test k m E θ t)
   apply (no_peak hk c (mul_nonneg (hk 5).le (hn 4)) (mul_pos (hk 5) (hy.1 3)).le
     hU _ (hu x (hw i)) i heq _ hh.symm).elim
   rw [abs_mul,abs_of_nonneg (mul_nonneg (hk 8).le (hn 0)),← mul_assoc,
-    mul_comm (1 - θ),mul_assoc,mul_assoc (k 8 * E)]
+    mul_comm (1 - θ),mul_assoc,mul_assoc (k 8 * B)]
   exact mul_le_mul (mul_le_mul_of_nonneg_left ha (hk 8).le)
     (forcing hk c _ (hu x (hw i)) hU)
     (mul_nonneg (sub_pos.mpr c.below).le (abs_nonneg _))
     (mul_nonneg (hk 8).le ((hn 0).trans ha))
+
+theorem attract (hk : ∀ i, 0 < k i) (c : Test k m E θ t)
+    (y : State) (hy : Growth.PositiveSteady k m E R y) (ht : envzCons y = ![E, R])
+    (ho : y 6 = θ * Growth.Y k) : Attractor k m E R y := by
+  apply attract_bound hk c _ y hy ht ho
+  intro S hS x hx
+  have hn := hS.nonneg x hx
+  have he : x 0 + x 1 + x 2 + x 3 + x 5 + x 7 = E := congrFun (hS.totals x hx) 0
+  linarith only [he,hn 1,hn 2,hn 3,hn 5,hn 7]
 
 end LeanTheory.CRN.Design.Critical.Copy.Center

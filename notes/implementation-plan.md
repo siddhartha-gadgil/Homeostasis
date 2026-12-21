@@ -14,6 +14,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Sensor cuts](reasoning/2026-12-19-global-convergence/187_sensor_cuts.md) gives an explicit sensor scarcity cutoff uniform over regulator abundance and dilution.
 [Uniform binding](reasoning/2026-12-19-global-convergence/188_copy_projection.md) removes the transfer association bound near threshold for scarce sensor and slow growth.
 [Centered supply](reasoning/2026-12-19-global-convergence/189_centered_supply.md) proves a linear dilution bound independent of regulator total and transfer kinetics.
+[Uniform sensor theorem](reasoning/2026-12-19-global-convergence/191_uniform_sensor.md) closes the intermediate region for every positive transfer association, regulator total and growth rate.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

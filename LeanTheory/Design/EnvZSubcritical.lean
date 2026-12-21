@@ -20,46 +20,40 @@ variable {k : Fin 11 → ℝ} {E H R m : ℝ} {S : Set State}
 
 /-- The same correction applies to physical states and to test vectors
 with the two bulk coordinates frozen. -/
-private theorem precursor_bound (hk : ∀ i, 0 < k i) (hE : 0 < E) (hH : 0 < H) :
-    ∃ u v l C : ℝ, 0 < u ∧ 0 < v ∧ 0 < l ∧ 0 < C ∧
+private theorem precursor_bound (hk : ∀ i, 0 < k i) (hH : 0 < H)
+    {q l : ℝ} (hq : 0 < q) (hl : 0 < l) :
+    ∃ u v C : ℝ, 0 < u ∧ 0 < v ∧ 0 < C ∧
+      ∀ b E : ℝ, 0 < E → 1 ≤ E / 2 * l * b →
       ∀ (x : State) (R m : ℝ), (∀ i, 0 ≤ x i) → x 6 ≤ H →
-        ((envzCons x = ![E, R] ∧ R ≤ H) ∨ E / 2 ≤ x 3) → 0 ≤ m →
-        W k x - C * x 0 - m * F u v l x ≤ F u v l (velocity k m E R x) := by
+        ((envzCons x = ![E, R] ∧ R ≤ E / 2 * q) ∨ E / 2 ≤ x 3) → 0 ≤ m →
+        W k x - C * x 0 - m * F u v l x ≤ F u v l (velocity (Function.update k 5 b) m E R x) := by
   obtain ⟨ha,ht,hb,_⟩ := coeff hk
   have hB := hk 1
   have hD := hk 3
   have hJ := hk 7
   have hK := add_pos (hk 9) (hk 10)
-  have hb' := hk 5
   have hI := hk 6
   have hC := hk 2
   have hA := hk 0
   have hk' := hk 8
-  let q := H / (E / 2)
-  let l := 1 / (k 5 * (E / 2))
   let v := (1 + q + l * (k 6 + k 7)) / k 7 + (τ k + q) / k 3
   let u := (1 + q + v * (k 1 + k 2)) / k 1 + (1 + ratio k + β k + q) / (k 9 + k 10)
-  have hq : 0 < q := by unfold q; positivity
-  have hl : 0 < l := by unfold l; positivity
   have hv : 0 < v := by unfold v; positivity
   have hu : 0 < u := by unfold u; positivity
-  refine ⟨u,v,l,1 + ratio k + q + u * (k 0 + k 8 * H),hu,hv,hl,by positivity,?_⟩
-  intro x R m hn hy hx hm
-  have hr' : x 4 ≤ q * (x 0 + x 1 + x 2 + x 5 + x 7) + l * k 5 * x 3 * x 4 := by
-    have h₁ : E / 2 * q = H := mul_div_cancel₀ _ (half_pos hE).ne'
-    have h₂ : E / 2 * l * k 5 = 1 := by unfold l; field_simp
+  refine ⟨u,v,1 + ratio k + q + u * (k 0 + k 8 * H),hu,hv,by positivity,?_⟩
+  intro b E hE h₂ x R m hn hy hx hm
+  have hr' : x 4 ≤ q * (x 0 + x 1 + x 2 + x 5 + x 7) + l * b * x 3 * x 4 := by
     have hsum : 0 ≤ x 0 + x 1 + x 2 + x 5 + x 7 := by linarith [hn 0,hn 1,hn 2,hn 5,hn 7]
     apply le_of_mul_le_mul_left _ (half_pos hE)
     rcases hx with ⟨hx,hr⟩|h
     · have he : x 0 + x 1 + x 2 + x 3 + x 5 + x 7 = E := congrFun hx 0
       have ht : x 4 + x 5 + x 6 + x 7 = R := congrFun hx 1
-      have hh := mul_le_mul_of_nonneg_right (show x 4 ≤ H by linarith [hn 5,hn 6,hn 7]) hsum
+      have hh := mul_le_mul_of_nonneg_right (show x 4 ≤ E / 2 * q by linarith [hn 5,hn 6,hn 7]) hsum
       linarith only [hh,congrArg (fun z => x 4 * z) he,mul_nonneg hE.le (hn 4),
-        congrArg (fun z => z * (x 0 + x 1 + x 2 + x 5 + x 7)) h₁,
-        congrArg (fun z => z * x 3 * x 4) h₂]
-    linarith only [mul_le_mul_of_nonneg_right h (hn 4),mul_nonneg hH.le hsum,
-      congrArg (fun z => z * (x 0 + x 1 + x 2 + x 5 + x 7)) h₁,
-      congrArg (fun z => z * x 3 * x 4) h₂]
+        mul_le_mul_of_nonneg_right h₂ (mul_nonneg (hn 3) (hn 4))]
+    linarith only [mul_le_mul_of_nonneg_right h (hn 4),
+      mul_nonneg (mul_pos (half_pos hE) hq).le hsum,
+      mul_le_mul_of_nonneg_right h₂ (mul_nonneg (hn 3) (hn 4))]
   have hj : 1 + q + l * (k 6 + k 7) ≤ v * k 7 := by
     rw [← div_le_iff₀ hJ]; unfold v; exact le_add_of_nonneg_right (by positivity)
   have hd : τ k + q ≤ v * k 3 := by
@@ -70,7 +64,7 @@ private theorem precursor_bound (hk : ∀ i, 0 < k i) (hE : 0 < E) (hH : 0 < H) 
     rw [← div_le_iff₀ hK]; unfold u; exact le_add_of_nonneg_left (by positivity)
   have hs := mul_le_mul_of_nonneg_left hy
     (mul_nonneg (mul_nonneg hu.le hk'.le) (hn 0))
-  norm_num [F,velocity,envz_field,W]
+  norm_num [F,velocity,envz_field,W,Function.update_apply]
   linarith only [hr',hs,mul_nonneg (mul_nonneg hv.le hA.le) (hn 0),
     mul_le_mul_of_nonneg_right hj (hn 5),
     mul_le_mul_of_nonneg_right hd (hn 2),mul_le_mul_of_nonneg_right hz (hn 1),
@@ -86,9 +80,13 @@ structure Gauge (k : Fin 11 → ℝ) (E H : ℝ) where
     ((envzCons x = ![E, R] ∧ R ≤ H) ∨ E / 2 ≤ x 3) → 0 ≤ m →
     L (velocity k m E R x) ≤ m * (E + R) - rate * W k x
 
-theorem gauge (hk : ∀ i, 0 < k i) (hE : 0 < E) (hH : 0 < H) (hs : H < Growth.Y k) :
-    Nonempty (Gauge k E H) := by
-  obtain ⟨u,v,l,C,hu,hv,hl,hC,hF⟩ := precursor_bound hk hE hH
+/-- One decay rate for every transfer association and sensor abundance with
+bounded regulator/sensor ratio and a common lower bound on association times sensor. -/
+theorem uniform_gauge (hk : ∀ i, 0 < k i) (hH : 0 < H) (hs : H < Growth.Y k)
+    {q l : ℝ} (hq : 0 < q) (hl : 0 < l) :
+    ∃ r : ℝ, 0 < r ∧ ∀ b E U : ℝ, 0 < E → 1 ≤ E / 2 * l * b → U ≤ H → U ≤ E / 2 * q →
+      ∃ p : Gauge (Function.update k 5 b) E U, p.rate = r := by
+  obtain ⟨u,v,C,hu,hv,hC,hF⟩ := precursor_bound hk hH hq hl
   have hd := (coeff hk).2.2.2
   let ε := min ((1 / 2) / (u + v + l)) (k 8 * β k * (Growth.Y k - H) / C)
   have he : 0 < ε := lt_min (by positivity) (div_pos (mul_pos hd (sub_pos.mpr hs)) hC)
@@ -111,16 +109,42 @@ theorem gauge (hk : ∀ i, 0 < k i) (hE : 0 < E) (hH : 0 < H) (hs : H < Growth.Y
     change W k x / 2 ≤ W k x - ε * F u v l x ∧ W k x - ε * F u v l x ≤ W k x
     constructor <;> linarith only [mul_le_mul_of_nonneg_left hf he.le,mul_nonneg he.le hf',
       mul_le_mul_of_nonneg_right he' hw]
-  refine ⟨⟨L.toContinuousLinearMap,ε,he,hb,?_⟩⟩
+  refine ⟨ε,he,?_⟩
+  intro b E U hE hbind hU hq'
+  refine ⟨⟨L.toContinuousLinearMap,ε,he,hb,?_⟩,rfl⟩
   intro x R m hn hy hx hm
+  have hx' : (envzCons x = ![E, R] ∧ R ≤ E / 2 * q) ∨ E / 2 ≤ x 3 :=
+    hx.imp_left (fun h => ⟨h.1,h.2.trans hq'⟩)
+  have hy' := hy.trans hU
+  let j := Function.update k 5 b
+  have hd' : W k (velocity j m E R x) =
+      k 8 * β k * x 0 * (x 6 - Growth.Y k) + m * (E + R - W k x) := by
+    have hpos : 0 < b := pos_of_mul_pos_right (zero_lt_one.trans_le hbind)
+      (mul_pos (half_pos hE) hl).le
+    have hj : ∀ i, 0 < j i := by
+      intro i
+      by_cases hi : i = 5
+      · simpa [j,hi] using hpos
+      simpa [j,hi] using hk i
+    exact drift hj x
   have h₁ : ε * C ≤ k 8 * β k * (Growth.Y k - H) := (le_div_iff₀ hC).mp (min_le_right _ _)
   have h₂ : 0 ≤ W k x - ε * F u v l x :=
     (div_nonneg (lower hk _ hn).1 zero_le_two).trans (hb x hn).1
-  change W k (velocity k m E R x) - ε * F u v l (velocity k m E R x) ≤ _
-  rw [drift hk]
-  linarith only [mul_le_mul_of_nonneg_left (hF x R m hn hy hx hm) he.le,
+  change W k (velocity j m E R x) - ε * F u v l (velocity j m E R x) ≤ m * (E + R) - ε * W k x
+  rw [hd']
+  linarith only [mul_le_mul_of_nonneg_left (hF b E hE hbind x R m hn hy' hx' hm) he.le,
     mul_le_mul_of_nonneg_right h₁ (hn 0),mul_nonneg hm h₂,
-    mul_le_mul_of_nonneg_left hy (mul_nonneg hd.le (hn 0))]
+    mul_le_mul_of_nonneg_left hy' (mul_nonneg hd.le (hn 0))]
+
+theorem gauge (hk : ∀ i, 0 < k i) (hE : 0 < E) (hH : 0 < H) (hs : H < Growth.Y k) :
+    Nonempty (Gauge k E H) := by
+  have hb := hk 5
+  obtain ⟨_,_,h⟩ := uniform_gauge hk hH hs (div_pos hH (half_pos hE))
+    (div_pos zero_lt_one (mul_pos hb (half_pos hE)))
+  obtain ⟨p,_⟩ := h (k 5) E H hE (by field_simp; exact le_rfl) le_rfl
+    (mul_div_cancel₀ _ (half_pos hE).ne').ge
+  rw [Function.update_eq_self] at p
+  exact ⟨p⟩
 
 variable (p : Gauge k E H)
 

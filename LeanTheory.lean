@@ -121,6 +121,10 @@ public import LeanTheory.Design.EnvZCopyUniform
 public import LeanTheory.Design.EnvZCopyCentered
 public import LeanTheory.Design.EnvZCopySupply
 public import LeanTheory.Design.EnvZCopyDeficit
+public import LeanTheory.Design.EnvZCopyPropagation
+public import LeanTheory.Design.EnvZCopyInterior
+public import LeanTheory.Design.EnvZCopyResidual
+public import LeanTheory.Design.EnvZCopyAllGrowth
 public import LeanTheory.Design.EnvZFraction
 public import LeanTheory.Design.EnvZOutputTail
 public import LeanTheory.Design.EnvZComparisons
