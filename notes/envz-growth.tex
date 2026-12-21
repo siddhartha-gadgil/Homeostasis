@@ -25,7 +25,7 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo aaa20689f0eb62cba256b6cd5a40fe75ac09b1de/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 1f6a316946627bc2ffb1aa9c84fb45afe8b51229/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -46,6 +46,10 @@ positive equilibrium. At zero growth the limit depends on an
 OmpR threshold and an exceptional stationary mixture.
 The proof combines exact polyhedral certificates with a
 higher-dimensional Bendixson argument.
+A separate test combines at least thirtyfold OmpR excess
+and $20$--$30\%$ total OmpR phosphorylation at equilibrium
+with two kinetic inequalities. Published observations motivate
+the test but do not establish its hypotheses together.
 At positive growth a unique EnvZ abundance maximizes free
 OmpR-P. Near the closed abundance threshold, for arbitrary positive
 baseline kinetics, a scalar periodic equation gives the leading
@@ -125,14 +129,15 @@ positive rates local stability holds, but global convergence
 remains open.
 
 \subsection*{Which convergence results matter for biology?}
-\textbf{Closest to measured abundances.} The OmpR excess in
-MC4100 \cite{CI} motivates two explicit tests at a $35$-fold
-excess. Theorem~\ref{thm:ratio26} uses comparable first-order rates.
-Theorem~\ref{thm:freecapture} allows almost every transfer complex
-to deliver phosphate in the closed system. Both cover all growth
-rates. For sufficiently abundant OmpR see Theorem~\ref{thm:finiteabundance}
-and, at fast nucleotide exchange, Theorem~\ref{thm:exchangeexcess}
-for any fixed ratio of phosphate supply to removal.
+\textbf{Combining abundance and phosphorylation.}
+Theorem~\ref{thm:measured} gives an explicit test at $30$ or more
+OmpR molecules per EnvZ and $20$--$30\%$ phosphorylation of
+total OmpR at equilibrium. It compares phosphate supply with
+ADP binding and removal-complex turnover with growth.
+The motivating counts \cite{CI} and fractions \cite{BWS}
+come from different strains. Theorems~\ref{thm:ratio26}
+and~\ref{thm:freecapture} give alternative tests without
+specifying the output fraction.
 
 \textbf{Slow growth.} The sensor allocation tests in
 Sections~\ref{sec:slow} and~\ref{sec:unequal} allow rapid or finite
@@ -201,9 +206,9 @@ the response to a changing environment.
 Question & What the model predicts & What the comparison requires\\
 \midrule
 Is the sensor scarce relative to its substrate?
-& Excess OmpR can ensure settling even when transfer complexes
-usually dissociate (Sections~\ref{sec:regulatorexcess}
-and~\ref{sec:finiteabundance}).
+& With rapid nucleotide exchange, sufficient OmpR excess
+allows any fixed supply-to-removal ratio
+(Theorem~\ref{thm:exchangeexcess}).
 & Total counts constrain the abundance ratio. Capture depends
 on free, unphosphorylated OmpR. A large ratio need not mean
 rapid capture.\\[5pt]
@@ -7902,6 +7907,272 @@ Comparison from the infinite past gives the same bounds on
 compact invariant sets, so one can also take $Y_b=\min(I,P_b)$
 in Theorem~\ref{thm:fluxform}.
 
+\Needspace{15\baselineskip}
+\subsection*{An explicit test using abundance and phosphorylation}
+When many OmpR molecules share a sensor, a moderate phosphorylated
+fraction leaves a substantial pool of free substrate. The two
+quantities can constrain the binding reactions even if individual
+association and dissociation rates are hard to measure.
+
+\begin{theorem}[Abundant, partially phosphorylated OmpR]\label{thm:measured}
+For arbitrary positive kinetics and totals and $m\ge0$, suppose
+the positive equilibrium satisfies
+\[
+ \frac IE\ge30,\qquad
+ \frac15\le\frac{y_*+h_*}{I}\le\frac3{10},\qquad
+ \frac{CF}{D+F}\le\frac B2,\qquad N+O\ge50m .
+\]
+Then every nonnegative start converges to that equilibrium.
+At zero growth use the prescribed totals and exclude the
+stationary mixture $P_0$.
+\end{theorem}
+
+The fraction includes OmpR-P bound to EnvZ. At the stated
+abundance ratio $h_*+c_*\le E\le I/30$, so $y_*/I\ge1/6$
+and $r_*/I\ge2/3$. The test uses an equilibrium fraction, which
+can be calculated from the balances without assuming global
+attraction. A transient measurement in the interval cannot
+establish the hypothesis.
+
+\textbf{How close are the measurements?}
+Cai and Inouye found about $35$ OmpR per EnvZ in exponentially
+growing MC4100 in L-broth, and similar protein levels in nutrient
+broth with $20\%$ sucrose \cite{CI}. In BW25114, Barbieri
+et al.\ reported phosphorylated fractions of $(27\pm3)\%$
+after $20\%$ sucrose and $(23\pm9)\%$ after procaine
+\cite{BWS}. Both means fall in the interval. Even the two
+sucrose results concern different strains and media. The
+reported variation under procaine extends outside the interval.
+
+\textbf{ADP capture and phosphate supply.}
+The factor $F/(D+F)$ is the probability that ATP-bound EnvZ
+acquires phosphate before ATP dissociates in the closed model.
+The third inequality requires that the effective rate of these
+successful events per free EnvZ be at most half the ADP binding
+rate $B$. Equivalently, start with free EnvZ in an undiluted
+preparation at fixed nucleotide concentrations. Let $q_0$ be the
+probability of acquiring phosphate before the first ADP binding.
+An unsuccessful ATP encounter returns the sensor to its starting
+state, so
+\[
+ q_0=\frac{C}{B+C}\left(\frac F{D+F}+\frac D{D+F}q_0\right)
+   =\frac{\alpha}{1+\alpha},\qquad \alpha=\frac{CF}{B(D+F)} .
+\]
+Thus the third condition is precisely $q_0\le1/3$ in this competition.
+
+Plesniak et al.\ measured an association constant
+of $7\,\mu\mathrm M^{-1}\mathrm s^{-1}$ for fluorescent TNP-ADP
+binding to the isolated nucleotide-binding domain \cite{Plesniak}.
+Natural ADP had about $150$-fold weaker affinity in competition
+measurements. The model needs a first-order rate at the prevailing
+ADP concentration. Neither the analogue association constant
+nor an affinity ratio determines it.
+
+\textbf{Residence time and dilution.}
+At positive growth the last inequality requires the mean time
+to dissociation or catalysis in the absence of dilution,
+$1/(N+O)$, to be at most $1/(50\log2)$ of a doubling time.
+Zhu et al.\ measured an OmpR-P half-life below $30$ seconds
+with the cytoplasmic portion of EnvZ and $1$ mM ADP \cite{Zhu}.
+A pool half-life and a complex residence time measure different
+processes.
+In the undiluted model $P'=Jc-Oh\ge-OP$, so a half-life
+$t_{1/2}$ of total $P$ implies $O\ge(\log2)/t_{1/2}$.
+If this were the only phosphate loss and the same $O$ applied
+during growth, a half-life below $30$ seconds would suffice
+for the last inequality at doubling times of at least $25$
+minutes. Other routes of phosphate loss or changes in sensor
+activity invalidate that inference. The four conditions remain
+to be established together in one setting.
+
+\Needspace{12\baselineskip}
+\textbf{Proof. Bounding both free regulator pools.}
+Suppose a compact interior invariant set on the prescribed totals
+avoids the equilibrium. Take invariant averages there, denote
+equilibrium differences by $\Delta$, and write $s=\partial_\tau+m$.
+Put
+\[
+ x=\frac{y_*+h_*}{I},\quad K=N+O,\quad
+ \beta=O/K,\quad\alpha=\frac{CF}{B(D+F)},\quad g=br_* .
+\]
+Let $G$ be the column generator of the sensor reactions on
+$\xi=(z,a,h,t,p,c)^\top$ without dilution, freezing $r,y$ at
+$r_*,y_*$. The association rates per sensor are then $g,ky_*$.
+To cancel the net phosphate delivery $Jc-Oh$, choose
+$\ell G=J e_c^\top-O e_h^\top-\lambda\mathbf1^\top$
+with $\ell_z=0$. The equations are
+\[
+\begin{aligned}
+ \ell_h&=\ell_a+\beta+\lambda/K,&
+ A\ell_a&=\lambda+ky_*(\beta+\lambda/K),\\
+ \ell_c&=-1+\lambda(1+U/g)/J,&\ell_p&=\ell_c+\lambda/g,\\
+ (D+F)\ell_t&=\lambda+F\ell_p,& B\ell_a+C\ell_t&=-\lambda .
+\end{aligned}
+\]
+The last equation determines $\lambda\ge0$. Indeed
+$B\ell_a+C\ell_t+\lambda$ increases strictly and is nonpositive
+at zero because $k\beta y_*\le A\alpha$. For this last inequality
+use the \gc{06_logarithm.md}{shifted balance}
+\[
+ k\beta a_*(Y-y_*)=m(E+y_*-L_*^0),\qquad
+ L_*^0=(1+\alpha)a_*+z_*+\frac D{D+F}t_*+(\alpha+\beta)h_*
+ \le(1+\alpha)E<E+y_* .
+\]
+Thus $-1\le\ell_c\le\ell_p\le0$, $-1\le\ell_t\le0$ and
+$0\le\ell_a\le\alpha$. Define
+\[
+ L=\ell\xi-h,\quad M=L+c+h,\quad W=y-L=I-r-M,\quad
+ q=k(\beta+\lambda/K).
+\]
+Then $sW=\lambda E-qa\Delta y+d\Delta r$ with $d=\lambda p/r_*$.
+In particular $\lambda E=mW_*\le m(y_*+E)$.
+Put
+\[
+ e=1/30,\qquad \rho=x+e,\qquad B_0=3e/2+\rho/50,
+ \qquad B_1=B_0+e,\qquad A_0=B_0+\rho e .
+\]
+The coefficient ranges of $L,M$ lie within
+$[-1,\alpha+\lambda/K]$ and $[-1,1+\alpha+\lambda/K]$
+respectively. Their oscillations on the sensor simplex are
+therefore at most $IB_0,IB_1$, using $K\ge50m$.
+Since $r_*+y_*+E\ge I$ we have $d\le\rho(m+d)$ and
+\[
+ (s+qa+d)\Delta W=-qa\Delta L-d\Delta M .
+\]
+At either extremum, $\Delta W$ is a convex combination of
+$0,-\Delta L,-\Delta M$, with last weight at most $\rho$.
+Adding $\Delta L$ at any time and using $0\le M-L\le E$
+gives $|\Delta y|\le IA_0$. Adding $\Delta M$ instead gives
+$|\Delta r|\le IB_1$.
+
+\textbf{Two inputs to the sensor dynamics.}
+Use root mean square norms for the invariant probability and put
+$Z_i=\Delta\xi_i/\xi_{i*}$ and $T=\max_i\|Z_i\|$.
+The two changes in binding, expressed in concentration units, are
+\[
+ R_y=(1+Z_a)\Delta y,\quad R_r=-(1+Z_p)\Delta r,\quad
+ \eta_a=Z_a\Delta y,\quad \eta_p=-Z_p\Delta r .
+\]
+Thus $R_y=\Delta W+\Delta L+\eta_a$ and
+$R_r=\Delta W+\Delta M+\eta_p$. With $u=qa_*$ and
+$v=\lambda p_*/r_*$ we have $s\Delta W=-uR_y-vR_r$, so
+\[
+ \begin{aligned}
+ (s+u+v)R_y&=s\Delta L+(s+v)\eta_a-v(\Delta(M-L)+\eta_p),\\
+ (s+u+v)R_r&=s\Delta M+(s+u)\eta_p+u(\Delta(M-L)-\eta_a).
+ \end{aligned}
+\]
+On dividing by $s+u+v$ all the resulting operators have gain
+at most one, and the term with numerator $v$ has gain at most
+$\rho$ since $v\le\rho(m+v)$. Indeed the spectral theorem for
+time translations under the invariant probability represents
+$s$ by $m+i\omega$. Since $\sum_i\Delta\xi_i=0$, centring
+the coefficients of a linear form at their midrange gives
+\[
+ \|\Delta L\|\le IB_0T/2,\qquad
+ \|\Delta M\|\le IB_1T/2,\qquad
+ \|\Delta(M-L)\|\le IeT/2 .
+\]
+Together with the pointwise free-pool bounds these imply
+\[
+ \begin{aligned}
+ \|R_y\|&\le IT\{B_0/2+A_0+\rho(e/2+B_1)\},\\
+ \|R_r\|&\le IT(3B_1/2+e/2+A_0).
+ \end{aligned}
+\]
+
+\textbf{A frequency bound uniform in the transfer rates.}
+For $s=m+i\omega$ write $Q=(s\,\mathrm{Id}-G)^{-1}$.
+We claim that for $j=h,p$ and every $i$,
+\[
+ \left|(\delta_{ij}-sQ_{ij})\frac{\xi_{j*}}{\xi_{i*}}\right|
+ \le1.011 ,
+\]
+taking limits at $s=0$. Indeed for $D_*=\operatorname{diag}(\xi_*)$
+the matrix $D_*^{-1}(G-m\,\mathrm{Id})D_*$ has nonnegative
+off-diagonal entries and nonpositive row sums because
+$(m\,\mathrm{Id}-G)\xi_*=mEe_z$. The largest modulus in column
+$j$ of $D_*^{-1}QD_*$ occurs at $j$. At a maximum elsewhere
+the homogeneous row equation forces a tie at every neighbour,
+which propagates to $j$ by irreducibility. It remains to bound
+$|sQ_{jj}|$ and $|1-sQ_{jj}|$.
+
+For the sensor chain generated by $G$ let $\Phi_{ij}$ be the
+Laplace transform at $s$ of the time to reach $j$ from $i$.
+Take $\omega\ge0$ by conjugation. Consider the closed angular
+sector $[-\arctan(1/7),\pi/2]$ including the origin.
+For any three numbers in the lower half of the disk with
+diameter $[0,1]$, one minus their product is in this sector.
+Indeed at arguments $-\theta_i$ the moduli are at most
+$\cos\theta_i$. If $\sum\theta_i\le\pi$ the product has
+nonpositive imaginary part. Otherwise its modulus is at most
+$\cos^3(\pi/3)=1/8$ by concavity of $\log\cos$, so the real
+part after subtraction is at least $7/8$ and the imaginary
+part at least $-1/8$.
+
+Conditioning on the first jump gives
+\[
+ \Phi_{cp}=\frac{U+J\Phi_{zt}\Phi_{tp}}{s+U+J},\qquad
+ \Phi_{tz}=\frac{D+F\Phi_{pc}\Phi_{cz}}{s+D+F}.
+\]
+The four transforms on the right lie in the stated half disk.
+Before reaching their targets the respective accessible sets are
+$\{z,a,h\},\{t,z,a,h\},\{p\},\{c,p\}$. Each is a reversible tree
+with exit only from its starting vertex. Its transform is
+the exit rate times the starting diagonal resolvent. Diagonal
+symmetrization gives positive spectral weights, and normalization
+at zero makes the result a convex combination of $d/(s+d)$
+with $d>0$. The same half disk contains the transforms of the
+first holding times. Hence $1-\Phi_{cp}$ and $1-\Phi_{tz}$
+belong to the sector by the product estimate and convexity.
+
+Further first-jump decompositions give
+\[
+ 1-\Phi_{za}=\frac{s+C(1-\Phi_{tz})}{B+s+C(1-\Phi_{tz})},
+ \qquad
+ 1-\Phi_{ah}=\frac{s+A(1-\Phi_{za})}{ky_*+s+A(1-\Phi_{za})}.
+\]
+These remain in the sector since $z/(d+z)$ moves the argument
+towards zero for $d>0$. Summing successive returns yields
+\[
+ Q_{pp}=\frac1{s+g(1-\Phi_{cp})},\qquad
+ Q_{hh}=\frac1{s+K(1-\Phi_{ah})}.
+\]
+The angle between the two summands of either denominator is
+at most $\pi/2+\arctan(1/7)$. Thus the modulus of either
+summand divided by the sum is at most $\sqrt{50}/7<1.011$,
+by perpendicular projection in the obtuse case. This proves
+the frequency bound.
+
+\textbf{Closing the estimates.}
+Since $ka_*y_*=(K+m)h_*$ and $g=br_*$, the exact equation is
+\[
+ (s\,\mathrm{Id}-G)\Delta\xi
+ =-Ge_hh_*(1+m/K)R_y/y_*-Ge_pp_*R_r/r_* .
+\]
+The inverse on the zero-sum subspace has no pole at zero.
+Applying the frequency bound using $-QG=\mathrm{Id}-sQ$
+and then $y_*/I\ge x-e$, $r_*/I\ge1-\rho$ gives
+\[
+ \begin{aligned}
+ T&\le1.011\big((1+m/K)\|R_y\|/y_*+\|R_r\|/r_*\big)
+ \le H(x)T,\\
+ H(x)&=1.011\left(
+ \frac{1.02\{B_0/2+A_0+\rho(e/2+B_1)\}}{x-e}
+ +\frac{3B_1/2+e/2+A_0}{1-\rho}\right).
+ \end{aligned}
+\]
+The first numerator is quadratic and positive at $e$, the second
+affine and positive at $1-e$. Division therefore leaves affine
+terms and positive multiples of reciprocals of positive affine
+functions, proving convexity. Direct substitution gives
+$H(1/5)=2831826839/2875000000$ and
+$H(3/10)=6735619/8000000$, both below $0.99$.
+Thus $T=0$, forcing $R_y=R_r=0$ and the invariant probability
+to be supported at equilibrium. This contradiction proves
+the \gc{175_measured.md}{abundance and phosphorylation test}
+by Section~\ref{sec:boundary} and local attraction.
+
 \Needspace{32\baselineskip}
 \subsection*{Conclusions}
 Near the closed threshold, changing the rate at which a binding
@@ -7937,8 +8208,10 @@ attracting response would leave the possibility of other
 responses unresolved.
 
 The size of the neighbourhood of seven equal rates is unknown.
-The abundance and phosphorylation measurements discussed here
-do not establish membership in it. The central remaining question
+Theorem~\ref{thm:measured} gives a separate, numerical route to
+global convergence using matched measurements of abundance,
+phosphorylation and kinetics. The cited measurements motivate
+the ranges but do not verify them together. The central remaining question
 is whether convergence holds for all positive kinetics, subject to
 the closed boundary convention. The switching obstructions concern
 auxiliary systems and give no counterexample in the autonomous
@@ -7947,6 +8220,7 @@ formalized in Lean.
 
 \clearpage
 \begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
 \bibitem{BWS} C. M. Barbieri, T. Wu and A. M. Stock.
 \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3646996/}{Comprehensive analysis
 of OmpR phosphorylation, dimerization, and DNA binding supports a canonical
@@ -7976,6 +8250,10 @@ super-resolution imaging of E. coli OmpR during environmental stress}.
 monitoring of His and Asp phosphorylation in a bacterial signaling
 system by using Phos-tag Magenta/Cyan fluorescent dyes}.
 \emph{Electrophoresis} 40 (2019), 3005--3013.
+\bibitem{Plesniak} L. Plesniak et al.
+\href{https://pubmed.ncbi.nlm.nih.gov/12437344/}{Probing the nucleotide
+binding domain of the osmoregulator EnvZ using fluorescent nucleotide
+derivatives}. \emph{Biochemistry} 41 (2002), 13876--13882.
 \bibitem{MK} K. Mattison and L. J. Kenney.
 \href{https://pubmed.ncbi.nlm.nih.gov/11799122/}{Phosphorylation alters
 the interaction of the response regulator OmpR with its sensor kinase
