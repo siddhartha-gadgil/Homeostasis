@@ -23,7 +23,8 @@ theorem centered_global (k : Fin 11 → ℝ) (m E R f : ℝ) (x : State)
     (hR : 35 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
     (l : Potential (freeze k x hk hx.1) (k 10))
     (z : ℝ) (hz : 0 ≤ z)
-    (hupp : ∀ S, Core k m E R S → ∀ y ∈ S, l.L y ≤ z * E)
+    (hupp : ∀ S, Core k m E R S →
+      (m = 0 → ∀ u ∈ S, l.W u < R + E) → ∀ y ∈ S, l.L y ≤ z * E)
     (hw : Width l x E ((1 + z - 2 * z * (max 0 (x 7 - E / 2) / E)) * E))
     (hboth : z ≤ 2 ∧ l.rate * x 3 / x 4 ≤ 1 / 4 * (2 - z) *
       (m + k 8 * ((k 10 + l.rate) / (k 9 + k 10)) * x 0)) :
@@ -51,7 +52,7 @@ theorem centered_global (k : Fin 11 → ℝ) (m E R f : ℝ) (x : State)
     exact mul_le_mul_of_nonneg_left (le_add_of_nonneg_right hv)
       (mul_nonneg (by norm_num) (sub_nonneg.mpr hz'))
   apply from_endpoints k m E R ρ x hk hm hE hr hx tx l g.pool g.low g.high
-    ((1+z)*E) (fun S hS y hy => by linarith only [hupp S hS y hy])
+    ((1+z)*E) (fun S hS hb y hy => by linarith only [hupp S hS hb y hy])
   intro Z _ _ _ _ y ty _ hy
   have hρ := g.low
   exact endpoint_share k m E R _ x hk hm hE hx tx l hj y ty _ _ _ h₁ h₂ h₃ h₄
@@ -78,7 +79,7 @@ theorem share_global (k : Fin 11 → ℝ) (m E R f : ℝ) (x : State)
     unfold z
     linarith only [mul_nonneg (l.bounds (hk 10).le).1 (hx.1 0).le]
   apply centered_global k m E R f x hk hm hE hx tx hR hf hf₀ hf₁ l z hz _ hw hboth
-  exact fun _ h y hy => (l.range (hk 10).le (le_add_of_nonneg_left (hk 9).le)
+  exact fun _ h _ y hy => (l.range (hk 10).le (le_add_of_nonneg_left (hk 9).le)
     y (h.nonneg _ hy) (h.totals _ hy)).2.1
 
 /-- Arbitrary sensor occupancy and catalytic removal flux. -/

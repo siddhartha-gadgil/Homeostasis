@@ -27,6 +27,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Turnover and transfer](reasoning/2026-12-19-global-convergence/204_allocation.md) gives a growth-independent kinetic alternative at arbitrary occupancy.
 [Cycle times](reasoning/2026-12-19-global-convergence/205_cycle.md) replace the competition bound and cover a fixed-total family down to arbitrarily slow ADP capture.
 [ADP stock and turnover](reasoning/2026-12-19-global-convergence/206_stock_cycle.md) remove transfer and ADP capture measurements from a growth-independent comparison.
+[Equilibrium substrate](reasoning/2026-12-19-global-convergence/207_peak.md) replaces the whole regulator pool in the binding comparison and yields an ordering test.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

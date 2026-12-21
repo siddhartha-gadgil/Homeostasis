@@ -739,3 +739,5 @@ without certified integration error bounds.
 [205](205_cycle.md) proves a residence time test independent of ADP capture and a fixed-total family with unbounded competition.
 
 [206](206_stock_cycle.md) gives a kinetic test independent of ADP capture, transfer kinetics and dilution.
+
+[207](207_peak.md) controls the free output peak and gives a stability test from two rate orderings and two sensor comparisons.

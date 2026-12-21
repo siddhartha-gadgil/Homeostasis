@@ -5,7 +5,7 @@ Authors: LeanTheory contributors
 -/
 module
 
-public import LeanTheory.Design.EnvZCycleGlobal
+public import LeanTheory.Design.EnvZStockPeak
 
 /-! # Joint control of ADP occupancy and transfer residence -/
 
@@ -31,11 +31,11 @@ theorem base_time (k : Fin 11 → ℝ) (x : State) (hk : ∀ i, 0 < k i)
 
 /-- When only a small fraction of the sensor can occupy the ADP branch,
 the effective width scales with this fraction. -/
-theorem restricted_stock (k : Fin 11 → ℝ) (m E R f σ : ℝ) (x : State)
+theorem local_stock (k : Fin 11 → ℝ) (m E R f Y σ : ℝ) (x : State)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (hR : 35 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
-    (hσ : adpFraction k m R ≤ σ) (hs : σ ≤ 1 / 2)
+    (hy : x 6 ≤ Y) (hσ : adpFraction k m Y ≤ σ) (hs : σ ≤ 1 / 2)
     (ha : σ * Sensor.ratio k ≤ 1)
     (hd : loadRate m E R f ≤ k 9 ∨ σ * productive k ≤ k 9 + k 10 + σ * k 9) :
     Cut.ClassGlobal k m E R := by
@@ -46,7 +46,9 @@ theorem restricted_stock (k : Fin 11 → ℝ) (m E R f σ : ℝ) (x : State)
   have hi := mul_le_mul_of_nonneg_right hf₁ hr.le
   have hc : x 5 ≤ E := by linarith [hx.1 0,hx.1 1,hx.1 2,hx.1 3,hx.1 7]
   have hh : x 7 ≤ E := by linarith [hx.1 0,hx.1 1,hx.1 2,hx.1 3,hx.1 5]
-  have stock := (adp_stock hk hm hr (stationary_core hx tx) (show x ∈ ({x} : Set State)
+  have stock := (adp_stock_at hk hm ((hx.1 6).trans_le hy)
+    (fun v (hv : v ∈ ({x} : Set State)) => by rw [show v = x from hv]; exact hy)
+    (stationary_core hx tx) (show x ∈ ({x} : Set State)
     from rfl)).trans (mul_le_mul_of_nonneg_right hσ hE.le)
   have hpos : 0 ≤ σ := nonneg_of_mul_nonneg_left
     (le_trans (add_pos (hx.1 0) (hx.1 7)).le stock) hE
@@ -103,11 +105,14 @@ theorem restricted_stock (k : Fin 11 → ℝ) (m E R f σ : ℝ) (x : State)
   have hz : 0 ≤ z := by unfold z; positivity
   apply centered_global k m E R f x hk hm hE hx tx hR hf hf₀ hf₁ l z hz _ _
     (share_of_width k m E R x hk hm hx l z hgap (by linarith))
-  · intro S hS y hy
-    apply (stock_range l (hk 10).le hk hm hr hS hy).trans
-    unfold z
-    linarith only [mul_le_mul_of_nonneg_right hσ (mul_nonneg hn hE.le),
-      mul_nonneg hpos (mul_nonneg hn hE.le)]
+  · intro S hS hb y hy'
+    have hw' : 0 ≤ 1 + l.p - l.rate / k 7 := by
+      change 0 ≤ 1 + l.p - l.rate / q.J
+      rw [hw]
+      exact mul_nonneg l.nonneg (div_pos (add_pos q.hJ q.hI) (mul_pos q.hJ q.hg)).le
+    have hcost' : σ * (l.a + l.extra) ≤ 1 := by unfold z at hgap; linarith only [hgap,hw']
+    exact (stock_peak k m E R Y σ x hk hm hE hx tx l hy (by linarith)
+      (by linarith [hx.1 7]) hσ hcost' S hS hb y hy').2
   · right; left
     have h₇ : x 7 - E/2 ≤ 0 := by
       linarith only [stock,mul_le_mul_of_nonneg_right hs hE.le,hx.1 0]
@@ -115,16 +120,30 @@ theorem restricted_stock (k : Fin 11 → ℝ) (m E R f σ : ℝ) (x : State)
     unfold z
     linarith only [mul_le_mul_of_nonneg_left stock hn]
 
-/-- ADP capture, release and growth contribute to the effective rate. -/
-theorem effective (k : Fin 11 → ℝ) (m E R f : ℝ) (x : State)
+/-- When only a small fraction of the sensor can occupy the ADP branch,
+the effective width scales with this fraction. -/
+theorem restricted_stock (k : Fin 11 → ℝ) (m E R f σ : ℝ) (x : State)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (hR : 35 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
-    (ha : productive k ≤ k 1 + m + k 0 * (k 9 + k 10 + m) /
-      (k 9 + k 10 + m + k 8 * R))
+    (hσ : adpFraction k m R ≤ σ) (hs : σ ≤ 1 / 2)
+    (ha : σ * Sensor.ratio k ≤ 1)
+    (hd : loadRate m E R f ≤ k 9 ∨ σ * productive k ≤ k 9 + k 10 + σ * k 9) :
+    Cut.ClassGlobal k m E R := by
+  exact local_stock k m E R f R σ x hk hm hE hx tx hR hf hf₀ hf₁
+    (by have ht : x 4 + x 5 + x 6 + x 7 = R := congrFun tx 1
+        linarith [hx.1 4,hx.1 5,hx.1 7]) hσ hs ha hd
+
+/-- ADP capture, release and growth contribute to the effective rate. -/
+theorem local_effective (k : Fin 11 → ℝ) (m E R f Y : ℝ) (x : State)
+    (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
+    (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
+    (hR : 35 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
+    (hy : x 6 ≤ Y) (ha : productive k ≤ k 1 + m + k 0 * (k 9 + k 10 + m) /
+      (k 9 + k 10 + m + k 8 * Y))
     (hd : loadRate m E R f ≤ k 9 ∨ productive k ≤ k 9 + 2 * (k 9 + k 10)) :
     Cut.ClassGlobal k m E R := by
-  have hr : 0 < R := by linarith
+  have hr := (hx.1 6).trans_le hy
   have hA := hk 0
   have hB := hk 1
   have hC := hk 2
@@ -141,7 +160,7 @@ theorem effective (k : Fin 11 → ℝ) (m E R f : ℝ) (x : State)
   rcases le_total (Sensor.ratio k) 2 with h|h
   · exact alternatives k m E R f x hk hm hE hx tx hR hf hf₀ hf₁ h
       (hd.imp_right (fun t => hν.trans t))
-  let σ := adpFraction k m R
+  let σ := adpFraction k m Y
   have hs : 0 ≤ σ := by unfold σ adpFraction; positivity
   have hσα : σ * Sensor.ratio k ≤ 1 := by
     unfold σ adpFraction Sensor.ratio
@@ -149,11 +168,41 @@ theorem effective (k : Fin 11 → ℝ) (m E R f : ℝ) (x : State)
     field_simp at ha ⊢
     linarith only [ha]
   have hσ : σ ≤ 1/2 := by linarith only [hσα,mul_le_mul_of_nonneg_left h hs]
-  apply restricted_stock k m E R f σ x hk hm hE hx tx hR hf hf₀ hf₁ le_rfl hσ hσα
+  apply local_stock k m E R f Y σ x hk hm hE hx tx hR hf hf₀ hf₁ hy le_rfl hσ hσα
   apply hd.imp_right
   intro hp
   linarith only [mul_le_mul_of_nonneg_left hp hs,
     mul_le_mul_of_nonneg_right hσ (add_pos hN hO).le]
+
+/-- ADP capture, release and growth contribute to the effective rate. -/
+theorem effective (k : Fin 11 → ℝ) (m E R f : ℝ) (x : State)
+    (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
+    (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
+    (hR : 35 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
+    (ha : productive k ≤ k 1 + m + k 0 * (k 9 + k 10 + m) /
+      (k 9 + k 10 + m + k 8 * R))
+    (hd : loadRate m E R f ≤ k 9 ∨ productive k ≤ k 9 + 2 * (k 9 + k 10)) :
+    Cut.ClassGlobal k m E R := by
+  exact local_effective k m E R f R x hk hm hE hx tx hR hf hf₀ hf₁
+    (by have ht : x 4 + x 5 + x 6 + x 7 = R := congrFun tx 1
+        linarith [hx.1 4,hx.1 5,hx.1 7]) ha hd
+
+/-- No ADP capture, transfer or growth rate occurs in these kinetic tests. -/
+theorem local_release (k : Fin 11 → ℝ) (m E R f Y : ℝ) (x : State)
+    (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
+    (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
+    (hR : 35 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
+    (hy : x 6 ≤ Y) (ha : productive k ≤ k 0 * (k 9 + k 10) / (k 9 + k 10 + k 8 * Y))
+    (hd : productive k ≤ k 9 + 2 * (k 9 + k 10)) :
+    Cut.ClassGlobal k m E R := by
+  have hr := (hx.1 6).trans_le hy
+  have hK := add_pos (hk 9) (hk 10)
+  have hH := mul_pos (hk 8) hr
+  apply local_effective k m E R f Y x hk hm hE hx tx hR hf hf₀ hf₁ hy _ (.inr hd)
+  apply le_trans ha
+  apply le_trans _ (le_add_of_nonneg_left (add_nonneg (hk 1).le hm))
+  rw [div_le_div_iff₀ (add_pos hK hH) (add_pos (add_pos_of_pos_of_nonneg hK hm) hH)]
+  linarith only [mul_nonneg (mul_nonneg (hk 0).le hm) hH.le]
 
 /-- No ADP capture, transfer or growth rate occurs in these kinetic tests. -/
 theorem no_transfer_data (k : Fin 11 → ℝ) (m E R f : ℝ) (x : State)

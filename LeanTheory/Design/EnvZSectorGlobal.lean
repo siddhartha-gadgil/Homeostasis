@@ -23,7 +23,8 @@ theorem from_endpoints (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : State)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (l : Potential (freeze k x hk hx.1) (k 10))
     (hρ : x 6 + E ≤ ρ * R) (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ ≤ 1)
-    (B : ℝ) (hB : ∀ S, Core k m E R S → ∀ z ∈ S, l.L z ≤ -E + B)
+    (B : ℝ) (hB : ∀ S, Core k m E R S →
+      (m = 0 → ∀ u ∈ S, l.W u < R + E) → ∀ z ∈ S, l.L z ≤ -E + B)
     (Hend : ∀ {Y : Type} [TopologicalSpace Y] [CompactSpace Y] [MeasurableSpace Y] [BorelSpace Y]
       (y : C(Y, State)), (∀ z, envzCons (y z) = ![E, R]) → (∀ z i, 0 ≤ y z i) →
       (∀ z, |y z 6 - x 6| ≤ B + ρ * E ∧ |y z 4 - x 4| ≤ B + E) →
@@ -61,11 +62,19 @@ theorem from_endpoints (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : State)
     exact ⟨⟨g,continuous_iff_continuousAt.mpr fun s => (hd' s).continuousAt⟩,hg,hcl,
       fun s => hasDerivAt_pi.mp (hd' s)⟩
   intro S hS hbar w hw
-  have range (S) (h : Core k m E R S) (z) (hz : z ∈ S) : -E ≤ l.L z ∧ l.L z ≤ -E+B :=
-    ⟨(l.range (hk 10).le hK z (h.nonneg _ hz) (h.totals _ hz)).1,hB S h z hz⟩
+  have range (S) (h : Core k m E R S) (hb : m = 0 → ∀ u ∈ S, l.W u < R + E)
+      (z) (hz : z ∈ S) : -E ≤ l.L z ∧ l.L z ≤ -E+B :=
+    ⟨(l.range (hk 10).le hK z (h.nonneg _ hz) (h.totals _ hz)).1,hB S h hb z hz⟩
+  have bx : m = 0 → ∀ u ∈ ({x} : Set State), l.W u < R + E := by
+    intro _ u hu
+    rw [show u = x from hu]
+    have h₀ := (l.range (hk 10).le hK x (fun i => (hx.1 i).le) tx).1
+    have ht : x 4 + x 5 + x 6 + x 7 = R := congrFun tx 1
+    unfold Potential.W
+    linarith only [h₀,ht,hx.1 4,hx.1 5,hx.1 7]
   have pool := pool_core_width k m E R ρ x hk hm hE hx tx l hρ hρ₀ hρ₁ S hS.compact
     hS.totals hS.nonneg (barrier hS hbar) (lift hS) B (-E)
-    (range _ (Filters.stationary_core hx tx) x rfl) (range S hS)
+    (range _ (Filters.stationary_core hx tx) bx x rfl) (range S hS (barrier hS hbar))
   let _ : CompactSpace S := isCompact_iff_compactSpace.mp hS.compact
   let u : C(S, State) := ⟨Subtype.val,continuous_subtype_val⟩
   obtain ⟨Q,hQ,H⟩ := Hend u
@@ -136,7 +145,8 @@ theorem certified (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : State)
     have h₁ := (l.range (hk 10).le (le_add_of_nonneg_left (hk 9).le)
       z (h.nonneg _ hz) (h.totals _ hz)).2.1
     linarith only [h₁,hB]
-  apply from_endpoints k m E R ρ x hk hm hE hr hx tx l hρ hρ₀ hρ₁ B hupper
+  apply from_endpoints k m E R ρ x hk hm hE hr hx tx l hρ hρ₀ hρ₁ B
+    (fun S h _ => hupper S h)
   intro Y _ _ _ _ y ty nn hy
   exact endpoint k m E R x hk hm hE hx tx l y ty nn
     B (B + ρ * E) D j q c hc (by positivity) hb hD hq hd wgt δ hw' hδ hj hQ (.inl hB) hy hs

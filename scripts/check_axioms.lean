@@ -602,3 +602,17 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Damping.no_transfer_data
 #print axioms LeanTheory.CRN.Design.Critical.Damping.low_balances
 #print axioms LeanTheory.CRN.Design.Critical.Damping.low_separation
+#print axioms LeanTheory.CRN.Design.Critical.Filters.adp_stock_at
+#print axioms LeanTheory.CRN.Design.Critical.Filters.stock_range_at
+#print axioms LeanTheory.CRN.Design.Critical.Damping.sublinear
+#print axioms LeanTheory.CRN.Design.Critical.Damping.stock_peak
+#print axioms LeanTheory.CRN.Design.Critical.Damping.local_stock
+#print axioms LeanTheory.CRN.Design.Critical.Damping.local_effective
+#print axioms LeanTheory.CRN.Design.Critical.Damping.local_release
+#print axioms LeanTheory.CRN.Design.Critical.Damping.measured_release
+#print axioms LeanTheory.CRN.Design.Critical.Damping.available
+#print axioms LeanTheory.CRN.Design.Critical.Damping.distribution
+#print axioms LeanTheory.CRN.Design.Critical.Damping.orderings
+#print axioms LeanTheory.CRN.Design.Critical.Damping.assay_balances
+#print axioms LeanTheory.CRN.Design.Critical.Damping.assay_orderings
+#print axioms LeanTheory.CRN.Design.Critical.Damping.assay_separation
