@@ -602,3 +602,36 @@ The finite-window release cap is an explicit hypothesis. It should
 hold eventually by strict inward pointing at the cap or by applying
 the two-sided maximum argument on the omega limit with strict slack.
 Next derive velocity decay and convergence for one forward trajectory.
+
+### Convergence of a forward trajectory in the rare-capture neighborhood
+
+LeanTheory.LimitPaths.through_cluster lifts every prescribed cluster point
+of a bounded solution into a complete limit path. Along such paths every
+continuous state observable with finite integrated square on a tail is
+identically zero. Indeed the indefinite integral of the square converges,
+its translates tend pointwise to a constant, and their derivatives
+converge locally uniformly to the square on the limit path. This argument
+needs no backwards uniqueness or local stability.
+
+EnvZTail proves tail_cap by minimizing and maximizing a on the compact
+cluster set. The source floor rules out zero at the minimum. At the
+maximum, positivity implies both z<E and h<E, so the release inequality
+is strict. Compactness then gives both bounds on a tail. Restricting the
+observation space to a compact set containing this tail allows window_energy
+to be applied to the clamped solution. The five grouped velocities vanish
+on every limit path. Differentiating the first zero signal recovers the
+missing derivative, hence stationary applies. This proves all_clusters_steady.
+
+EnvZConvergence proves Phase.rare_convergence with exactly the trajectory
+hypotheses of steady_cluster, after shrinking the existential neighborhood.
+The limit has positive a and free OmpR (by g=b r bounded below) and the
+balances give positivity of all species. Growth.unique_equilibrium handles
+m>0. For m=0, closed_unique orders the two candidates by a. Then z,t,c,h
+are ordered the same way, free OmpR-P is fixed by ACR and both p and free
+OmpR are ordered oppositely by the two totals. The product balance forces
+equality. A unique cluster point in a compact set gives convergence.
+
+Thus the full conditional convergence step is verified for m≥0. The
+trajectory localization hypothesis still needs to be deduced from
+conditions on parameters and totals. There is no numerical neighborhood
+size implicit in this existential statement.

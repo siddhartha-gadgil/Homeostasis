@@ -324,3 +324,10 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Phase.pay_window
 #print axioms LeanTheory.CRN.Design.Phase.upper_window
 #print axioms LeanTheory.CRN.Design.Phase.window_energy
+#print axioms LeanTheory.LimitPaths.through_cluster
+#print axioms LeanTheory.LimitPaths.finite_energy_zero
+#print axioms LeanTheory.CRN.Design.Phase.tail_cap
+#print axioms LeanTheory.CRN.Design.Phase.all_clusters_steady
+#print axioms LeanTheory.CRN.Design.Phase.interior_steady
+#print axioms LeanTheory.CRN.Design.Phase.closed_unique
+#print axioms LeanTheory.CRN.Design.Phase.rare_convergence

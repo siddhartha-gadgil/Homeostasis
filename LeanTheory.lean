@@ -75,6 +75,8 @@ public import LeanTheory.Design.EnvZOccupation
 public import LeanTheory.Design.EnvZBoundary
 public import LeanTheory.Design.EnvZTracePairing
 public import LeanTheory.Design.EnvZWindowUpper
+public import LeanTheory.Design.EnvZTail
+public import LeanTheory.Design.EnvZConvergence
 public import LeanTheory.Design.EnvZEnergy
 public import LeanTheory.Design.EnvZExclusion
 public import LeanTheory.Design.EnvZFeasibility
@@ -193,6 +195,7 @@ public import LeanTheory.Theory.Stability.AbstractEnergy
 public import LeanTheory.Theory.Stability.BlockBounds
 public import LeanTheory.Theory.Stability.FlowMeasure
 public import LeanTheory.Theory.Stability.LimitPaths
+public import LeanTheory.Theory.Stability.LimitDecay
 public import LeanTheory.Theory.Stability.SkewCompression
 public import LeanTheory.Theory.Stability.Newcomb
 public import LeanTheory.Theory.Stability.RiccatiComparison

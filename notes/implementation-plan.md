@@ -731,3 +731,13 @@ EnvZWindowUpper proves Phase.window_energy on physical windows in
 the rare-capture neighborhood with a release cap. The build and
 axiom audit pass for 10,327 declarations. Next justify eventual
 bounds, velocity decay and convergence for a forward trajectory.
+
+### Rare-capture convergence
+
+Phase.rare_convergence in EnvZConvergence proves convergence to the unique
+positive equilibrium for a single nonnegative trajectory on prescribed
+totals eventually remaining in the limiting coefficient neighborhood
+with X near X₀>0, including m=0. LimitDecay and EnvZTail establish the
+compactness and decay steps. Full build and axiom audit pass for 10,342
+declarations. Next prove entry from rate and total conditions, and address
+the remaining regimes. See note 180.
