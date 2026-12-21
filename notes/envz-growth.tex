@@ -25,7 +25,7 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo a1894be105eb3d8cfa872ecc93e9af680bde49c4/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 5b6711f83d7d7e6e0753f9475900b34e9fb13f0b/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -134,9 +134,9 @@ OmpR molecules per EnvZ and $20$--$30\%$ phosphorylation of
 total OmpR at equilibrium. Faster turnover of the removal complex relative to growth
 allows stronger competition from ATP for free EnvZ.
 The motivating counts \cite{CI} and fractions \cite{BWS}
-come from different strains. Theorems~\ref{thm:ratio26}
-and~\ref{thm:freecapture} give alternative tests without
-specifying the output fraction.
+come from different strains. For rare ADP binding see
+Theorem~\ref{thm:rareadp}. Theorems~\ref{thm:ratio26}
+and~\ref{thm:freecapture} allow other output fractions.
 
 \textbf{Slow growth.} The sensor allocation tests in
 Sections~\ref{sec:slow} and~\ref{sec:unequal} allow rapid or finite
@@ -186,7 +186,7 @@ OmpR-P binding alone can reproduce at fixed growth and abundance.
 
 \smallskip
 {\small\color{ink}\textbf{Evidence.} Teal theorem names link to the Lean source
-for the equilibrium results. Sections~\ref{sec:local}--\ref{sec:fluxform} distinguish the separate
+for the equilibrium results. Sections~\ref{sec:local}--\ref{sec:rareadp} distinguish the separate
 computer-assisted stability proofs, Lean lemmas and open questions.}
 
 \subsection*{Reading the convergence results against measurements}
@@ -8235,6 +8235,360 @@ the invariant probability to be supported at equilibrium.
 This contradiction proves the \gc{176_competition.md}{tradeoff}
 by Section~\ref{sec:boundary} and local attraction.
 
+\page{When free EnvZ rarely binds ADP}
+\label{sec:rareadp}
+The competition in Theorem~\ref{thm:measured} favours ATP
+as the effective ADP binding rate $B$ falls. At fixed $C,D,F$,
+the odds $\alpha=CF/(B(D+F))$ then grow without bound. The
+next result treats this opposite extreme. Here $B$ is the
+first-order rate of ADP capture per free EnvZ in the model.
+Interpreting a small $B$ as a low ADP concentration would
+also require a binding constant for the native sensor
+under the prevailing conditions. The analogue measurements
+in Section~\ref{sec:fluxform} do not provide it.
+
+\begin{theorem}[Rare ADP binding]\label{thm:rareadp}
+Fix compact positive ranges for $C,D,F,b,U,J,N,O,E,I$
+and a constant $\gamma>0$. There exists $B_0>0$ such that
+if $0<B<B_0$ and a positive equilibrium satisfies
+\[
+                 y_*\ge\gamma,\qquad r_*\ge\gamma ,
+\]
+there is global convergence for every $A,k>0$ and $m\ge0$.
+At positive growth every nonnegative start converges to that
+equilibrium. At zero growth use the prescribed totals and
+exclude the stationary mixture $P_0$.
+\end{theorem}
+
+The free regulator pools required for transfer and removal
+must both remain appreciable. In particular the abundance and phosphorylation
+ranges of Theorem~\ref{thm:measured} imply these lower bounds
+with $\gamma=I_{\min}/6$ where $I_{\min}$ is the lower bound
+on the regulator total. For example, with $E=1$, $30\le I\le40$
+and $20$--$30\%$ phosphorylation we have $y_*\ge5$ and
+$r_*\ge20$. Phosphorylation before ADP binding in the closed
+competition can now be almost certain. This gives
+a second route to convergence in that example without a comparison
+of growth to the rate of phosphate removal. The cutoff for $B$
+is unspecified and the argument leaves intermediate competition
+open. In contrast to the slow exchange test of
+Section~\ref{sec:regimes}, ADP release can be fast.
+
+\begin{corollary}[Growth bounded away from zero]
+For any fixed $m_0>0$ and the same compact ranges, sufficiently
+small $B>0$ gives global convergence for every $m\ge m_0$
+and $A,k>0$, without a test on $y_*,r_*$.
+\end{corollary}
+Indeed Section~\ref{sec:area} covers $4m\ge J+O$. In the
+remaining bounded range the steady balances imply
+\[
+ \begin{aligned}
+ z_*&\ge\frac{mE}{B+C+m},&
+ t_*&=\frac{Cz_*}{D+F+m},&
+ p_*&\ge\frac{Ft_*}{bI+m},\\
+ r_*&\ge\frac{mI}{bE+m},&
+ c_*&=\frac{bp_*r_*}{U+J+m},&
+ y_*+h_*&\ge\frac{Jc_*}{O+m}.
+ \end{aligned}
+\]
+These give uniform positive lower bounds for small $B$.
+Since $Bz_*=Aa_*+m(a_*+h_*)$, even very fast OmpR-P
+binding leaves $h_*\le BE/m_0$. Thus the free phosphorylated
+pool also stays bounded below. Growth removes both ADP-bound
+forms, while balanced synthesis replenishes the two free
+reactants. At zero growth this reasoning no longer applies.
+
+\textbf{Proof. A contracting subsystem.}
+Suppose there are failures as $B\to0$. Take compact interior
+invariant sets on the prescribed totals disjoint from the
+positive equilibrium and pass to subsequences. Growth stays
+bounded by Section~\ref{sec:area}. Write
+\[
+ X=a+h,\quad Z=E-X=z+t+p+c,\quad u=y+h,\quad
+ w=I-u=r+c,\quad K=N+O,\quad s=\partial_\tau+m .
+\]
+The balances include $sX=Bz-Aa$, $su=Jc-Oh$ and $sh=kay-Kh$.
+
+First hold $X$ fixed and set $h=\min(u,X)$ in the equations
+for $(t,p,c,u)$, recovering $z=E-X-t-p-c$ and $r=I-u-c$.
+For the limits $m=0$ or $X=0$, use the
+\gc{07_reaction_coordinates.md}{reaction coordinates}
+\[
+ (\Delta z,\Delta t,\Delta p,\Delta c,\Delta u)
+ =(V_4-V_1,V_1-V_2,V_2-V_3,V_3-V_4,V_4-V_6).
+\]
+The five entries of $sV$ in order $1,2,3,4,6$ are
+\[
+ \begin{gathered}
+ C\Delta z-D\Delta t,\qquad F\Delta t,\qquad
+ b\bar r\Delta p+b\bar p(V_6-V_3)-U\Delta c,\\
+ J\Delta c,\qquad O\gamma_0(V_4-V_6),
+ \end{gathered}
+\]
+where bars are arithmetic means and $\gamma_0\in[0,1]$ is the
+secant slope of the minimum. This is a row generator, so the
+diameter decays at least as $e^{-m\tau}$. At $m=0$, $Z>0$,
+on a physical bounded past solution $p$ stays bounded below.
+At a zero, its balance forces $t=c=0$, then $z=0$, impossible.
+The same argument applies at a right endpoint by left derivatives
+and to a translated limit if the infimum occurs at minus infinity.
+Thus column 6 propagates to 3, 4, 1 and 2 by uniformly positive
+edges. Integration over unit intervals gives a common positive
+weight in this column and strict diameter contraction. Comparing
+with time translates from the infinite past makes the solution
+stationary. At smooth stationary points the same argument
+makes the linearization Hurwitz.
+
+\textbf{Positive limiting growth.}
+Here $X\le BE/m$ by integration from the past. The four remaining
+coordinates have bounded derivatives. Translating to arbitrary
+times gives the contracting limit at $X=0$, so all concentrations
+on the sets approach equilibrium uniformly. The sources give
+positive limiting $z,r$ and then $t,p,c,u$, independently of
+the free-pool assumptions. In particular $y$ stays bounded
+below. From $a'=Bz+Kh-(A+m+ky)a$ we obtain $ka=\OO(B)$.
+In the equations for $\Delta a,\Delta h$ freeze $ky_*$.
+The homogeneous matrix has nonnegative off-diagonal entries
+and column sums at most $-m$. The forcing consists of
+$B\Delta z$ and opposite contributions from $ka\Delta y$.
+Thus both deviations are $\OO(B)$ times the largest absolute
+deviation of any species. Divide by that largest deviation and
+translate to a maximizer. The limiting four-dimensional
+linearization would have a nonzero bounded complete solution,
+contradicting contraction.
+
+\textbf{Vanishing growth.} Now $m\to0$. If $k$ has a finite
+positive limit then $a_*$ stays bounded below. Otherwise
+\eqref{balances} and the lower bound on $r_*$ force all sensor
+pools to vanish. Hence $Aa_*\le BE$ gives $A\to0$ and the slow
+exchange theorem of Section~\ref{sec:regimes} applies.
+
+\subsection*{Fast capture of OmpR-P}
+For $k\to\infty$, the lower bound on $y_*$ gives $a_*\to0$.
+The sensor total and \eqref{balances} again imply $h_*$ stays
+bounded below. Thus $ka_*$ stays in a compact positive range,
+$A/k=\OO(B)$ and $m=\OO(B)$. Put
+\[
+ f=CF/(D+F),\qquad \alpha=f/B,\qquad
+ L=u+p+c+Ft/(D+F),\qquad W=X-L/\alpha .
+\]
+Since $sL=fz-Oh$, we have
+\[
+ \begin{aligned}
+ W'&=-(A+O/\alpha)a+(O/\alpha-m)X+(m/\alpha)L\\
+   &=-(A+O/\alpha)(a-a_*X/X_*)+(m/\alpha)(L-L_*X/X_*).
+ \end{aligned}
+\]
+At a maximum of $W$, pass to a limiting past trajectory.
+Since $W'\le C_0B$, the past values of $W$, hence $X$, approach
+a constant on each fixed past interval. Also $e=\min(a,y)$
+satisfies $e'\le C_1-ke^2$ almost everywhere, so
+$e=\OO(k^{-1/2})$ by comparison from the past. Thus
+$h=\min(u,X)+o(1)$ and the four remaining coordinates approach
+a solution of the fixed-$X$ system. At the maximum the second
+formula for $W'$ gives $a\to0$, since $m/(A\alpha+O)\to0$.
+If $Z=0$, the only bounded physical past solution of
+$u'=-O\min(u,E)$ has $u=0$, forcing $a=E$. Thus $Z>0$
+and the limiting past is stationary.
+
+Here $h=X$ and the limiting balances give
+\[
+ c=OX/J,\quad t=OX/F,\quad z=OX/f,\qquad
+ L=E+y-z-Dt/(D+F).
+\]
+For $X>0$, $r>0$ and
+\[
+ \frac EX=1+\frac OJ+\frac OF+\frac Of+\frac{(U+J)O}{bJr}.
+\]
+Hence $r$ increases strictly with $X$ while $y=I-r-c-X$ and
+$L/X$ decrease strictly. The limiting equilibrium obeys the
+same relations. If $y>0$, integration of the scalar $a$ equation
+on a fixed past interval gives $ka\to KX/y$ since $A/k\to0$.
+If $y=0$ and $X>0$, the source tends to $KX>0$ but the loss
+coefficient divided by $k$ tends to zero, so $ka\to\infty$.
+For $X>0$ different from the limiting $X_*$ both terms in
+the second formula for $W'$ therefore point strictly towards
+$X_*$ whenever present, contradicting maximality.
+
+If the limiting maximum has $X=0$, then $X\to0$ uniformly.
+Every translate has the same stationary limit $p=E,r=0,y=I$,
+so $L\to E+I$. Take $y_0$ strictly between the limiting $y_*$
+and $I$ and put $\nu=\alpha(A+m)/(ky_0)$. Then
+\[
+ (\alpha W-\nu h)'=\nu ka(y-y_0)
+           +(O-m\alpha-\nu(K+m))h+mL .
+\]
+At equilibrium the coefficient of $h$ is at least $-mL_*/h_*$.
+Thus the derivative is strictly positive throughout the set for
+late members, impossible. The maximizing states therefore
+approach equilibrium even in $v=ka$.
+
+\textbf{Excluding small excursions.}
+In coordinates $W$, $b_0=(t,p,c,u)$, $v=ka$ set
+$\epsilon=(A+O/\alpha)/k+m/\alpha\to0$.
+The fixed-$X$ equilibrium is a smooth local curve $b_0=b_0(X)$
+by the Hurwitz property, with $v(X)=KX/y(X)$.
+Use a maximum norm giving the fast components a small fixed
+weight, so that on the tangent vector $(1,b_0',v')$ at the
+limiting equilibrium the first component strictly dominates.
+
+From the maximizing state follow the orbit to its first exit
+from a shrinking ball whose radius dominates the initial distance
+by a factor tending to infinity. Bounded exit times are impossible.
+Indeed $W,b_0$ have bounded local derivatives in these coordinates,
+and
+\[
+ v'=k\{Bz+KX-((A+m+K)/k+y)v\},\qquad y=u-X+v/k .
+\]
+Integration bounds $|\Delta v|$ by its initial value plus a
+fixed multiple of the running maximum of the other deviations,
+since the loss is at least a fixed multiple of $k$. Apply
+Gronwall's inequality. If no exit occurs, use a point of maximal
+distance on the forward omega set and its entire past there.
+
+Divide each segment by its terminal distance from equilibrium
+after subtracting that equilibrium, and translate to terminal
+time zero. The normalized $W$ deviation has derivative
+$\OO(\epsilon)$, so tends to a constant $d$. The $b_0$ deviations
+have bounded derivatives. The $v$ equation tracks its linearized
+algebraic relation by integration from one unit earlier against
+the exponentially decaying kernel. The only bounded past solution
+of the fixed-$X$ linearization with displacement $d$ is
+$b_0'(X_*)d$, and the last deviation tends to $v'(X_*)d$.
+Thus $|d|=1$, and the $W$ component uniquely attains the
+terminal norm for late members. Its signed derivative must
+be nonnegative. Yet dividing the second formula for $W'$ by
+the terminal distance and $\epsilon$ gives the limit
+\[
+ \left\{-\sigma(v'-v_*/X_*)+
+       (1-\sigma)(L'-L_*/X_*)\right\}d,\qquad
+ \sigma=\lim\frac{A+O/\alpha}{k\epsilon}\in[0,1],
+\]
+with derivatives along the equilibrium curve. Since
+$(v/X)'>0$ and $(L/X)'<0$, this has sign opposite to $d$.
+
+\subsection*{Weak capture and a planar limit}
+At the other extreme, $k\to0$, most sensor at equilibrium
+carries ADP. The slow variables are the amount $Z$ outside
+that pool and the amount $w$ of unphosphorylated regulator,
+including the transfer complex. A two-dimensional argument
+is possible even though an entire interval of equilibria
+appears in the limit.
+
+\textbf{Concentration near the ADP-bound pool.}
+The balances give $h_*=\OO(k)$ and $Z_*=\OO(k+m)$ using
+the lower bound on $r_*$. Thus $a_*=E+o(1)$ and
+$Aa_*+mX_*=Bz_*$ gives $A+m=\OO(Bk)$ after absorption.
+Integration from the past using $X'\ge-(A+m)X$ gives
+$h\le C_2 kX$ throughout the chosen sets.
+
+On arbitrary translated limits $X$ is constant, $h=0$ and
+$u'=Jc\ge0$. On the backward limit set $c=0$, hence $pr=0$.
+If $Z>0$ then $p>0$ by the $p,t$ balances, so $u=I$ on the
+backward limit set and therefore throughout by monotonicity.
+It follows that $r=0$, $c=0$ and $p=Z$, since the unforced
+linear $z,t$ subsystem decays.
+
+In fact $Z\to0$ uniformly. Use the weight of
+Section~\ref{sec:boundary}, written as
+\[
+ W_0=I-y+(1+\alpha)a+z+\frac D{D+F}t+(\alpha+\beta)h,
+ \qquad
+ W_0'=k\beta ay-A\alpha a+m(E+I-W_0).
+\]
+Here $\beta=O/K$ and $E+I-W_0\ge-\alpha X$.
+At equilibrium $(A+m)\alpha/(k\beta)=y_*+o(1)$ since
+$m/k=\OO(B)$, $m\alpha/k=\OO(1)$ and $h_*=\OO(k)$.
+At a minimum of $W_0$, using $X/a=1+\OO(k)$ gives
+$y\le(A+m)\alpha/(k\beta)+o(1)$.
+But $W_0/\alpha=X+o(1)$ uniformly. If $Z$ did not tend
+uniformly to zero, a subsequence of these minima would
+have positive limiting $Z$, hence $y\to I$, contradicting
+the lower bound on $r_*$.
+
+\textbf{An attracting graph over two concentrations.}
+Recover $p=Z-z-t-c$, $r=w-c$ and $y=I-w-h$. The equations are
+\[
+\begin{aligned}
+ Z'&=A(E-Z-h)-Bz+m(E-Z),& w'&=Oh-Jc+m(I-w),\\
+ sz&=A(E-Z-h)-(B+C)z+Dt+Jc+mE,& st&=Cz-(D+F)t,\\
+ sc&=b(Z-z-t-c)(w-c)-(U+J)c,& sh&=k(E-Z-h)(I-w-h)-Kh .
+\end{aligned}
+\]
+There is a locally invariant graph $(z,t,c,h)=G(Z,w)$ over
+a fixed rectangle about $Z=0$, $0\le w\le I$, containing every
+chosen set for late members. Its derivatives through order
+three, including parameter derivatives, are bounded.
+
+To see this divide $Z,z,t,c,h$ by a small scale $\nu$.
+Initially let $\nu,A/\nu,m/\nu,k/\nu,B$ all be zero in the
+extended scaled equations. Then $Z/\nu,w$ are frozen. At
+fixed scaled total the fast $z,t,p,c$ chain has transition
+rates $C,D,F,bw,U,J$. For $w>0$ it is irreducible and at
+$w=0$ only $p$ is absorbing. Thus the zero eigenvalue is
+simple and all other eigenvalues have strictly negative
+real parts. The $h$ direction decays at rate $K$. This gives
+uniform normal contraction of the stationary graph, extending
+slightly beyond the interval in $w$ by continuity.
+
+For the persistence argument extend the base to a torus with
+smooth periodic coordinate functions agreeing on a smaller
+rectangle and taking values inside the stable range. Cut off
+the fibre equations outside a bounded neighbourhood of the
+graph. The unperturbed base flow is the identity, so normal
+contraction dominates its derivatives to every required finite
+order. Persistence of normally hyperbolic invariant manifolds
+(see \href{https://arxiv.org/abs/1204.1310}{Eldering}) gives
+the stated regularity, including parameters as frozen base
+coordinates. Fix small positive $\nu$ and undo the scaling.
+The graph attracts in a uniform tube. Every complete trajectory
+remaining in that tube lies on the graph by comparison from the
+infinite past. The collapse of $Z$ and $h$ places the chosen
+sets there. When $A=m=k=0$, the graph contains the equilibria
+$Z=z=t=c=h=0$ for every physical $w$ and all small $B$.
+
+\textbf{Excluding cycles.} At $A=m=k=B=0$ the $w$ derivative
+of the graph vanishes on $Z=0$. Differentiating its invariance
+equation in $Z$ thus gives the stationary fast balances
+\[
+ c_Z=\psi(w)=\frac{w}{(1+J/F+J/f)w+(U+J)/b},
+ \qquad z_Z=(J/f)\psi(w).
+\]
+Both derivatives increase strictly with $w$.
+For $A=m=k=0$ and small $B$, the equilibria at $w=0$ with
+$z=t=c=h=0$ persist for small positive $Z$. Thus
+$z_Z(0,0)=0$ and $z_{Zw}(0,w)$ remains uniformly positive.
+On the shrinking physical rectangles this gives, for some $d>0$,
+\[
+ z_Z\ge dw-\OO(Z+k).
+\]
+
+At $Z=0$ and $A=m=k=0$ differentiate graph invariance in $k$.
+The $z,t,c$ rows have no direct $k$ forcing, their $w$
+derivatives vanish and the term from the base velocity $-Bz$
+is a small perturbation of the invertible fast matrix.
+Thus $z_k=t_k=c_k=0$ there, also after differentiation in $w$,
+and $h_k=E(I-w)/K$. At $k=0$ the decoupled $h$ equation
+gives $h=0$ on the graph, using an extension preserving this
+row. Taylor expansion and positivity of $c_{Zw}$ now give
+\[
+ c_w\ge d Z-\OO(A+m+k^2),\qquad h_w=-kE/K+o(k)
+\]
+after decreasing $d$ if needed. The divergence of the planar
+field is
+\[
+             -A(1+h_Z)-Bz_Z-2m+Oh_w-Jc_w .
+\]
+It is strictly negative on $0\le Z\le\sup Z$, $0\le w\le I$
+for late members. The negative terms of orders $Z$ and $k$
+dominate the errors since $A+m=\OO(Bk)$ and $B\to0$.
+By Poincaré--Bendixson a compact invariant set without an
+equilibrium on the graph would contain a periodic orbit.
+Its projected simple closed curve encloses a region in this
+rectangle, but the outward flux along the curve is zero.
+Green's theorem contradicts the strictly negative divergence.
+This completes the \gc{177_rare_adp.md}{rare ADP binding proof}.
+
 \Needspace{32\baselineskip}
 \subsection*{Conclusions}
 Near the closed threshold, changing the rate at which a binding
@@ -8273,7 +8627,12 @@ The size of the neighbourhood of seven equal rates is unknown.
 Theorem~\ref{thm:measured} gives a separate, numerical route to
 global convergence using matched measurements of abundance,
 phosphorylation and kinetics. The cited measurements motivate
-the ranges but do not verify them together. The central remaining question
+the ranges but do not verify them together. In the opposite
+limit of rare ADP binding, Theorem~\ref{thm:rareadp} includes
+a planar exclusion of periodic orbits when binding of OmpR-P
+also becomes weak. Its cutoff is qualitative.
+
+The central remaining question
 is whether convergence holds for all positive kinetics, subject to
 the closed boundary convention. The switching obstructions concern
 auxiliary systems and give no counterexample in the autonomous
