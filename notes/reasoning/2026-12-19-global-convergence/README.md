@@ -755,3 +755,5 @@ without certified integration error bounds.
 [213](213_release.md) removes the separate association ceiling under a bound on ADP release and gives a fast catalytic removal alternative.
 
 [214](214_separation.md) treats either ordering of ADP release and catalytic removal and confines possible failure at small binding product.
+
+[215](215_response.md) uses an adjoint to lower the growth coefficient to 2 exp(−2) without kinetic comparisons.

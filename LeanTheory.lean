@@ -172,6 +172,9 @@ public import LeanTheory.Design.EnvZLiftedRelease
 public import LeanTheory.Design.EnvZLiftedCutoff
 public import LeanTheory.Design.EnvZLiftedFast
 public import LeanTheory.Design.EnvZLiftedSeparation
+public import LeanTheory.Design.EnvZLiftedAdjoint
+public import LeanTheory.Design.EnvZLiftedSplit
+public import LeanTheory.Design.EnvZLiftedGain
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay
