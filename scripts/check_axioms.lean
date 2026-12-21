@@ -761,3 +761,5 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Lifted.rapid_global
 #print axioms LeanTheory.CRN.Design.Critical.Lifted.dissociation_global
 #print axioms LeanTheory.CRN.Design.Critical.Lifted.dissociation_threshold
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.small_totals
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.common_radius

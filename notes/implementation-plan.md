@@ -39,6 +39,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Nucleotide cancellation](reasoning/2026-12-19-global-convergence/216_transit.md) permits unrestricted ADP binding and includes a test independent of both ADP rates.
 [A single association rate](reasoning/2026-12-19-global-convergence/217_tilt.md) suffices when 64 k R ≤ m, with arbitrary positive sensor abundance and other kinetics.
 [Fast dissociation](reasoning/2026-12-19-global-convergence/218_exit.md) suffices uniformly over all eight kinetic rates outside the removal branch.
+[Small protein totals](reasoning/2026-12-19-global-convergence/219_small.md) give a common concentration bound for every positive growth rate and arbitrary relative abundance.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal
