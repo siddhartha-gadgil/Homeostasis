@@ -25,7 +25,7 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 1f6a316946627bc2ffb1aa9c84fb45afe8b51229/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo a1894be105eb3d8cfa872ecc93e9af680bde49c4/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -46,10 +46,10 @@ positive equilibrium. At zero growth the limit depends on an
 OmpR threshold and an exceptional stationary mixture.
 The proof combines exact polyhedral certificates with a
 higher-dimensional Bendixson argument.
-A separate test combines at least thirtyfold OmpR excess
-and $20$--$30\%$ total OmpR phosphorylation at equilibrium
-with two kinetic inequalities. Published observations motivate
-the test but do not establish its hypotheses together.
+At thirtyfold or greater OmpR excess and $20$--$30\%$
+phosphorylation, a separate test trades off nucleotide competition
+against complex lifetime relative to growth. Its conditions lack
+joint experimental verification.
 At positive growth a unique EnvZ abundance maximizes free
 OmpR-P. Near the closed abundance threshold, for arbitrary positive
 baseline kinetics, a scalar periodic equation gives the leading
@@ -78,11 +78,10 @@ OmpR-P.
 
 Barbieri, Wu and Stock measured OmpR phosphorylation in cell
 lysates and studied dimerization and DNA binding \cite{BWS}.
-Their results support a mechanism in which phosphorylation
-promotes dimerization, enhancing DNA binding. Our system omits
-these downstream steps. Inferring free OmpR-P from total OmpR
-and its phosphorylated fraction would also require information
-about sequestration.
+Phosphorylation promotes dimerization and thereby enhances DNA
+binding. The model omits these steps. Inferring free OmpR-P
+from the phosphorylated fraction also requires information about
+sequestration.
 
 Quantitative immunoblots in strain MC4100 grown exponentially in
 L-broth gave about 3500 OmpR and 100 EnvZ molecules per cell
@@ -132,8 +131,8 @@ remains open.
 \textbf{Combining abundance and phosphorylation.}
 Theorem~\ref{thm:measured} gives an explicit test at $30$ or more
 OmpR molecules per EnvZ and $20$--$30\%$ phosphorylation of
-total OmpR at equilibrium. It compares phosphate supply with
-ADP binding and removal-complex turnover with growth.
+total OmpR at equilibrium. Faster turnover of the removal complex relative to growth
+allows stronger competition from ATP for free EnvZ.
 The motivating counts \cite{CI} and fractions \cite{BWS}
 come from different strains. Theorems~\ref{thm:ratio26}
 and~\ref{thm:freecapture} give alternative tests without
@@ -7915,12 +7914,15 @@ quantities can constrain the binding reactions even if individual
 association and dissociation rates are hard to measure.
 
 \begin{theorem}[Abundant, partially phosphorylated OmpR]\label{thm:measured}
-For arbitrary positive kinetics and totals and $m\ge0$, suppose
-the positive equilibrium satisfies
+For arbitrary positive kinetics and totals and $m\ge0$, let
+\[
+ \alpha=\frac{CF}{B(D+F)},\qquad \delta=\frac{m}{N+O}.
+\]
+Suppose a positive equilibrium exists and
 \[
  \frac IE\ge30,\qquad
  \frac15\le\frac{y_*+h_*}{I}\le\frac3{10},\qquad
- \frac{CF}{D+F}\le\frac B2,\qquad N+O\ge50m .
+ \boxed{\alpha+9\delta\le6/5}.
 \]
 Then every nonnegative start converges to that equilibrium.
 At zero growth use the prescribed totals and exclude the
@@ -7947,18 +7949,28 @@ reported variation under procaine extends outside the interval.
 \textbf{ADP capture and phosphate supply.}
 The factor $F/(D+F)$ is the probability that ATP-bound EnvZ
 acquires phosphate before ATP dissociates in the closed model.
-The third inequality requires that the effective rate of these
-successful events per free EnvZ be at most half the ADP binding
-rate $B$. Equivalently, start with free EnvZ in an undiluted
-preparation at fixed nucleotide concentrations. Let $q_0$ be the
-probability of acquiring phosphate before the first ADP binding.
-An unsuccessful ATP encounter returns the sensor to its starting
-state, so
+Start with free EnvZ in an undiluted preparation at fixed
+nucleotide concentrations. Let $q_0$ be the probability of
+acquiring phosphate before the first ADP binding. An unsuccessful
+ATP encounter returns the sensor to its starting state, so
 \[
  q_0=\frac{C}{B+C}\left(\frac F{D+F}+\frac D{D+F}q_0\right)
-   =\frac{\alpha}{1+\alpha},\qquad \alpha=\frac{CF}{B(D+F)} .
+   =\frac{\alpha}{1+\alpha}.
 \]
-Thus the third condition is precisely $q_0\le1/3$ in this competition.
+Thus $\alpha$ gives the odds of phosphorylation in this
+competition. The ratio $\delta$ compares the mean chemical
+residence time $1/(N+O)$ of the removal complex with the
+growth time $1/m$. Either of the following pairs suffices.
+\[
+ \begin{array}{ccl}
+ q_0\le1/2 &(\alpha\le1)& N+O\ge45m,\\
+ q_0\le1/3 &(\alpha\le1/2)& N+O\ge(90/7)m .
+ \end{array}
+\]
+The \gc{175_measured.md}{earlier test} required $q_0\le1/3$
+and $N+O\ge50m$. At zero growth the new condition allows
+$q_0\le6/11$. These are sufficient comparisons. Crossing the
+line $\alpha+9\delta=6/5$ need not change the dynamics.
 
 Plesniak et al.\ measured an association constant
 of $7\,\mu\mathrm M^{-1}\mathrm s^{-1}$ for fluorescent TNP-ADP
@@ -7969,21 +7981,19 @@ ADP concentration. Neither the analogue association constant
 nor an affinity ratio determines it.
 
 \textbf{Residence time and dilution.}
-At positive growth the last inequality requires the mean time
-to dissociation or catalysis in the absence of dilution,
-$1/(N+O)$, to be at most $1/(50\log2)$ of a doubling time.
 Zhu et al.\ measured an OmpR-P half-life below $30$ seconds
 with the cytoplasmic portion of EnvZ and $1$ mM ADP \cite{Zhu}.
 A pool half-life and a complex residence time measure different
-processes.
-In the undiluted model $P'=Jc-Oh\ge-OP$, so a half-life
-$t_{1/2}$ of total $P$ implies $O\ge(\log2)/t_{1/2}$.
-If this were the only phosphate loss and the same $O$ applied
-during growth, a half-life below $30$ seconds would suffice
-for the last inequality at doubling times of at least $25$
-minutes. Other routes of phosphate loss or changes in sensor
-activity invalidate that inference. The four conditions remain
-to be established together in one setting.
+processes. In the undiluted model $P'=Jc-Oh\ge-OP$ for $P=y+h$.
+Thus a half-life $t_{1/2}$ of total $P$ implies
+$O\ge(\log2)/t_{1/2}$. If this were the only phosphate loss
+and the same $O$ applied during growth with doubling time $T_d$,
+then $\delta\le t_{1/2}/T_d$. A half-life below $30$ seconds
+would therefore suffice at $T_d\ge22.5$ minutes for $q_0\le1/2$,
+or $T_d\ge45/7$ minutes for $q_0\le1/3$. Other routes of
+phosphate loss or changes in sensor activity invalidate this
+inference. The abundance, phosphorylation and kinetic conditions
+remain to be established together in one setting.
 
 \Needspace{12\baselineskip}
 \textbf{Proof. Bounding both free regulator pools.}
@@ -8018,7 +8028,7 @@ use the \gc{06_logarithm.md}{shifted balance}
  L_*^0=(1+\alpha)a_*+z_*+\frac D{D+F}t_*+(\alpha+\beta)h_*
  \le(1+\alpha)E<E+y_* .
 \]
-Thus $-1\le\ell_c\le\ell_p\le0$, $-1\le\ell_t\le0$ and
+Here $y_*\ge5E>\alpha E$. Thus $-1\le\ell_c\le\ell_p\le0$, $-1\le\ell_t\le0$ and
 $0\le\ell_a\le\alpha$. Define
 \[
  L=\ell\xi-h,\quad M=L+c+h,\quad W=y-L=I-r-M,\quad
@@ -8028,13 +8038,13 @@ Then $sW=\lambda E-qa\Delta y+d\Delta r$ with $d=\lambda p/r_*$.
 In particular $\lambda E=mW_*\le m(y_*+E)$.
 Put
 \[
- e=1/30,\qquad \rho=x+e,\qquad B_0=3e/2+\rho/50,
+ e=1/30,\qquad \rho=x+e,\qquad B_0=(1+\alpha)e+\rho\delta,
  \qquad B_1=B_0+e,\qquad A_0=B_0+\rho e .
 \]
 The coefficient ranges of $L,M$ lie within
 $[-1,\alpha+\lambda/K]$ and $[-1,1+\alpha+\lambda/K]$
 respectively. Their oscillations on the sensor simplex are
-therefore at most $IB_0,IB_1$, using $K\ge50m$.
+therefore at most $IB_0,IB_1$, using $\lambda E/K\le I\rho\delta$.
 Since $r_*+y_*+E\ge I$ we have $d\le\rho(m+d)$ and
 \[
  (s+qa+d)\Delta W=-qa\Delta L-d\Delta M .
@@ -8073,12 +8083,35 @@ the coefficients of a linear form at their midrange gives
  \|\Delta M\|\le IB_1T/2,\qquad
  \|\Delta(M-L)\|\le IeT/2 .
 \]
-Together with the pointwise free-pool bounds these imply
+The pointwise bounds give $\|\eta_a\|\le IA_0T$ and
+$\|\eta_p\|\le IB_1T$. Two refinements will be needed.
+First, sensor bound to OmpR-P cannot simultaneously be free
+EnvZ-P. Write
 \[
- \begin{aligned}
- \|R_y\|&\le IT\{B_0/2+A_0+\rho(e/2+B_1)\},\\
- \|R_r\|&\le IT(3B_1/2+e/2+A_0).
- \end{aligned}
+ t_0=h_*/E,\qquad Y_0=(x-et_0)^{-1},\qquad R_0=(1-\rho)^{-1}.
+\]
+Then $I/y_*\le Y_0$, $I/r_*\le R_0$ and
+$p_*\le(1-t_0)E$, so $v\le m(1-t_0)\rho/(1-\rho)$.
+For $m>0$ this gives
+\[
+ \left|\frac{v}{s+u+v}\right|
+ \le\frac{(1-t_0)\rho}{1-\rho t_0}
+ \le j:=\rho(1-(1-\rho)t_0).
+\]
+The last bound is the tangent at zero of a concave function
+of $t_0$. For $m=0$ use $v=0$ directly.
+
+Second, both rows are driven by the same $\eta_a$. At every
+frequency,
+\[
+ \frac{|s+v|^2+u^2}{|s+u+v|^2}\le1 .
+\]
+Hence the sum of squared norms of the two contributions
+from $\eta_a$ is at most $\|\eta_a\|^2$. After removing these
+contributions the remaining parts of $R_y,R_r$ have norms
+bounded respectively by
+\[
+ IT\{B_0/2+j(e/2+B_1)\},\qquad IT(3B_1/2+e/2).
 \]
 
 \textbf{A frequency bound uniform in the transfer rates.}
@@ -8151,26 +8184,55 @@ Since $ka_*y_*=(K+m)h_*$ and $g=br_*$, the exact equation is
  =-Ge_hh_*(1+m/K)R_y/y_*-Ge_pp_*R_r/r_* .
 \]
 The inverse on the zero-sum subspace has no pole at zero.
-Applying the frequency bound using $-QG=\mathrm{Id}-sQ$
-and then $y_*/I\ge x-e$, $r_*/I\ge1-\rho$ gives
+Since $-QG=\mathrm{Id}-sQ$, the frequency bound gives
 \[
- \begin{aligned}
- T&\le1.011\big((1+m/K)\|R_y\|/y_*+\|R_r\|/r_*\big)
- \le H(x)T,\\
- H(x)&=1.011\left(
- \frac{1.02\{B_0/2+A_0+\rho(e/2+B_1)\}}{x-e}
- +\frac{3B_1/2+e/2+A_0}{1-\rho}\right).
- \end{aligned}
+ T\le1.011\big((1+\delta)\|R_y\|/y_*+\|R_r\|/r_*\big).
 \]
-The first numerator is quadratic and positive at $e$, the second
-affine and positive at $1-e$. Division therefore leaves affine
-terms and positive multiples of reciprocals of positive affine
-functions, proving convexity. Direct substitution gives
-$H(1/5)=2831826839/2875000000$ and
-$H(3/10)=6735619/8000000$, both below $0.99$.
-Thus $T=0$, forcing $R_y=R_r=0$ and the invariant probability
-to be supported at equilibrium. This contradiction proves
-the \gc{175_measured.md}{abundance and phosphorylation test}
+Apply Cauchy--Schwarz to the contributions of $\eta_a$ with
+weights $(1+\delta)Y_0,R_0$. Bounding the second weight in
+their Euclidean norm by $(1+\delta)R_0$ gives $T\le HT$ with
+\[
+\begin{aligned}
+ H=1.011\Big(& (1+\delta)Y_0\{B_0/2+j(e/2+B_1)\}
+ +R_0(3B_1/2+e/2)\\
+ &+(1+\delta)A_0\sqrt{Y_0^2+(R_0)^2}\Big).
+\end{aligned}
+\]
+By monotonicity take $\alpha=6/5-9\delta$. At fixed $x,\delta$
+the product $jY_0$ is affine in $Y_0$ since $et_0Y_0=xY_0-1$.
+Convexity of the Euclidean norm thus reduces the maximum to
+$t_0=0,1$. At fixed $t_0,\delta$ the first term divides a
+polynomial with nonnegative coefficients in $x-et_0$ by
+$x-et_0$, giving a convex function. The second divides an
+affine numerator positive at $1-e$ by $1-e-x$ and is convex
+as well. The same divisions show $A_0Y_0,A_0R_0$ are positive
+convex functions. Their Euclidean norm is convex by monotonicity
+in the positive quadrant. Only $x=1/5,3/10$ need be checked.
+
+At each corner replace the square root by the rational upper
+bound in the third column, verified by squaring. The result
+$h(\delta)$ is quadratic on $[0,d_0]$, $d_0=2/15$. The last
+three columns bound its Bernstein coefficients
+$h(0)$, $2h(d_0/2)-(h(0)+h(d_0))/2$ and $h(d_0)$ from above.
+\begin{center}
+\small
+\begin{tabular}{cccccc}
+\toprule
+$x$ & $t_0$ & Norm bound & First & Middle & Last\\
+\midrule
+$1/5$  & 0 & 5.16734 & 0.98754 & 0.98935 & 0.98059\\
+$1/5$  & 1 & 6.14015 & 0.99964 & 0.99942 & 0.98786\\
+$3/10$ & 0 & 3.65529 & 0.84210 & 0.89988 & 0.96152\\
+$3/10$ & 1 & 4.03888 & 0.80370 & 0.85870 & 0.91748\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $\delta=z d_0$ the coefficients have weights
+$(1-z)^2,2z(1-z),z^2$. The
+\gc{computations/verify_competition.py}{rational checks}
+therefore give $H<1$. Thus $T=0$, forcing $R_y=R_r=0$ and
+the invariant probability to be supported at equilibrium.
+This contradiction proves the \gc{176_competition.md}{tradeoff}
 by Section~\ref{sec:boundary} and local attraction.
 
 \Needspace{32\baselineskip}
