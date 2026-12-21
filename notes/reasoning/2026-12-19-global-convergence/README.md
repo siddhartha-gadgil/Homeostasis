@@ -677,3 +677,5 @@ without certified integration error bounds.
 [174](174_latency.md) gives a four-step transient bound, a minimum response time and a ceiling at positive growth.
 
 [175](175_measured.md) proves a global theorem from a 30-fold abundance ratio, moderate phosphorylation and two kinetic comparisons.
+
+[176](176_competition.md) replaces the two kinetic tests by one tradeoff at the same measured scales.

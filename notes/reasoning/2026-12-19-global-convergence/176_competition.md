@@ -1,0 +1,86 @@
+# One kinetic tradeoff for moderate phosphorylation
+
+**Theorem.** In [175](175_measured.md) retain the positive equilibrium,
+$R/E\ge30$ and $1/5\le x=(y_*+h_*)/R\le3/10$. Replace both kinetic
+comparisons by the single sufficient condition
+\[
+        \alpha+9\delta\le6/5,\qquad
+ \alpha=\frac{CF}{B(D+F)},\qquad \delta=\frac m{N+O}.
+\]
+Then there is global convergence with the same closed exception.
+This includes $\alpha\le1$ at $N+O\ge45m$, allowing productive
+ATP capture to be as likely as ADP binding in the closed competition.
+At $\alpha\le1/2$ it suffices that $N+O\ge(90/7)m$.
+The number $\delta$ is the ratio of the mean chemical residence
+time of the removal complex to the growth time $1/m$.
+The tradeoff is a sufficient test, without an assertion of a threshold
+for instability. The experimental caveats of 175 still apply.
+
+## Occupancy and a common input
+
+Keep the notation and proof of 175 through (1), replacing
+$B_0$ throughout by
+\[
+ B_0=(1+\alpha)e+\rho\delta,\quad e=1/30,\quad \rho=x+e,\qquad
+ B_1=B_0+e,\quad A_0=B_0+\rho e.
+\]
+The proof that $\lambda\ge0$ still works since $y_*\ge5E>\alpha E$.
+Put $t=h_*/E\in[0,1]$, $Y=1/(x-et)$, $P=1/(1-\rho)$. Thus
+$R/y_*\le Y$ and $R/r_*\le P$. The same occupation t that can
+reduce free output limits $p_*\le(1-t)E$, so the gain of
+$v/(s+u+v)$ satisfies
+\[
+ \left|\frac{v}{s+u+v}\right|
+ \le \frac{(1-t)\rho}{1-\rho t}
+ \le j:=\rho[1-(1-\rho)t].
+\]
+Indeed $v=\lambda p_*/r_*\le m(1-t)\rho/(1-\rho)$ and the last
+inequality takes the tangent of the concave fraction at zero.
+For $m=0$ use $v=0$ directly.
+
+For the common input $\eta_a$ in the two equations before (2) of
+175, the squared gains sum to at most one:
+\[
+ \frac{|s+v|^2+u^2}{|s+u+v|^2}\le1.
+\]
+By the spectral theorem the sum of the two squared output norms
+from this input alone is at most $\|\eta_a\|^2$. Apply
+Cauchy-Schwarz with the weights $(1+\delta)Y,P$, and use the
+triangle inequality for the other terms exactly as in 175.
+The closing bound with the actual $1+\delta$ now gives
+$T\le H T$, where
+\[
+ H=1.011\left((1+\delta)Y(B_0/2+j(e/2+B_1))
+       +P(3B_1/2+e/2)+(1+\delta)\sqrt{Y^2+P^2}\,A_0\right).
+\]
+Here we increased the second weight in the square root by
+$1+\delta$.
+
+## Four exact checks
+
+For fixed x and $\delta$ take $\alpha=6/5-9\delta$ by monotonicity.
+At fixed x view H as a function of Y. The product $jY$ is affine
+in Y since $etY=xY-1$, and the Euclidean norm is convex. Thus
+it suffices to check $t=0,1$. At fixed t, H is convex in x. The
+first term is a polynomial in $x-et$ with nonnegative coefficients
+divided by $x-et$. The second is affine divided by $1-x-e$ with
+positive remainder at $1-e$. In the last term both $A_0Y,A_0P$
+are positive convex by the same divisions. Their Euclidean norm
+is convex by monotonicity in the positive quadrant. Thus only
+$x=1/5,3/10$ remain.
+
+At each corner bound $\sqrt{Y^2+P^2}$ by the indicated rational
+number (square to check). Write h for H with that replacement,
+a quadratic in $\delta\in[0,d]$ for $d=2/15$. The table gives
+upper bounds rounded up for its three Bernstein coefficients.
+
+|x|t|norm bound|$h(0)$|$2h(d/2)-(h(0)+h(d))/2$|$h(d)$|
+|---|---|---|---|---|---|
+|1/5|0|5.16734|0.98754|0.98935|0.98059|
+|1/5|1|6.14015|0.99964|0.99942|0.98786|
+|3/10|0|3.65529|0.84210|0.89988|0.96152|
+|3/10|1|4.03888|0.80370|0.85870|0.91748|
+
+The quadratic at $\delta=zd$ is the weighted average with
+weights $(1-z)^2,2z(1-z),z^2$. Hence $H<1$ and 175 concludes.
+See the [rational checks](computations/verify_competition.py).

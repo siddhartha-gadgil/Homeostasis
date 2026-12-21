@@ -1195,3 +1195,5 @@ A sharper information estimate and exponential factorization of the exit distrib
 174. Cooperative comparison retains four successive reactions and two reverse steps. The sharp fourth-order onset gives a lower bound on response time independent of regulator abundance. Global convergence for arbitrary rates remains open.
 
 175. The two sensor input proof uses a Poisson equation, a uniform resolvent bound from first passage on reversible trees and an invariant mean-square estimate. No asymptotic cutoff or near-equality assumption enters. General global convergence remains open.
+
+176. Joint sensor input estimates and removal occupancy give alpha + 9m/(N+O) at most 6/5. Verified all twelve Bernstein coefficients exactly. Unrestricted convergence remains open.
