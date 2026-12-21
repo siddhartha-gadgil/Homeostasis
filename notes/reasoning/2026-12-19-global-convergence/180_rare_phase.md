@@ -442,3 +442,19 @@ $M(e+|a'/(ka)|)/J_0+ABe/(kJ_0)$. This yields the needed versions of
 integration one may smooth a Lipschitz scalar function by averaging
 over an interval of length δ, preserving its slope bound with uniform
 error at most δ times that bound.
+
+### Averaging the Lipschitz approximants
+
+[EnvZPairing](../../../LeanTheory/Design/EnvZPairing.lean) proves
+Phase.tracked_pairing. For f,g approximated by Lipschitz functions
+of X with pointwise errors e,r and second slope bound M,
+$|[f'g]|\le [|f'|r+eM|X'|]$. Smooth the second approximation by
+interval averages and use a primitive of the first times the derivative
+of the smoothed second. No derivative of g is needed.
+[EnvZUpper](../../../LeanTheory/Design/EnvZUpper.lean) applies this
+to the three terms after splitting the caps. With P bounding the
+speeds, |d'|, |z'|, |X'| and |a'/(ka)|, Phase.nonlinear gives
+an explicit coefficient Phase.loss multiplying [P²], plus the
+remaining positive term A[(a')²/(ka)]. The coefficient tends to
+zero with B,m,A/k when the other arguments stay in compact ranges
+with positive lower bound on j.

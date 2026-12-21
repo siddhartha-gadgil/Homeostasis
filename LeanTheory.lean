@@ -77,6 +77,7 @@ public import LeanTheory.Design.EnvZLog
 public import LeanTheory.Design.EnvZLoss
 public import LeanTheory.Design.EnvZOptimum
 public import LeanTheory.Design.EnvZPhase
+public import LeanTheory.Design.EnvZPairing
 public import LeanTheory.Design.EnvZPerturbation
 public import LeanTheory.Design.EnvZResidual
 public import LeanTheory.Design.EnvZScaling
@@ -91,6 +92,7 @@ public import LeanTheory.Design.EnvZStabilityAll
 public import LeanTheory.Design.EnvZStationary
 public import LeanTheory.Design.EnvZTangent
 public import LeanTheory.Design.EnvZTracking
+public import LeanTheory.Design.EnvZUpper
 public import LeanTheory.Design.FutileCycle
 public import LeanTheory.Design.IDHGrowth
 public import LeanTheory.Design.IDHKP

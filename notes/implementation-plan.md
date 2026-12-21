@@ -680,3 +680,8 @@ axioms in EnvZSecant and EnvZTracking. The end of note 180 records
 the replacement for the stationary-branch construction. Pointwise
 tracking bounds now hold before integrating. The Lipschitz integration
 step and uniform estimates from the energy inequalities remain.
+
+Phase.tracked_pairing and Phase.nonlinear in EnvZPairing and EnvZUpper
+check invariant integration of the Lipschitz approximants and the split
+caps estimate for note 180. Next control the majorant by the five signal
+energies and the weighted derivative cost.
