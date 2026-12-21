@@ -526,3 +526,6 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Tent.exponential
 #print axioms LeanTheory.CRN.Design.Critical.Tent.tent_global
 #print axioms LeanTheory.CRN.Design.Critical.Tent.abundant_global
+
+#print axioms LeanTheory.CRN.Design.Critical.Filters.adp_stock
+#print axioms LeanTheory.CRN.Design.Critical.Filters.stock_range

@@ -719,3 +719,5 @@ without certified integration error bounds.
 [195](195_tent_decay.md) proves exponential relaxation with abundant free regulator pools.
 
 [196](196_removal.md) removes all transfer-side kinetic measurements from one global stability criterion.
+
+[197](197_stock.md) bounds the ADP-side sensor pool and the positive part of the potential on compact cores.
