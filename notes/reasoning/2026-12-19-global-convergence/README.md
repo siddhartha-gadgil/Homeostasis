@@ -757,3 +757,5 @@ without certified integration error bounds.
 [214](214_separation.md) treats either ordering of ADP release and catalytic removal and confines possible failure at small binding product.
 
 [215](215_response.md) uses an adjoint to lower the growth coefficient to 2 exp(−2) without kinetic comparisons.
+
+[216](216_transit.md) gives tests independent of ADP binding using nucleotide cancellation and a transfer time comparison.

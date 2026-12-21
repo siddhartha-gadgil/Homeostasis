@@ -175,6 +175,10 @@ public import LeanTheory.Design.EnvZLiftedSeparation
 public import LeanTheory.Design.EnvZLiftedAdjoint
 public import LeanTheory.Design.EnvZLiftedSplit
 public import LeanTheory.Design.EnvZLiftedGain
+public import LeanTheory.Design.EnvZLiftedNucleotide
+public import LeanTheory.Design.EnvZLiftedDelivery
+public import LeanTheory.Design.EnvZLiftedBinding
+public import LeanTheory.Design.EnvZLiftedTransit
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay
