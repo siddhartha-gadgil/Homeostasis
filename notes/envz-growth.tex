@@ -23,9 +23,9 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo a0dc7aaf43f4bfc771bf8216601e6a2b14f475a2/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 90880f416ccb1b471fbae4cce236c8afad137e94/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo a0dc7aaf43f4bfc771bf8216601e6a2b14f475a2/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 90880f416ccb1b471fbae4cce236c8afad137e94/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -9253,7 +9253,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo a0dc7aaf43f4bfc771bf8216601e6a2b14f475a2/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 90880f416ccb1b471fbae4cce236c8afad137e94/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -9271,30 +9271,56 @@ bound given such a compact flow. The construction of the
 invariant sets, entry into the coefficient neighbourhood and
 the contradictory nonlinear upper bound below remain informal.
 
+\begin{theorem}[Weighted derivative bound]
+For the eight-species field on a compact invariant set with an
+invariant probability, assume $A,k>0$, $a>0$, $j=Bz+KX>0$
+and $L=A+m+K+ky\ge0$. Put
+\[
+ x=X',\quad v=u',\quad \sigma=Bz'-mx,\quad
+ w=Jc'-Ox-mv,\quad \ell=a'/a,\quad
+ \mathcal L=\frac{Aj}{4k}\ell^2 .
+\]
+Then
+\[
+ \left[\frac{A(a')^2}{2}+\mathcal L\right]\le
+ \left[\sigma(x-v)-xw+\frac{O^2x^2}{2A}+\frac{A(j')^2}{kj}\right].
+\]
+\end{theorem}
+\begin{proof}
+Use $a'=j-La$, $y'=a'-(x-v)$, $x'=\sigma-Aa'$ and
+$v'=w+Oa'$ to differentiate
+\[
+       \mathcal E=\frac{A(a')^2}{2ka}+\frac{x^2}{2}-xv .
+\]
+Subtracting the left integrand and $\mathcal E'$ from the
+right integrand leaves
+\[
+ \frac{(Aa'+Ox)^2}{2A}+
+ \frac Ak\left(\frac{(2j'-j\ell)^2}{4j}
+                     +\frac{j-a'}2\ell^2\right).
+\]
+This is nonnegative since $j-a'=La\ge0$. Invariance gives
+$[\mathcal E']=0$.
+\end{proof}
+\proofs{\lean{EnvZEnergy}{31}{storage_derivative},
+\lean{EnvZEnergy}{59}{absorb},
+\lean{EnvZEnergy}{118}{weighted_flow}.}
+
 \textbf{Controlling the nonlinear remainder.}
-Write $j=Bz+KX$, bounded away from zero. Differentiate
-$a'=j-(A+m+K+ky)a$, multiply by $a'/(ka)$ and use
-$y'=a'-d'$. Invariant integration by parts gives
+On our sequence, $j$ and $A$ are bounded below by positive
+constants and $A/k$ is bounded above. The grouped derivative
+bounds give $\|\sigma\|+\|w\|+\|v\|+\|j'\|=\OO(D_0)$.
+Cauchy--Schwarz therefore gives
+$A\|a'\|^2+[\mathcal L]=\OO(D_0^2)$. The logarithmic term
+also controls two errors when free ADP-bound sensor is scarce.
+Indeed
 \[
- \left[\left(1+\frac{A+m+K+ky}{ka}
-       +\frac{a'}{2ka^2}\right)(a')^2\right]
- =[a'd']+\left[\frac{j'a'}{ka}\right].
+ \left(\frac{a'}{ka}\right)^2=\frac{4}{Akj}\mathcal L,\qquad
+ \frac{A(a')^2}{ka}=\frac{4a}{j}\mathcal L .
 \]
-The coefficient is at least one since $a'\ge-(A+m+K+ky)a$.
-As $1/(ka)=o(1)$ we obtain $\|a'\|\le C_1 D_0$, and hence
-$\|u''\|\le C_2D_0$ from $u'=Jc-Oh-mu$. Multiplying the
-identity by $A$, use
-\[
- A[a'd']=[(Bz'-mX')d']-[X'u'']
-\]
-by differentiating the $X$ balance. For the other term put
-$\ell_a=(\log a)'$. Differentiating
-$\ell_a=j/a-(A+m+K+ky)$ and multiplying by $a\ell_a$ gives
-\[
- [(j-a'/2)\ell_a^2]=[(j'-kay')\ell_a].
-\]
-Since $a'\le j$ and $Aa$ is uniformly bounded, this gives
-$(A/k)\|\ell_a\|\le C_3D_0$. Consequently $A\|a'\|^2\le C_4D_0^2$.
+As $k\to\infty$ and $a\to0$ uniformly, these give
+$\|a'/(ka)\|=o(D_0)$ and $A[(a')^2/(ka)]=o(D_0^2)$
+without a pointwise lower bound on $ka$.
 
 Now $d=a+(A+m+K)/k-j/(ka)+a'/(ka)$. Put $F_0=(A/k)\log a$.
 A single primitive gives the removal identity. Indeed
@@ -9347,7 +9373,7 @@ by $j_s=Bz_s(X)+KX$ and the unique positive solution $a_s$ of
 Both source terms have a common positive lower bound since
 $X$ approaches a positive limit. Write $F_M=F_M(a)$ and
 $f_M(X)=F_M(a_s)$. The stationary branch estimate,
-$\|a'\|=\OO(D_0)$ and $1/(ka)=o(1)$ give the first bound below.
+together with $\|a'/(ka)\|=o(D_0)$, gives the first bound below.
 Comparing two points on the smooth stationary branch gives
 the second, uniformly for bounded $M$.
 \[
@@ -9366,9 +9392,10 @@ $X'<0$. Hence
 after subtracting $f_{BE}(X)$. This gives
 $[X'd']\le o(D_0^2)$, contradicting the positive correlation.
 \proofs{\lean{EnvZLog}{201}{capped_sign}.}
-The stationary comparison, weighted derivative estimate and
-averaged logarithm bound, equations (2), (4) and (6) in the
-\gc{180_rare_phase.md}{complete proof}, remain informal.
+Lean verifies the integrated weighted inequality. The stationary
+comparison, the uniform estimates deduced from that inequality
+and the averaged logarithm bound, equations (2), (4) and (6) of
+the \gc{180_rare_phase.md}{complete proof}, remain informal.
 
 \Needspace{32\baselineskip}
 \subsection*{Conclusions}
