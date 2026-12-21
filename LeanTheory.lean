@@ -72,6 +72,7 @@ public import LeanTheory.Design.EnvZFlow
 public import LeanTheory.Design.EnvZGrowth
 public import LeanTheory.Design.EnvZInterior
 public import LeanTheory.Design.EnvZInvariant
+public import LeanTheory.Design.EnvZLog
 public import LeanTheory.Design.EnvZLoss
 public import LeanTheory.Design.EnvZOptimum
 public import LeanTheory.Design.EnvZPhase

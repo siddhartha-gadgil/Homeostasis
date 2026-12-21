@@ -354,3 +354,22 @@ neighborhood on the prescribed totals with no steady state admits
 an invariant probability with positive input energy and (1) with 1/8.
 Entry into this neighborhood and the contradictory upper estimate
 remain separate.
+
+### Nonlinear identities in Lean
+
+[EnvZLog](../../../LeanTheory/Design/EnvZLog.lean) proves
+Phase.removal_identity, equation (5) for the eight-species field, by
+taking the invariant mean of the derivative of
+$A(ad-a^2/2-(A+m+K)a/k+j\log(a)/k)$.
+Phase.capped_lipschitz proves a global two-point estimate even across
+the cap. For positive a,b and j,l ≥ L > 0 write H(a,j) = a − j/(ka).
+Then
+\[
+ |F_M(a)-F_M(b)| \le (M/L)|H(a,j)-H(b,l)| + (A/(kL))|j-l|.
+\]
+Indeed for c = min(a,M/A) ≥ b use log(c/b) ≤ c/b − 1.
+Multiplying by l A/k gives at most
+A c (H(a,j) − H(b,l) + (j−l)/(ka)), since the difference is
+A c (a−b) + A l (a−c)/(ka) ≥ 0. Bound A c by M and c/a by 1,
+then interchange a,b and j,l. Phase.capped_sign proves the pointwise
+sign at M = BE. The averaged estimates (2), (4) and (6) are separate.

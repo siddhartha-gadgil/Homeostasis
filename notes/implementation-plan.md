@@ -646,3 +646,8 @@ use only standard axioms. This includes invariant probability existence and
 positive input energy without a steady state. Still open in Lean are
 the construction and localization of the compact flow and the upper bound
 contradicting (1).
+
+LeanTheory.Design.EnvZLog builds. Phase.removal_identity, capped_lipschitz
+and capped_sign have standard axioms only. This covers note 180 equation
+(5), the global finite difference bound used in (6), and the discarded
+tail sign. It does not yet establish (2), (4) or (6).
