@@ -1167,3 +1167,7 @@ Interpolate association fluxes to move periodic solutions off the unit circle. D
 ### 167. Least action near the last failure
 
 Minimize additive flux cost over free periods just above the last failure. The endpoint derivative gives normality and a uniform adjoint estimate.
+
+### 168. Prescribed output association
+
+A Metzler system for five transformed differences contracts and preserves order. Replay of a single flux closes remote trajectories and gives a one-column action test.
