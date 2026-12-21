@@ -713,3 +713,5 @@ without certified integration error bounds.
 [192](192_filter_pair.md) proves a scalar feedback estimate for two first-order filters and outlines the low-regulator application.
 
 [193](193_either_axis.md) proves global stability near either abundance axis uniformly in growth and transfer association.
+
+[194](194_tents.md) bounds every sensor cut by two relative input amplitudes independently of rate ratios.

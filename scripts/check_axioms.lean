@@ -497,3 +497,9 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Filters.scale_field
 #print axioms LeanTheory.CRN.Design.Critical.Filters.scale_global
 #print axioms LeanTheory.CRN.Design.Critical.Filters.scaled_axes
+#print axioms LeanTheory.CRN.Design.Critical.Tent.pointed
+#print axioms LeanTheory.CRN.Design.Critical.Tent.separation
+#print axioms LeanTheory.CRN.Design.Critical.Tent.comparison
+#print axioms LeanTheory.CRN.Design.Critical.Tent.falling
+#print axioms LeanTheory.CRN.Design.Critical.Tent.sensor_bound
+#print axioms LeanTheory.CRN.Design.Critical.Tent.uniform_bound

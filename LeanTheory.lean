@@ -130,6 +130,8 @@ public import LeanTheory.Design.EnvZFilterRows
 public import LeanTheory.Design.EnvZFilterGain
 public import LeanTheory.Design.EnvZFilterScarcity
 public import LeanTheory.Design.EnvZFilterScaling
+public import LeanTheory.Design.EnvZCutTent
+public import LeanTheory.Design.EnvZTentSensor
 public import LeanTheory.Design.EnvZFraction
 public import LeanTheory.Design.EnvZOutputTail
 public import LeanTheory.Design.EnvZComparisons
