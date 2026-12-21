@@ -10,6 +10,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{indextheorem}{Theorem}
+\newtheorem{indexcorollary}[indextheorem]{Corollary}
 \renewcommand{\theindextheorem}{\thetheorem\alph{indextheorem}}
 \definecolor{ink}{HTML}{16344B}
 \definecolor{link}{HTML}{00696C}
@@ -24,7 +25,7 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo cb59e387fe2804081773ee77a936e8a1c30c4d2c/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo e7495d969a7551f152633b8297dc701ec7efff3c/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -5766,7 +5767,9 @@ What if encounter rates vary repeatedly while growth and the
 other kinetic rates remain fixed? The two binding reactions
 couple different chemical forms of both proteins. Modulating
 just these reactions suffices to test a property of the full
-eight-species dynamics. This is a model perturbation. An
+eight-species dynamics. In fact, varying just OmpR-P binding
+suffices for the convergence test (Theorem~\ref{thm:single}).
+This is a model perturbation. An
 osmotic stimulus can also change autophosphorylation \cite{Wang}.
 
 \begin{theorem}[Global convergence and entrainment]\label{thm:entrainment}
@@ -5966,6 +5969,182 @@ for the unforced flow. It avoids the equilibrium and, at zero
 growth, $P_0$, contradicting the \gc{35_gap.md}{variance bound}.
 Hyperbolicity and continuity give persistence at each period.
 See the \gc{166_index.md}{index argument}.
+
+\Needspace{16\baselineskip}
+\subsection*{A single binding reaction suffices}
+Each time OmpR-P binds ADP-bound EnvZ, both molecules become
+unavailable for other reactions. Dissociation returns the
+phosphorylated regulator, whereas catalysis returns unphosphorylated
+OmpR. To isolate this feedback, prescribe the association flux
+$\ell=kay$ as an external function in the $a,y,h$ balances.
+The other association flux $bpr$ still depends on the state.
+
+\begin{indextheorem}[One association and the order of the response]\label{thm:single}
+For arbitrary positive kinetics and $m\ge0$, fix a compact
+interior subset of the class of prescribed totals. Two solutions
+driven by the same $\ell$ and remaining there on $[s_0,s]$ satisfy
+\[
+ |x_1(s)-x_2(s)|\le C_0e^{-\gamma(s-s_0)}
+                         |x_1(s_0)-x_2(s_0)|
+\]
+with $C_0,\gamma>0$ independent of the input and interval.
+For complete solutions there, $\ell_1\ge\ell_2$ throughout the
+past implies
+\[
+ h_1\ge h_2,\qquad y_1+h_1\le y_2+h_2,\qquad
+ r_1\ge r_2,\qquad y_1\le y_2 .
+\]
+The last three inequalities follow already from ordered histories
+of $h$. These comparisons also hold from equal starts on a
+finite feasible interval. An unforced trajectory converges if
+its association flux $kay$ has a limit.
+
+Under the hypotheses of Theorem~\ref{thm:entrainment} its
+equivalence holds with $b$ fixed and only $k$ modulated.
+If convergence fails, there are smooth positive rates $k_n$
+of integer periods $T_n\to\infty$ giving both a local periodic
+response and another with variance bounded away from zero in
+every species. For every fixed integer $j\ge0$,
+\[
+ \|k_n-k\|_{C^j}+\|k_n-k\|_{L^2(0,T_n)}\longrightarrow0 .
+\]
+\end{indextheorem}
+
+The order statement compares histories of actual binding events
+per unit time and volume. Increasing $k$ may change both $a$
+and $y$, so it does not by itself order those histories.
+An arbitrary prescribed flux may exhaust a reactant and leave
+the physical region. The construction below stays in the interior,
+but loses the single-pulse restriction. The index count in
+Theorem~\ref{thm:index} still uses both rates.
+
+\textbf{A positive system for differences.}
+Let $n=(a,z,t)^\top$ and let $M$ now denote the three-state
+sensor matrix from Section~\ref{sec:fluxform}. With differences
+in the order $1-2$ put
+\[
+ H=\Delta h,\quad v=\Delta(y+h),\quad d=v+\Delta c=-\Delta r,
+ \qquad w=M^{-1}(\Delta n+He_a-ve_z).
+\]
+These coordinates are invertible on the class. The column sums
+of $M$ give $\Delta p=Fw_t-d$. Write $\mathcal D=\partial_s+m$,
+$g=br_1$ and $j=bp_2$. The balances yield
+\[
+\begin{aligned}
+ \mathcal DH&=-(N+O)H+\Delta\ell,\\
+ \mathcal Dw&=Mw+e_zv+(OM^{-1}e_z-e_a)H,\\
+ \mathcal Dv&=J(d-v)-OH,\\
+ \mathcal Dd&=g(Fw_t-d)-jd+U(v-d)-OH .
+\end{aligned}
+\]
+Indeed $\mathcal D(\Delta n+He_a)=M\Delta n+J\Delta c\,e_z$
+and the last equation follows from the free OmpR balance.
+
+At $H=0$ the last three rows have nonnegative off-diagonal
+coefficients. At the positive vector $(-M^{-1}e_z,1,1)$ their
+right sides are $(0,0,-j)$, since $-F(M^{-1}e_z)_t=1$.
+Scale by those weights and omit the additional dilution loss.
+From initial values all one, the deficits from one obey the
+same system with source $j$ at $d$, uniformly positive on the
+chosen compact set. Fixed positive edges carry this deficit
+to $v$ and then to every component of $w$. Replacing the diagonal
+by a common lower bound and retaining these edges gives a strictly
+positive lower bound on every deficit after one unit of time
+by the exponential series. Positivity therefore gives uniform
+contraction in the weighted maximum norm over each such interval.
+
+This proves exponential decay for equal prescribed $h$.
+For equal fluxes the first row decays exponentially too, so
+convolution gives the full estimate, also for the linearization
+along any path in the compact set. For ordered fluxes the first
+row gives $H\ge0$. All coefficients of $H$ in the remaining
+rows are nonpositive, giving $w,v,d\le0$ by comparison from
+equal starts or from the infinite past. Finally, if $kay$ tends
+to a limit, all complete trajectories on an interior omega set
+have that same constant input. Backward comparison makes them
+identical, hence stationary by time translation.
+Section~\ref{sec:boundary} covers the boundary alternatives.
+
+\textbf{Reproducing the response with $k$ alone.}
+Start with the distant periodic responses to the two pulses
+of Theorem~\ref{thm:entrainment}. These stay in a common compact
+interior set by construction. Prescribe their actual $\ell$
+and restore $b$ to its baseline. The old curves have a residual
+supported in one time unit per period, vanishing in each fixed
+smooth norm and in period $L^2$. For the restored linearization
+$L(s)$ along each old curve, the periodic inverse of
+$\partial_s-L(s)$ is bounded independently of period in both
+supremum and period $L^2$ norms. Integrate from the infinite
+past with the exponential estimate above and use the triangle
+inequality in either norm.
+
+Apply this inverse to the negative residual plus the quadratic
+remainder for the correction. The resulting map contracts a
+small fixed supremum ball. The correction tends uniformly to zero.
+Its $L^2$ norm also tends to zero since the remainder costs at
+most a constant times the product of the two norms. Differentiating
+the equations gives convergence in every fixed smooth norm,
+using uniform derivative bounds on the original curves.
+Dividing $\ell$ by the corrected $ay$, bounded away from zero,
+now gives the claimed rates $k_n$. The variance gap persists.
+The local response and converse follow from
+Theorem~\ref{thm:entrainment}. See the
+\gc{168_single_input.md}{single-input proof}.
+
+\Needspace{14\baselineskip}
+\subsection*{Repeated crossings in the absence of forcing}
+A varying concentration can stay on one side of its equilibrium
+value. For the complex that removes phosphate from OmpR, even
+this weaker observation would imply convergence in the autonomous
+model. The amount $h$ counts OmpR-P bound to ADP-bound EnvZ,
+a pool distinct from both the free and total phosphorylated pools.
+
+\begin{indexcorollary}[Crossing the removal complex level]\label{cor:crossings}
+Fix compact positive ranges of all kinetic rates and both totals
+and a compact nonnegative growth range. There exist $\eta,T>0$
+such that on any nonconverging autonomous trajectory, every
+sufficiently late interval of length $T$ contains times with
+$h\ge h_*+\eta$ and $h\le h_*-\eta$. The same holds for $kay$
+relative to $ka_*y_*$ and, at zero growth, for $y$ relative to
+$Y$. The times may differ among observables.
+\end{indexcorollary}
+Thus $\limsup h\le h_*$ or $\liminf h\ge h_*$ suffices for
+convergence even without assuming a limit for $h$. The argument
+provides no numerical window length or detection threshold.
+
+\textbf{Proof.} Consider a compact interior invariant set away
+from equilibria. Suppose $H=h-h_*\ge0$ throughout. By
+Theorem~\ref{thm:single}, $v=y+h-y_*-h_*\le0$.
+With $Q=(m\,\mathrm{Id}-M)^{-1}$, take invariant averages
+$[\,\cdot\,]$. The sensor balances and $J[c]=O[h]+m[y+h]$ give
+\[
+ \begin{aligned}
+ {}[a-a_*]&=Q_{az}(O[H]+m[v])-mQ_{aa}[H],\\
+ a_*&=(OQ_{az}-mQ_{aa})h_*+mQ_{az}(E+y_*+h_*).
+ \end{aligned}
+\]
+Consequently $[a]\le(a_*/h_*)[h]$. Since $y-y_*=v-H\le-H$,
+we have $[ay]<y_*[a]$ unless $H$ vanishes on the support.
+This contradicts the binding balance $[ay]=(a_*y_*/h_*)[h]$.
+If $H$ vanishes there, exponential decay for equal $h$ forces
+equilibrium by comparison from the past. For $H\le0$ reverse
+the inequalities. A one-sided flux forces one-sided $H$ by its
+scalar equation. At zero growth the identities yield
+$[a(y-Y)]=0$. A one-sided free output would therefore be constant
+on the support, excluded by Section~\ref{sec:anyspecies}.
+
+For uniformity, otherwise choose arbitrarily late intervals of
+length $2n$ missing one side by margin $1/n$, passing to a
+fixed observable and side. For each $n$ translate to the centres
+and take a limit segment in the omega set. Next pass to limiting
+parameters and an entire limiting trajectory. The threshold
+argument, common local basin and boundary barrier in the
+\gc{35_gap.md}{fluctuation proof} keep these omega sets uniformly
+away from the limiting equilibria. The closure of the limiting
+trajectory is therefore compact, invariant and interior by
+Section~\ref{sec:boundary}. Continuity of the positive equilibrium
+gives the forbidden one-sided inequality there. See the
+\gc{169_crossings.md}{crossing proof}.
 
 \Needspace{18\baselineskip}
 \subsection*{Periodic binding at the closed threshold}
@@ -6395,6 +6574,48 @@ justifying the rate estimates. Finally
 $d'=Df(x)d+B_0(u-Q(d))$. Integrating $(\pi^\top d)'$ gives the
 first identity. Taking $w=d$, $v=u-Q(d)$ in the second variation
 gives the factor three. See the \gc{167_action.md}{variational proof}.
+
+\Needspace{14\baselineskip}
+\subsection*{Minimizing changes in OmpR-P binding alone}
+Theorem~\ref{thm:single} allows the sensor-to-regulator transfer
+reaction to retain its original kinetics throughout the construction.
+Only the flux into the removal complex needs an additive perturbation.
+
+\begin{corollary}[One controlled flux]
+The zero-Hamiltonian sequence of Theorem~\ref{thm:action} exists
+under the same failure hypothesis with $B_1=e_h-e_a$ in place
+of $B_0$ in the Hamiltonian and controlled equations.
+For $u=B_1^\top\pi$ and $w'=Df(x)w+B_1v$ the conclusions on
+variations and equilibrium deviations become
+\[
+ 2\int\pi^\top B_0Q(w)\le\int |v|^2,\qquad
+ \int\pi^\top B_0Q(d)=\int |u|^2 .
+\]
+\end{corollary}
+Both binding products still contribute to the second derivative
+of $f$. In particular $B_0Q(d)$ need not be parallel to $B_1$,
+so the substitution giving the factor three no longer follows.
+
+Theorem~\ref{thm:single} supplies competitors of vanishing cost
+at $m_*$ by taking $u=(k_n-k)ay$. They stay outside the local
+trapping ball and inside the retained region for suitably small
+cuts. The derivative of endpoint minus start in the initial
+state and input together is onto. Otherwise a nonzero periodic
+adjoint would annihilate $B_1$. Write $Df=L+B_1D(kay)$, with
+$L$ the prescribed-flux linearization. Such an adjoint would
+solve $\pi'=-L^\top\pi$, impossible by exponential decay of
+the forward evolution of $L$ and periodicity. Thus each loop
+can be continued to slightly higher growth with arbitrarily
+small additional cost. The same argument justifies the multiplier
+rule along the minimizing paths.
+
+The compactness and period arguments are unchanged. To estimate
+the adjoint integrate $\pi'=-L^\top\pi-D(kay)^\top u$ from the
+infinite future with the transpose forward propagator of $L$.
+Exponential decay and vanishing local $L^2$ costs give
+$\|\pi\|_\infty\to0$. The second variation and integration of
+$(\pi^\top d)'$ give the displayed formulas, as detailed in the
+\gc{168_single_input.md}{one-flux argument}.
 
 \page{A dilution bound using only phosphate acquisition and removal}
 \label{sec:phosphatedilution}
