@@ -656,3 +656,21 @@ LeanTheory.Design.EnvZEnergy builds. Phase.weighted_flow has only standard
 axioms. It replaces both differentiations in (4) with a single weighted
 inequality, also controlling a'/(ka). Deduction of uniform constants from
 the grouped estimates, (2) and (6) remains to be checked.
+
+### Verification checkpoint after the weighted inequality
+
+The full LeanTheory build and scripts/check_axioms.lean passed for
+10,164 project declarations on 21 December 2026. The audit includes
+explicit entry points for the new frequency, invariant flow, stationary
+and energy theorems. The remaining proof obligations for note 180 are
+
+1. Derive uniform constants in (4) from Phase.weighted_flow and
+   Phase.flow_estimate, using the two velocity conservation laws.
+2. Establish (2) for the stationary branch, including uniform Lipschitz
+   bounds. Check the integration by parts for functions of X and the
+   L² estimate (6) using Phase.capped_lipschitz.
+3. Combine the small upper bound from Phase.removal_identity and
+   Phase.capped_sign with Phase.strict_flow.
+4. Construct and localize the compact limiting flows, and formalize
+   the earlier regimes used to reach the remaining corner. The full
+   global objective also includes the parameter ranges beyond note 180.

@@ -1,5 +1,15 @@
 # Rare ADP capture at all removal and release speeds
 
+**Lean status, 21 December 2026.** The global theorem below remains
+informal. The checked results include the lower estimate (1) for
+the full balanced system on a compact flow in a coefficient neighborhood,
+invariant probability and strict positivity in the absence of steady
+states, the weighted inequality supporting (4), identity (5) and the
+two-point bound for (6). The verification sections at the end record
+successive steps in chronological order. Later entries supersede
+earlier lists of pending work. See the
+[implementation plan](../../implementation-plan.md) for remaining work.
+
 **Theorem.** In [177](177_rare_adp.md) drop both free pool bounds.
 For compact positive ranges of $C,D,F,b,I,J,N,O,E,R$ there exists
 $B_0>0$ such that $0<B<B_0$ gives global convergence for every

@@ -283,3 +283,17 @@ open LeanTheory.CRN.Design.Growth
 #print axioms IDH.active_only
 #print axioms Powers.threshold_law
 #print axioms Powers.sensitivity
+
+-- Global convergence project, note 180.
+#print axioms LeanTheory.FlowMeasure.invariant_probability
+#print axioms LeanTheory.CRN.Design.Phase.frequency
+#print axioms LeanTheory.CRN.Design.Phase.projected
+#print axioms LeanTheory.CRN.Design.Phase.perturbation
+#print axioms LeanTheory.CRN.Design.Phase.observable_bound
+#print axioms LeanTheory.CRN.Design.Phase.nearby_estimate
+#print axioms LeanTheory.CRN.Design.Phase.flow_estimate
+#print axioms LeanTheory.CRN.Design.Phase.strict_flow
+#print axioms LeanTheory.CRN.Design.Phase.removal_identity
+#print axioms LeanTheory.CRN.Design.Phase.capped_lipschitz
+#print axioms LeanTheory.CRN.Design.Phase.capped_sign
+#print axioms LeanTheory.CRN.Design.Phase.weighted_flow
