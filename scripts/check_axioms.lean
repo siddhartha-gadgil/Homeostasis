@@ -461,3 +461,6 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Copy.Center.linear_global
 #print axioms LeanTheory.CRN.Design.Critical.Copy.Center.uniform_transfer
 #print axioms LeanTheory.CRN.Design.Critical.Copy.Center.normalized
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Pair.upstream
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Pair.downstream
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Center.Weights.drain

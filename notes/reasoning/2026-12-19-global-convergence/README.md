@@ -705,3 +705,5 @@ without certified integration error bounds.
 [188](188_copy_projection.md) gives a single stability region near threshold for every transfer association rate.
 
 [189](189_centered_supply.md) gives an explicit growth bound linear in EnvZ and uniform over regulator abundance and all three transfer rates.
+
+[190](190_deficits.md) proves pointwise propagation estimates for the intermediate growth regime.
