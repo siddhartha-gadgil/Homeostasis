@@ -23,9 +23,9 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 8521e185c3bb30c9a4e793df54c1a803dfa744ac/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 618b44ba13ce12193b5701a66bc33a83eaafbf78/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 8521e185c3bb30c9a4e793df54c1a803dfa744ac/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 618b44ba13ce12193b5701a66bc33a83eaafbf78/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -8990,18 +8990,13 @@ Consequently $b_0=(t,p,c,V)$ obeys smooth equations
 $b_0'=G(X,b_0)$ with bounded derivatives even as $1/A\to0$.
 At fixed $X$ the limiting derivative in $b_0$ is Hurwitz
 by the fixed-$X$ contraction with $h$ prescribed as $X$
-(take zero secant slope). Differentiating, integrating against
-the limiting stable exponential from the past and absorbing
-$o(1)\|b_0'\|$ gives
-\[
-             \|b_0'\|+\|u'\|+\|z'\|\le C_0D_0 .
-\]
-The derivative responses differ by $o(D_0)$ in norm from the
-limiting linear filters applied to $X'$ since the coefficients
-converge uniformly. The implicit function theorem also supplies
+(take zero secant slope). We use this stability to
+control distance to the stationary curve. The implicit function
+theorem supplies
 a smooth stationary branch $b_s(X)$ for the actual parameters,
-with uniformly bounded derivatives. Subtract it and apply the
-same estimate with forcing $-b_s'(X)X'$ to get
+with uniformly bounded derivatives. Subtract its equation,
+integrate against the limiting stable exponential from the past
+and absorb $o(1)\|b_0-b_s(X)\|$. The forcing $-b_s'(X)X'$ gives
 $\|b_0-b_s(X)\|\le C_0D_0$. Write $z_s,u_s,d_s$ for the
 corresponding functions. If $D_0=0$ these estimates and the
 $X$ balance imply stationarity almost surely, impossible.
@@ -9094,27 +9089,94 @@ $w=p+c$. Summing the amplitude inequalities proves the claim.
 \proofs{\lean{EnvZAverage}{36}{averaged},
 \lean{EnvZAverage}{83}{projected}.}
 
-\textbf{Application to the invariant average.}
-Take $x=X'$ and the exact outputs $t,w,c,u$ of the limiting
-linear filter driven by this input, with $w$ the combined
-$p+c$ response. Equivalently one first filters for
-$u+O\rho x$ to remove the input derivative, then subtracts
-$O\rho x$. The stable convolution from the past gives signals
-smooth along the flow, with bounded time derivatives on each
-compact invariant set. Take their complex span together with
-$x$ in $L^2$ of its invariant probability. Time differentiation
-is well defined on these classes. Indeed every time translate
-of a zero class still has zero norm by invariance, and the
-difference quotients converge in $L^2$ by boundedness of the
-derivatives. Differentiating the invariant inner product gives
-the required integration by parts.
+The physical derivatives satisfy these rows only up to small
+errors. A margin uniform in frequency lets us work directly with
+the derivatives of the chemical concentrations.
 
-Thus $[x(x-u)]\ge D_0^2/2$ for the exact filter. Its $u$ output
-differs from the actual derivative of total phosphorylated
-regulator by $o(D_0)$ in norm. Cauchy--Schwarz gives
-$[X'd']\ge(1/2-o(1))D_0^2$. This application to invariant
-measures, the error estimate and the nonlinear proof of
-Theorem~\ref{thm:rarecomplete} remain outside Lean.
+\begin{theorem}[Perturbed derivative rows]\label{thm:rareperturb}
+In the setting of Theorem~\ref{thm:rareaverage}, allow errors
+in the four equations. Write $S$ for the sum of the five squared
+signal norms and $R$ for the sum of the four squared residual
+norms. There are $\varepsilon,\eta>0$ depending only on the
+fixed coefficients such that
+\[
+ R\le\eta S\quad\Longrightarrow\quad
+ \varepsilon S+\|x\|^2/4\le\Re\langle x,x-u\rangle .
+\]
+Under this condition, for $u_{\rm phys}=u-\theta x$ and real
+$\theta\ge-1/8$,
+\[
+ \Re\langle x,x-u_{\rm phys}\rangle\ge\|x\|^2/8,\qquad
+ S\le\frac{3\varepsilon/2+1}{\varepsilon^2}\|x\|^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+First consider complex amplitudes. Homogenize the frequency rows
+by replacing each derivative by $i\lambda$ and multiplying each
+undifferentiated term by $\sigma$. Take unit spheres for
+$(\sigma,\lambda)$ and the five amplitudes. On the zero set of
+the residuals, $\Re((x-u)\overline x)-|x|^2/4$ is strictly
+positive. Indeed for $\sigma\ne0$ use
+Theorem~\ref{thm:rarephase} at $\omega=\lambda/\sigma$.
+If $x=0$, elimination gives $u=0$ and the rows then give
+$c=w=t=0$, contradicting normalization. For $\sigma=0$ we have
+$t=w=c=0$ and $u=-O\rho x$.
+
+By compactness the strict margin persists near the zero set, and
+on its compact complement a sufficiently large multiple of the
+squared residual dominates any deficit. Returning to $(1,\omega)$
+can only increase the penalty since $\|(1,\omega)\|\ge1$.
+Rescaling amplitudes and comparing product norms with sums of
+squares yields, for some $\varepsilon_0,M>0$,
+\[
+ \varepsilon_0 S+|x|^2/4\le\Re((x-u)\overline x)+MR .
+\]
+Project as in Theorem~\ref{thm:rareaverage} and sum over the
+eigenbasis. Projection can only decrease residual norms. Take
+$\varepsilon=\varepsilon_0/2$, $\eta=\varepsilon/M$.
+The physical pairing gains $\theta\|x\|^2$. The bound on $S$
+follows by Cauchy--Schwarz and
+$2\varepsilon\|x\|\|u\|\le\|x\|^2+\varepsilon^2 S$.
+\end{proof}
+\proofs{\lean{EnvZResidual}{177}{robust},
+\lean{EnvZResidual}{221}{energy_bound},
+\lean{EnvZPerturbation}{66}{perturbation},
+\lean{EnvZPerturbation}{109}{recover}.}
+
+\textbf{Application to the invariant average.}
+Use the limiting rates in the theorem. Write
+$\lambda_0=(O/A)_{\rm lim}=O\rho$ and
+$\theta=(O/A)_{\rm actual}-\lambda_0\to0$. For the five slots
+$(x,t,w,c,u)$ take respectively
+\[
+             X',\quad t',\quad(p+c)',\quad c',\quad
+             \widehat u=V'-\lambda_0X'.
+\]
+The physical derivative of total OmpR-P is
+$u'=\widehat u-\theta X'$. In the last row differentiation
+acts on $\widehat u+\lambda_0X'=V'$, so no error proportional
+to $X''$ occurs. Differentiating $b_0'=G(X,b_0)$ gives linear
+equations in the five signals with coefficients converging
+uniformly to the displayed rows, by smoothness of $G$ and
+uniform convergence of the states. Thus $R\le o(1)S$.
+
+Use the complex span of the five signals in $L^2$ of the
+invariant probability. They are smooth along the flow with
+bounded time derivatives on each compact invariant set.
+Time differentiation is well defined on their classes. Every
+translate of a zero class still has zero norm by invariance,
+and the difference quotients converge in $L^2$ by boundedness
+of the derivatives. Differentiating the invariant inner product
+gives the required integration by parts. Hence eventually
+\[
+ [X'd']\ge D_0^2/8,\qquad
+ \|b_0'\|+\|u'\|+\|z'\|\le C_0D_0 ,
+\]
+using $z=E-X-t-p-c$. Lean certifies the perturbation and
+recovery bounds for abstract signals. The application to
+invariant measures, convergence of the coefficients and the
+nonlinear proof of Theorem~\ref{thm:rarecomplete} remain informal.
 
 \textbf{Controlling the nonlinear remainder.}
 Write $j=Bz+KX$, bounded away from zero. Differentiate
