@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 860e4b61d2bbcbfb8e862666e1e31f969781970e/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 43887063d08577f14dcd3635827aee7659911a4b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 860e4b61d2bbcbfb8e862666e1e31f969781970e/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 43887063d08577f14dcd3635827aee7659911a4b/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -136,9 +136,9 @@ equilibrium phosphorylation with one of four kinetic tests.
 Other tests use low ADP occupancy or rapid return to ADP-bound
 states (Theorems~\ref{thm:stock} and~\ref{thm:cycle}).
 At $I/E\ge35$, Theorem~\ref{thm:assayrelease} uses total
-OmpR-P without transfer or ADP capture data. Alternatively,
-relative sensor abundances and rate orderings suffice without
-absolute kinetic values (Theorem~\ref{thm:assayorder}).
+OmpR-P without transfer or ADP capture data. Relative sensor abundances can
+instead be combined with rate orderings or two steady fluxes
+(Theorems~\ref{thm:assayorder} and~\ref{thm:fluxbudget}).
 Theorem~\ref{thm:fixedcapture} derives the fraction range at
 fixed totals for arbitrarily slow ADP capture. Counts \cite{CI} and fractions
 \cite{BWS} come from different strains. For rare ADP binding,
@@ -362,9 +362,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 860e4b61d2bbcbfb8e862666e1e31f969781970e/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 43887063d08577f14dcd3635827aee7659911a4b/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 860e4b61d2bbcbfb8e862666e1e31f969781970e/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 43887063d08577f14dcd3635827aee7659911a4b/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9877,7 +9877,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 860e4b61d2bbcbfb8e862666e1e31f969781970e/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 43887063d08577f14dcd3635827aee7659911a4b/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10424,7 +10424,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 860e4b61d2bbcbfb8e862666e1e31f969781970e/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 43887063d08577f14dcd3635827aee7659911a4b/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -11450,9 +11450,9 @@ Theorem~\ref{thm:abundance35} therefore apply with this $z_1$,
 giving the same endpoint estimate and conclusion.
 \end{proof}
 \proofs{\lean{EnvZStockCycle}{21}{base_time},
-\lean{EnvZStockCycle}{125}{restricted_stock},
-\lean{EnvZStockCycle}{178}{effective},
-\lean{EnvZStockCycle}{208}{no_transfer_data},
+\lean{EnvZStockCycle}{152}{restricted_stock},
+\lean{EnvZStockCycle}{205}{effective},
+\lean{EnvZStockCycle}{235}{no_transfer_data},
 \lean{EnvZShareGlobal}{20}{centered_global},
 \gc{206_stock_cycle.md}{proof record}.}
 
@@ -11549,9 +11549,9 @@ since $xI=y_*+h_*$.
 \lean{EnvZADPStock}{78}{stock_range_at},
 \lean{EnvZStockPeak}{19}{sublinear},
 \lean{EnvZStockPeak}{46}{stock_peak},
-\lean{EnvZStockCycle}{34}{local_stock},
-\lean{EnvZStockCycle}{138}{local_effective},
-\lean{EnvZStockCycle}{191}{local_release},
+\lean{EnvZStockCycle}{122}{local_stock},
+\lean{EnvZStockCycle}{165}{local_effective},
+\lean{EnvZStockCycle}{218}{local_release},
 \lean{EnvZStockAssay}{19}{measured_release}.}
 The peak estimate concerns complete trajectories in a limiting
 set. It does not bound arbitrary initial transients. Using
@@ -11611,7 +11611,7 @@ while the more general test at $Y=I$ fails.
 \end{corollary}
 \begin{proof}
 The equilibrium in $(a,z,t,p,r,c,y,h)$ order is
-$(5,29,14,16,2790,10,695,5)/100$. Hence $x=1/5$,
+$(5,29,14,37,2790,10,695,5)/100$. Hence $x=1/5$,
 $h_*=a_*$, $2t_*<z_*$ and $F<\min(A,O)$.
 Here $1.75<q<1.76$, $q(1+7k/K)<3.52$ but
 $B+m+AQ/(Q+35k)<1.36$.
@@ -11627,6 +11627,127 @@ also fails.
 \lean{EnvZStockSample}{47}{assay_separation}.}
 These model parameters separate the available comparisons.
 They have no experimental calibration.
+
+\subsection*{Stability from two fluxes and the distribution of EnvZ}
+ADP capture and catalytic dephosphorylation each move a measurable
+amount of protein per unit time in the model. If both fluxes and
+the distribution of sensor are known at the same equilibrium,
+one can compare them with losses due to growth without separating
+all the individual reaction rates.
+
+\begin{theorem}[ADP capture and catalytic removal]\label{thm:fluxbudget}
+Let all kinetics and totals be positive, $m\ge0$, $I\ge35E$,
+and let a positive equilibrium on the prescribed totals have
+$x=(y_*+h_*)/I\in[1/5,3/10]$. Suppress equilibrium stars and put
+\[
+ X=a+h,\quad Z=z+t+c,\quad H=Oh,\quad V=Bz,\qquad
+ \gamma=\min\{1/2,X/(X+z)\}.
+\]
+If
+\[
+ \gamma\{H+m(xI+E)\}\le\min\{V,OZ\},
+\]
+then the equilibrium is globally asymptotically stable with
+uniform attraction on compact sets of admissible starts. These
+are all nonnegative starts at positive growth, and all starts
+on the prescribed totals except $P_0$ at zero growth.
+\end{theorem}
+\begin{proof}
+More generally take $P\ge Jc+m(t+p+c)$, and either
+$\gamma=1/2$ or $X/(X+z)\le\gamma\le1/2$. We show that
+it suffices to have
+\[
+ \gamma P\le V,\qquad \gamma P h\le[H+(1+\gamma)Nh]Z .
+\]
+The stated test implies these conditions with $P=H+m(xI+E)$
+since $Jc=H+mxI$ and $t+p+c\le E$.
+
+As above, $q=CF/(D+F)$ and $T=1/\nu=1/q+1/F+1/J$.
+The balances give $qz\le(F+m)t$ and $Ft=Jc+m(p+c)$.
+Thus $qz,Ft,Jc\le P$, and adding the three bounds after
+division by their respective rates gives $Z\le PT$. The two
+flux comparisons now imply
+\[
+ \gamma q\le B,\qquad \gamma\le(K+\gamma N)T .
+\]
+For $\gamma=1/2$ we have $\alpha\le2$ and $\nu\le N+2K$,
+so Theorem~\ref{thm:abundance35} applies.
+
+Otherwise $Bz=Aa+mX$ and $kay=(K+m)h$ give the exact
+equilibrium identity
+\[
+ \sigma(y)=\frac{B}{B+m+A(K+m)/(K+m+ky)}=\frac{X}{X+z}\le\gamma .
+\]
+Apply the peak argument of Theorem~\ref{thm:assayrelease} with
+$Y=y$ and upper bound $\gamma$ for $\sigma(Y)$. Indeed
+$\gamma\alpha\le1$ gives the potential as before. For the
+remaining bound on $\chi$ retain the full cycle time.
+Since $\lambda T\le1$,
+\[
+ \gamma\lambda\le(K+\gamma N)\lambda T\le K\lambda T+\gamma N,
+ \qquad \gamma\chi\le\lambda T .
+\]
+This gives $2\gamma(\ell_a+\chi)+2w\le2$ by
+$\lambda T+w+\ell_a/\alpha=1$. The same pool and integral
+estimates therefore give the conclusion.
+\end{proof}
+\proofs{\lean{EnvZFluxBudget}{19}{stock_identity},
+\lean{EnvZFluxBudget}{40}{flux_time},
+\lean{EnvZStockCycle}{34}{stock_time},
+\lean{EnvZFluxBudget}{76}{weighted_turnover},
+\lean{EnvZFluxBudget}{107}{flux_budget},
+\lean{EnvZFluxBudget}{137}{capacity}.}
+
+The chemical removal flux is $H$. The comparison quantity
+$OZ=HZ/h$ uses the same flux scaled by a sensor abundance ratio.
+This distinction matters because only $h$ undergoes catalytic
+removal. No measurement of noncatalytic dissociation $N$ is
+needed in the stated test.
+
+\begin{corollary}[A comparison using the two fluxes directly]
+If $h\le Z$, one may replace $OZ$ by $H$ in
+Theorem~\ref{thm:fluxbudget}. In particular, when $X\le z$
+it suffices that
+\[
+ X\{H+m(xI+E)\}\le(X+z)\min\{V,H\}.
+\]
+\end{corollary}
+\begin{proof}
+We have $H\le OZ$ when $h\le Z$. If $X\le z$ then
+$h\le X\le z\le Z$ and $\gamma=X/(X+z)$.
+\end{proof}
+\proofs{\lean{EnvZFluxBudget}{168}{two_fluxes},
+\lean{EnvZFluxBudget}{181}{minority},
+\gc{208_flux.md}{flux argument}.}
+
+\begin{corollary}[Dilution dominates catalytic removal]
+Let $E=m=1$, $I=35$ and
+\[
+ (A,B,C,D,F,b,U,J,k,N,O)\!=\!
+ (205,14,824/15,1,382/15,377/417,1,357/10,230/87,1/10,7/2).
+\]
+Theorem~\ref{thm:fluxbudget} applies with $m(y+h)=50H$.
+\end{corollary}
+\begin{proof}
+Substitution gives $(a,z,t,p,r,c,y,h)=(1,15,30,30,2780,20,696,4)/100$.
+Hence $x=1/5$, $\gamma=1/4$, $H=0.14$ and
+$\gamma(H+8)=2.035\le\min\{2.1,2.275\}=\min\{V,OZ\}$.
+Here $\alpha>3$, $\nu>11>N+2K$ and $d_m=8>N$.
+In Theorem~\ref{thm:measured} the first two tests fail by
+$\alpha>3$ and the last two by the excess term alone.
+In Theorem~\ref{thm:stock}, $\sigma>1/2$ and
+$V_0\ge(8-N)/K>2$, while the explicit cycling test fails
+since $F<23\cdot2\alpha(A+m)$.
+In Theorem~\ref{thm:cycletime}, $T<0.087$ and $W_l<0.041$,
+so the exit comparison requires $G>0.27$ but the time
+comparison requires $G\le2T<0.174$.
+\end{proof}
+\proofs{\lean{EnvZFluxSample}{24}{flux_balances},
+\lean{EnvZFluxSample}{40}{flux_separation}.}
+This comparison uses dilution of \emph{total} phosphorylated
+OmpR. The example separates sufficient tests in the model.
+Neither flux can be inferred from the abundance ratio and
+phosphorylated fraction alone.
 
 \subsection*{A relaxation time when both free regulator pools are abundant}
 When both free OmpR and free OmpR-P greatly outnumber EnvZ,
@@ -12817,7 +12938,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 860e4b61d2bbcbfb8e862666e1e31f969781970e/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 43887063d08577f14dcd3635827aee7659911a4b/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -13191,7 +13312,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 860e4b61d2bbcbfb8e862666e1e31f969781970e/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 43887063d08577f14dcd3635827aee7659911a4b/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -13233,8 +13354,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 860e4b61d2bbcbfb8e862666e1e31f969781970e/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 860e4b61d2bbcbfb8e862666e1e31f969781970e/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 43887063d08577f14dcd3635827aee7659911a4b/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 43887063d08577f14dcd3635827aee7659911a4b/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -13461,7 +13582,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 860e4b61d2bbcbfb8e862666e1e31f969781970e/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 43887063d08577f14dcd3635827aee7659911a4b/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
