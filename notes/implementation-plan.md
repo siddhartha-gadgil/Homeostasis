@@ -741,3 +741,10 @@ with X near X₀>0, including m=0. LimitDecay and EnvZTail establish the
 compactness and decay steps. Full build and axiom audit pass for 10,342
 declarations. Next prove entry from rate and total conditions, and address
 the remaining regimes. See note 180.
+
+### Sensor response for measured pools
+
+EnvZSensorDisk checks the scalar passage and sector inequalities
+in note 175, including the gain 1.011. The full build and axiom audit
+pass for 10,358 declarations. Next verify the return formulas and
+resolvent column bound, then close the feedback estimates in 175–176.

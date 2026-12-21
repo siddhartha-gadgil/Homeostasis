@@ -218,3 +218,17 @@ $1-e$, so division leaves affine terms and positive multiples
 of reciprocal affine functions. Both endpoint values ($2831826839/2875000000$ and $6735619/8000000$) are below
 0.99. Thus $T=0$, and (2) forces both inputs to vanish. This
 puts the invariant probability at equilibrium, a contradiction.
+
+## Lean progress on the sensor bound
+
+EnvZSensorDisk proves the geometric part of (3) algebraically. For
+lower disk factors x,y,z and w=xy, twice the squared norm of w is at
+most |w|+Re w by the disk bounds and Re(x conjugate y)≤|w|.
+If Im(wz)>0 then Re w<0 and |w| |z|≤−Re w by squaring the imaginary
+part inequality and using |z|²≤Re z. Hence 2|w|≤1−|z| and |wz|≤1/8.
+Sensor.triple_sector follows, and Sensor.sector_squares proves the
+squared factor 50/49 by completing squares. Sensor.passage and
+Sensor.Sector.extend verify the two scalar recursion steps. Next
+instantiate the return formulas for the six-state chain, prove the
+column bound and use the finite-window endpoint method for the
+measured-pool estimates. The full theorem of this note remains informal.

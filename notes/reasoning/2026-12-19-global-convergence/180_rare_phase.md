@@ -1,11 +1,11 @@
 # Rare ADP capture at all removal and release speeds
 
-**Lean status, 21 December 2026.** Phase.compact_exclusion checks
-the proof from the localized compact flow to a contradiction in the
-absence of a steady state. See the last section for precise assumptions.
-The earlier verification sections record intermediate checkpoints.
-Construction and localization of the flow and the other regimes remain
-informal. See the [implementation plan](../../implementation-plan.md).
+**Lean status, 21 December 2026.** Phase.rare_convergence proves
+convergence of a single forward solution under the tail neighborhood
+hypothesis, for both zero and positive dilution. See the last section
+for precise assumptions. Entry into the neighborhood and the other
+regimes remain informal. The full theorem below still needs these steps.
+See the [implementation plan](../../implementation-plan.md).
 
 **Theorem.** In [177](177_rare_adp.md) drop both free pool bounds.
 For compact positive ranges of $C,D,F,b,I,J,N,O,E,R$ there exists

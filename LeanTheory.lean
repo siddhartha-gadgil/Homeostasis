@@ -77,6 +77,7 @@ public import LeanTheory.Design.EnvZTracePairing
 public import LeanTheory.Design.EnvZWindowUpper
 public import LeanTheory.Design.EnvZTail
 public import LeanTheory.Design.EnvZConvergence
+public import LeanTheory.Design.EnvZSensorDisk
 public import LeanTheory.Design.EnvZEnergy
 public import LeanTheory.Design.EnvZExclusion
 public import LeanTheory.Design.EnvZFeasibility

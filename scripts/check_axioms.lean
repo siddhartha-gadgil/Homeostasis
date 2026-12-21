@@ -331,3 +331,7 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Phase.interior_steady
 #print axioms LeanTheory.CRN.Design.Phase.closed_unique
 #print axioms LeanTheory.CRN.Design.Phase.rare_convergence
+#print axioms LeanTheory.CRN.Design.Sensor.triple_sector
+#print axioms LeanTheory.CRN.Design.Sensor.sector_gain
+#print axioms LeanTheory.CRN.Design.Sensor.passage
+#print axioms LeanTheory.CRN.Design.Sensor.Sector.extend
