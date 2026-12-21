@@ -23,9 +23,9 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 3c08220762b97c74b334fd134294948f894b14c5/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo f5bf1622e93f1cfd7281e4ff748605ff5bcddde3/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 3c08220762b97c74b334fd134294948f894b14c5/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo f5bf1622e93f1cfd7281e4ff748605ff5bcddde3/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -9241,7 +9241,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 3c08220762b97c74b334fd134294948f894b14c5/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo f5bf1622e93f1cfd7281e4ff748605ff5bcddde3/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -9385,26 +9385,33 @@ gives
  [X'd']=[(Bz-mX)d']+[j'F_0]+A[(a')^2/(ka)] .
 \]
 \proofs{\lean{EnvZLog}{104}{removal_identity}.}
-The last term is $o(D_0^2)$. To bound the first we record
-a rule for averaging Lipschitz approximations. If
-$f\approx f_s(X)$ in root mean square and $G$ is Lipschitz, then
+The last term is $o(D_0^2)$. To bound the others we use the
+following general fact about observables approximated by functions
+of the same scalar coordinate.
+
+\begin{theorem}[Pairing of two observables]\label{thm:trackedpair}
+On a compact flow with a finite invariant Borel measure, let
+$X,f,g,e,r$ be continuous real observables with continuous
+derivatives along the flow for $X,f$. Suppose $F,G$ are
+Lipschitz functions on $\mathbb R$ with
+$|f-F(X)|\le e$, $|g-G(X)|\le r$ and $\operatorname{Lip}(G)\le M$.
+Writing brackets for integration, we have
 \[
- |[f'G(X)]|\le\|f-f_s(X)\|\operatorname{Lip}(G)D_0
+            |[f'g]|\le[|f'|r+eM|X'|].
 \]
-for smooth observables $f$ and continuous $f_s$. Indeed set
-$G_\delta(s)=\delta^{-1}\int_s^{s+\delta}G(r)\,dr$. This
-$C^1$ function converges uniformly to $G$ with derivative
-bounded by $\operatorname{Lip}(G)$. Invariance gives
+\end{theorem}
+\begin{proof}
+Let $G_\delta(s)=\delta^{-1}\int_s^{s+\delta}G(q)\,dq$.
+Then $|G_\delta-G|\le M\delta$ and $|G_\delta'|\le M$.
+For a primitive $T$ of $F G_\delta'$, the mean derivative of
+$fG_\delta(X)-T(X)$ is zero, so
 \[
- [f'G_\delta(X)]=-
- [(f-f_s(X))G_\delta'(X)X']
+ [f'G_\delta(X)]=-[(f-F(X))G_\delta'(X)X'] .
 \]
-since the term with $f_s(X)$ is the mean derivative of a
-primitive of $f_s G_\delta'$ evaluated at $X$. Pass to the
-limit by Cauchy--Schwarz. Subtract $B(z-Z_s(X))$ from
-$Bz-mX$, at a cost $\OO(B)\|e\|\|d'\|$ in the pairing.
-Apply the rule to $f=d$, $f_s=D_s$ and $G(s)=BZ_s(s)-ms$
-to obtain $[(Bz-mX)d']=\OO(B+m)D_0^2$.
+Use $|g-G_\delta(X)|\le r+M\delta$ and let $\delta\downarrow0$.
+No derivative of $g$ is required.
+\end{proof}
+\proofs{\lean{EnvZPairing}{71}{tracked_pairing}.}
 
 \begin{theorem}[Finite differences across the logarithmic cap]
 For $A,k,M>0$ set $F_M(a)=(A/k)\log\min(a,M/A)$ and
@@ -9451,30 +9458,57 @@ Apply the same infimum construction.
 \end{proof}
 \proofs{\lean{EnvZTracking}{126}{cap_tracking}.}
 
+\begin{theorem}[Nonlinear upper bound]
+On the compact invariant sets above assume $a>0$, $j\ge J_0>0$
+and $Aa\le M_0$ with $M_0>0$. Use the pool estimates with
+constant $L$ and choose a continuous common bound
+\[
+ \mathcal P\ge\max\{\|\mathbf v\|_\infty,
+          |d'|,|z'|,|X'|,|a'/(ka)|\}.
+\]
+Define
+\[
+ \begin{aligned}
+ \sigma(M)&=\frac{M(1+L)+(A/k)(BL+K)}{J_0},\\
+ \Lambda&=(BL+m)(2+L)+B(1+L)\sigma(M_0)+2K\sigma(BE).
+ \end{aligned}
+\]
+Then
+\[
+ [X'd']\le \Lambda[\mathcal P^2]+A[(a')^2/(ka)] .
+\]
+\end{theorem}
+\begin{proof}
+The pool errors are at most $L\mathcal P$. Consequently the
+capped logarithm $F_M$ has an approximant of slope at most
+$\sigma(M)$ and error at most $\sigma(M)\mathcal P$.
+For a pair $f,g$ with slope bounds $l_1,l_2$, errors bounded
+by $l_1\mathcal P,l_2\mathcal P$ and $|f'|\le\mathcal P$,
+Theorem~\ref{thm:trackedpair} gives
+$|[f'g]|\le(1+l_1)l_2[\mathcal P^2]$.
+Use this first for $d,Bz-mX$ with slopes $1+L,BL+m$.
+
+Split $j'=Bz'+KX'$ in the removal identity. The cap at $M_0$
+leaves $F_0=(A/k)\log a$ unchanged, so use $z,F_{M_0}$
+with slopes $L,\sigma(M_0)$. For the last pair, wherever
+$Aa>BE$, $X'=Bz-mX-Aa<0$ since $z\le E$ and $X\ge0$.
+Hence $X'F_0\le X'F_{BE}$. Apply the same estimate to
+$X,F_{BE}$ with slopes $1,\sigma(BE)$. Adding the bounds
+gives $\Lambda$.
+\end{proof}
+\proofs{\lean{EnvZLog}{201}{capped_sign},
+\lean{EnvZUpper}{99}{nonlinear}.}
+
 Since $X$ approaches a positive limit we can fix $J_0>0$.
-Writing $F_M=F_M(a)$, the weighted bound and $\|e\|=\OO(D_0)$
-give, uniformly for bounded $M$,
-\[
- \|F_M-f_M(X)\|\le C_5(M+A/k)D_0,\qquad
- \operatorname{Lip}(f_M)\le C_5(M+A/k).
-\]
-Choose $M$ fixed and large so $F_M=F_0$, using $Aa\le BE+KE$.
-Pairing $z'$ with $F_0-f_M(X)$ costs $\OO(D_0^2)$. Apply
-the averaging rule to $z,Z_s,f_M$ to bound the remaining
-term by $\|e\|\operatorname{Lip}(f_M)D_0$. Thus
-$[z'F_0]=\OO(D_0^2)$. For the $KX'$
-part of $j'$ instead take $M=BE$. Wherever $Aa>BE$ we have
-$X'<0$. Hence
-\[
- [X'F_0]\le[X'F_{BE}]\le C_5(BE+A/k)D_0^2
-\]
-after subtracting $f_{BE}(X)$. This gives
-$[X'd']\le o(D_0^2)$, contradicting the positive correlation.
-\proofs{\lean{EnvZLog}{201}{capped_sign}.}
-Lean verifies the pointwise approximations and the integrated
-weighted inequality. The uniform norm estimates and the
-integration with scalar approximations in the
-\gc{180_rare_phase.md}{complete proof} remain informal.
+The bound $Aa\le BE+KE$ permits a fixed $M_0$. Taking
+$\mathcal P$ equal to the displayed maximum, the grouped
+derivative and weighted estimates give
+$[\mathcal P^2]=\OO(D_0^2)$. As $B,m,A/k\to0$ the coefficient
+$\Lambda$ tends to zero. Thus $[X'd']\le o(D_0^2)$, contradicting
+$[X'd']\ge D_0^2/8$ since $D_0>0$.
+Lean verifies the pairing and nonlinear inequalities. The uniform
+energy estimates for the common bound and the limiting deductions in
+the \gc{180_rare_phase.md}{complete proof} remain informal.
 
 \Needspace{32\baselineskip}
 \subsection*{Conclusions}
