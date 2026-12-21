@@ -23,9 +23,9 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 9fc44d5a6c3a5c3484b4e97c06ba1bba46d5fd6f/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 5efa6304523a681cc7879ac7ed2e976c89bbca34/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 9fc44d5a6c3a5c3484b4e97c06ba1bba46d5fd6f/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 5efa6304523a681cc7879ac7ed2e976c89bbca34/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -9241,7 +9241,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 9fc44d5a6c3a5c3484b4e97c06ba1bba46d5fd6f/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 5efa6304523a681cc7879ac7ed2e976c89bbca34/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -9615,7 +9615,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 9fc44d5a6c3a5c3484b4e97c06ba1bba46d5fd6f/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 5efa6304523a681cc7879ac7ed2e976c89bbca34/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -9629,6 +9629,50 @@ and the steady accumulation result. Proving that a trajectory
 eventually stays in this neighbourhood and using attraction to
 deduce convergence remain separate steps in the
 \gc{180_rare_phase.md}{analytic argument}.
+
+\begin{theorem}[Finite-interval Gram estimate]
+Under the rate hypotheses of Theorem~\ref{thm:rarephase}, there
+exist $\varepsilon,M>0$ independent of the complex inner product
+space. For five signals $f=(x,t,w,c,u)$ and proposed derivatives
+$d$, let $R(f,d)$ be the sum of squared residual norms in
+Theorem~\ref{thm:rareaverage}, replacing $\mathcal D f_i$ by $d_i$.
+Put
+\[
+ Q(f,d)=\Re\langle x,x-u\rangle+M R(f,d)
+             -\varepsilon\sum_i\|f_i\|^2-\tfrac14\|x\|^2 .
+\]
+For endpoint vectors $a,b\in\mathbb C^5$, if
+$\langle d_i,f_j\rangle+\langle f_i,d_j\rangle
+=\overline b_i b_j-\overline a_i a_j$ for every $i,j$, then
+\[
+ Q(f,d)+Q(a,a/2)+Q(b,-b/2)\ge0 .
+\]
+\end{theorem}
+\begin{proof}
+Append coordinates $(a_i,b_i)$ to each $f_i$ and
+$(a_i/2,-b_i/2)$ to $d_i$. The boundary terms cancel.
+For these extended vectors, any linear dependence among the
+signals gives a combination of derivatives orthogonal to every
+signal by the resulting skew identities. Thus projecting the
+derivatives onto the signal span defines a skew-adjoint operator
+there. Apply the frequency estimate with residual penalty from
+the proof of Theorem~\ref{thm:rareperturb}. Projection can only
+reduce the residual norms. The quadratic form on the extended
+space splits over its three orthogonal summands, as claimed.
+\end{proof}
+\proofs{\href{\repo 5efa6304523a681cc7879ac7ed2e976c89bbca34/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 5efa6304523a681cc7879ac7ed2e976c89bbca34/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\lean{EnvZWindow}{34}{gram_margin},
+\lean{EnvZWindow}{82}{window_margin}.}
+
+The Gram identity is the integration-by-parts formula for smooth
+signals on a finite interval with their initial and final values.
+This suggests a way to test whether a single trajectory can
+repeatedly leave a neighbourhood of a steady state. A bound on
+integrated squared velocities independent of interval length
+could restrict such excursions. Lean checks the algebraic estimate.
+Applying it to time integrals and controlling the nonlinear
+endpoint terms remain open steps.
 
 \Needspace{32\baselineskip}
 \subsection*{Conclusions}
