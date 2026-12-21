@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 6ac7449d48fd1f4f818e53668ab71db73d7b8cd0/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo fd519c670e5a3ae36419cbd6cf981ad35efd9ed7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 6ac7449d48fd1f4f818e53668ab71db73d7b8cd0/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo fd519c670e5a3ae36419cbd6cf981ad35efd9ed7/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -135,8 +135,8 @@ growth rates and totals remains open.
 \textbf{Combining abundance and phosphorylation.}
 Theorem~\ref{thm:measured} combines $I/E\ge30$ and $20$--$30\%$
 equilibrium phosphorylation with one of four kinetic tests.
-At low occupancy, dilution accounting for at least $96\%$ of
-OmpR-P loss can suffice (Theorem~\ref{thm:fluxfraction}).
+Nearly all ADP-loaded EnvZ may hold OmpR-P if enough sensor
+remains free (Theorem~\ref{thm:combinedsensor}).
 Counts \cite{CI} and fractions \cite{BWS} come from different strains.
 
 \textbf{What equilibria reveal.} With shared kinetics, full closed
@@ -369,9 +369,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 6ac7449d48fd1f4f818e53668ab71db73d7b8cd0/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo fd519c670e5a3ae36419cbd6cf981ad35efd9ed7/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 6ac7449d48fd1f4f818e53668ab71db73d7b8cd0/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo fd519c670e5a3ae36419cbd6cf981ad35efd9ed7/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9990,7 +9990,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 6ac7449d48fd1f4f818e53668ab71db73d7b8cd0/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo fd519c670e5a3ae36419cbd6cf981ad35efd9ed7/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10537,7 +10537,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 6ac7449d48fd1f4f818e53668ab71db73d7b8cd0/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo fd519c670e5a3ae36419cbd6cf981ad35efd9ed7/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -12860,8 +12860,8 @@ reconstruction proves the theorem.
 \proofs{\lean{EnvZDrivenStock}{20}{supply},
 \lean{EnvZDrivenStock}{28}{flat},
 \lean{EnvZDrivenStock}{40}{conservation},
-\lean{EnvZDrivenStock}{51}{stock_direct},
-\lean{EnvZDrivenStock}{96}{stock_uniform},
+\lean{EnvZDrivenStock}{90}{stock_direct},
+\lean{EnvZDrivenStock}{102}{stock_uniform},
 \lean{EnvZDrivenCapture}{21}{equilibrium_cost},
 \lean{EnvZDrivenCapture}{54}{capture_global},
 \gc{210_capture.md}{two binding steps}.}
@@ -14539,6 +14539,137 @@ resolved, and a small determinant can amplify measurement errors.
 Neither the protein counts \cite{CI} nor the phosphorylation data
 \cite{BWS} establish low occupancy or a loss dominated by dilution.
 
+\subsection*{Free EnvZ and high occupancy among ADP-loaded sensors}
+Almost all ADP-loaded EnvZ can hold OmpR-P while the complex
+remains rare relative to free EnvZ. A comparison using the
+free sensor pool distinguishes these two situations. A second
+version needs only the sum of the free and ADP-loaded pools.
+
+\begin{theorem}[A free sensor comparison at arbitrary totals]
+\label{thm:freecomparison}
+For positive rates, targets and dilution, put $q=CF/(D+F)$,
+$w=(q+O)/m$, and let stars denote the positive equilibrium.
+If
+\[
+                    (4I+z_*)wh_*<y_*z_* ,
+\]
+then the equilibrium is globally asymptotically stable from
+all nonnegative starts with uniform attraction on compact sets
+at fixed parameters and targets.
+\end{theorem}
+\begin{proof}
+On a compact set of complete trajectories with the target
+totals, write $X,H,V,U_0,T$ for the peak absolute deviations
+of $a+h,h,y+h,p+c,t$ respectively. In
+Proposition~\ref{prop:driven} use $(w+\alpha,w,w,w,w)$,
+where $\alpha=q/B$. Thus $V\le wH$ and $U_0\le2wH$.
+The ATP balance gives $T\le X+U_0$ and the summed ADP balance
+gives $(A+B+m)X\le AH+B(T+U_0)$ by sensor conservation.
+Hence $(A+m)X-AH\le2BU_0$. Multiplying by $z_*$ gives
+\[
+ z_*[(A+m)X-AH]\le4wH[(A+m)a_*+mh_*]
+\]
+since $Bz_*=(A+m)a_*+mh_*$. The hypothesis implies
+$4wh_*\le z_*$ by $y_*\le I$, so $z_*(X-H)\le4a_*wH$.
+
+At an oriented peak of the complex, use
+$\Delta(ay)=y\Delta a+a_*\Delta y$, $y\le I$ and $K=N+O$.
+The signed $\Delta a$ is at most $X-H$, and the signed
+$\Delta y$ at most $V-H$. Thus
+\[
+              (K+m)z_*H\le k(4I+z_*)a_*wH .
+\]
+Since $ka_*y_*=(K+m)h_*$, the strict comparison forces $H=0$.
+The other five rows vanish, giving the conclusion by reconstruction.
+\end{proof}
+\proofs{\lean{EnvZDrivenStock}{51}{stock_release},
+\lean{EnvZDrivenFree}{21}{free_stock},
+\lean{EnvZDrivenFree}{56}{free_global}.}
+
+\begin{theorem}[Free or combined sensor readings]\label{thm:combinedsensor}
+Keep positive rates, targets and dilution. Suppose $I\ge35E$
+and $0.24I\le P=y_*+h_*\le0.30I$. Set $D_0=a_*+h_*+z_*$.
+Either line suffices for the stability conclusion of
+Theorem~\ref{thm:freecomparison}.
+\[
+ \begin{array}{ll}
+ 24h_*P\le z_*^2, & \alpha\le2\quad\text{or}\quad O\le m,\\
+ 32h_*P\le D_0^2, & \alpha\le2\quad\text{or}\quad 96Oh_*\le mD_0 .
+ \end{array}
+\]
+\end{theorem}
+\begin{proof}
+First, the comparison
+\[
+              18h_*[m(P+E)+O(z_*+h_*)]\le mz_*^2
+\]
+suffices. Indeed the ATP and transfer balances give
+$qz_*\le(F+m)t_*\le m(P+E)+Oh_*$.
+Thus $18wh_*\le z_*$. Also $18h_*\le E$ by $z_*\le E$.
+Since $P\ge0.24I$ and $I\ge35E$, we have $4I+z_*<18y_*$.
+Apply Theorem~\ref{thm:freecomparison}.
+
+In the first line, if $O\le m$, use $z_*+h_*\le E$ and
+$18(P+2E)\le24P$ to obtain this comparison. Otherwise
+$\alpha\le2$ and $O\ge m$. Apply the proof of
+Theorem~\ref{thm:sparseexit} using $\gamma=1/2$ and
+$\theta=E/(24P)$, since $h_*/D_0\le\theta\le1/2$ and
+$\theta m(y_*+E)\le mE/12\le KE/5$.
+\proofs{\lean{EnvZDrivenReading}{24}{free_supply},
+\lean{EnvZDrivenReading}{43}{free_flux},
+\lean{EnvZDrivenReading}{75}{free_reading}.}
+
+In the second line, if $16h_*\le a_*$ apply
+Theorem~\ref{thm:catalyticexit} for $\alpha\le2$, or
+Theorem~\ref{thm:fluxfraction} since $24Oh_*\le mD_0/4\le mP$
+under the flux condition. Otherwise $P\ge8D_0$ gives
+$256h_*\le D_0$ and $z_*\ge D_0-17h_*\ge0.93D_0$.
+Hence $24h_*P\le z_*^2$, settling the competition alternative.
+For the flux alternative, $P+E\le9P/8$ gives
+\[
+ 18h_*[m(P+E)+O(z_*+h_*)]
+ \le(18\cdot9/256+18/96)mD_0^2\le mz_*^2 .
+\]
+\end{proof}
+\proofs{\lean{EnvZDrivenCombined}{24}{combined},
+\gc{232_free.md}{free sensor estimate}.}
+
+The second line avoids distinguishing free EnvZ from free
+ADP-bound EnvZ. For the flux alternative one can recover
+$O/m$ from two growing equilibria as in
+Theorem~\ref{thm:growingpair}, assuming common kinetics and
+growth and $c_*h'\ne c'h_*$. The two tests still require
+a small complex concentration relative to another sensor
+pool. The counts \cite{CI} and fractions \cite{BWS} alone
+cannot establish these additional hypotheses.
+
+\begin{proposition}[Nearly complete occupancy of ADP-loaded EnvZ]
+Let $E=m=1$, $I=35$, and for $0<\eta\le0.001$ take
+\[
+ \begin{gathered}
+ (A,B,C,D,F)=((5.999-13\eta)/\eta,12,10.049001/(0.5-\eta),1,98.49001),\\
+ (b,U,J)=(9.650001/(0.299\cdot25.45),1,94.50001),\\
+ (k,N,O)=(0.001002/(9.449\eta),0.001,0.001).
+ \end{gathered}
+\]
+The equilibrium is globally asymptotically stable throughout,
+with $h_* /(a_*+h_*)\to1$ as $\eta\downarrow0$.
+\end{proposition}
+\begin{proof}
+The equilibrium is
+\[
+ (a,z,t,p,r,c,y,h)_*=(\eta,0.5-\eta,0.1,0.299,25.45,0.1,9.449,0.001).
+\]
+Thus $P=9.45$, $\alpha<2$ and
+$24h_*P=0.2268\le(0.499)^2\le z_*^2$.
+The first line applies, whereas $\theta=1/501$ fails the
+exit condition of Theorem~\ref{thm:sparseexit}. The claimed
+fraction is $0.001/(\eta+0.001)$.
+\end{proof}
+\proofs{\lean{EnvZDrivenLoaded}{27}{loaded_free}.}
+The family varies multiple rates, including ADP release and
+removal association, as the free ADP-bound pool shrinks.
+
 \subsection*{A relaxation time when both free regulator pools are abundant}
 When both free OmpR and free OmpR-P greatly outnumber EnvZ,
 redistribution of sensor can change only a small fraction of
@@ -15728,7 +15859,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 6ac7449d48fd1f4f818e53668ab71db73d7b8cd0/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo fd519c670e5a3ae36419cbd6cf981ad35efd9ed7/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -16102,7 +16233,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 6ac7449d48fd1f4f818e53668ab71db73d7b8cd0/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo fd519c670e5a3ae36419cbd6cf981ad35efd9ed7/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -16144,8 +16275,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 6ac7449d48fd1f4f818e53668ab71db73d7b8cd0/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 6ac7449d48fd1f4f818e53668ab71db73d7b8cd0/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo fd519c670e5a3ae36419cbd6cf981ad35efd9ed7/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo fd519c670e5a3ae36419cbd6cf981ad35efd9ed7/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -16372,7 +16503,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 6ac7449d48fd1f4f818e53668ab71db73d7b8cd0/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo fd519c670e5a3ae36419cbd6cf981ad35efd9ed7/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
