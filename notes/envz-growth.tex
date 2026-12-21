@@ -23,9 +23,9 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo f583994d0c940700948f258bccd3ddaf8b403473/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 99a812352dea895ca16e967b3867ddaa11a7d7ea/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo f583994d0c940700948f258bccd3ddaf8b403473/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 99a812352dea895ca16e967b3867ddaa11a7d7ea/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -9170,34 +9170,76 @@ apply Theorem~\ref{thm:rareperturb}.
 \proofs{\lean{EnvZInvariant}{114}{invariant_span},
 \lean{EnvZInvariant}{183}{observable_bound}.}
 
-\textbf{Application to the invariant average.}
-Use the limiting rates in the theorem. Write
-$\lambda_0=(O/A)_{\rm lim}=O\rho$ and
-$\theta=(O/A)_{\rm actual}-\lambda_0\to0$. For the five slots
-$(x,t,w,c,u)$ take respectively
+\begin{theorem}[Eight-species derivative estimate]\label{thm:rareflow}
+Fix a reference vector
 \[
-             X',\quad t',\quad(p+c)',\quad c',\quad
-             \widehat u=V'-\lambda_0X'.
+ \Pi_0=(\bar C,\bar D,\bar F,\bar g,\bar v,\bar U,\bar J,\bar O,\lambda_0,0,0)
 \]
-The physical derivative of total OmpR-P is
-$u'=\widehat u-\theta X'$. In the last row differentiation
-acts on $\widehat u+\lambda_0X'=V'$, so no error proportional
-to $X''$ occurs. Differentiating $b_0'=G(X,b_0)$ gives linear
-equations in the five signals with coefficients converging
-uniformly to the displayed rows, by smoothness of $G$ and
-uniform convergence of the states. Thus $R(z)\le o(1)S(z)$
-pointwise, uniformly on the compact invariant sets. The signals
-are smooth along the flow and $\theta\to0$. The corollary gives
-eventually
+with the first seven entries positive, $\bar O\ge0$ and $\lambda_0=\bar O\rho$ for some $\rho\ge0$. There are a
+neighbourhood $\mathcal N$ of $\Pi_0$ and $M>0$ with the
+following property. On a compact space with measure and
+translates as in the corollary, suppose eight continuous
+concentrations solve the balanced mass-action equations along
+the translates, with prescribed totals $E,I$, $A\ne0$, and
+\[
+             \Pi=(C,D,F,br,bp,U,J,O,O/A,B,m)\in\mathcal N
+             \quad\text{throughout}.
+\]
+Put $\theta=O/A-\lambda_0$ and
+$\mathbf f=(X',t',(p+c)',c',u'+\theta X')$. Then
+\[
+ \int X'(a'-y')\ge\tfrac18\int (X')^2,\qquad
+ \int |\mathbf f|^2\le M\int (X')^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+Write $\widehat u=u'+\theta X'=V'-\lambda_0X'$. The field
+expresses the five signals as polynomials in the concentrations.
+Differentiate and eliminate $z'=-X'-t'-(p+c)'$ and
+$r'=-u'-c'$ by the prescribed totals. The four rows are
+\[
+ \begin{aligned}
+ t''&=Cz'-(D+F+m)t',\\
+ (p+c)''&=Ft'-Jc'-m(p+c)',\\
+ c''&=br\,p'-bp(u'+c')-(U+J+m)c',\\
+ (\widehat u+\lambda_0X')'&=Jc'-OX'+(O/A)Bz'-mV'.
+ \end{aligned}
+\]
+In particular the correction removes any error proportional
+to $X''$. The right sides are linear in $\mathbf f$ with
+coefficients continuous in $\Pi$. At $\Pi_0$ they give exactly
+the four reference rows. By compactness of the unit sphere
+of signals we can choose $\mathcal N$ so that the pointwise
+residual bound holds and $\theta\ge-1/8$. The preceding
+corollary now applies since $X'-u'=a'-y'$.
+\end{proof}
+\proofs{\lean{EnvZFlow}{61}{signal_derivatives},
+\lean{EnvZFlow}{78}{velocity_tangent},
+\lean{EnvZTangent}{54}{tangent_near},
+\lean{EnvZTangent}{116}{nearby_estimate},
+\lean{EnvZFlow}{114}{flow_estimate}.}
+
+Here $X$ counts ADP-bound EnvZ including the removal complex,
+and $u$ counts total OmpR-P. Thus the mean product of their
+rates of change cannot exceed seven eighths of the mean square
+speed of $X$. The test allows both effective transfer rates
+$br$ and $bp$ to vary within the neighbourhood. It constrains
+joint motion without specifying a phosphorylation level.
+
+For Theorem~\ref{thm:rarecomplete}, the states converge uniformly
+on the sequence of invariant sets and the rate combinations in
+$\Pi$ converge, even when $A$ or $k$ diverges. Thus $\Pi$ lies
+in this neighbourhood eventually. With the invariant
+probability and $z=E-X-t-p-c$ we obtain
 \[
  [X'd']\ge D_0^2/8,\qquad
- \|b_0'\|+\|u'\|+\|z'\|\le C_0D_0 ,
+ \|b_0'\|+\|u'\|+\|z'\|\le C_0D_0 .
 \]
-using $z=E-X-t-p-c$. Lean certifies the passage from pointwise
-hypotheses to both integrated inequalities in the corollary.
-The construction of the invariant sets and measures, the
-model-specific residual estimate and the nonlinear proof of
-Theorem~\ref{thm:rarecomplete} remain informal.
+Lean certifies Theorem~\ref{thm:rareflow} from the eight field
+equations. The construction of the invariant sets and measures,
+entry into the coefficient neighbourhood and the nonlinear
+proof of Theorem~\ref{thm:rarecomplete} remain informal.
 
 \textbf{Controlling the nonlinear remainder.}
 Write $j=Bz+KX$, bounded away from zero. Differentiate
