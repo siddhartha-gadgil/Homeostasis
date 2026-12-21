@@ -929,3 +929,13 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.cycle_flux
 #print axioms LeanTheory.CRN.Design.Critical.Driven.cycle_global
 #print axioms LeanTheory.CRN.Design.Critical.Driven.atp_family
+#print axioms LeanTheory.CRN.Design.Critical.Driven.transfer_bound
+#print axioms LeanTheory.CRN.Design.Critical.Driven.peak_close
+#print axioms LeanTheory.CRN.Design.Critical.Driven.core_supply
+#print axioms LeanTheory.CRN.Design.Critical.Driven.core_load
+#print axioms LeanTheory.CRN.Design.Critical.Driven.core_donor
+#print axioms LeanTheory.CRN.Design.Critical.Driven.donor_speed
+#print axioms LeanTheory.CRN.Design.Critical.Driven.lag_release
+#print axioms LeanTheory.CRN.Design.Critical.Driven.lag_stock
+#print axioms LeanTheory.CRN.Design.Critical.Driven.lag_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.lag_family

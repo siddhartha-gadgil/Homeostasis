@@ -17,22 +17,26 @@ open Phase Sensor Filters Damping Set
 
 variable {k : Fin 11 → ℝ} {m E R : ℝ} {y : State}
 
-/-- At a complex peak, the combined pool suffices to close the comparison. -/
-theorem cycle_return (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E) (hR : 0 < R)
-    (hy : Growth.PositiveSteady k m E R y) (ha : k 0 ≤ k 3 + k 4)
-    (hz' : 0.9 * E ≤ (y 1 + y 2))
-    (hr₀ : E ≤ 0.043 * y 4) {σ : ℝ} (hσ : 1 ≤ σ) (hl : 1.5 * y 7 * σ ≤ (y 1 + y 2))
-    (hc : E * ((cycleRate k m + k 10) / m) ≤ 0.5 * y 4 * σ)
-    (hf : (1.5 * σ * R + (y 1 + y 2) * ((cycleRate k m + k 10) / m)) * y 7 < y 6 * (y 1 + y 2)) :
+/-- Close the cycle comparison with a given peak bound for ADP-loaded sensor. -/
+theorem peak_close (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E) (hR : 0 < R)
+    (hy : Growth.PositiveSteady k m E R y) {σ : ℝ} (hσ : 1 ≤ σ)
+    {Y : ℝ} (hY : ∀ {S : Set State}, Core k m E R S → ∀ x ∈ S, x 6 ≤ Y)
+    (hbound : ∀ {S : Set State} {U : Filters.Index → ℝ}, Core k m E R S →
+      (∀ i, Peak S (obs y i) (U i)) →
+      U 4 ≤ (cycleRate k m + k 10) / m * U 6 →
+      (y 1 + y 2) * (U 0 - U 6) ≤ 1.5 * y 0 * σ * U 6)
+    (hf : (1.5 * σ * Y + (y 1 + y 2) * ((cycleRate k m + k 10) / m)) * y 7 <
+      (y 6 + y 7) * (y 1 + y 2)) :
     Global k m E R := by
   let c := (cycleRate k m + k 10) / m
   have h₇ := hy.2 7
   norm_num [envz_field] at h₇
   have hK := add_pos (add_pos (hk 9) (hk 10)) hm
-  have hsmall : (1.5 * σ * R + (y 1 + y 2) * c) * k 8 * y 0 < (k 9 + k 10 + m) * (y 1 + y 2) := by
+  have hsmall : (1.5 * σ * Y + (y 1 + y 2) * c) * k 8 * y 0 <
+      (k 9 + k 10 + m + k 8 * y 0) * (y 1 + y 2) := by
     apply lt_of_mul_lt_mul_right _ (hy.1 6).le
     linarith only [mul_lt_mul_of_pos_left hf hK,
-      congrArg (fun t => (1.5 * σ * R + (y 1 + y 2) * c) * t) h₇]
+      congrArg (fun t => (1.5 * σ * Y + (y 1 + y 2) * c - (y 1 + y 2)) * t) h₇]
   apply global_of_attractor hk hm hE hR y hy
   intro S hS _ w hw
   obtain ⟨M,h⟩ := peaks_exist hS ⟨w,hw⟩ y
@@ -45,16 +49,13 @@ theorem cycle_return (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E) (hR : 0 < R
     exact he.ge.trans (((h 3).bound x hx).trans
       ((comparison hk hm hy hS h (cycle_bounds hk hm)).2.2.2.1.trans
         (mul_le_mul_of_nonneg_left h₅ (div_pos (add_pos hq (hk 10)) hm).le)))
-  have hX := cycle_stock hk hm hy hS hu ha hz' hr₀ hσ hl (by
-    linarith only [mul_le_mul_of_nonneg_left hV hE.le,mul_le_mul_of_nonneg_right hc (hu 6).pos])
+  have hX := hbound hS hu hV
   have hh : U 6 = 0 := by
     by_contra hn
     have hp := lt_of_le_of_ne (hu 6).pos (Ne.symm hn)
     obtain ⟨x,hx,u,hb,hi,he⟩ := oriented hm hy hS hu 6
     norm_num [rhs,hi] at he
-    have hr : x 6 ≤ R := by
-      have ht' : x 4 + x 5 + x 6 + x 7 = R := congrFun (hS.totals x hx) 1
-      linarith only [ht',hS.nonneg x hx 4,hS.nonneg x hx 5,hS.nonneg x hx 7]
+    have hr := hY hS x hx
     have h₀ : (y 1 + y 2) * (u 0 - U 6) ≤ 1.5 * y 0 * σ * U 6 := by
       linarith only [hX,mul_le_mul_of_nonneg_left (hb 0).2 (add_pos (hy.1 1) (hy.1 2)).le]
     have h₄ : u 4 ≤ c * U 6 := (hb 4).2.trans hV
@@ -75,6 +76,34 @@ theorem cycle_return (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E) (hR : 0 < R
   apply ((h i).bound w hw).trans
   fin_cases i <;> norm_num <;> first | assumption | exact hz.le
 
+
+/-- The total regulator pool is an upper bound on free output. -/
+theorem cycle_close (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E) (hR : 0 < R)
+    (hy : Growth.PositiveSteady k m E R y) {σ : ℝ} (hσ : 1 ≤ σ)
+    (hbound : ∀ {S : Set State} {U : Filters.Index → ℝ}, Core k m E R S →
+      (∀ i, Peak S (obs y i) (U i)) →
+      U 4 ≤ (cycleRate k m + k 10) / m * U 6 →
+      (y 1 + y 2) * (U 0 - U 6) ≤ 1.5 * y 0 * σ * U 6)
+    (hf : (1.5 * σ * R + (y 1 + y 2) * ((cycleRate k m + k 10) / m)) * y 7 < y 6 * (y 1 + y 2)) :
+    Global k m E R := by
+  apply peak_close hk hm hE hR hy hσ (Y := R) _ hbound
+  · linarith only [hf,mul_pos (hy.1 7) (add_pos (hy.1 1) (hy.1 2))]
+  intro S hS x hx
+  have ht : x 4 + x 5 + x 6 + x 7 = R := congrFun (hS.totals x hx) 1
+  linarith only [ht,hS.nonneg x hx 4,hS.nonneg x hx 5,hS.nonneg x hx 7]
+
+/-- At a complex peak, the combined pool suffices to close the comparison. -/
+theorem cycle_return (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E) (hR : 0 < R)
+    (hy : Growth.PositiveSteady k m E R y) (ha : k 0 ≤ k 3 + k 4)
+    (hz' : 0.9 * E ≤ (y 1 + y 2))
+    (hr₀ : E ≤ 0.043 * y 4) {σ : ℝ} (hσ : 1 ≤ σ) (hl : 1.5 * y 7 * σ ≤ (y 1 + y 2))
+    (hc : E * ((cycleRate k m + k 10) / m) ≤ 0.5 * y 4 * σ)
+    (hf : (1.5 * σ * R + (y 1 + y 2) * ((cycleRate k m + k 10) / m)) * y 7 < y 6 * (y 1 + y 2)) :
+    Global k m E R := by
+  apply cycle_close hk hm hE hR hy hσ _ hf
+  intro S U hS hu hV
+  exact cycle_stock hk hm hy hS hu ha hz' hr₀ hσ hl (by
+    linarith only [mul_le_mul_of_nonneg_left hV hE.le,mul_le_mul_of_nonneg_right hc (hu 6).pos])
 
 /-- Global convergence via load and flux of the combined free and ATP-bound pool. -/
 theorem cycle_flux (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)

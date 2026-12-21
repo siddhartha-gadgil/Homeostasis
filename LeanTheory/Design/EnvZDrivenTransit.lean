@@ -20,12 +20,12 @@ variable {k : Fin 11 → ℝ} {m E R : ℝ} {y : State}
 
 /-- The transfer complex is driven by the donor stock and the free
 regulator error. Use instantaneous sensor and steady regulator. -/
-theorem transit_filter (hk : ∀ i, 0 < k i) (hm : 0 < m)
+theorem transfer_bound (hk : ∀ i, 0 < k i) (hm : 0 < m)
     (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
-    (h : ∀ i, Peak S (obs y i) (M i)) :
+    (h : ∀ i, Peak S (obs y i) (M i)) {P : ℝ} (hp : ∀ x ∈ S, x 3 ≤ P) :
     let L := k 5 * y 4 + k 6 + k 7 + m
     let g := k 7 * (k 5 * y 4) / L
-    let W := E * (M 4 + M 5) / y 4
+    let W := P * (M 4 + M 5) / y 4
     k 7 * M 5 ≤ g * (M 3 + W) ∧
     3 * (m + g) * M 3 ≤ 5 * (k 4 * M 2 + g * W) := by
   intro L g W
@@ -48,10 +48,7 @@ theorem transit_filter (hk : ∀ i, 0 < k i) (hm : 0 < m)
   have he (x) (hx : x ∈ S) :
       |k 7 * speed k m E R 5 x + L * (k 7 * obs y 5 x) -
         k 7 * (k 5 * y 4) * obs y 3 x| ≤ L * (g * W) := by
-    have he : x 0 + x 1 + x 2 + x 3 + x 5 + x 7 = E := congrFun (hS.totals x hx) 0
-    have hp : x 3 ≤ E := by
-      have hn := hS.nonneg x hx
-      linarith only [he,hn 0,hn 1,hn 2,hn 5,hn 7]
+    have hp := hp x hx
     have hr : x 4 + x 5 + x 6 + x 7 = R := congrFun (hS.totals x hx) 1
     have hr' : y 4 + y 5 + y 6 + y 7 = R := congrFun (equilibrium_totals hm y hy.2) 1
     have hs : x 4 - y 4 = -(obs y 4 x + obs y 5 x) := by
@@ -61,7 +58,7 @@ theorem transit_filter (hk : ∀ i, 0 < k i) (hm : 0 < m)
       rw [hs,abs_neg]
       exact (abs_add_le _ _).trans (add_le_add ((h 4).bound x hx) ((h 5).bound x hx))
     rw [equation hm hy hS x hx]
-    have hi : L * (g * W) = k 7 * k 5 * (E * (M 4 + M 5)) := by
+    have hi : L * (g * W) = k 7 * k 5 * (P * (M 4 + M 5)) := by
       have hrp := hy.1 4
       unfold g W
       field_simp
@@ -90,6 +87,21 @@ theorem transit_filter (hk : ∀ i, 0 < k i) (hm : 0 < m)
   constructor <;> linarith only [h₁,h₂ x hx,h₃,
     mul_le_mul_of_nonneg_left ((h 2).bound x hx) (hk 4).le]
 
+
+/-- The full sensor total bounds the available donor. -/
+theorem transit_filter (hk : ∀ i, 0 < k i) (hm : 0 < m)
+    (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
+    (h : ∀ i, Peak S (obs y i) (M i)) :
+    let L := k 5 * y 4 + k 6 + k 7 + m
+    let g := k 7 * (k 5 * y 4) / L
+    let W := E * (M 4 + M 5) / y 4
+    k 7 * M 5 ≤ g * (M 3 + W) ∧
+    3 * (m + g) * M 3 ≤ 5 * (k 4 * M 2 + g * W) := by
+  apply transfer_bound hk hm hy hS h
+  intro x hx
+  have he : x 0 + x 1 + x 2 + x 3 + x 5 + x 7 = E := congrFun (hS.totals x hx) 0
+  have hn := hS.nonneg x hx
+  linarith only [he,hn 0,hn 1,hn 2,hn 5,hn 7]
 
 /-- Compare the donor peak to the free sensor peak by the ratio of the
 steady pools. The other input accounts for varying free regulator. -/

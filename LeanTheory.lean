@@ -232,6 +232,11 @@ public import LeanTheory.Design.EnvZDrivenNucleotide
 public import LeanTheory.Design.EnvZDrivenCycle
 public import LeanTheory.Design.EnvZDrivenCycleGlobal
 public import LeanTheory.Design.EnvZDrivenCycleFamily
+public import LeanTheory.Design.EnvZDrivenDelivery
+public import LeanTheory.Design.EnvZDrivenSpeed
+public import LeanTheory.Design.EnvZDrivenLag
+public import LeanTheory.Design.EnvZDrivenLagGlobal
+public import LeanTheory.Design.EnvZDrivenLagFamily
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay
