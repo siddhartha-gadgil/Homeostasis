@@ -196,6 +196,7 @@ public import LeanTheory.Design.EnvZScaledFamily
 public import LeanTheory.Design.EnvZOutputShare
 public import LeanTheory.Design.EnvZOutputPools
 public import LeanTheory.Design.EnvZOutputExample
+public import LeanTheory.Design.EnvZPairedRates
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay

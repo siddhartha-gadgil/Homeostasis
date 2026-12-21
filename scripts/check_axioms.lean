@@ -816,3 +816,12 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Damping.concentration_readings
 #print axioms LeanTheory.CRN.Design.Critical.Damping.OutputExample.balances
 #print axioms LeanTheory.CRN.Design.Critical.Damping.OutputExample.separation
+#print axioms LeanTheory.CRN.Design.Critical.Paired.identify_pair
+#print axioms LeanTheory.CRN.Design.Critical.Paired.recovery
+#print axioms LeanTheory.CRN.Design.Critical.Paired.relative_unique
+#print axioms LeanTheory.CRN.Design.Critical.Paired.unique
+#print axioms LeanTheory.CRN.Design.Critical.Paired.closed_flux
+#print axioms LeanTheory.CRN.Design.Critical.Paired.odds_eq
+#print axioms LeanTheory.CRN.Design.Critical.Paired.paired_global
+#print axioms LeanTheory.CRN.Design.Critical.Paired.odds_le
+#print axioms LeanTheory.CRN.Design.Critical.Paired.example_pair

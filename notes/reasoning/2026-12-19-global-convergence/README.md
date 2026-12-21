@@ -766,3 +766,4 @@ without certified integration error bounds.
 [221](221_fraction.md) improves the competition and residence comparisons at 35-fold regulator abundance.
 [222](222_scaled.md) replaces a positive lower fraction by an absolute phosphorylated pool and permits competition growing with relative abundance.
 [223](223_output.md) replaces the chemical exit test by a comparison with a positive closed equilibrium.
+[224](224_paired.md) recovers all eleven rates relative to growth and certifies global stability from a closed and growing equilibrium pair.
