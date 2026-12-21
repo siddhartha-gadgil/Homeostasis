@@ -340,4 +340,13 @@ theorem scarce_global (hk : ∀ i, 0 < k i) (hE : 0 < E) :
   apply le_trans _ (pow_le_pow_left₀ hδ.le h 2)
   linarith only [(le_div_iff₀ (by positivity)).mp (le_min_iff.mp hr).2]
 
+/-- At the paper's unit-rate example the supply test is strict even though
+the uncorrected geometric mean exceeds dilution. -/
+theorem cap_example :
+    sensorCap (fun _ => 1) (1 / 2) * (3 / 5) * (regulatorCap (fun _ => 1) (1 / 2) * (3 / 5)) =
+      6 / 25 ∧ (6 / 25 : ℝ) < (1 / 2) ^ 2 ∧ (1 / 2 : ℝ) ^ 2 < (3 / 5) * (3 / 5) ∧
+      Global (fun _ => 1) (1 / 2) (3 / 5) (3 / 5) := by
+  refine ⟨?_,?_,?_,cap_global (fun _ => zero_lt_one) (by norm_num)
+    (by norm_num) (by norm_num) ?_⟩ <;> norm_num [sensorCap,regulatorCap,max_def]
+
 end LeanTheory.CRN.Design.Critical

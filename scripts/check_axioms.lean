@@ -430,3 +430,4 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.caps
 #print axioms LeanTheory.CRN.Design.Critical.cap_global
 #print axioms LeanTheory.CRN.Design.Critical.scarce_global
+#print axioms LeanTheory.CRN.Design.Critical.cap_example
