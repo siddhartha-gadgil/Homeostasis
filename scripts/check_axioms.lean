@@ -1063,3 +1063,17 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.tight_global
 #print axioms LeanTheory.CRN.Design.Critical.Driven.tight_family
 #print axioms LeanTheory.CRN.Design.Critical.Driven.tight_unbounded
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Passage.rows
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Passage.dissipation
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Passage.shifted
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Passage.linear
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Passage.Row.maximum
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Passage.compare
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Passage.one_side
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Passage.absolute
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Errors.wide_donor
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Errors.passage
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Mix.moderate_error
+#print axioms LeanTheory.CRN.Design.Critical.Driven.passage_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.passage_family
+#print axioms LeanTheory.CRN.Design.Critical.Driven.passage_unbounded

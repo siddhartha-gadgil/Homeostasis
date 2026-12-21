@@ -282,6 +282,10 @@ public import LeanTheory.Design.EnvZDrivenTight
 public import LeanTheory.Design.EnvZDrivenTightPeak
 public import LeanTheory.Design.EnvZDrivenTightGlobal
 public import LeanTheory.Design.EnvZDrivenTightFamily
+public import LeanTheory.Design.EnvZDrivenPassage
+public import LeanTheory.Design.EnvZDrivenPassageBox
+public import LeanTheory.Design.EnvZDrivenPassageGlobal
+public import LeanTheory.Design.EnvZDrivenPassageFamily
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay
