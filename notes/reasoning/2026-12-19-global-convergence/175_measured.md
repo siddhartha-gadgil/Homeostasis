@@ -282,3 +282,26 @@ and are uniformly bounded by compactness.
 This removes the need for an invariant measure for the sensor estimate.
 The strict numerical margin in 175 and 176 permits a gain slightly above
 1.011. The feedback and eventual pool estimates still need verification.
+
+## Free-pool displacement at every cluster point
+
+EnvZPotential solves the sensor Poisson equations explicitly and proves
+the exact compensated balance. A direct sign proof uses
+Oh + m(h+y) ≤ Ft ≤ α Bz = α Aa + α m(a+h) at equilibrium.
+When y≥αE this implies (O+m)h≤αAa. Since k a y=(K+m)h
+and O≤K, it gives the required k y β≤α A.
+
+EnvZPoolRange proves the extremum inequalities with the transfer
+share ρ. EnvZPoolBarrier treats zero dilution by the same W. There
+λ=0 and W'=−kβ a(y−y*), so W is nonincreasing above y*+E.
+Any state with y<R or p<E starts strictly below R+E. A cluster
+state with a=0 would force z=h=t=c=r=0 by nonnegative complete
+trajectories, hence p=E,y=R and W=R+E, a contradiction.
+
+EnvZPoolCluster proves Sensor.measured_pools for every cluster point
+of a single nonnegative trajectory on prescribed totals with positive
+reference equilibrium and the closed exception just stated. For
+R≥30E, f=(y*+h*)/R in [1/5,3/10] and α≤6/5 it gives (1) with
+B₀=(1+α)/30+ρδ, ρ=f+1/30 and δ=m/K as in note 176. No bound
+on δ is needed for this step. Next extend the bounds with arbitrarily
+small slack to the tail and close the gain argument.

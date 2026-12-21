@@ -349,3 +349,13 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Sensor.gram_gain
 #print axioms LeanTheory.CRN.Design.Sensor.window_gain
 #print axioms LeanTheory.CRN.Design.Sensor.physical_gain
+#print axioms LeanTheory.CRN.Design.Sensor.potential_exists
+#print axioms LeanTheory.CRN.Design.Sensor.Potential.bounds
+#print axioms LeanTheory.CRN.Design.Sensor.equilibrium_potential
+#print axioms LeanTheory.CRN.Design.Sensor.potential_balance
+#print axioms LeanTheory.CRN.Design.Sensor.potential_rate
+#print axioms LeanTheory.CRN.Design.Sensor.sample_control
+#print axioms LeanTheory.CRN.Design.Sensor.closed_barrier
+#print axioms LeanTheory.CRN.Design.Sensor.boundary_value
+#print axioms LeanTheory.CRN.Design.Sensor.pool_cluster
+#print axioms LeanTheory.CRN.Design.Sensor.measured_pools

@@ -764,3 +764,12 @@ two-input bound with any gain c>1.011 and an additive constant uniform
 in duration, including m=0. The complete build and axiom audit pass
 for 10,548 declarations. Next formalize the scalar pool identity and
 bounds in note 175 and the feedback estimates in notes 175–176.
+
+### Measured free-pool displacement
+
+Sensor.measured_pools verifies the two displacement bounds at every
+cluster point under R≥30E, 20–30% total phosphorylation and α≤6/5.
+The proof includes the Poisson potential, a closed boundary barrier
+and the extrema on complete limiting trajectories. Full build and
+axiom audit pass for 10,606 declarations. Remaining work includes
+the finite-window substrate feedback bound and numerical closure.

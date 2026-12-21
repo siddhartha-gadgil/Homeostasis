@@ -85,6 +85,10 @@ public import LeanTheory.Design.EnvZSensorInputs
 public import LeanTheory.Design.EnvZSensorResidual
 public import LeanTheory.Design.EnvZSensorAverage
 public import LeanTheory.Design.EnvZSensorWindow
+public import LeanTheory.Design.EnvZPotential
+public import LeanTheory.Design.EnvZPoolRange
+public import LeanTheory.Design.EnvZPoolBarrier
+public import LeanTheory.Design.EnvZPoolCluster
 public import LeanTheory.Design.EnvZEnergy
 public import LeanTheory.Design.EnvZExclusion
 public import LeanTheory.Design.EnvZFeasibility
