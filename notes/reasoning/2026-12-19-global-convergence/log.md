@@ -1191,3 +1191,5 @@ One exponential stage bounds temporal Fisher information by its loss plus entrop
 ### 173. Finite exchange
 
 A sharper information estimate and exponential factorization of the exit distribution allow a shorter derivative test at finite exchange rates.
+
+174. Cooperative comparison retains four successive reactions and two reverse steps. The sharp fourth-order onset gives a lower bound on response time independent of regulator abundance. Global convergence for arbitrary rates remains open.

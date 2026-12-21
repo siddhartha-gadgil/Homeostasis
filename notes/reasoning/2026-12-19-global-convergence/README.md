@@ -673,3 +673,5 @@ without certified integration error bounds.
 [Temporal Fisher estimate](172_fisher.md) removes the supply restriction from the abundant regulator and fast exchange theorem for every growth rate.
 
 [Finite exchange](173_finite.md) adds a test on total exit from the removal complex independent of its branching probability.
+
+[174](174_latency.md) gives a four-step transient bound, a minimum response time and a ceiling at positive growth.
