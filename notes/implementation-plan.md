@@ -621,3 +621,10 @@ The uniform relative residual estimate for note 180 (1) is proved on
 finite signal spans. Still needed are the skew derivative on invariant
 averages, identification of residuals and coefficient bounds, the limit
 argument, fixed-input branch estimate (2), and nonlinear estimates.
+
+LeanTheory.Design.EnvZInvariant builds. Phase.invariant_span and
+Phase.observable_bound use only standard axioms. The latter proves
+note 180 (1) for continuous signals on a compact measured space from
+pointwise derivative and relative error hypotheses. Verify the residuals
+for the actual EnvZ equations next. Existence of the invariant measure
+and convergence to the limiting configuration are separate tasks.

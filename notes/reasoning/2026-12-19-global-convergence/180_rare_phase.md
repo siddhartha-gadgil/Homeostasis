@@ -290,3 +290,22 @@ The application uses uniform convergence of the differentiated row
 coefficients to give R = o(S) in the sense R ≤ o(1) S. This application
 and construction of the skew derivative on invariant averages are
 still informal. The stable exponential argument for (2) is separate.
+
+### From pointwise derivatives to invariant averages
+
+[EnvZInvariant](../../../LeanTheory/Design/EnvZInvariant.lean) now
+proves this passage. Phase.uniform_derivative integrates the continuous
+derivative in the space of continuous functions, then evaluates at
+each point. Phase.translate_derivative passes through the bounded map
+to L². The pullbacks by measure-preserving maps are linear isometries.
+Differentiation at zero thus gives a well-defined skew map from the
+span of the signals to L², even in the presence of almost-everywhere
+dependencies (Phase.invariant_span).
+Phase.observable_bound combines this with the perturbation proof.
+For any compact space with a finite invariant Borel measure, jointly
+continuous translates starting at the identity, five continuous signals
+and their continuous derivatives along translates, pointwise R ≤ η S
+and θ ≥ −1/8 imply the integrated 1/8 estimate and the integrated
+five-signal energy bound. The constants are independent of the space,
+the measure and the flow. The model-specific bound on the four
+residuals, compact invariant set and measure construction remain separate.
