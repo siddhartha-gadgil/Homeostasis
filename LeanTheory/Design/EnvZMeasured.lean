@@ -6,7 +6,7 @@ Authors: LeanTheory contributors
 module
 
 public import LeanTheory.Design.EnvZTradeoff
-public import LeanTheory.Design.EnvZTurnover
+public import LeanTheory.Design.EnvZRemovalTest
 public import LeanTheory.Design.EnvZExcursion
 
 /-! # Convergence under abundance and competition inequalities -/
@@ -53,7 +53,7 @@ theorem measured_test (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 → ℝ)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (hR : 30 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
-    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5 ∨ turnoverTest k R) :
+    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5 ∨ turnoverTest k R ∨ removalTest k m E R f) :
     ∃ (l : Potential (freeze k x hk hx.1) (k 10)) (ρ a b N B : ℝ),
       x 6 + E ≤ ρ * R ∧ 0 ≤ ρ ∧ ρ < 1 ∧ 1 / x 6 ≤ a ∧
       1 / x 4 ≤ b ∧ 0 ≤ N ∧ a ^ 2 + b ^ 2 ≤ N ^ 2 ∧
@@ -99,7 +99,8 @@ theorem measured_test (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 → ℝ)
       linarith only [mul_le_mul_of_nonneg_right h₁ hE.le,mul_le_mul_of_nonneg_right h₂ hE.le,
         hh,hR,mul_le_mul_of_nonneg_left hR hα₀.le,
         mul_le_mul_of_nonneg_right hcomp hr.le]
-    obtain ⟨l,hl⟩ := turnover_potential k m E R f x hk hm hE hx tx hR hf hf₀ hf₁ hcomp
+    obtain ⟨l,hl⟩ := hcomp.elim (turnover_potential k m E R f x hk hm hE hx tx hR hf hf₀ hf₁)
+      (removal_potential k m E R f x hk hm hE hx tx hR hf hf₀)
     refine ⟨l,0,le_rfl,by norm_num,?_⟩
     unfold poolWidth
     linarith only [hR,mul_le_mul_of_nonneg_right hl hE.le]
@@ -128,16 +129,15 @@ theorem measured_test (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 → ℝ)
       (mul_pos (mul_pos hr hd') hp).le
 
 /-- Global convergence from arbitrary starting totals at positive
-dilution under regulator excess, moderate
-equilibrium phosphorylation (including bound OmpR-P), and a tradeoff
-between nucleotide competition and dilution. At zero dilution the fully
+dilution under regulator excess, moderate equilibrium phosphorylation
+(including bound OmpR-P), and one kinetic test. At zero dilution the fully
 phosphorylated stationary boundary solution is excluded and the
 initial totals must be the prescribed ones. -/
 theorem measured_global (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 → ℝ)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (hR : 30 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
-    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5 ∨ turnoverTest k R)
+    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5 ∨ turnoverTest k R ∨ removalTest k m E R f)
     (y : ℝ → Fin 8 → ℝ) (hy : m = 0 → ∀ t, 0 < t → envzCons (y t) = ![E, R])
     (hn : ∀ t, 0 < t → ∀ i, 0 ≤ y t i)
     (hd : ∀ t, 0 < t → ∀ i, HasDerivAt (fun s => y s i) (Phase.velocity k m E R (y t) i) t)
@@ -156,7 +156,7 @@ theorem measured_convergence (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 →
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (hR : 30 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
-    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5 ∨ turnoverTest k R)
+    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5 ∨ turnoverTest k R ∨ removalTest k m E R f)
     (y : ℝ → Fin 8 → ℝ) (hy : ∀ t, 0 < t → envzCons (y t) = ![E, R])
     (hn : ∀ t, 0 < t → ∀ i, 0 ≤ y t i)
     (hd : ∀ t, 0 < t → ∀ i, HasDerivAt (fun s => y s i) (Phase.velocity k m E R (y t) i) t)
@@ -173,7 +173,7 @@ theorem measured_return (k : Fin 11 → ℝ) (m E R f : ℝ) (x : Fin 8 → ℝ)
     (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E, R])
     (hR : 30 * E ≤ R) (hf : x 6 + x 7 = f * R) (hf₀ : 1 / 5 ≤ f) (hf₁ : f ≤ 3 / 10)
-    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5 ∨ turnoverTest k R)
+    (hcomp : ratio k + 9 * (m / (k 9 + k 10)) ≤ 6 / 5 ∨ turnoverTest k R ∨ removalTest k m E R f)
     (y : ℝ → Fin 8 → ℝ)
     (hn : ∀ t, 0 < t → ∀ i, 0 ≤ y t i)
     (hd : ∀ t, 0 < t → ∀ i, HasDerivAt (fun s => y s i) (Phase.velocity k m E R (y t) i) t) :

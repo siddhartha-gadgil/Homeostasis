@@ -408,6 +408,12 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Sensor.branch_budget
 #print axioms LeanTheory.CRN.Design.Sensor.turnover_width
 #print axioms LeanTheory.CRN.Design.Sensor.turnover_potential
+#print axioms LeanTheory.CRN.Design.Sensor.removal_potential
+#print axioms LeanTheory.CRN.Design.Sensor.removal_pair
+#print axioms LeanTheory.CRN.Design.Sensor.removal_time
+#print axioms LeanTheory.CRN.Design.Sensor.fastBranch_balances
+#print axioms LeanTheory.CRN.Design.Sensor.fastBranch_test
+#print axioms LeanTheory.CRN.Design.Sensor.fastBranch_strict
 #print axioms LeanTheory.CRN.Design.Sensor.rare_balances
 #print axioms LeanTheory.CRN.Design.Sensor.rare_test
 #print axioms LeanTheory.CRN.Design.Sensor.unbounded_competition

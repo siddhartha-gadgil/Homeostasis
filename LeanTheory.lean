@@ -97,6 +97,8 @@ public import LeanTheory.Design.EnvZSmallGain
 public import LeanTheory.Design.EnvZGainConvergence
 public import LeanTheory.Design.EnvZTradeoff
 public import LeanTheory.Design.EnvZTurnover
+public import LeanTheory.Design.EnvZRemovalTest
+public import LeanTheory.Design.EnvZRemovalExample
 public import LeanTheory.Design.EnvZMeasured
 public import LeanTheory.Design.EnvZRelaxation
 public import LeanTheory.Design.EnvZExcursion
