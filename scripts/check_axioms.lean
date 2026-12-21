@@ -948,3 +948,13 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.excess_small
 #print axioms LeanTheory.CRN.Design.Critical.Driven.excess_family
 #print axioms LeanTheory.CRN.Design.Critical.Driven.realize_output
+#print axioms LeanTheory.CRN.Design.Critical.Driven.nucleotide_full
+#print axioms LeanTheory.CRN.Design.Critical.Driven.recycle_pos
+#print axioms LeanTheory.CRN.Design.Critical.Driven.recycle_bounds
+#print axioms LeanTheory.CRN.Design.Critical.Driven.recycle_input
+#print axioms LeanTheory.CRN.Design.Critical.Driven.recycle_split
+#print axioms LeanTheory.CRN.Design.Critical.Driven.recycle_stock
+#print axioms LeanTheory.CRN.Design.Critical.Driven.recycle_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.recycle_pools
+#print axioms LeanTheory.CRN.Design.Critical.Driven.recycle_family
+#print axioms LeanTheory.CRN.Design.Critical.Driven.recycle_unbounded

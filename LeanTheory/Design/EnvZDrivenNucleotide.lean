@@ -22,10 +22,11 @@ open Lifted
 
 /-- If release from ADP is no faster than total chemical exit from ATP,
 the nucleotide contrast retains the full free plus ATP capacity. -/
-theorem nucleotide_release (hk : ∀ i, 0 < k i) (hm : 0 < m)
+theorem nucleotide_full (hk : ∀ i, 0 < k i) (hm : 0 < m)
     (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
     (h : ∀ i, Peak S (obs y i) (M i)) (ha : k 0 ≤ k 3 + k 4) :
-    (y 1 + y 2) * ((k 0 + m) * M 0 - k 0 * M 6) ≤ k 1 * y 1 * M 3 := by
+    (y 1 + y 2) * ((k 0 + m) * M 0 - k 0 * M 6) + k 1 * y 1 * M 0 ≤
+      k 1 * y 1 * M 3 := by
   obtain ⟨w,hw,_⟩ := (h 0).attained
   have hf : Continuous (contrast k y) :=
     (continuous_const.mul (Filters.cont y 0)).sub (continuous_const.mul (Filters.cont y 2))
@@ -53,14 +54,22 @@ theorem nucleotide_release (hk : ∀ i, 0 < k i) (hm : 0 < m)
     abs_of_pos (mul_pos (hk 0) (hk 2))] at hh
   have ht := hy.2 2
   norm_num [envz_field] at ht
-  have hu : (m + (k 3 + k 4) + k 2) * ((k 0 + m) * M 0 - k 0 * M 6) ≤
-      (m + (k 3 + k 4)) * k 1 * M 3 := by
+  have hu : (m + (k 3 + k 4) + k 2) * ((k 0 + m) * M 0 - k 0 * M 6) +
+      (m + (k 3 + k 4)) * k 1 * M 0 ≤ (m + (k 3 + k 4)) * k 1 * M 3 := by
     linarith only [hh,mul_le_mul_of_nonneg_left ((h 0).bound x hx) hq,
       mul_le_mul_of_nonneg_left ((h 6).bound x hx) (mul_pos (hk 0) (hk 2)).le,
-      mul_le_mul_of_nonneg_left h₀ hD.le,mul_nonneg (mul_pos hD (hk 1)).le (h 0).pos]
+      mul_le_mul_of_nonneg_left h₀ hD.le]
   apply le_of_mul_le_mul_left _ hD
   linarith only [mul_le_mul_of_nonneg_left hu (hy.1 1).le,
     congrArg (fun t => t * ((k 0 + m) * M 0 - k 0 * M 6)) ht]
+
+/-- The earlier estimate without the restoring term. -/
+theorem nucleotide_release (hk : ∀ i, 0 < k i) (hm : 0 < m)
+    (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
+    (h : ∀ i, Peak S (obs y i) (M i)) (ha : k 0 ≤ k 3 + k 4) :
+    (y 1 + y 2) * ((k 0 + m) * M 0 - k 0 * M 6) ≤ k 1 * y 1 * M 3 := by
+  linarith only [nucleotide_full hk hm hy hS h ha,
+    mul_nonneg (mul_pos (hk 1) (hy.1 1)).le (h 0).pos]
 
 /-- At a peak of ATP displacement, conservation bounds the driving pool. -/
 theorem nucleotide_atp (hk : ∀ i, 0 < k i) (hm : 0 < m)

@@ -780,3 +780,4 @@ without certified integration error bounds.
 [235](235_atp.md) includes ATP residence time in the supply bound and permits high ATP occupancy under a rate ordering.
 [236](236_lag.md) removes the nucleotide ordering and the output floor with a donor speed bound.
 [237](237_excess.md) removes the abundance restriction and permits every interior phosphorylation fraction under two supply comparisons.
+[238](238_recycle.md) includes ADP residence and proves convergence with unbounded ATP-cycle capacity relative to replacement.
