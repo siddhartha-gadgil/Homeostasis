@@ -23,9 +23,9 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo ccd083553ca05a6a4c3ca2bd4b58ec219fa4b0df/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 6a7d91e2b88f65779297df5e6a585b2121bdcb75/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo ccd083553ca05a6a4c3ca2bd4b58ec219fa4b0df/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 6a7d91e2b88f65779297df5e6a585b2121bdcb75/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -7995,15 +7995,34 @@ inference. The abundance, phosphorylation and kinetic conditions
 remain to be established together in one setting.
 
 \Needspace{12\baselineskip}
-\textbf{Proof. Bounding both free regulator pools.}
-Suppose a compact interior invariant set on the prescribed totals
-avoids the equilibrium. Take invariant averages there, denote
-equilibrium differences by $\Delta$, and write $s=\partial_\tau+m$.
-Put
+\textbf{Bounding both free regulator pools.}
+The two free forms of OmpR determine how rapidly the sensor
+enters its transfer and removal complexes. A fraction measured
+across all phosphorylated forms constrains both free pools at
+late times under the following hypotheses.
+
+\begin{theorem}[Free OmpR pools at all accumulation points]
+\label{thm:measuredpools}
+Take positive reaction rates, $m\ge0$, $E>0$, $I\ge30E$
+and a positive equilibrium on these totals with
 \[
- x=\frac{y_*+h_*}{I},\quad K=N+O,\quad
- \beta=O/K,\quad\alpha=\frac{CF}{B(D+F)},\quad g=br_* .
+ x=\frac{y_*+h_*}{I}\in[1/5,3/10],\qquad
+ \alpha=\frac{CF}{B(D+F)}\le6/5 .
 \]
+Write $K=N+O$, $\delta=m/K$, $e=1/30$, $\rho=x+e$ and
+\[
+ B_0=(1+\alpha)e+\rho\delta,\quad B_1=B_0+e,\quad A_0=B_0+\rho e .
+\]
+Consider a nonnegative forward solution with these prescribed
+totals. At $m=0$ assume $y<I$ or $p<E$ at some positive time.
+Every accumulation point as time tends to infinity satisfies
+\[
+            |y-y_*|\le IA_0,\qquad |r-r_*|\le IB_1 .
+\]
+\end{theorem}
+\begin{proof}
+Write $\Delta$ for deviations from equilibrium,
+$s=\partial_\tau+m$, $\beta=O/K$ and $g=br_*$.
 Let $G$ be the column generator of the sensor reactions on
 $\xi=(z,a,h,t,p,c)^\top$ without dilution, freezing $r,y$ at
 $r_*,y_*$. The association rates per sensor are then $g,ky_*$.
@@ -8020,14 +8039,15 @@ with $\ell_z=0$. The equations are
 \]
 The last equation determines $\lambda\ge0$. Indeed
 $B\ell_a+C\ell_t+\lambda$ increases strictly and is nonpositive
-at zero because $k\beta y_*\le A\alpha$. For this last inequality
-use the \gc{06_logarithm.md}{shifted balance}
+at zero because $k\beta y_*\le A\alpha$. To see the sign
+directly, the equilibrium balances give
 \[
- k\beta a_*(Y-y_*)=m(E+y_*-L_*^0),\qquad
- L_*^0=(1+\alpha)a_*+z_*+\frac D{D+F}t_*+(\alpha+\beta)h_*
- \le(1+\alpha)E<E+y_* .
+ Oh_*+m(h_*+y_*)=Jc_*\le Ft_*\le\alpha Bz_*
+       =\alpha Aa_*+\alpha m(a_*+h_*).
 \]
-Here $y_*\ge5E>\alpha E$. Thus $-1\le\ell_c\le\ell_p\le0$, $-1\le\ell_t\le0$ and
+Since $y_*\ge 5E\ge\alpha E$, we get $(O+m)h_*\le\alpha Aa_*$.
+Use $ka_*y_*=(K+m)h_*$ and $\beta(K+m)\le O+m$ to conclude.
+Thus $-1\le\ell_c\le\ell_p\le0$, $-1\le\ell_t\le0$ and
 $0\le\ell_a\le\alpha$. Define
 \[
  L=\ell\xi-h,\quad M=L+c+h,\quad W=y-L=I-r-M,\quad
@@ -8035,11 +8055,26 @@ $0\le\ell_a\le\alpha$. Define
 \]
 Then $sW=\lambda E-qa\Delta y+d\Delta r$ with $d=\lambda p/r_*$.
 In particular $\lambda E=mW_*\le m(y_*+E)$.
-Put
-\[
- e=1/30,\qquad \rho=x+e,\qquad B_0=(1+\alpha)e+\rho\delta,
- \qquad B_1=B_0+e,\qquad A_0=B_0+\rho e .
-\]
+\proofs{\lean{EnvZPotential}{36}{potential_exists},
+\lean{EnvZPotential}{115}{equilibrium_potential},
+\lean{EnvZPotential}{176}{potential_balance}.}
+
+At $m=0$ this same compensated output excludes the fully
+phosphorylated boundary state from the cluster set. Indeed
+$\lambda=0$, so $W'=-k\beta a(y-y_*)$. Since $L\ge-E$,
+$W$ cannot increase above $y_*+E<I+E$. At the stipulated
+positive time $W<I+E$. Equality would require both $y=I$
+and $L=-E$, so $c=h=r=0$ and the coefficient bounds, with
+$\ell_t=-F/(D+F)>-1$, force $p=E$. Thus $W$ remains uniformly
+below $I+E$ thereafter. If a cluster state had $a=0$, lift it
+to a complete nonnegative limiting path. Each vanishing species
+has zero derivative there. The $a$ row forces $z=h=0$, the
+$z$ row gives $t=c=0$, and then $p=E$ and the $c$ row imply
+$r=0$. Hence $y=I$ and $W=I+E$, impossible.
+\proofs{\lean{EnvZPoolBarrier}{61}{closed_barrier},
+\lean{EnvZPoolBarrier}{97}{Potential.start},
+\lean{EnvZPoolBarrier}{126}{boundary_value}.}
+
 The coefficient ranges of $L,M$ lie within
 $[-1,\alpha+\lambda/K]$ and $[-1,1+\alpha+\lambda/K]$
 respectively. Their oscillations on the sensor simplex are
@@ -8048,11 +8083,35 @@ Since $r_*+y_*+E\ge I$ we have $d\le\rho(m+d)$ and
 \[
  (s+qa+d)\Delta W=-qa\Delta L-d\Delta M .
 \]
-At either extremum, $\Delta W$ is a convex combination of
+Take extrema of $W$ on the compact cluster set. Along the
+complete paths through them $W'=0$ and $m+qa+d>0$, by
+the boundary argument if $m=0$. Thus $\Delta W$ at either
+extremum is a convex combination of
 $0,-\Delta L,-\Delta M$, with last weight at most $\rho$.
-Adding $\Delta L$ at any time and using $0\le M-L\le E$
+Adding $\Delta L$ at any cluster point and using $0\le M-L\le E$
 gives $|\Delta y|\le IA_0$. Adding $\Delta M$ instead gives
 $|\Delta r|\le IB_1$.
+
+\end{proof}
+\proofs{\lean{EnvZPoolRange}{50}{transfer_share},
+\lean{EnvZPoolRange}{67}{extremum},
+\lean{EnvZPoolRange}{102}{sample_control},
+\lean{EnvZPoolCluster}{123}{measured_pools}.}
+
+No upper bound on $\delta$ is needed here, though a large
+$\delta$ can make the bounds uninformative. They concern
+accumulation points and allow transient excursions. Applying
+them to data requires equilibrium phosphorylation and abundance
+in the same conditions as the kinetic test. The two published
+measurements above do not jointly verify these hypotheses.
+
+\textbf{Proof of Theorem~\ref{thm:measured}.}
+Suppose a compact interior invariant set on the prescribed
+totals avoids the equilibrium. Take invariant averages on a
+minimal such set. Every point of it is an accumulation point
+of a forward trajectory there, so the preceding bounds apply.
+Retain $s,\Delta,g,\lambda,q,L,M,W$ and the other notation
+from the proof of Theorem~\ref{thm:measuredpools}.
 
 \textbf{Two inputs to the sensor dynamics.}
 Use root mean square norms for the invariant probability and put
@@ -9374,7 +9433,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo ccd083553ca05a6a4c3ca2bd4b58ec219fa4b0df/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 6a7d91e2b88f65779297df5e6a585b2121bdcb75/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -9748,7 +9807,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo ccd083553ca05a6a4c3ca2bd4b58ec219fa4b0df/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 6a7d91e2b88f65779297df5e6a585b2121bdcb75/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -9790,8 +9849,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo ccd083553ca05a6a4c3ca2bd4b58ec219fa4b0df/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo ccd083553ca05a6a4c3ca2bd4b58ec219fa4b0df/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 6a7d91e2b88f65779297df5e6a585b2121bdcb75/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 6a7d91e2b88f65779297df5e6a585b2121bdcb75/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -10018,7 +10077,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo ccd083553ca05a6a4c3ca2bd4b58ec219fa4b0df/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 6a7d91e2b88f65779297df5e6a585b2121bdcb75/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
