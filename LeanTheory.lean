@@ -144,6 +144,7 @@ public import LeanTheory.Design.EnvZJointEnergy
 public import LeanTheory.Design.EnvZJointTransfer
 public import LeanTheory.Design.EnvZJointGlobal
 public import LeanTheory.Design.EnvZShareNumbers
+public import LeanTheory.Design.EnvZShareBudget
 public import LeanTheory.Design.EnvZShareGlobal
 public import LeanTheory.Design.EnvZStockExample
 public import LeanTheory.Design.EnvZWeightedNorm

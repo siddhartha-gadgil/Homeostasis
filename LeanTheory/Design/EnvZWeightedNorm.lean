@@ -52,7 +52,7 @@ theorem weighted_center (d : Fin 6 → C(Y, ℝ)) (f : C(Y, ℝ)) (w c : Fin 6 �
 
 def Width {q : Chain} {O : ℝ} (l : Potential q O) (x : Fin 8 → ℝ) (E B : ℝ) :=
   (1 + l.a + l.extra) * E ≤ B ∨ E + 2 * (l.a + l.extra) * (x 0 + x 7) ≤ B ∨
-    ((O + l.rate) / q.K ≤ 1 ∧ E + 2 * l.a * (E - (x 0 + x 7)) ≤ B)
+    (E + 2 * (l.a + l.extra) * (E - (x 0 + x 7)) + 2 * l.extra * x 0 ≤ B)
 
 theorem width_norms {q : Chain} {O : ℝ} (l : Potential q O) (ho : 0 ≤ O)
     (hK : O ≤ q.K) (x : Fin 8 → ℝ) (y : C(Y, Fin 8 → ℝ)) (E R T B : ℝ)
@@ -84,8 +84,8 @@ theorem width_norms {q : Chain} {O : ℝ} (l : Potential q O) (ho : 0 ≤ O)
   have hu : 0 ≤ U := add_nonneg ha h₃
   have hu' : l.a ≤ U := le_add_of_nonneg_right h₃
   let r : Fin 6 → ℝ := if (E + 2 * U * (x 0 + x 7) ≤ B)
-    then ![0, U, U, 0, 0, 0] else ![l.a, 0, 0, l.a, l.a, l.a]
-  let m := if (E + 2 * U * (x 0 + x 7) ≤ B) then (0 : ℝ) else l.a
+    then ![0, U, U, 0, 0, 0] else ![U, l.extra, 0, U, U, U]
+  let m := if (E + 2 * U * (x 0 + x 7) ≤ B) then (0 : ℝ) else U
   have hr (i) : 0 ≤ r i := by
     unfold r
     split <;> fin_cases i <;> norm_num <;> assumption
@@ -96,10 +96,15 @@ theorem width_norms {q : Chain} {O : ℝ} (l : Potential q O) (ho : 0 ≤ O)
       simp [Fin.sum_univ_succ,index]
       linarith only [h]
     rename_i h
-    have hb := (hB.resolve_left h).2
-    simp [Fin.sum_univ_succ,index]
-    linarith only [hb,congrArg (fun z => l.a * z) he]
+    have hb := hB.resolve_left h
+    simp [Fin.sum_univ_succ,index,U]
+    linarith only [hb,congrArg (fun z => (l.a+l.extra) * z) he]
   have hh₀ : l.a ≤ H := le_add_of_nonneg_right (div_nonneg (add_nonneg ho l.nonneg) q.hK.le)
+  have hU : U ≤ H := by
+    unfold U H
+    exact add_le_add le_rfl (max_le (div_nonneg (add_nonneg ho l.nonneg) q.hK.le)
+      (sub_le_self _ zero_le_one))
+  have hUa : U = l.a + l.extra := rfl
   have hh : H ≤ 1 + m + r 2 := by
     unfold r m
     split
@@ -107,8 +112,7 @@ theorem width_norms {q : Chain} {O : ℝ} (l : Potential q O) (ho : 0 ≤ O)
       linarith only [hH.2]
     rename_i h
     norm_num
-    unfold H
-    linarith only [(hB.resolve_left h).1]
+    linarith only [hH.2]
   have bound := fun f c b h j => weighted_center ν (deviations x y) f (x ∘ index) c
     (m-1) b E T hw r h hr hs j hd
   refine ⟨?_,?_,hg⟩

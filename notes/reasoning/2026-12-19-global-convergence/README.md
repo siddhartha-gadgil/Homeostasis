@@ -733,3 +733,5 @@ without certified integration error bounds.
 [202](202_joint.md) removes the catalytic flux comparison by combining dilution and catalytic damping.
 
 [203](203_share.md) removes the sensor occupancy hypothesis by compensating for bound OmpR-P in the sensor gain.
+
+[204](204_allocation.md) allows a kinetic turnover comparison in place of the growth load bound.

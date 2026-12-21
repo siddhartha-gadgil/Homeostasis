@@ -580,3 +580,8 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Damping.abundance
 #print axioms LeanTheory.CRN.Design.Critical.Damping.trace_balances
 #print axioms LeanTheory.CRN.Design.Critical.Damping.trace_separation
+#print axioms LeanTheory.CRN.Design.Critical.Damping.allocation
+#print axioms LeanTheory.CRN.Design.Critical.Damping.budget
+#print axioms LeanTheory.CRN.Design.Critical.Damping.alternatives
+#print axioms LeanTheory.CRN.Design.Critical.Damping.slow_balances
+#print axioms LeanTheory.CRN.Design.Critical.Damping.slow_separation

@@ -96,7 +96,10 @@ theorem return_attractor (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
     linarith only [he,hw,
       mul_le_mul_of_nonneg_right hα (mul_pos (add_pos_of_pos_of_nonneg (hk 0) hm) hE).le,
       mul_le_mul_of_nonneg_right hbound hm'.le]
-  have width : Width l x E B := .inr (.inr ⟨hO,small hX hXb x rfl⟩)
+  have width : Width l x E B := by
+    have hex : l.extra = 0 := max_eq_left (sub_nonpos.mpr hO)
+    right; right
+    simpa [hex] using small hX hXb x rfl
   have band {S : Set State} (hS : Core k m E R S)
       (hbar : m = 0 → ∀ z ∈ S, 0 < W k z) (u : State) (hu : u ∈ S) :
       l.a * E - B ≤ l.L u ∧ l.L u ≤ l.a * E - B + B := by
