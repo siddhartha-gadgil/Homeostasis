@@ -44,8 +44,8 @@ theorem certificates (l h a b d ω : ℝ) (hl : 0 < l) (hh : 0 < h)
   have hW : 0 ≤ w := hw
   constructor
   · have e : pair Q Q + 2 * b * h * Q.re =
-        d ^ 2 * (x ^ 2 + L * x + h ^ 2) + 2 * b * d * h ^ 2 + 
-        x * (w * h ^ 2 + (b ^ 2 + 2 * d * b) * L + 
+        d ^ 2 * (x ^ 2 + L * x + h ^ 2) + 2 * b * d * h ^ 2 +
+        x * (w * h ^ 2 + (b ^ 2 + 2 * d * b) * L +
         x * (h ^ 2 + b ^ 2 + w * L + 2 * d * b + x * (L + w + x))) := by
       simp [pair, Q, T, P, s, x, L, w]
       ring
@@ -57,8 +57,8 @@ theorem certificates (l h a b d ω : ℝ) (hl : 0 < l) (hh : 0 < h)
       ring
     rw [e]
     positivity
-  · have e : pair (s * T) Q = x * ((w + d) * h ^ 2 + b ^ 2 * l ^ 2 + 2 * b * a * l * h + 
-        2 * b * h ^ 2 + d * b * (L + h) + 
+  · have e : pair (s * T) Q = x * ((w + d) * h ^ 2 + b ^ 2 * l ^ 2 + 2 * b * a * l * h +
+        2 * b * h ^ 2 + d * b * (L + h) +
         x * ((h - b) ^ 2 + (w + d) * L + d * b + x * (L + w + d + x))) := by
       simp [pair, Q, T, P, s, x, L, w]
       ring
