@@ -24,7 +24,7 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo a7ca6843634f1bc3dbd4ccc3dd44d14676df7373/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo cb59e387fe2804081773ee77a936e8a1c30c4d2c/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -6275,6 +6275,126 @@ Indeed the integral over one time unit of the corresponding
 two squared adjoint components controls the initial squared
 norm uniformly on $K$. Thus both binding directions cannot
 simultaneously escape detection by this measure.
+
+\Needspace{15\baselineskip}
+\subsection*{The least forcing needed to sustain a cycle}
+Just above a hypothetical last failure, every unforced mixture
+settles. How little extra binding flux could maintain a cycle
+away from equilibrium? Minimizing the integrated squared changes
+in the two fluxes gives a second necessary condition for failure.
+The cost measures a mathematical perturbation of reaction currents.
+It has no assumed relation to cellular energy expenditure.
+
+Write $f_m$ for the field on the six coordinates above,
+$B_0=(d_b,d_k)$ and $\pi$ for a covector. Put
+\[
+ Q(w)=\binom{b w_p w_r}{k w_a w_y},\qquad
+ \mathcal H_m(x,\pi)=\pi^\top f_m(x)+\tfrac12|B_0^\top\pi|^2 ,
+\]
+where $w_p,w_y$ follow from conservation of the two totals.
+The quadratic part of $f_m$ is $B_0Q$.
+
+\begin{theorem}[Periodic orbits of zero Hamiltonian]\label{thm:action}
+If convergence fails at some growth rate, there are
+$m_n\downarrow m_*$ strictly above the last failure and
+nonconstant periodic solutions of periods $T_n$ satisfying
+\[
+ x'=f_{m_n}(x)+B_0u,\quad u=B_0^\top\pi,\quad
+ \pi'=-Df_{m_n}(x)^\top\pi,\quad \mathcal H_{m_n}(x,\pi)=0 .
+\]
+The states stay in a common compact interior region separated
+from the limiting equilibria. Every species has period variance
+bounded away from zero, yet
+$0<\int_0^{T_n}|u|^2\,d\tau\to0$ and $\|\pi\|_\infty\to0$.
+Conversely, such a sequence with compact separation and vanishing
+covectors gives failure at the limiting growth.
+
+Write $f=f_{m_n}$ and integrate over one period. For every
+periodic variation $w$ and input $v$ with $w'=Df(x)w+B_0v$,
+\[
+                 2\int u^\top Q(w)\le\int |v|^2 .
+\]
+For $d=x-x_*$ relative to the unforced equilibrium at $m_n$,
+\[
+ \int u^\top Q(d)=\int |u|^2,\qquad
+ \int |Q(d)|^2\ge3\int |u|^2 .
+\]
+\end{theorem}
+
+The nonzero periodic adjoint gives a multiplier one for
+$w'=Df(x)w$. Here the added fluxes are held fixed when the
+state varies. On the orbit one can reproduce the fluxes by
+adding $u_1/(pr)$ and $u_2/(ay)$ to $b,k$ respectively.
+These rate changes tend to zero in every fixed smooth norm.
+Holding those rates fixed under a state perturbation changes
+the derivative, since the products $pr,ay$ then vary.
+The multiplier conclusion need not carry over. The criterion
+is conditional and gives no example of autonomous oscillation.
+
+\textbf{Minimizing over periods.} At $m_*$ remove a small open
+attracting ellipsoid around the positive equilibrium from the
+compact class. At zero growth also impose the small lower
+barrier on $W$ from Theorem~\ref{thm:entrainment}. Choose these
+cuts so the retained set $K_0$ still contains a compact invariant
+set disjoint from equilibria. No entire trajectory in $K_0$
+touches its boundary. The production equations exclude zero
+species, and the field crosses each remaining face strictly.
+The field is bounded away from zero there, so the short-time
+flow expansion excludes a period $T_0$ for some small $T_0>0$.
+
+Minimize $\tfrac12\int|u|^2$ over loops in $K_0$ with periods
+$T\ge T_0$ and square-integrable additive controls.
+Closing integer returns as in Theorem~\ref{thm:entrainment}
+gives arbitrarily small costs at $m_*$. The additive directions
+differ from the rate directions only by positive scalar factors
+on the interior orbit. Six pulse amplitudes therefore suffice
+to adjust each loop to a slightly larger growth rate by the
+implicit function theorem. Choose the increments decreasing to
+zero so the costs still tend to zero.
+
+At each such fixed growth, all unforced starts in $K_0$ enter
+the ellipsoid within a common finite time by global convergence,
+strict inward crossing and compactness. Gronwall's inequality
+and Cauchy--Schwarz give a positive minimum cost to stay in
+$K_0$ for that duration. Partitioning into such intervals bounds
+the periods at bounded cost for this growth. Rescale to unit time
+and extract converging periods, weakly converging controls in
+$L^2$ and uniformly converging paths. The integral equations pass
+to the limit and lower semicontinuity gives a minimizer.
+Its cost is positive since no unforced loop remains in $K_0$.
+
+The minimizing costs vanish along the sequence. Since $T_n\ge T_0$,
+the periodic extensions have vanishing cost on every bounded
+interval uniformly under translation. Every translated limit
+is an entire unforced trajectory at $m_*$ in $K_0$. This gives
+uniform separation from the faces and excludes periods tending
+to $T_0$ or constant minimizers after discarding finitely many
+terms. The period distributions have invariant limits by averaging
+derivatives of smooth observables. The \gc{35_gap.md}{variance
+bound} applies. The same compactness argument with vanishing
+covectors proves the converse.
+
+\textbf{Stationarity and second variation.} The endpoint
+derivative is onto by the same adjoint calculation as before.
+With all inequality constraints slack we can solve the loop
+constraint for six pulse amplitudes. Adding
+$\int\pi^\top(x'-f-B_0u)$ to the cost gives the stated equations
+by stationarity in $x,u$, with matching endpoint covectors.
+Varying the period on unit time gives zero mean Hamiltonian,
+which is constant by the equations. At fixed period the second
+variation is nonnegative on the constraint tangent space,
+giving the inequality since $D^2f[w,w]=2B_0Q(w)$.
+
+On unit intervals the integral of $|B_0^\top\pi|^2$ controls
+the squared initial covector norm uniformly. Otherwise a translated
+limit normalized to initial norm one would annihilate both columns,
+contradicting the endpoint argument. Thus $\|\pi\|_\infty\to0$.
+Differentiating the equations successively gives the same for each
+fixed derivative of $\pi$ and uniform bounds for derivatives of $x$,
+justifying the rate estimates. Finally
+$d'=Df(x)d+B_0(u-Q(d))$. Integrating $(\pi^\top d)'$ gives the
+first identity. Taking $w=d$, $v=u-Q(d)$ in the second variation
+gives the factor three. See the \gc{167_action.md}{variational proof}.
 
 \page{A dilution bound using only phosphate acquisition and removal}
 \label{sec:phosphatedilution}
