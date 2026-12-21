@@ -22,7 +22,7 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 86d100c357b401a4ad280bb0f3f3d2647d39a4ec/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo eab2173c6cf266977d15d3a6691ea917859f68a3/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -133,7 +133,9 @@ ranges with an unspecified abundance cutoff.
 \textbf{Slow growth.} The sensor allocation tests in
 Sections~\ref{sec:slow} and~\ref{sec:unequal} allow rapid or finite
 capture of EnvZ-P under different rate assumptions. These tests
-require comparing doubling time with reaction times.
+require comparing doubling time $(\log 2)/m$ with reaction times.
+Even very slow growth can matter when phosphate delivery is
+slower still (Corollary~\ref{cor:delivery}).
 
 \textbf{A mechanism suggested by osmosensing.} Osmolytes affect
 autophosphorylation of the cytoplasmic domain of EnvZ \cite{Wang}.
@@ -162,8 +164,9 @@ the fractions measured after sucrose or procaine treatment
 rapid dilution and EnvZ excess give further tests
 (Sections~\ref{sec:independent}, \ref{sec:area} and~\ref{sec:delays}).
 Theorem~\ref{thm:rateorder} bounds relaxation across all abundances
-using only rate comparisons. At zero growth the boundary convention
-of Section~\ref{sec:boundary} applies.
+using only rate comparisons. Theorem~\ref{thm:fluxform}
+instead uses the predicted equilibrium for a specified set of rates.
+At zero growth the convention of Section~\ref{sec:boundary} applies.
 
 \textbf{An abundance experiment.} Varying EnvZ at fixed OmpR
 and osmotic conditions while measuring both free and total OmpR-P
@@ -396,7 +399,7 @@ miss this effect of binding.
 \textbf{Does the threshold describe measured cells?}
 At the threshold $y_m/I\to1$ and hence $(y_m+h_m)/I\to1$.
 Barbieri et al.\ measured the phosphorylated fraction by Phos-tag
-electrophoresis \cite{BWS}. They reported $(27\pm3)\%$ after
+electrophoresis in strain BW25114 \cite{BWS}. They reported $(27\pm3)\%$ after
 treatment with $20\%$ sucrose and $(23\pm9)\%$ after
 $20\,\mathrm{mM}$ procaine. Neither condition shows the near
 saturation predicted in the weak-growth threshold limit.
@@ -1288,6 +1291,10 @@ This includes every $m\ge0$ with the boundary convention of Section~\ref{sec:bou
 \end{theorem}
 Both totals may grow without bound together. The result leaves open
 the case where they remain comparable at arbitrary rates.
+Thus joint overexpression at a fixed ratio can enter this regime
+only if the ratio already meets the separation test. Increasing
+EnvZ alone at fixed OmpR calls for the different estimates of
+Section~\ref{sec:delays}.
 
 \textbf{Why a rapid binding approximation works.}
 Suppose convergence fails along a sequence with both totals tending
@@ -1929,7 +1936,8 @@ Thus varying $k$ alone gives every fraction from $23\%$ to
 $27\%$ at positive growth. These endpoints are the reported
 means after procaine and sucrose treatment respectively
 \cite{BWS}. The calculation establishes compatibility with the
-two fractions. It does not identify which rates the treatments
+two fractions. The counts and fractions come from different strains.
+The calculation does not identify which rates the treatments
 changed or place the experiments at the assumed growth rate.
 
 \Needspace{15\baselineskip}
@@ -3065,6 +3073,10 @@ conclusion persists when both protein concentrations change by
 the same factor, even though the binding rates per molecule can
 change. The proof supplies no numerical $K$, so the observed
 ratio of about $35$ cannot establish that the test applies.
+At this ratio, on the prescribed totals,
+$0\le (y+h)/I-y/I\le1/35$. Thus even sequestration of nearly
+all the sensor separates the two phosphorylated
+fractions by at most three percentage points.
 The six rates would also need independent estimates.
 
 \textbf{Limiting transfer dynamics.} The
@@ -3392,6 +3404,13 @@ $br\Delta p+bp_*\Delta r=(U+J+m)\Delta c$.
 
 \Needspace{16\baselineskip}
 \subsection*{Fast catalytic transfer}
+Groban et al.\ observed completion of EnvZ-to-OmpR transfer in
+under $40$ ms in a rapid quenched-flow assay \cite{Groban}.
+They removed free ATP and used a tenfold excess of regulator.
+This single turnover includes the encounter between proteins.
+It neither determines the catalytic rate $J$ by itself nor times
+the return of both proteins through a complete cycle.
+
 Once the transfer complex forms, increasing $J$ shortens
 its residence time $1/(U+J+m)$ and increases the probability
 $J/(U+J+m)$ of delivering phosphate. Encounters can still be
@@ -4115,6 +4134,38 @@ the limiting linearized equation on the whole time axis,
 nonzero at time zero. This contradicts strict exponential
 decay applied from the past.
 
+\Needspace{12\baselineskip}
+\begin{corollary}[When slow delivery matters]\label{cor:delivery}
+Under Theorem~\ref{thm:seven}, write $y_*,h_*$ for the eventual
+free and bound OmpR-P concentrations at $m>0$. Then
+\[
+ m(y_*+h_*)\le
+ \min\left\{J\min\left(E,I,\frac{bEI}{U+J+m}\right),
+             \frac{FCE}{D+F+m}\right\}.
+\]
+Fix $I>Y$ and all parameters except $J,m$. The two orders
+of taking the slow-delivery and slow-growth limits give
+\[
+ \lim_{J\downarrow0}\lim_{m\downarrow0} y_*(m,J)=Y,
+ \qquad
+ \lim_{m\downarrow0}\lim_{J\downarrow0} y_*(m,J)=0 .
+\]
+\end{corollary}
+Indeed, the balances \eqref{balances} give
+$m(y_*+h_*)=Jc_*-Oh_*\le Jc_*\le Ft_*$.
+Each complex uses one molecule of each protein,
+$(U+J+m)c_*=bp_*r_*$ and $(D+F+m)t_*=Cz_*$.
+This proves the bound, which holds at equilibrium for arbitrary
+rates. At fixed $J>0$, Section~\ref{sec:threshold} gives the
+closed limit $Y$, independent of $J$. At fixed $m>0$ the bound
+forces even the total phosphorylated pool to vanish as $J$ decreases.
+
+The distinction persists when almost every encounter succeeds.
+For example, at zero growth a complex delivers phosphate with
+probability $J/(U+J)$, arbitrarily close to one if $U/J$ is small.
+At positive growth, slow delivery limits the flux available to
+replace diluted OmpR-P even if dissociation is negligible.
+
 \page{Slow autophosphorylation of EnvZ}
 \label{sec:autophos}
 The supply of phosphorylated EnvZ limits how often transfer can start. We first
@@ -4537,6 +4588,14 @@ in Section~\ref{sec:cost} maximizes the eventual free OmpR-P
 concentration at positive growth throughout this regime. The
 theorem gives no numerical cutoff or common relaxation time.
 
+The supply bound in Corollary~\ref{cor:delivery} gives a
+separate prediction for signal size. At fixed $m>0$, the
+fraction of OmpR carrying phosphate is at most
+$(E/I)\epsilon/m$. Thus weakening supply at fixed abundances
+forces a small signal, whereas letting $m$ fall with $\epsilon$
+can leave room for an appreciable response. The convergence
+theorem covers both comparisons.
+
 \textbf{Why the last case needs a different limit.}
 On a hypothetical sequence of failures in the remaining regime
 of Section~\ref{sec:jointslow}, scale the sensor total to one
@@ -4606,6 +4665,16 @@ identities. The compactness and basin boundary arguments are analytical.
 
 \page{Rapid nucleotide exchange and release of bound OmpR-P}
 \label{sec:rapidclosed}
+Zhu et al.\ found that ADP enhanced OmpR-P removal by the
+cytoplasmic portion of EnvZ, whereas the isolated phosphotransfer
+domain retained activity without this enhancement \cite{Zhu}.
+This motivates tracking nucleotide occupancy while leaving open
+which routes matter in cells. Here the removal reaction requires
+ADP-bound EnvZ. Speeding nucleotide exchange at fixed $B/A,C/D$
+preserves the relative weights of the three sensor forms at
+exchange equilibrium. Changing the nucleotide concentrations
+can change those weights as well.
+
 The two complexes have different chemical roles. Dissociation of
 $c$ returns unphosphorylated OmpR, while dissociation of $h$
 returns OmpR-P without removing its phosphate. In the closed
@@ -5297,6 +5366,15 @@ the normalized units becomes
 For example $kE=1$ gives $kI=35$. The counts alone determine
 neither $kE$ nor the first-order rates. The number $26$ is a
 sufficient bound here, with no claim of a biological transition.
+
+\textbf{Abundance and signal size.} At positive growth, any
+eventual phosphorylated fraction $\varphi=(y_*+h_*)/I$ requires
+$J/m\ge\varphi I/E$ by Corollary~\ref{cor:delivery}.
+For instance, at $I/E=35$ maintaining a quarter of the regulator
+phosphorylated requires $J/m\ge8.75$, even before accounting for
+catalytic removal. This illustrative requirement is independent
+of the test for convergence. With fixed $J$ and $m>0$ the
+fraction must vanish as the abundance ratio tends to infinity.
 
 \textbf{Controlling both binding reactions.} The
 \gc{128_abundance_box.md}{proof} uses Section~\ref{sec:area}
@@ -6156,6 +6234,14 @@ For a form $D_1d^2+D_{12}de+D_2e^2$ one checks $D_1>0$
 and $4D_1D_2>D_{12}^2$. There is no ordering assumption
 on the individual rates and no unspecified smallness condition.
 
+This makes a difference when binding and release rates have been
+estimated separately. For example, at fixed $U+J$ the transfer
+complex has a fixed mean residence time $1/(U+J+m)$, yet changing
+$J$ changes the phosphate flux per complex. The test uses that flux
+and the resulting partition of regulator between free and bound
+forms. A measured lifetime and an overall OmpR-P fraction do not
+supply those inputs. Failure of the test leaves convergence undecided.
+
 \textbf{A sharper bound for the test.}
 Use the closed set point $Y$ and the coefficients
 $\alpha,\beta,\theta$ of Section~\ref{sec:boundary}. Put
@@ -6245,6 +6331,99 @@ rate and both complex dissociation rates can vary independently
 if the corresponding forward rates are adjusted to preserve
 the equilibrium. This is a model example with no fit to cell data.
 
+\Needspace{15\baselineskip}
+\subsection*{How high can total phosphorylation rise?}
+The equilibrium supply estimate in Corollary~\ref{cor:delivery}
+leaves open how much OmpR-P can accumulate before the system
+settles, or if it never settles. The next bound counts phosphate
+on OmpR even while the protein is bound to EnvZ. It also supplies
+an upper bound $Y_b$ on free output for Theorem~\ref{thm:fluxform}.
+
+Write $P=y+h$, $x=(a+h,z,t)^\top$, $\ell=(1+\alpha,1,\theta)$
+and $\rho=\mathbf1^\top(-M)^{-1}$, with $M$ as above. For $0<q<O$
+put
+\[
+ K=1+q\rho_z,\qquad
+ \lambda=\min\left\{\frac{q}{1+\alpha+q\rho_a},
+                       \frac{O-q}{\beta}\right\},\qquad
+ B(j)=\frac{(Kj-mY)_+}{m+\beta\lambda}.
+\]
+\begin{theorem}[Peak total OmpR-P]\label{thm:peak}
+For arbitrary rates and totals, let $j=\limsup_{\tau\to\infty}Jc(\tau)$.
+Except for $P_0$ at $m=0$, $I>Y$,
+\[
+ \limsup_{\tau\to\infty}P(\tau)\le Y+B(j),\qquad
+ m\limsup_{\tau\to\infty}P(\tau)\le j .
+\]
+One may use $J\min(E,I)$ in place of $j$.
+For any start on the prescribed totals, let $j_0$ bound $Jc$
+throughout $[0,T]$. Put $Z_0=P(0)+q\rho x(0)$ and
+$D_0=P(0)-Y-\beta h(0)-\ell x(0)$. For $0\le\tau\le T$,
+\[
+ P(\tau)\le Y+B(j_0)+
+ e^{-m\tau}\max\{0,Z_0-Y,D_0/(1-\beta)\}.
+\]
+\end{theorem}
+With all sensor initially phosphorylated and all regulator
+free and unphosphorylated, the last term vanishes. In this
+preparation the bound limits overshoot from the outset. It
+gives no lower estimate of free output or gene expression.
+
+\textbf{Proof.} The scalar balance $(\partial_\tau+m)P=Jc-Oh$
+gives the second asymptotic estimate. For the others, write
+$L=\partial_\tau+m$. Subtract the response to sensor synthesis
+alone, $Lx_b=Mx_b+mE e_z$, using its steady value on the omega
+set and zero initial value in the transient argument. Then
+\[
+ X=x-x_b,\qquad LX=MX-Me_a h+Jc e_z .
+\]
+The three successive partial sums of $X$ are nonnegative.
+Their equations have nonnegative off-diagonal entries and
+forcing $(Ah,Jc,Jc)^\top$. Their homogeneous matrix is similar
+to the stable $M-m\,\mathrm{Id}$, so comparison applies also
+from the infinite past. Both $\ell$ and $\rho$ are positive
+and decreasing since $\rho_a-\rho_z=1/A$ and
+$C(\rho_z-\rho_t)=1+B/A$. Thus with $T_X=\mathbf1^\top X$,
+$0\le\ell X\le(1+\alpha)T_X$ and $0\le\rho X\le\rho_a T_X$.
+
+Set $Z=P+q\rho X$ and $D_1=P-Y-\beta h-\ell X$.
+Using $\ell M=(-A\alpha,0,0)$ gives
+\[
+\begin{aligned}
+ LD_1&=-mY-A\alpha(x_b)_a-k\beta a(y-Y),\\
+ LZ&=KJc-qT_X-(O-q)h\le KJc-\lambda(Z-Y-D_1).
+\end{aligned}
+\]
+On an interior omega set a positive maximum of $D_1$ requires
+$y\le Y$ there. At such a point $D_1\le(1-\beta)(Z-Y)$.
+Hence $\max D_1\le(1-\beta)(\max Z-Y)_+$, and evaluating
+the second inequality at a maximum of $Z$ gives the result.
+Boundary limits follow from Section~\ref{sec:boundary}.
+
+For the transient estimate let $H$ denote the two terms after
+$Y$ in the bound. Impose $Z-Y\le H$ and $D_1\le(1-\beta)H$.
+On the second face $y\ge Y$, since $y<Y$ would force strict
+inequality there. Thus $LD_1\le0$. On the first face
+$L(Z-Y)\le Kj_0-mY-\lambda\beta H\le LH$.
+Adding $\epsilon e^\tau$ to $H$ and letting $\epsilon\downarrow0$
+proves the simultaneous \gc{162_peak.md}{barrier estimates}.
+
+\textbf{Example with appreciable output binding.}
+In the closed system take equilibrium amounts
+$a=2$, $z=t=r=h=y=1$, $p=100$, $c=10^4$ and rates
+$A=5$, $B=10$, $C=2$, $D=F=O=1$, $N=0.01$, $k=1.01$,
+$J=10^{-4}$ and any $U>0$ with $b=(U+J)c/(pr)$.
+Half the phosphorylated regulator is bound at equilibrium.
+Here $Y=1$, $\alpha=0.1$, $\rho_z=4$ and $\rho_a=4.2$.
+With $q=0.8$, $K=4.2$, $\lambda=0.8/4.46$ and $j\le1.0003$,
+we get $Y+B(j)<25$. In the rescaled quadratic form above,
+$Y_b=25$ gives diagonal coefficients exceeding $10^4$ and $0.43$
+and mixed coefficient of magnitude below $26$. This proves
+convergence. Using $Y_b=I=10003$ would give a negative second
+diagonal coefficient, and the earlier estimate requires $M_1<1$
+whereas here $M_1\ge1.1$. The example illustrates the gain
+from bounding the phosphorylated pool separately.
+
 \subsection*{Conclusions}
 Near the closed threshold, changing the rate at which a binding
 waveform repeats can change mean output while leaving the mean
@@ -6281,6 +6460,14 @@ model for activation}. \emph{J. Mol. Biol.} (2013).
 \bibitem{CI} S. J. Cai and M. Inouye.
 \href{https://pubmed.ncbi.nlm.nih.gov/11973328/}{EnvZ--OmpR interaction
 and osmoregulation in Escherichia coli}. \emph{J. Biol. Chem.} (2002).
+\bibitem{Groban} E. S. Groban et al.
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC2974629/}{Kinetic buffering
+of cross talk between bacterial two-component sensors}.
+\emph{J. Mol. Biol.} (2009).
+\bibitem{Zhu} Y. Zhu et al.
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC16626/}{Phosphatase activity
+of histidine kinase EnvZ without kinase catalytic domain}.
+\emph{PNAS} (2000).
 \bibitem{MK} K. Mattison and L. J. Kenney.
 \href{https://pubmed.ncbi.nlm.nih.gov/11799122/}{Phosphorylation alters
 the interaction of the response regulator OmpR with its sensor kinase
