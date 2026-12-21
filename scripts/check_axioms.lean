@@ -595,3 +595,10 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Damping.capture_test
 #print axioms LeanTheory.CRN.Design.Critical.Damping.fixed_family
 #print axioms LeanTheory.CRN.Design.Critical.Damping.capture_separation
+#print axioms LeanTheory.CRN.Design.Critical.Damping.centered_global
+#print axioms LeanTheory.CRN.Design.Critical.Damping.base_time
+#print axioms LeanTheory.CRN.Design.Critical.Damping.restricted_stock
+#print axioms LeanTheory.CRN.Design.Critical.Damping.effective
+#print axioms LeanTheory.CRN.Design.Critical.Damping.no_transfer_data
+#print axioms LeanTheory.CRN.Design.Critical.Damping.low_balances
+#print axioms LeanTheory.CRN.Design.Critical.Damping.low_separation

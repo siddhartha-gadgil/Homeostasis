@@ -55,12 +55,12 @@ theorem allocation {q : Chain} {O : ℝ} (l : Potential q O) (ho : 0 ≤ O)
 theorem share_of_width (k : Fin 11 → ℝ) (m E R : ℝ) (x : State)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m)
     (hx : Growth.PositiveSteady k m E R x) (l : Potential (freeze k x hk hx.1) (k 10))
-    (h : l.a + l.extra + 2 * (1 + l.p - l.rate / k 7) ≤ 2)
+    (Z : ℝ) (h : Z + 2 * (1 + l.p - l.rate / k 7) ≤ 2)
     (hr : x 5 + x 6 + x 7 ≤ 2 * (1 / 4) * x 4) :
-    l.a + l.extra ≤ 2 ∧ l.rate * x 3 / x 4 ≤ 1/4 * (2 - (l.a + l.extra)) *
+    Z ≤ 2 ∧ l.rate * x 3 / x 4 ≤ 1/4 * (2 - Z) *
       (m + k 8 * ((k 10 + l.rate) / (k 9 + k 10)) * x 0) := by
   let w := 1 + l.p - l.rate / k 7
-  have hgap : w ≤ (2 - (l.a+l.extra))/2 := by unfold w; linarith only [h]
+  have hgap : w ≤ (2 - Z)/2 := by unfold w; linarith only [h]
   have hg := l.transfer
   have hj := l.exit
   simp only [freeze] at hg hj
@@ -97,7 +97,7 @@ theorem share_of_width (k : Fin 11 → ℝ) (m E R : ℝ) (x : State)
   apply (div_le_iff₀ (hx.1 4)).mpr
   have hs := mul_le_mul hgap hflux (mul_nonneg (add_nonneg (hk 7).le hm) (hx.1 5).le)
     (hw.trans hgap)
-  change l.rate * x 3 ≤ 1/4 * (2 - (l.a+l.extra)) * (m+u) * x 4
+  change l.rate * x 3 ≤ 1/4 * (2 - Z) * (m+u) * x 4
   linarith only [htr,hs]
 
 /-- A comparison of the turnover ceiling with removal-complex kinetics. -/
@@ -124,7 +124,7 @@ theorem budget (k : Fin 11 → ℝ) (m E R : ℝ) (x : State)
     have e := div_mul_cancel₀ (2*l.rate) hv.ne'
     linarith only [mul_le_mul_of_nonneg_left hν l.nonneg,
       mul_le_mul_of_nonneg_left hrate (hk 9).le,congrArg (fun z => z * (k 9 + k 10)) e]
-  apply share_of_width k m E R x hk hm hx l _ hr
+  apply share_of_width k m E R x hk hm hx l (l.a + l.extra) _ hr
   change l.a + l.extra + 2*w ≤ 2
   linarith only [hex,hb]
 

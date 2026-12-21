@@ -112,7 +112,7 @@ theorem cycle_global (k : Fin 11 → ℝ) (m E R f c G : ℝ) (x : State)
     linarith only [mul_le_mul_of_nonneg_left hlim l.nonneg,mul_le_mul_of_nonneg_left hcap (hk 9).le]
   have hwidth := time_bound T W S P G c _ _ _ _ hT hW hS hP hg hb hβ htest hex hacc hadp
   apply share_global k m E R f x hk hm hE hx tx hR hf hf₀ hf₁ l
-  apply share_of_width k m E R x hk hm hx l _ (by linarith)
+  apply share_of_width k m E R x hk hm hx l (l.a + l.extra) _ (by linarith)
   change l.a + l.extra + 2 * (1 + l.p - l.rate / q.J) ≤ 2
   rw [hw]
   exact hwidth
