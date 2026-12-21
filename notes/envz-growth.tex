@@ -25,7 +25,7 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 551ac56af90b81b319a8a8f89ee0b1ee8adde5c7/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 846989cbe0079413c4fa887e9f8e74b460225d3c/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 99f02b15b5049405e9cda237c9e1fbd61fc80d84/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -129,14 +129,13 @@ remains open.
 
 \subsection*{Which convergence results matter for biology?}
 \textbf{Combining abundance and phosphorylation.}
-Theorem~\ref{thm:measured} gives an explicit test at $30$ or more
-OmpR molecules per EnvZ and $20$--$30\%$ phosphorylation of
-total OmpR at equilibrium. Faster turnover of the removal complex relative to growth
-allows stronger competition from ATP for free EnvZ.
-The motivating counts \cite{CI} and fractions \cite{BWS}
-come from different strains. With rare ADP binding,
-Theorem~\ref{thm:rarereturn} gives an alternative requiring
-no measurement of phosphorylation.
+Theorem~\ref{thm:measured} tests at least $30$ OmpR per EnvZ
+and $20$--$30\%$ phosphorylation at equilibrium. Faster complex
+turnover relative to growth allows stronger ATP competition.
+The counts \cite{CI} and fractions \cite{BWS} come from different
+strains. For rare ADP binding, Theorem~\ref{thm:unboundedcapture}
+drops the upper fraction bound. If ADP release is also slow,
+no fraction test remains.
 
 \textbf{Slow growth.} The sensor allocation tests in
 Sections~\ref{sec:slow} and~\ref{sec:unequal} allow rapid or finite
@@ -8261,7 +8260,9 @@ exclude the stationary mixture $P_0$.
 \end{theorem}
 
 The free regulator pools required for transfer and removal
-must both remain appreciable. In particular the abundance and phosphorylation
+must both remain appreciable in this first test.
+Theorem~\ref{thm:unboundedcapture} will remove the bound on $r_*$.
+In particular the abundance and phosphorylation
 ranges of Theorem~\ref{thm:measured} imply these lower bounds
 with $\gamma=I_{\min}/6$ where $I_{\min}$ is the lower bound
 on the regulator total. For example, with $E=1$, $30\le I\le40$
@@ -8723,6 +8724,163 @@ by a negative constant times $k+Z$. Poincaré--Bendixson and
 Green's theorem again exclude the proposed minimal sets.
 See the \gc{178_rare_return.md}{return argument}.
 
+\Needspace{18\baselineskip}
+\subsection*{Unrestricted capture with slow exchange or a lower output bound}
+The substrate for transfer can be scarce precisely when
+phosphorylation is high. A test requiring abundant free
+unphosphorylated regulator could then miss a strong response.
+We can remove that requirement even when OmpR-P binds to
+ADP-bound EnvZ arbitrarily quickly.
+
+\begin{theorem}[Slow ADP exchange or persistent free OmpR-P]\label{thm:unboundedcapture}
+Fix the compact positive ranges of Theorem~\ref{thm:rareadp}.
+Each of the following gives global convergence for every
+$k>0$ and $m\ge0$.
+\begin{enumerate}
+\item The sum $A+B$ is sufficiently small. No condition on the
+equilibrium is needed.
+\item For fixed $\gamma>0$, $B$ is sufficiently small and a
+positive equilibrium has $y_*\ge\gamma$. Here $A>0$ is arbitrary.
+\end{enumerate}
+At positive growth all nonnegative starts converge to the
+positive equilibrium. At zero growth apply the full boundary
+classification of Section~\ref{sec:boundary}.
+\end{theorem}
+
+The first part extends Section~\ref{sec:regimes} across all
+speeds of OmpR-P capture. Both binding and release of ADP
+may become slow while their ratio changes. For the second
+part, a lower bound on total phosphorylation can suffice because
+$y_*\ge y_*+h_*-E$. In particular
+\[
+ I/E\ge30,\qquad (y_*+h_*)/I\ge1/5
+ \quad\Longrightarrow\quad y_*\ge I/6 .
+\]
+Thus a matched abundance and phosphorylation measurement
+would need no upper bound on phosphorylation, even if free OmpR
+were nearly exhausted. This implication concerns an equilibrium
+measurement. The kinetic ranges must still be controlled and the
+proof does not give a numerical cutoff for $B$.
+
+\textbf{Proof for slow exchange.}
+Assume failures as $A+B\to0$. By Corollary~\ref{cor:rarepositive}
+and Theorem~\ref{thm:rarereturn} take $m\to0$, $k\to\infty$.
+On the compact invariant sets disjoint from equilibria,
+$\min(a,y)\to0$ uniformly as in Theorem~\ref{thm:rareadp}.
+Now $X'=Bz-Aa-mX\to0$ uniformly. Every translated limit
+therefore solves the fixed-$X$ system. For $Z=E-X>0$
+it is stationary with $p>0$. For $Z=0$ the only bounded
+complete solution has $u=0$, $a=E$. On each unit interval
+either $p$ or $a$ must therefore have a common positive lower
+bound throughout for late members. Otherwise translate offending
+intervals to $[0,1]$ and pass to a limit, using
+$h=\min(X,u)+o(1)$.
+
+For two complete trajectories on the same set take differences
+in $X$ and the six \gc{07_reaction_coordinates.md}{reaction
+coordinates}, multiplying all by $e^{m\tau}$ to remove dilution.
+Write $x=e^{m\tau}\Delta X$ and $V$ for the six scaled coordinates,
+defined up to a common shift by
+\[
+ e^{m\tau}(\Delta t,\Delta p,\Delta c,\Delta y,\Delta h)
+ =(V_1-V_2,V_2-V_3,V_3-V_4,V_4-V_5,V_5-V_6).
+\]
+Then with arithmetic means denoted by bars,
+\[
+ \begin{aligned}
+ V'&=QV+(-C,0,0,0,k\bar y,0)^\top x,\\
+ x'&=B(V_4-V_1)+A(V_5-V_6)-(A+B)x .
+ \end{aligned}
+\]
+Here $Q$ has zero row sums. Its off-diagonal entries, written
+as source to recipient with the recipient indexing the row, are
+\[
+ \begin{gathered}
+ 4\go C1,\quad 2\go D1,\quad 1\go F2,\quad
+ 2\go{b\bar r}3,\quad 6\go{b\bar p}3,\quad
+ 4\go U3,\quad 3\go J4,\\
+ 6\go{k\bar y+N}5,\qquad 4\go{k\bar a}5,\qquad 5\go O6 .
+ \end{gathered}
+\]
+
+The homogeneous evolution contracts diameter by a common
+factor $\theta<1$ per unit interval, even though row 5 may
+be unbounded. In the other rows a positive lower bound
+propagates along edges with rates bounded below and persists
+by scalar integration with bounded loss. If $\bar p$ is bounded
+below, column 6 reaches rows 3, 4, 1 and 2 by time $3/4$.
+Then rows 4 and 6 supply row 5 with combined rate at least $N$.
+If $\bar a$ is bounded below, column 4 reaches rows 1, 2 and 3.
+In row 5 the fraction of incoming weight from 4 is
+$\bar a/(\bar a+\bar y+N/k)$, bounded below. This column
+therefore reaches row 5 by time $1/2$ and then row 6.
+The two alternatives hold for the means by using the first
+trajectory alone and halving its lower bound. Thus the stochastic
+evolution has a common positive column bound in either case.
+
+For the forced response from zero on any interval of length at
+most one, row 5 has modulus at most the running maximum modulus
+of the other rows plus $\sup|x|$, since $k\bar y$ is at most
+its loss rate. Gronwall in the other rows bounds the response
+diameter by $C_0\sup|x|$. With $\lambda>0$ fixed so small
+that $\theta e^\lambda<1$, let $P,L$ be the past suprema of
+$e^{\lambda\tau}\operatorname{diam}V$ and $e^{\lambda\tau}|x|$
+for $\tau\le0$. The unit step and backward integration give
+\[
+ P\le\theta e^\lambda P+C_0e^\lambda L,\qquad
+ L\le |x(0)|+\frac{A+B}{\lambda-A-B}P .
+\]
+Absorption bounds $P+L$ by a multiple of $|x(0)|$. Projection
+onto $X$ has a Lipschitz inverse, so the projected dynamics is
+a scalar Lipschitz equation. At its maximum the derivative
+vanishes. Uniqueness then forces a stationary trajectory,
+contradicting the choice of set.
+
+\textbf{Proof with only a lower output bound.}
+For failures with $B\to0$ and $y_*\ge\gamma$, the preceding
+results let us take $m\to0$, $r_*\to0$, $k\to\infty$ and
+$A/k\to0$. By \eqref{balances}, $c_*,h_*,a_*,t_*,z_*\to0$,
+hence $p_*\to E$, $y_*\to I$ and
+\[
+ X_*\to0,\qquad \frac{ka_*}{X_*}
+ =\frac{K+m}{y_*+(K+m)/k}\longrightarrow\frac KI .
+\]
+Reuse $L=u+p+c+Ft/(D+F)$, $\alpha=f/B$, $W=X-L/\alpha$
+from the fast capture proof. The upper bound $W'\le C_0 B$
+still holds by dropping $-mX$. At a maximum of $W$ the limiting
+past again has constant $X$ and is stationary. If $X>0$ in the
+limit, then $L-L_*X/X_*<0$ for late members since $L_*\to E+I$.
+The ratio form of $W'$ gives $a\le a_*X/X_*$ at the maximum,
+also at zero growth. Thus $a\to0$ and $h\to X$, excluding $X=E$.
+As before, $ka$ must tend to infinity or to $KX/y$ with $y<I$,
+both contradicting the bound on $ka_*/X_*$. Consequently $X$
+tends uniformly to zero. All translates have limit $y=I$ and
+the scalar $a$ equation gives $v=ka\to0$ uniformly.
+
+For differences of two complete orbits let $D_W,D_b,D_v$ be
+the past supremum norms of the differences in $W,b_0=(t,p,c,u),v$,
+weighted by $e^{\lambda\tau}$ without removing dilution.
+In these coordinates $h=W+L/\alpha-v/k$. The limiting derivative
+in $b_0$ is Hurwitz by the fixed-$X$ argument at $X=0$, $u=I$,
+$p=E$. The coefficients of $\Delta W$ are bounded and those
+of $\Delta v$ are $\OO(1/k)$. Integrating from the past against
+the limiting stable evolution, with $\lambda$ below its decay
+exponent, gives
+\[
+ D_b\le C_1D_W+o(1)(D_b+D_v),\qquad
+ D_v\le C_2(D_W+D_b).
+\]
+The second bound follows from the $v$ equation, with diagonal
+loss at least a positive multiple of $k$ while all couplings
+are $\OO(k)$. Since $A/k,m,1/\alpha\to0$, the first formula
+for $W'$ now yields
+\[
+ D_W\le|\Delta W(0)|+o(1)(D_W+D_b+D_v)/\lambda
+\]
+by backward integration. Thus projection onto $W$ has a
+Lipschitz inverse, giving the same scalar contradiction.
+See the \gc{179_unbounded_capture.md}{two projection arguments}.
+
 \Needspace{32\baselineskip}
 \subsection*{Conclusions}
 Near the closed threshold, changing the rate at which a binding
@@ -8766,7 +8924,9 @@ limit of rare ADP binding, Theorem~\ref{thm:rareadp} includes
 a planar exclusion of periodic orbits when binding of OmpR-P
 also becomes weak. Theorem~\ref{thm:rarereturn} combines that
 argument with a scalar projection to remove the free-pool
-requirements when $kI/(F+A)$ is bounded. Both cutoffs are
+requirements when $kI/(F+A)$ is bounded. Even with arbitrary
+capture speed, Theorem~\ref{thm:unboundedcapture} allows exhaustion
+of free unphosphorylated OmpR in the limit. These cutoffs are
 qualitative.
 
 The central remaining question
