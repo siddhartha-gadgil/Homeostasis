@@ -18,14 +18,13 @@ open Phase Sensor Filters Damping Set
 variable {k : Fin 11 → ℝ} {m E R : ℝ} {y : State}
   {S : Set State} {M : Filters.Index → ℝ}
 
-/-- Any available upper bound for ADP stock suffices. -/
-theorem relative_pools (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+/-- Given a floor on every complete core, combined occupancy suffices. -/
+theorem relative_of_floor (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     (hy : Growth.PositiveSteady k m E R y)
     (hr : 35 * E ≤ R) (hp : y 6 + y 7 ≤ 0.30 * R)
     (hh : 60 * (y 7 + 2 * (y 3 + y 5)) ≤ y 1 + y 2)
     (hx : 8 * R * (y 7 + 2 * (y 3 + y 5)) ≤ y 0 * (y 6 + y 7))
-    {W : ℝ} (hw : W ≤ 1.8 * y 0) (hc : Sensor.ratio k * W ≤ 0.29 * R)
-    (hs : ∀ {S : Set State}, Core k m E R S → ∀ x ∈ S, x 0 + x 7 ≤ W) :
+    (hmin : ∀ {S : Set State}, Core k m E R S → ∀ x ∈ S, 0.5 * y 4 ≤ x 4) :
     Global k m E R := by
   have hR : 0 < R := by linarith only [hr,hE]
   have he : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E :=
@@ -47,14 +46,9 @@ theorem relative_pools (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
   have hb : 0 < β := div_pos (hk 10) hK
   have hb' : β ≤ 1 := (div_le_one hK).mpr (by linarith only [hk 9])
   have hβ : β * (k 9 + k 10) = k 10 := div_mul_cancel₀ _ hK.ne'
-  refine relative_global hk hm hE hR hy ?_ hh ?_ ?_ hb hb' hβ ?_ ?_
+  refine relative_global hk hm hE hR hy ?_ hh ?_ hmin hb hb' hβ ?_ ?_
   · linarith only [hr,hp,ht,hh,he,hE,hy.1 0,hy.1 3,hy.1 5,hy.1 7]
   · linarith only [hr,hp,ht,hh,he,hE,hy.1 0,hy.1 3,hy.1 5,hy.1 7]
-  · intro S hS x hx'
-    have hα : 0 < Sensor.ratio k := div_pos (mul_pos (hk 2) (hk 4))
-      (mul_pos (hk 1) (add_pos (hk 3) (hk 4)))
-    exact potential_floor hk hm hy hS hr hp (fun z hz => (hs hS z hz).trans hw)
-      (fun z hz => (mul_le_mul_of_nonneg_left (hs hS z hz) hα.le).trans hc) hx'
   · have hi : y 6 + y 7 ≤ 2 * y 6 := by
       linarith only [hyh,hy.1 3,hy.1 5,hy.1 7]
     linarith only [h₇,mul_le_mul_of_nonneg_left hx (hk 8).le,
@@ -69,6 +63,22 @@ theorem relative_pools (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     mul_le_mul_of_nonneg_left hyh hm.le,mul_le_mul_of_nonneg_left hyh hb₀.le,
     mul_pos hm (hy.1 7),mul_pos hb₀ (hy.1 7),mul_pos hb₀ (hy.1 6),
     mul_pos hm (add_pos (hy.1 3) (hy.1 5)),mul_pos hb₀ (add_pos (hy.1 3) (hy.1 5))]
+
+/-- Any available upper bound for ADP stock suffices. -/
+theorem relative_pools (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+    (hy : Growth.PositiveSteady k m E R y)
+    (hr : 35 * E ≤ R) (hp : y 6 + y 7 ≤ 0.30 * R)
+    (hh : 60 * (y 7 + 2 * (y 3 + y 5)) ≤ y 1 + y 2)
+    (hx : 8 * R * (y 7 + 2 * (y 3 + y 5)) ≤ y 0 * (y 6 + y 7))
+    {W : ℝ} (hw : W ≤ 1.8 * y 0) (hc : Sensor.ratio k * W ≤ 0.29 * R)
+    (hs : ∀ {S : Set State}, Core k m E R S → ∀ x ∈ S, x 0 + x 7 ≤ W) :
+    Global k m E R := by
+  apply relative_of_floor hk hm hE hy hr hp hh hx
+  intro S hS x hx'
+  have hα : 0 < Sensor.ratio k := div_pos (mul_pos (hk 2) (hk 4))
+    (mul_pos (hk 1) (add_pos (hk 3) (hk 4)))
+  exact potential_floor hk hm hy hS hr hp (fun z hz => (hs hS z hz).trans hw)
+    (fun z hz => (mul_le_mul_of_nonneg_left (hs hS z hz) hα.le).trans hc) hx'
 
 /-- At high ADP occupancy the total sensor concentration suffices. -/
 theorem relative_total (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)

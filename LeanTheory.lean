@@ -256,6 +256,10 @@ public import LeanTheory.Design.EnvZDrivenJointFixed
 public import LeanTheory.Design.EnvZDrivenRelative
 public import LeanTheory.Design.EnvZDrivenRelativePools
 public import LeanTheory.Design.EnvZDrivenRelativeFamily
+public import LeanTheory.Design.EnvZDrivenCeiling
+public import LeanTheory.Design.EnvZDrivenFastFloor
+public import LeanTheory.Design.EnvZDrivenRelease
+public import LeanTheory.Design.EnvZDrivenReleaseFamily
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay

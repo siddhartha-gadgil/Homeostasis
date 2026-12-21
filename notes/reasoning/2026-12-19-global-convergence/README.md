@@ -785,3 +785,4 @@ without certified integration error bounds.
 [240](240_damping.md) retains catalytic damping and permits removal faster than replacement of OmpR-P lost to growth.
 [241](241_joint.md) removes the direct flux-to-growth comparison and certifies a fixed rate vector at arbitrarily slow positive growth.
 [242](242_relative.md) replaces the nucleotide ordering and donor-to-complex comparison by two bounds on combined occupancy.
+[243](243_release.md) controls ADP stock by signed nucleotide extrema and permits arbitrarily strong ATP competition.

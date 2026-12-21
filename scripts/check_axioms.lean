@@ -992,3 +992,15 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.relative_fraction
 #print axioms LeanTheory.CRN.Design.Critical.Driven.relative_family
 #print axioms LeanTheory.CRN.Design.Critical.Driven.relative_unbounded
+#print axioms LeanTheory.CRN.Design.Critical.Driven.relative_of_floor
+#print axioms LeanTheory.CRN.Design.Critical.Driven.complex_ceiling
+#print axioms LeanTheory.CRN.Design.Critical.Driven.signed_ceiling
+#print axioms LeanTheory.CRN.Design.Critical.Driven.ceiling_cases
+#print axioms LeanTheory.CRN.Design.Critical.Driven.wide_floor
+#print axioms LeanTheory.CRN.Design.Critical.Driven.narrow_floor
+#print axioms LeanTheory.CRN.Design.Critical.Driven.modest_floor
+#print axioms LeanTheory.CRN.Design.Critical.Driven.release_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.release_test
+#print axioms LeanTheory.CRN.Design.Critical.Driven.release_rates
+#print axioms LeanTheory.CRN.Design.Critical.Driven.release_family
+#print axioms LeanTheory.CRN.Design.Critical.Driven.release_unbounded
