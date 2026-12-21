@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo d7f5a78211dd4e9b7e175ba3f0793670547b098b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 9e56d20c81452b6011346227bcb24f916874ca17/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo d7f5a78211dd4e9b7e175ba3f0793670547b098b/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 9e56d20c81452b6011346227bcb24f916874ca17/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -360,9 +360,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo d7f5a78211dd4e9b7e175ba3f0793670547b098b/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 9e56d20c81452b6011346227bcb24f916874ca17/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo d7f5a78211dd4e9b7e175ba3f0793670547b098b/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 9e56d20c81452b6011346227bcb24f916874ca17/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -1448,6 +1448,154 @@ stability in both regimes. The earlier
 the sensor total and transfer rates to vary much more widely.
 Here Lean verifies an alternative proof at fixed rates and
 sensor total, including Lyapunov stability.
+
+\subsection*{An explicit EnvZ cutoff independent of OmpR abundance}
+With scarce sensor, a large regulator pool can still make capture
+of free EnvZ-P very fast. A bound on both binding rates would then
+require an upper limit on OmpR abundance. We can avoid this by
+tracking the amount of EnvZ in subsets of its six states. Total
+phosphorylated OmpR will serve as a single coordinate on any
+candidate set of persistent motions.
+
+\begin{theorem}[Scarce sensor at arbitrary growth]\label{thm:scarcesensor}
+Fix positive kinetics and totals in chosen time and concentration
+units. Put $L=1+\alpha+\beta$, choose $H\ge Y+LE$ and set
+\[
+\begin{aligned}
+ M&=k_1+k_2+k_3+k_4+k_5+k_7+k_8+k_9H+k_{10}+k_{11},\\
+ q&=\min\left\{1,\frac{\min\{k_1,k_3,k_5,k_7,k_{10}+k_{11}\}}{M+1}\right\},\\
+ c_0&=\frac{q^5}{8(k_8+k_{11})},\qquad
+ \Lambda(H)=\frac{q^5}{2(2+1/c_0)}.
+\end{aligned}
+\]
+Either of the following conditions suffices for global asymptotic
+stability of the positive equilibrium whenever it exists.
+\[
+\begin{aligned}
+ &\max\{k_6,k_9\}E<\Lambda(H),\\
+ &I>Y+LE\quad\text{and}\quad
+ \frac{\max\{k_5,k_7\}E}{I-Y-LE}+k_9 E<\Lambda(H).
+\end{aligned}
+\]
+At $m>0$ all nonnegative starts are allowed. At $m=0$ and $I>Y$
+use the prescribed totals and exclude $P_0$. Attraction is uniform
+on compact sets of admissible starts at fixed parameters.
+In particular, for every $I>0$ and $m\ge0$ the usual global
+convergence conclusion holds if
+\[
+          E<\min\{Y/L,\ \Lambda(2Y)/\max\{k_6,k_9\}\}.
+\]
+For $m=0$ and $I\le Y$ the limit is $P_0$ by
+Corollary~\ref{cor:critical}.
+\end{theorem}
+\proofs{\lean{EnvZScarceSensor}{213}{cut_global},
+\lean{EnvZScarceSensor}{221}{cutoff_pos},
+\lean{EnvZScarceSensor}{227}{scarce_sensor}.}
+
+\begin{proof}
+Consider a compact invariant set $S$ on the prescribed totals,
+excluding $P_0$ in the closed supercritical case. At a minimum
+of $W$, the inequality $W<I-Y$ would imply $y>Y$ and positive
+drift, since $a>0$ on such closed sets and $E+I-W>0$.
+Hence $I-Y\le W\le r+LE$, giving
+\[
+               r\ge I-Y-LE,\qquad y\le Y+LE\le H.
+\]
+If the lower bound on $r$ is positive, at a maximum of $p$ we
+have $k_6pr\le k_5t+k_7c\le\max\{k_5,k_7\}E$. Consequently
+either test implies $P(x)=k_6p+k_9a<\Lambda(H)$ throughout $S$.
+The first uses $p+a\le E$.
+\proofs{\lean{EnvZScarceSensor}{31}{acceptor},
+\lean{EnvZScarceSensor}{79}{transfer_bound},
+\lean{EnvZScarceSensor}{111}{budget}.}
+
+\textbf{Contraction across subsets.}
+For a difference $D=x_1-x_2$ of points of $S$, let $D(T)$
+sum its entries in any subset $T$ of $\{a,z,t,p,c,h\}$.
+If $p,c$ differ in membership, set $n(T)=5$. Otherwise count
+the entries among $a,z,t,h$ whose membership differs from $p$.
+Define
+\[
+ w(T)=2-q^{n(T)},\qquad U=\max_T |D(T)|/w(T).
+\]
+Suppose $D(T)=w(T)U>0$. For an edge $i\to j$ of the sensor
+reactions, replace the membership of $i$ by that of $j$,
+giving $T'$. Per unit transition rate the contribution to
+$D(T)'$ is $D(T')-D(T)\le U(q^{n(T)}-q^{n(T')})$.
+Freeze the regulator concentrations at $x_1$. The rate $k_6r_1$
+of $p\to c$ has no upper bound in the test, but its contribution
+is nonpositive since the replacement never increases the level.
+
+At least one other edge lowers the level. When $p,c$ disagree
+use $c\to p$. Otherwise take the first change of membership
+along $p,t,z,a,h$ and use the transition from the later entry
+to its predecessor. Such a change exists because the sensor
+differences sum to zero and $D(T)>0$. This transition has
+rate at least $q(M+1)$. All edges except $p\to c$ have
+combined rate at most $M$. Writing $n=n(T)$, their total
+contribution is therefore at most
+\[
+             U\{Mq^n-q(M+1)q^{n-1}\}=-Uq^n\le-Uq^5 .
+\]
+\proofs{\lean{EnvZCuts}{79}{progress},
+\lean{EnvZCuts}{126}{Active.step},
+\lean{EnvZCuts}{141}{Active.transfer},
+\lean{EnvZCuts}{175}{contraction}.}
+
+\textbf{Projection onto total phosphorylation.}
+Write $u=y+h$ and $Z=\Delta u$. By singleton subsets,
+$|D_i|\le2U$ for every sensor state. Since $r=I-u-c$ and
+$y=u-h$, both free regulator differences are at most
+$|Z|+2U$ in modulus. Expanding the two binding products at
+$x_1$ as above leaves terms $k_6p_2\Delta r$ and
+$k_9a_2\Delta y$. Each binding edge crosses a given subset
+boundary at most once. Thus
+\[
+ \begin{aligned}
+ D(T)'+mD(T)&\le-q^5U+P(x_2)(|Z|+2U),\\
+ |Z'+mZ|&=|k_8 D_c-k_{11}D_h|\le2(k_8+k_{11})U .
+ \end{aligned}
+\]
+Maximize $G=(D(T)/w(T))^2-c_0^2Z^2$ over pairs and subsets.
+At a positive maximum interchange the pair if necessary to
+get $D(T)=w(T)U>0$. Then $c_0|Z|<U$. By construction
+\[
+ P(x_2)(2+1/c_0)+4c_0(k_8+k_{11})<q^5 .
+\]
+Since $w(T)\le2$, we obtain
+$D(T)'/w(T)+mU<-2c_0(k_8+k_{11})U$.
+Together the two derivative bounds give $G'+2mG<0$,
+impossible at the maximum along two complete paths.
+
+Thus $U\le c_0|Z|$ for every pair. Each sensor concentration
+is a Lipschitz function of $u$ on $S$, as are $r,y$ by the
+totals. At an extremum of $u$, the derivative along a complete
+path is zero. Taking difference quotients in the Lipschitz
+bounds forces all eight derivatives to vanish there. The
+minimum and maximum are therefore positive equilibria by the
+boundary classification and coincide by uniqueness. The
+projection then makes $S$ a singleton. The joint limit set
+argument of Theorem~\ref{thm:criticalglobal} proves stability and attraction.
+Finally the explicit cutoff permits $H=2Y$ in the first test.
+\end{proof}
+\proofs{\lean{EnvZCuts}{266}{displacement},
+\lean{EnvZCutProjection}{123}{projection},
+\lean{EnvZCutProjection}{165}{turning},
+\lean{EnvZCutProjection}{204}{collapse},
+\lean{EnvZScarceSensor}{161}{isolate}.}
+
+The \gc{187_sensor_cuts.md}{second test} permits arbitrary
+transfer association $k_6$ when enough free OmpR remains to
+capture EnvZ-P. Faster capture then reduces the amount of
+free donor available to amplify regulator fluctuations.
+The \gc{70_frozen_copy.md}{earlier qualitative theorem} gives
+a common smallness condition on $k_9E$ even as $k_6,k_7,k_8$
+and $I$ vary freely. The explicit cutoff here depends on the
+kinetics and can be very conservative because it uses $q^5$
+twice. A large measured OmpR to EnvZ ratio alone does not
+establish either test. The scalar description concerns complete
+motions in the limiting set. It does not make transient sensor
+concentrations functions of a single assay reading.
 
 \page{All protein totals near equal rates}
 \label{sec:equal}
@@ -8925,7 +9073,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo d7f5a78211dd4e9b7e175ba3f0793670547b098b/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 9e56d20c81452b6011346227bcb24f916874ca17/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{124}{physical_feedback}.}
@@ -9458,7 +9606,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo d7f5a78211dd4e9b7e175ba3f0793670547b098b/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 9e56d20c81452b6011346227bcb24f916874ca17/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{21}{pool_core},
 \lean{EnvZExcursion}{46}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -10481,7 +10629,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo d7f5a78211dd4e9b7e175ba3f0793670547b098b/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 9e56d20c81452b6011346227bcb24f916874ca17/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -10855,7 +11003,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo d7f5a78211dd4e9b7e175ba3f0793670547b098b/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 9e56d20c81452b6011346227bcb24f916874ca17/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -10897,8 +11045,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo d7f5a78211dd4e9b7e175ba3f0793670547b098b/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo d7f5a78211dd4e9b7e175ba3f0793670547b098b/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 9e56d20c81452b6011346227bcb24f916874ca17/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 9e56d20c81452b6011346227bcb24f916874ca17/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -11125,7 +11273,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo d7f5a78211dd4e9b7e175ba3f0793670547b098b/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 9e56d20c81452b6011346227bcb24f916874ca17/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
