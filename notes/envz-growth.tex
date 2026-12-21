@@ -15,7 +15,7 @@
 \definecolor{ink}{HTML}{16344B}
 \definecolor{link}{HTML}{00696C}
 \usepackage[colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
-pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR model}]{hyperref}
+pdftitle={Global asymptotic stability and growth-dependent robustness in the EnvZ--OmpR model}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Homeostasis \quad / \quad Research note}
 \fancyhead[R]{\small\color{ink}EnvZ--OmpR}
@@ -23,34 +23,34 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 59d292d963b683d275c8890932af5b757e14f69e/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 1af5b91960b231191c91afb4e77f1e991c66d8cf/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 59d292d963b683d275c8890932af5b757e14f69e/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 1af5b91960b231191c91afb4e77f1e991c66d8cf/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
 \newcommand{\OO}{\mathcal O}
 \newcommand{\page}[1]{\par\Needspace{13\baselineskip}\section{#1}}
 \begin{document}
-{\color{ink}\LARGE\bfseries Global convergence and growth-dependent\\[3pt]robustness in the EnvZ--OmpR model\par}
+{\color{ink}\LARGE\bfseries Global asymptotic stability and growth-dependent\\[3pt]robustness in the EnvZ--OmpR model\par}
 {\small 21 December 2026 \qquad Mathematical biology \qquad N-008 / N-009}
 
 \begin{abstract}
 For the eight-species EnvZ--OmpR model we prove in Lean that
 every nonnegative initial mixture has a unique global nonnegative
 solution for all positive kinetics and nonnegative dilution.
-When seven first-order rates are near a common value, polyhedral
-certificates and a higher-dimensional Bendixson argument give
-global convergence uniformly in growth, protein totals, both
-association rates and both transfer-complex exit rates.
-Positive growth selects the unique positive equilibrium.
-At zero growth an OmpR threshold and an exceptional stationary
-mixture determine the limit.
-A second convergence test, verified in Lean, combines at least
-thirtyfold OmpR excess and $20$--$30\%$ equilibrium phosphorylation
-with a tradeoff between nucleotide competition and complex
-turnover relative to growth. Initial totals are unrestricted at
-positive growth. The hypotheses lack joint experimental verification.
+We also verify global asymptotic stability in Lean under a
+test combining thirtyfold or greater OmpR excess, $20$--$30\%$
+equilibrium phosphorylation and a tradeoff between nucleotide
+competition and complex turnover relative to growth. Attraction
+is uniform on compact sets of admissible starts at fixed kinetics
+and growth. The hypotheses lack joint experimental verification.
+Separately, when seven first-order rates are near a common value,
+polyhedral certificates and a higher-dimensional Bendixson
+argument give global convergence for all growth rates, totals,
+association rates and transfer-complex exit rates. Both results
+allow arbitrary starting totals at positive growth. At zero growth
+the conserved totals and an exceptional stationary mixture matter.
 At positive growth a unique EnvZ abundance maximizes free
 OmpR-P. Near the closed abundance threshold, for arbitrary positive
 baseline kinetics, a scalar periodic equation gives the leading
@@ -130,7 +130,7 @@ remains open.
 
 \subsection*{Which convergence results matter for biology?}
 \textbf{Combining abundance and phosphorylation.}
-The Lean proof of Theorem~\ref{thm:measured} combines
+The Lean stability proof of Theorem~\ref{thm:measured} combines
 $I/E\ge30$ and $20$--$30\%$ equilibrium phosphorylation with
 $CF/[B(D+F)]+9m/(N+O)\le6/5$. Faster complex turnover relative
 to growth allows stronger ATP competition. Counts \cite{CI}
@@ -354,9 +354,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 59d292d963b683d275c8890932af5b757e14f69e/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 1af5b91960b231191c91afb4e77f1e991c66d8cf/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 59d292d963b683d275c8890932af5b757e14f69e/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 1af5b91960b231191c91afb4e77f1e991c66d8cf/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -7967,24 +7967,29 @@ Suppose a positive equilibrium exists and
  \frac15\le\frac{y_*+h_*}{I}\le\frac3{10},\qquad
  \boxed{\alpha+9\delta\le6/5}.
 \]
-For each admissible nonnegative initial vector the unique global
-solution remains nonnegative and converges to this equilibrium.
+This equilibrium is globally asymptotically stable on the
+admissible domain. The unique solution from each admissible
+initial vector stays nonnegative and converges to the equilibrium.
+At fixed parameters convergence is uniform on each compact
+subset of the domain.
 For $m>0$ every nonnegative vector is admissible, with $E,I$ the
 synthesis targets. For $m=0$ require initial totals $E,I$ and
 $y(0)<I$ or $p(0)<E$, excluding only the stationary state $P_0$.
 \end{theorem}
 \proofs{\lean{EnvZInitial}{111}{measured_initial},
-\lean{EnvZMeasured}{56}{measured_global}.}
+\lean{EnvZMeasured}{121}{measured_global},
+\lean{EnvZUniform}{152}{measured_uniform},
+\lean{EnvZUniform}{175}{measured_stable}.}
 
 The theorem predicts that cultures with the same totals and
 kinetics lose memory of the initial distribution of phosphate,
 including how much regulator was bound to sensor. At positive
 growth the initial protein abundances may also differ, provided
-the synthesis targets and kinetics are shared. The kinetic test
-is sufficient for convergence. Existence and uniqueness already
-hold by Theorem~\ref{thm:initial}. The convergence proof supplies
-neither a recovery time nor a Lyapunov stability estimate for
-the largest transient displacement near equilibrium.
+the synthesis targets and kinetics are shared. Small perturbations
+of an equilibrium mixture keep all eight concentrations close
+throughout recovery. This stability statement concerns changes
+in the mixture at fixed kinetic parameters. The quantitative
+meaning and proof are given in Theorem~\ref{thm:measuredstable}.
 
 The fraction includes OmpR-P bound to EnvZ. At the stated
 abundance ratio $h_*+c_*\le E\le I/30$, so $y_*/I\ge1/6$
@@ -8154,7 +8159,7 @@ $|\Delta r|\le IB_1$.
 \proofs{\lean{EnvZPoolRange}{50}{transfer_share},
 \lean{EnvZPoolRange}{67}{extremum},
 \lean{EnvZPoolRange}{102}{sample_control},
-\lean{EnvZPoolCluster}{145}{measured_pools}.}
+\lean{EnvZPoolCluster}{170}{measured_pools}.}
 
 No upper bound on $\delta$ is needed here, though a large
 $\delta$ can make the bounds uninformative. They concern
@@ -8247,7 +8252,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 59d292d963b683d275c8890932af5b757e14f69e/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 1af5b91960b231191c91afb4e77f1e991c66d8cf/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{124}{physical_feedback}.}
@@ -8516,7 +8521,7 @@ single accumulation point in a compact set and converges to it.
 For positive growth and arbitrary starting totals, the remaining
 step is given in Theorem~\ref{thm:measuredreturn} below.
 \end{proof}
-\proofs{\lean{EnvZPoolCluster}{119}{pool_cluster},
+\proofs{\lean{EnvZPoolCluster}{144}{pool_cluster},
 \lean{EnvZCentered}{54}{potential_norms},
 \lean{EnvZCentered}{135}{product_norms},
 \lean{EnvZSmallGain}{111}{small_gain},
@@ -8583,7 +8588,8 @@ by continuity.
 \lean{EnvZTradeoff}{81}{gap_1},
 \lean{EnvZTradeoff}{110}{tradeoff},
 \lean{EnvZMeasured}{21}{scale_gain},
-\lean{EnvZMeasured}{56}{measured_global}.}
+\lean{EnvZMeasured}{51}{measured_test},
+\lean{EnvZMeasured}{121}{measured_global}.}
 The \gc{176_competition.md}{research note} also gives a
 convexity reduction with \gc{computations/verify_competition.py}{rational checks}.
 
@@ -8673,11 +8679,78 @@ therefore gives convergence of the original solution.
 \end{proof}
 \proofs{\lean{EnvZRelaxation}{23}{relaxation},
 \lean{EnvZRelaxation}{52}{relaxed_box},
-\lean{EnvZPoolCluster}{22}{pool_cluster_box},
+\lean{EnvZPoolCluster}{99}{pool_cluster_box},
 \lean{EnvZRelaxation}{86}{past_return},
-\lean{EnvZMeasured}{142}{measured_return},
-\lean{EnvZExcursion}{46}{gain_relaxed},
-\lean{EnvZMeasured}{56}{measured_global}.}
+\lean{EnvZMeasured}{157}{measured_return},
+\lean{EnvZExcursion}{130}{gain_relaxed},
+\lean{EnvZMeasured}{121}{measured_global}.}
+
+\begin{theorem}[Uniform attraction and Lyapunov stability]
+\label{thm:measuredstable}
+Fix all parameters as in Theorem~\ref{thm:measured}. Given
+$\varepsilon>0$ and any compact set $\mathcal A$ of admissible
+initial vectors, there is a single $T\ge0$ such that
+\[
+ x(0)\in\mathcal A,\quad t\ge T\quad\Longrightarrow\quad
+ \|x(t)-\mathbf x_*\|_\infty<\varepsilon .
+\]
+Moreover some $\eta>0$ ensures the same inequality for all
+$t\ge0$ whenever $\|x(0)-\mathbf x_*\|_\infty<\eta$.
+Stability is relative to the nonnegative orthant for $m>0$
+and to the nonnegative conserved class for $m=0$.
+\end{theorem}
+\begin{proof}
+Consider a nonempty $\mathcal A$. By the total balances
+all trajectories from $\mathcal A$ lie in a common compact
+box. Let $S$ consist of all limits of $x_n(t_n)$ with
+$x_n(0)\in\mathcal A$ and $t_n\to\infty$. This joint
+$\omega$-limit set is compact, being the intersection of
+the closed tails of the family. Both totals tend uniformly
+to their targets, or already equal them in the closed case.
+
+Every point of $S$ lies on a complete trajectory in $S$.
+Indeed the translated paths $x_n(t_n+\cdot)$ have uniformly
+bounded derivatives. By Arzel\`a--Ascoli a subsequence converges
+locally uniformly on the real line. Continuity of the field
+passes the differential equations to the limit through their
+integral form. Each fixed translate still has times tending
+to infinity, so the entire path lies in $S$.
+
+For $m=0$, compactness of $\mathcal A$ and exclusion of $P_0$
+give $\max_{\mathcal A}W<I+E$. The closed barrier bounds $W$
+for all future times by the larger of that maximum and $y_*+E$,
+still strictly below $I+E$. Thus $S$ excludes $P_0$ uniformly.
+Apply the pool bounds at extrema on $S$. The preceding argument
+with the forward and backward limit sets now applies to every
+complete trajectory in $S$, including at zero growth since all
+of $S$ is admissible. The endpoint estimate rules out any
+excursion, giving $S=\{\mathbf x_*\}$. Failure of uniform
+attraction would yield a sequence of late observations outside
+the $\varepsilon$-ball, with a limit in $S$ by compactness.
+
+Finally take the closed ball of radius $(I-y_*)/2$ around
+$\mathbf x_*$ intersected with the orthant and, when $m=0$,
+the conserved class. This is a compact set of admissible starts.
+Use uniform attraction after its settling time $T$. Before $T$,
+a Lipschitz constant $L$ of the field on the common box gives
+$\|x(t)-\mathbf x_*\|_\infty\le e^{LT}\|x(0)-\mathbf x_*\|_\infty$
+by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
+radius and $\varepsilon e^{-LT}$ proves stability.
+\end{proof}
+\proofs{\lean{EnvZUniform}{22}{common_box},
+\href{\repo 1af5b91960b231191c91afb4e77f1e991c66d8cf/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\lean{EnvZPoolCluster}{21}{pool_core},
+\lean{EnvZExcursion}{46}{gain_core},
+\lean{EnvZUniform}{81}{family_convergence},
+\lean{EnvZUniform}{152}{measured_uniform},
+\lean{EnvZUniform}{175}{measured_stable}.}
+
+Thus a bounded closed range of admissible preparations shares a
+settling time for a given accuracy, even if the initial division
+of OmpR between free and bound forms varies. The proof gives no
+numerical time or common bound as rates or growth vary, or as
+closed preparations approach $P_0$. It does not require monotone
+recovery of the output.
 
 \page{When free EnvZ rarely binds ADP}
 \label{sec:rareadp}
@@ -9686,7 +9759,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 59d292d963b683d275c8890932af5b757e14f69e/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 1af5b91960b231191c91afb4e77f1e991c66d8cf/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -10060,7 +10133,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 59d292d963b683d275c8890932af5b757e14f69e/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 1af5b91960b231191c91afb4e77f1e991c66d8cf/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -10102,8 +10175,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 59d292d963b683d275c8890932af5b757e14f69e/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 59d292d963b683d275c8890932af5b757e14f69e/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 1af5b91960b231191c91afb4e77f1e991c66d8cf/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 1af5b91960b231191c91afb4e77f1e991c66d8cf/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -10330,7 +10403,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 59d292d963b683d275c8890932af5b757e14f69e/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 1af5b91960b231191c91afb4e77f1e991c66d8cf/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
@@ -10383,8 +10456,8 @@ attracting response would leave the possibility of other
 responses unresolved.
 
 The size of the neighbourhood of seven equal rates is unknown.
-Theorem~\ref{thm:measured} gives a Lean-verified global convergence
-test using matched measurements of abundance,
+Theorem~\ref{thm:measured} gives a Lean-verified global asymptotic
+stability test using matched measurements of abundance,
 equilibrium phosphorylation and kinetics. The cited measurements motivate
 the ranges but do not verify them together. In the opposite
 limit of rare ADP binding, Theorem~\ref{thm:rarecomplete}
