@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 1b09ea4ab8d4cfa2c800a08e133a57064ce7add8/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 4f59025dbce15195249b59cf3abaf584172b2ff9/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 1b09ea4ab8d4cfa2c800a08e133a57064ce7add8/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 4f59025dbce15195249b59cf3abaf584172b2ff9/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -142,8 +142,8 @@ Counts \cite{CI} and fractions \cite{BWS} come from different strains.
 
 \textbf{What equilibria reveal.} With shared kinetics, full closed
 and growing equilibria identify all rates relative to dilution
-(Theorem~\ref{thm:pairedrates}). Corollary~\ref{cor:pairedstable}
-checks stability with fewer readings but still needs both complexes.
+(Theorem~\ref{thm:pairedrates}). Two growing states can certify
+stability without a closed reference (Theorem~\ref{thm:growingpair}).
 
 \textbf{Without a phosphorylation measurement.}
 Theorem~\ref{thm:singlerate} needs only $64kI\le m$.
@@ -370,9 +370,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 1b09ea4ab8d4cfa2c800a08e133a57064ce7add8/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 4f59025dbce15195249b59cf3abaf584172b2ff9/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 1b09ea4ab8d4cfa2c800a08e133a57064ce7add8/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 4f59025dbce15195249b59cf3abaf584172b2ff9/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9991,7 +9991,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 1b09ea4ab8d4cfa2c800a08e133a57064ce7add8/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 4f59025dbce15195249b59cf3abaf584172b2ff9/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10538,7 +10538,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 1b09ea4ab8d4cfa2c800a08e133a57064ce7add8/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 4f59025dbce15195249b59cf3abaf584172b2ff9/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -12591,6 +12591,127 @@ and only $0.04\%$ of all EnvZ. The observed abundance ratio
 separate experiments. Neither establishes this sensor allocation
 or the kinetic comparisons. The example distinguishes sufficient
 tests without fitting the rates to cells.
+
+\subsection*{Two growing equilibria without a closed reference}
+Changing protein abundance at fixed growth can separate phosphate
+delivery from catalytic removal. The required readings in each
+condition are the EnvZ total, total OmpR-P and the concentrations
+of the two sensor--regulator complexes. They give the catalytic
+removal rate relative to growth and an upper bound on nucleotide
+competition, without resolving individual nucleotide states.
+
+\begin{theorem}[Two equilibria at common positive growth]\label{thm:growingpair}
+Consider two positive equilibria with identical positive kinetics
+and common dilution $m>0$, allowing different totals.
+Use primes on the second observation. From each read
+$E,P=y+h,c,h$ in common units and recover $y=P-h$.
+If $y\ne y'$ and $ch'\ne c'h$, put
+\[
+ o=\frac{Pc'-P'c}{ch'-c'h},\qquad
+ L=o+\frac{(E+y)y/h-(E'+y')y'/h'}{y-y'} .
+\]
+Then $o=O/m$ and $L>\alpha=CF/[B(D+F)]$.
+In particular the first equilibrium is globally asymptotically
+stable with uniform attraction on compact sets of nonnegative
+starts at fixed parameters and targets if
+\[
+ I\ge35E,\qquad 8.4E\le P\le0.30I,\qquad
+ LE\le2\min\{I/35,P/8.4\},\qquad o\ge29 .
+\]
+\end{theorem}
+\begin{proof}
+Eliminate $J$ between the two equations $Jc=Oh+mP$ and
+$Jc'=Oh'+mP'$ to obtain $o=O/m$. Put
+\[
+ L_m=\frac{m+C(F+m)/(D+F+m)}{B}.
+\]
+Add the balances for $p$ and $c$ to get $Ft=Jc+m(p+c)$.
+Conservation of the sensor at equilibrium then gives
+\[
+ \begin{aligned}
+ m(E+y)+Oh
+ &=ma+mz+(F+m)t\\
+ &=ma+L_m[(A+m)a+mh],
+ \end{aligned}
+\]
+where the last equality uses $Cz=(D+F+m)t$ and
+$Bz=(A+m)a+mh$. By $kay=(N+O+m)h$,
+\[
+ \frac{(E+y)y}{h}
+ =(L_m-o)y+\frac{[m+L_m(A+m)](N+O+m)}{mk}.
+\]
+The intercept is independent of the totals, so taking differences
+gives $L=L_m$. Since $(F+m)/(D+F+m)>F/(D+F)$, we have
+$L>\alpha$. Now $N+O\ge mo$ and the first row of
+Theorem~\ref{thm:absolutepool} applies.
+\end{proof}
+\proofs{\lean{EnvZGrowingPair}{55}{flux},
+\lean{EnvZGrowingPair}{62}{exit_identity},
+\lean{EnvZGrowingPair}{72}{mass},
+\lean{EnvZGrowingPair}{97}{line},
+\lean{EnvZGrowingPair}{110}{bound_identity},
+\lean{EnvZGrowingPair}{44}{upper_strict},
+\lean{EnvZGrowingPair}{122}{growing_global}.}
+
+\begin{corollary}[Applying the readings at other totals or growth rates]
+Use $L,o$ from the two separated readings above. For any target
+with the same kinetics at dilution $n\ge0$, let $E,I,P$ now
+denote its own positive equilibrium totals and phosphorylated
+pool. If $I\ge35E$ and $P\le0.30I$, either row suffices.
+\[
+\begin{array}{c|c|c}
+ \text{Pool}&\text{Competition}&\text{Removal}\\ \hline
+ P\ge8.4E&LE\le2\min\{I/35,P/8.4\}&29n\le mo\\
+ P\ge7E&LE\le1.6\min\{I/35,P/7\}&35n\le mo
+\end{array}
+\]
+The target equilibrium is globally asymptotically stable with
+uniform attraction on compact sets of admissible starts. At
+positive dilution allow every nonnegative start. At zero dilution
+use the prescribed totals and exclude $P_0$.
+\end{corollary}
+\begin{proof}
+The target retains $\alpha<L$ and $N+O\ge mo$, so apply
+the corresponding row of Theorem~\ref{thm:absolutepool}.
+\end{proof}
+\proofs{\lean{EnvZGrowingPair}{136}{calibrated_global}.}
+
+\begin{proposition}[Changing only the regulator total]
+Take $m=E=1$ and the rates
+\[
+ \begin{gathered}
+ (A,B,C,D,F)=(48,100,160.5,1,158.5),\\
+ (b,U,J,k,N,O)=(3130/1527,1,154.5,128/37,1,30).
+ \end{gathered}
+\]
+Two positive equilibria give $o=30$ and $L=1.605$, certifying
+stability at $I=35$ and $27\%$ phosphorylation.
+\end{proposition}
+\begin{proof}
+At $I=35$ the state in the order $(a,z,t,p,r,c,y,h)$ is
+$(0.2,0.1,0.1,0.3,25.45,0.1,9.25,0.2)$.
+A second equilibrium has
+\[
+ \begin{aligned}
+ (a',z',t',p')&=(2250/26179,4455/104716,4455/104716,514573/688452),\\
+ (r',c',y',h')&=(1905120321/483698620,1247623/32357244,37/8,1125/26179).
+ \end{aligned}
+\]
+Substitution verifies the balances with $I'=r'+c'+y'+h'$,
+the two nonzero denominators and the stated readings. At the
+first equilibrium $P=9.45$ and $\min\{I/35,P/8.4\}=1$.
+\end{proof}
+\proofs{\lean{EnvZGrowingExample}{30}{pair_balances},
+\lean{EnvZGrowingExample}{50}{pair_test},
+\gc{226_growing.md}{two growing equilibria}.}
+
+At a separate target only the totals and combined phosphorylated
+pool are needed, together with the growth ratio $n/m$.
+The two reference preparations must resolve both complexes
+and share effective kinetics with the target. Small differences
+in either denominator can impair precision. The constructed
+pair verifies the algebra without demonstrating experimental
+resolution or calibration across conditions.
 
 \subsection*{Two consecutive binding steps at arbitrary protein totals}
 Formation of the removal complex requires ADP capture by free
@@ -14970,7 +15091,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 1b09ea4ab8d4cfa2c800a08e133a57064ce7add8/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 4f59025dbce15195249b59cf3abaf584172b2ff9/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -15344,7 +15465,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 1b09ea4ab8d4cfa2c800a08e133a57064ce7add8/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 4f59025dbce15195249b59cf3abaf584172b2ff9/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -15386,8 +15507,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 1b09ea4ab8d4cfa2c800a08e133a57064ce7add8/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 1b09ea4ab8d4cfa2c800a08e133a57064ce7add8/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 4f59025dbce15195249b59cf3abaf584172b2ff9/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 4f59025dbce15195249b59cf3abaf584172b2ff9/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -15614,7 +15735,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 1b09ea4ab8d4cfa2c800a08e133a57064ce7add8/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 4f59025dbce15195249b59cf3abaf584172b2ff9/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
