@@ -1187,3 +1187,7 @@ The positive system bounds the total output deviation by the bound output deviat
 ### 172. A shorter multiplier
 
 One exponential stage bounds temporal Fisher information by its loss plus entropy dissipation. This frees the phase comparison from the physical removal branching probability.
+
+### 173. Finite exchange
+
+A sharper information estimate and exponential factorization of the exit distribution allow a shorter derivative test at finite exchange rates.

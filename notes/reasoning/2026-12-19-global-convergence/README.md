@@ -671,3 +671,5 @@ without certified integration error bounds.
 [Effective supply and removal](171_supply.md) gives an explicit growth condition independent of ADP exchange, binding, transfer and totals.
 
 [Temporal Fisher estimate](172_fisher.md) removes the supply restriction from the abundant regulator and fast exchange theorem for every growth rate.
+
+[Finite exchange](173_finite.md) adds a test on total exit from the removal complex independent of its branching probability.
