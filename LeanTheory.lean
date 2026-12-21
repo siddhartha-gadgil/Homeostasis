@@ -286,6 +286,12 @@ public import LeanTheory.Design.EnvZDrivenPassage
 public import LeanTheory.Design.EnvZDrivenPassageBox
 public import LeanTheory.Design.EnvZDrivenPassageGlobal
 public import LeanTheory.Design.EnvZDrivenPassageFamily
+public import LeanTheory.Design.EnvZDrivenNearReserve
+public import LeanTheory.Design.EnvZDrivenNearBox
+public import LeanTheory.Design.EnvZDrivenNearHigh
+public import LeanTheory.Design.EnvZDrivenNearOutput
+public import LeanTheory.Design.EnvZDrivenNearGlobal
+public import LeanTheory.Design.EnvZDrivenNearFamily
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay

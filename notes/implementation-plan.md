@@ -70,6 +70,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Matched balances](reasoning/2026-12-19-global-convergence/247_mixed.md) allow unbounded donor relative to free plus ATP-bound sensor at high ADP occupancy and strong competition.
 [Single sensor fraction](reasoning/2026-12-19-global-convergence/248_tight.md) allows every productive competition ratio and donor split at sufficiently high ADP occupancy.
 [Return comparison](reasoning/2026-12-19-global-convergence/249_passage.md) bounds sensor deviations independently of competition and permits E≤1.01a.
+[Joint sensor budget](reasoning/2026-12-19-global-convergence/250_near.md) proves global stability at ADP occupancy at least 50/53 in the stimulated range.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

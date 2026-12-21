@@ -792,3 +792,4 @@ without certified integration error bounds.
 [247](247_mixed.md) matches production and transfer to cover arbitrary donor fractions at high ADP occupancy and strong ATP competition.
 [248](248_tight.md) gives a single ADP-bound sensor fraction test at arbitrary positive kinetic rates.
 [249](249_passage.md) compares the whole sensor pool before ADP return and relaxes the single occupancy test twentyfold in (E−a)/a.
+[250](250_near.md) uses the joint sensor total to permit ADP occupancy down to 50/53 at all positive rates.

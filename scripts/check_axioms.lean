@@ -1077,3 +1077,16 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.passage_global
 #print axioms LeanTheory.CRN.Design.Critical.Driven.passage_family
 #print axioms LeanTheory.CRN.Design.Critical.Driven.passage_unbounded
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Near.band_of
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Near.Errors.regulator
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Near.Errors.donor
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Near.Errors.removal
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Near.Errors.stock
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Near.Band.lower
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Mix.cap
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Mix.near_reserve
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Mix.near_high
+#print axioms LeanTheory.CRN.Design.Critical.Driven.Mix.near_output
+#print axioms LeanTheory.CRN.Design.Critical.Driven.near_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.near_family
+#print axioms LeanTheory.CRN.Design.Critical.Driven.near_unbounded
