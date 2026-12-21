@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo acdb1911464c71bbbd9e2f237175018247a7ca1a/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo da0fc120e94f7c76d379b9cfed3c4a398a0d3e65/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo acdb1911464c71bbbd9e2f237175018247a7ca1a/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo da0fc120e94f7c76d379b9cfed3c4a398a0d3e65/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -116,11 +116,10 @@ depends on sensor abundance and on which reaction causes the loss.
 Thus a square root alone cannot identify dilution.
 At fixed rates and sensor total, Lean verifies global stability
 through the crossover at slow growth (Theorems~\ref{thm:criticalglobal}
-and~\ref{thm:extendedglobal}). For sufficiently little OmpR,
-Corollary~\ref{cor:scarceglobal} allows every positive growth rate.
-Conversely, sufficiently little EnvZ ensures stability at every
-OmpR abundance and growth rate, even with unknown transfer
-association (Theorem~\ref{thm:uniformsensor}).
+and~\ref{thm:extendedglobal}). A single cutoff on the smaller
+of the two protein concentrations suffices at every positive
+growth rate, even with unknown transfer association and an
+arbitrarily abundant partner (Theorem~\ref{thm:eitheraxis}).
 
 \textbf{Long-time response.} Theorem~\ref{thm:seven} allows the
 two protein abundances and growth to vary independently. The
@@ -363,9 +362,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo acdb1911464c71bbbd9e2f237175018247a7ca1a/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo da0fc120e94f7c76d379b9cfed3c4a398a0d3e65/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo acdb1911464c71bbbd9e2f237175018247a7ca1a/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo da0fc120e94f7c76d379b9cfed3c4a398a0d3e65/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -2111,6 +2110,180 @@ with a cutoff that can depend on $k_7,k_8$. It constrains
 absolute EnvZ concentration. A low EnvZ to OmpR ratio alone
 does not certify the hypothesis, and the proof gives no
 calibrated physiological range.
+
+\subsection*{When either protein is scarce}
+The two protein totals play different roles. With few OmpR
+molecules, both complexes contain little EnvZ even if most
+OmpR is bound. Their residence times can still delay the
+response. We bound the two delays together and combine this
+estimate with Theorem~\ref{thm:uniformsensor}.
+
+\begin{theorem}[One cutoff for either protein]\label{thm:eitheraxis}
+Fix all positive reaction rates except $k_6$. There exists
+$\rho>0$ such that for every $k_6,E,I,m>0$ satisfying
+$\min\{E,I\}<\rho$, the positive equilibrium is globally
+asymptotically stable from every nonnegative start.
+Attraction is uniform on compact sets of starts for each
+fixed parameter choice.
+\end{theorem}
+\proofs{\lean{EnvZFilterScarcity}{125}{either_axis}.}
+
+We give three sufficient tests used in the proof. All have the
+same stability conclusion at positive dilution. The first
+allows arbitrary target totals and both association rates.
+
+\begin{proposition}[Rapid dilution by comparison of pool maxima]
+For positive kinetic rates put
+\[
+ M_0=\max\{k_2,2k_1+k_4+k_8-k_2-k_3,k_3-k_4-k_5,
+                 k_5+k_8,k_8+k_{11}\}.
+\]
+Then $m>M_0$ suffices.
+\end{proposition}
+\begin{proof}
+On a nonempty compact invariant set with the prescribed totals
+write $X,Z,T,P,U,C_1,H$ for the respective maxima of the absolute
+deviations of $a+h,z,t,p+c,y+h,c,h$ from equilibrium.
+Set $u=\Delta(y+h)$. The complex equations are
+\[
+\begin{aligned}
+ (\partial_\tau+k_7+k_8+m)\Delta c
+ &=k_6r(\Delta(p+c)-\Delta c)+k_6p_*(-u-\Delta c),\\
+ (\partial_\tau+k_{10}+k_{11}+m)\Delta h
+ &=k_9y(\Delta(a+h)-\Delta h)+k_9a_*(u-\Delta h).
+\end{aligned}
+\]
+At each absolute maximum the derivative along a complete
+trajectory vanishes. Thus $C_1\le\max\{P,U\}$ and
+$H\le\max\{X,U\}$. The five other balances similarly give
+\[
+\begin{aligned}
+ (k_1+m)X&\le k_2Z+k_1H,\\
+ (k_2+k_3+m)Z&\le k_1(X+H)+k_4T+k_8C_1,\\
+ (k_4+k_5+m)T&\le k_3Z,\\
+ mP&\le k_5T+k_8C_1,\qquad mU\le k_8C_1+k_{11}H .
+\end{aligned}
+\]
+For $m>M_0$ none of $X,Z,T,P,U$ can be a positive largest
+value. Hence all seven deviations vanish and the totals fix
+the remaining species. The joint limit set argument yields
+the conclusion.
+\end{proof}
+\proofs{\lean{EnvZFilterRows}{91}{equation},
+\lean{EnvZFilterRows}{141}{slow},
+\lean{EnvZFilterRows}{172}{fast},
+\lean{EnvZFilterRows}{203}{rapid}.}
+
+\begin{lemma}[Two first-order filters]
+On such a compact invariant set suppose
+\[
+ u'=-mu-v-w,\quad
+ |v'+Lv-a_0u|\le LB,\quad |w'+Kw-b_0u|\le KC ,
+\]
+where $L,K,m>0$, $B,C,a_0,b_0\ge0$, $4a_0\le L^2$ and
+$4b_0\le K^2$. Let $U,V,W_1$ be the absolute maxima of
+$u,v,w$. If $B+C\le\kappa(V+W_1)$ for $0\le\kappa<1/4$,
+then all three vanish.
+\end{lemma}
+\begin{proof}
+Put $M=mU+V+W_1$, so $|u'|\le M$. At an absolute maximum of
+$v$ one obtains $V\le a_0U/L+B$. Applying the same argument
+to $v-a_0u/L$ gives
+\[
+ |v-a_0u/L|\le B+a_0M/L^2\le B+M/4 .
+\]
+The analogous estimates hold for $w$. At an absolute maximum
+of $u$, its derivative vanishes and hence
+$(m+a_0/L+b_0/K)U\le B+C+M/2$. Adding the bounds for $V,W_1$
+gives $M\le2(B+C)+M/2$, so $M\le4\kappa M$.
+\end{proof}
+\proofs{\lean{EnvZFilterPair}{56}{track},
+\lean{EnvZFilterPair}{98}{collapse}.}
+
+\begin{theorem}[Tests for a small regulator pool]\label{thm:regulatortest}
+For positive rates, totals and $m>0$, set
+\[
+\begin{aligned}
+ L&=k_6p_*+k_7+k_8+m,&K&=k_9a_*+k_{10}+k_{11}+m,\\
+ A_0&=1+2k_1/k_{11},& g_t&=A_0/k_5,\\
+ g_z&=(k_4g_t+A_0)/k_3,&g_x&=k_2g_z/k_1+1/k_{11},\\
+ g_p&=g_x+g_z+g_t+1/k_8,&g_a&=g_x+1/k_{11}.
+\end{aligned}
+\]
+The stability conclusion of Theorem~\ref{thm:eitheraxis}
+holds if
+\[
+             4I\left(\frac{k_8k_6g_p}{L}
+                   +\frac{k_{11}k_9g_a}{K}\right)<1 .
+\]
+Alternatively choose $M\ge m$, $p_0>0$ and set
+\[
+ D_0=1+\left(1+(1+k_2/k_1)\frac{k_4+k_5+M}{k_3}\right)
+                        \frac{M+k_8}{k_5}.
+\]
+It suffices that $D_0(p_0+I)\le E$ and
+$4I(k_8g_p/p_0+k_9g_a)<1$.
+\end{theorem}
+\begin{proof}
+Put $\Psi=k_8C_1+k_{11}H$. The first three pool inequalities
+above imply $k_3Z\le k_4T+A_0\Psi$ and
+$(k_4+k_5)T\le k_3Z$. Consequently $T,Z,X$ are bounded
+respectively by $g_t\Psi,g_z\Psi,g_x\Psi$. Since the sensor
+total is fixed, $P\le X+Z+T$. Subtracting the complex
+concentrations therefore gives
+$|\Delta p|\le g_p\Psi$ and $|\Delta a|\le g_a\Psi$.
+
+Use the \gc{192_filter_pair.md}{filter lemma} with
+$v=-k_8\Delta c$ and $w=k_{11}\Delta h$. Then $V+W_1=\Psi$.
+The complex equations give
+\[
+ v'+Lv=k_8k_6p_*u-k_8k_6r\Delta p,\qquad
+ w'+Kw=k_{11}k_9a_*u+k_{11}k_9y\Delta a .
+\]
+Both gain inequalities follow from $4xy\le(x+y)^2$.
+Since $r,y\le I$, the errors divided by the respective exit
+rates sum in absolute value to at most
+$I(k_8k_6g_p/L+k_{11}k_9g_a/K)\Psi$. The first test forces
+$U=C_1=H=0$, and the preceding bounds then force all
+concentrations to equal their equilibrium values.
+\proofs{\lean{EnvZFilterGain}{40}{sensor},
+\lean{EnvZFilterGain}{73}{free},
+\lean{EnvZFilterGain}{114}{test},
+\lean{EnvZFilterGain}{173}{filter_global}.}
+
+For the direct test use $k_5t_*=mp_*+(m+k_8)c_*$,
+$k_3z_*=(k_4+k_5+m)t_*$, $k_1a_*\le k_2z_*$
+and $c_*+h_*\le I$. Adding sensor concentrations gives
+$E\le D_0(p_*+I)$, hence $p_*\ge p_0$. Substituting
+$k_6/L\le1/p_0$ and $k_{11}/K\le1$ proves the claim.
+\end{proof}
+\proofs{\lean{EnvZFilterScarcity}{34}{supply},
+\lean{EnvZFilterScarcity}{65}{feedback_bound},
+\lean{EnvZFilterScarcity}{80}{regulator_test}.}
+
+\textbf{Proof of Theorem~\ref{thm:eitheraxis}.}
+Let $a_0$ be the cutoff of Theorem~\ref{thm:uniformsensor}.
+For $E\ge a_0$ use $M=M_0$ and $p_0=a_0/(2D_0)$.
+Take
+\[
+ \rho=\min\{a_0,p_0,1/[4(k_8g_p/p_0+k_9g_a)]\}.
+\]
+If $E<a_0$ the sensor theorem applies. Otherwise $I<\rho$
+ensures the direct test for $m\le M_0$, and rapid dilution
+covers every larger $m$.
+\proofs{\lean{EnvZFilterScarcity}{95}{regulator_floor},
+\lean{EnvZFilterScarcity}{125}{either_axis}.}
+
+Thus neither a very abundant partner nor arbitrarily fast
+capture of EnvZ-P can sustain oscillations in this model when
+one protein is sufficiently scarce. The
+\gc{193_either_axis.md}{Lean proof} uses maxima along complete
+paths and includes Lyapunov stability. Its cutoff can depend
+on $k_7,k_8$, whereas the \gc{71_small_pools.md}{earlier
+analytic convergence theorem} allows both transfer exit rates
+to vary freely. A ratio of protein counts cannot verify a
+cutoff on absolute concentrations, and the conclusion about
+stability does not specify the phosphorylation level.
 
 \page{All protein totals near equal rates}
 \label{sec:equal}
@@ -9588,7 +9761,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo acdb1911464c71bbbd9e2f237175018247a7ca1a/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo da0fc120e94f7c76d379b9cfed3c4a398a0d3e65/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{124}{physical_feedback}.}
@@ -10121,7 +10294,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo acdb1911464c71bbbd9e2f237175018247a7ca1a/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo da0fc120e94f7c76d379b9cfed3c4a398a0d3e65/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{21}{pool_core},
 \lean{EnvZExcursion}{46}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -11144,7 +11317,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo acdb1911464c71bbbd9e2f237175018247a7ca1a/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo da0fc120e94f7c76d379b9cfed3c4a398a0d3e65/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -11518,7 +11691,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo acdb1911464c71bbbd9e2f237175018247a7ca1a/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo da0fc120e94f7c76d379b9cfed3c4a398a0d3e65/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -11560,8 +11733,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo acdb1911464c71bbbd9e2f237175018247a7ca1a/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo acdb1911464c71bbbd9e2f237175018247a7ca1a/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo da0fc120e94f7c76d379b9cfed3c4a398a0d3e65/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo da0fc120e94f7c76d379b9cfed3c4a398a0d3e65/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -11788,7 +11961,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo acdb1911464c71bbbd9e2f237175018247a7ca1a/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo da0fc120e94f7c76d379b9cfed3c4a398a0d3e65/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
