@@ -335,3 +335,12 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Sensor.sector_gain
 #print axioms LeanTheory.CRN.Design.Sensor.passage
 #print axioms LeanTheory.CRN.Design.Sensor.Sector.extend
+#print axioms LeanTheory.CRN.Design.Sensor.phospho_load
+#print axioms LeanTheory.CRN.Design.Sensor.removal_load
+#print axioms LeanTheory.CRN.Design.Sensor.maximum
+#print axioms LeanTheory.CRN.Design.Sensor.column
+#print axioms LeanTheory.CRN.Design.Sensor.static_gain
+#print axioms LeanTheory.CRN.Design.Sensor.sensor_gain
+#print axioms LeanTheory.CRN.Design.Sensor.frozen_weights
+#print axioms LeanTheory.CRN.Design.Sensor.edge_inputs
+#print axioms LeanTheory.CRN.Design.Sensor.physical_rows

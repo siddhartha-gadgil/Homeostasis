@@ -748,3 +748,11 @@ EnvZSensorDisk checks the scalar passage and sector inequalities
 in note 175, including the gain 1.011. The full build and axiom audit
 pass for 10,358 declarations. Next verify the return formulas and
 resolvent column bound, then close the feedback estimates in 175–176.
+
+### Two-input frequency estimate
+
+EnvZReturn, EnvZColumn, EnvZSensorGain and EnvZSensorInputs verify the
+two simultaneous frequency gains and the exact physical deviation
+equations of note 175. The static projection handles m=ω=0 explicitly.
+The full build and axiom audit pass for 10,509 declarations. Next
+lift the estimate to integrated signals and close the substrate loop.

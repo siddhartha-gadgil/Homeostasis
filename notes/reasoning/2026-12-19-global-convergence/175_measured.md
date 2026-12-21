@@ -232,3 +232,28 @@ Sensor.Sector.extend verify the two scalar recursion steps. Next
 instantiate the return formulas for the six-state chain, prove the
 column bound and use the finite-window endpoint method for the
 measured-pool estimates. The full theorem of this note remains informal.
+
+## Lean verification of the two sensor columns
+
+EnvZReturn eliminates the two branches algebraically. A return from
+a reversible edge with exit rate b, excursion rate c and return x
+is b/(b+s+c(1−x)). If x belongs to the lower disk so does the new
+return. For the directed branch, the defect is a convex combination
+of the one-factor and three-factor defects. Further elimination
+preserves the sector. Multiplying the six balance equations by the
+resulting coefficients proves phospho_load and removal_load directly.
+
+EnvZColumn proves the maximum principle in the equilibrium weights by
+propagating strict deficits. EnvZSensorGain proves sensor_gain, for
+the two simultaneous input amplitudes a=(1+m/K)U/y* and b=V/r*.
+At nonzero s, injectivity of the balance operator follows by applying
+the single-column bound to zero input. At s=0, subtract the multiple
+of the weight vector matching the removal coordinate. The maximum
+principle then forces the remainder to vanish. Conservation fixes
+the multiple, and projection gives the bound separately for each
+input. This checks (3) in its driven form, with the zero mode included.
+
+EnvZSensorInputs verifies frozen_weights and physical_rows for every
+positive equilibrium and every state on its sensor class. The two
+nonlinear flux differences are exact. Next convert these algebraic
+results to integrated estimates and control the two substrate signals.

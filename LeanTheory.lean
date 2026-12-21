@@ -78,6 +78,10 @@ public import LeanTheory.Design.EnvZWindowUpper
 public import LeanTheory.Design.EnvZTail
 public import LeanTheory.Design.EnvZConvergence
 public import LeanTheory.Design.EnvZSensorDisk
+public import LeanTheory.Design.EnvZReturn
+public import LeanTheory.Design.EnvZColumn
+public import LeanTheory.Design.EnvZSensorGain
+public import LeanTheory.Design.EnvZSensorInputs
 public import LeanTheory.Design.EnvZEnergy
 public import LeanTheory.Design.EnvZExclusion
 public import LeanTheory.Design.EnvZFeasibility
