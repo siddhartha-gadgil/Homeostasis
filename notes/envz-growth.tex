@@ -23,9 +23,9 @@ pdftitle={Global convergence and growth-dependent robustness in the EnvZ--OmpR m
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 5efa6304523a681cc7879ac7ed2e976c89bbca34/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 4df8a28debbb3c43e973e6789f79f180dc9e774c/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 5efa6304523a681cc7879ac7ed2e976c89bbca34/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 4df8a28debbb3c43e973e6789f79f180dc9e774c/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -9241,7 +9241,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 5efa6304523a681cc7879ac7ed2e976c89bbca34/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 4df8a28debbb3c43e973e6789f79f180dc9e774c/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -9615,7 +9615,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 5efa6304523a681cc7879ac7ed2e976c89bbca34/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 4df8a28debbb3c43e973e6789f79f180dc9e774c/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -9660,19 +9660,102 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 5efa6304523a681cc7879ac7ed2e976c89bbca34/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 5efa6304523a681cc7879ac7ed2e976c89bbca34/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 4df8a28debbb3c43e973e6789f79f180dc9e774c/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 4df8a28debbb3c43e973e6789f79f180dc9e774c/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
-The Gram identity is the integration-by-parts formula for smooth
-signals on a finite interval with their initial and final values.
-This suggests a way to test whether a single trajectory can
-repeatedly leave a neighbourhood of a steady state. A bound on
-integrated squared velocities independent of interval length
-could restrict such excursions. Lean checks the algebraic estimate.
-Applying it to time integrals and controlling the nonlinear
-endpoint terms remain open steps.
+A single culture observed for a finite time need not sample
+an invariant distribution. To study excursions of the ADP-bound
+sensor pool and total OmpR-P along one model trajectory, retain
+the change at the two ends of the observation interval. For a
+continuous path $\gamma$ in a compact observation space, put
+\[
+ \langle f\rangle_T=\int_{t_0}^{t_1} f(\gamma(t))\,dt,\qquad
+ \Delta f=f(\gamma(t_1))-f(\gamma(t_0)),\qquad T=t_1-t_0\ge0.
+\]
+These integrals use the pushforward of Lebesgue measure on
+$(t_0,t_1]$ without normalization. Derivative equations are
+required only in the interior of the interval.
+
+\begin{theorem}[Physical derivative bound on a finite interval]
+\label{thm:physicalwindow}
+For each reference vector $\Pi_0$ as in Theorem~\ref{thm:rareflow}
+there are a neighbourhood and $\varepsilon>0$ with the following
+property. Fix continuous species concentrations on a compact
+observation space, fixed rates with $A\ne0$, prescribed totals,
+and $\Pi$ throughout that neighbourhood. There is a constant
+$C_1$ such that every path solving the balanced equations on
+the interval satisfies
+\[
+ \varepsilon\langle|\mathbf f|^2\rangle_T+
+ \tfrac18\langle (X')^2\rangle_T
+ \le \langle X'(a'-y')\rangle_T+C_1,
+\]
+where $\mathbf f$ denotes the five corrected velocities of
+Theorem~\ref{thm:rareflow}. The same $C_1$ works for all paths
+and durations with these fixed data.
+\end{theorem}
+\begin{proof}
+Integrate the derivative of each product
+$\overline f_i f_j$ to obtain the Gram boundary identity in
+$L^2$ of the occupation measure. Use the preceding theorem with
+margin $2\varepsilon$. Shrink the neighbourhood so that the
+pointwise residual penalty is at most $\varepsilon|\mathbf f|^2$
+and $\theta\ge-1/8$, as in the eight-species derivative proof.
+This leaves the stated two terms after restoring the physical
+output derivative. Both quadratic endpoint terms, evaluated
+with the original margin $2\varepsilon$, are bounded by compactness.
+\end{proof}
+\proofs{\lean{EnvZWindowIntegral}{23}{window_bound},
+\lean{EnvZOccupation}{52}{occupation_gram},
+\lean{EnvZOccupation}{92}{occupation_estimate}.}
+
+\begin{theorem}[Nonlinear endpoint terms]\label{thm:windowtraces}
+For paths solving the balanced equations on the interval, assume the positivity conditions of the weighted derivative
+bound throughout the compact space. Write $\mathcal W$ for its
+left integrand, $\mathcal R$ for its right integrand and
+$\mathcal E$ for its storage. Put
+$\Psi=A(ad-a^2/2-(A+m+K)a/k+j\log(a)/k)$. Then
+\[
+ \begin{aligned}
+ \langle\mathcal W\rangle_T+\Delta\mathcal E
+      &\le\langle\mathcal R\rangle_T,\\
+ \langle X'd'\rangle_T+\Delta\Psi
+      &=\left\langle (Bz-mX)d'+j'F_0+
+           \frac{A(a')^2}{ka}\right\rangle_T .
+ \end{aligned}
+\]
+For continuous observables and errors as in
+Theorem~\ref{thm:trackedpair}, with the derivatives of $X,f$
+given by fixed continuous observables along the path, there
+is a constant $C_2$ independent of path and duration such that
+\[
+ |\langle f'g\rangle_T|\le
+ \langle |f'|r+eM|X'|\rangle_T+C_2 .
+\]
+\end{theorem}
+\begin{proof}
+Integrate the pointwise storage inequality and the derivative
+of $\Psi$. For the last estimate approximate $G$ by its interval
+average $H$ over length $0<\delta\le1$, so $|H'|\le M$ and
+$|H-G|\le M\delta$. Choose primitives $T_1'=FH'$ and
+$U_1'=M|F|$. Both $U_1+T_1$ and $U_1-T_1$ are nondecreasing,
+so $|\Delta T_1(X)|\le|\Delta U_1(X)|$. Thus the endpoint term
+$\Delta(fH(X)-T_1(X))$ is bounded uniformly even as
+$\delta\downarrow0$, by compactness and the fixed primitive
+$U_1$. Integrate its derivative and pass to the limit as in
+Theorem~\ref{thm:trackedpair}.
+\end{proof}
+\proofs{\lean{EnvZBoundary}{61}{weighted_flow_window},
+\lean{EnvZBoundary}{151}{removal_identity_window},
+\lean{EnvZTracePairing}{20}{primitive_increment},
+\lean{EnvZTracePairing}{76}{tracked_window}.}
+
+These bounds keep endpoint contributions bounded even on long
+intervals. Combining them to bound the total integrated squared
+velocities independently of duration, then excluding repeated
+excursions and proving convergence, remain separate steps.
 
 \Needspace{32\baselineskip}
 \subsection*{Conclusions}
