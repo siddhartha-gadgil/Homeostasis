@@ -374,3 +374,7 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Sensor.gain_convergence
 #print axioms LeanTheory.CRN.Design.Sensor.tradeoff
 #print axioms LeanTheory.CRN.Design.Sensor.measured_convergence
+#print axioms LeanTheory.CRN.Design.Sensor.relaxation
+#print axioms LeanTheory.CRN.Design.Sensor.relaxed_box
+#print axioms LeanTheory.CRN.Design.Sensor.past_return
+#print axioms LeanTheory.CRN.Design.Sensor.measured_return

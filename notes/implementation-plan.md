@@ -798,3 +798,14 @@ in 176, including zero dilution and its stationary exception. The exact
 polynomial certificates are in EnvZTradeoff. Both pass the axiom audit.
 The next extension is to remove the prescribed-total condition at
 positive dilution. The two totals relax exponentially to their targets.
+
+### Relaxation and the two limit sets
+
+EnvZRelaxation proves exponential relaxation, compactness, and
+Sensor.measured_return from arbitrary initial totals at positive
+dilution. Every limit point lies on an entire orbit in the limit set
+which converges to the equilibrium forward and has it as a backward
+cluster point. The topological step, Sensor.past_return, applies to
+any continuous finite-dimensional field on a compact set with forward
+attraction. Next retain endpoint dependence in the energy estimate
+to exclude a nonconstant excursion. Audit passes for 10,690 declarations.
