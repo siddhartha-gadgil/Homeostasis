@@ -125,6 +125,7 @@ public import LeanTheory.Design.EnvZCopyPropagation
 public import LeanTheory.Design.EnvZCopyInterior
 public import LeanTheory.Design.EnvZCopyResidual
 public import LeanTheory.Design.EnvZCopyAllGrowth
+public import LeanTheory.Design.EnvZFilterPair
 public import LeanTheory.Design.EnvZFraction
 public import LeanTheory.Design.EnvZOutputTail
 public import LeanTheory.Design.EnvZComparisons

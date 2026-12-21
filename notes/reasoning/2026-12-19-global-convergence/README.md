@@ -709,3 +709,5 @@ without certified integration error bounds.
 [190](190_deficits.md) proves pointwise propagation estimates for the intermediate growth regime.
 
 [191](191_uniform_sensor.md) proves a single sensor cutoff for all transfer binding, regulator totals and growth.
+
+[192](192_filter_pair.md) proves a scalar feedback estimate for two first-order filters and outlines the low-regulator application.

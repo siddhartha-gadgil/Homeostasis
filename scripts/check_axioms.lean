@@ -479,3 +479,5 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Copy.Center.occupancy
 #print axioms LeanTheory.CRN.Design.Critical.Copy.Center.all_growth
 #print axioms LeanTheory.CRN.Design.Critical.Copy.Center.uniform_sensor
+#print axioms LeanTheory.CRN.Design.Critical.Filters.track
+#print axioms LeanTheory.CRN.Design.Critical.Filters.collapse
