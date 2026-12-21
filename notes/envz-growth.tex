@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 377e3487c9a07a99967e93bd6a0b989c2b22c29d/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 4d20eca2426a5c86b45040f5f6a2a55494b75fe8/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 377e3487c9a07a99967e93bd6a0b989c2b22c29d/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 4d20eca2426a5c86b45040f5f6a2a55494b75fe8/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -39,8 +39,8 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 For the eight-species EnvZ--OmpR model we verify in Lean global
 well-posedness from nonnegative data and global asymptotic stability
 under thirtyfold OmpR excess or greater, $20$--$30\%$ equilibrium
-phosphorylation and one of three kinetic tests. Two avoid an explicit
-growth bound and one also allows any ADP capture rate. Attraction
+phosphorylation and one of four kinetic tests. One uses only
+growth, ADP release and OmpR-P removal kinetics. Attraction
 is uniform on compact sets of admissible starts at fixed parameters.
 The hypotheses lack joint experimental verification.
 Separately, when seven first-order rates are near a common value,
@@ -134,12 +134,10 @@ growth rates and totals remains open.
 \textbf{Combining abundance and phosphorylation.}
 The Lean stability proof of Theorem~\ref{thm:measured} combines
 $I/E\ge30$ and $20$--$30\%$ equilibrium phosphorylation with
-one of three kinetic comparisons. One trades nucleotide
-competition against turnover relative to growth. Two compare
-phosphate delivery with removal kinetics directly. Fast ADP
-release can make the latter test independent of ADP capture.
-All three require the phosphorylation fraction at the growth
-rate being tested. Counts \cite{CI}
+one of four tests. Three use nucleotide competition or
+phosphate delivery. The fourth needs only growth, ADP release
+and OmpR-P removal kinetics. All require the equilibrium
+fraction at the growth rate tested. Counts \cite{CI}
 and fractions \cite{BWS} come from different strains. For rare ADP binding, Theorem~\ref{thm:rarecomplete}
 requires no phosphorylation measurement and allows arbitrary
 ADP release, OmpR-P capture and growth rates.
@@ -362,9 +360,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 377e3487c9a07a99967e93bd6a0b989c2b22c29d/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 4d20eca2426a5c86b45040f5f6a2a55494b75fe8/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 377e3487c9a07a99967e93bd6a0b989c2b22c29d/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 4d20eca2426a5c86b45040f5f6a2a55494b75fe8/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9407,7 +9405,7 @@ compact invariant sets, so one can also take $Y_b=\min(I,P_b)$
 in Theorem~\ref{thm:fluxform}.
 
 \Needspace{15\baselineskip}
-\subsection*{Three kinetic tests using abundance and phosphorylation}
+\subsection*{Four kinetic tests using abundance and phosphorylation}
 When many OmpR molecules share a sensor, a moderate phosphorylated
 fraction leaves a substantial pool of free substrate. The two
 quantities can constrain the binding reactions even if individual
@@ -9420,14 +9418,17 @@ For arbitrary positive kinetics and totals and $m\ge0$, let
  \nu=\frac{CFJ}{(C+D+F)J+CF},\quad H_0=3kI/10 .
 \]
 Suppose $I\ge30E$ and a positive equilibrium exists with
-$x=(y_*+h_*)/I\in[1/5,3/10]$. Assume any one of
+$x=(y_*+h_*)/I\in[1/5,3/10]$. Set $d_m=m(xI+E)/E$ and
+$w_m=(O+d_m)/K$. Assume any one of
 \[
 \begin{array}{ll}
  \text{(i)} & \alpha+9\delta\le6/5,\\[2pt]
  \text{(ii)} & \alpha\le6/5\quad\text{and}\quad \nu\le N+6K/5,\\[2pt]
  \text{(iii)} & \displaystyle
  \frac{\nu+H_0(O+\nu)/K}{A}
- +\max\{0,(O+\nu)/K-1\}\le6/5.
+ +\max\{0,(O+\nu)/K-1\}\le6/5,\\[6pt]
+ \text{(iv)} & \displaystyle
+ \frac{d_m+kxI w_m}{A}+\max\{0,w_m-1\}\le6/5.
 \end{array}
 \]
 This equilibrium is globally asymptotically stable on the
@@ -9477,6 +9478,17 @@ rate $B$ provided the fraction and remaining comparisons hold.
 The ideal time is a kinetic reference. Actual turnover also
 depends on substrate availability and sensor sequestration.
 
+\textbf{What can the removal branch alone establish?}
+At equilibrium dilution removes $mxI$ phosphorylated regulators
+per unit time. Test (iv) uses this replacement demand per sensor
+plus $m$, allowing for one sensor equivalent in the balance
+below. It bounds the OmpR-P encounter rate per ADP-bound sensor
+by $kxI$. Given the pools and growth rate, only ADP release
+$A$, association $k$, dissociation $N$ and catalytic removal $O$
+enter. ADP capture, ATP kinetics and phosphate transfer can still
+alter $x$. In the closed case the test reduces to
+$kxI\,O/(N+O)\le6A/5$.
+
 \begin{corollary}[Stability with arbitrarily large phosphorylation odds]
 Let $0<u\le10^{-3}$, $m=E=1$, $I=30$ and $z_0=2/5-2u$.
 Set
@@ -9505,6 +9517,31 @@ is at most $29/300+1<6/5$.
 This family keeps one fifth of OmpR phosphorylated as ADP
 capture becomes rare. Several rates vary together, so it does
 not predict the effect of changing the ADP concentration alone.
+
+\begin{corollary}[A regime covered only by the fourth test]
+Let $0<u\le10^{-3}$, $m=E=1$, $I=30$ and
+\[
+\begin{aligned}
+ &(A,B,C,D,F)=\big(100,102,(7+48u)/u,1,(7+46u)/u\big),\\
+ &(b,U,J)=\left(\frac{6+52u}{(1-5u)(24-u)},1,\frac{6+50u}{u}\right),
+ \qquad(k,N,O)=\left(\frac{61}{6-u},10,50\right).
+\end{aligned}
+\]
+Then (iv) gives global asymptotic stability while (i)--(iii) fail.
+\end{corollary}
+\begin{proof}
+Substitution in the eight balances gives
+$(a,z,t,p,r,c,y,h)=(u,u,u,1-5u,24-u,u,6-u,u)$.
+Hence $x=1/5$, $d_m=7$, $w_m=57/60$ and $kxI<62$,
+so (iv) holds. In contrast $\alpha\ge1/(20u)\ge50$
+excludes (i) and (ii), while $\nu\ge1/u\ge1000$ gives
+$\nu/A\ge10$ in (iii).
+\end{proof}
+\proofs{\lean{EnvZRemovalExample}{28}{fastBranch_balances},
+\lean{EnvZRemovalExample}{53}{fastBranch_test},
+\lean{EnvZRemovalExample}{74}{fastBranch_strict}.}
+The family separates rapid potential delivery from the actual
+demand to replace lost OmpR-P. It has no physiological calibration.
 
 \textbf{How close are the measurements?}
 Cai and Inouye found about $35$ OmpR per EnvZ in exponentially
@@ -9591,6 +9628,29 @@ or $T_d\ge45/7$ minutes for $q_0\le1/3$. Other routes of
 phosphate loss or changes in sensor activity invalidate this
 inference. The abundance, phosphorylation and kinetic conditions
 remain to be established together in one setting.
+
+\begin{corollary}[A half-life test without nucleotide competition]
+Under the same half-life and unchanged-$O$ hypotheses, suppose
+$xI\le12E$. Then
+\[
+ T_d\ge65s,\qquad 13m+\tfrac65 kxI\le A
+\]
+suffice for (iv) of Theorem~\ref{thm:measured}.
+\end{corollary}
+\begin{proof}
+Any upper bound $d_m\le D_0$ with $D_0\le N+K/5$ and
+$D_0+6kxI/5\le A$ gives $w_m\le6/5$ and bounds the two
+terms in (iv) by $1$ and $1/5$. Take $D_0=13m$ since
+$xI/E\le12$. The doubling time condition gives
+$65m\le(\log 2)/s\le O$, hence $13m\le O/5\le N+K/5$.
+\end{proof}
+\proofs{\lean{EnvZRemovalTest}{74}{removal_pair},
+\lean{EnvZRemovalTest}{86}{removal_time}.}
+For instance, $I/E=35$ and $x\le0.30$ give at most
+$10.5$ phosphorylated regulators per sensor. A half-life below
+$30$ seconds would meet the time comparison at a doubling time
+of $32.5$ minutes or longer. This conditional calculation leaves
+the ADP release comparison to be checked independently.
 
 \Needspace{12\baselineskip}
 \textbf{Bounding both free regulator pools.}
@@ -9789,7 +9849,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 377e3487c9a07a99967e93bd6a0b989c2b22c29d/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 4d20eca2426a5c86b45040f5f6a2a55494b75fe8/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{124}{physical_feedback}.}
@@ -10088,8 +10148,9 @@ step is given in Theorem~\ref{thm:measuredreturn} below.
 \textbf{Proof of Theorem~\ref{thm:measured}.}
 Take $\rho=x+e$. When $\alpha\le6/5$ the sign argument of
 Theorem~\ref{thm:measuredpools} supplies the potential. Otherwise
-(iii) holds, so $ky_*O/K\le H_0 O/K\le6A/5<A\alpha$,
-which gives the same sign at $\lambda=0$ and hence existence.
+either (iii) or (iv) holds. Both imply $ky_*O/K\le6A/5<A\alpha$
+since $ky_*\le kxI\le H_0$ and $O/K\le w_m$. This gives the
+same sign at $\lambda=0$ and hence existence.
 
 To treat (ii) and (iii), use $\ell_p\ge\ell_c\ge-1+\lambda/J$
 in the ATP and free sensor equations. This yields
@@ -10108,9 +10169,22 @@ the same bound on $\ell_a+\chi$.
 \lean{EnvZTurnover}{100}{turnover_potential}.}
 See also the \gc{181_turnover.md}{turnover argument}.
 
+For (iv) the compensated balance $L_*\ge-E$,
+$\lambda E=m(y_*-L_*)$ gives $0\le\lambda\le d_m$.
+The ADP equation and the definition of $\chi$ then give
+\[
+ \ell_a+\chi=\frac{\lambda+ky_*(O+\lambda)/K}{A}
+     +\max\{0,(O+\lambda)/K-1\}
+ \le\frac{d_m+kxI w_m}{A}+\max\{0,w_m-1\}\le6/5 .
+\]
+This uses only monotonicity in $\lambda$ and $y_*$ and
+also holds at $m=0$.
+\proofs{\lean{EnvZRemovalTest}{25}{removal_potential},
+\gc{196_removal.md}{removal argument}.}
+
 For the following polynomial comparison only, use an
 interpolation parameter $\delta'=m/K$ in (i) and $\delta'=0$
-in (ii) and (iii). In (i), $\ell_a\le\alpha$ and
+in (ii)--(iv). In (i), $\ell_a\le\alpha$ and
 $\chi E\le\lambda E/K\le I\rho\delta'$. Thus in all cases
 \[
  B_s=IB_0,\qquad B_0=(1+6/5-9\delta')e+\rho\delta',
@@ -10322,7 +10396,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 377e3487c9a07a99967e93bd6a0b989c2b22c29d/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 4d20eca2426a5c86b45040f5f6a2a55494b75fe8/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{21}{pool_core},
 \lean{EnvZExcursion}{46}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -10521,7 +10595,7 @@ roughly $35$-fold abundance ratio in \cite{CI}.
 The competition in Theorem~\ref{thm:measured} favours ATP
 as the effective ADP binding rate $B$ falls. At fixed $C,D,F$,
 the odds $\alpha=CF/(B(D+F))$ then grow without bound. The
-release test (iii) still allows such competition but requires
+release tests (iii) and (iv) allow such competition but require
 moderate phosphorylation and high regulator abundance. The
 results here remove both requirements in the rare binding limit.
 Theorem~\ref{thm:rarecomplete} removes all free-pool
@@ -11525,7 +11599,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 377e3487c9a07a99967e93bd6a0b989c2b22c29d/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 4d20eca2426a5c86b45040f5f6a2a55494b75fe8/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -11899,7 +11973,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 377e3487c9a07a99967e93bd6a0b989c2b22c29d/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 4d20eca2426a5c86b45040f5f6a2a55494b75fe8/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -11941,8 +12015,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 377e3487c9a07a99967e93bd6a0b989c2b22c29d/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 377e3487c9a07a99967e93bd6a0b989c2b22c29d/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 4d20eca2426a5c86b45040f5f6a2a55494b75fe8/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 4d20eca2426a5c86b45040f5f6a2a55494b75fe8/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -12169,7 +12243,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 377e3487c9a07a99967e93bd6a0b989c2b22c29d/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 4d20eca2426a5c86b45040f5f6a2a55494b75fe8/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
@@ -12234,7 +12308,8 @@ stability test using matched measurements of abundance,
 equilibrium phosphorylation and kinetics. The cited measurements motivate
 the ranges but do not verify them together. Two turnover tests
 avoid an explicit growth bound and one also allows any ADP
-capture rate. Each requires the equilibrium fraction at the
+capture rate. A fourth test uses only growth, ADP release and
+OmpR-P removal kinetics. Each requires the equilibrium fraction at the
 specified growth rate. In the limit of rare ADP binding, Theorem~\ref{thm:rarecomplete}
 requires no output measurement, even with arbitrary ADP release,
 OmpR-P capture and growth rates. Its proof combines a planar
