@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 12ffbdc04c4dfb5d304a5a27f10404f55a01a922/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo fd430c479a553452b537a0fab0e7570d23f4e098/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 12ffbdc04c4dfb5d304a5a27f10404f55a01a922/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo fd430c479a553452b537a0fab0e7570d23f4e098/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -143,8 +143,9 @@ and fractions \cite{BWS} come from different strains.
 Theorem~\ref{thm:singlerate} requires only $64kI\le m$,
 comparing OmpR-P capture by ADP-bound EnvZ with dilution.
 Every other reaction and the EnvZ abundance can vary freely.
-Theorem~\ref{thm:liftresponse} allows $kI$ as high as $3m$
-if ADP binding is sufficiently slow ($100B\le m$).
+Even for large $kI/m$, Theorem~\ref{thm:liftexit} gives a
+dissociation threshold for the removal complex that works
+independently of all eight rates outside the removal branch.
 
 \textbf{How long can recovery take?} With both free regulator pools
 very large, Theorem~\ref{thm:tentdecay} bounds the time to a
@@ -364,9 +365,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 12ffbdc04c4dfb5d304a5a27f10404f55a01a922/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo fd430c479a553452b537a0fab0e7570d23f4e098/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 12ffbdc04c4dfb5d304a5a27f10404f55a01a922/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo fd430c479a553452b537a0fab0e7570d23f4e098/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9879,7 +9880,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 12ffbdc04c4dfb5d304a5a27f10404f55a01a922/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo fd430c479a553452b537a0fab0e7570d23f4e098/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10426,7 +10427,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 12ffbdc04c4dfb5d304a5a27f10404f55a01a922/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo fd430c479a553452b537a0fab0e7570d23f4e098/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -12923,6 +12924,121 @@ sufficient bound whose sharpness and applicability to measured
 kinetics remain unknown. At fixed positive $k$ and $I$ this
 test gives no guarantee as growth slows to zero.
 
+\subsection*{Frequent binding with rapid dissociation}
+A binding event need not remove phosphate. The OmpR-P complex
+has two chemical exits, dissociation at rate $N$ and catalytic
+removal at rate $O$. Write $K=N+O$. Increasing $N$ at fixed $O$
+shortens the mean chemical residence time $1/K$ and reduces the
+catalytic share $O/K$ among chemical exits. Dilution provides
+a separate loss. Thus even when encounters are frequent, each
+may have little effect on the phosphorylation state.
+
+\begin{theorem}[Dissociation threshold uniform in eight rates]
+\label{thm:liftexit}
+Fix any positive $E,I,m,k,O$. Put
+\[
+ N_0=\frac{32k(I+E)(m+kI)(O+m)}{m^2}.
+\]
+For every $N\ge N_0$ and every positive choice of
+$A,B,C,D,F,b,U,J$, the unique positive equilibrium is globally
+asymptotically stable from all nonnegative starts, with uniform
+attraction on compact sets at fixed parameters and totals.
+In fact $K\ge N_0$ suffices. More generally the conclusion holds
+under the three comparisons
+\[
+ \begin{gathered}
+ 32k(I+E)\le K,\qquad 32kEO\le mK,\\
+ [6mI+4kI(4I+E)]k(O+m)<m^2(K+m).
+ \end{gathered}
+\]
+\end{theorem}
+\begin{proof}
+The bound $K\ge N_0$ implies the first two comparisons by
+$m+kI\ge m$ and $O+m\ge\max\{O,m\}$. For the third use
+$6mI+4kI(4I+E)\le32(I+E)(m+kI)$ and $K<K+m$.
+
+\textbf{When $A\alpha\le2kI$.}
+In Theorem~\ref{thm:liftbinding} all five peaks are bounded by
+$C_0=(1+4kI/m)L$. Nucleotide cancellation gives
+$\|X\|\le2L+4C_0$ and $a_*(M_3-L)\le E(C_0-L)$.
+Retain the dissociation loss $NH\ge NmL/(O+m)$ at the oriented
+peak of $G$. Then
+\[
+ \frac{m(K+m)}{O+m}L
+ \le kI(2L+4C_0)+kE(C_0-L).
+\]
+Substituting $C_0$ and using the third comparison forces $L=0$.
+\proofs{\lean{EnvZLiftedRapid}{20}{capped_stock},
+\lean{EnvZLiftedRapid}{46}{limited_global}.}
+
+\textbf{When $A\alpha\ge2kI$.}
+Use the centered rows $R_i$, set point $Y=A\alpha/(k\beta)$,
+$\beta=O/K$, $\xi=y_*/Y$ and potential $\mathcal D$ of
+Theorem~\ref{thm:singlerate}. At each state put
+\[
+ W=\max_i|R_i|,\qquad \rho=1+2kY/K,\qquad
+ d=\max\{0,|H_c|-\xi W\},\qquad V=W+\rho d .
+\]
+Since $kY\xi\le kI$, we have $2\xi\le\beta$ and
+$\rho\xi=\xi+2ky_*/K\le1$. The output identity gives a bound
+on the common forcing
+\[
+ Z_0=ka|\beta\Delta y|\le ka(4\beta W+2d).
+\]
+Indeed $|H_c|\le\xi W+d$, $1-\xi\ge1/2$ and $2\xi\le\beta$.
+Omitting dilution, the signed derivative of a row attaining
+$W$ is at most $kYd+Z_0$. For $d>0$ the signed derivative of
+$H_c$ is at most $Z_0-Kd$.
+
+Choose signs so the attaining row and $H_c$ are nonnegative
+at the point in question. For $d>0$ take the linear combination
+of these signed rows with coefficients $1-\rho\xi$ and $\rho$.
+For $d=0$ take the attaining signed row alone. With signs and
+indices fixed, each choice agrees with $V$ at that point and
+is bounded above by $V$ everywhere. Its derivative before
+dilution is at most $4(1+\rho)ka\beta W$, since for $d>0$
+the coefficient of $d$ is bounded by
+$kY+2(1+\rho)ka-\rho K\le0$ using $8ka\le K$ and $2kY\le\rho K$.
+\proofs{\lean{EnvZLiftedJoint}{22}{cap_line},
+\lean{EnvZLiftedJoint}{28}{cap_mono},
+\lean{EnvZLiftedJoint}{38}{signed_bound},
+\lean{EnvZLiftedJoint}{58}{joint_forcing},
+\lean{EnvZLiftedJoint}{80}{joint_strict},
+\lean{EnvZLiftedJoint}{100}{sign_choice},
+\lean{EnvZLiftedJoint}{105}{scale_field},
+\lean{EnvZLiftedJoint}{109}{sign_le},
+\lean{EnvZLiftedJoint}{112}{active},
+\lean{EnvZLiftedFacet}{30}{facet_strict}.}
+
+Maximize $\exp(-16k\mathcal D/K)V$ over a compact set of
+complete trajectories on the target totals. At a maximizing
+state the weighted linear combination just constructed also
+attains its maximum. Since $\mathcal D\le I+E$ and
+$\mathcal D'\ge aA\alpha/2-m\mathcal D$, its effective loss is
+\[
+ m+\frac{16k}{K}\mathcal D'
+ \ge \frac m2+\frac{8kaA\alpha}{K}
+ > 8ka\beta+\frac{8kaA\alpha}{K}
+ =4(1+\rho)ka\beta .
+\]
+The first two comparisons give the two inequalities.
+As $V\ge W$, a positive maximum would have strictly negative
+derivative along a complete trajectory. Thus the centered
+rows vanish and the compact limit argument applies as before.
+\end{proof}
+\proofs{\lean{EnvZLiftedFacet}{73}{joint_attract},
+\lean{EnvZLiftedExit}{21}{exit_global},
+\lean{EnvZLiftedRapid}{102}{rapid_global},
+\lean{EnvZLiftedRapid}{113}{dissociation_global},
+\lean{EnvZLiftedRapid}{131}{dissociation_threshold},
+\gc{218_exit.md}{chemical exit comparison}.}
+
+This permits arbitrarily large $kI/m$ if dissociation is fast
+enough. The same threshold works across the eight rates, but
+each parameter choice has its own equilibrium and may have a
+different relaxation time. The estimate gives no common settling
+time across rates or evidence that cells meet the threshold.
+
 \subsection*{A relaxation time when both free regulator pools are abundant}
 When both free OmpR and free OmpR-P greatly outnumber EnvZ,
 redistribution of sensor can change only a small fraction of
@@ -14112,7 +14228,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 12ffbdc04c4dfb5d304a5a27f10404f55a01a922/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo fd430c479a553452b537a0fab0e7570d23f4e098/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -14486,7 +14602,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 12ffbdc04c4dfb5d304a5a27f10404f55a01a922/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo fd430c479a553452b537a0fab0e7570d23f4e098/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -14528,8 +14644,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 12ffbdc04c4dfb5d304a5a27f10404f55a01a922/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 12ffbdc04c4dfb5d304a5a27f10404f55a01a922/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo fd430c479a553452b537a0fab0e7570d23f4e098/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo fd430c479a553452b537a0fab0e7570d23f4e098/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -14756,7 +14872,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 12ffbdc04c4dfb5d304a5a27f10404f55a01a922/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo fd430c479a553452b537a0fab0e7570d23f4e098/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
