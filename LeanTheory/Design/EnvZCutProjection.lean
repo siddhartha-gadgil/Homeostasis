@@ -148,7 +148,7 @@ theorem projection (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (b : Budget k Y q)
     (mul_nonneg hc.le (abs_nonneg (total x - total y)))]
 
 
-private theorem flat {f g : ℝ → ℝ} {a b L : ℝ}
+theorem flat {f g : ℝ → ℝ} {a b L : ℝ}
     (ha : HasDerivAt f a 0) (hb : HasDerivAt g b 0)
     (hl : ∀ t, |f t - f 0| ≤ L * |g t - g 0|) (hz : b = 0) : a = 0 := by
   have h : |a| ≤ L * |b| := by

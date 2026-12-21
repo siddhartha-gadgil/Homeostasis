@@ -113,6 +113,11 @@ public import LeanTheory.Design.EnvZPoolDistance
 public import LeanTheory.Design.EnvZCuts
 public import LeanTheory.Design.EnvZCutProjection
 public import LeanTheory.Design.EnvZScarceSensor
+public import LeanTheory.Design.EnvZCopyDiameter
+public import LeanTheory.Design.EnvZCopyLift
+public import LeanTheory.Design.EnvZCopyProjection
+public import LeanTheory.Design.EnvZCopyTrap
+public import LeanTheory.Design.EnvZCopyUniform
 public import LeanTheory.Design.EnvZFraction
 public import LeanTheory.Design.EnvZOutputTail
 public import LeanTheory.Design.EnvZComparisons

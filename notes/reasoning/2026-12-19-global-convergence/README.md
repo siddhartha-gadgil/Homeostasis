@@ -701,3 +701,5 @@ without certified integration error bounds.
 [186](186_pool_distance.md) proves an explicit growth test and a single low-regulator interval sufficient for every positive dilution rate.
 
 [187](187_sensor_cuts.md) gives an explicit sensor cutoff uniform in regulator abundance and growth, via projection onto total phosphorylated regulator.
+
+[188](188_copy_projection.md) gives a single stability region near threshold for every transfer association rate.

@@ -440,3 +440,12 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Cut.cut_global
 #print axioms LeanTheory.CRN.Design.Critical.Cut.cutoff_pos
 #print axioms LeanTheory.CRN.Design.Critical.Cut.scarce_sensor
+#print axioms LeanTheory.CRN.Design.Critical.Copy.contract
+#print axioms LeanTheory.CRN.Design.Critical.Copy.lift_eq
+#print axioms LeanTheory.CRN.Design.Critical.Copy.projection
+#print axioms LeanTheory.CRN.Design.Critical.Copy.collapse
+#print axioms LeanTheory.CRN.Design.Critical.Copy.closed_global
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Passage.trap
+#print axioms LeanTheory.CRN.Design.Critical.Copy.Passage.global_test
+#print axioms LeanTheory.CRN.Design.Critical.Copy.narrow
+#print axioms LeanTheory.CRN.Design.Critical.Copy.uniform_binding
