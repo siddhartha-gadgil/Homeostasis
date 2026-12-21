@@ -906,3 +906,9 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.free_reading
 #print axioms LeanTheory.CRN.Design.Critical.Driven.loaded_free
 #print axioms LeanTheory.CRN.Design.Critical.Driven.combined
+#print axioms LeanTheory.CRN.Design.Critical.Driven.transit_filter
+#print axioms LeanTheory.CRN.Design.Critical.Driven.transit_split
+#print axioms LeanTheory.CRN.Design.Critical.Driven.reserve_stock
+#print axioms LeanTheory.CRN.Design.Critical.Driven.reserve_cost
+#print axioms LeanTheory.CRN.Design.Critical.Driven.reserve_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.reserve_family

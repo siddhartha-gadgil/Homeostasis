@@ -53,6 +53,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Catalysis and dissociation](reasoning/2026-12-19-global-convergence/230_catalysis.md) separates the two chemical exits using a piecewise linear norm.
 [Transfer fraction](reasoning/2026-12-19-global-convergence/231_flux.md) uses two growing equilibria to test a flux condition.
 [Free EnvZ](reasoning/2026-12-19-global-convergence/232_free.md) gives a stability test without separating free and ADP-bound EnvZ.
+[Free fraction](reasoning/2026-12-19-global-convergence/233_reserve.md) uses a transfer filter to replace the separate complex measurement.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

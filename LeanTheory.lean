@@ -223,6 +223,9 @@ public import LeanTheory.Design.EnvZDrivenFree
 public import LeanTheory.Design.EnvZDrivenReading
 public import LeanTheory.Design.EnvZDrivenLoaded
 public import LeanTheory.Design.EnvZDrivenCombined
+public import LeanTheory.Design.EnvZDrivenTransit
+public import LeanTheory.Design.EnvZDrivenReserve
+public import LeanTheory.Design.EnvZDrivenReserveFamily
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay
