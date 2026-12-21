@@ -253,6 +253,9 @@ public import LeanTheory.Design.EnvZDrivenPotential
 public import LeanTheory.Design.EnvZDrivenJoint
 public import LeanTheory.Design.EnvZDrivenJointPools
 public import LeanTheory.Design.EnvZDrivenJointFixed
+public import LeanTheory.Design.EnvZDrivenRelative
+public import LeanTheory.Design.EnvZDrivenRelativePools
+public import LeanTheory.Design.EnvZDrivenRelativeFamily
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay

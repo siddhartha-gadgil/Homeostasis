@@ -985,3 +985,10 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.joint_range
 #print axioms LeanTheory.CRN.Design.Critical.Driven.joint_fixed
 #print axioms LeanTheory.CRN.Design.Critical.Driven.joint_dominance
+#print axioms LeanTheory.CRN.Design.Critical.Driven.relative_stock
+#print axioms LeanTheory.CRN.Design.Critical.Driven.relative_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.relative_pools
+#print axioms LeanTheory.CRN.Design.Critical.Driven.relative_total
+#print axioms LeanTheory.CRN.Design.Critical.Driven.relative_fraction
+#print axioms LeanTheory.CRN.Design.Critical.Driven.relative_family
+#print axioms LeanTheory.CRN.Design.Critical.Driven.relative_unbounded
