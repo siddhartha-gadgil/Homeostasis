@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo e8ca2fabaf8703c375f1bc8f55dc26388be6586c/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo eda54886f329fa2fea83f022cc4d3a318952ded8/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo e8ca2fabaf8703c375f1bc8f55dc26388be6586c/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo eda54886f329fa2fea83f022cc4d3a318952ded8/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -135,9 +135,9 @@ Theorem~\ref{thm:measured} combines $I/E\ge30$ and $20$--$30\%$
 equilibrium phosphorylation with one of four kinetic tests.
 Other tests use low ADP occupancy or rapid return to ADP-bound
 states (Theorems~\ref{thm:stock} and~\ref{thm:cycle}).
-At $I/E\ge35$, free ADP-bound sensor and catalytic removal
-can certify stability without a return time bound
-(Theorem~\ref{thm:damping}). All require the fraction at the
+At $I/E\ge35$, Theorem~\ref{thm:damping} uses free ADP-bound
+sensor and kinetic comparisons without a lower bound on
+catalytic removal relative to dilution. All require the fraction at the
 growth rate tested. Counts \cite{CI} and fractions \cite{BWS}
 come from different strains. For rare ADP binding,
 Theorem~\ref{thm:rarecomplete} needs no output measurement.
@@ -360,9 +360,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo e8ca2fabaf8703c375f1bc8f55dc26388be6586c/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo eda54886f329fa2fea83f022cc4d3a318952ded8/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo e8ca2fabaf8703c375f1bc8f55dc26388be6586c/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo eda54886f329fa2fea83f022cc4d3a318952ded8/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9875,7 +9875,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo e8ca2fabaf8703c375f1bc8f55dc26388be6586c/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo eda54886f329fa2fea83f022cc4d3a318952ded8/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{124}{physical_feedback}.}
@@ -10422,7 +10422,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo e8ca2fabaf8703c375f1bc8f55dc26388be6586c/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo eda54886f329fa2fea83f022cc4d3a318952ded8/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -10868,18 +10868,18 @@ and closed barrier of Theorem~\ref{thm:measuredstable} finish
 the proof.
 \end{proof}
 \proofs{\lean{EnvZSectorEnergy}{20}{dissipate},
-\lean{EnvZSectorEnergy}{42}{window},
-\lean{EnvZSectorEnergy}{80}{root},
-\lean{EnvZSectorEnergy}{95}{triangle},
+\lean{EnvZSectorEnergy}{48}{window},
+\lean{EnvZSectorEnergy}{85}{root},
+\lean{EnvZSectorEnergy}{100}{triangle},
 \lean{EnvZSectorLoop}{23}{endpoint},
-\lean{EnvZSectorGlobal}{21}{sector_global}.}
+\lean{EnvZSectorGlobal}{120}{sector_global}.}
 
-\begin{theorem}[Free ADP-bound EnvZ and catalytic flux]\label{thm:damping}
+\begin{theorem}[Free ADP-bound EnvZ without a catalytic flux bound]\label{thm:damping}
 For positive rates and totals and $m\ge0$, suppose a positive
 equilibrium on the prescribed totals satisfies
 \[
  I\ge35E,\quad x=(y_*+h_*)/I\in[1/5,3/10],\quad
- \alpha\le2,\quad d_m\le N,\quad a_*\ge E/2,\quad Oh_*\ge my_* .
+ \alpha\le2,\quad d_m\le N,\quad a_*\ge E/2 .
 \]
 Then the conclusions of Theorem~\ref{thm:sector} hold.
 \end{theorem}
@@ -10889,7 +10889,10 @@ Hence $y_*\ge6.5E$, $r_*\ge24E$, $r_*\ge2I/3$ and
 $y_*+E\le I/3$. The potential exists since $\alpha E\le y_*$.
 Now $\lambda\le d_m\le N$ gives $\chi=0$, and
 $\lambda E\le m(y_*+E)\le mI/3$ gives $v\le m/4$.
-By $ka_*y_*=(N+O+m)h_*$ we have $uy_*\ge Oh_*\ge my_*$.
+By $ka_*y_*=(N+O+m)h_*$ we have $uy_*\ge Oh_*$.
+
+\textbf{When removal covers dilution.}
+If $Oh_*\ge my_*$, including at zero growth, then $u\ge m$.
 Take
 \[
  B_1=3E,\quad \rho=1/3,\quad D_1=2,\quad j=1/4,\quad
@@ -10898,18 +10901,88 @@ Take
 Then $D_1v^2\le m^2/8\le2(m+v)uj^2$,
 $q_1^2\ge(9+2.25)E^2$ and
 $\kappa G_d\le1.012(0.517+0.467)<1$.
+This proves the claim in this case by Theorem~\ref{thm:sector}.
+
+\textbf{Combining dilution with removal.}
+Now let $m>0$ without imposing any flux comparison.
+Write $z_1=\ell_a\le2$. If $z_1\le47/30$, then
+$(1+z_1)E\le11I/150$ and the width argument in the proof of
+Theorem~\ref{thm:stock} applies to the actual potential.
+Otherwise put $B_1=(1+z_1)E$ and choose $b_0\ge0$ such that
+$c_*+y_*+h_*\le2b_0r_*$. We claim
+\[
+ v\le s_0(m+u),\qquad s_0=b_0(2-z_1).
+\]
+Indeed the free and ATP-bound sensor equations for $\ell$
+give $z_1\le-\alpha\ell_p\le-2\ell_p$.
+The transfer balance and the equations for $\ell_p,\ell_c$ yield
+\[
+ \lambda p_*=(U+J+m)c_*(\ell_p-\ell_c)
+ \le(1+\ell_p)(J+m)c_* .
+\]
+The difference on the right is $[\lambda+m(1+\ell_c)]c_*\ge0$.
+Since $Jc_*=m(y_*+h_*)+Oh_*$ and $Oh_*\le uy_*$,
+we obtain $(J+m)c_*\le2b_0r_*(m+u)$, proving the claim.
+
+Set $d=2s_0m/(1+4s_0)$, $w=u+d$ and $j^2=s_0(1+4s_0)$.
+The two bounds on $v$ give
+\[
+ 2v^2\le2s_0^2m^2+4s_0uv\le mwj^2 ,
+\]
+where the first inequality uses $(v-s_0m)^2\ge0$.
+Retain $X,Z,R_y$ from Theorem~\ref{thm:sector}.
+Since $0\le\sigma\le2$, expansion of $(X-4s_0\Delta L)^2$
+and the preceding bound give, respectively,
+\[
+ dR_y^2\le4d(1+4s_0)(\Delta L)^2+2mX^2,\qquad
+ 2mX^2+4vXZ+wj^2Z^2\ge0 .
+\]
+Combine these with $uR_y^2\le4u(\Delta L)^2+4uXR_y$,
+the removal part of the earlier square completion. Substituting
+$X'=-(m+v)X-uR_y-vZ$ gives
+\[
+ wR_y^2\le4w(1+4s_0)(\Delta L)^2+wj^2Z^2-2(X^2)' .
+\]
+Thus the endpoint proof works with charge
+$\sqrt{2/w}\,|X(s)|$ and $q_1=B_1+12s_0E$, since
+\[
+ (1+4s_0)B_1^2+j^2[3(B_1+E)/2]^2\le q_1^2 .
+\]
+Indeed $2E\le B_1\le3E$ gives
+$4B_1^2+9(B_1+E)^2/4\le24B_1E$ by factoring the difference
+as $(3E-B_1)(25B_1-3E)/4$, and $9(B_1+E)^2\le144E^2$.
+
+For $\rho=1/3$ the following bounds use $c_*,h_*\le E/2$,
+$r_*=(1-x)I-c_*$ and $47/30<z_1\le2$. The last two columns
+bound the two summands of $G_d$.
+\[
+ \begin{array}{c|c|ccc|cc}
+ &b_0&q_1/E\le&y_*/E\ge&r_*/E\ge&\text{first}&\text{second}\\ \hline
+ x\le0.23&1/6&3.44&6.5&26&0.530&0.435\\
+ x\ge0.23&0.23&3.77&7.55&24&0.500&0.484
+ \end{array}
+\]
+Indeed in both rows $c_*+xI\le E/2+xI\le2b_0r_*$.
+Thus $1.012G_d<1$, and the same endpoint and compactness
+argument completes the proof.
 \end{proof}
 \proofs{\lean{EnvZSectorMeasured}{20}{measured},
-\gc{201_damping.md}{damping argument}.}
+\lean{EnvZJointTransfer}{20}{transfer},
+\lean{EnvZJointEnergy}{17}{joint},
+\lean{EnvZJointEnergy}{46}{cost},
+\lean{EnvZSectorGlobal}{21}{certified},
+\lean{EnvZJointGlobal}{19}{occupancy}.}
+See the \gc{201_damping.md}{removal estimate} and
+\gc{202_joint.md}{joint estimate}.
 
 Here $a_*$ counts ADP-bound sensor available to bind OmpR-P,
-excluding the removal complex $h_*$. The flux comparison asks
-that catalytic removal at least match dilution of \emph{free}
-OmpR-P. It does not compare removal with dilution of the whole
-phosphorylated pool. At zero growth both inequalities involving
-$m$ are automatic. The separate measurements of abundance
-and phosphorylation \cite{CI,BWS} establish neither free
-sensor occupancy nor catalytic flux.
+excluding the removal complex $h_*$. At positive growth,
+dilution contributes to damping even when catalytic activity
+is weak or hard to measure. The theorem still requires
+$d_m\le N$ and at least half of EnvZ in the free ADP-bound
+state. The separate measurements of abundance and phosphorylation
+\cite{CI,BWS} cannot establish those conditions. The catalytic
+rate $O$ can still affect the equilibrium fraction.
 
 \begin{corollary}[Separation from the occupancy and return tests]
 Take $m=E=1$, $I=35$ and
@@ -10942,6 +11015,32 @@ $35/108\le T-1\le41/144$, impossible for any substrate floor.
 \lean{EnvZSectorMeasured}{107}{separation}.}
 This example establishes additional mathematical coverage.
 Its rate vector is not calibrated to a cell.
+
+\begin{corollary}[Catalytic loss below one sixth of free output dilution]
+Keep $m=E=1$, $I=35$ and the equilibrium of the preceding example.
+Set
+\[
+ (A,B,C,D,F,b,U,J,k,N,O)=
+ (36/5,42,84,1,82,820/279,1,80,14/23,10,10).
+\]
+Theorem~\ref{thm:damping} applies with $6Oh_*<my_*$, while
+the same earlier occupancy and return tests still fail.
+\end{corollary}
+\begin{proof}
+Substitution verifies the balances, $Oh_*=1$, $my_*=6.9$,
+$\alpha=164/83$ and $d_m=8$. In Theorem~\ref{thm:measured},
+$\alpha>6/5$ excludes (i) and (ii), $\nu>20$ excludes (iii),
+and the first term in (iv) is $(8+7k\cdot0.9)/(36/5)>1.64$.
+In Theorem~\ref{thm:stock}, $\sigma>1/2$ and $d=8$,
+so $E+V_0Z>2.64>11I/150$. The return width requires
+speed $v\ge19$. Then $84(T-1)\le42-v\le23$ while
+$19T\le83(T-1)$, impossible since $19/64>23/84$.
+\end{proof}
+\proofs{\lean{EnvZJointGlobal}{118}{weak_balances},
+\lean{EnvZJointGlobal}{134}{weak_separation}.}
+This separates the explicit comparisons. Whether the general
+criterion of Theorem~\ref{thm:sector} also applies to this
+example is a separate question.
 
 \subsection*{A relaxation time when both free regulator pools are abundant}
 When both free OmpR and free OmpR-P greatly outnumber EnvZ,
@@ -12132,7 +12231,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo e8ca2fabaf8703c375f1bc8f55dc26388be6586c/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo eda54886f329fa2fea83f022cc4d3a318952ded8/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -12506,7 +12605,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo e8ca2fabaf8703c375f1bc8f55dc26388be6586c/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo eda54886f329fa2fea83f022cc4d3a318952ded8/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -12548,8 +12647,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo e8ca2fabaf8703c375f1bc8f55dc26388be6586c/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo e8ca2fabaf8703c375f1bc8f55dc26388be6586c/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo eda54886f329fa2fea83f022cc4d3a318952ded8/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo eda54886f329fa2fea83f022cc4d3a318952ded8/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -12776,7 +12875,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo e8ca2fabaf8703c375f1bc8f55dc26388be6586c/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo eda54886f329fa2fea83f022cc4d3a318952ded8/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
