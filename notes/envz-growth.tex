@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 5256a4dd8f71612e4f98999ce7f62023e69e84c9/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 3f4d93748edc64e470e3661c17939cbe58096e86/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 5256a4dd8f71612e4f98999ce7f62023e69e84c9/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 3f4d93748edc64e470e3661c17939cbe58096e86/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -369,9 +369,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 5256a4dd8f71612e4f98999ce7f62023e69e84c9/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 3f4d93748edc64e470e3661c17939cbe58096e86/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 5256a4dd8f71612e4f98999ce7f62023e69e84c9/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 3f4d93748edc64e470e3661c17939cbe58096e86/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -1009,7 +1009,7 @@ The earlier \record{growth-stability}{computations/certify.py}{adaptive
 certificate} gives an alternative check. Lean verifies the
 Routh--Hurwitz implication used above.
 \proofs{\lean{EnvZGrowthResolvent}{100}{Jacobian.sextic},
-\href{\repo 5256a4dd8f71612e4f98999ce7f62023e69e84c9/LeanTheory/Certificates/RouthHurwitz6.lean\#L204}{\texttt{isHurwitz\_of\_charpoly6}},
+\href{\repo 3f4d93748edc64e470e3661c17939cbe58096e86/LeanTheory/Certificates/RouthHurwitz6.lean\#L204}{\texttt{isHurwitz\_of\_charpoly6}},
 \lean{EnvZGrowthResolvent}{114}{Jacobian.of_four_minors},
 \lean{EnvZGrowthMinors}{153}{Jacobian.of_three_minors},
 \lean{EnvZGrowthThird}{199}{Jacobian.of_two_minors}.}
@@ -1019,20 +1019,32 @@ Lean identifies the four expressions with the corner tests. Total
 degree $15$ fixes the exponent of $m$ once the other thirteen
 exponents, each at most five, are encoded in base six. A bound on
 coefficient magnitudes allows simultaneous sign checks in packed
-$48$-bit slots. The kernel verifies two nested initial blocks of
-$6^8$ and $6^9$ slots for each polynomial. The larger covers all terms
-independent of $L,M,N,O$. A separate positive evaluation at $m=0$
-and unit rates supplies strictness once all coefficients are known
-to be nonnegative. Terms involving any of $L,M,N,O$ still rely
-on the external expansions. The substitutions select coefficients
-without restricting physical rates.
-\proofs{\lean{EnvZGrowthForm}{117}{Jacobian.corners_of_form},
-\lean{EnvZGrowthForm}{178}{Jacobian.corner_injective},
-\lean{EnvZGrowthForm}{155}{Jacobian.corner_witness},
-\lean{EnvZGrowthForm}{191}{Jacobian.corners_of_sections},
-\lean{EnvZGrowthForm}{208}{Jacobian.corner_prefix},
-\record{growth-stability}{lean/Prefix.lean\#L13}{\texttt{corner\_prefix\_nine}}.
-\record{growth-stability}{09_blocks.md}{Block coverage}.}
+$48$-bit slots. Extracting the degrees $(\ell,u,n,o)$ of $L,M,N,O$
+selects blocks of coefficients without restricting physical rates.
+After cancelling the removal terms in the upper endpoints,
+Lean bounds $\ell+n+u$ and $\ell+n+o$ by five. Grouping by
+$s=\ell+n$ leaves $\sum_{s=0}^5(s+1)(6-s)^2=196$ candidate blocks.
+
+The kernel has checked five blocks for all four corner choices.
+The initial $6^9$ slots cover terms independent of the four removal
+variables. Four more checks cover combined degree one. A positive
+evaluation at $m=0$ and unit rates supplies strictness once all
+coefficients are known to be nonnegative. At the linked revision
+the checks of the remaining 191 blocks are underway. The complete
+sign tests still rely on the external expansions.
+\proofs{\lean{EnvZGrowthForm}{124}{Jacobian.corners_of_form},
+\lean{EnvZGrowthForm}{185}{Jacobian.corner_injective},
+\lean{EnvZGrowthForm}{162}{Jacobian.corner_witness},
+\lean{EnvZGrowthSlice}{24}{Jacobian.coeff_of_removal},
+\lean{EnvZGrowthSlice}{67}{Jacobian.removal_degrees},
+\lean{EnvZGrowthSlice}{86}{Jacobian.corners_after_linear}.
+\record{growth-stability}{lean/Prefix.lean\#L13}{Initial block},
+linear blocks
+\record{growth-stability}{lean/LinearL.lean\#L9}{$L$},
+\record{growth-stability}{lean/LinearM.lean\#L9}{$M$},
+\record{growth-stability}{lean/LinearN.lean\#L9}{$N$},
+\record{growth-stability}{lean/LinearO.lean\#L9}{$O$}.
+\record{growth-stability}{09_blocks.md}{Coverage and reproduction}.}
 
 \begin{proposition}[Nonlinear consequence of the reduced Hurwitz test]
 At a steady state $x_*$ with $K_m$ Hurwitz, there are $\rho,c,C_0>0$
@@ -10276,7 +10288,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 5256a4dd8f71612e4f98999ce7f62023e69e84c9/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 3f4d93748edc64e470e3661c17939cbe58096e86/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10823,7 +10835,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 5256a4dd8f71612e4f98999ce7f62023e69e84c9/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 3f4d93748edc64e470e3661c17939cbe58096e86/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -19162,7 +19174,7 @@ simultaneously at all rational times along almost every trajectory, hence at all
 $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$, also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 5256a4dd8f71612e4f98999ce7f62023e69e84c9/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 3f4d93748edc64e470e3661c17939cbe58096e86/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -19482,7 +19494,7 @@ six entries and small enough that $KX>J_0$. All limiting paths inherit this cons
 any point of a limiting path, nonnegativity and two-sided existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 5256a4dd8f71612e4f98999ce7f62023e69e84c9/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 3f4d93748edc64e470e3661c17939cbe58096e86/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -19516,8 +19528,8 @@ signal by the resulting skew identities. Thus projecting the derivatives onto th
 there. Apply the frequency estimate with residual penalty from the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 5256a4dd8f71612e4f98999ce7f62023e69e84c9/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 5256a4dd8f71612e4f98999ce7f62023e69e84c9/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 3f4d93748edc64e470e3661c17939cbe58096e86/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 3f4d93748edc64e470e3661c17939cbe58096e86/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -19700,7 +19712,7 @@ If one positive equilibrium had larger $a$, it would have larger $z,t,c,h$. The 
 $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 5256a4dd8f71612e4f98999ce7f62023e69e84c9/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 3f4d93748edc64e470e3661c17939cbe58096e86/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
