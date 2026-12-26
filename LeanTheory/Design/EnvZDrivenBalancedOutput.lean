@@ -55,11 +55,11 @@ theorem BalanceRow.stationary_bound (q : BalanceRow k m E y n γ θ j l w β s �
 
 /-- Interpolation keeps the nucleotide contrast intact. -/
 theorem BalanceRow.correction_bound (q : BalanceRow k m E y n γ θ j l w β s δ)
-    (hk : ∀ i, 0 < k i) (hm : 0 < m) {J : ℝ} (hJ : 7 * D ≤ J)
+    (hk : ∀ i, 0 < k i) (hm : 0 < m) {J W : ℝ} (hJ : 7 * D ≤ J)
     (h : ∀ i, Peak S (obs y i) (M i)) {x : State} (hx : x ∈ S)
-    (hc : |γ * obs y 2 x - n * obs y 0 x| ≤ M 2 + n * M 6)
+    (hc : |γ * obs y 2 x - n * obs y 0 x| ≤ W + n * M 6)
     (hY : M 3 ≤ 3 * D) (hC : M 5 ≤ 4 * D) (hT : M 2 ≤ 4 * D)
-    (hn : M 2 + n * M 6 + 3 * D ≤ J) :
+    (hn : W + n * M 6 + 3 * D ≤ J) :
     |balancedRow n γ θ j l β s δ x - balancedRow n γ θ j l β s δ y - obs y 4 x| ≤
       J + δ * M 6 := by
   have hD : 0 ≤ D := by linarith only [(h 3).pos,hY]
@@ -103,10 +103,10 @@ theorem BalanceRow.correction_bound (q : BalanceRow k m E y n γ θ j l w β s �
 theorem BalanceRow.general_peak (q : BalanceRow k m E y n γ θ j l w β s δ)
     (hk : ∀ i, 0 < k i) (hm : 0 < m) (hy : Growth.PositiveSteady k m E R y)
     (hS : Core k m E R S) (h : ∀ i, Peak S (obs y i) (M i))
-    {J : ℝ} (hJ : 7 * D ≤ J)
-    (hc : ∀ x ∈ S, |γ * obs y 2 x - n * obs y 0 x| ≤ M 2 + n * M 6)
+    {J W : ℝ} (hJ : 7 * D ≤ J)
+    (hc : ∀ x ∈ S, |γ * obs y 2 x - n * obs y 0 x| ≤ W + n * M 6)
     (hY : M 3 ≤ 3 * D) (hC : M 5 ≤ 4 * D) (hH : M 6 ≤ D)
-    (hT : M 2 ≤ 4 * D) (hn : M 2 + n * M 6 + 3 * D ≤ J) :
+    (hT : M 2 ≤ 4 * D) (hn : W + n * M 6 + 3 * D ≤ J) :
     M 4 ≤ 4 * D + 2 * J + 2 * δ * M 6 := by
   let L := balancedRow n γ θ j l β s δ
   obtain ⟨x,hx,hx'⟩ := (h 4).attained

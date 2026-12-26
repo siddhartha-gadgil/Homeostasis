@@ -77,6 +77,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Joint cancellation](reasoning/2026-12-19-global-convergence/254_balanced.md) removes donor restrictions for fast ADP release and strong competition.
 [Coupled tracking](reasoning/2026-12-19-global-convergence/255_coupled.md) removes the competition condition at fast ADP release.
 [Catalytic comparison](reasoning/2026-12-19-global-convergence/256_catalytic.md) replaces total ATP exit by productive exit in the release test.
+[Effective ATP throughput](reasoning/2026-12-19-global-convergence/257_cycle_release.md) permits arbitrarily fast productive ATP exit relative to ADP release.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

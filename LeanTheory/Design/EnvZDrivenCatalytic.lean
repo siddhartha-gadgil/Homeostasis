@@ -23,6 +23,55 @@ variable {k : Fin 11 → ℝ} {m E R : ℝ} {y : State}
 variable {s δ : ℝ}
 
 /-- In the slower branch the weighted contrast sees at most the
+scaled excess stock plus the complex peak. -/
+theorem BalanceRow.stock_contrast (q : BalanceRow k m E y n γ θ j l w β s δ)
+    (hk : ∀ i, 0 < k i) (hm : 0 < m)
+    (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
+    {U : Filters.Index → ℝ} (hu : ∀ i, Peak S (obs y i) (U i))
+    (ha : k 0 ≤ k 3 + k 4) (hX : n * (U 0 - U 6) ≤ B) (hB : 0 ≤ B) :
+    ∀ z ∈ S, |γ * obs y 2 z - n * obs y 0 z| ≤ B + n * U 6 := by
+  obtain ⟨v,hv,_⟩ := (hu 0).attained
+  have hcont : Continuous (contrast k y) :=
+    (continuous_const.mul (Filters.cont y 0)).sub (continuous_const.mul (Filters.cont y 2))
+  obtain ⟨Z,hz⟩ := peak hS.compact ⟨v,hv⟩ hcont.continuousOn
+  obtain ⟨x,hx,he⟩ := hz.attained
+  obtain ⟨g,hg,hc,hd⟩ := hS.lift x hx
+  have h := hd 0
+  rw [hg] at h
+  have hs := stationary (u := contrast k y)
+    (du := fun z => k 2 * Filters.speed k m E R 0 z - k 1 * Filters.speed k m E R 2 z)
+    hx (fun z hz' => (hz.bound z hz').trans he.ge) g hg hc
+    (((Filters.derivative y 0 h).const_mul (k 2)).sub ((Filters.derivative y 2 h).const_mul (k 1)))
+  rw [equation hm hy hS x hx,equation hm hy hS x hx] at hs
+  norm_num [rhs] at hs
+  have hd' := add_pos (hk 3) (hk 4)
+  have h₆ := mul_le_mul_of_nonneg_left ((hu 6).bound x hx) (mul_pos (hk 0) (hk 2)).le
+  have hid : (m + (k 3 + k 4)) * contrast k y x =
+      k 2 * (k 3 + k 4 - k 0) * obs y 0 x + k 0 * k 2 * obs y 6 x := by
+    unfold contrast
+    linarith only [hs]
+  have ht := congrArg abs hid
+  rw [abs_mul,abs_of_pos (add_pos hm hd'),he] at ht
+  have hq := mul_nonneg (hk 2).le (sub_nonneg.mpr ha)
+  have hh := ht.le.trans (abs_add_le _ _)
+  rw [abs_mul,abs_of_nonneg hq,abs_mul (k 0 * k 2),abs_of_pos (mul_pos (hk 0) (hk 2))] at hh
+  have hz' : n * Z ≤ k 2 * (B + n * U 6) := by
+    apply le_of_mul_le_mul_left _ (add_pos hm hd')
+    have hj : (m + (k 3 + k 4)) * Z ≤ k 2 * (k 3 + k 4 - k 0) * U 0 +
+        k 0 * k 2 * U 6 := by
+      linarith only [hh,h₆,mul_le_mul_of_nonneg_left ((hu 0).bound x hx) hq]
+    linarith only [mul_le_mul_of_nonneg_left hj q.hn₀.le,mul_le_mul_of_nonneg_left hX hq,
+      mul_nonneg (mul_pos (add_pos hm (hk 0)) (hk 2)).le hB,
+      mul_nonneg (mul_pos (mul_pos hm (hk 2)) q.hn₀).le (hu 6).pos]
+  intro z hz₀
+  apply le_of_mul_le_mul_left _ (hk 2)
+  have heq : k 2 * (γ * obs y 2 z - n * obs y 0 z) = -n * contrast k y z := by
+    unfold contrast
+    linarith only [congrArg (fun t => t * obs y 2 z) q.hn]
+  rw [← abs_of_pos (hk 2),← abs_mul,heq,abs_mul,abs_neg,abs_of_pos q.hn₀,abs_of_pos (hk 2)]
+  exact (mul_le_mul_of_nonneg_left (hz.bound z hz₀) q.hn₀.le).trans hz'
+
+/-- In the slower branch the weighted contrast sees at most the
 ATP peak when ADP release keeps pace with catalysis. -/
 theorem BalanceRow.slow_contrast (q : BalanceRow k m E y n γ θ j l w β s δ)
     (hk : ∀ i, 0 < k i) (hm : 0 < m)
@@ -95,6 +144,43 @@ theorem BalanceRow.supply_scale (q : BalanceRow k m E y n γ θ j l w β s δ)
     mul_le_mul_of_nonneg_right hf' (mul_pos (add_pos (hk 3) (hk 4)) (hy.1 2)).le,
     mul_pos (mul_pos hm (hk 3)) (hy.1 2)]
 
+/-- Either the catalytic bound or the effective ATP cycle bound
+provides the two required pool comparisons. -/
+theorem BalanceRow.cycle_scale (q : BalanceRow k m E y n γ θ j l w β s δ)
+    (hk : ∀ i, 0 < k i) (hm : 0 < m) (hy : Growth.PositiveSteady k m E R y)
+    (hf : k 4 ≤ k 0 ∨ 1.25 * cycleRate k m ≤ k 0) (hα : 2 ≤ Sensor.ratio k) :
+    n * (k 1 * y 1) ≤ (k 0 + m) * (y 1 + y 2) ∧
+    2 * (k 1 * y 1) ≤ (k 0 + m) * (y 1 + y 2) ∧
+    (k 2 ≤ 4 * (k 3 + k 4 + m) → 2.5 * (k 1 * y 1) ≤ (k 0 + m) * (y 1 + y 2)) := by
+  have h₂ := hy.2 2
+  norm_num [envz_field] at h₂
+  have hzt (hc : k 2 ≤ 4 * (k 3 + k 4 + m)) : y 2 ≤ 4 * y 1 := by
+    apply le_of_mul_le_mul_left _ (add_pos (add_pos (hk 3) (hk 4)) hm)
+    linarith only [h₂,mul_le_mul_of_nonneg_right hc (hy.1 1).le]
+  rcases hf with hf|hf
+  · obtain ⟨hn,hb⟩ := q.supply_scale hk hm hy hf hα
+    have hi := mul_pos (add_pos (hk 0) hm) (hy.1 1)
+    refine ⟨by linarith only [hn,hi],by linarith only [hb,hi],?_⟩
+    intro hc
+    linarith only [hb,mul_le_mul_of_nonneg_left (hzt hc) (add_pos (hk 0) hm).le]
+  have ht : n * (k 1 * y 1) = k 4 * y 2 := by
+    linarith only [congrArg (fun t => t * y 1) q.hn,congrArg (fun t => γ * t) h₂,
+      congrArg (fun t => t * y 2) q.hg]
+  have hd : 2 * (k 1 * y 1) ≤ (k 4 + m) * y 2 := by
+    unfold Sensor.ratio at hα
+    rw [le_div_iff₀ (mul_pos (hk 1) (add_pos (hk 3) (hk 4)))] at hα
+    apply le_of_mul_le_mul_left _ (add_pos (hk 3) (hk 4))
+    linarith only [mul_le_mul_of_nonneg_right hα (hy.1 1).le,
+      congrArg (fun t => k 4 * t) h₂,mul_pos (mul_pos hm (hk 3)) (hy.1 2)]
+  have hi : 1.25 * k 4 * y 2 ≤ k 0 * (y 1 + y 2) := by
+    linarith only [cycle_balance hk hm hy,
+      mul_le_mul_of_nonneg_right hf (add_pos (hy.1 1) (hy.1 2)).le]
+  have hv := mul_pos (hk 4) (hy.1 2)
+  have hw := mul_pos hm (hy.1 1)
+  refine ⟨by linarith only [ht,hi,hv,hw,mul_pos hm (hy.1 2)],by linarith only [hd,hi,hv,hw],?_⟩
+  intro hc
+  linarith only [hd,hi,mul_le_mul_of_nonneg_left (hzt hc) hm.le]
+
 variable {D : ℝ}
 
 /-- The removal peak at any chosen scale. -/
@@ -146,11 +232,13 @@ theorem BalanceRow.branch_control (q : BalanceRow k m E y n γ θ j l w β s δ)
     (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
     (h : ∀ i, Peak S (obs y i) (M i))
     (hr : 35 * E ≤ R) (hp : 0.24 * R ≤ y 6 + y 7) (hh : y 7 ≤ 0.04 * y 0)
-    (ha : k 0 ≤ k 3 + k 4) (hf : k 4 ≤ k 0) (hα : 2 ≤ Sensor.ratio k)
+    (ha : k 0 ≤ k 3 + k 4)
+    (hf : k 4 ≤ k 0 ∨ 1.25 * cycleRate k m ≤ k 0) (hα : 2 ≤ Sensor.ratio k)
     (hD : 0 < D) (hX : M 0 ≤ D) (hV : E * M 4 ≤ y 4 * D)
     (hY : M 3 ≤ 3 * D) (hY' : 4 * (k 3 + k 4 + m) ≤ k 2 → M 3 ≤ 2.4 * D) :
-    M 0 < D ∧ M 2 ≤ 3.4 * D ∧ M 6 ≤ 0.19 * D ∧ n * M 6 ≤ 0.68 * D := by
-  obtain ⟨hn,h₂⟩ := q.supply_scale hk hm hy hf hα
+    M 0 < D ∧ M 2 ≤ 3.4 * D ∧ M 6 ≤ 0.19 * D ∧
+      n * M 6 ≤ 0.68 * D ∧ n * (M 0 - M 6) ≤ 3 * D := by
+  obtain ⟨hn,h₂,hlarge⟩ := q.cycle_scale hk hm hy hf hα
   have he : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E :=
     congrFun (equilibrium_totals hm y hy.2) 0
   have ht : y 4 + y 5 + y 6 + y 7 = R := congrFun (equilibrium_totals hm y hy.2) 1
@@ -164,12 +252,12 @@ theorem BalanceRow.branch_control (q : BalanceRow k m E y n γ θ j l w β s δ)
   have h₁ : (k 0 + m) * y 0 ≤ k 1 * y 1 := by
     linarith only [h₀,h₇,mul_pos hm (hy.1 7)]
   have ha₀ : 3 * y 0 ≤ E := by
-    have hi : 2 * y 0 ≤ y 2 := by
+    have hi : 2 * y 0 ≤ y 1 + y 2 := by
       apply le_of_mul_le_mul_left _ hA
       linarith only [h₂,h₁]
     linarith only [hi,he,hy.1 1,hy.1 3,hy.1 5,hy.1 7]
   have ha₁ : n * y 0 ≤ E := by
-    have hi : n * y 0 ≤ y 2 := by
+    have hi : n * y 0 ≤ y 1 + y 2 := by
       apply le_of_mul_le_mul_left _ hA
       linarith only [hn,mul_le_mul_of_nonneg_left h₁ q.hn₀.le]
     linarith only [hi,he,hy.1 0,hy.1 1,hy.1 3,hy.1 5,hy.1 7]
@@ -198,7 +286,7 @@ theorem BalanceRow.branch_control (q : BalanceRow k m E y n γ θ j l w β s δ)
       mul_le_mul_of_nonneg_right ha₁ (h 4).pos,mul_pos hR hD]
   have hh' := scaled_removal hk hm hy hS h hr hp hh q.hn₀
     (by linarith only [hD] : 0 ≤ 3 * D) hs hv' hD.le
-  refine ⟨?_,?_,hH,by linarith only [hh']⟩
+  refine ⟨?_,?_,hH,by linarith only [hh'],hs⟩
   · by_contra! hx
     have hi : 0 ≤ M 0 - M 6 := by linarith only [hx,hH,hD]
     have aux {c : ℝ} (hb : c * (k 1 * y 1) ≤ (k 0 + m) * (y 1 + y 2)) :
@@ -206,14 +294,9 @@ theorem BalanceRow.branch_control (q : BalanceRow k m E y n γ θ j l w β s δ)
       apply le_of_mul_le_mul_left _ hB
       linarith only [hw,mul_le_mul_of_nonneg_right hb hi]
     rcases le_total (4 * (k 3 + k 4 + m)) (k 2) with hq|hq
-    · have hi' := aux (c := 2) (by linarith only [h₂,mul_pos hA (hy.1 1)])
+    · have hi' := aux (c := 2) h₂
       linarith only [hi',hY' hq,hH,hx,hD]
-    have ht₂ := hy.2 2
-    norm_num [envz_field] at ht₂
-    have hzt : y 2 ≤ 4 * y 1 := by
-      apply le_of_mul_le_mul_left _ (add_pos (add_pos (hk 3) (hk 4)) hm)
-      linarith only [ht₂,mul_le_mul_of_nonneg_right hq (hy.1 1).le]
-    have hi' := aux (c := 2.5) (by linarith only [h₂,mul_le_mul_of_nonneg_left hzt hA.le])
+    have hi' := aux (c := 2.5) (hlarge hq)
     linarith only [hi',hY,hH,hx,hD]
   apply (nucleotide_atp hk hm hy hS h).trans
   rw [div_mul_eq_mul_div,div_le_iff₀ (add_pos (hy.1 1) (hy.1 2))]

@@ -799,3 +799,4 @@ without certified integration error bounds.
 [254](254_balanced.md) cancels both free sensor terms and allows unrestricted donor occupancy for fast ADP release and strong competition.
 [255](255_coupled.md) removes the competition condition by tracking the two nucleotide pools together.
 [256](256_catalytic.md) removes ATP dissociation from the comparison of ADP release and catalysis.
+[257](257_cycle_release.md) permits unbounded productive exit relative to ADP release at fixed effective ATP throughput.

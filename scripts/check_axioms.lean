@@ -1147,3 +1147,9 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.parallel_refined
 #print axioms LeanTheory.CRN.Design.Critical.Driven.parallel_rates
 #print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.general_peak
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.stock_contrast
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.cycle_scale
+#print axioms LeanTheory.CRN.Design.Critical.Driven.cycle_release
+#print axioms LeanTheory.CRN.Design.Critical.Driven.cycle_release_test
+#print axioms LeanTheory.CRN.Design.Critical.Driven.cycle_exit_family
+#print axioms LeanTheory.CRN.Design.Critical.Driven.cycle_exit_unbounded

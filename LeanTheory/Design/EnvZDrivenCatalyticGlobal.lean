@@ -21,13 +21,13 @@ variable {k : Fin 11 → ℝ} {m E R : ℝ} {y : State}
   {B : ℝ}
 variable {s δ D : ℝ}
 
-/-- ADP release need only keep pace with catalysis. -/
-theorem catalytic_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+/-- Either productive exit or the effective ATP cycle rate can control the stock. -/
+theorem cycle_release (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     (hy : Growth.PositiveSteady k m E R y)
     (hr : 35 * E ≤ R) (hp : 0.24 * R ≤ y 6 + y 7)
     (hp' : y 6 + y 7 ≤ 0.30 * R)
     (hh : y 7 ≤ 0.04 * y 0)
-    (hf : k 4 ≤ k 0) :
+    (hf : k 4 ≤ k 0 ∨ 1.25 * cycleRate k m ≤ k 0) :
     Global k m E R := by
   rcases le_total (k 10) (15 * m) with ho|ho
   · exact Copy.Center.Facet.catalytic hk hm hE hy hr (by linarith only [hr,hp]) hp'
@@ -63,10 +63,10 @@ theorem catalytic_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     by_contra! hD
     have hV : E * U 4 ≤ y 4 * D := by
       linarith only [(div_le_iff₀ (hy.1 4)).mp hW,mul_nonneg hE.le (hu 5).pos]
-    obtain ⟨hx,hT,hH,hN⟩ := q.branch_control hk hm hy hS hu hr hp hh ha hf hα hD hX hV hY hY'
+    obtain ⟨hx,hT,hH,hN,hZ⟩ := q.branch_control hk hm hy hS hu hr hp hh ha hf hα hD hX hV hY hY'
     have hw : E * (U 4 + U 5) / y 4 < D := by
       rw [div_lt_iff₀ (hy.1 4)]
-      have hc := q.slow_contrast hk hm hy hS hu ha (by linarith only [hf,hm])
+      have hc := q.stock_contrast hk hm hy hS hu ha hZ (by linarith only [hD])
       have hv' := q.general_peak hk hm hy hS hu (J := 7.1 * D) (by linarith only [hD])
         hc hY hC (by linarith only [hH,hD]) (by linarith only [hT,hD])
         (by linarith only [hN,hT,hD])
@@ -101,6 +101,33 @@ theorem catalytic_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
   apply abs_nonpos_iff.mp
   apply ((h i).bound v hv).trans
   fin_cases i <;> norm_num <;> first | assumption | exact hz.le
+
+/-- ADP release need only keep pace with catalysis. -/
+theorem catalytic_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+    (hy : Growth.PositiveSteady k m E R y)
+    (hr : 35 * E ≤ R) (hp : 0.24 * R ≤ y 6 + y 7)
+    (hp' : y 6 + y 7 ≤ 0.30 * R)
+    (hh : y 7 ≤ 0.04 * y 0)
+    (hf : k 4 ≤ k 0) :
+    Global k m E R := by
+  exact cycle_release hk hm hE hy hr hp hp' hh (Or.inl hf)
+
+/-- Replace the removal occupancy by a kinetic comparison at the
+largest permitted total phosphorylated output. -/
+theorem cycle_release_test (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+    (hy : Growth.PositiveSteady k m E R y)
+    (hr : 35 * E ≤ R) (hp : 0.24 * R ≤ y 6 + y 7)
+    (hp' : y 6 + y 7 ≤ 0.30 * R)
+    (hc : k 8 * (0.30 * R) ≤ 0.04 * (k 9 + k 10 + m))
+    (ha : k 4 ≤ k 0 ∨ 1.25 * cycleRate k m ≤ k 0) :
+    Global k m E R := by
+  apply cycle_release hk hm hE hy hr hp hp' _ ha
+  have h₇ := hy.2 7
+  norm_num [envz_field] at h₇
+  apply le_of_mul_le_mul_left _ (add_pos (add_pos (hk 9) (hk 10)) hm)
+  linarith only [h₇,mul_le_mul_of_nonneg_right hc (hy.1 0).le,
+    mul_le_mul_of_nonneg_left hp' (mul_pos (hk 8) (hy.1 0)).le,
+    mul_pos (mul_pos (hk 8) (hy.1 0)) (hy.1 7)]
 
 /-- Replace the removal occupancy by a kinetic comparison at the
 largest permitted total phosphorylated output. -/
