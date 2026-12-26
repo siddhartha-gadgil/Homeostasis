@@ -50,7 +50,10 @@ The following modules all use the namespace
 [KronSigns](../../../LeanTheory/Certificates/KronSigns.lean) proves that a
 single bit mask checks all coefficient signs in a bounded block of signed
 integers. It includes an application to bivariate Kronecker substitution.
-The remaining work includes splitting the four multivariate expressions
-into blocks, proving the indexing and size bounds, running the mask tests
-and exhibiting a strict term surviving at zero growth. The sign mask alone
-does not certify any of the four expressions.
+
+[KronSupport](../../../LeanTheory/Certificates/KronSupport.lean) and
+[KronBlocks](../../../LeanTheory/Certificates/KronBlocks.lean) extend the
+check to arbitrary multivariate supports. [GrowthForm](../../../LeanTheory/Design/EnvZGrowthForm.lean)
+connects the expression trees to the four actual sign tests. See
+[the block verification record](09_blocks.md) for coverage. Most blocks
+still need a Lean check.
