@@ -811,3 +811,4 @@ without certified integration error bounds.
 [266](266_signed.md) bounds sustained ADP variation by the free ADP fraction and inverse competition.
 [267](267_scarce.md) proves global convergence at high competition with scarce ADP-bound sensor and unrestricted donor partition.
 [268](268_partition.md) removes the ADP fraction ceiling at na≥300E and 100h≤a.
+[269](269_band.md) covers every competition ratio at 400h≤a with no other sensor comparison.

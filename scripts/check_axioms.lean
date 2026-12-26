@@ -1240,3 +1240,11 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.partition_global
 #print axioms LeanTheory.CRN.Design.Critical.Driven.partition_test
 #print axioms LeanTheory.CRN.Design.Critical.Driven.partition_example
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.signed_top
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.coincident_gap
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.coincident_stock
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.coincident_output
+#print axioms LeanTheory.CRN.Design.Critical.Driven.band_removal
+#print axioms LeanTheory.CRN.Design.Critical.Driven.band_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.band_test
+#print axioms LeanTheory.CRN.Design.Critical.Driven.band_example

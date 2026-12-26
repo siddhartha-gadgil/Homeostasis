@@ -89,6 +89,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Signed regulator feedback](reasoning/2026-12-19-global-convergence/266_signed.md) controls ADP variation even above the combined turnover ceiling.
 [Scarce ADP-bound sensor](reasoning/2026-12-19-global-convergence/267_scarce.md) closes the high-competition feedback for 5a≤E, 100h≤a and na≥100E.
 [Arbitrary sensor partition](reasoning/2026-12-19-global-convergence/268_partition.md) treats high competition via a combined kinetic test.
+[All competition ratios](reasoning/2026-12-19-global-convergence/269_band.md) reduces the additional conditions in the stimulated band to 400h≤a.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal
