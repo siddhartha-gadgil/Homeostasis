@@ -93,6 +93,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [One percent removal occupancy](reasoning/2026-12-19-global-convergence/270_one_percent.md) improves the all-competition test to 100h≤a.
 [Reweighted removal](reasoning/2026-12-19-global-convergence/271_reweighted.md) improves the stimulated-band condition to 50h≤a.
 [Free donor at the mixed peak](reasoning/2026-12-19-global-convergence/272_local_donor.md) allows 40h≤a or 12kR≤Q.
+[Large excursions](reasoning/2026-12-19-global-convergence/273_excursions.md) extends the stimulated-band theorem to 25h≤a or 7.5kR≤Q.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

@@ -1268,3 +1268,7 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.fortieth_global
 #print axioms LeanTheory.CRN.Design.Critical.Driven.fortieth_test
 #print axioms LeanTheory.CRN.Design.Critical.Driven.fortieth_example
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.residual_range
+#print axioms LeanTheory.CRN.Design.Critical.Driven.four_percent_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.four_percent_test
+#print axioms LeanTheory.CRN.Design.Critical.Driven.four_percent_example

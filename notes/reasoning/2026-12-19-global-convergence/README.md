@@ -815,3 +815,4 @@ without certified integration error bounds.
 [270](270_one_percent.md) allows 100h≤a at every competition ratio.
 [271](271_reweighted.md) cancels the direct complex error in the residual and allows 50h≤a at all competition ratios.
 [272](272_local_donor.md) localizes the free donor estimate and permits 40h≤a.
+[273](273_excursions.md) controls large output excursions by sensor conservation and permits 25h≤a.
