@@ -1248,3 +1248,9 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.band_global
 #print axioms LeanTheory.CRN.Design.Critical.Driven.band_test
 #print axioms LeanTheory.CRN.Design.Critical.Driven.band_example
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.reserve_gap
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.reserve_stock
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.reserve_output
+#print axioms LeanTheory.CRN.Design.Critical.Driven.one_percent_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.one_percent_test
+#print axioms LeanTheory.CRN.Design.Critical.Driven.one_percent_example

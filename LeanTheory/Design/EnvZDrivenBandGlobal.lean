@@ -67,10 +67,10 @@ theorem band_removal (hk : ∀ i, 0 < k i) (hm : 0 < m)
 
 /-- The abundance and stimulated output band require just one additional
 occupancy test, independent of the nucleotide and transfer rates. -/
-theorem band_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+theorem one_percent_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     (hy : Growth.PositiveSteady k m E R y)
     (hr : 35 * E ≤ R) (hp : 0.24 * R ≤ y 6 + y 7)
-    (hp' : y 6 + y 7 ≤ 0.30 * R) (hocc : y 7 ≤ 0.0025 * y 0) :
+    (hp' : y 6 + y 7 ≤ 0.30 * R) (hocc : y 7 ≤ 0.01 * y 0) :
     Global k m E R := by
   have hh : y 7 ≤ 0.0625 * y 0 := by linarith only [hocc,hy.1 0]
   rcases le_total (k 10) (15 * m) with ho|ho
@@ -156,28 +156,29 @@ theorem band_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     rw [max_eq_right hstock,mul_div_assoc]
   rw [hd] at hX hY hC hT hW
   have hj := q.donor_quarter hk hm hy hS hu h₃ hv₀ hW hY
-  have hgap : U 0 - U 6 ≤ 5.1 * y 0 * B := by
-    rcases le_total E (5.1 * y 0) with hsmall|hlarge
-    · linarith only [hX,mul_le_mul_of_nonneg_right hsmall hB,(hu 6).pos]
-    have hG : 0.8 * E ≤ y 1 + y 2 + y 3 + y 5 := by
-      linarith only [he,hlarge,hocc,hy.1 0]
-    have hn₀ := q.hn₀
-    have hw : 4 * w * E ≤ 5.1 * loadRatio k m * (k 0 + m) * y 0 := by
-      linarith only [mul_le_mul_of_nonneg_left hG q.hw.le,q.flux,(load_eq hk hm hy).2.2.1,
-        mul_le_mul_of_nonneg_left hocc (mul_pos hn₀ hm).le,
-        mul_pos (mul_pos hn₀ (hk 0)) (hy.1 0),mul_pos (mul_pos hn₀ hm) (hy.1 0)]
-    apply le_of_mul_le_mul_left _ (mul_pos hn₀ (add_pos (hk 0) hm))
-    linarith only [q.series_stock hk hm hy hS hu ha h₃ hv₀ hW hX hY,
-      mul_le_mul_of_nonneg_right hw hB]
-  have h₆ : U 6 ≤ 0.064 * y 0 * B := by
-    have hvn : 1 * y 0 * U 4 ≤ R * (0.76 * y 0 * B) := by
-      linarith only [congrArg (fun t => y 0*t) hv',mul_nonneg (hy.1 0).le (hu 5).pos,
-        mul_le_mul_of_nonneg_right (show y 4 ≤ 0.76 * R by linarith only [hp,ht,hy.1 5])
-          (mul_nonneg (hy.1 0).le hB)]
-    have h₀ := hy.1 0
-    have hi := band_removal hk hm hy hS hu hr hp hocc zero_lt_one
-      (show 0 ≤ 5.1 * y 0 * B by positivity) (by linarith only [hgap]) hvn (by positivity)
-    linarith only [hi,mul_nonneg h₀.le hB]
+  have hn₀ := q.hn₀
+  have h₀ := hy.1 0
+  have ha' : y 0 ≤ E := by linarith only [he,hy.1 1,hy.1 2,hy.1 3,hy.1 5,hy.1 7]
+  have hvn : y 0 * U 4 ≤ R * (0.76 * y 0 * B) := by
+    linarith only [congrArg (fun t => y 0*t) hv',mul_nonneg h₀.le (hu 5).pos,
+      mul_le_mul_of_nonneg_right (show y 4 ≤ 0.76 * R by linarith only [hp,ht,hy.1 5])
+        (mul_nonneg h₀.le hB)]
+  have h₆ : U 6 ≤ 0.08 * (E * B) := by
+    have hi := scarce_removal hk hm hy hS hu hr hp hocc zero_lt_one
+      (show 0 ≤ E * B by positivity) (by linarith only [hX,(hu 6).pos])
+      (show 1 * y 0 * U 4 ≤ R * (0.76 * y 0 * B) by linarith only [hvn]) (by positivity)
+    linarith only [hi,mul_le_mul_of_nonneg_right ha' hB,mul_nonneg hE.le hB]
+  have hgap : loadRatio k m * (U 0 - U 6) ≤
+      (0.585 * loadRatio k m * y 0 + 11.5 * E) * B := by
+    have hi := q.stock_gap hk hm hE hy hS hu hr hp' ho hh hX hY hC
+      (by linarith only [h₆,mul_nonneg hE.le hB]) hj hT
+    apply le_of_mul_le_mul_left _ hE
+    linarith only [hi]
+  have hrem : loadRatio k m * U 6 ≤ 0.064 * loadRatio k m * y 0 * B + 0.5 * E * B := by
+    have hi := scarce_removal hk hm hy hS hu hr hp hocc hn₀ (by positivity) hgap
+      (show loadRatio k m * y 0 * U 4 ≤ R * (0.76 * loadRatio k m * y 0 * B) by
+        linarith only [mul_le_mul_of_nonneg_left hvn hn₀.le]) (by positivity)
+    linarith only [hi,mul_nonneg hE.le hB,mul_nonneg (mul_pos hn₀ h₀).le hB]
   have hcap : B ≤ 1.2 := by
     obtain ⟨x,hx,hx'⟩ := (hu 4).attained
     obtain ⟨z,hz,hz'⟩ := (hu 5).attained
@@ -200,10 +201,10 @@ theorem band_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     linarith only [h₄,h₅,hv',ht,hp',he,hr,hE,hy.1 0,hy.1 1,hy.1 2,hy.1 3,hy.1 7]
   have hzero : U 6 = 0 := by
     rcases hB.eq_or_lt with he|he
-    · rw [← he,mul_zero] at h₆
+    · rw [← he,mul_zero,mul_zero] at h₆
       exact le_antisymm h₆ (hu 6).pos
-    exact (q.coincident_output hk hm hy hS hu hr hp' ho (by linarith only [hocc,hy.1 0])
-      hn hT hcap he hv' hX h₆ hY hC hj).elim
+    exact (q.reserve_output hk hm hy hS hu hr hp' ho (by linarith only [hocc,hy.1 0])
+      hn hT hcap he hv' hX hrem h₆ hY hC hj).elim
   have hz : M 5 = 0 := by
     obtain ⟨x,hx,he⟩ := (h 5).attained
     exact le_antisymm (he.ge.trans (((hu 6).bound x hx).trans_eq hzero)) (h 5).pos
@@ -215,6 +216,31 @@ theorem band_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
   apply ((h i).bound v hv).trans
   fin_cases i <;> norm_num <;> first | assumption | exact hz.le
 
+
+/-- The abundance and stimulated output band require just one additional
+occupancy test, independent of the nucleotide and transfer rates. -/
+theorem band_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+    (hy : Growth.PositiveSteady k m E R y)
+    (hr : 35 * E ≤ R) (hp : 0.24 * R ≤ y 6 + y 7)
+    (hp' : y 6 + y 7 ≤ 0.30 * R) (hocc : y 7 ≤ 0.0025 * y 0) :
+    Global k m E R := by
+  exact one_percent_global hk hm hE hy hr hp hp' (by linarith only [hocc,hy.1 0])
+
+/-- A kinetic version using the maximum possible free output in the
+stimulated equilibrium band. -/
+theorem one_percent_test (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+    (hy : Growth.PositiveSteady k m E R y)
+    (hr : 35 * E ≤ R) (hp : 0.24 * R ≤ y 6 + y 7)
+    (hp' : y 6 + y 7 ≤ 0.30 * R)
+    (hc : 30 * k 8 * R ≤ k 9 + k 10 + m) :
+    Global k m E R := by
+  apply one_percent_global hk hm hE hy hr hp hp'
+  have h₇ := hy.2 7
+  norm_num [envz_field] at h₇
+  apply le_of_mul_le_mul_left _ (add_pos (add_pos (hk 9) (hk 10)) hm)
+  linarith only [h₇,mul_le_mul_of_nonneg_right hc (hy.1 0).le,
+    mul_le_mul_of_nonneg_left hp' (mul_pos (hk 8) (hy.1 0)).le,
+    mul_pos (mul_pos (hk 8) (hy.1 0)) (hy.1 7)]
 
 /-- A kinetic version using the maximum possible free output in the
 stimulated equilibrium band. -/
@@ -254,6 +280,31 @@ theorem band_example :
     fin_cases i <;> norm_num [k,y]
   refine ⟨k,y,hk,hy,?_,?_⟩
   · apply band_test hk zero_lt_one zero_lt_one hy
+    all_goals norm_num [k,y]
+  norm_num [k,y,loadRatio,cycleRate,donorExit]
+
+/-- Intermediate competition at half ADP occupancy with equal orders
+of magnitude of dilution loss and catalytic removal. -/
+theorem one_percent_example :
+    ∃ (k : Fin 11 → ℝ) (y : State), (∀ i, 0 < k i) ∧
+      Growth.PositiveSteady k 1 1 35 y ∧ Global k 1 1 35 ∧
+      y 0 = 0.5 ∧ y 6 + y 7 = 0.27 * 35 ∧ k 0 = 1 ∧
+      loadRatio k 1 = 20 ∧ k 10 * y 7 = 10.33 ∧
+      0.0025 * y 0 < y 7 ∧ 30 * k 8 * 35 ≤ k 9 + k 10 + 1 ∧
+      90 < cycleRate k 1 ∧ 60 < donorExit k 1 (y 4) := by
+  let y : State := ![0.5,0.096,0.1,0.1,25.35,0.2,9.446,0.004]
+  let k : Fin 11 → ℝ := ![1,1.004/0.096,20.28/0.096,1,200.8,20.18/(0.1*25.35),1,
+    19.78/0.2,10.338/(0.5*9.446),1,10.33/0.004]
+  have hk : ∀ i, 0 < k i := by intro i; fin_cases i <;> norm_num [k]
+  have hy : Growth.PositiveSteady k 1 1 35 y := by
+    constructor
+    · intro i; fin_cases i <;> norm_num [y]
+    unfold Growth.Steady
+    rw [envz_field]
+    intro i
+    fin_cases i <;> norm_num [k,y]
+  refine ⟨k,y,hk,hy,?_,?_⟩
+  · apply one_percent_test hk zero_lt_one zero_lt_one hy
     all_goals norm_num [k,y]
   norm_num [k,y,loadRatio,cycleRate,donorExit]
 
