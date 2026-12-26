@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo e945e011fd910f7e34baec54f916a0e48d18815a/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 8630f8e53920984610fb3d7e6d86570f255cd45a/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo e945e011fd910f7e34baec54f916a0e48d18815a/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 8630f8e53920984610fb3d7e6d86570f255cd45a/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -135,9 +135,9 @@ growth rates and totals remains open.
 For $m>0$, $I/E\ge35$ and $24$--$30\%$ phosphorylation,
 either $a_*/E\ge50/53$ or both $99(p_*+c_*)\le z_*+t_*$ and
 $h_*\le0.018a_*$ suffice (Theorems~\ref{thm:near}
-and~\ref{thm:matched}). For $16h_*\le a_*$, dilution can raise
-the competition ceiling above seven at 35-fold excess
-(Theorem~\ref{thm:weightedcompetition}). Counts \cite{CI} and fractions
+and~\ref{thm:matched}). For $16h_*\le a_*$, combining production
+and transfer times can remove the competition ceiling
+(Theorem~\ref{thm:seriestimes}). Counts \cite{CI} and fractions
 \cite{BWS} leave these pools unresolved.
 
 \textbf{What equilibria reveal.} With shared kinetics, full closed
@@ -370,9 +370,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo e945e011fd910f7e34baec54f916a0e48d18815a/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 8630f8e53920984610fb3d7e6d86570f255cd45a/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo e945e011fd910f7e34baec54f916a0e48d18815a/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 8630f8e53920984610fb3d7e6d86570f255cd45a/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9991,7 +9991,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo e945e011fd910f7e34baec54f916a0e48d18815a/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 8630f8e53920984610fb3d7e6d86570f255cd45a/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10538,7 +10538,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo e945e011fd910f7e34baec54f916a0e48d18815a/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 8630f8e53920984610fb3d7e6d86570f255cd45a/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -18011,8 +18011,8 @@ This excludes positive radius and reconstruction completes the proof.
 \proofs{\lean{EnvZDrivenFastReturn}{210}{BalanceRow.fast_stock},
 \lean{EnvZDrivenFastCompetition}{99}{BalanceRow.joint_correction},
 \lean{EnvZDrivenFastCompetition}{110}{BalanceRow.joint_peak},
-\lean{EnvZDrivenFastCompetition}{244}{competition_global},
-\lean{EnvZDrivenFastCompetition}{264}{competition_test}.}
+\lean{EnvZDrivenFastCompetition}{296}{competition_global},
+\lean{EnvZDrivenFastCompetition}{316}{competition_test}.}
 
 \begin{proposition}[Both rates unbounded relative to ADP release]
 At $I/E=35$, $n=7$ and $27\%$ phosphorylation, the ratios $f/A$
@@ -18040,8 +18040,8 @@ $f=31/(2u)$ and $g=(31-2u)/(2u)$.
 The more conservative kinetic substitute fails since
 $0.30kI/Q=10.5h_* /(a_*y_*)>1/16$.
 \end{proof}
-\proofs{\lean{EnvZDrivenFastCompetition}{289}{competition_family},
-\lean{EnvZDrivenFastCompetition}{354}{competition_unbounded},
+\proofs{\lean{EnvZDrivenFastCompetition}{341}{competition_family},
+\lean{EnvZDrivenFastCompetition}{406}{competition_unbounded},
 \gc{263_competition.md}{competition and abundance}.}
 
 The example makes both pools supporting the fixed flux small by
@@ -18100,7 +18100,7 @@ the definition of $d_0$, giving convergence and stability as before.
 \end{proof}
 \proofs{\lean{EnvZDrivenFastCompetition}{25}{BalanceRow.weighted_correction},
 \lean{EnvZDrivenFastCompetition}{67}{BalanceRow.weighted_peak},
-\lean{EnvZDrivenFastCompetition}{123}{weighted_competition}.}
+\lean{EnvZDrivenFastCompetition}{272}{weighted_competition}.}
 
 \begin{proposition}[Competition of 35 at a 35-fold regulator excess]
 The weighted criterion can hold with $3f>4A+m$, $3g>4A$ and
@@ -18122,7 +18122,7 @@ $Ft_*=10.5$, $Jc_*=10$ and $Oh_*=0.55$. Thus $f=10.5/0.463$,
 $g=20$ and $n=35$, yielding the claimed inequalities.
 Now $s=(9.95/10.5)0.963$, so $4+31(1-s)<6.72<7$.
 \end{proof}
-\proofs{\lean{EnvZDrivenFastCompetition}{371}{weighted_example},
+\proofs{\lean{EnvZDrivenFastCompetition}{423}{weighted_example},
 \gc{264_weighted.md}{dilution and competition}.}
 
 For fixed $I/E$ and $s<1$ the admissible competition still has
@@ -18131,6 +18131,109 @@ most phosphate loss and little sensor occupies either ADP-bound state.
 This is conditional on the model partition and fluxes. Separate
 abundance and phosphorylation studies \cite{CI,BWS} do not establish
 these quantities or the removal occupancy at a common growth rate.
+
+\subsection*{Combining phosphate production and transfer times}
+
+The sensor first acquires phosphate and then carries it until transfer
+or dilution. Write $d_g=g(r_*)+m$, with $g(r)=Jbr/(br+U+J+m)$.
+The steady balances $f(z_*+t_*)=d_gM_*=Ft_*$ give
+\[
+ w=\frac{Ft_*}{G_*}=\frac{f d_g}{f+d_g},\qquad
+ \frac1w=\frac1f+\frac1{d_g}.
+\]
+Thus the time per unit of steady flux is additive across the two
+pools. Even when each step is fast compared with ADP release, their
+combined time can suffice for stability. The second time includes
+loss by dilution, so it is distinct from the time to successful
+delivery of a phosphate.
+
+\begin{theorem}[Combined time criterion]\label{thm:seriestimes}
+For positive kinetics and growth suppose $I\ge35E$,
+$0.24I\le P_*\le0.30I$ and $16h_*\le a_*$. If
+\[
+ 8w\le9(A+m),
+\]
+the positive equilibrium is globally asymptotically stable from all
+nonnegative starts, with uniform attraction on compact sets at fixed
+parameters. No bound on nucleotide competition $n$ is required.
+\end{theorem}
+
+\begin{proof}
+Use the reductions of Theorem~\ref{thm:fastcompetition} and suppose
+$d_0=\max\{X_0,E(V+C_0)/r_*\}>0$. In particular $X_0<d_0$,
+$H_0\le0.4d_0$, $Y\le2d_0$ and $C_0,T\le3d_0$.
+The competition ceiling entered that proof only after these steps.
+Put $L=A+m$ and $Z_3=nL(X_0-H_0)$. By the nucleotide and transfer
+estimates of Theorem~\ref{thm:donorreturn} and
+Lemma~\ref{lem:jointfilter},
+\[
+ Z_3\le f(Y-X_0),\qquad Z_3\le JC_0\le d_g(Y+d_0),\qquad
+ (d_g+f)Y\le2(d_gd_0+fX_0).
+\]
+If $f\le3d_g$, then
+$(d_g+f)(Y-X_0)\le2d_gd_0+(f-d_g)X_0\le4d_gd_0$.
+If $f\ge3d_g$, then $(d_g+f)(Y+d_0)\le3(d_g+f)d_0\le4fd_0$.
+Thus $Z_3\le4wd_0$ in both cases.
+\proofs{\lean{EnvZDrivenSeries}{26}{series_bound},
+\lean{EnvZDrivenSeries}{43}{BalanceRow.series_stock}.}
+
+Consequently $n(X_0-H_0)\le4.5d_0$. Since
+$nLa_*\le Ft_*=wG_*\le1.125LE$, we have
+$na_*V\le0.855I d_0$. The removal estimate at scale $n$ gives
+$nH_0\le0.265(4.5+0.855)d_0$.
+The contrast $Z_2=\gamma\Delta t-n\Delta X$ is bounded by
+$4.5d_0+nH_0$, hence $|\Delta M+Z_2|<8d_0$.
+The last step of Theorem~\ref{thm:fastcompetition} now works
+with $c_1=8$ since $5c_1E\le5E+I$. This excludes positive radius
+and gives the result by reconstruction.
+\end{proof}
+\proofs{\lean{EnvZDrivenFastCompetition}{122}{competition_or_series},
+\lean{EnvZDrivenFastCompetition}{285}{series_global}.}
+
+\begin{corollary}[Rate test without resolving sensor states]
+Under the same growth, abundance and phosphorylation assumptions,
+put $\bar d=g(0.76I)+m$. It suffices that
+\[
+ 8f\bar d\le9(A+m)(f+\bar d),\qquad 0.30kI\le Q/16 .
+\]
+\end{corollary}
+\begin{proof}
+Since $r_*\le I-P_*\le0.76I$, monotonicity gives
+$d_g\le\bar d$ and $w\le f\bar d/(f+\bar d)$.
+The other comparison uses $Qh_*=ka_*y_*$.
+\end{proof}
+\proofs{\lean{EnvZDrivenFastCompetition}{447}{series_test}.}
+
+\begin{proposition}[Two fast steps at unbounded competition]
+The combined time criterion permits $3f>4A+m$ and $3g(r_*)>4A$
+simultaneously with $n\to\infty$ at $27\%$ phosphorylation.
+\end{proposition}
+\begin{proof}
+Set $E=m=1$, $I=35$, $0<u\le0.01$ and
+\[
+ a_*=u,\quad z_*=0.25-1.0625u,\quad t_*=p_*=c_*=0.25,\quad
+ r_*=25.3,\quad h_*=u/16,\quad y_*=9.45-h_* .
+\]
+Choose $A=17$, $D=U=N=1$, $F=80$, $J=78$ and
+\[
+ B=\frac{18.0625u}{z_*},\quad C=\frac{20.5}{z_*},\quad
+ b=\frac{80}{r_*},\quad k=\frac{10.05+0.125u}{u y_*},\quad
+ O=\frac{10.05}{h_*}.
+\]
+The equilibrium balances give $Ft_*=20$, $Oh_*=10.05$,
+$f\ge40$, $g(r_*)=39$ and $n=20/(18.0625u)$.
+Yet $8w=160/(1-1.0625u)\le162=9(A+m)$.
+Since dilution accounts for $9.95/20$ of the supply,
+$s<1/2$ and the weighted competition test cannot cover this limit.
+\end{proof}
+\proofs{\lean{EnvZDrivenFastCompetition}{497}{series_family},
+\gc{265_series.md}{combined production and transfer times}.}
+
+This family varies several rates as the ADP-bound pool shrinks.
+The example uses the occupancy comparison directly. Applying either
+test to cells requires independent evidence for the time and removal
+comparisons at the same growth condition as the output and abundance
+measurements. The separate studies \cite{CI,BWS} leave these open.
 
 \subsection*{A relaxation time when both free regulator pools are abundant}
 When both free OmpR and free OmpR-P greatly outnumber EnvZ,
@@ -19321,7 +19424,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo e945e011fd910f7e34baec54f916a0e48d18815a/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 8630f8e53920984610fb3d7e6d86570f255cd45a/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -19695,7 +19798,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo e945e011fd910f7e34baec54f916a0e48d18815a/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 8630f8e53920984610fb3d7e6d86570f255cd45a/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -19737,8 +19840,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo e945e011fd910f7e34baec54f916a0e48d18815a/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo e945e011fd910f7e34baec54f916a0e48d18815a/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 8630f8e53920984610fb3d7e6d86570f255cd45a/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 8630f8e53920984610fb3d7e6d86570f255cd45a/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -19965,7 +20068,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo e945e011fd910f7e34baec54f916a0e48d18815a/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 8630f8e53920984610fb3d7e6d86570f255cd45a/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
