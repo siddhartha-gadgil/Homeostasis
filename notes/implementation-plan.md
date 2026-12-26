@@ -82,6 +82,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Joint filter energy](reasoning/2026-12-19-global-convergence/259_filter_energy.md) gives a weighted donor bound for every rate ordering.
 [Release below throughput](reasoning/2026-12-19-global-convergence/260_throughput.md) proves global stability under 16h≤a and 3f≤4A+m.
 [Effective transfer](reasoning/2026-12-19-global-convergence/261_donor_exit.md) permits unbounded ATP throughput relative to release at n≥4 and 3g≤4A.
+[Transfer without a competition test](reasoning/2026-12-19-global-convergence/262_return.md) gives the rate alternative J≤A under the removal test.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

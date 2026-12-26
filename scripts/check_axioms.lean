@@ -1186,3 +1186,16 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.donor_exit_test
 #print axioms LeanTheory.CRN.Design.Critical.Driven.donor_exit_family
 #print axioms LeanTheory.CRN.Design.Critical.Driven.donor_exit_unbounded
+#print axioms LeanTheory.CRN.Design.Critical.Driven.return_gain
+#print axioms LeanTheory.CRN.Design.Critical.Driven.return_stock
+#print axioms LeanTheory.CRN.Design.Critical.Driven.return_weight
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.return_drift
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.return_pair
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.return_cost
+#print axioms LeanTheory.CRN.Design.Critical.Driven.return_load
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.return_amount
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.return_control
+#print axioms LeanTheory.CRN.Design.Critical.Driven.return_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.return_test
+#print axioms LeanTheory.CRN.Design.Critical.Driven.return_family
+#print axioms LeanTheory.CRN.Design.Critical.Driven.return_unbounded
