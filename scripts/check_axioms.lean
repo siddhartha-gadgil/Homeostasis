@@ -1263,3 +1263,8 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.two_percent_global
 #print axioms LeanTheory.CRN.Design.Critical.Driven.two_percent_test
 #print axioms LeanTheory.CRN.Design.Critical.Driven.two_percent_example
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.signed_mixed_local
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.top_donor
+#print axioms LeanTheory.CRN.Design.Critical.Driven.fortieth_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.fortieth_test
+#print axioms LeanTheory.CRN.Design.Critical.Driven.fortieth_example

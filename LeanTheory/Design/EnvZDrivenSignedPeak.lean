@@ -92,11 +92,13 @@ theorem BalanceRow.signed_regulator (q : BalanceRow k m E y n γ θ j l w β s �
 
 /-- A bound on the mixed displacement driven only by sensor deviations.
 The large coefficient of the ADP stock also enters the damping. -/
-theorem BalanceRow.signed_mixed (q : BalanceRow k m E y n γ θ j l w β s δ)
+theorem BalanceRow.signed_mixed_local (q : BalanceRow k m E y n γ θ j l w β s δ)
     (hk : ∀ i, 0 < k i) (hm : 0 < m) (hy : Growth.PositiveSteady k m E R y)
     (hS : Core k m E R S) (h : ∀ i, Peak S (obs y i) (M i))
     (hY : M 3 ≤ D) (hC : M 5 ≤ D) (hH : M 6 ≤ D)
-    {P : ℝ} (hp : ∀ v ∈ S, v 3 ≤ P)
+    {P : ℝ} (hP : 0 ≤ P) (hG : ∀ v ∈ S, 0 < obs y 0 v → v 3 ≤ P)
+    (hp : ∀ v ∈ S, mixed n γ θ j l (velocity k m E R v) = 0 →
+      (∀ z ∈ S, mixed n γ θ j l z ≤ mixed n γ θ j l v) → obs y 0 v < 0 → v 3 ≤ P)
     {x : State} (hx : x ∈ S) :
     let K := θ * (M 3 + j * M 5) + (γ-l) * M 2
     let J := (1-θ) * M 3 + θ * j * M 5 + l * M 2 + δ * M 6
@@ -119,6 +121,7 @@ theorem BalanceRow.signed_mixed (q : BalanceRow k m E y n γ θ j l w β s δ)
   have he := q.stock (E := E) (R := R) y
   rw [show velocity k m E R y = 0 from funext hy.2,show mixed n γ θ j l 0 = 0 by
     simp [mixed]] at he
+  have hs₀ := hs
   rw [q.stock] at hs
   have h₀ : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E :=
     congrFun (equilibrium_totals hm y hy.2) 0
@@ -143,7 +146,6 @@ theorem BalanceRow.signed_mixed (q : BalanceRow k m E y n γ θ j l w β s δ)
       (mul_nonneg q.hd (h 6).pos)
   have hd' := add_nonneg (add_nonneg ((h 3).pos.trans hY) (h 5).pos) (mul_nonneg
     (by norm_num : (0:ℝ) ≤ 2) hj)
-  have hp' := mul_le_mul hq (hp u hu) hn q.hw.le
   have h₆ : -(a * obs y 6 u) ≤ M 6 := by
     apply (neg_le_abs _).trans
     rw [abs_mul,ha,one_mul]
@@ -151,6 +153,21 @@ theorem BalanceRow.signed_mixed (q : BalanceRow k m E y n γ θ j l w β s δ)
   have hL := mul_pos (hy.1 4) (add_pos q.hw (mul_pos q.hn₀ (add_pos (hk 0) hm)))
   have hi : y 4 * (w + n * (k 0 + m)) * (-(a * obs y 0 u)) ≤
       y 4 * n * k 0 * M 6 + w * P * (D + M 5 + 2 * J) := by
+    by_cases ht₀ : 0 ≤ a * obs y 0 u
+    · exact (mul_nonpos_of_nonneg_of_nonpos hL.le (neg_nonpos.mpr ht₀)).trans
+        (add_nonneg (mul_nonneg (mul_pos (mul_pos (hy.1 4) q.hn₀) (hk 0)).le (h 6).pos)
+          (mul_nonneg (mul_nonneg q.hw.le hP) hd'))
+    have huP : u 3 ≤ P := by
+      rcases (abs_eq (by norm_num : (0:ℝ) ≤ 1)).mp ha with hp₁|hp₁
+      · rw [hp₁,one_mul] at ht₀ ha'
+        apply hp u hu hs₀ _ (lt_of_not_ge ht₀)
+        intro z hz
+        change Z z ≤ Z u
+        linarith only [ha',le_abs_self (Z z - Z y),show |Z z - Z y| ≤ |Z u - Z y| from hmax hz]
+      rw [hp₁,neg_one_mul] at ht₀
+      have ho : 0 < obs y 0 u := by linarith only [ht₀]
+      exact hG u hu ho
+    have hp' := mul_le_mul hq huP hn q.hw.le
     linarith only [congrArg (fun t => a * y 4 * t) hid,
       mul_le_mul_of_nonneg_right hp' hd',
       mul_le_mul_of_nonneg_left hv (mul_nonneg (mul_nonneg ht (hy.1 4).le) hn),
@@ -163,6 +180,23 @@ theorem BalanceRow.signed_mixed (q : BalanceRow k m E y n γ θ j l w β s δ)
     linarith only [hc',ha',show |Z x - Z y| ≤ |Z u - Z y| from hmax hx]
   change y 4 * (w + n * (k 0 + m)) * (|Z x - Z y| - K) ≤ _
   linarith only [mul_le_mul_of_nonneg_left hb hL.le,mul_le_mul_of_nonneg_left hi q.hn₀.le]
+
+/-- A bound on the mixed displacement driven only by sensor deviations.
+The large coefficient of the ADP stock also enters the damping. -/
+theorem BalanceRow.signed_mixed (q : BalanceRow k m E y n γ θ j l w β s δ)
+    (hk : ∀ i, 0 < k i) (hm : 0 < m) (hy : Growth.PositiveSteady k m E R y)
+    (hS : Core k m E R S) (h : ∀ i, Peak S (obs y i) (M i))
+    (hY : M 3 ≤ D) (hC : M 5 ≤ D) (hH : M 6 ≤ D)
+    {P : ℝ} (hp : ∀ v ∈ S, v 3 ≤ P)
+    {x : State} (hx : x ∈ S) :
+    let K := θ * (M 3 + j * M 5) + (γ-l) * M 2
+    let J := (1-θ) * M 3 + θ * j * M 5 + l * M 2 + δ * M 6
+    y 4 * (w + n * (k 0 + m)) *
+      (|mixed n γ θ j l x - mixed n γ θ j l y| - K) ≤
+      n * (y 4 * n * k 0 * M 6 + w * P * (D + M 5 + 2 * J)) := by
+  exact q.signed_mixed_local hk hm hy hS h hY hC hH ((hS.nonneg x hx 3).trans (hp x hx))
+    (fun v hv _ => hp v hv)
+    (fun v hv _ _ _ => hp v hv) hx
 
 /-- ATP tracking also gains a factor of four once its actual weight
 in the residual is included. -/
