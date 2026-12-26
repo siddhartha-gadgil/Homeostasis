@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo b0e48f568ab70190cb9a34cc0e9765bb22bcdf30/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 4d590bcecf10b35967ddae0152b325acbbeefab3/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo b0e48f568ab70190cb9a34cc0e9765bb22bcdf30/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 4d590bcecf10b35967ddae0152b325acbbeefab3/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -369,9 +369,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo b0e48f568ab70190cb9a34cc0e9765bb22bcdf30/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 4d590bcecf10b35967ddae0152b325acbbeefab3/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo b0e48f568ab70190cb9a34cc0e9765bb22bcdf30/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 4d590bcecf10b35967ddae0152b325acbbeefab3/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -705,9 +705,10 @@ For $m>0$ the unique positive equilibrium is locally
 exponentially stable in the full space. For $m=0$ every positive equilibrium
 has this property within its fixed-total class.
 \end{theorem}
-Lean verifies the Jacobian reduction and the implication from a
-Hurwitz reduced matrix to nonlinear decay. The all-rate Hurwitz check
-uses an external exact polynomial certificate.
+Lean verifies the Jacobian reduction, the first Hurwitz minor,
+the positive constant term and the passage from the remaining
+four inequalities to nonlinear decay. Only positivity of minors
+two through five relies on the external polynomial certificate.
 
 For this section only, abbreviate the Jacobian coefficients at equilibrium by
 \[
@@ -774,10 +775,38 @@ from the steady-state equations at every nonnegative growth rate.
 \proofs{\lean{EnvZGrowthJacobian}{24}{Jacobian.bounds} and
 \lean{EnvZGrowthJacobian}{87}{Jacobian.equilibrium_bounds}.}
 
-\textbf{Exact certificate.} Write the characteristic polynomial of the
+\textbf{Factored determinant.} Write the characteristic polynomial of the
 six-dimensional block as $\sum_{j=0}^6 u_j s^{6-j}$ and the leading
 Hurwitz minors as $\Delta_i=\det(u_{2b-a+1})_{a,b=1}^i$, with zero entries
-outside the coefficient range. Then $\Delta_6=u_6\Delta_5$. The
+outside the coefficient range. Then $\Delta_6=u_6\Delta_5$.
+At a positive equilibrium $\Delta_1=u_1=-\operatorname{tr}K_m>0$
+since all six diagonal entries are negative. For $u_6$ put
+\[
+ \begin{aligned}
+ K&=(m+A)(C+U)+BU,& Z&=m+G+H+I'+J,\\
+ P&=mK+CF(m+A),& V_0&=m(C+U)+BU,\\
+ R_0&=K(T+M)+LV_0 .
+ \end{aligned}
+\]
+Laplace expansion and collection of terms give
+\[
+ \begin{aligned}
+ u_6=\det(-K_m)
+ &=HJ(CFW-BULO)+Zm[(T+M)P+Lm(V_0+CF)]\\
+ &\quad+HJ[(T+M)mK+MCF(m+A)+LmV_0]\\
+ &\quad+R_0JGm+M[O(PZ+KJG)+ACFGJ].
+ \end{aligned}
+\]
+The first term is nonnegative by the equilibrium restriction.
+Every other summand is nonnegative, and $MACFGJ>0$ even at $m=0$.
+In particular the full Jacobian at positive growth has determinant
+$m^2u_6>0$.
+\proofs{\lean{EnvZGrowthResolvent}{40}{Jacobian.response_eq},
+\lean{EnvZGrowthResolvent}{51}{Jacobian.constant_positive},
+\lean{EnvZGrowthResolvent}{79}{Jacobian.full_constant_positive},
+\lean{EnvZGrowthResolvent}{87}{Jacobian.first_positive}.}
+
+\textbf{Four remaining minors.} The
 \record{growth-stability}{computations/certify.py}{executable certificate}
 checks the following steps using SymPy and FLINT.
 \begin{enumerate}
@@ -796,9 +825,14 @@ $k(X^\alpha+X^\beta-2X^\nu)\ge0$. The cumulative coefficient check leaves
 12\,209\,091 positive terms and no negative ones.
 \end{enumerate}
 Each positive lower bound includes a term independent of $m$.
-The certificate and the Routh--Hurwitz criterion establish the
-remaining hypothesis that $K_m$ is Hurwitz, including at $m=0$.
-This step is external to Lean.
+Thus $\Delta_2,\ldots,\Delta_5$ are strictly positive even at
+$m=0$. Lean identifies the complex characteristic determinant
+with the monic sextic and applies the degree-six Routh--Hurwitz
+criterion to these four inequalities, $\Delta_1>0$ and $u_6>0$.
+It follows that $K_m$ is Hurwitz.
+\proofs{\lean{EnvZGrowthResolvent}{100}{Jacobian.sextic},
+\href{\repo 4d590bcecf10b35967ddae0152b325acbbeefab3/LeanTheory/Certificates/RouthHurwitz6.lean\#L204}{\texttt{isHurwitz\_of\_charpoly6}},
+\lean{EnvZGrowthResolvent}{114}{Jacobian.of_four_minors}.}
 
 \begin{proposition}[Nonlinear consequence of the reduced Hurwitz test]
 At a steady state $x_*$ with $K_m$ Hurwitz, there are $\rho,c,C_0>0$
@@ -10042,7 +10076,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo b0e48f568ab70190cb9a34cc0e9765bb22bcdf30/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 4d590bcecf10b35967ddae0152b325acbbeefab3/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10589,7 +10623,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo b0e48f568ab70190cb9a34cc0e9765bb22bcdf30/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 4d590bcecf10b35967ddae0152b325acbbeefab3/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -18928,7 +18962,7 @@ simultaneously at all rational times along almost every trajectory, hence at all
 $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$, also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo b0e48f568ab70190cb9a34cc0e9765bb22bcdf30/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 4d590bcecf10b35967ddae0152b325acbbeefab3/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -19248,7 +19282,7 @@ six entries and small enough that $KX>J_0$. All limiting paths inherit this cons
 any point of a limiting path, nonnegativity and two-sided existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo b0e48f568ab70190cb9a34cc0e9765bb22bcdf30/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 4d590bcecf10b35967ddae0152b325acbbeefab3/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -19282,8 +19316,8 @@ signal by the resulting skew identities. Thus projecting the derivatives onto th
 there. Apply the frequency estimate with residual penalty from the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo b0e48f568ab70190cb9a34cc0e9765bb22bcdf30/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo b0e48f568ab70190cb9a34cc0e9765bb22bcdf30/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 4d590bcecf10b35967ddae0152b325acbbeefab3/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 4d590bcecf10b35967ddae0152b325acbbeefab3/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -19466,7 +19500,7 @@ If one positive equilibrium had larger $a$, it would have larger $z,t,c,h$. The 
 $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo b0e48f568ab70190cb9a34cc0e9765bb22bcdf30/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 4d590bcecf10b35967ddae0152b325acbbeefab3/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
