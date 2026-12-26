@@ -25,9 +25,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 6c29b788409d8fdb9331ad210f1078d6abf5cf99/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo dadda0aa88f05d983b31b41bb0833ae92bb439bc/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 6c29b788409d8fdb9331ad210f1078d6abf5cf99/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo dadda0aa88f05d983b31b41bb0833ae92bb439bc/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -371,9 +371,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 6c29b788409d8fdb9331ad210f1078d6abf5cf99/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo dadda0aa88f05d983b31b41bb0833ae92bb439bc/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 6c29b788409d8fdb9331ad210f1078d6abf5cf99/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo dadda0aa88f05d983b31b41bb0833ae92bb439bc/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -1011,7 +1011,7 @@ The earlier \record{growth-stability}{computations/certify.py}{adaptive
 certificate} gives an alternative check. Lean verifies the
 Routh--Hurwitz implication used above.
 \proofs{\lean{EnvZGrowthResolvent}{100}{Jacobian.sextic},
-\href{\repo 6c29b788409d8fdb9331ad210f1078d6abf5cf99/LeanTheory/Certificates/RouthHurwitz6.lean\#L204}{\texttt{isHurwitz\_of\_charpoly6}},
+\href{\repo dadda0aa88f05d983b31b41bb0833ae92bb439bc/LeanTheory/Certificates/RouthHurwitz6.lean\#L204}{\texttt{isHurwitz\_of\_charpoly6}},
 \lean{EnvZGrowthResolvent}{114}{Jacobian.of_four_minors},
 \lean{EnvZGrowthMinors}{153}{Jacobian.of_three_minors},
 \lean{EnvZGrowthThird}{199}{Jacobian.of_two_minors}.}
@@ -3460,6 +3460,9 @@ equilibrium the six deviations satisfy
 For $m>0$ the equilibrium is globally asymptotically stable from
 arbitrary nonnegative starts, with uniform attraction on each
 compact set of starts at fixed parameters.
+For $m=0$ fix the totals. If $I>1/k$, the positive equilibrium
+is Lyapunov stable and attracts all starts except $P_0$, uniformly
+on compact sets excluding $P_0$. If $I\le1/k$ all starts converge to $P_0$.
 \end{theorem}
 \begin{proof}
 Use the \gc{58_polytope.md}{symmetric ball} $K$ spanned by 32
@@ -3488,6 +3491,36 @@ by $e^{-m}$ times itself. Hence it vanishes, and conservation
 recovers the two omitted coordinates. The compact limit trajectory
 argument then gives uniform attraction and Lyapunov stability
 even for starts with displaced totals.
+
+For $m=0$, $Y=1/k$, so Theorem~\ref{thm:criticalestimate}
+covers $I\le Y$. For $I>Y$ the balances give $y_*=Y$ and
+$Bz_*=2Dt_*=2Jc_*=2Oh_*=a_*$. The totals determine $p_*,r_*$
+as decreasing affine functions of $a_*$. From $a_*=0$ to their
+first zero, $bp_*r_*-(U+J)c_*$ decreases from positive to negative,
+giving the unique positive equilibrium.
+
+By Section~\ref{sec:boundary} it suffices to consider a compact core
+of complete trajectories away from $P_0$. Maximize the gauge there
+and freeze $T$ at a maximizing deviation $x$. The frozen operator is
+injective. Indeed for a kernel vector the row $(3/2,1,1/2,2,1,1)$
+applied to its image gives $k a^{\mathrm{abs}}y/2=0$ since $L=1$.
+Here $a^{\mathrm{abs}}>0$ on the core, so $y=0$.
+Then $Bz=2Dt=2Jc=2Oh=a$. For $a\ne0$, $p$ and $r$ have sign
+opposite to $c$, contradicting $br^{\mathrm{abs}}p+bp_*r=(U+J)c$.
+For $a=0$ all coordinates vanish.
+
+Suppose $x\ne0$. Choose a linear functional $f$ dominated by the
+gauge and attaining $f(x)=\|x\|_K$. Every such functional annihilates
+$Tx$ by differentiation at the two-sided maximum. Since
+$S=\mathrm{Id}+sT$ preserves the ball for some $s>0$, $f\circ S$
+is again such a functional. Choose $w$ with $Tw=x$ by injectivity
+in finite dimension. Iteration gives
+\[
+ f(S^n w)=f(w)+ns\|x\|_K\le\|w\|_K ,
+\]
+a contradiction for large $n$. Hence the core consists of the
+equilibrium. Compactness of limiting trajectories again yields
+uniform attraction and stability.
 \end{proof}
 \proofs{\gc{lean/PolytopeBall.lean\#L193}{convex combinations},
 \gc{lean/PolytopeWeights.lean}{integer witnesses},
@@ -3497,13 +3530,22 @@ even for starts with displaced totals.
 \gc{lean/PolytopeGauge.lean\#L125}{nonincrease},
 \gc{lean/PolytopeGlobal.lean\#L15}{decay},
 \gc{lean/PolytopeGlobal.lean\#L57}{attractor},
-\gc{lean/PolytopeGlobal.lean\#L88}{paired\_global}.}
+\gc{lean/PolytopeGlobal.lean\#L88}{paired\_global},
+\gc{lean/PolytopeEquilibrium.lean\#L9}{setpoint},
+\lean{EnvZCritical}{358}{critical_relaxation},
+\gc{lean/PolytopeEquilibrium.lean\#L38}{closed\_exists},
+\gc{lean/PolytopeKernel.lean\#L58}{injective},
+\gc{lean/PolytopeSupport.lean\#L30}{rigidity},
+\gc{lean/PolytopeClosed.lean\#L11}{closed\_attractor},
+\gc{lean/PolytopeClosed.lean\#L63}{closed\_global}.}
 
 Even if most transfer complexes dissociate before delivering
 phosphate, the modeled circuit forgets its initial state at positive
 growth. On prescribed totals one doubling time halves the error
-bound in this norm. This gives no lower bound on the OmpR-P signal
-or on the speed of relaxation at zero growth. The paired equalities
+bound in this norm. In a closed mixture above threshold, the free
+output returns to $1/k$ even without dilution, except when all sensor
+and regulator are already phosphorylated at $P_0$. The gauge estimate
+alone gives no relaxation time in this limit. The paired equalities
 are kinetic assumptions, and the estimate concerns the joint state.
 
 \textbf{First family.} Define
@@ -3520,7 +3562,7 @@ size $1/10$ at both endpoints of $L$. On the preserved face, conic
 membership suffices since applying $W$ normalizes the weights.
 Elsewhere a strict margin absorbs the change of scale.
 
-\textbf{Zero growth.} Above threshold take a positive maximum of the
+\textbf{Zero growth in the first family.} Above threshold take a positive maximum of the
 norm on an interior omega set. Every supporting facet there has zero
 derivative along the complete orbit. A small Euler step for the frozen
 $T$ thus preserves the minimal face, by relative interiority. Averaging
@@ -3533,8 +3575,8 @@ Section~\ref{sec:boundary} handles the boundary and the reduction to prescribed 
 \proofs{\gc{lean/Polytope.lean\#L6}{polytopeMargin},
 \gc{lean/Polytope.lean\#L19}{frozenDrift} and
 \gc{lean/Polytope.lean\#L30}{frozenKernel} check algebraic steps.
-The remaining closed-system convergence argument is analytic.
-The first family uses separate rational checks outside Lean.}
+For this first family the convergence argument is analytic and
+its rational polytope checks are external to Lean.}
 
 \Needspace{14\baselineskip}
 \subsection*{An explicit test using only first-order rates}
@@ -10343,7 +10385,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 6c29b788409d8fdb9331ad210f1078d6abf5cf99/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo dadda0aa88f05d983b31b41bb0833ae92bb439bc/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10890,7 +10932,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 6c29b788409d8fdb9331ad210f1078d6abf5cf99/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo dadda0aa88f05d983b31b41bb0833ae92bb439bc/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -19229,7 +19271,7 @@ simultaneously at all rational times along almost every trajectory, hence at all
 $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$, also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 6c29b788409d8fdb9331ad210f1078d6abf5cf99/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo dadda0aa88f05d983b31b41bb0833ae92bb439bc/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -19549,7 +19591,7 @@ six entries and small enough that $KX>J_0$. All limiting paths inherit this cons
 any point of a limiting path, nonnegativity and two-sided existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 6c29b788409d8fdb9331ad210f1078d6abf5cf99/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo dadda0aa88f05d983b31b41bb0833ae92bb439bc/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -19583,8 +19625,8 @@ signal by the resulting skew identities. Thus projecting the derivatives onto th
 there. Apply the frequency estimate with residual penalty from the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 6c29b788409d8fdb9331ad210f1078d6abf5cf99/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 6c29b788409d8fdb9331ad210f1078d6abf5cf99/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo dadda0aa88f05d983b31b41bb0833ae92bb439bc/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo dadda0aa88f05d983b31b41bb0833ae92bb439bc/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -19767,7 +19809,7 @@ If one positive equilibrium had larger $a$, it would have larger $z,t,c,h$. The 
 $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 6c29b788409d8fdb9331ad210f1078d6abf5cf99/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo dadda0aa88f05d983b31b41bb0833ae92bb439bc/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
