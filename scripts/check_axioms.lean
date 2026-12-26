@@ -1153,3 +1153,7 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.cycle_release_test
 #print axioms LeanTheory.CRN.Design.Critical.Driven.cycle_exit_family
 #print axioms LeanTheory.CRN.Design.Critical.Driven.cycle_exit_unbounded
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.mixed_floor
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.cross_stock
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.cross_free
+#print axioms LeanTheory.CRN.Design.Critical.Driven.free_sensor_half
