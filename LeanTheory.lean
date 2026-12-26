@@ -358,6 +358,7 @@ public import LeanTheory.Design.EnvZFeasibility
 public import LeanTheory.Design.EnvZFlow
 public import LeanTheory.Design.EnvZGrowth
 public import LeanTheory.Design.EnvZGrowthJacobian
+public import LeanTheory.Design.EnvZGrowthBlock
 public import LeanTheory.Design.EnvZInterior
 public import LeanTheory.Design.EnvZInvariant
 public import LeanTheory.Design.EnvZLog

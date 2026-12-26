@@ -1287,3 +1287,12 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.sixteenth_example
 #print axioms LeanTheory.CRN.Design.Growth.Jacobian.bounds
 #print axioms LeanTheory.CRN.Design.Growth.Jacobian.equilibrium_bounds
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.fixed_projection
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.factor
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.kinetic_eq
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.full_charpoly
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.full_det
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.full_hurwitz
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.velocity_derivative
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.growing_local
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.closed_local
