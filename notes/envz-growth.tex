@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 1e08c316711b92985e0c866d5080657acb045fcd/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 49c38111a55621189437e0dc94e78e549931ec2f/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 1e08c316711b92985e0c866d5080657acb045fcd/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 49c38111a55621189437e0dc94e78e549931ec2f/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -136,8 +136,8 @@ For $m>0$, $I/E\ge35$ and $24$--$30\%$ phosphorylation,
 either $a_*/E\ge50/53$ or both $99(p_*+c_*)\le z_*+t_*$ and
 $h_*\le0.018a_*$ suffice (Theorems~\ref{thm:near}
 and~\ref{thm:matched}). At any donor fraction,
-$A\ge F$ and $h_*\le0.04a_*$ suffice regardless of ATP release or nucleotide
-capture rates (Theorem~\ref{thm:coupled}). Counts \cite{CI} and fractions
+$h_*\le0.04a_*$ suffices when ADP release reaches either $F$
+or $1.25$ times ATP throughput per available sensor (Theorem~\ref{thm:coupled}). Counts \cite{CI} and fractions
 \cite{BWS} leave these pools unresolved.
 
 \textbf{What equilibria reveal.} With shared kinetics, full closed
@@ -370,9 +370,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 1e08c316711b92985e0c866d5080657acb045fcd/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 49c38111a55621189437e0dc94e78e549931ec2f/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 1e08c316711b92985e0c866d5080657acb045fcd/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 49c38111a55621189437e0dc94e78e549931ec2f/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9991,7 +9991,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 1e08c316711b92985e0c866d5080657acb045fcd/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 49c38111a55621189437e0dc94e78e549931ec2f/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10538,7 +10538,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 1e08c316711b92985e0c866d5080657acb045fcd/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 49c38111a55621189437e0dc94e78e549931ec2f/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -17116,15 +17116,20 @@ additional hypotheses jointly.
 The preceding comparison limits the donor pool relative to free and
 ATP-bound EnvZ. Changes in both free regulator pools can oppose large
 output excursions even when most sensor is waiting to deliver phosphate.
-It suffices to compare ADP dissociation with the productive exit from
-the ATP state, namely autophosphorylation. ATP dissociation can be
-arbitrarily fast.
+Let $S=z_*+t_*$. The steady ATP balance gives
+\[
+ f=\frac{CF}{C+D+F+m}=\frac{Ft_*}{S}.
+\]
+This throughput per unit of free plus ATP-bound sensor weights
+autophosphorylation by the fraction of that pool carrying ATP.
+When this fraction is small, ADP release can be much slower than
+catalysis while still keeping pace with phosphate supply.
 
 \begin{theorem}[Two comparisons at any donor occupancy]\label{thm:coupled}
 For positive kinetics, $m>0$, $I\ge35E$ and
 $0.24I\le P_*=y_*+h_*\le0.30I$, suppose
 \[
- A\ge F,\qquad h_*\le0.04a_* .
+ A\ge\min\{F,1.25f\},\qquad h_*\le0.04a_* .
 \]
 Then the positive equilibrium is globally asymptotically stable
 from all nonnegative starts, with uniform attraction on each compact
@@ -17139,11 +17144,14 @@ $0.30kI\le0.04Q$, $Q=N+O+m$, in place of $h_*\le0.04a_*$.
 \begin{proof}
 Use $Qh_*=ka_*y_*$ and $y_*\le0.30I$.
 \end{proof}
-\proofs{\lean{EnvZDrivenCatalyticGlobal}{107}{catalytic_test},
+\proofs{\lean{EnvZDrivenCatalyticGlobal}{117}{cycle_release_test},
+\lean{EnvZDrivenCatalyticGlobal}{134}{catalytic_test} for $A\ge F$,
 \lean{EnvZDrivenCoupledGlobal}{186}{coupled_test} for $A\ge D+F$.}
 
-This version needs no individual sensor readings, transfer rates or
-nucleotide capture rates. These quantities can still change the
+This version needs no individual sensor readings or transfer rates.
+The option $A\ge F$ also avoids measuring nucleotide capture,
+whereas the throughput alternative can use ATP capture and exit rates.
+These quantities can still change the
 phosphorylated fraction, which must lie in the stated interval at
 the growth rate under study. Neither rate comparison follows from
 the separate abundance and phosphorylation studies \cite{CI,BWS}.
@@ -17151,7 +17159,8 @@ The ADP-Glo assay of Ghosh et al.~\cite[Table~1]{GhoshADP}
 quantified ADP production per mole of EnvZ per minute in several
 membrane environments. This activity alone identifies neither the
 dissociation rate $A$ of bound ADP nor the rate $F$ conditional on
-ATP occupancy, so it cannot establish $A\ge F$.
+ATP occupancy. Estimating $f$ from a flux also requires the pool $S$
+in the same steady condition.
 
 \begin{theorem}[Strong supply case]\label{thm:balanced}
 Let $m>0$, $I\ge35E$ and $0.24I\le P_*=y_*+h_*\le0.30I$.
@@ -17324,7 +17333,7 @@ again gives the conclusion.
 \lean{EnvZDrivenCoupledGlobal}{25}{BalanceRow.coupled_removal},
 \lean{EnvZDrivenCoupledGlobal}{109}{coupled_global}.}
 
-\begin{proof}[Proof of Theorem~\ref{thm:coupled} for $F\le A\le D+F$]
+\begin{proof}[Proof of Theorem~\ref{thm:coupled} for $A\le D+F$]
 By Theorem~\ref{thm:catalyticexit} take $\alpha>2$ and $O>15m$.
 Write $L=A+m$, $d=D+F+m$. Return to
 $d_0=\max\{X_0,E(V+C_0)/r_*\}$ in Theorem~\ref{thm:balanced}
@@ -17341,9 +17350,14 @@ Thus $Y\le(1.41/0.59)d_0\le2.4d_0$ in this case.
 \proofs{\lean{EnvZDrivenParallel}{23}{parallel_refined},
 \lean{EnvZDrivenParallel}{99}{parallel_rates}.}
 
-We have $nBz_*=Ft_*\le Lt_*$ and $2Bz_*\le Lt_*$ by
-$\alpha\ge2$ and $Fd\le L(D+F)$. Since $Bz_*\ge La_*$,
-$3a_*\le E$ and $na_*\le E$.
+We claim $nBz_*=Ft_*\le LS$ and $2Bz_*\le LS$, with the
+second bound strengthened to $2.5Bz_*\le LS$ when $C\le4d$.
+Indeed $\alpha\ge2$ implies
+$2Bz_*\le Fdt_* /(D+F)\le(F+m)t_*$.
+If $A\ge F$, use $t_*\le S$, or $t_*\le0.8S$ when $C\le4d$.
+Otherwise $Ft_*=fS\le0.8AS$, which yields both bounds with the
+same estimates on $t_*$. Since $Bz_*\ge La_*$, $3a_*\le E$
+and $na_*\le E$.
 At the absolute peak $Z_0$ of $C\Delta X-B\Delta t$ use
 $dZ_0\le C(d-L)X_0+ACH_0$ and
 $(L+B+C)X_0\le Z_0+BY+AH_0$. Eliminating $Z_0$ gives
@@ -17366,23 +17380,31 @@ also immediate when $X_0<H_0$. Hence $T\le X_0+Y\le3.4d_0$.
 For $C<4d$ we have $t_*\le4z_*$ and $L(z_*+t_*)\ge2.5Bz_*$.
 Replacing $2$ by $2.5$ now gives $X_0<d_0$ even with $Y\le3d_0$,
 and $T\le C(X_0+Y)/(C+d)\le3.2d_0$.
-\proofs{\lean{EnvZDrivenCatalytic}{79}{BalanceRow.supply_scale},
-\lean{EnvZDrivenCatalytic}{101}{scaled_removal},
-\lean{EnvZDrivenCatalytic}{144}{BalanceRow.branch_control}.}
+\proofs{\lean{EnvZDrivenCatalytic}{128}{BalanceRow.supply_scale},
+\lean{EnvZDrivenCatalytic}{149}{BalanceRow.cycle_scale},
+\lean{EnvZDrivenCatalytic}{187}{scaled_removal},
+\lean{EnvZDrivenCatalytic}{230}{BalanceRow.branch_control}.}
 
-The other contrast equation gives
-$LZ_0\le B(d-L)T+ACH_0$. Multiplying by $\gamma/(BL)$
-bounds $|\gamma\Delta t-n\Delta X|$ by
-$\gamma(d-L)T/L+nH_0\le T+nH_0$ since $\gamma d=F\le L$.
+For $F\le L$ the other contrast equation
+$LZ_0\le B(d-L)T+ACH_0$ bounds $|\gamma\Delta t-n\Delta X|$
+by $T+nH_0$. To avoid any bound on $F/L$, set
+$Z_1=n\Delta X-\gamma\Delta t$. Then
+\[
+ Z_1'=-dZ_1+n(d-L)\Delta X+nA\Delta h .
+\]
+At an absolute peak this gives
+$|Z_1|\le n\max(X_0,H_0)\le3d_0+nH_0$.
 The correction in Theorem~\ref{thm:balanced} therefore costs at most
 $7.1d_0+\delta H_0$, giving $V\le18.2d_0+2\delta H_0$.
 Thus $E(V+C_0)\le(22.2E+0.38\delta E)d_0<r_*d_0$
 by the same bound on $\delta E$. This excludes positive $d_0$,
 and zero radius gives the equilibrium as before.
 \end{proof}
-\proofs{\lean{EnvZDrivenCatalytic}{27}{BalanceRow.slow_contrast},
+\proofs{\lean{EnvZDrivenCatalytic}{76}{BalanceRow.slow_contrast},
+\lean{EnvZDrivenCatalytic}{27}{BalanceRow.stock_contrast},
 \lean{EnvZDrivenBalancedOutput}{103}{BalanceRow.general_peak},
-\lean{EnvZDrivenCatalyticGlobal}{25}{catalytic_global}.}
+\lean{EnvZDrivenCatalyticGlobal}{106}{catalytic_global},
+\lean{EnvZDrivenCatalyticGlobal}{25}{cycle_release}.}
 
 \begin{proposition}[Intermediate competition]
 The kinetic corollary applies with $3<n<4$, $\alpha>2$ and
@@ -17416,11 +17438,39 @@ We still have $Cz_*=(D+F+m)t_*$ and $Bz_*=(A+m)a_*+mh_*$.
 The other balances and the removal comparison are unchanged.
 Apply the kinetic corollary with $A=F$, although $A<D+F$ throughout.
 \end{proof}
-\proofs{\lean{EnvZDrivenCatalyticGlobal}{124}{catalytic_family},
+\proofs{\lean{EnvZDrivenCatalyticGlobal}{151}{catalytic_family},
 \gc{256_catalytic.md}{comparison with catalysis}.}
 The ratio $D/F$ spans all positive values here because ATP capture
 varies with dissociation. Changing $D$ alone could shift the output
 outside the required interval.
+
+\begin{proposition}[Unbounded catalytic rate at fixed throughput]
+At $27\%$ phosphorylation the throughput comparison permits
+arbitrarily large $F/A$ even with fixed $S$ and $Ft_*$.
+\end{proposition}
+\begin{proof}
+Take $E=m=1$, $I=35$, $0<u\le0.1$ and
+\[
+ (a_*,z_*,t_*,p_*,r_*,c_*,y_*,h_*)=
+ (0.05,0.6-u,u,0.1485,25.35,0.2,9.4485,0.0015).
+\]
+Set $A=100$, $D=U=N=1$, $F=31/u$, and
+\[
+ \begin{aligned}
+ B&=5.0515/z_*,& C&=(31+2u)/z_*,& b&=31.0515/(p_*r_*),\\
+ J&=30.6515/c_*,& k&=21.2045/(a_*y_*),& O&=21.2015/h_* .
+ \end{aligned}
+\]
+These choices give $Ft_*=31$, $Jc_*=30.6515$ and $Oh_*=21.2015$,
+and direct substitution verifies the equilibrium. Thus $h_*=0.03a_*$
+and $1.25f=1.25(31/0.6)<100$, while $F/A=0.31/u$.
+\end{proof}
+\proofs{\lean{EnvZDrivenCycleRelease}{29}{cycle_exit_family},
+\lean{EnvZDrivenCycleRelease}{66}{cycle_exit_unbounded},
+\gc{257_cycle_release.md}{throughput comparison}.}
+Both nucleotide capture rates vary with $u$. The family demonstrates
+how falling ATP occupancy can compensate for faster catalysis in the
+model. It gives no evidence for such compensation in living cells.
 
 \begin{proposition}[Nearly complete donor occupancy]
 At $27\%$ phosphorylation the theorem allows $M_*/E\to1$
@@ -18645,7 +18695,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 1e08c316711b92985e0c866d5080657acb045fcd/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 49c38111a55621189437e0dc94e78e549931ec2f/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -19019,7 +19069,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 1e08c316711b92985e0c866d5080657acb045fcd/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 49c38111a55621189437e0dc94e78e549931ec2f/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -19061,8 +19111,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 1e08c316711b92985e0c866d5080657acb045fcd/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 1e08c316711b92985e0c866d5080657acb045fcd/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 49c38111a55621189437e0dc94e78e549931ec2f/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 49c38111a55621189437e0dc94e78e549931ec2f/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -19289,7 +19339,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 1e08c316711b92985e0c866d5080657acb045fcd/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 49c38111a55621189437e0dc94e78e549931ec2f/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
