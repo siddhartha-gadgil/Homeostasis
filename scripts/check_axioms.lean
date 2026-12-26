@@ -1221,3 +1221,11 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.series_global
 #print axioms LeanTheory.CRN.Design.Critical.Driven.series_test
 #print axioms LeanTheory.CRN.Design.Critical.Driven.series_family
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.split_cost
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.signed_regulator
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.signed_mixed
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.atp_quarter
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.signed_band
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.relative_stock
+#print axioms LeanTheory.CRN.Design.Critical.Driven.stock_fraction
+#print axioms LeanTheory.CRN.Design.Critical.Driven.stock_from_regulator

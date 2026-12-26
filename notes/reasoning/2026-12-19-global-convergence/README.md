@@ -808,3 +808,4 @@ without certified integration error bounds.
 [263](263_competition.md) allows both branches arbitrarily fast at 5nE≤R and 16h≤a.
 [264](264_weighted.md) discounts competition by dilution and allows n=35 at R=35E.
 [265](265_series.md) combines production and transfer times without a competition ceiling.
+[266](266_signed.md) bounds sustained ADP variation by the free ADP fraction and inverse competition.
