@@ -84,6 +84,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Effective transfer](reasoning/2026-12-19-global-convergence/261_donor_exit.md) permits unbounded ATP throughput relative to release at n≥4 and 3g≤4A.
 [Transfer without a competition test](reasoning/2026-12-19-global-convergence/262_return.md) gives the rate alternative J≤A under the removal test.
 [Fast production and transfer](reasoning/2026-12-19-global-convergence/263_competition.md) reduces the remaining tests to 5nE≤R and 16h≤a.
+[Dilution discount](reasoning/2026-12-19-global-convergence/264_weighted.md) retains the exact weight and reaches n=35 at R=35E.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

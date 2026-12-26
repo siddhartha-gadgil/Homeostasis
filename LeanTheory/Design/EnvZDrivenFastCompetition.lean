@@ -22,13 +22,13 @@ variable {k : Fin 11 → ℝ} {m E R : ℝ} {y : State}
 variable {s δ D : ℝ}
 
 /-- Interpolation keeps the nucleotide contrast intact. -/
-theorem BalanceRow.joint_correction (q : BalanceRow k m E y n γ θ j l w β s δ)
-    (hk : ∀ i, 0 < k i) (hm : 0 < m) {J : ℝ} (hJ : 5 * D ≤ J)
+theorem BalanceRow.weighted_correction (q : BalanceRow k m E y n γ θ j l w β s δ)
+    (hk : ∀ i, 0 < k i) (hm : 0 < m) {J : ℝ}
     (h : ∀ i, Peak S (obs y i) (M i)) {x : State} (hx : x ∈ S)
     (hc : |obs y 3 x + (γ * obs y 2 x - n * obs y 0 x)| ≤ J)
     (hY : M 3 ≤ 2 * D) (hC : M 5 ≤ 3 * D) (hT : M 2 ≤ 3 * D) :
     |balancedRow n γ θ j l β s δ x - balancedRow n γ θ j l β s δ y - obs y 4 x| ≤
-      J + δ * M 6 := by
+      s * (5 * D) + (1-s) * J + δ * M 6 := by
   have hD : 0 ≤ D := by linarith only [(h 3).pos,hY]
   have h₃ := ((h 3).bound x hx).trans hY
   have h₅ := ((h 5).bound x hx).trans hC
@@ -39,7 +39,7 @@ theorem BalanceRow.joint_correction (q : BalanceRow k m E y n γ θ j l w β s �
   have hL : |l * obs y 2 x| ≤ (1-θ) * (3 * D) := by
     rw [abs_mul,abs_of_nonneg q.hl]
     exact mul_le_mul hl h₂ (abs_nonneg _) (sub_nonneg.mpr q.t1)
-  have hv : |(1-θ) * obs y 3 x + θ * j * obs y 5 x + l * obs y 2 x| ≤ J := by
+  have hv : |(1-θ) * obs y 3 x + θ * j * obs y 5 x + l * obs y 2 x| ≤ 5 * D := by
     have hi := (abs_add_le _ _).trans (add_le_add (abs_add_le ((1-θ)*obs y 3 x)
       (θ*j*obs y 5 x)) hL)
     rw [abs_mul,abs_of_nonneg (sub_nonneg.mpr q.t1),abs_mul (θ*j),
@@ -47,7 +47,7 @@ theorem BalanceRow.joint_correction (q : BalanceRow k m E y n γ θ j l w β s �
     linarith only [hi,mul_le_mul_of_nonneg_left h₃ (sub_nonneg.mpr q.t1),
       mul_le_mul_of_nonneg_left h₅ (mul_nonneg q.ht q.hj),
       mul_le_mul_of_nonneg_left q.j1 (mul_nonneg q.ht hD),
-      mul_nonneg q.ht hD,hJ]
+      mul_nonneg q.ht hD]
   have he : balancedRow n γ θ j l β s δ x - balancedRow n γ θ j l β s δ y - obs y 4 x =
       s * ((1-θ)*obs y 3 x + θ*j*obs y 5 x + l*obs y 2 x) +
       (1-s) * (obs y 3 x + (γ*obs y 2 x - n*obs y 0 x)) - δ*obs y 6 x := by
@@ -64,14 +64,14 @@ theorem BalanceRow.joint_correction (q : BalanceRow k m E y n γ θ j l w β s �
 
 
 /-- A peak of the combined observable controls the output peak. -/
-theorem BalanceRow.joint_peak (q : BalanceRow k m E y n γ θ j l w β s δ)
+theorem BalanceRow.weighted_peak (q : BalanceRow k m E y n γ θ j l w β s δ)
     (hk : ∀ i, 0 < k i) (hm : 0 < m) (hy : Growth.PositiveSteady k m E R y)
     (hS : Core k m E R S) (h : ∀ i, Peak S (obs y i) (M i))
-    {J : ℝ} (hJ : 5 * D ≤ J)
+    {J : ℝ}
     (hc : ∀ x ∈ S, |obs y 3 x + (γ * obs y 2 x - n * obs y 0 x)| ≤ J)
     (hY : M 3 ≤ 2 * D) (hC : M 5 ≤ 3 * D) (hH : M 6 ≤ D)
     (hT : M 2 ≤ 3 * D) :
-    M 4 ≤ 3 * D + 2 * J + 2 * δ * M 6 := by
+    M 4 ≤ 3 * D + 2 * (s * (5 * D) + (1-s) * J) + 2 * δ * M 6 := by
   let L := balancedRow n γ θ j l β s δ
   obtain ⟨x,hx,hx'⟩ := (h 4).attained
   obtain ⟨u,hu,hu',hs⟩ := test_linear hS hx y L
@@ -87,22 +87,47 @@ theorem BalanceRow.joint_peak (q : BalanceRow k m E y n γ θ j l w β s δ)
   have hD : 0 ≤ D := by linarith only [hY,(h 3).pos]
   have hv := q.stationary_bound hk hm hy hS h hu hs (D := 0.75 * D)
     (by linarith only [hD,hY]) (by linarith only [hC]) (by linarith only [hD,hH])
-  have corr (v) (h' : v ∈ S) : |L v - L y - obs y 4 v| ≤ J + δ * M 6 :=
-    q.joint_correction hk hm hJ h h' (hc v h') hY hC hT
+  have corr (v) (h' : v ∈ S) : |L v - L y - obs y 4 v| ≤ s * (5 * D) + (1-s) * J + δ * M 6 :=
+    q.weighted_correction hk hm h h' (hc v h') hY hC hT
   have ax := abs_sub (L x - L y) (L x - L y - obs y 4 x)
   rw [sub_sub_cancel,hx'] at ax
   have au := abs_add_le (L u - L y - obs y 4 u) (obs y 4 u)
   rw [sub_add_cancel] at au
   linarith only [ax,au,hu',hv,corr x hx,corr u hu]
 
-/-- The competition-weighted sensor stock can reach a fifth of total
-regulator without an ordering between ADP release and either branch. -/
-theorem competition_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+/-- Interpolation keeps the nucleotide contrast intact. -/
+theorem BalanceRow.joint_correction (q : BalanceRow k m E y n γ θ j l w β s δ)
+    (hk : ∀ i, 0 < k i) (hm : 0 < m) {J : ℝ} (hJ : 5 * D ≤ J)
+    (h : ∀ i, Peak S (obs y i) (M i)) {x : State} (hx : x ∈ S)
+    (hc : |obs y 3 x + (γ * obs y 2 x - n * obs y 0 x)| ≤ J)
+    (hY : M 3 ≤ 2 * D) (hC : M 5 ≤ 3 * D) (hT : M 2 ≤ 3 * D) :
+    |balancedRow n γ θ j l β s δ x - balancedRow n γ θ j l β s δ y - obs y 4 x| ≤
+      J + δ * M 6 := by
+  linarith only [q.weighted_correction hk hm h hx hc hY hC hT,
+    mul_le_mul_of_nonneg_left hJ q.hs]
+
+/-- A peak of the combined observable controls the output peak. -/
+theorem BalanceRow.joint_peak (q : BalanceRow k m E y n γ θ j l w β s δ)
+    (hk : ∀ i, 0 < k i) (hm : 0 < m) (hy : Growth.PositiveSteady k m E R y)
+    (hS : Core k m E R S) (h : ∀ i, Peak S (obs y i) (M i))
+    {J : ℝ} (hJ : 5 * D ≤ J)
+    (hc : ∀ x ∈ S, |obs y 3 x + (γ * obs y 2 x - n * obs y 0 x)| ≤ J)
+    (hY : M 3 ≤ 2 * D) (hC : M 5 ≤ 3 * D) (hH : M 6 ≤ D)
+    (hT : M 2 ≤ 3 * D) :
+    M 4 ≤ 3 * D + 2 * J + 2 * δ * M 6 := by
+  linarith only [q.weighted_peak hk hm hy hS h hc hY hC hH hT,
+    mul_le_mul_of_nonneg_left hJ q.hs]
+
+/-- Discount competition by the dilution share of throughput times the fraction
+of sensor outside the ADP stock. -/
+theorem weighted_competition (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     (hy : Growth.PositiveSteady k m E R y)
     (hr : 35 * E ≤ R) (hp : 0.24 * R ≤ y 6 + y 7)
     (hp' : y 6 + y 7 ≤ 0.30 * R)
     (hh : y 7 ≤ 0.0625 * y 0)
-    (hnR : 5 * loadRatio k m * E ≤ R) :
+    (hnR : 5 * (loadRatio k m - 4) * (k 4 * y 2 * E -
+      m * (y 3 + y 5 + y 6 + y 7) * (y 1 + y 2 + y 3 + y 5)) ≤
+      (R - 20 * E) * (k 4 * y 2)) :
     Global k m E R := by
   rcases le_total (k 10) (15 * m) with ho|ho
   · exact Copy.Center.Facet.catalytic hk hm hE hy hr (by linarith only [hr,hp]) hp'
@@ -169,23 +194,23 @@ theorem competition_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
       exact (q.fast_stock hk hm hy hS hu ha hg he' hY hD).not_ge h₀
     have hw : E * (U 4 + U 5) / y 4 < D := by
       rw [div_lt_iff₀ (hy.1 4)]
-      let c := max 5 (1 + loadRatio k m)
+      let c := s * 5 + (1-s) * (1 + loadRatio k m)
       have hc : 5 * c * E ≤ 5 * E + R := by
-        rcases le_total 5 (1 + loadRatio k m) with h'|h'
-        · unfold c
-          rw [max_eq_right h']
-          linarith only [hnR]
+        have hi : s * E * (k 4 * y 2) =
+            m * (y 3 + y 5 + y 6 + y 7) * (y 1 + y 2 + y 3 + y 5) := by
+          rw [← q.total,← q.flux]
+          ring
+        rw [← hi] at hnR
+        apply le_of_mul_le_mul_right _ (mul_pos (hk 4) (hy.1 2))
         unfold c
-        rw [max_eq_left h']
-        linarith only [hr,hE]
-      have hv' := q.joint_peak hk hm hy hS hu (D := D) (J := c * D)
-        (mul_le_mul_of_nonneg_right (le_max_left _ _) hD.le)
-        (fun z hz => (q.fast_cost hk hm hy hS hu ha hg he' hY hX h₀ z hz).trans
-          (mul_le_mul_of_nonneg_right (le_max_right _ _) hD.le))
+        linarith only [hnR]
+      have hv' := q.weighted_peak hk hm hy hS hu (D := D)
+        (q.fast_cost hk hm hy hS hu ha hg he' hY hX h₀)
         hY hC (by linarith only [hH,hD]) hT
       have hi : (6 + 2 * c) * E + 0.8 * δ * E < y 4 := by
         linarith only [hc,q.weight_cap hk hm hE hy hr hp' ho,ht,hp',hr,hE,he,
           hy.1 0,hy.1 1,hy.1 2,hy.1 3,hy.1 7]
+      unfold c at hi
       linarith only [mul_lt_mul_of_pos_right hi hD,
         mul_le_mul_of_nonneg_left hH (mul_nonneg hE.le q.hd),
         mul_le_mul_of_nonneg_left hv' hE.le,mul_le_mul_of_nonneg_left hC hE.le]
@@ -213,6 +238,27 @@ theorem competition_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
   apply ((h i).bound v hv).trans
   fin_cases i <;> norm_num <;> first | assumption | exact hz.le
 
+
+/-- The competition-weighted sensor stock can reach a fifth of total
+regulator without an ordering between ADP release and either branch. -/
+theorem competition_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+    (hy : Growth.PositiveSteady k m E R y)
+    (hr : 35 * E ≤ R) (hp : 0.24 * R ≤ y 6 + y 7)
+    (hp' : y 6 + y 7 ≤ 0.30 * R)
+    (hh : y 7 ≤ 0.0625 * y 0)
+    (hnR : 5 * loadRatio k m * E ≤ R) :
+    Global k m E R := by
+  apply weighted_competition hk hm hE hy hr hp hp' hh
+  obtain ⟨γ,θ,j,l,w,β,s,δ,q⟩ := balanced_exists hk hm hy
+  have hi : s * E * (k 4 * y 2) =
+      m * (y 3 + y 5 + y 6 + y 7) * (y 1 + y 2 + y 3 + y 5) := by
+    rw [← q.total,← q.flux]
+    ring
+  rw [← hi]
+  have hf := mul_pos (hk 4) (hy.1 2)
+  linarith only [mul_le_mul_of_nonneg_right hnR (mul_nonneg
+    (sub_nonneg.mpr q.s1) hf.le),mul_nonneg (mul_nonneg q.hs hf.le)
+      (show 0 ≤ R - 20 * E by linarith only [hr,hE])]
 
 /-- Replace occupancy of the complex by a kinetic test. -/
 theorem competition_test (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
@@ -319,5 +365,29 @@ theorem competition_unbounded (B : ℝ) :
     apply lt_of_mul_lt_mul_left _ hu.le
     linarith only [hf,ht,he,hu,hu',mul_le_mul_of_nonneg_left
       (mul_le_mul (le_abs_self B) ha (hk 0).le (abs_nonneg B)) hu.le]
+
+/-- At the nominal abundance ratio the competition can equal 35, with
+both throughput and donor exit above the earlier release comparisons. -/
+theorem weighted_example :
+    ∃ (k : Fin 11 → ℝ) (y : State), (∀ i, 0 < k i) ∧
+      Growth.PositiveSteady k 1 1 35 y ∧ Global k 1 1 35 ∧
+      y 6 + y 7 = 0.27 * 35 ∧ 16 * y 7 ≤ y 0 ∧ loadRatio k 1 = 35 ∧
+      4 * k 0 + 1 < 3 * cycleRate k 1 ∧ 4 * k 0 < 3 * donorExit k 1 (y 4) ∧
+      k 7 * y 5 < 25 * k 10 * y 7 := by
+  let y : State := ![0.035,0.213,0.25,0.25,25.3,0.25,9.448,0.002]
+  let k : Fin 11 → ℝ := ![0.298/0.035-1,0.3/0.213,11/0.213,1,42,42/25.3,1,
+    40,0.554/(0.035*9.448),1,275]
+  have hk : ∀ i, 0 < k i := by intro i; fin_cases i <;> norm_num [k]
+  have hy : Growth.PositiveSteady k 1 1 35 y := by
+    constructor
+    · intro i; fin_cases i <;> norm_num [y]
+    unfold Growth.Steady
+    rw [envz_field]
+    intro i
+    fin_cases i <;> norm_num [k,y]
+  refine ⟨k,y,hk,hy,?_,?_⟩
+  · apply weighted_competition hk zero_lt_one zero_lt_one hy
+    all_goals norm_num [k,y,loadRatio]
+  norm_num [k,y,loadRatio,cycleRate,donorExit]
 
 end LeanTheory.CRN.Design.Critical.Driven

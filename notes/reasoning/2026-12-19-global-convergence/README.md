@@ -806,3 +806,4 @@ without certified integration error bounds.
 [261](261_donor_exit.md) replaces the throughput ceiling by a transfer comparison at fixed or growing competition.
 [262](262_return.md) removes the nucleotide competition threshold for g≤A at 16h≤a.
 [263](263_competition.md) allows both branches arbitrarily fast at 5nE≤R and 16h≤a.
+[264](264_weighted.md) discounts competition by dilution and allows n=35 at R=35E.
