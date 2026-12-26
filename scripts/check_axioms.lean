@@ -1235,3 +1235,8 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.scarce_global
 #print axioms LeanTheory.CRN.Design.Critical.Driven.scarce_family
 #print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.stock_gap
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.shared_output
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.partition_stock
+#print axioms LeanTheory.CRN.Design.Critical.Driven.partition_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.partition_test
+#print axioms LeanTheory.CRN.Design.Critical.Driven.partition_example

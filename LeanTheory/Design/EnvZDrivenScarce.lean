@@ -23,11 +23,12 @@ variable {s δ D : ℝ}
 
 /-- At a large residual peak the free output and removal flux both
 move in the direction of the output displacement. -/
-theorem BalanceRow.scarce_output {σ : ℝ} (q : BalanceRow k m E y n γ θ j l w β σ δ)
+theorem BalanceRow.shared_output {σ : ℝ} (q : BalanceRow k m E y n γ θ j l w β σ δ)
     (hk : ∀ i, 0 < k i) (hm : 0 < m) (hy : Growth.PositiveSteady k m E R y)
     (hS : Core k m E R S) (h : ∀ i, Peak S (obs y i) (M i))
     (hr₀ : 35 * E ≤ R) (hp : y 6 + y 7 ≤ 0.30 * R)
-    (ha₀ : 5 * y 0 ≤ E) (hh₀ : y 7 ≤ 0.01 * y 0)
+    {c : ℝ} (hc : c ≤ 1) (hG : M 0 ≤ c * outside y * B)
+    (ha : M 0 + M 6 ≤ (1.02 - c) * y 0 * B)
     (hB : 0 < B) (hv : y 4 * B = M 4 + M 5)
     (hX : M 0 ≤ 0.764 * y 0 * B) (hH : M 6 ≤ 0.064 * y 0 * B)
     (hY : M 3 ≤ 2 * (E * B)) (hC : M 5 ≤ 3 * (E * B))
@@ -43,13 +44,14 @@ theorem BalanceRow.scarce_output {σ : ℝ} (q : BalanceRow k m E y n γ θ j l 
         ((h' 2).const_mul l))
   have heq : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E :=
     congrFun (equilibrium_totals hm y hy.2) 0
-  have hE : 0 < E := by linarith only [ha₀,hy.1 0]
+  have ha₀ : y 0 ≤ E := by linarith only [heq,hy.1 1,hy.1 2,hy.1 3,hy.1 5,hy.1 7]
+  have hE : 0 < E := (hy.1 0).trans_le ha₀
   have h₀ : M 0 ≤ E * B := by
     linarith only [hX,mul_le_mul_of_nonneg_right ha₀ hB.le,mul_pos (hy.1 0) hB]
-  have h₆ : M 6 ≤ 0.013 * (E * B) := by
+  have h₆ : M 6 ≤ 0.064 * (E * B) := by
     linarith only [hH,mul_le_mul_of_nonneg_right ha₀ hB.le,mul_pos (hy.1 0) hB]
   have corr (v) (hv : v ∈ S) :
-      |residual θ j l β v - residual θ j l β y - obs y 4 v| ≤ 2.763 * (E * B) := by
+      |residual θ j l β v - residual θ j l β y - obs y 4 v| ≤ 2.814 * (E * B) := by
     have aux {a : ℝ} (ha : 0 ≤ a) (i : Filters.Index) :
         -(a * M i) ≤ a * obs y i v ∧ a * obs y i v ≤ a * M i := by
       rw [← abs_le,abs_mul,abs_of_nonneg ha]
@@ -64,7 +66,7 @@ theorem BalanceRow.scarce_output {σ : ℝ} (q : BalanceRow k m E y n γ θ j l 
       q.atp_quarter hk hm hy hS h h₀ hY,mul_le_mul_of_nonneg_right q.b1 (h 6).pos,h₆,
       mul_le_mul_of_nonneg_left hY (sub_nonneg.mpr q.t1),
       mul_le_mul_of_nonneg_left hj q.ht,mul_nonneg q.ht (mul_pos hE hB).le]
-  have hi : (y 4 - 8.526 * E) * B ≤ |obs y 4 u| := by
+  have hi : (y 4 - 8.628 * E) * B ≤ |obs y 4 u| := by
     have ax := abs_sub (residual θ j l β x - residual θ j l β y)
       (residual θ j l β x - residual θ j l β y - obs y 4 x)
     rw [sub_sub_cancel,hx'] at ax
@@ -84,7 +86,7 @@ theorem BalanceRow.scarce_output {σ : ℝ} (q : BalanceRow k m E y n γ θ j l 
   have ht' : y 4 + y 5 + y 6 + y 7 = R := congrFun (equilibrium_totals hm y hy.2) 1
   have hr₁ : 0.70 * R - E ≤ y 4 := by
     linarith only [hp,ht',heq,hy.1 0,hy.1 1,hy.1 2,hy.1 3,hy.1 7]
-  have hlow : 14.97 * E * B ≤ s * obs y 4 u := by
+  have hlow : 14.87 * E * B ≤ s * obs y 4 u := by
     linarith only [hi,mul_le_mul_of_nonneg_right hr₁ hB.le,
       mul_le_mul_of_nonneg_right hr₀ hB.le,mul_pos hE hB]
   have hr : s * (u 4 - y 4) ≤ 0 := by
@@ -93,27 +95,29 @@ theorem BalanceRow.scarce_output {σ : ℝ} (q : BalanceRow k m E y n γ θ j l 
       linarith only [ht,ht']
     rw [he]
     linarith only [hlow,low 5,hC,mul_pos hE hB]
-  have hf : 0.2 * (productPool y + (y 3 + y 5)) * B <
+  have hf : c * (productPool y + (y 3 + y 5)) * B <
       s * (obs y 3 u + obs y 4 u) := by
+    have hv' := mul_le_mul_of_nonneg_right hc (mul_pos (add_pos (add_pos (hy.1 6) (hy.1 7))
+      (add_pos (hy.1 3) (hy.1 5))) hB).le
     unfold productPool
     have he' : y 3 + y 5 ≤ E := by linarith only [heq,hy.1 0,hy.1 1,hy.1 2,hy.1 7]
-    linarith only [hi,hY,low 3,mul_le_mul_of_nonneg_right hr₁ hB.le,
+    linarith only [hv',hi,hY,low 3,mul_le_mul_of_nonneg_right hr₁ hB.le,
       mul_le_mul_of_nonneg_right hr₀ hB.le,mul_le_mul_of_nonneg_right hp hB.le,
       mul_le_mul_of_nonneg_right he' hB.le,mul_pos hE hB]
   have hh : s * obs y 6 u ≤ M 6 := by
     apply le_trans (le_abs_self _)
     rw [abs_mul,hs₀,one_mul]
     exact (h 6).bound u hu
-  have ha : -(0.828 * y 0 * B) ≤ s * (u 0 - y 0) := by
+  have ha : -((1.02 - c) * y 0 * B) ≤ s * (u 0 - y 0) := by
     have he' := low 0
     norm_num [obs,Filters.read] at he' hh
-    linarith only [he',hh,hX,hH]
-  have hy₀ : 1.42 * y 6 * B ≤ s * (u 6 - y 6) := by
+    linarith only [he',hh,ha]
+  have hy₀ : 1.4 * y 6 * B ≤ s * (u 6 - y 6) := by
     norm_num [obs,Filters.read] at hi hh
     linarith only [hi,hh,h₆,mul_le_mul_of_nonneg_right hr₁ hB.le,
       mul_le_mul_of_nonneg_right hr₀ hB.le,mul_le_mul_of_nonneg_right hp hB.le,
       mul_pos (hy.1 7) hB,mul_pos hE hB]
-  have hyx : 0.2 * y 0 * y 6 * B ≤ s * (u 0 * u 6 - y 0 * y 6) := by
+  have hyx : c * y 0 * y 6 * B ≤ s * (u 0 * u 6 - y 0 * y 6) := by
     linarith only [mul_le_mul_of_nonneg_left hy₀ (hS.nonneg u hu 0),
       mul_le_mul_of_nonneg_left ha (hy.1 6).le,
       mul_le_mul_of_nonneg_right (hl u hu) (mul_pos (hy.1 6) hB).le,
@@ -133,14 +137,31 @@ theorem BalanceRow.scarce_output {σ : ℝ} (q : BalanceRow k m E y n γ θ j l 
     unfold outside productPool
     linarith only [he]
   have hθ := mul_nonneg (mul_nonneg (mul_nonneg q.ht q.hj) (hk 5).le) (hS.nonneg u hu 3)
-  have hG : M 0 ≤ 0.2 * outside y * B := by
-    unfold outside
-    linarith only [hX,mul_le_mul_of_nonneg_right ha₀ hB.le,
-      mul_le_mul_of_nonneg_right hh₀ hB.le,congrArg (fun t => t*B) heq,mul_pos (hy.1 0) hB]
-  linarith only [congrArg (fun t => s * t) hid,congrArg (fun t => t * B) hf₀,
+  linarith only [congrArg (fun t => s * t) hid,congrArg (fun t => c * t * B) hf₀,
     mul_lt_mul_of_pos_left hf hm,mul_le_mul_of_nonneg_left hyx (mul_pos q.hb (hk 8)).le,
     mul_le_mul_of_nonneg_left hr hθ,mul_le_mul_of_nonneg_left (low 0) q.hw.le,
     mul_le_mul_of_nonneg_left hG q.hw.le]
+
+/-- At a large residual peak the free output and removal flux both
+move in the direction of the output displacement. -/
+theorem BalanceRow.scarce_output {σ : ℝ} (q : BalanceRow k m E y n γ θ j l w β σ δ)
+    (hk : ∀ i, 0 < k i) (hm : 0 < m) (hy : Growth.PositiveSteady k m E R y)
+    (hS : Core k m E R S) (h : ∀ i, Peak S (obs y i) (M i))
+    (hr₀ : 35 * E ≤ R) (hp : y 6 + y 7 ≤ 0.30 * R)
+    (ha₀ : 5 * y 0 ≤ E) (hh₀ : y 7 ≤ 0.01 * y 0)
+    (hB : 0 < B) (hv : y 4 * B = M 4 + M 5)
+    (hX : M 0 ≤ 0.764 * y 0 * B) (hH : M 6 ≤ 0.064 * y 0 * B)
+    (hY : M 3 ≤ 2 * (E * B)) (hC : M 5 ≤ 3 * (E * B))
+    (hj : j * M 5 ≤ 0.75 * (E * B))
+    (hl : ∀ v ∈ S, 0.73 * y 0 ≤ v 0) : False := by
+  have he : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E :=
+    congrFun (equilibrium_totals hm y hy.2) 0
+  apply q.shared_output hk hm hy hS h hr₀ hp (c := 0.192) (by norm_num) _ _
+    hB hv hX hH hY hC hj hl
+  · unfold outside
+    linarith only [hX,mul_le_mul_of_nonneg_right ha₀ hB.le,
+      mul_le_mul_of_nonneg_right hh₀ hB.le,congrArg (fun t => t*B) he,mul_pos (hy.1 0) hB]
+  linarith only [hX,hH]
 
 /-- Removal gain at one percent occupancy relative to free ADP stock. -/
 theorem scarce_removal (hk : ∀ i, 0 < k i) (hm : 0 < m)
