@@ -9,7 +9,7 @@ PROBLEM_SOLVING / WITH_LEAN / AUTONOMOUS. Principal target is local exponential 
 ## Lean coverage, 26 December 2026
 
 The remaining external inputs to the local proof are strict positivity of
-Hurwitz minors 3, 4 and 5. The goal is to remove those inputs in order.
+Hurwitz minors 4 and 5. The goal is to remove those inputs in order.
 The following modules all use the namespace
 `LeanTheory.CRN.Design.Growth.Jacobian`.
 
@@ -24,12 +24,9 @@ The following modules all use the namespace
   positive and connects the matrix to the degree-six Routh criterion.
 - [GrowthMinors](../../../LeanTheory/Design/EnvZGrowthMinors.lean)
   proves all seven descending coefficients by `block_coeff` and the second
-  minor by `second_positive`. The remaining inputs are explicit in
-  `of_three_minors`.
-
-For the third minor, the grouped formula in `raw` separates the only
-negative contribution in the coefficient of degree one, namely
-−HJBLO. In Δ₃ this contributes −u₁HJBLO. Try cancelling it against
-the positive products in u₃Δ₂ and u₁u₅ before expanding. A separate
-shift identity can isolate the effects of growth. Verify all comparisons
-against the actual block coefficients.
+  minor by `second_positive`.
+- [GrowthQuartic](../../../LeanTheory/Design/EnvZGrowthQuartic.lean)
+  and [GrowthThird](../../../LeanTheory/Design/EnvZGrowthThird.lean)
+  prove the third minor positive at every positive state. The remaining
+  inputs are explicit in `of_two_minors`. See the
+  [grouped proof](06_third_minor.md) for the algebra and growth shift.

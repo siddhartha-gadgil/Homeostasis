@@ -1310,3 +1310,10 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Growth.Jacobian.raw_second
 #print axioms LeanTheory.CRN.Design.Growth.Jacobian.second_positive
 #print axioms LeanTheory.CRN.Design.Growth.Jacobian.of_three_minors
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.quartic_third
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.quartic_bounds
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.third_product
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.unshifted_third
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.translation_third
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.third_positive
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.of_two_minors
