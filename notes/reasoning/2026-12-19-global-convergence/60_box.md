@@ -118,3 +118,13 @@ asymptotic stability above threshold with the stationary corner
 excluded. Both stability results include uniform convergence on
 compact sets of admissible starts. For the on- and below-threshold
 claim use [critical_relaxation](../../../LeanTheory/Design/EnvZCritical.lean#L358).
+
+## Physical time
+
+Run `lean/check_box.sh --both` to check both families together with
+[PhysicalRates](lean/PhysicalRates.lean). Its theorem `independent`
+takes the original kinetic vector and growth rate. Only the rate
+comparisons use ratios to the first rate. Rescaling time on complete
+trajectories preserves the compact invariant set, the threshold and the
+weighted distance from the stationary corner. The proof then obtains
+uniform attraction and Lyapunov stability in the original time variable.
