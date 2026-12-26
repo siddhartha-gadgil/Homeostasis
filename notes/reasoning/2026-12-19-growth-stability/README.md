@@ -44,3 +44,13 @@ The following modules all use the namespace
   replaces the adaptive reductions with [four explicit polynomial signs](08_corners.md).
   Lean proves the interpolation, all bounds and the implication to stability.
   The four coefficient checks are external.
+
+### Work toward kernel checks
+
+[KronSigns](../../../LeanTheory/Certificates/KronSigns.lean) proves that a
+single bit mask checks all coefficient signs in a bounded block of signed
+integers. It includes an application to bivariate Kronecker substitution.
+The remaining work includes splitting the four multivariate expressions
+into blocks, proving the indexing and size bounds, running the mask tests
+and exhibiting a strict term surviving at zero growth. The sign mask alone
+does not certify any of the four expressions.

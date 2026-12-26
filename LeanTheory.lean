@@ -40,6 +40,7 @@ public import LeanTheory.Certificates.KronExpr
 public import LeanTheory.Certificates.KronLowMemCompute
 public import LeanTheory.Certificates.KronProof
 public import LeanTheory.Certificates.KronProof2D
+public import LeanTheory.Certificates.KronSigns
 public import LeanTheory.Certificates.Kronecker2D
 public import LeanTheory.Certificates.Kronecker2DWeighted
 public import LeanTheory.Certificates.PolyCert

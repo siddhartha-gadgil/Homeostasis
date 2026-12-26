@@ -1330,3 +1330,7 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Growth.Jacobian.fifth_corners
 #print axioms LeanTheory.CRN.Design.Growth.Jacobian.twice_third_coeff
 #print axioms LeanTheory.CRN.Design.Growth.Jacobian.of_corners
+#print axioms LeanTheory.Certificates.Kron2.nonneg_of_signMask
+#print axioms LeanTheory.Certificates.Kron2.coeff_nonneg_of_signMask
+#print axioms LeanTheory.Certificates.Kron2.signMask_accept
+#print axioms LeanTheory.Certificates.Kron2.signMask_reject
