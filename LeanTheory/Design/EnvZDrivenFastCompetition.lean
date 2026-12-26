@@ -5,7 +5,7 @@ Authors: LeanTheory contributors
 -/
 module
 
-public import LeanTheory.Design.EnvZDrivenFastReturn
+public import LeanTheory.Design.EnvZDrivenSeries
 
 /-! # A competition criterion with no bound on the speed of transfer -/
 
@@ -118,16 +118,16 @@ theorem BalanceRow.joint_peak (q : BalanceRow k m E y n γ θ j l w β s δ)
   linarith only [q.weighted_peak hk hm hy hS h hc hY hC hH hT,
     mul_le_mul_of_nonneg_left hJ q.hs]
 
-/-- Discount competition by the dilution share of throughput times the fraction
-of sensor outside the ADP stock. -/
-theorem weighted_competition (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+/-- The two competition tests use a common stock and output comparison. -/
+theorem competition_or_series (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     (hy : Growth.PositiveSteady k m E R y)
     (hr : 35 * E ≤ R) (hp : 0.24 * R ≤ y 6 + y 7)
     (hp' : y 6 + y 7 ≤ 0.30 * R)
     (hh : y 7 ≤ 0.0625 * y 0)
     (hnR : 5 * (loadRatio k m - 4) * (k 4 * y 2 * E -
       m * (y 3 + y 5 + y 6 + y 7) * (y 1 + y 2 + y 3 + y 5)) ≤
-      (R - 20 * E) * (k 4 * y 2)) :
+      (R - 20 * E) * (k 4 * y 2) ∨
+      8 * (k 4 * y 2) ≤ 9 * (k 0 + m) * (y 1 + y 2 + y 3 + y 5)) :
     Global k m E R := by
   rcases le_total (k 10) (15 * m) with ho|ho
   · exact Copy.Center.Facet.catalytic hk hm hE hy hr (by linarith only [hr,hp]) hp'
@@ -194,23 +194,51 @@ theorem weighted_competition (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
       exact (q.fast_stock hk hm hy hS hu ha hg he' hY hD).not_ge h₀
     have hw : E * (U 4 + U 5) / y 4 < D := by
       rw [div_lt_iff₀ (hy.1 4)]
-      let c := s * 5 + (1-s) * (1 + loadRatio k m)
-      have hc : 5 * c * E ≤ 5 * E + R := by
-        have hi : s * E * (k 4 * y 2) =
-            m * (y 3 + y 5 + y 6 + y 7) * (y 1 + y 2 + y 3 + y 5) := by
-          rw [← q.total,← q.flux]
-          ring
-        rw [← hi] at hnR
-        apply le_of_mul_le_mul_right _ (mul_pos (hk 4) (hy.1 2))
-        unfold c
-        linarith only [hnR]
-      have hv' := q.weighted_peak hk hm hy hS hu (D := D)
-        (q.fast_cost hk hm hy hS hu ha hg he' hY hX h₀)
-        hY hC (by linarith only [hH,hD]) hT
+      obtain ⟨c,hc,hv'⟩ : ∃ c : ℝ, 5 * c * E ≤ 5 * E + R ∧
+          U 4 ≤ 3 * D + 2 * (c * D) + 2 * δ * U 6 := by
+        rcases hnR with hnR | hseries
+        · refine ⟨s * 5 + (1-s) * (1 + loadRatio k m),?_,?_⟩
+          · have hi : s * E * (k 4 * y 2) =
+                m * (y 3 + y 5 + y 6 + y 7) * (y 1 + y 2 + y 3 + y 5) := by
+              rw [← q.total,← q.flux]
+              ring
+            rw [← hi] at hnR
+            apply le_of_mul_le_mul_right _ (mul_pos (hk 4) (hy.1 2))
+            linarith only [hnR]
+          linarith only [q.weighted_peak hk hm hy hS hu (D := D)
+            (q.fast_cost hk hm hy hS hu ha hg he' hY hX h₀)
+            hY hC (by linarith only [hH,hD]) hT]
+        refine ⟨8,by linarith only [hr],?_⟩
+        have hL := add_pos (hk 0) hm
+        have hw : 8 * w ≤ 9 * (k 0 + m) := by
+          apply le_of_mul_le_mul_right _ (add_pos (add_pos (add_pos (hy.1 1) (hy.1 2))
+            (hy.1 3)) (hy.1 5))
+          linarith only [hseries,q.flux]
+        have hs : loadRatio k m * (U 0 - U 6) ≤ 4.5 * D := by
+          apply le_of_mul_le_mul_left _ hL
+          linarith only [q.series_stock hk hm hy hS hu ha h₃ hv₀ hW hX hY,
+            mul_le_mul_of_nonneg_right hw hD.le]
+        have hna : loadRatio k m * y 0 ≤ 1.125 * E := by
+          apply le_of_mul_le_mul_left _ hL
+          linarith only [hseries,(load_eq hk hm hy).2.2.1,
+            mul_pos (mul_pos q.hn₀ hm) (hy.1 7),
+            mul_le_mul_of_nonneg_left (show y 1 + y 2 + y 3 + y 5 ≤ E by
+              linarith only [he,hy.1 0,hy.1 7]) hL.le]
+        have hvn : loadRatio k m * y 0 * U 4 ≤ R * (0.855 * D) := by
+          linarith only [hV,mul_le_mul_of_nonneg_right hna (hu 4).pos,
+            mul_le_mul_of_nonneg_right (show y 4 ≤ 0.76 * R by
+              linarith only [hp,ht,hy.1 5]) hD.le]
+        have hh' := turnover_removal hk hm hy hS hu hr hp hh q.hn₀
+          (by positivity) hs hvn (by positivity)
+        apply q.joint_peak hk hm hy hS hu (D := D) (J := 8 * D)
+          (by linarith only [hD]) _ hY hC (by linarith only [hH,hD]) hT
+        intro z hz
+        apply (abs_add_le _ _).trans
+        linarith only [(hu 3).bound z hz,hY,hD,hh',
+          q.stock_contrast hk hm hy hS hu ha hs (by positivity) z hz]
       have hi : (6 + 2 * c) * E + 0.8 * δ * E < y 4 := by
         linarith only [hc,q.weight_cap hk hm hE hy hr hp' ho,ht,hp',hr,hE,he,
           hy.1 0,hy.1 1,hy.1 2,hy.1 3,hy.1 7]
-      unfold c at hi
       linarith only [mul_lt_mul_of_pos_right hi hD,
         mul_le_mul_of_nonneg_left hH (mul_nonneg hE.le q.hd),
         mul_le_mul_of_nonneg_left hv' hE.le,mul_le_mul_of_nonneg_left hC hE.le]
@@ -238,6 +266,30 @@ theorem weighted_competition (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
   apply ((h i).bound v hv).trans
   fin_cases i <;> norm_num <;> first | assumption | exact hz.le
 
+
+/-- Discount competition by the dilution share of throughput times the fraction
+of sensor outside the ADP stock. -/
+theorem weighted_competition (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+    (hy : Growth.PositiveSteady k m E R y)
+    (hr : 35 * E ≤ R) (hp : 0.24 * R ≤ y 6 + y 7)
+    (hp' : y 6 + y 7 ≤ 0.30 * R)
+    (hh : y 7 ≤ 0.0625 * y 0)
+    (hnR : 5 * (loadRatio k m - 4) * (k 4 * y 2 * E -
+      m * (y 3 + y 5 + y 6 + y 7) * (y 1 + y 2 + y 3 + y 5)) ≤
+      (R - 20 * E) * (k 4 * y 2)) :
+    Global k m E R := by
+  exact competition_or_series hk hm hE hy hr hp hp' hh (Or.inl hnR)
+
+/-- The total time spent in production and transfer suffices even with
+arbitrarily strong competition. -/
+theorem series_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+    (hy : Growth.PositiveSteady k m E R y)
+    (hr : 35 * E ≤ R) (hp : 0.24 * R ≤ y 6 + y 7)
+    (hp' : y 6 + y 7 ≤ 0.30 * R)
+    (hh : y 7 ≤ 0.0625 * y 0)
+    (hw : 8 * (k 4 * y 2) ≤ 9 * (k 0 + m) * (y 1 + y 2 + y 3 + y 5)) :
+    Global k m E R :=
+  competition_or_series hk hm hE hy hr hp hp' hh (Or.inr hw)
 
 /-- The competition-weighted sensor stock can reach a fifth of total
 regulator without an ordering between ADP release and either branch. -/
@@ -389,5 +441,100 @@ theorem weighted_example :
   · apply weighted_competition hk zero_lt_one zero_lt_one hy
     all_goals norm_num [k,y,loadRatio]
   norm_num [k,y,loadRatio,cycleRate,donorExit]
+
+/-- The lower output bound limits available substrate and hence the
+transfer rate used in the residence time test. -/
+theorem series_test (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+    (hy : Growth.PositiveSteady k m E R y)
+    (hr : 35 * E ≤ R) (hp : 0.24 * R ≤ y 6 + y 7)
+    (hp' : y 6 + y 7 ≤ 0.30 * R)
+    (hc : k 8 * (0.30 * R) ≤ 0.0625 * (k 9 + k 10 + m))
+    (hw : 8 * cycleRate k m * (donorExit k m (0.76 * R) + m) ≤
+      9 * (k 0 + m) * (cycleRate k m + (donorExit k m (0.76 * R) + m))) :
+    Global k m E R := by
+  apply series_global hk hm hE hy hr hp hp'
+  · have h₇ := hy.2 7
+    norm_num [envz_field] at h₇
+    apply le_of_mul_le_mul_left _ (add_pos (add_pos (hk 9) (hk 10)) hm)
+    linarith only [h₇,mul_le_mul_of_nonneg_right hc (hy.1 0).le,
+      mul_le_mul_of_nonneg_left hp' (mul_pos (hk 8) (hy.1 0)).le,
+      mul_pos (mul_pos (hk 8) (hy.1 0)) (hy.1 7)]
+  have ht : y 4 + y 5 + y 6 + y 7 = R := congrFun (equilibrium_totals hm y hy.2) 1
+  have hv : y 4 ≤ 0.76 * R := by linarith only [ht,hp,hy.1 5]
+  have hL := add_pos (add_pos (add_pos (mul_pos (hk 5) ((hy.1 4).trans_le hv))
+    (hk 6)) (hk 7)) hm
+  let H := donorExit k m (0.76 * R) + m
+  have hH : 0 < H := add_pos (div_pos (mul_pos (hk 7)
+    (mul_pos (hk 5) ((hy.1 4).trans_le hv))) hL) hm
+  have h₃ := hy.2 3
+  have h₅ := hy.2 5
+  norm_num [envz_field] at h₃ h₅
+  have hu : k 4 * y 2 ≤ H * (y 3 + y 5) := by
+    unfold H donorExit
+    rw [add_mul,div_mul_eq_mul_div,← sub_le_iff_le_add,le_div_iff₀ hL]
+    linarith only [congrArg (fun t => (k 5 * (0.76 * R) + k 6 + k 7 + m) * t) h₃,
+      congrArg (fun t => (k 5 * (0.76 * R) + k 6 + m) * t) h₅,
+      mul_le_mul_of_nonneg_left hv (mul_pos (mul_pos (hk 7) (hk 5)) (hy.1 3)).le]
+  have hf := cycle_positive hk hm
+  apply le_of_mul_le_mul_left _ (add_pos hf hH)
+  unfold H at *
+  linarith only [mul_le_mul_of_nonneg_right hw
+    (add_pos (add_pos (add_pos (hy.1 1) (hy.1 2)) (hy.1 3)) (hy.1 5)).le,
+    mul_le_mul_of_nonneg_left hu hf.le,
+    congrArg (fun t => (donorExit k m (0.76 * R) + m)*t) (cycle_balance hk hm hy)]
+
+/-- Fixed donor and phosphate throughput with vanishing ADP stock. -/
+def seriesState (u : ℝ) : State :=
+  ![u,0.25-1.0625*u,0.25,0.25,25.3,0.25,9.45-0.0625*u,0.0625*u]
+
+/-- Rates for the residence time example. -/
+def seriesRates (u : ℝ) : Fin 11 → ℝ :=
+  ![17,18.0625*u/(0.25-1.0625*u),20.5/(0.25-1.0625*u),1,80,80/25.3,1,78,
+    (10.05+0.125*u)/(u*(9.45-0.0625*u)),1,10.05/(0.0625*u)]
+
+/-- Competition is unbounded while both individual branch comparisons
+fail and catalytic removal exceeds half the phosphate supply. -/
+theorem series_family {u : ℝ} (hu : 0 < u) (hu' : u ≤ 0.01) :
+    let x := seriesState u
+    let k := seriesRates u
+    (∀ i, 0 < k i) ∧ Growth.PositiveSteady k 1 1 35 x ∧ Global k 1 1 35 ∧
+      loadRatio k 1 * (18.0625 * u) = 20 ∧ x 6 + x 7 = 0.27 * 35 ∧
+      k 0 = 17 ∧ 40 ≤ cycleRate k 1 ∧ donorExit k 1 (x 4) = 39 ∧
+      10 < k 10 * x 7 := by
+  intro x k
+  have hz : 0 < 0.25-1.0625*u := by linarith only [hu']
+  have hy : 0 < 9.45-0.0625*u := by linarith only [hu']
+  have hk : ∀ i, 0 < k i := by
+    intro i
+    fin_cases i <;> dsimp [k,seriesRates] <;> positivity
+  have hx : Growth.PositiveSteady k 1 1 35 x := by
+    constructor
+    · intro i
+      fin_cases i <;> dsimp [x,seriesState] <;> positivity
+    unfold Growth.Steady
+    rw [envz_field]
+    intro i
+    fin_cases i <;> dsimp [x,k,seriesState,seriesRates] <;>
+      field_simp (disch := first | positivity | linarith only [hu,hu']) <;> ring
+  refine ⟨hk,hx,?_,?_,?_,rfl,?_,?_,?_⟩
+  · apply series_global hk zero_lt_one zero_lt_one hx
+    all_goals norm_num [k,x,seriesRates,seriesState]
+    linarith only [hu,hu']
+  · have hi := (load_eq hk zero_lt_one hx).2.2.1
+    have hi' : (k 0 + 1) * x 0 + 1 * x 7 = 18.0625 * u := by
+      dsimp [k,x,seriesRates,seriesState]
+      ring
+    rw [← hi',← hi]
+    norm_num [k,x,seriesRates,seriesState]
+  · dsimp [x,seriesState]
+    ring
+  · apply le_of_mul_le_mul_right _ (add_pos (hx.1 1) (hx.1 2))
+    rw [cycle_balance hk zero_lt_one hx]
+    dsimp [k,x,seriesRates,seriesState]
+    linarith only [hu]
+  · norm_num [donorExit,k,x,seriesRates,seriesState]
+  dsimp [k,x,seriesRates,seriesState]
+  rw [div_mul_cancel₀ _ (by positivity)]
+  norm_num
 
 end LeanTheory.CRN.Design.Critical.Driven

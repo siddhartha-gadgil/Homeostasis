@@ -1215,3 +1215,9 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.weighted_peak
 #print axioms LeanTheory.CRN.Design.Critical.Driven.weighted_competition
 #print axioms LeanTheory.CRN.Design.Critical.Driven.weighted_example
+#print axioms LeanTheory.CRN.Design.Critical.Driven.series_bound
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.series_stock
+#print axioms LeanTheory.CRN.Design.Critical.Driven.competition_or_series
+#print axioms LeanTheory.CRN.Design.Critical.Driven.series_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.series_test
+#print axioms LeanTheory.CRN.Design.Critical.Driven.series_family
