@@ -364,6 +364,7 @@ public import LeanTheory.Design.EnvZGrowthMinors
 public import LeanTheory.Design.EnvZGrowthQuartic
 public import LeanTheory.Design.EnvZGrowthThird
 public import LeanTheory.Design.EnvZGrowthFourth
+public import LeanTheory.Design.EnvZGrowthLinear
 public import LeanTheory.Design.EnvZInterior
 public import LeanTheory.Design.EnvZInvariant
 public import LeanTheory.Design.EnvZLog

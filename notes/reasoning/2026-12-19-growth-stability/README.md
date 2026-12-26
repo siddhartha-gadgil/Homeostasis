@@ -33,3 +33,10 @@ The following modules all use the namespace
 - [GrowthFourth](../../../LeanTheory/Design/EnvZGrowthFourth.lean)
   derives the fourth sign from the fifth. The [determinant argument](07_fourth_minor.md)
   reduces the local conclusion to the single hypothesis of `of_fifth`.
+- [GrowthLinear](../../../LeanTheory/Design/EnvZGrowthLinear.lean)
+  proves strict positivity of the linear coefficient at equilibrium using
+  the removal bound. It also gives a scalar form of the remaining test.
+  With the [same notation](07_fourth_minor.md), `fifth_identity` gives
+  $a^2t=cv g-ag^2-ev^2$. Since $v>0$, it suffices to prove
+  $a(g/v)^2+e<c(g/v)$ by `of_quadratic`. This last inequality is open
+  in Lean.

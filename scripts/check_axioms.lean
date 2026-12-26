@@ -1322,3 +1322,7 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Growth.Jacobian.shift_gap
 #print axioms LeanTheory.CRN.Design.Growth.Jacobian.coefficient_gap
 #print axioms LeanTheory.CRN.Design.Growth.Jacobian.of_fifth
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.shift_linear
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.linear_positive
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.fifth_identity
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.of_quadratic
