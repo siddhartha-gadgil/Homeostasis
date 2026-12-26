@@ -322,6 +322,8 @@ public import LeanTheory.Design.EnvZDrivenDonorExitGlobal
 public import LeanTheory.Design.EnvZDrivenReturnGain
 public import LeanTheory.Design.EnvZDrivenReturnPair
 public import LeanTheory.Design.EnvZDrivenReturnGlobal
+public import LeanTheory.Design.EnvZDrivenFastReturn
+public import LeanTheory.Design.EnvZDrivenFastCompetition
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay

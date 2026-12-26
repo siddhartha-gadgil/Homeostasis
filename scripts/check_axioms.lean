@@ -1199,3 +1199,15 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.return_test
 #print axioms LeanTheory.CRN.Design.Critical.Driven.return_family
 #print axioms LeanTheory.CRN.Design.Critical.Driven.return_unbounded
+#print axioms LeanTheory.CRN.Design.Critical.Driven.fast_weight
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.fast_contrast
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.fast_pair
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.fast_tilt
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.fast_cost
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.fast_stock
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.joint_correction
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.joint_peak
+#print axioms LeanTheory.CRN.Design.Critical.Driven.competition_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.competition_test
+#print axioms LeanTheory.CRN.Design.Critical.Driven.competition_family
+#print axioms LeanTheory.CRN.Design.Critical.Driven.competition_unbounded

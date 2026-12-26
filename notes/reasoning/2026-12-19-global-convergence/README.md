@@ -805,3 +805,4 @@ without certified integration error bounds.
 [260](260_throughput.md) proves global stability even when ADP release falls below effective ATP throughput and 16h≤a.
 [261](261_donor_exit.md) replaces the throughput ceiling by a transfer comparison at fixed or growing competition.
 [262](262_return.md) removes the nucleotide competition threshold for g≤A at 16h≤a.
+[263](263_competition.md) allows both branches arbitrarily fast at 5nE≤R and 16h≤a.
