@@ -138,7 +138,8 @@ theorem index_lt {base k : ℕ} {d : ℕ →₀ ℕ} (hd : ∀ i < k, d i < base
     rw [sum_range_succ,pow_succ', Nat.succ_mul] at *
     omega
 
-private theorem index_digit {base k : ℕ} {d f : ℕ →₀ ℕ}
+/-- Equality of the packed index recovers each digit within the radix bound. -/
+theorem index_digit {base k : ℕ} {d f : ℕ →₀ ℕ}
     (hd : ∀ i < k, d i < base) (hf : ∀ i < k, f i < base)
     (he : index base k d = index base k f) :
     ∀ i < k, d i = f i := by

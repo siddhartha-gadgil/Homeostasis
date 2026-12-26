@@ -81,8 +81,8 @@ def cornerForm (loE loF : Bool) : Ex :=
   let a₂ := H*J+z*p+q+J*G+M*O
   let a₃ := H*J*p+z*q+r+J*G*p+M*O*(b+z)
   let a₄ := w+z*r+H*J*q+J*G*(d+t*b+L*v)+M*O*(e+b*z+J*G)
-  let a₅ := z*w+H*J*r+J*G*(d*t+L*u)+M*O*(A*C*F+e*z+b*J*G)-H*J*B*L*O
-  let a₆ := H*J*(w-B*(D+F)*L*O)+M*O*(A*C*F*z+d*J*G)+M*A*C*F*G*J
+  let a₅ := z*w+H*J*r+J*G*(d*t+L*u)+M*O*(A*C*F+e*z+b*J*G)
+  let a₆ := H*J*w+M*O*(A*C*F*z+d*J*G)+M*A*C*F*G*J
   let U := D+F+m
   let W := (A+m)*(N+O+m)+m*L
   let V := G*(J+m)+m*(I+J+m)
@@ -97,8 +97,8 @@ def cornerForm (loE loF : Bool) : Ex :=
   let m₃ := m₂*m
   let m₄ := m₃*m
   let m₅ := m₄*m
-  let E := a₅+2*m*a₄+3*m₂*a₃+4*m₃*a₂+5*m₄*a₁+6*m₅+H*J*B*L*O
-  let T := (((((m+a₁)*m+a₂)*m+a₃)*m+a₄)*m+a₅)*m+a₆+H*J*B*U*L*O
+  let E := a₅+2*m*a₄+3*m₂*a₃+4*m₃*a₂+5*m₄*a₁+6*m₅
+  let T := (((((m+a₁)*m+a₂)*m+a₃)*m+a₄)*m+a₅)*m+a₆
   detForm (a₁+6*m) (a₂+5*m*a₁+15*m₂) (a₃+4*m*a₂+10*m₂*a₁+20*m₃)
     (a₄+3*m*a₃+6*m₂*a₂+10*m₃*a₁+15*m₄) R S
     (if loE then E-H*J*C*W else E) (if loF then T-H*J*C*F*W else T)
@@ -109,6 +109,13 @@ private theorem constant_raw (A B C D F G H I J L M N O : ℝ) :
       M*O*(A*C*F*(G+H+I+J)+(B*(D+F)+A*(C+D+F))*J*G)+M*A*C*F*G*J := by
   simp [response,remainder]
   ring
+
+private theorem linear_cancel (x y a b c d f : ℝ) :
+    x-y+a+b+c+d+f+y = x+a+b+c+d+f := by ring
+
+private theorem constant_cancel (x y H J B D F L O m w v u : ℝ) :
+    (x+(y-H*J*B*L*O))*m+(H*J*(w-B*(D+F)*L*O)+v+u)+H*J*B*(D+F+m)*L*O =
+    (x+y)*m+(H*J*w+v+u) := by ring
 
 set_option maxHeartbeats 1000000 in
 -- Match the two endpoints in each of the four tests.
@@ -130,7 +137,7 @@ theorem corners_of_form (t : ℕ → ℝ)
   all_goals
     norm_num only [cornerForm,det_eval,eval_add,eval_sub,eval_mul,eval_num,Ex.eval,
       Bool.false_eq_true,ite_true,ite_false,shift,value,raw,Fin.isValue,Matrix.cons_val,
-      constant_raw,pow_succ,pow_zero,one_mul,mul_one] at h ⊢
+      constant_raw,linear_cancel,constant_cancel,pow_succ,pow_zero,one_mul,mul_one] at h ⊢
     exact h
 
 

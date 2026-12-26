@@ -1355,3 +1355,14 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Growth.Jacobian.corners_of_sections
 #print axioms LeanTheory.CRN.Design.Growth.Jacobian.corner_prefix
 #print axioms LeanTheory.CRN.Design.Growth.Jacobian.corners_after_prefix
+#print axioms LeanTheory.Certificates.KronExpr.Ex.index_digit
+#print axioms LeanTheory.Certificates.KronExpr.Ex.slice_eval
+#print axioms LeanTheory.Certificates.KronExpr.Ex.Represents.slice
+#print axioms LeanTheory.Certificates.KronExpr.Ex.Represents.selectDegrees
+#print axioms LeanTheory.Certificates.KronExpr.Ex.packed_eval
+#print axioms LeanTheory.Certificates.KronExpr.Ex.coeff_of_slice
+#print axioms LeanTheory.Certificates.KronExpr.Ex.three_degrees
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.coeff_of_removal
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.corners_of_removal
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.removal_degrees
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.corners_after_linear

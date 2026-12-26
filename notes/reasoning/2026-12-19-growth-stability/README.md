@@ -55,5 +55,5 @@ integers. It includes an application to bivariate Kronecker substitution.
 [KronBlocks](../../../LeanTheory/Certificates/KronBlocks.lean) extend the
 check to arbitrary multivariate supports. [GrowthForm](../../../LeanTheory/Design/EnvZGrowthForm.lean)
 connects the expression trees to the four actual sign tests. See
-[the block verification record](09_blocks.md) for coverage. Most blocks
-still need a Lean check.
+[the block verification record](09_blocks.md) for coverage. The prefix and the four linear blocks are verified. The remaining
+checks are being run with the [block driver](computations/verify_blocks.py).

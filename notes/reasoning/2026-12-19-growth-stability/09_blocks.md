@@ -35,15 +35,61 @@ select coefficients. They impose no rate restrictions on the final theorem.
 | [`corner_prefix_nine`](lean/Prefix.lean) | $6^9$ | 214,763 |
 
 The sections are nested. The larger check, including both endpoint choices,
-ran in 30.53 seconds at 9,990,824 KiB peak RSS on the development host:
+ran in 35.03 seconds at 9,897,336 KiB peak RSS on the development host:
 
 ```sh
 lake build LeanTheory.Design.EnvZGrowthForm
 lake env lean notes/reasoning/2026-12-19-growth-stability/lean/Prefix.lean
 ```
 
-The remaining support consists of terms containing at least one of
-$L,M,N,O$. For these sections we still need an efficient verified evaluation
-of the coefficients in the outer variables. One approach is to keep the
-inner variables packed and convolve truncated polynomials in the outer
-variables. The full-support sign checks remain external.
+
+## Fixing removal exponents
+
+[KronSlice](../../../LeanTheory/Certificates/KronSlice.lean) proves that
+scaling a variable by an indeterminate and extracting its degree selects
+exactly the corresponding terms. Iterating the procedure leaves the first
+nine variables free for the packed check.
+[GrowthSlice](../../../LeanTheory/Design/EnvZGrowthSlice.lean) instantiates
+this for $L,M,N,O$ with respective exponents $l,u,n,o$.
+
+Before building the expression tree, cancel the two removal terms in
+the upper endpoints. The identities `linear_cancel` and `constant_cancel`
+justify this in the comparison with the actual characteristic polynomial.
+Every resulting term satisfies
+
+$$l+n+u\le5,\qquad l+n+o\le5.$$
+
+Indeed both sums are bounded by computing degree boxes on the tree.
+This leaves $\sum_{s=0}^5(s+1)(6-s)^2=196$ candidate blocks, including
+the initial section. Each block checks four endpoint choices.
+
+The four standalone checks
+[LinearL](lean/LinearL.lean), [LinearM](lean/LinearM.lean),
+[LinearN](lean/LinearN.lean) and [LinearO](lean/LinearO.lean) cover degree
+one in the four removal variables combined. Each passed. Together with
+the prefix they account for 1,024,045 nonzero terms per lower-linear
+polynomial and 1,024,327 per upper-linear polynomial (external counts).
+The theorem `corners_after_linear` reduces the remaining obligation to
+the 191 tuples of higher degree within the two bounds.
+
+## Reproducing the complete check
+
+From the repository root on Linux run
+
+```sh
+python3 notes/reasoning/2026-12-19-growth-stability/computations/verify_blocks.py --jobs 1
+```
+
+The [driver](computations/verify_blocks.py) writes the generated Lean
+sources, modules and logs to a build-specific subdirectory of
+`.lake/growth-blocks`. It uses one Lean thread per worker. Allow tens
+of GiB per worker. The run can take hours. Rerunning reuses the verified
+modules with matching sources. For a fresh check use a clean checkout.
+The large check is separate from the routine library build.
+
+The generated `EnvZVerified.lean` imports the modules, enumerates all
+admissible tuples in Lean and applies [the local stability proof](lean/Conclude.lean.in).
+Its targets are `balanced_hurwitz`, `balanced_growing_local` and
+`balanced_closed_local`. Only successful compilation of that final module and
+its axiom check establish the full theorem. The first full run is in
+progress. The complete signs currently rely on the external certificate.

@@ -43,6 +43,7 @@ public import LeanTheory.Certificates.KronProof2D
 public import LeanTheory.Certificates.KronSigns
 public import LeanTheory.Certificates.KronSupport
 public import LeanTheory.Certificates.KronBlocks
+public import LeanTheory.Certificates.KronSlice
 public import LeanTheory.Certificates.Kronecker2D
 public import LeanTheory.Certificates.Kronecker2DWeighted
 public import LeanTheory.Certificates.PolyCert
@@ -370,6 +371,7 @@ public import LeanTheory.Design.EnvZGrowthFourth
 public import LeanTheory.Design.EnvZGrowthLinear
 public import LeanTheory.Design.EnvZGrowthCorners
 public import LeanTheory.Design.EnvZGrowthForm
+public import LeanTheory.Design.EnvZGrowthSlice
 public import LeanTheory.Design.EnvZInterior
 public import LeanTheory.Design.EnvZInvariant
 public import LeanTheory.Design.EnvZLog

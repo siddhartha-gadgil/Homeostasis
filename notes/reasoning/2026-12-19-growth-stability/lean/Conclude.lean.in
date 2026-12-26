@@ -1,0 +1,52 @@
+open ReactionNetwork Phase
+
+/-- All-rate local stability of the six-dimensional block at a positive equilibrium. -/
+theorem balanced_hurwitz {k : Fin 11 → ℝ} {m E R : ℝ} {x : Fin 8 → ℝ}
+    (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hx : PositiveSteady k m E R x) :
+    IsHurwitz (block k m x) := by
+  let v : Fin 14 → ℝ := ![k 0,k 1,k 2,k 3,k 4,k 5*x 4,k 5*x 3,k 6,k 7,k 8*x 6,k 8*x 0,k 9,k 10,m]
+  let t := fun n : ℕ => if h : n < 14 then v ⟨n,h⟩ else (1 : ℝ)
+  have hp : ∀ n, n ≠ 13 → 0 < t n := by
+    intro n hn
+    unfold t
+    split
+    · interval_cases n
+      · exact hk 0
+      · exact hk 1
+      · exact hk 2
+      · exact hk 3
+      · exact hk 4
+      · exact mul_pos (hk 5) (hx.1 4)
+      · exact mul_pos (hk 5) (hx.1 3)
+      · exact hk 6
+      · exact hk 7
+      · exact mul_pos (hk 8) (hx.1 6)
+      · exact mul_pos (hk 8) (hx.1 0)
+      · exact hk 9
+      · exact hk 10
+      · contradiction
+    · exact one_pos
+  exact of_corners hk hm hx (all_blocks t hp hm)
+
+/-- Positive growth gives local exponential decay in the full state space. -/
+theorem balanced_growing_local {k : Fin 11 → ℝ} {m E R : ℝ} {x : Fin 8 → ℝ}
+    (hk : ∀ i, 0 < k i) (hm : 0 < m) (hx : PositiveSteady k m E R x) :
+    ∃ δ > 0, ∃ c > 0, ∃ K > 0, ∀ (u : ℝ → Fin 8 → ℝ) (T : ℝ),
+      (∀ t ∈ Ico 0 T, HasDerivWithinAt u (velocity k m E R (u t)) (Ico 0 T) t) →
+      ‖u 0 - x‖ < δ → ∀ t ∈ Ico 0 T,
+        ‖u t - x‖ ^ 2 ≤ K * Real.exp (-c * t) * ‖u 0 - x‖ ^ 2 :=
+  growing_local k m x hm hx.2 (balanced_hurwitz hk hm.le hx)
+
+/-- At zero growth the two totals are held fixed. -/
+theorem balanced_closed_local {k : Fin 11 → ℝ} {E R : ℝ} {x : Fin 8 → ℝ}
+    (hk : ∀ i, 0 < k i) (hx : PositiveSteady k 0 E R x) :
+    ∃ δ > 0, ∃ c > 0, ∃ K > 0, ∀ (u : ℝ → Fin 8 → ℝ) (T : ℝ),
+      (∀ t ∈ Ico 0 T, HasDerivWithinAt u (velocity k 0 E R (u t)) (Ico 0 T) t) →
+      (∀ t ∈ Ico 0 T, envzCons (u t) = envzCons x) →
+      ‖u 0 - x‖ < δ → ∀ t ∈ Ico 0 T,
+        ‖u t - x‖ ^ 2 ≤ K * Real.exp (-c * t) * ‖u 0 - x‖ ^ 2 :=
+  closed_local k x hx.2 (balanced_hurwitz hk le_rfl hx)
+
+#print axioms balanced_hurwitz
+#print axioms balanced_growing_local
+#print axioms balanced_closed_local
