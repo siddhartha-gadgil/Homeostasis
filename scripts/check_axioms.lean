@@ -1272,3 +1272,16 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.four_percent_global
 #print axioms LeanTheory.CRN.Design.Critical.Driven.four_percent_test
 #print axioms LeanTheory.CRN.Design.Critical.Driven.four_percent_example
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.mixed_feedback
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.free_contrast
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.three_readings
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.contrast_feedback
+#print axioms LeanTheory.CRN.Design.Critical.Driven.contrast_data
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.contrast_stationary
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.contrast_mixed
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.contrast_input
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.contrast_stock_gap
+#print axioms LeanTheory.CRN.Design.Critical.Driven.capped_removal
+#print axioms LeanTheory.CRN.Design.Critical.Driven.sixteenth_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.sixteenth_test
+#print axioms LeanTheory.CRN.Design.Critical.Driven.sixteenth_example

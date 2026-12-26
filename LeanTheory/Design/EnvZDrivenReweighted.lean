@@ -5,7 +5,7 @@ Authors: LeanTheory contributors
 -/
 module
 
-public import LeanTheory.Design.EnvZDrivenBandGlobal
+public import LeanTheory.Design.EnvZDrivenFreeContrast
 
 /-! # Compensating removal by a new residual weight -/
 
@@ -71,35 +71,35 @@ theorem BalanceRow.tilted_gap (q : BalanceRow k m E y n γ θ j l w β s δ)
     (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
     (h : ∀ i, Peak S (obs y i) (M i))
     (hr : 35 * E ≤ R) (hp : y 6 + y 7 ≤ 0.30 * R) (ho : 15 * m ≤ k 10)
-    (hB : 0 < B) (hX : M 0 ≤ E * B) (hY : M 3 ≤ 2 * (E * B)) (hC : M 5 ≤ 3 * (E * B))
-    (hj : j * M 5 ≤ 0.75 * (E * B)) (hH : M 6 ≤ 0.30 * (E * B))
+    (hB : 0 < B) (hX : M 0 ≤ E * B) (hY : M 3 ≤ 2 * (E * B))
+    (hV : E * (M 4 + M 5) / y 4 ≤ E * B) (hH : M 6 ≤ 0.37 * (E * B))
     {b : ℝ} (hb : 0 < b) (hb₁ : b ≤ 1)
     {x : State} (hx : x ∈ S) {a : ℝ} (ha : |a| = 1)
-    (hW : (y 4 - (6.05 - 2 * θ) * E) * B ≤ a * (residual θ j l b x - residual θ j l b y)) :
-    ∃ z ∈ S, a * (mixed n γ θ j l x - mixed n γ θ j l z) ≤ -((10.3 + 4 * θ) * E * B) ∧
+    (hW : (y 4 - (6.12 - 2 * θ) * E) * B ≤ a * (residual θ j l b x - residual θ j l b y)) :
+    ∃ z ∈ S, a * (mixed n γ θ j l x - mixed n γ θ j l z) ≤ -((12.8 + 2 * θ) * E * B) ∧
       (a = 1 → 0.83 * y 0 ≤ z 0 + z 7) := by
   let L := balancedRow n γ θ j l β s δ
   let D := E * B
   have hD : 0 ≤ D := mul_nonneg hE.le hB.le
   let Z := mixed n γ θ j l
-  have hi : (1-θ)*M 3 + θ*j*M 5 + l*M 2 ≤ (2.75 - 2 * θ) * D := by
-    unfold D
-    linarith only [q.atp_quarter hk hm hy hS h hX hY,
-      mul_le_mul_of_nonneg_left hY (sub_nonneg.mpr q.t1),
-      mul_le_mul_of_nonneg_left hj q.ht,mul_nonneg q.ht (mul_nonneg hE.le hB.le)]
   have ht : y 4 + y 5 + y 6 + y 7 = R := congrFun (equilibrium_totals hm y hy.2) 1
   have he : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E :=
     congrFun (equilibrium_totals hm y hy.2) 0
-  have hr' : 22.44 * E + 0.60 * δ * E ≤ y 4 := by
-    linarith only [q.weight_cap hk hm hE hy hr hp ho,he,ht,hp,hr,hE,
+  have hr' : 22.17 * E + 0.37 * δ * E + 0.37 * |δ-b| * E ≤ y 4 := by
+    rw [abs_eq_max_neg]
+    rcases le_total (δ-b) (-(δ-b)) with hi|hi
+    · rw [max_eq_right hi]
+      linarith only [he,ht,hp,hr,hE,mul_le_mul_of_nonneg_right hb₁ hE.le,
+        hy.1 0,hy.1 1,hy.1 2,hy.1 3,hy.1 7]
+    rw [max_eq_left hi]
+    linarith only [mul_pos hb hE,q.weight_cap hk hm hE hy hr hp ho,he,ht,hp,hr,hE,
       hy.1 0,hy.1 1,hy.1 2,hy.1 3,hy.1 7]
   have aux (v : ℝ) : a*v ≤ |v| := by
     simpa only [abs_mul,ha,one_mul] using le_abs_self (a*v)
-  have h₆ : a * ((δ-b) * obs y 6 x) ≤ (δ+1) * M 6 := by
+  have h₆ : a * ((δ-b) * obs y 6 x) ≤ |δ-b| * M 6 := by
     apply (aux _).trans
     rw [abs_mul]
-    exact mul_le_mul (by rw [abs_le]; constructor <;> linarith only [hb,q.hd,hb₁])
-      ((h 6).bound x hx) (abs_nonneg _) (add_nonneg q.hd zero_le_one)
+    exact mul_le_mul_of_nonneg_left ((h 6).bound x hx) (abs_nonneg _)
   have hid : L x - L y = residual θ j l b x - residual θ j l b y +
       (1-s)*(Z x - Z y) - (δ-b)*obs y 6 x := by
     norm_num [L,balancedRow,residual,Z,obs,Filters.read]
@@ -116,20 +116,18 @@ theorem BalanceRow.tilted_gap (q : BalanceRow k m E y n γ θ j l w β s δ)
       exact ((h₁.add (h₂.const_mul (1-s))).add ((hz 7).const_mul (β-δ))).const_mul a)
   have ha' : a ≠ 0 := abs_pos.mp (by linarith only [ha])
   have hs' := (mul_eq_zero.mp hstat).resolve_left ha'
-  have hv := q.stationary_bound hk hm hy hS h hv' hs' (D := 0.75 * D)
-    (by unfold D at *; linarith only [hD,hY]) (by unfold D; linarith only [hC])
-    (by unfold D at *; linarith only [hD,hH])
-  have hc : |L v - L y - (1-s)*(Z v - Z y) - obs y 4 v| ≤
-      (1-θ)*M 3 + θ*j*M 5 + l*M 2 + δ*M 6 := (q.split_cost h hv').2
-  have hgap : (1-s) * (a * (Z x - Z v)) ≤ -((10.3 + 4 * θ) * E * B) := by
-    have hv₁ : |obs y 4 v| ≤ 4 * (0.75 * D) := hv
+  obtain ⟨hP,hR⟩ := contrast_data hm hy hS h
+  have hv := q.contrast_stationary hk hm hy hS h hP hR hV hX hY
+    (by linarith only [hH,mul_pos hE hB]) hv' hs'
+  have hgap : (1-s) * (a * (Z x - Z v)) ≤ -((12.8 + 2 * θ) * E * B) := by
     unfold D at *
-    linarith only [hD,hle,congrArg (fun t => a*t) hid,h₆,hW,hH,
+    linarith only [hD,hle,congrArg (fun t => a*t) hid,h₆,hW,
       mul_le_mul_of_nonneg_left hH q.hd,mul_le_mul_of_nonneg_right hr' hB.le,
-      aux (L v - L y - (1-s)*(Z v - Z y) - obs y 4 v),hc,hi,aux (obs y 4 v),hv₁]
-  have hgap' : a * (Z x - Z v) ≤ -((10.3 + 4 * θ) * E * B) := by
+      mul_le_mul_of_nonneg_left hH (abs_nonneg (δ-b)),
+      aux (L v - L y - (1-s)*(Z v - Z y)),hv]
+  have hgap' : a * (Z x - Z v) ≤ -((12.8 + 2 * θ) * E * B) := by
     by_contra! hg
-    have hpos := mul_pos (mul_pos (show 0 < 10.3 + 4 * θ by linarith only [q.ht]) hE) hB
+    have hpos := mul_pos (mul_pos (show 0 < 12.8 + 2 * θ by linarith only [q.ht]) hE) hB
     rcases (sub_nonneg.mpr q.s1).eq_or_lt with h'|h'
     · rw [← h',zero_mul] at hgap
       linarith only [hgap,hpos]
@@ -174,10 +172,10 @@ theorem BalanceRow.top_donor (q : BalanceRow k m E y n γ θ j l w β s δ)
     (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
     (hr : 35 * E ≤ R) (hp : y 6 + y 7 ≤ 0.30 * R)
-    (ho : 15 * m ≤ k 10) (ha : y 7 ≤ 0.04 * y 0)
+    (ho : 15 * m ≤ k 10) (ha : y 7 ≤ 0.0625 * y 0)
     {u : State} (hu : u ∈ S) (hs : mixed n γ θ j l (velocity k m E R u) = 0)
     (hmax : ∀ z ∈ S, mixed n γ θ j l z ≤ mixed n γ θ j l u) :
-    u 3 ≤ 1.254 * outside y := by
+    u 3 ≤ 1.281 * outside y := by
   have hn₀ := q.hn₀
   have nu := hS.nonneg u hu
   have eu : u 0 + u 1 + u 2 + u 3 + u 5 + u 7 = E := congrFun (hS.totals u hu) 0
@@ -203,12 +201,12 @@ theorem BalanceRow.top_donor (q : BalanceRow k m E y n γ θ j l w β s δ)
       mul_le_mul_of_nonneg_right hq (nu 3),mul_le_mul_of_nonneg_left hu₀ q.hw.le,
       mul_nonneg (mul_pos hn₀ (hk 0)).le (nu 7)]
   apply hu₀.trans
-  have h₁ : u 0 + u 7 ≤ 1.04 * y 0 ∨ A ≤ D := by
+  have h₁ : u 0 + u 7 ≤ 1.0625 * y 0 ∨ A ≤ D := by
     unfold D A
-    by_cases h : u 0 + u 7 ≤ 1.04 * y 0
+    by_cases h : u 0 + u 7 ≤ 1.0625 * y 0
     · exact Or.inl h
     exact Or.inr (by linarith only [ha,h,eu,ey])
-  change A ≤ 1.254 * D
+  change A ≤ 1.281 * D
   rcases h₁ with h₁|h₁
   · apply le_of_mul_le_mul_left _ q.hw
     linarith only [hb,hc,mul_le_mul_of_nonneg_left h₁ (mul_pos hn₀ (add_pos (hk 0) hm)).le,
@@ -223,17 +221,18 @@ theorem BalanceRow.tilted_stock (q : BalanceRow k m E y n γ θ j l w β s δ)
     (h : ∀ i, Peak S (obs y i) (M i))
     (hr : 35 * E ≤ R) (hT : M 2 ≤ 3 * (E * B))
     (hp' : y 6 + y 7 ≤ 0.30 * R) (ho : 15 * m ≤ k 10)
-    (hh : y 7 ≤ 0.04 * y 0)
+    (hh : y 7 ≤ 0.0625 * y 0)
     (hB : 0 < B)
-    (hX : M 0 ≤ E * B) (hY : M 3 ≤ 2 * (E * B)) (hC : M 5 ≤ 3 * (E * B))
+    (hX : M 0 ≤ E * B) (hY : M 3 ≤ 2 * (E * B))
     (hj : j * M 5 ≤ 0.75 * (E * B))
-    (hH : n * M 6 ≤ 0.23 * n * y 0 * B + 1.96 * E * B)
-    (h₆ : M 6 ≤ 0.30 * (E * B))
-    (hsmall : M 6 ≤ 1.014 * y 0 * B) {b : ℝ} (hb₀ : 0 < b) (hb₁ : b ≤ 1)
+    (hV : E * (M 4 + M 5) / y 4 ≤ E * B)
+    (hH : n * M 6 ≤ 0.293 * n * y 0 * B + 3.05 * E * B)
+    (h₆ : M 6 ≤ 0.37 * (E * B))
+    (hsmall : M 6 ≤ 1.612 * y 0 * B) {b : ℝ} (hb₀ : 0 < b) (hb₁ : b ≤ 1)
     {u : State} (hu : u ∈ S) {a : ℝ} (hs : |a| = 1)
-    (hW : (y 4 - (6.05 - 2 * θ) * E) * B ≤ a * (residual θ j l b u - residual θ j l b y)) :
-    E * (-(a * obs y 0 u)) ≤ 0.94 * y 0 * outside y * B ∧
-      (a = 1 → (0.79 - 0.23 * B) * y 0 ≤ u 0 ∨ 0.705 * y 0 ≤ u 0) := by
+    (hW : (y 4 - (6.12 - 2 * θ) * E) * B ≤ a * (residual θ j l b u - residual θ j l b y)) :
+    E * (-(a * obs y 0 u)) ≤ 0.76 * y 0 * outside y * B ∧
+      (a = 1 → (0.7675 - 0.293 * B) * y 0 ≤ u 0 ∨ 0.62 * y 0 ≤ u 0) := by
   have he : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E :=
     congrFun (equilibrium_totals hm y hy.2) 0
   have ht : y 4 + y 5 + y 6 + y 7 = R := congrFun (equilibrium_totals hm y hy.2) 1
@@ -242,7 +241,7 @@ theorem BalanceRow.tilted_stock (q : BalanceRow k m E y n γ θ j l w β s δ)
   let G := outside y
   have hG : 0 < G := add_pos (add_pos (add_pos (hy.1 1) (hy.1 2)) (hy.1 3)) (hy.1 5)
   have hn₀ := q.hn₀
-  have hP (v) (hv : v ∈ S) (hv₀ : 0 < obs y 0 v) : v 3 ≤ 1.254 * G := by
+  have hP (v) (hv : v ∈ S) (hv₀ : 0 < obs y 0 v) : v 3 ≤ 1.281 * G := by
     have ev : v 0 + v 1 + v 2 + v 3 + v 5 + v 7 = E := congrFun (hS.totals v hv) 0
     norm_num [obs,Filters.read] at hv₀
     unfold G outside at *
@@ -250,13 +249,12 @@ theorem BalanceRow.tilted_stock (q : BalanceRow k m E y n γ θ j l w β s δ)
   let D := E * B
   have hD : 0 ≤ D := (mul_pos hE hB).le
   obtain ⟨z,hz,hgap,hstock⟩ := q.tilted_gap hk hm hE hy hS h hr hp' ho hB
-    hX hY hC hj h₆ hb₀ hb₁ hu hs hW
-  have hi := q.signed_mixed_local hk hm hy hS h
-    (show M 3 ≤ 3 * D by unfold D; linarith only [hY,mul_nonneg hE.le hB.le]) hC
-    (by linarith only [h₆,hD]) (by positivity : 0 ≤ 1.254 * G) hP
+    hX hY hV h₆ hb₀ hb₁ hu hs hW
+  have hi := q.contrast_mixed hk hm hy hS h hV hX hY h₆ hP
     (fun _ hv hs hmax _ => q.top_donor hk hm hE hy hS hr hp' ho hh hv hs hmax) hz
+    (by positivity)
   dsimp only at hi
-  have hb := q.tilted_input hk hm hE hy hS h hr hp' ho hX hY hC h₆ hj
+  have hb := q.contrast_input hk hm hE hy hr hp' ho hD h₆
   let K := θ * (M 3 + j * M 5) + (γ-l) * M 2
   have hK : K ≤ (3 + 2.75 * θ) * E * B := by
     unfold K
@@ -273,10 +271,10 @@ theorem BalanceRow.tilted_stock (q : BalanceRow k m E y n γ θ j l w β s δ)
       (mixed n γ θ j l z - mixed n γ θ j l y))
   let L := w + n * (k 0 + m)
   have hL : 0 < L := add_pos q.hw (mul_pos hn₀ (add_pos (hk 0) hm))
-  have hmixed : L * E * (n * (-(a * obs y 0 u)) + 2.1 * E * B) ≤
-      n * (E * n * k 0 * M 6 + 0.535 * w * 1.254 * G * D) := by
+  have hmixed : L * E * (n * (-(a * obs y 0 u)) + 3.3 * E * B) ≤
+      n * (E * n * k 0 * M 6 + 0.322 * w * 1.281 * G * D) := by
     apply le_of_mul_le_mul_left _ (hy.1 4)
-    have hz : n * (-(a * obs y 0 u)) + 2.1 * E * B ≤
+    have hz : n * (-(a * obs y 0 u)) + 3.3 * E * B ≤
         |mixed n γ θ j l z - mixed n γ θ j l y| - K := by
       unfold K at *
       linarith only [mul_pos hE hB,hK,hgap,haux,ha₁,
@@ -291,17 +289,17 @@ theorem BalanceRow.tilted_stock (q : BalanceRow k m E y n γ θ j l w β s δ)
       show mixed n γ θ j l 0 = 0 by simp [mixed]] at h₀
     unfold L
     linarith only [h₀,congrArg (fun t => w*t) he,mul_pos (mul_pos hn₀ (hk 0)) (hy.1 7)]
-  have hw' : E * n * k 0 ≤ 1.05 * L * G := by
+  have hw' : E * n * k 0 ≤ 1.07 * L * G := by
     have h₀ := q.stock (E := E) (R := R) y
     rw [show velocity k m E R y = 0 from funext hy.2,
       show mixed n γ θ j l 0 = 0 by simp [mixed]] at h₀
-    have hi : y 7 ≤ 0.04 * E := by linarith only [hh,ha']
+    have hi : y 7 ≤ 0.0625 * E := by linarith only [hh,ha']
     unfold L G outside
     linarith only [h₀,congrArg (fun t => n*k 0*t) he,congrArg (fun t => n*m*t) he,
       mul_le_mul_of_nonneg_left hi (mul_pos hn₀ (hk 0)).le,mul_pos (mul_pos hn₀ hm) hE,
       mul_pos (mul_pos hn₀ (hk 0)) hE]
   have hge : G ≤ E := by unfold G outside; linarith only [he,ha,hy.1 7]
-  have hZ : E * (n * (-(a * obs y 0 u))) ≤ 0.94 * n * y 0 * G * B := by
+  have hZ : E * (n * (-(a * obs y 0 u))) ≤ 0.76 * n * y 0 * G * B := by
     apply le_of_mul_le_mul_left _ hL
     unfold D at hmixed
     have hu := mul_le_mul_of_nonneg_right hw' (h 6).pos
@@ -313,7 +311,7 @@ theorem BalanceRow.tilted_stock (q : BalanceRow k m E y n γ θ j l w β s δ)
       mul_pos (mul_pos (mul_pos (mul_pos hn₀ hL) ha) hG) hB,
       mul_le_mul_of_nonneg_right hge (mul_pos (mul_pos hL hE) hB).le,
       mul_pos (mul_pos (mul_pos hL hE) hE) hB]
-  have hg : E * (-(a * obs y 0 u)) ≤ 0.94 * y 0 * G * B := by
+  have hg : E * (-(a * obs y 0 u)) ≤ 0.76 * y 0 * G * B := by
     apply le_of_mul_le_mul_left _ hn₀
     linarith only [hZ,mul_pos (mul_pos hE hE) hB]
   refine ⟨hg,?_⟩
@@ -321,7 +319,7 @@ theorem BalanceRow.tilted_stock (q : BalanceRow k m E y n γ θ j l w β s δ)
   rw [hsign,one_mul] at hg hgap
   have hu₇ := (le_abs_self _).trans ((h 6).bound u hu)
   norm_num [obs,Filters.read] at hu₇
-  rcases le_total B 0.13 with hlow|hlarge
+  rcases le_total B 0.15 with hlow|hlarge
   · right
     have hi : -(obs y 0 u) ≤ 0.123 * y 0 := by
       apply le_of_mul_le_mul_left _ hE
@@ -332,7 +330,7 @@ theorem BalanceRow.tilted_stock (q : BalanceRow k m E y n γ θ j l w β s δ)
   left
   have ez : z 0 + z 1 + z 2 + z 3 + z 5 + z 7 = E := congrFun (hS.totals z hz) 0
   have nz := hS.nonneg z hz
-  have hi : n * (z 0 + z 7) + 1.96 * E * B ≤ n * (u 0 + u 7) := by
+  have hi : n * (z 0 + z 7) + 3.05 * E * B ≤ n * (u 0 + u 7) := by
     linarith only [hgap,(q.range (hS.nonneg u hu)).1,(q.range nz).2,ez,nz 0,nz 7,
       mul_le_mul_of_nonneg_left hlarge hE.le,hE,mul_nonneg q.ht (mul_pos hE hB).le]
   apply le_of_mul_le_mul_left _ hn₀
@@ -362,23 +360,30 @@ theorem BalanceRow.tilted_output {σ : ℝ} (q : BalanceRow k m E y n γ θ j l 
     (hk : ∀ i, 0 < k i) (hm : 0 < m) (hy : Growth.PositiveSteady k m E R y)
     (hS : Core k m E R S) (h : ∀ i, Peak S (obs y i) (M i))
     (hr₀ : 35 * E ≤ R) (hp : y 6 + y 7 ≤ 0.30 * R)
-    (ho : 15 * m ≤ k 10) (hh₀ : y 7 ≤ 0.04 * y 0)
+    (ho : 15 * m ≤ k 10) (hh₀ : y 7 ≤ 0.0625 * y 0)
     (hT : M 2 ≤ 3 * (E * B)) (hcap : B ≤ 1.2)
     (hB : 0 < B) (hv : y 4 * B = M 4 + M 5)
-    (hX : M 0 ≤ E * B) (hH : n * M 6 ≤ 0.23 * n * y 0 * B + 1.96 * E * B)
-    (h₆ : M 6 ≤ 0.30 * (E * B))
+    (hX : M 0 ≤ E * B) (hH : n * M 6 ≤ 0.293 * n * y 0 * B + 3.05 * E * B)
+    (h₆ : M 6 ≤ 0.37 * (E * B))
     (hY : M 3 ≤ 2 * (E * B)) (hC : M 5 ≤ 3 * (E * B))
     (hj : j * M 5 ≤ 0.75 * (E * B))
-    (hsmall : M 6 ≤ 1.014 * y 0 * B) : False := by
+    (hsmall : M 6 ≤ 1.612 * y 0 * B)
+    (hnegcost : (∀ v ∈ S, v 6 ≤ 0.66 * R) →
+      M 6 ≤ 1.134 * y 0 * B ∧ M 6 ≤ (0.175 * E + 0.202 * y 0) * B) : False := by
   obtain ⟨b,hb,hb₁,hf₀,hrow⟩ := q.removal_row hk hm hy
   obtain ⟨x,hx,hx'⟩ := (h 4).attained
-  obtain ⟨u,hu,hu',hs⟩ := test_linear hS hx y (residual θ j l b)
+  obtain ⟨z₀,hz₀,hmax⟩ := hS.compact.exists_isMaxOn ⟨x,hx⟩
+    (show Continuous (fun v => |residual θ j l b v - residual θ j l b y|) by
+      unfold residual; fun_prop).continuousOn
+  obtain ⟨u,hu,hu₀,hs⟩ := test_linear hS hz₀ y (residual θ j l b)
       (by unfold residual; fun_prop) (by
     intro g v h
     have h' := hasDerivAt_pi.mp h
     exact (((((h' 6).add (h' 7)).sub ((h' 7).const_mul b)).add
       (((h' 3).add (h' 5)).const_mul (1-θ))).add ((h' 5).const_mul (θ*j))).add
         ((h' 2).const_mul l))
+  have hu' : |residual θ j l b x - residual θ j l b y| ≤
+      |residual θ j l b u - residual θ j l b y| := (hmax hx).trans hu₀
   have heq : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E :=
     congrFun (equilibrium_totals hm y hy.2) 0
   have ha₀ : y 0 ≤ E := by linarith only [heq,hy.1 1,hy.1 2,hy.1 3,hy.1 5,hy.1 7]
@@ -386,7 +391,7 @@ theorem BalanceRow.tilted_output {σ : ℝ} (q : BalanceRow k m E y n γ θ j l 
   have h₀ : M 0 ≤ E * B := by
     linarith only [hX,mul_le_mul_of_nonneg_right ha₀ hB.le,mul_pos (hy.1 0) hB]
   have corr (v) (hv : v ∈ S) :
-      |residual θ j l b v - residual θ j l b y - obs y 4 v| ≤ (3.05 - 2 * θ) * (E * B) := by
+      |residual θ j l b v - residual θ j l b y - obs y 4 v| ≤ (3.12 - 2 * θ) * (E * B) := by
     have aux {a : ℝ} (ha : 0 ≤ a) (i : Filters.Index) :
         -(a * M i) ≤ a * obs y i v ∧ a * obs y i v ≤ a * M i := by
       rw [← abs_le,abs_mul,abs_of_nonneg ha]
@@ -406,25 +411,26 @@ theorem BalanceRow.tilted_output {σ : ℝ} (q : BalanceRow k m E y n γ θ j l 
     rcases le_total 0 (W u - W y) with h'|h'
     · exact ⟨1,abs_one,by rw [one_mul,abs_of_nonneg h']⟩
     exact ⟨-1,by norm_num,by rw [neg_one_mul,abs_of_nonpos h']⟩
-  have hW : (y 4 - (6.05 - 2 * θ) * E) * B ≤ s * (W u - W y) := by
+  have hW : (y 4 - (6.12 - 2 * θ) * E) * B ≤ s * (W u - W y) := by
     have ax := abs_sub (W x - W y) (W x - W y - obs y 4 x)
     rw [sub_sub_cancel,hx'] at ax
     unfold W at *
     linarith only [ax,hu',hv,hC,corr x hx,hs₁]
-  have hi : (y 4 - 9.1 * E) * B ≤ s * obs y 4 u := by
+  have hi : (y 4 - 9.24 * E) * B ≤ s * obs y 4 u := by
     have ax := le_abs_self (s * (W u - W y - obs y 4 u))
     rw [abs_mul,hs₀,one_mul] at ax
     unfold W at *
     linarith only [ax,corr u hu,hW,mul_nonneg q.ht (mul_pos hE hB).le]
   obtain ⟨hstock,hl⟩ := q.tilted_stock hk hm hE hy hS h hr₀ hT hp ho hh₀
-    hB hX hY hC hj hH h₆ hsmall hb hb₁ hu hs₀ hW
-  let c := 0.94 * y 0 / E
+    hB hX hY hj (by rw [← hv,mul_div_assoc,mul_div_cancel_left₀ _ (hy.1 4).ne'])
+    hH h₆ hsmall hb hb₁ hu hs₀ hW
+  let c := 0.76 * y 0 / E
   have hc : c ≤ 1 := (div_le_one hE).mpr (by linarith only [ha₀,hE])
-  have hc' : c * E = 0.94 * y 0 := div_mul_cancel₀ _ hE.ne'
+  have hc' : c * E = 0.76 * y 0 := div_mul_cancel₀ _ hE.ne'
   have hG : -(s * obs y 0 u) ≤ c * outside y * B := by
     apply le_of_mul_le_mul_left _ hE
     linarith only [hstock,congrArg (fun t => t * outside y * B) hc']
-  have ha : -(s * obs y 0 u) + c * (y 0 + y 7) * B ≤ 0.94 * y 0 * B := by
+  have ha : -(s * obs y 0 u) + c * (y 0 + y 7) * B ≤ 0.76 * y 0 * B := by
     apply le_of_mul_le_mul_left _ hE
     unfold outside at hstock
     linarith only [hstock,congrArg (fun t => t * (y 0 + y 7) * B) hc',
@@ -437,7 +443,7 @@ theorem BalanceRow.tilted_output {σ : ℝ} (q : BalanceRow k m E y n γ θ j l 
   have ht' : y 4 + y 5 + y 6 + y 7 = R := congrFun (equilibrium_totals hm y hy.2) 1
   have hr₁ : 0.70 * R - E ≤ y 4 := by
     linarith only [hp,ht',heq,hy.1 0,hy.1 1,hy.1 2,hy.1 3,hy.1 7]
-  have hlow : 14.4 * E * B ≤ s * obs y 4 u := by
+  have hlow : 14.26 * E * B ≤ s * obs y 4 u := by
     linarith only [hi,mul_le_mul_of_nonneg_right hr₁ hB.le,
       mul_le_mul_of_nonneg_right hr₀ hB.le,mul_pos hE hB]
   have hr : s * (u 4 - y 4) ≤ 0 := by
@@ -459,27 +465,27 @@ theorem BalanceRow.tilted_output {σ : ℝ} (q : BalanceRow k m E y n γ θ j l 
     apply le_trans (le_abs_self _)
     rw [abs_mul,hs₀,one_mul]
     exact (h 6).bound u hu
-  have hy₀ : 1.34 * y 6 * B ≤ s * (u 6 - y 6) := by
+  have hy₀ : 1.32 * y 6 * B ≤ s * (u 6 - y 6) := by
     norm_num [obs,Filters.read] at hi hh
     linarith only [hi,hh,h₆,mul_le_mul_of_nonneg_right hr₁ hB.le,
       mul_le_mul_of_nonneg_right hr₀ hB.le,mul_le_mul_of_nonneg_right hp hB.le,
       mul_pos (hy.1 7) hB,mul_pos hE hB]
   have hyx : c * (y 0 + y 7) * y 6 * B ≤
       s * (u 0 * (u 6 - y 6) + y 6 * obs y 0 u) := by
-    have aux (htop : 0.705 * y 0 ≤ u 0) : c * (y 0 + y 7) * y 6 * B ≤
+    have aux (htop : 0.62 * y 0 ≤ u 0) : c * (y 0 + y 7) * y 6 * B ≤
         s * (u 0 * (u 6 - y 6) + y 6 * obs y 0 u) := by
       linarith only [mul_le_mul_of_nonneg_left hy₀ (hS.nonneg u hu 0),
         mul_le_mul_of_nonneg_left ha (hy.1 6).le,
         mul_le_mul_of_nonneg_right htop (mul_pos (hy.1 6) hB).le,
         mul_pos (mul_pos (hy.1 0) (hy.1 6)) hB]
-    rcases le_total (0.705 * y 0) (u 0) with htop | htop
+    rcases le_total (0.62 * y 0) (u 0) with htop | htop
     · exact aux htop
     rcases (abs_eq (by norm_num : (0:ℝ) ≤ 1)).mp hs₀ with hpos|hneg
     · rcases hl hpos with htop'|htop'
       case inr => exact aux htop'
       rcases le_total B 0.36 with hb'|hb'
       · exact aux (by linarith only [htop',mul_le_mul_of_nonneg_right hb' (hy.1 0).le,hy.1 0])
-      have hwide : 10.5 * (u 6 - y 6) ≥ (23.2 * B - 3) * y 6 := by
+      have hwide : 10.5 * (u 6 - y 6) ≥ (23.13 * B - 3) * y 6 := by
         have hw (v) (hv : v ∈ S) : v 6 ≤ W v ∧ W v ≤ v 6 + E :=
           q.residual_range hb hb₁ (hS.nonneg v hv) (congrFun (hS.totals v hv) 0)
         have wy : y 6 ≤ W y ∧ W y ≤ y 6 + E :=
@@ -503,27 +509,37 @@ theorem BalanceRow.tilted_output {σ : ℝ} (q : BalanceRow k m E y n γ θ j l 
         change |W x - W y| ≤ |W u - W y| at hu'
         linarith only [hwx,h₅,h₆,hv,hu',hs₁,wy.1,(hw u hu).2,
           mul_le_mul_of_nonneg_right hr₁ hB.le,
-          mul_le_mul_of_nonneg_right hr₀ (show 0 ≤ 1.3 * B + 3 by positivity),
+          mul_le_mul_of_nonneg_right hr₀ (show 0 ≤ 1.37 * B + 3 by positivity),
           mul_le_mul_of_nonneg_left (show y 6 ≤ 0.30 * R by linarith only [hp,hy.1 7])
-            (show 0 ≤ 23.2 * B - 3 by linarith only [hb'])]
-      have hquad : 0.94 * 10.5 * B ≤ (0.79 - 0.23 * B) * (23.2 * B - 3) := by
+            (show 0 ≤ 23.13 * B - 3 by linarith only [hb'])]
+      have hquad : 0.76 * 10.5 * B ≤ (0.7675 - 0.293 * B) * (23.13 * B - 3) := by
         linarith only [mul_nonneg (sub_nonneg.mpr hb') (sub_nonneg.mpr hcap),hb']
       rw [hpos,one_mul] at ha ⊢
       linarith only [mul_le_mul_of_nonneg_left hwide (hS.nonneg u hu 0),
         mul_le_mul_of_nonneg_left ha (hy.1 6).le,
         mul_le_mul_of_nonneg_right htop' (mul_nonneg
-          (show 0 ≤ 23.2 * B - 3 by linarith only [hb']) (hy.1 6).le),
+          (show 0 ≤ 23.13 * B - 3 by linarith only [hb']) (hy.1 6).le),
         mul_le_mul_of_nonneg_right hquad (mul_pos (hy.1 0) (hy.1 6)).le]
-    have hcost : M 6 + c * (y 0 + y 7) * B ≤ 1.34 * y 0 * B := by
-      rcases le_total c 0.31 with hc₀|hc₀
+    have hcost : M 6 + c * (y 0 + y 7) * B ≤ 1.32 * y 0 * B := by
+      have hwide (v) (hv : v ∈ S) : v 6 ≤ 0.66 * R := by
+        have h₁ : |W v - W y| ≤ |W u - W y| := (hmax hv).trans hu₀
+        have hw (x) (hx : x ∈ S) : x 6 ≤ W x :=
+          (q.residual_range hb hb₁ (hS.nonneg x hx) (congrFun (hS.totals x hx) 0)).1
+        have wy : W y ≤ y 6 + E :=
+          (q.residual_range hb hb₁ (fun i => (hy.1 i).le) heq).2
+        rw [hneg] at hs₁
+        linarith only [h₁,le_abs_self (W v-W y),hw v hv,hw u hu,hS.nonneg u hu 6,
+          wy,hs₁,hr₀,hp,hy.1 7,hE]
+      obtain ⟨hsmall,hcost⟩ := hnegcost hwide
+      rcases le_total c 0.17 with hc₀|hc₀
       · linarith only [hsmall,mul_le_mul_of_nonneg_right hc₀
           (mul_pos (add_pos (hy.1 0) (hy.1 7)) hB).le,
           mul_le_mul_of_nonneg_right hh₀ hB.le,mul_pos (hy.1 0) hB]
       have cc : 0 ≤ c := by unfold c; have := hy.1 0; positivity
-      have hi : 0.30 * E + c * (y 0 + y 7) ≤ 1.34 * y 0 := by
+      have hi : 0.175 * E + 0.202 * y 0 + c * (y 0 + y 7) ≤ 1.32 * y 0 := by
         linarith only [hc',mul_nonneg (sub_nonneg.mpr hc₀) (sub_nonneg.mpr ha₀),
           mul_le_mul_of_nonneg_left hh₀ cc,hy.1 0,hE]
-      linarith only [h₆,mul_le_mul_of_nonneg_right hi hB.le]
+      linarith only [hcost,mul_le_mul_of_nonneg_right hi hB.le]
     rw [hneg] at hy₀ ⊢
     have hu₇' := (le_abs_self _).trans ((h 6).bound u hu)
     norm_num [obs,Filters.read] at hu₇' ⊢
@@ -538,14 +554,15 @@ theorem BalanceRow.tilted_output {σ : ℝ} (q : BalanceRow k m E y n γ θ j l 
     mul_lt_mul_of_pos_left hf hm,mul_le_mul_of_nonneg_left hyx (mul_pos hb (hk 8)).le,
     mul_le_mul_of_nonneg_left hr hθ,mul_le_mul_of_nonneg_left hG q.hw.le]
 
-/-- The removal gain is at most 0.17 at four percent occupancy. -/
-theorem double_removal (hk : ∀ i, 0 < k i) (hm : 0 < m)
+/-- The removal gain is at most 0.265 at 6.25 percent occupancy. -/
+theorem capped_removal (hk : ∀ i, 0 < k i) (hm : 0 < m)
     (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
     (h : ∀ i, Peak S (obs y i) (M i))
-    (hr : 35 * E ≤ R) (hp : 0.24 * R ≤ y 6 + y 7) (hh : y 7 ≤ 0.04 * y 0)
+    (hr : 35 * E ≤ R) (hp : 0.24 * R ≤ y 6 + y 7) (hh : y 7 ≤ 0.0625 * y 0)
     {b : ℝ} (hb : 0 < b)
-    (hd : 0 ≤ D) (ht : b * (M 0 - M 6) ≤ D) (hv : b * y 0 * M 4 ≤ R * B) (hB : 0 ≤ B) :
-    b * M 6 ≤ 0.17 * (D + B) := by
+    (hd : 0 ≤ D) (ht : b * (M 0 - M 6) ≤ D) (hv : b * y 0 * M 4 ≤ R * B) (hB : 0 ≤ B)
+    {d : ℝ} (hd₀ : 0 ≤ d) (hcap : ∀ x ∈ S, x 6 ≤ d * R) :
+    b * M 6 ≤ 0.265 * (d * D + B) := by
   have he : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E :=
     congrFun (equilibrium_totals hm y hy.2) 0
   have hE : 0 < E := by linarith only [he,hy.1 0,hy.1 1,hy.1 2,hy.1 3,hy.1 5,hy.1 7]
@@ -554,7 +571,7 @@ theorem double_removal (hk : ∀ i, 0 < k i) (hm : 0 < m)
   have hQ : 0 < Q := add_pos (add_pos (hk 9) (hk 10)) hm
   have h₇ := hy.2 7
   norm_num [envz_field] at h₇
-  have hkR : k 8 * R ≤ 0.17 * Q := by
+  have hkR : k 8 * R ≤ 0.265 * Q := by
     have hy₆ : 0.236 * R ≤ y 6 := by
       linarith only [hr,hp,hh,he,hE,hy.1 1,hy.1 2,hy.1 3,hy.1 5,hy.1 7]
     apply le_of_mul_le_mul_right _ (hy.1 0)
@@ -564,15 +581,13 @@ theorem double_removal (hk : ∀ i, 0 < k i) (hm : 0 < m)
       mul_pos (mul_pos (hk 8) hR) (hy.1 0)]
   obtain ⟨x,hx,u,hb₀,hu,heq⟩ := oriented hm hy hS h 6
   norm_num [rhs,hu] at heq
-  have hrx : x 4 + x 5 + x 6 + x 7 = R := congrFun (hS.totals x hx) 1
-  have hxR : x 6 ≤ R := by
-    linarith only [hrx,hS.nonneg x hx 4,hS.nonneg x hx 5,hS.nonneg x hx 7]
+  have hxR := hcap x hx
   have hu' : b * (u 0 - M 6) ≤ D := by
     linarith only [ht,mul_le_mul_of_nonneg_left (hb₀ 0).2 hb.le]
   have hov : b * y 0 * u 4 ≤ R * B := by
     linarith only [hv,mul_le_mul_of_nonneg_left (hb₀ 4).2 (mul_pos hb (hy.1 0)).le]
   apply le_of_mul_le_mul_left _ hQ
-  have hi := mul_le_mul_of_nonneg_right hkR (add_nonneg hd hB)
+  have hi := mul_le_mul_of_nonneg_right hkR (add_nonneg (mul_nonneg hd₀ hd) hB)
   unfold Q at hi ⊢
   linarith only [hi,congrArg (fun t => b * t) heq,
     mul_le_mul_of_nonneg_left hu' (mul_nonneg (hk 8).le (hS.nonneg x hx 6)),
@@ -582,14 +597,28 @@ theorem double_removal (hk : ∀ i, 0 < k i) (hm : 0 < m)
 
 
 
+/-- The removal gain is at most 0.265 at 6.25 percent occupancy. -/
+theorem double_removal (hk : ∀ i, 0 < k i) (hm : 0 < m)
+    (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
+    (h : ∀ i, Peak S (obs y i) (M i))
+    (hr : 35 * E ≤ R) (hp : 0.24 * R ≤ y 6 + y 7) (hh : y 7 ≤ 0.0625 * y 0)
+    {b : ℝ} (hb : 0 < b)
+    (hd : 0 ≤ D) (ht : b * (M 0 - M 6) ≤ D) (hv : b * y 0 * M 4 ≤ R * B) (hB : 0 ≤ B) :
+    b * M 6 ≤ 0.265 * (D + B) := by
+  apply le_trans (capped_removal hk hm hy hS h hr hp hh hb hd ht hv hB
+    (show (0:ℝ) ≤ 1 by norm_num) ?_) (by rw [one_mul])
+  intro x hx
+  have ht' : x 4 + x 5 + x 6 + x 7 = R := congrFun (hS.totals x hx) 1
+  linarith only [ht',hS.nonneg x hx 4,hS.nonneg x hx 5,hS.nonneg x hx 7]
+
 /-- The abundance and stimulated output band require just one additional
 occupancy test, independent of the nucleotide and transfer rates. -/
-theorem four_percent_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+theorem sixteenth_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     (hy : Growth.PositiveSteady k m E R y)
     (hr : 35 * E ≤ R) (hp : 0.24 * R ≤ y 6 + y 7)
-    (hp' : y 6 + y 7 ≤ 0.30 * R) (hocc : y 7 ≤ 0.04 * y 0) :
+    (hp' : y 6 + y 7 ≤ 0.30 * R) (hocc : y 7 ≤ 0.0625 * y 0) :
     Global k m E R := by
-  have hh : y 7 ≤ 0.0625 * y 0 := by linarith only [hocc,hy.1 0]
+  have hh := hocc
   rcases le_total (k 10) (15 * m) with ho|ho
   · exact Copy.Center.Facet.catalytic hk hm hE hy hr (by linarith only [hr,hp]) hp'
       (by linarith only [hh,hy.1 0]) (Or.inr ho)
@@ -680,39 +709,50 @@ theorem four_percent_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     linarith only [congrArg (fun t => y 0*t) hv',mul_nonneg h₀.le (hu 5).pos,
       mul_le_mul_of_nonneg_right (show y 4 ≤ 0.76 * R by linarith only [hp,ht,hy.1 5])
         (mul_nonneg h₀.le hB)]
-  have h₆ : U 6 ≤ 0.30 * (E * B) := by
+  have h₆ : U 6 ≤ 0.37 * (E * B) := by
+    by_contra! hbad
     have hi := double_removal hk hm hy hS hu hr hp hocc zero_lt_one
-      (show 0 ≤ E * B by positivity) (by linarith only [hX,(hu 6).pos])
+      (show 0 ≤ 0.63 * E * B by positivity) (by linarith only [hX,hbad])
       (show 1 * y 0 * U 4 ≤ R * (0.76 * y 0 * B) by linarith only [hvn]) (by positivity)
-    linarith only [hi,mul_le_mul_of_nonneg_right ha' hB,mul_nonneg hE.le hB]
+    linarith only [hi,hbad,mul_le_mul_of_nonneg_right ha' hB,mul_nonneg hE.le hB]
   have hgap : loadRatio k m * (U 0 - U 6) ≤
-      (0.585 * loadRatio k m * y 0 + 11.5 * E) * B := by
-    have hi := q.stock_gap hk hm hE hy hS hu hr hp' ho hh hX hY hC
-      (by linarith only [h₆,mul_nonneg hE.le hB]) hj hT
+      (0.343 * loadRatio k m * y 0 + 11.5 * E) * B := by
+    have hi := q.contrast_stock_gap hk hm hE hy hS hu hr hp' ho hh hX hY h₆ hj hW hT
     apply le_of_mul_le_mul_left _ hE
     linarith only [hi]
-  have hrem : loadRatio k m * U 6 ≤ 0.23 * loadRatio k m * y 0 * B + 1.96 * E * B := by
+  have hrem : loadRatio k m * U 6 ≤ 0.293 * loadRatio k m * y 0 * B + 3.05 * E * B := by
     have hi := double_removal hk hm hy hS hu hr hp hocc hn₀ (by positivity) hgap
       (show loadRatio k m * y 0 * U 4 ≤ R * (0.76 * loadRatio k m * y 0 * B) by
         linarith only [mul_le_mul_of_nonneg_left hvn hn₀.le]) (by positivity)
     linarith only [hi,mul_nonneg hE.le hB,mul_nonneg (mul_pos hn₀ h₀).le hB]
-  have hsmall : U 6 ≤ 1.014 * y 0 * B := by
-    have hlocal : U 0 - U 6 ≤ 5.2 * y 0 * B := by
-      rcases le_total E (5.2 * y 0) with hsmall|hlarge
-      · linarith only [hX,mul_le_mul_of_nonneg_right hsmall hB,(hu 6).pos]
-      have hG : 0.8 * E ≤ y 1 + y 2 + y 3 + y 5 := by
-        linarith only [he,hlarge,hocc,hy.1 0]
-      have hw : 4 * w * E ≤ 5.2 * loadRatio k m * (k 0 + m) * y 0 := by
-        linarith only [mul_le_mul_of_nonneg_left hG q.hw.le,q.flux,(load_eq hk hm hy).2.2.1,
-          mul_le_mul_of_nonneg_left hocc (mul_pos hn₀ hm).le,
-          mul_pos (mul_pos hn₀ (hk 0)) (hy.1 0),mul_pos (mul_pos hn₀ hm) (hy.1 0)]
-      apply le_of_mul_le_mul_left _ (mul_pos hn₀ (add_pos (hk 0) hm))
-      linarith only [q.series_stock hk hm hy hS hu ha h₃ hv₀ hW hX hY,
-        mul_le_mul_of_nonneg_right hw hB]
+  have hlocal : U 0 - U 6 ≤ 5.32 * y 0 * B := by
+    rcases le_total E (5.32 * y 0) with hsmall|hlarge
+    · linarith only [hX,mul_le_mul_of_nonneg_right hsmall hB,(hu 6).pos]
+    have hG : 0.8 * E ≤ y 1 + y 2 + y 3 + y 5 := by
+      linarith only [he,hlarge,hocc,hy.1 0]
+    have hw : 4 * w * E ≤ 5.32 * loadRatio k m * (k 0 + m) * y 0 := by
+      linarith only [mul_le_mul_of_nonneg_left hG q.hw.le,q.flux,(load_eq hk hm hy).2.2.1,
+        mul_le_mul_of_nonneg_left hocc (mul_pos hn₀ hm).le,
+        mul_pos (mul_pos hn₀ (hk 0)) (hy.1 0),mul_pos (mul_pos hn₀ hm) (hy.1 0)]
+    apply le_of_mul_le_mul_left _ (mul_pos hn₀ (add_pos (hk 0) hm))
+    linarith only [q.series_stock hk hm hy hS hu ha h₃ hv₀ hW hX hY,
+      mul_le_mul_of_nonneg_right hw hB]
+  have hsmall : U 6 ≤ 1.612 * y 0 * B := by
     have hi := double_removal hk hm hy hS hu hr hp hocc zero_lt_one
-      (show 0 ≤ 5.2 * y 0 * B by positivity) (by linarith only [hlocal])
+      (show 0 ≤ 5.32 * y 0 * B by positivity) (by linarith only [hlocal])
       (show 1 * y 0 * U 4 ≤ R * (0.76 * y 0 * B) by linarith only [hvn]) (by positivity)
     linarith only [hi,mul_nonneg h₀.le hB]
+  have hnegcost (hc : ∀ x ∈ S, x 6 ≤ 0.66 * R) :
+      U 6 ≤ 1.134 * y 0 * B ∧ U 6 ≤ (0.175 * E + 0.202 * y 0) * B := by
+    have aux (d : ℝ) (hd : 0 ≤ d) (ht : U 0 - U 6 ≤ d) :=
+      capped_removal hk hm hy hS hu hr hp hocc zero_lt_one hd
+        (by linarith only [ht])
+        (show 1 * y 0 * U 4 ≤ R * (0.76 * y 0 * B) by linarith only [hvn])
+        (by positivity) (by norm_num : (0:ℝ) ≤ 0.66) hc
+    constructor
+    · linarith only [aux _ (by positivity) hlocal,mul_nonneg h₀.le hB]
+    linarith only [aux (E * B) (by positivity) (by linarith only [hX,(hu 6).pos]),
+      mul_nonneg h₀.le hB,mul_nonneg hE.le hB]
   have hcap : B ≤ 1.2 := by
     obtain ⟨x,hx,hx'⟩ := (hu 4).attained
     obtain ⟨z,hz,hz'⟩ := (hu 5).attained
@@ -738,7 +778,7 @@ theorem four_percent_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     · rw [← he,mul_zero,mul_zero] at h₆
       exact le_antisymm h₆ (hu 6).pos
     exact (q.tilted_output hk hm hy hS hu hr hp' ho (by linarith only [hocc,hy.1 0])
-      hT hcap he hv' hX hrem h₆ hY hC hj hsmall).elim
+      hT hcap he hv' hX hrem h₆ hY hC hj hsmall hnegcost).elim
   have hz : M 5 = 0 := by
     obtain ⟨x,hx,he⟩ := (h 5).attained
     exact le_antisymm (he.ge.trans (((hu 6).bound x hx).trans_eq hzero)) (h 5).pos
@@ -752,19 +792,38 @@ theorem four_percent_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
 
 
 /-- A rate test using only the top of the equilibrium output interval. -/
-theorem four_percent_test (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+theorem sixteenth_test (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     (hy : Growth.PositiveSteady k m E R y)
     (hr : 35 * E ≤ R) (hp : 0.24 * R ≤ y 6 + y 7)
     (hp' : y 6 + y 7 ≤ 0.30 * R)
-    (hc : 7.5 * k 8 * R ≤ k 9 + k 10 + m) :
+    (hc : 4.8 * k 8 * R ≤ k 9 + k 10 + m) :
     Global k m E R := by
-  apply four_percent_global hk hm hE hy hr hp hp'
+  apply sixteenth_global hk hm hE hy hr hp hp'
   have h₇ := hy.2 7
   norm_num [envz_field] at h₇
   apply le_of_mul_le_mul_left _ (add_pos (add_pos (hk 9) (hk 10)) hm)
   linarith only [h₇,mul_le_mul_of_nonneg_right hc (hy.1 0).le,
     mul_le_mul_of_nonneg_left hp' (mul_pos (hk 8) (hy.1 0)).le,
     mul_pos (mul_pos (hk 8) (hy.1 0)) (hy.1 7)]
+
+/-- The earlier four percent global result. -/
+theorem four_percent_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+    (hy : Growth.PositiveSteady k m E R y)
+    (hr : 35 * E ≤ R) (hp : 0.24 * R ≤ y 6 + y 7)
+    (hp' : y 6 + y 7 ≤ 0.30 * R) (hocc : y 7 ≤ 0.04 * y 0) :
+    Global k m E R := by
+  apply sixteenth_global hk hm hE hy hr hp hp'
+  linarith only [hocc,hy.1 0]
+
+/-- The earlier four percent test result. -/
+theorem four_percent_test (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+    (hy : Growth.PositiveSteady k m E R y)
+    (hr : 35 * E ≤ R) (hp : 0.24 * R ≤ y 6 + y 7)
+    (hp' : y 6 + y 7 ≤ 0.30 * R)
+    (hc : 7.5 * k 8 * R ≤ k 9 + k 10 + m) :
+    Global k m E R := by
+  apply sixteenth_test hk hm hE hy hr hp hp'
+  linarith only [hc,mul_pos (hk 8) (by linarith only [hr,hE] : 0 < R)]
 
 /-- The earlier 2.5 percent global result. -/
 theorem fortieth_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
@@ -875,6 +934,31 @@ theorem four_percent_example :
     fin_cases i <;> norm_num [k,y]
   refine ⟨k,y,hk,hy,?_,?_⟩
   · apply four_percent_test hk zero_lt_one zero_lt_one hy
+    all_goals norm_num [k,y]
+  norm_num [k,y,loadRatio,cycleRate,donorExit]
+
+/-- Intermediate competition at 5.4 percent occupancy. -/
+theorem sixteenth_example :
+    ∃ (k : Fin 11 → ℝ) (y : State), (∀ i, 0 < k i) ∧
+      Growth.PositiveSteady k 1 1 35 y ∧ Global k 1 1 35 ∧
+      y 0 = 0.5 ∧ y 6 + y 7 = 0.27 * 35 ∧ k 0 = 1 ∧
+      loadRatio k 1 = 20 ∧ k 10 * y 7 = 10.79 ∧
+      0.04 * y 0 < y 7 ∧ 4.8 * k 8 * 35 ≤ k 9 + k 10 + 1 ∧
+      k 9 + k 10 + 1 < 7.5 * k 8 * 35 ∧
+      90 < cycleRate k 1 ∧ 60 < donorExit k 1 (y 4) := by
+  let y : State := ![0.5,0.073,0.1,0.1,25.35,0.2,9.423,0.027]
+  let k : Fin 11 → ℝ := ![1,1.027/0.073,20.74/0.073,1,205.4,20.64/(0.1*25.35),1,
+    20.24/0.2,10.844/(0.5*9.423),1,10.79/0.027]
+  have hk : ∀ i, 0 < k i := by intro i; fin_cases i <;> norm_num [k]
+  have hy : Growth.PositiveSteady k 1 1 35 y := by
+    constructor
+    · intro i; fin_cases i <;> norm_num [y]
+    unfold Growth.Steady
+    rw [envz_field]
+    intro i
+    fin_cases i <;> norm_num [k,y]
+  refine ⟨k,y,hk,hy,?_,?_⟩
+  · apply sixteenth_test hk zero_lt_one zero_lt_one hy
     all_goals norm_num [k,y]
   norm_num [k,y,loadRatio,cycleRate,donorExit]
 

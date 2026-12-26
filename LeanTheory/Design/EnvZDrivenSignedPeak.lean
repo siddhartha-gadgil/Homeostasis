@@ -92,20 +92,22 @@ theorem BalanceRow.signed_regulator (q : BalanceRow k m E y n γ θ j l w β s �
 
 /-- A bound on the mixed displacement driven only by sensor deviations.
 The large coefficient of the ADP stock also enters the damping. -/
-theorem BalanceRow.signed_mixed_local (q : BalanceRow k m E y n γ θ j l w β s δ)
+theorem BalanceRow.mixed_feedback (q : BalanceRow k m E y n γ θ j l w β s δ)
     (hk : ∀ i, 0 < k i) (hm : 0 < m) (hy : Growth.PositiveSteady k m E R y)
     (hS : Core k m E R S) (h : ∀ i, Peak S (obs y i) (M i))
-    (hY : M 3 ≤ D) (hC : M 5 ≤ D) (hH : M 6 ≤ D)
+    {W : ℝ} (hd' : 0 ≤ W)
+    (feedback : ∀ x ∈ S, ∀ a : ℝ, |a| = 1 →
+      (∀ v ∈ S, |mixed n γ θ j l v - mixed n γ θ j l y| ≤
+        a * (mixed n γ θ j l x - mixed n γ θ j l y)) → a * (y 4 - x 4) ≤ W)
     {P : ℝ} (hP : 0 ≤ P) (hG : ∀ v ∈ S, 0 < obs y 0 v → v 3 ≤ P)
     (hp : ∀ v ∈ S, mixed n γ θ j l (velocity k m E R v) = 0 →
       (∀ z ∈ S, mixed n γ θ j l z ≤ mixed n γ θ j l v) → obs y 0 v < 0 → v 3 ≤ P)
     {x : State} (hx : x ∈ S) :
     let K := θ * (M 3 + j * M 5) + (γ-l) * M 2
-    let J := (1-θ) * M 3 + θ * j * M 5 + l * M 2 + δ * M 6
     y 4 * (w + n * (k 0 + m)) *
       (|mixed n γ θ j l x - mixed n γ θ j l y| - K) ≤
-      n * (y 4 * n * k 0 * M 6 + w * P * (D + M 5 + 2 * J)) := by
-  intro K J
+      n * (y 4 * n * k 0 * M 6 + w * P * W) := by
+  intro K
   let Z := mixed n γ θ j l
   obtain ⟨u,hu,hmax⟩ := hS.compact.exists_isMaxOn ⟨x,hx⟩
     (show Continuous (fun v => |Z v - Z y|) by unfold Z mixed; fun_prop).continuousOn
@@ -134,25 +136,18 @@ theorem BalanceRow.signed_mixed_local (q : BalanceRow k m E y n γ θ j l w β s
     rcases le_total 0 (Z u - Z y) with h'|h'
     · exact ⟨1,abs_one,by rw [one_mul,abs_of_nonneg h']⟩
     exact ⟨-1,by norm_num,by rw [neg_one_mul,abs_of_nonpos h']⟩
-  have hv : a * (y 4 - u 4) ≤ D + M 5 + 2 * J :=
-    q.signed_regulator hk hm hy hS h hY hC hH hu ha (fun v hv => (hmax hv).trans_eq ha'.symm)
+  have hv : a * (y 4 - u 4) ≤ W :=
+    feedback u hu a ha (fun v hv => (hmax hv).trans_eq ha'.symm)
   have hq : θ * j * k 5 * y 4 ≤ w := by linarith only [q.wu,mul_nonneg q.ht hm.le]
   have hn := hS.nonneg u hu 3
   have ht := mul_nonneg (mul_nonneg q.ht q.hj) (hk 5).le
-  have hj : 0 ≤ J := by
-    unfold J
-    exact add_nonneg (add_nonneg (add_nonneg (mul_nonneg (sub_nonneg.mpr q.t1) (h 3).pos)
-      (mul_nonneg (mul_nonneg q.ht q.hj) (h 5).pos)) (mul_nonneg q.hl (h 2).pos))
-      (mul_nonneg q.hd (h 6).pos)
-  have hd' := add_nonneg (add_nonneg ((h 3).pos.trans hY) (h 5).pos) (mul_nonneg
-    (by norm_num : (0:ℝ) ≤ 2) hj)
   have h₆ : -(a * obs y 6 u) ≤ M 6 := by
     apply (neg_le_abs _).trans
     rw [abs_mul,ha,one_mul]
     exact (h 6).bound u hu
   have hL := mul_pos (hy.1 4) (add_pos q.hw (mul_pos q.hn₀ (add_pos (hk 0) hm)))
   have hi : y 4 * (w + n * (k 0 + m)) * (-(a * obs y 0 u)) ≤
-      y 4 * n * k 0 * M 6 + w * P * (D + M 5 + 2 * J) := by
+      y 4 * n * k 0 * M 6 + w * P * W := by
     by_cases ht₀ : 0 ≤ a * obs y 0 u
     · exact (mul_nonpos_of_nonneg_of_nonpos hL.le (neg_nonpos.mpr ht₀)).trans
         (add_nonneg (mul_nonneg (mul_pos (mul_pos (hy.1 4) q.hn₀) (hk 0)).le (h 6).pos)
@@ -180,6 +175,32 @@ theorem BalanceRow.signed_mixed_local (q : BalanceRow k m E y n γ θ j l w β s
     linarith only [hc',ha',show |Z x - Z y| ≤ |Z u - Z y| from hmax hx]
   change y 4 * (w + n * (k 0 + m)) * (|Z x - Z y| - K) ≤ _
   linarith only [mul_le_mul_of_nonneg_left hb hL.le,mul_le_mul_of_nonneg_left hi q.hn₀.le]
+
+/-- A bound on the mixed displacement driven only by sensor deviations.
+The large coefficient of the ADP stock also enters the damping. -/
+theorem BalanceRow.signed_mixed_local (q : BalanceRow k m E y n γ θ j l w β s δ)
+    (hk : ∀ i, 0 < k i) (hm : 0 < m) (hy : Growth.PositiveSteady k m E R y)
+    (hS : Core k m E R S) (h : ∀ i, Peak S (obs y i) (M i))
+    (hY : M 3 ≤ D) (hC : M 5 ≤ D) (hH : M 6 ≤ D)
+    {P : ℝ} (hP : 0 ≤ P) (hG : ∀ v ∈ S, 0 < obs y 0 v → v 3 ≤ P)
+    (hp : ∀ v ∈ S, mixed n γ θ j l (velocity k m E R v) = 0 →
+      (∀ z ∈ S, mixed n γ θ j l z ≤ mixed n γ θ j l v) → obs y 0 v < 0 → v 3 ≤ P)
+    {x : State} (hx : x ∈ S) :
+    let K := θ * (M 3 + j * M 5) + (γ-l) * M 2
+    let J := (1-θ) * M 3 + θ * j * M 5 + l * M 2 + δ * M 6
+    y 4 * (w + n * (k 0 + m)) *
+      (|mixed n γ θ j l x - mixed n γ θ j l y| - K) ≤
+      n * (y 4 * n * k 0 * M 6 + w * P * (D + M 5 + 2 * J)) := by
+  intro K J
+  have hj : 0 ≤ J := by
+    unfold J
+    exact add_nonneg (add_nonneg (add_nonneg (mul_nonneg (sub_nonneg.mpr q.t1) (h 3).pos)
+      (mul_nonneg (mul_nonneg q.ht q.hj) (h 5).pos)) (mul_nonneg q.hl (h 2).pos))
+      (mul_nonneg q.hd (h 6).pos)
+  have hd' := add_nonneg (add_nonneg ((h 3).pos.trans hY) (h 5).pos) (mul_nonneg
+    (by norm_num : (0:ℝ) ≤ 2) hj)
+  exact q.mixed_feedback hk hm hy hS h hd'
+    (fun _ hu _ ha => q.signed_regulator hk hm hy hS h hY hC hH hu ha) hP hG hp hx
 
 /-- A bound on the mixed displacement driven only by sensor deviations.
 The large coefficient of the ADP stock also enters the damping. -/

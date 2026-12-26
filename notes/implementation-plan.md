@@ -94,6 +94,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Reweighted removal](reasoning/2026-12-19-global-convergence/271_reweighted.md) improves the stimulated-band condition to 50h≤a.
 [Free donor at the mixed peak](reasoning/2026-12-19-global-convergence/272_local_donor.md) allows 40h≤a or 12kR≤Q.
 [Large excursions](reasoning/2026-12-19-global-convergence/273_excursions.md) extends the stimulated-band theorem to 25h≤a or 7.5kR≤Q.
+[Free donor and transfer complex](reasoning/2026-12-19-global-convergence/274_free_contrast.md) proves stimulated-band stability for 16h≤a or 4.8kR≤Q without other rate comparisons.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal
