@@ -802,3 +802,4 @@ without certified integration error bounds.
 [257](257_cycle_release.md) permits unbounded productive exit relative to ADP release at fixed effective ATP throughput.
 [258](258_cross_peak.md) bounds free ADP-bound sensor by comparing two maxima independently of the release rate.
 [259](259_filter_energy.md) improves the uniform donor gain from three to two by a joint energy at simultaneous filter readings.
+[260](260_throughput.md) proves global stability even when ADP release falls below effective ATP throughput and 16h≤a.

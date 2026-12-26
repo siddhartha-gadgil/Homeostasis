@@ -1166,3 +1166,13 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.excess_gain
 #print axioms LeanTheory.CRN.Design.Critical.Driven.energy_gain
 #print axioms LeanTheory.CRN.Design.Critical.Driven.energy_stock
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.small_cap
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.fast_complex
+#print axioms LeanTheory.CRN.Design.Critical.Driven.turnover_removal
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.throughput_scale
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.throughput_slow
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.throughput_fast
+#print axioms LeanTheory.CRN.Design.Critical.Driven.throughput_moderate
+#print axioms LeanTheory.CRN.Design.Critical.Driven.throughput_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.throughput_test
+#print axioms LeanTheory.CRN.Design.Critical.Driven.throughput_example
