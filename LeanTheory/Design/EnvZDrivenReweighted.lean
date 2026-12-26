@@ -1,0 +1,692 @@
+/-
+Copyright (c) 2026 LeanTheory contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LeanTheory contributors
+-/
+module
+
+public import LeanTheory.Design.EnvZDrivenBandGlobal
+
+/-! # Compensating removal by a new residual weight -/
+
+@[expose] public section
+noncomputable section
+namespace LeanTheory.CRN.Design.Critical.Driven
+
+open Phase Sensor Filters Damping Set
+
+variable {k : Fin 11 → ℝ} {m E R : ℝ} {y : State}
+  {S : Set State} {M : Filters.Index → ℝ}
+  {n γ θ j l w β : ℝ}
+  {B : ℝ}
+variable {s δ D : ℝ}
+
+/-- Reweight the complex to remove its deviation from the catalytic
+flux. The only sensor displacement left there is that of the whole ADP pool. -/
+theorem BalanceRow.removal_row (q : BalanceRow k m E y n γ θ j l w β s δ)
+    (hk : ∀ i, 0 < k i) (hm : 0 < m) (hy : Growth.PositiveSteady k m E R y) :
+    ∃ b : ℝ, 0 < b ∧ b ≤ 1 ∧
+      w * outside y = m * (productPool y + (y 3 + y 5)) + b * k 8 * (y 0 + y 7) * y 6 ∧
+      ∀ u : State, u 0 + u 1 + u 2 + u 3 + u 5 + u 7 = E →
+      residual θ j l b (velocity k m E R u) =
+        -(w * obs y 0 u) + θ * j * k 5 * u 3 * (u 4 - y 4) -
+        m * (obs y 3 u + obs y 4 u) -
+        b * k 8 * (u 0 * (u 6 - y 6) + y 6 * obs y 0 u) := by
+  let Q := k 9 + k 10 + m
+  let b := k 10 / (Q + k 8 * y 6)
+  have hQ : 0 < Q := add_pos (add_pos (hk 9) (hk 10)) hm
+  have hL := add_pos hQ (mul_pos (hk 8) (hy.1 6))
+  have hb : b * (Q + k 8 * y 6) = k 10 := div_mul_cancel₀ _ hL.ne'
+  have h₇ := hy.2 7
+  norm_num [envz_field] at h₇
+  have hrow := q.output (E := E) (R := R) y
+  rw [show velocity k m E R y = 0 from funext hy.2,
+    show residual θ j l β 0 = 0 by simp [residual]] at hrow
+  have he : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E :=
+    congrFun (equilibrium_totals hm y hy.2) 0
+  have hf : w * outside y = m * (productPool y + (y 3 + y 5)) +
+      b * k 8 * (y 0 + y 7) * y 6 := by
+    unfold Q at hb
+    unfold outside productPool
+    linarith only [hrow,congrArg (fun t => β*t) h₇,congrArg (fun t => b*t) h₇,
+      congrArg (fun t => t*y 7) hb,congrArg (fun t => t*y 7) q.be]
+  refine ⟨b,div_pos (hk 10) hL,(div_le_one hL).mpr ?_,hf,?_⟩
+  · unfold Q
+    linarith only [hk 9,hm,mul_pos (hk 8) (hy.1 6)]
+  intro u hu
+  have hid : residual θ j l b (velocity k m E R u) =
+      residual θ j l β (velocity k m E R u) + (β-b)*velocity k m E R u 7 := by
+    unfold residual
+    ring
+  rw [hid,q.output]
+  unfold Q at hb
+  unfold outside productPool at hf
+  norm_num [velocity,envz_field,obs,Filters.read]
+  linarith only [hf,congrArg (fun t => t*u 7) hb,congrArg (fun t => t*u 7) q.be,
+    congrArg (fun t => w*t) he,congrArg (fun t => w*t) hu]
+
+/-- The signed gap permits a different residual weight. -/
+theorem BalanceRow.tilted_gap (q : BalanceRow k m E y n γ θ j l w β s δ)
+    (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+    (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
+    (h : ∀ i, Peak S (obs y i) (M i))
+    (hr : 35 * E ≤ R) (hp : y 6 + y 7 ≤ 0.30 * R) (ho : 15 * m ≤ k 10)
+    (hB : 0 < B) (hX : M 0 ≤ E * B) (hY : M 3 ≤ 2 * (E * B)) (hC : M 5 ≤ 3 * (E * B))
+    (hj : j * M 5 ≤ 0.75 * (E * B)) (hH : M 6 ≤ 0.15 * (E * B))
+    {b : ℝ} (hb : 0 < b) (hb₁ : b ≤ 1)
+    {x : State} (hx : x ∈ S) {a : ℝ} (ha : |a| = 1)
+    (hW : (y 4 - 5.9 * E) * B ≤ a * (residual θ j l b x - residual θ j l b y)) :
+    ∃ z ∈ S, a * (mixed n γ θ j l x - mixed n γ θ j l z) ≤ -((11.1 + 2 * θ) * E * B) ∧
+      (a = 1 → 0.83 * y 0 ≤ z 0 + z 7) := by
+  let L := balancedRow n γ θ j l β s δ
+  let D := E * B
+  have hD : 0 ≤ D := mul_nonneg hE.le hB.le
+  let Z := mixed n γ θ j l
+  have hi : (1-θ)*M 3 + θ*j*M 5 + l*M 2 ≤ (2.75 - 2 * θ) * D := by
+    unfold D
+    linarith only [q.atp_quarter hk hm hy hS h hX hY,
+      mul_le_mul_of_nonneg_left hY (sub_nonneg.mpr q.t1),
+      mul_le_mul_of_nonneg_left hj q.ht,mul_nonneg q.ht (mul_nonneg hE.le hB.le)]
+  have ht : y 4 + y 5 + y 6 + y 7 = R := congrFun (equilibrium_totals hm y hy.2) 1
+  have he : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E :=
+    congrFun (equilibrium_totals hm y hy.2) 0
+  have hr' : 22.9 * E + 0.30 * δ * E ≤ y 4 := by
+    linarith only [q.weight_cap hk hm hE hy hr hp ho,he,ht,hp,hr,hE,
+      hy.1 0,hy.1 1,hy.1 2,hy.1 3,hy.1 7]
+  have aux (v : ℝ) : a*v ≤ |v| := by
+    simpa only [abs_mul,ha,one_mul] using le_abs_self (a*v)
+  have h₆ : a * ((δ-b) * obs y 6 x) ≤ (δ+1) * M 6 := by
+    apply (aux _).trans
+    rw [abs_mul]
+    exact mul_le_mul (by rw [abs_le]; constructor <;> linarith only [hb,q.hd,hb₁])
+      ((h 6).bound x hx) (abs_nonneg _) (add_nonneg q.hd zero_le_one)
+  have hid : L x - L y = residual θ j l b x - residual θ j l b y +
+      (1-s)*(Z x - Z y) - (δ-b)*obs y 6 x := by
+    norm_num [L,balancedRow,residual,Z,obs,Filters.read]
+    ring
+  obtain ⟨v,hv',hle,hstat⟩ := peak_linear hS hx (fun t => a * L t)
+    (by unfold L balancedRow residual mixed; fun_prop) (by
+      intro g z h'
+      have hz := hasDerivAt_pi.mp h'
+      have h₁ := (((((hz 6).add (hz 7)).sub ((hz 7).const_mul β)).add
+        (((hz 3).add (hz 5)).const_mul (1-θ))).add ((hz 5).const_mul (θ*j))).add
+        ((hz 2).const_mul l)
+      have h₂ := (((((hz 3).add (hz 5)).sub ((hz 5).const_mul j)).const_mul θ).add
+        ((hz 2).const_mul (γ-l))).sub (((hz 0).add (hz 7)).const_mul n)
+      exact ((h₁.add (h₂.const_mul (1-s))).add ((hz 7).const_mul (β-δ))).const_mul a)
+  have ha' : a ≠ 0 := abs_pos.mp (by linarith only [ha])
+  have hs' := (mul_eq_zero.mp hstat).resolve_left ha'
+  have hv := q.stationary_bound hk hm hy hS h hv' hs' (D := 0.75 * D)
+    (by unfold D at *; linarith only [hD,hY]) (by unfold D; linarith only [hC])
+    (by unfold D at *; linarith only [hD,hH])
+  have hc : |L v - L y - (1-s)*(Z v - Z y) - obs y 4 v| ≤
+      (1-θ)*M 3 + θ*j*M 5 + l*M 2 + δ*M 6 := (q.split_cost h hv').2
+  have hgap : (1-s) * (a * (Z x - Z v)) ≤ -((11.1 + 2 * θ) * E * B) := by
+    have hv₁ : |obs y 4 v| ≤ 4 * (0.75 * D) := hv
+    unfold D at *
+    linarith only [hle,congrArg (fun t => a*t) hid,h₆,hW,hH,
+      mul_le_mul_of_nonneg_left hH q.hd,mul_le_mul_of_nonneg_right hr' hB.le,
+      aux (L v - L y - (1-s)*(Z v - Z y) - obs y 4 v),hc,hi,aux (obs y 4 v),hv₁]
+  have hgap' : a * (Z x - Z v) ≤ -((11.1 + 2 * θ) * E * B) := by
+    by_contra! hg
+    have hpos := mul_pos (mul_pos (show 0 < 11.1 + 2 * θ by linarith only [q.ht]) hE) hB
+    rcases (sub_nonneg.mpr q.s1).eq_or_lt with h'|h'
+    · rw [← h',zero_mul] at hgap
+      linarith only [hgap,hpos]
+    linarith only [hgap,mul_lt_mul_of_pos_left hg h',
+      mul_nonneg q.hs hpos.le]
+  by_cases heq : a = 1
+  · obtain ⟨z,hz,hmax,hstock⟩ := q.signed_top hk hm hE hy hS hr hp ho hx
+    refine ⟨z,hz,?_,fun _ => hstock⟩
+    change a * (Z x - Z z) ≤ _
+    rw [heq] at hgap' ⊢
+    linarith only [hgap',show Z v ≤ Z z from hmax v hv']
+  exact ⟨v,hv',hgap',fun he => (heq he).elim⟩
+
+/-- Use the improved complex peak at the signed regulator comparison. -/
+theorem BalanceRow.tilted_input (q : BalanceRow k m E y n γ θ j l w β s δ)
+    (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+    (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
+    (h : ∀ i, Peak S (obs y i) (M i))
+    (hr : 35 * E ≤ R) (hp : y 6 + y 7 ≤ 0.30 * R) (ho : 15 * m ≤ k 10)
+    (hX : M 0 ≤ D) (hY : M 3 ≤ 2 * D) (hC : M 5 ≤ 3 * D)
+    (hH : M 6 ≤ 0.15 * D) (hj : j * M 5 ≤ 0.75 * D) :
+    E * (3 * D + M 5 + 2 * ((1-θ)*M 3 + θ*j*M 5 + l*M 2 + δ*M 6)) ≤
+      0.52 * y 4 * D := by
+  have hD := (h 0).pos.trans hX
+  have ht : y 4 + y 5 + y 6 + y 7 = R := congrFun (equilibrium_totals hm y hy.2) 1
+  have he : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E :=
+    congrFun (equilibrium_totals hm y hy.2) 0
+  have hi : (1-θ)*M 3 + θ*j*M 5 + l*M 2 ≤ 2.75 * D := by
+    linarith only [q.atp_quarter hk hm hy hS h hX hY,
+      mul_le_mul_of_nonneg_left hY (sub_nonneg.mpr q.t1),
+      mul_le_mul_of_nonneg_left hj q.ht,mul_nonneg q.ht hD]
+  have hc : 11.5 * E + 0.30 * δ * E ≤ 0.52 * y 4 := by
+    linarith only [q.weight_cap hk hm hE hy hr hp ho,he,ht,hp,hr,hE,
+      hy.1 0,hy.1 1,hy.1 2,hy.1 3,hy.1 7]
+  linarith only [mul_le_mul_of_nonneg_right hc hD,
+    mul_le_mul_of_nonneg_left hi hE.le,mul_le_mul_of_nonneg_left hC hE.le,
+    mul_le_mul_of_nonneg_left hH (mul_nonneg hE.le q.hd)]
+
+/-- At a large weighted residual, only the signed stock and a
+one-sided free sensor floor are needed. -/
+theorem BalanceRow.tilted_stock (q : BalanceRow k m E y n γ θ j l w β s δ)
+    (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+    (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
+    (h : ∀ i, Peak S (obs y i) (M i))
+    (hr : 35 * E ≤ R) (hT : M 2 ≤ 3 * (E * B))
+    (hp' : y 6 + y 7 ≤ 0.30 * R) (ho : 15 * m ≤ k 10)
+    (hh : y 7 ≤ 0.02 * y 0) (hn : 7 ≤ n)
+    (hB : 0 < B) (hcap : B ≤ 1.2)
+    (hX : M 0 ≤ E * B) (hY : M 3 ≤ 2 * (E * B)) (hC : M 5 ≤ 3 * (E * B))
+    (hj : j * M 5 ≤ 0.75 * (E * B))
+    (hH : n * M 6 ≤ 0.115 * n * y 0 * B + 1 * E * B)
+    (h₆ : M 6 ≤ 0.15 * (E * B))
+    (hsmall : M 6 ≤ 0.5 * y 0 * B) {b : ℝ} (hb₀ : 0 < b) (hb₁ : b ≤ 1)
+    {u : State} (hu : u ∈ S) {a : ℝ} (hs : |a| = 1)
+    (hW : (y 4 - 5.9 * E) * B ≤ a * (residual θ j l b u - residual θ j l b y)) :
+    E * (-(a * obs y 0 u)) ≤ 0.89 * y 0 * outside y * B ∧
+      (a = 1 → 0.67 * y 0 ≤ u 0) := by
+  have he : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E :=
+    congrFun (equilibrium_totals hm y hy.2) 0
+  have ht : y 4 + y 5 + y 6 + y 7 = R := congrFun (equilibrium_totals hm y hy.2) 1
+  have ha := hy.1 0
+  have ha' : y 0 ≤ E := by linarith only [he,hy.1 1,hy.1 2,hy.1 3,hy.1 5,hy.1 7]
+  let G := outside y
+  have hG : 0 < G := add_pos (add_pos (add_pos (hy.1 1) (hy.1 2)) (hy.1 3)) (hy.1 5)
+  have hn₀ := q.hn₀
+  have hP (v) (hv : v ∈ S) : v 3 ≤ 1.44 * G := by
+    have hi := (q.cross_stock hk hm hE hy hS hr hp' ho hv).2 (by linarith only [hh,ha])
+    apply le_of_mul_le_mul_left _ hn₀
+    have hu : v 3 ≤ outside v := by
+      unfold outside
+      linarith only [hS.nonneg v hv 1,hS.nonneg v hv 2,hS.nonneg v hv 5]
+    change n * outside v ≤ 1.254 * (1+n) * G at hi
+    linarith only [hi,mul_le_mul_of_nonneg_right hn hG.le,hG,
+      mul_le_mul_of_nonneg_left hu hn₀.le]
+  let D := E * B
+  have hD : 0 ≤ D := (mul_pos hE hB).le
+  obtain ⟨z,hz,hgap,hstock⟩ := q.tilted_gap hk hm hE hy hS h hr hp' ho hB
+    hX hY hC hj h₆ hb₀ hb₁ hu hs hW
+  have hi := q.signed_mixed hk hm hy hS h
+    (show M 3 ≤ 3 * D by unfold D; linarith only [hY,mul_nonneg hE.le hB.le]) hC
+    (by linarith only [h₆,hD]) hP hz
+  dsimp only at hi
+  have hb := q.tilted_input hk hm hE hy hS h hr hp' ho hX hY hC h₆ hj
+  let K := θ * (M 3 + j * M 5) + (γ-l) * M 2
+  have hK : K ≤ (3 + 2.75 * θ) * E * B := by
+    unfold K
+    linarith only [hT,mul_le_mul_of_nonneg_left hY q.ht,mul_le_mul_of_nonneg_left hj q.ht,
+      mul_le_mul_of_nonneg_right q.g1 (h 2).pos,
+      mul_nonneg q.hl (h 2).pos]
+  have haux : -(a * (mixed n γ θ j l u - mixed n γ θ j l y + n * obs y 0 u)) ≤ K := by
+    apply (neg_le_abs _).trans
+    rw [abs_mul,hs,one_mul]
+    exact (q.split_cost h hu).1
+  have ha₁ : a * (mixed n γ θ j l z - mixed n γ θ j l y) ≤
+      |mixed n γ θ j l z - mixed n γ θ j l y| := by
+    simpa only [abs_mul,hs,one_mul] using le_abs_self (a *
+      (mixed n γ θ j l z - mixed n γ θ j l y))
+  let L := w + n * (k 0 + m)
+  have hL : 0 < L := add_pos q.hw (mul_pos hn₀ (add_pos (hk 0) hm))
+  have hmixed : L * E * (n * (-(a * obs y 0 u)) + 1.6 * E * B) ≤
+      n * (E * n * k 0 * M 6 + 0.52 * w * 1.44 * G * D) := by
+    apply le_of_mul_le_mul_left _ (hy.1 4)
+    have hz : n * (-(a * obs y 0 u)) + 1.6 * E * B ≤
+        |mixed n γ θ j l z - mixed n γ θ j l y| - K := by
+      unfold K at *
+      linarith only [hK,hgap,haux,ha₁,mul_le_mul_of_nonneg_right q.t1 (mul_pos hE hB).le]
+    have ha := mul_le_mul_of_nonneg_left hz (mul_pos (mul_pos (hy.1 4) hL) hE).le
+    unfold K L D at *
+    linarith only [mul_le_mul_of_nonneg_left hi hE.le,ha,
+      mul_le_mul_of_nonneg_left hb (mul_pos (mul_pos hn₀ q.hw) hG).le]
+  have hw : w * E ≤ L * (y 0 + y 7) := by
+    have h₀ := q.stock (E := E) (R := R) y
+    rw [show velocity k m E R y = 0 from funext hy.2,
+      show mixed n γ θ j l 0 = 0 by simp [mixed]] at h₀
+    unfold L
+    linarith only [h₀,congrArg (fun t => w*t) he,mul_pos (mul_pos hn₀ (hk 0)) (hy.1 7)]
+  have hw' : E * n * k 0 ≤ 1.03 * L * G := by
+    have h₀ := q.stock (E := E) (R := R) y
+    rw [show velocity k m E R y = 0 from funext hy.2,
+      show mixed n γ θ j l 0 = 0 by simp [mixed]] at h₀
+    have hi : y 7 ≤ 0.02 * E := by linarith only [hh,ha']
+    unfold L G outside
+    linarith only [h₀,congrArg (fun t => n*k 0*t) he,congrArg (fun t => n*m*t) he,
+      mul_le_mul_of_nonneg_left hi (mul_pos hn₀ (hk 0)).le,mul_pos (mul_pos hn₀ hm) hE,
+      mul_pos (mul_pos hn₀ (hk 0)) hE]
+  have hge : G ≤ E := by unfold G outside; linarith only [he,ha,hy.1 7]
+  have hZ : E * (n * (-(a * obs y 0 u))) ≤ 0.89 * n * y 0 * G * B := by
+    apply le_of_mul_le_mul_left _ hL
+    unfold D at hmixed
+    have hu := mul_le_mul_of_nonneg_right hw' (h 6).pos
+    have hh' := mul_le_mul_of_nonneg_left hH (mul_pos hL hG).le
+    have hv' := mul_le_mul_of_nonneg_right hw (mul_nonneg hG.le hB.le)
+    have hk' := mul_le_mul_of_nonneg_left hh (mul_nonneg (mul_pos hL hG).le hB.le)
+    linarith only [hmixed,mul_le_mul_of_nonneg_left hu hn₀.le,hh',
+      mul_le_mul_of_nonneg_left hv' hn₀.le,mul_le_mul_of_nonneg_left hk' hn₀.le,
+      mul_pos (mul_pos (mul_pos (mul_pos hn₀ hL) ha) hG) hB,
+      mul_le_mul_of_nonneg_right hge (mul_pos (mul_pos hL hE) hB).le,
+      mul_pos (mul_pos (mul_pos hL hE) hE) hB]
+  have hg : E * (-(a * obs y 0 u)) ≤ 0.89 * y 0 * G * B := by
+    apply le_of_mul_le_mul_left _ hn₀
+    linarith only [hZ,mul_pos (mul_pos hE hE) hB]
+  refine ⟨hg,?_⟩
+  intro hsign
+  rw [hsign,one_mul] at hg hgap
+  have hu₇ := (le_abs_self _).trans ((h 6).bound u hu)
+  norm_num [obs,Filters.read] at hu₇
+  rcases le_total B 0.1 with hlow|hlarge
+  · have hi : -(obs y 0 u) ≤ 0.09 * y 0 := by
+      apply le_of_mul_le_mul_left _ hE
+      linarith only [hg,mul_le_mul_of_nonneg_left hlow (mul_pos ha hE).le,
+        mul_le_mul_of_nonneg_right hge (mul_pos ha hB).le,mul_pos ha hE]
+    norm_num [obs,Filters.read] at hi
+    linarith only [hi,hu₇,ha,hsmall,mul_le_mul_of_nonneg_left hlow ha.le]
+  have ez : z 0 + z 1 + z 2 + z 3 + z 5 + z 7 = E := congrFun (hS.totals z hz) 0
+  have nz := hS.nonneg z hz
+  have hi : n * (z 0 + z 7) + 1 * E * B ≤ n * (u 0 + u 7) := by
+    linarith only [hgap,(q.range (hS.nonneg u hu)).1,(q.range nz).2,ez,nz 0,nz 7,
+      mul_le_mul_of_nonneg_left hlarge hE.le,hE,mul_nonneg q.ht (mul_pos hE hB).le]
+  apply le_of_mul_le_mul_left _ hn₀
+  linarith only [hi,mul_le_mul_of_nonneg_left (hstock hsign) hn₀.le,
+    mul_le_mul_of_nonneg_left hu₇ hn₀.le,hH,mul_le_mul_of_nonneg_left hh hn₀.le,
+    mul_le_mul_of_nonneg_left hcap (mul_pos hn₀ ha).le,mul_pos hn₀ ha]
+
+/-- On the positive side use the free sensor floor, and on the
+negative side use the sign of the free sensor displacement. -/
+theorem BalanceRow.tilted_output {σ : ℝ} (q : BalanceRow k m E y n γ θ j l w β σ δ)
+    (hk : ∀ i, 0 < k i) (hm : 0 < m) (hy : Growth.PositiveSteady k m E R y)
+    (hS : Core k m E R S) (h : ∀ i, Peak S (obs y i) (M i))
+    (hr₀ : 35 * E ≤ R) (hp : y 6 + y 7 ≤ 0.30 * R)
+    (ho : 15 * m ≤ k 10) (hh₀ : y 7 ≤ 0.02 * y 0) (hn : 7 ≤ n)
+    (hT : M 2 ≤ 3 * (E * B)) (hcap : B ≤ 1.2)
+    (hB : 0 < B) (hv : y 4 * B = M 4 + M 5)
+    (hX : M 0 ≤ E * B) (hH : n * M 6 ≤ 0.115 * n * y 0 * B + 1 * E * B)
+    (h₆ : M 6 ≤ 0.15 * (E * B))
+    (hY : M 3 ≤ 2 * (E * B)) (hC : M 5 ≤ 3 * (E * B))
+    (hj : j * M 5 ≤ 0.75 * (E * B))
+    (hsmall : M 6 ≤ 0.5 * y 0 * B) : False := by
+  obtain ⟨b,hb,hb₁,hf₀,hrow⟩ := q.removal_row hk hm hy
+  obtain ⟨x,hx,hx'⟩ := (h 4).attained
+  obtain ⟨u,hu,hu',hs⟩ := test_linear hS hx y (residual θ j l b)
+      (by unfold residual; fun_prop) (by
+    intro g v h
+    have h' := hasDerivAt_pi.mp h
+    exact (((((h' 6).add (h' 7)).sub ((h' 7).const_mul b)).add
+      (((h' 3).add (h' 5)).const_mul (1-θ))).add ((h' 5).const_mul (θ*j))).add
+        ((h' 2).const_mul l))
+  have heq : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E :=
+    congrFun (equilibrium_totals hm y hy.2) 0
+  have ha₀ : y 0 ≤ E := by linarith only [heq,hy.1 1,hy.1 2,hy.1 3,hy.1 5,hy.1 7]
+  have hE : 0 < E := (hy.1 0).trans_le ha₀
+  have h₀ : M 0 ≤ E * B := by
+    linarith only [hX,mul_le_mul_of_nonneg_right ha₀ hB.le,mul_pos (hy.1 0) hB]
+  have corr (v) (hv : v ∈ S) :
+      |residual θ j l b v - residual θ j l b y - obs y 4 v| ≤ 2.9 * (E * B) := by
+    have aux {a : ℝ} (ha : 0 ≤ a) (i : Filters.Index) :
+        -(a * M i) ≤ a * obs y i v ∧ a * obs y i v ≤ a * M i := by
+      rw [← abs_le,abs_mul,abs_of_nonneg ha]
+      exact mul_le_mul_of_nonneg_left ((h i).bound v hv) ha
+    have h₂ := aux (sub_nonneg.mpr q.t1) 3
+    have h₃ := aux (mul_nonneg q.ht q.hj) 5
+    have h₅ := aux q.hl 2
+    have h₇ := aux hb.le 6
+    norm_num [obs,Filters.read,residual] at h₂ h₃ h₅ h₇ ⊢
+    rw [abs_le]
+    constructor <;> linarith only [h₂.1,h₂.2,h₃.1,h₃.2,h₅.1,h₅.2,h₇.1,h₇.2,
+      q.atp_quarter hk hm hy hS h h₀ hY,mul_le_mul_of_nonneg_right hb₁ (h 6).pos,h₆,
+      mul_le_mul_of_nonneg_left hY (sub_nonneg.mpr q.t1),
+      mul_le_mul_of_nonneg_left hj q.ht,mul_nonneg q.ht (mul_pos hE hB).le]
+  let W := residual θ j l b
+  obtain ⟨s,hs₀,hs₁⟩ : ∃ s : ℝ, |s| = 1 ∧ s * (W u - W y) = |W u - W y| := by
+    rcases le_total 0 (W u - W y) with h'|h'
+    · exact ⟨1,abs_one,by rw [one_mul,abs_of_nonneg h']⟩
+    exact ⟨-1,by norm_num,by rw [neg_one_mul,abs_of_nonpos h']⟩
+  have hW : (y 4 - 5.9 * E) * B ≤ s * (W u - W y) := by
+    have ax := abs_sub (W x - W y) (W x - W y - obs y 4 x)
+    rw [sub_sub_cancel,hx'] at ax
+    unfold W at *
+    linarith only [ax,hu',hv,hC,corr x hx,hs₁]
+  have hi : (y 4 - 8.8 * E) * B ≤ s * obs y 4 u := by
+    have ax := le_abs_self (s * (W u - W y - obs y 4 u))
+    rw [abs_mul,hs₀,one_mul] at ax
+    unfold W at *
+    linarith only [ax,corr u hu,hW]
+  obtain ⟨hstock,hl⟩ := q.tilted_stock hk hm hE hy hS h hr₀ hT hp ho hh₀ hn
+    hB hcap hX hY hC hj hH h₆ hsmall hb hb₁ hu hs₀ hW
+  let c := 0.89 * y 0 / E
+  have hc : c ≤ 1 := (div_le_one hE).mpr (by linarith only [ha₀,hE])
+  have hc' : c * E = 0.89 * y 0 := div_mul_cancel₀ _ hE.ne'
+  have hG : -(s * obs y 0 u) ≤ c * outside y * B := by
+    apply le_of_mul_le_mul_left _ hE
+    linarith only [hstock,congrArg (fun t => t * outside y * B) hc']
+  have ha : -(s * obs y 0 u) + c * (y 0 + y 7) * B ≤ 0.89 * y 0 * B := by
+    apply le_of_mul_le_mul_left _ hE
+    unfold outside at hstock
+    linarith only [hstock,congrArg (fun t => t * (y 0 + y 7) * B) hc',
+      congrArg (fun t => t * y 0 * B) heq]
+  have low (i : Filters.Index) : -(M i) ≤ s * obs y i u := by
+    apply (abs_le.mp _).1
+    rw [abs_mul,hs₀,one_mul]
+    exact (h i).bound u hu
+  have ht : u 4 + u 5 + u 6 + u 7 = R := congrFun (hS.totals u hu) 1
+  have ht' : y 4 + y 5 + y 6 + y 7 = R := congrFun (equilibrium_totals hm y hy.2) 1
+  have hr₁ : 0.70 * R - E ≤ y 4 := by
+    linarith only [hp,ht',heq,hy.1 0,hy.1 1,hy.1 2,hy.1 3,hy.1 7]
+  have hlow : 14.7 * E * B ≤ s * obs y 4 u := by
+    linarith only [hi,mul_le_mul_of_nonneg_right hr₁ hB.le,
+      mul_le_mul_of_nonneg_right hr₀ hB.le,mul_pos hE hB]
+  have hr : s * (u 4 - y 4) ≤ 0 := by
+    have he : u 4 - y 4 = -(obs y 4 u + obs y 5 u) := by
+      norm_num [obs,Filters.read]
+      linarith only [ht,ht']
+    rw [he]
+    linarith only [hlow,low 5,hC,mul_pos hE hB]
+  have hf : c * (productPool y + (y 3 + y 5)) * B <
+      s * (obs y 3 u + obs y 4 u) := by
+    have hv' := mul_le_mul_of_nonneg_right hc (mul_pos (add_pos (add_pos (hy.1 6) (hy.1 7))
+      (add_pos (hy.1 3) (hy.1 5))) hB).le
+    unfold productPool
+    have he' : y 3 + y 5 ≤ E := by linarith only [heq,hy.1 0,hy.1 1,hy.1 2,hy.1 7]
+    linarith only [hv',hi,hY,low 3,mul_le_mul_of_nonneg_right hr₁ hB.le,
+      mul_le_mul_of_nonneg_right hr₀ hB.le,mul_le_mul_of_nonneg_right hp hB.le,
+      mul_le_mul_of_nonneg_right he' hB.le,mul_pos hE hB]
+  have hh : s * obs y 6 u ≤ M 6 := by
+    apply le_trans (le_abs_self _)
+    rw [abs_mul,hs₀,one_mul]
+    exact (h 6).bound u hu
+  have hy₀ : 1.38 * y 6 * B ≤ s * (u 6 - y 6) := by
+    norm_num [obs,Filters.read] at hi hh
+    linarith only [hi,hh,h₆,mul_le_mul_of_nonneg_right hr₁ hB.le,
+      mul_le_mul_of_nonneg_right hr₀ hB.le,mul_le_mul_of_nonneg_right hp hB.le,
+      mul_pos (hy.1 7) hB,mul_pos hE hB]
+  have hyx : c * (y 0 + y 7) * y 6 * B ≤
+      s * (u 0 * (u 6 - y 6) + y 6 * obs y 0 u) := by
+    have aux (htop : 0.67 * y 0 ≤ u 0) : c * (y 0 + y 7) * y 6 * B ≤
+        s * (u 0 * (u 6 - y 6) + y 6 * obs y 0 u) := by
+      linarith only [mul_le_mul_of_nonneg_left hy₀ (hS.nonneg u hu 0),
+        mul_le_mul_of_nonneg_left ha (hy.1 6).le,
+        mul_le_mul_of_nonneg_right htop (mul_pos (hy.1 6) hB).le,
+        mul_pos (mul_pos (hy.1 0) (hy.1 6)) hB]
+    rcases le_total (0.67 * y 0) (u 0) with htop | htop
+    · exact aux htop
+    rcases (abs_eq (by norm_num : (0:ℝ) ≤ 1)).mp hs₀ with hpos|hneg
+    · exact aux (hl hpos)
+    have hcost : M 6 + c * (y 0 + y 7) * B ≤ 1.38 * y 0 * B := by
+      rcases le_total c 0.8 with hc₀|hc₀
+      · linarith only [hsmall,mul_le_mul_of_nonneg_right hc₀
+          (mul_pos (add_pos (hy.1 0) (hy.1 7)) hB).le,
+          mul_le_mul_of_nonneg_right hh₀ hB.le,mul_pos (hy.1 0) hB]
+      have hi : 0.8 * E ≤ y 0 := by
+        linarith only [hc',mul_le_mul_of_nonneg_right hc₀ hE.le,hy.1 0]
+      linarith only [h₆,mul_le_mul_of_nonneg_right hc
+        (mul_pos (add_pos (hy.1 0) (hy.1 7)) hB).le,
+        mul_le_mul_of_nonneg_right hh₀ hB.le,mul_le_mul_of_nonneg_right hi hB.le,mul_pos hE hB]
+    rw [hneg] at hy₀ ⊢
+    have hu₇' := (le_abs_self _).trans ((h 6).bound u hu)
+    norm_num [obs,Filters.read] at hu₇' ⊢
+    linarith only [mul_le_mul_of_nonneg_left hy₀ (hy.1 0).le,
+      mul_le_mul_of_nonneg_right (show u 0 ≤ y 0 by linarith only [htop,hy.1 0])
+        (hS.nonneg u hu 6),mul_le_mul_of_nonneg_right hcost (hy.1 6).le,
+      mul_le_mul_of_nonneg_right hu₇' (hy.1 6).le]
+  have h₁ : u 0 + u 1 + u 2 + u 3 + u 5 + u 7 = E := congrFun (hS.totals u hu) 0
+  rw [hrow u h₁] at hs
+  have hθ := mul_nonneg (mul_nonneg (mul_nonneg q.ht q.hj) (hk 5).le) (hS.nonneg u hu 3)
+  linarith only [congrArg (fun t => s * t) hs,congrArg (fun t => c * t * B) hf₀,
+    mul_lt_mul_of_pos_left hf hm,mul_le_mul_of_nonneg_left hyx (mul_pos hb (hk 8)).le,
+    mul_le_mul_of_nonneg_left hr hθ,mul_le_mul_of_nonneg_left hG q.hw.le]
+
+/-- The removal gain is at most 0.085 at two percent occupancy. -/
+theorem double_removal (hk : ∀ i, 0 < k i) (hm : 0 < m)
+    (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
+    (h : ∀ i, Peak S (obs y i) (M i))
+    (hr : 35 * E ≤ R) (hp : 0.24 * R ≤ y 6 + y 7) (hh : y 7 ≤ 0.02 * y 0)
+    {b : ℝ} (hb : 0 < b)
+    (hd : 0 ≤ D) (ht : b * (M 0 - M 6) ≤ D) (hv : b * y 0 * M 4 ≤ R * B) (hB : 0 ≤ B) :
+    b * M 6 ≤ 0.085 * (D + B) := by
+  have he : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E :=
+    congrFun (equilibrium_totals hm y hy.2) 0
+  have hE : 0 < E := by linarith only [he,hy.1 0,hy.1 1,hy.1 2,hy.1 3,hy.1 5,hy.1 7]
+  have hR : 0 < R := by linarith only [hE,hr]
+  let Q := k 9 + k 10 + m
+  have hQ : 0 < Q := add_pos (add_pos (hk 9) (hk 10)) hm
+  have h₇ := hy.2 7
+  norm_num [envz_field] at h₇
+  have hkR : k 8 * R ≤ 0.085 * Q := by
+    have hy₆ : 0.236 * R ≤ y 6 := by
+      linarith only [hr,hp,hh,he,hE,hy.1 1,hy.1 2,hy.1 3,hy.1 5,hy.1 7]
+    apply le_of_mul_le_mul_right _ (hy.1 0)
+    have hi := mul_le_mul_of_nonneg_left hh hQ.le
+    unfold Q at hi ⊢
+    linarith only [hi,h₇,mul_le_mul_of_nonneg_left hy₆ (mul_pos (hk 8) (hy.1 0)).le,
+      mul_pos (mul_pos (hk 8) hR) (hy.1 0)]
+  obtain ⟨x,hx,u,hb₀,hu,heq⟩ := oriented hm hy hS h 6
+  norm_num [rhs,hu] at heq
+  have hrx : x 4 + x 5 + x 6 + x 7 = R := congrFun (hS.totals x hx) 1
+  have hxR : x 6 ≤ R := by
+    linarith only [hrx,hS.nonneg x hx 4,hS.nonneg x hx 5,hS.nonneg x hx 7]
+  have hu' : b * (u 0 - M 6) ≤ D := by
+    linarith only [ht,mul_le_mul_of_nonneg_left (hb₀ 0).2 hb.le]
+  have hov : b * y 0 * u 4 ≤ R * B := by
+    linarith only [hv,mul_le_mul_of_nonneg_left (hb₀ 4).2 (mul_pos hb (hy.1 0)).le]
+  apply le_of_mul_le_mul_left _ hQ
+  have hi := mul_le_mul_of_nonneg_right hkR (add_nonneg hd hB)
+  unfold Q at hi ⊢
+  linarith only [hi,congrArg (fun t => b * t) heq,
+    mul_le_mul_of_nonneg_left hu' (mul_nonneg (hk 8).le (hS.nonneg x hx 6)),
+    mul_le_mul_of_nonneg_left hxR (mul_nonneg (hk 8).le hd),
+    mul_le_mul_of_nonneg_left hov (hk 8).le,mul_nonneg
+      (mul_pos (mul_pos hb (hk 8)) (hy.1 0)).le (h 6).pos]
+
+
+
+/-- The abundance and stimulated output band require just one additional
+occupancy test, independent of the nucleotide and transfer rates. -/
+theorem two_percent_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+    (hy : Growth.PositiveSteady k m E R y)
+    (hr : 35 * E ≤ R) (hp : 0.24 * R ≤ y 6 + y 7)
+    (hp' : y 6 + y 7 ≤ 0.30 * R) (hocc : y 7 ≤ 0.02 * y 0) :
+    Global k m E R := by
+  have hh : y 7 ≤ 0.0625 * y 0 := by linarith only [hocc,hy.1 0]
+  rcases le_total (k 10) (15 * m) with ho|ho
+  · exact Copy.Center.Facet.catalytic hk hm hE hy hr (by linarith only [hr,hp]) hp'
+      (by linarith only [hh,hy.1 0]) (Or.inr ho)
+  rcases le_total (k 3 + k 4) (k 0) with ha|ha
+  · apply throughput_global hk hm hE hy hr hp hp' hh
+    have hf : cycleRate k m ≤ k 4 := by
+      apply (div_le_iff₀ (add_pos (add_pos (add_pos (hk 2) (hk 3)) (hk 4)) hm)).mpr
+      linarith only [mul_pos (hk 4) (hk 3),mul_pos (hk 4) (hk 4),mul_pos (hk 4) hm]
+    linarith only [hf,ha,hm,hk 3,hk 4]
+  rcases le_total (Sensor.ratio k) 2 with hα|hα
+  · exact Copy.Center.Facet.catalytic hk hm hE hy hr (by linarith only [hr,hp]) hp'
+      (by linarith only [hh,hy.1 0]) (Or.inl hα)
+  rcases le_total (donorExit k m (y 4)) (k 0) with hg|hg
+  · exact return_global hk hm hE hy hr hp hp' hh hg
+  rcases le_total (5 * loadRatio k m * E) R with hn|hn
+  · exact competition_global hk hm hE hy hr hp hp' hh hn
+  have hn : 7 ≤ loadRatio k m := by
+    apply le_of_mul_le_mul_right _ hE
+    linarith only [hn,hr]
+  obtain ⟨γ,θ,j,l,w,β,s,δ,q⟩ := balanced_exists hk hm hy
+  have hR : 0 < R := by linarith only [hr,hE]
+  have ht : y 4 + y 5 + y 6 + y 7 = R := congrFun (equilibrium_totals hm y hy.2) 1
+  apply global_of_attractor hk hm hE hR y hy
+  intro S hS _ v hv
+  obtain ⟨M,h⟩ := peaks_exist hS ⟨v,hv⟩ y
+  obtain ⟨U,hu⟩ := peaks hS ⟨v,hv⟩ y
+  let B := (U 4 + U 5) / y 4
+  have hB : 0 ≤ B := div_nonneg (add_nonneg (hu 4).pos (hu 5).pos) (hy.1 4).le
+  have hv' : y 4 * B = U 4 + U 5 := mul_div_cancel₀ _ (hy.1 4).ne'
+  let D := max (U 0) (E * (U 4 + U 5) / y 4)
+  have hX : U 0 ≤ D := le_max_left _ _
+  have hW : E * (U 4 + U 5) / y 4 ≤ D := le_max_right _ _
+  have h₃ (x) (hx : x ∈ S) : x 3 ≤ E := by
+    have he : x 0 + x 1 + x 2 + x 3 + x 5 + x 7 = E := congrFun (hS.totals x hx) 0
+    have h₀ := hS.nonneg x hx
+    linarith only [he,h₀ 0,h₀ 1,h₀ 2,h₀ 5,h₀ 7]
+  have hv₀ (x) (hx : x ∈ S) : |x 4 - y 4| ≤ U 4 + U 5 := by
+    have ht' : x 4 + x 5 + x 6 + x 7 = R := congrFun (hS.totals x hx) 1
+    have he : x 4 - y 4 = -(obs y 4 x + obs y 5 x) := by
+      norm_num [obs,Filters.read]
+      linarith only [ht,ht']
+    rw [he,abs_neg]
+    exact (abs_add_le _ _).trans (add_le_add ((hu 4).bound x hx) ((hu 5).bound x hx))
+  obtain ⟨hY,hC,hT⟩ := energy_stock hk hm hy hS hu h₃ hv₀ hX hW
+  have he : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E :=
+    congrFun (equilibrium_totals hm y hy.2) 0
+  have hstock : U 0 ≤ E * (U 4 + U 5) / y 4 := by
+    by_contra! hstock
+    have hD : 0 < D := lt_of_lt_of_le
+      (show 0 < U 0 by
+        have hi := mul_nonneg hE.le hB
+        rw [mul_div_assoc] at hstock
+        exact hi.trans_lt hstock) hX
+    have hV : E * U 4 ≤ y 4 * D := by
+      linarith only [(div_le_iff₀ (hy.1 4)).mp hW,mul_nonneg hE.le (hu 5).pos]
+    have he : y 0 + y 1 + y 2 + y 3 + y 5 + y 7 = E :=
+      congrFun (equilibrium_totals hm y hy.2) 0
+    have hH : U 6 ≤ 0.4 * D := by
+      by_contra! hh'
+      have hv' : 1 * y 0 * U 4 ≤ R * (0.76 * D) := by
+        have he' : y 0 ≤ E := by linarith only [he,hy.1 1,hy.1 2,hy.1 3,hy.1 5,hy.1 7]
+        linarith only [hV,mul_le_mul_of_nonneg_right he' (hu 4).pos,
+          mul_le_mul_of_nonneg_right (show y 4 ≤ 0.76 * R by linarith only [ht,hp,hy.1 5]) hD.le]
+      have hi := turnover_removal hk hm hy hS hu hr hp hh zero_lt_one
+        (by positivity : 0 ≤ 0.6 * D) (by linarith only [hX,hh']) hv' (by positivity)
+      linarith only [hi,hh',hD]
+    have h₀ : D ≤ loadRatio k m * (D - U 6) := by
+      linarith only [mul_le_mul_of_nonneg_right hn
+        (show 0 ≤ D - U 6 by linarith only [hH,hD]),hH,hD]
+    have he' (x) (hx : x ∈ S) : x 3 * |x 4 - y 4| ≤ y 4 * D := by
+      linarith only [mul_le_mul (h₃ x hx) (hv₀ x hx) (abs_nonneg _) hE.le,
+        (div_le_iff₀ (hy.1 4)).mp hW]
+    have hx : U 0 < D := by
+      by_contra! h'
+      have hi := le_antisymm hX h'
+      rw [← hi] at h₀ he' hY hD
+      exact (q.fast_stock hk hm hy hS hu ha hg he' hY hD).not_ge h₀
+    exact hx.not_ge (max_le le_rfl hstock.le)
+  have hd : D = E * B := by
+    unfold D B
+    rw [max_eq_right hstock,mul_div_assoc]
+  rw [hd] at hX hY hC hT hW
+  have hj := q.donor_quarter hk hm hy hS hu h₃ hv₀ hW hY
+  have hn₀ := q.hn₀
+  have h₀ := hy.1 0
+  have ha' : y 0 ≤ E := by linarith only [he,hy.1 1,hy.1 2,hy.1 3,hy.1 5,hy.1 7]
+  have hvn : y 0 * U 4 ≤ R * (0.76 * y 0 * B) := by
+    linarith only [congrArg (fun t => y 0*t) hv',mul_nonneg h₀.le (hu 5).pos,
+      mul_le_mul_of_nonneg_right (show y 4 ≤ 0.76 * R by linarith only [hp,ht,hy.1 5])
+        (mul_nonneg h₀.le hB)]
+  have h₆ : U 6 ≤ 0.15 * (E * B) := by
+    have hi := double_removal hk hm hy hS hu hr hp hocc zero_lt_one
+      (show 0 ≤ E * B by positivity) (by linarith only [hX,(hu 6).pos])
+      (show 1 * y 0 * U 4 ≤ R * (0.76 * y 0 * B) by linarith only [hvn]) (by positivity)
+    linarith only [hi,mul_le_mul_of_nonneg_right ha' hB,mul_nonneg hE.le hB]
+  have hgap : loadRatio k m * (U 0 - U 6) ≤
+      (0.585 * loadRatio k m * y 0 + 11.5 * E) * B := by
+    have hi := q.stock_gap hk hm hE hy hS hu hr hp' ho hh hX hY hC
+      (by linarith only [h₆,mul_nonneg hE.le hB]) hj hT
+    apply le_of_mul_le_mul_left _ hE
+    linarith only [hi]
+  have hrem : loadRatio k m * U 6 ≤ 0.115 * loadRatio k m * y 0 * B + 1 * E * B := by
+    have hi := double_removal hk hm hy hS hu hr hp hocc hn₀ (by positivity) hgap
+      (show loadRatio k m * y 0 * U 4 ≤ R * (0.76 * loadRatio k m * y 0 * B) by
+        linarith only [mul_le_mul_of_nonneg_left hvn hn₀.le]) (by positivity)
+    linarith only [hi,mul_nonneg hE.le hB,mul_nonneg (mul_pos hn₀ h₀).le hB]
+  have hsmall : U 6 ≤ 0.5 * y 0 * B := by
+    have hlocal : U 0 - U 6 ≤ 5.1 * y 0 * B := by
+      rcases le_total E (5.1 * y 0) with hsmall|hlarge
+      · linarith only [hX,mul_le_mul_of_nonneg_right hsmall hB,(hu 6).pos]
+      have hG : 0.8 * E ≤ y 1 + y 2 + y 3 + y 5 := by
+        linarith only [he,hlarge,hocc,hy.1 0]
+      have hw : 4 * w * E ≤ 5.1 * loadRatio k m * (k 0 + m) * y 0 := by
+        linarith only [mul_le_mul_of_nonneg_left hG q.hw.le,q.flux,(load_eq hk hm hy).2.2.1,
+          mul_le_mul_of_nonneg_left hocc (mul_pos hn₀ hm).le,
+          mul_pos (mul_pos hn₀ (hk 0)) (hy.1 0),mul_pos (mul_pos hn₀ hm) (hy.1 0)]
+      apply le_of_mul_le_mul_left _ (mul_pos hn₀ (add_pos (hk 0) hm))
+      linarith only [q.series_stock hk hm hy hS hu ha h₃ hv₀ hW hX hY,
+        mul_le_mul_of_nonneg_right hw hB]
+    have hi := double_removal hk hm hy hS hu hr hp hocc zero_lt_one
+      (show 0 ≤ 5.1 * y 0 * B by positivity) (by linarith only [hlocal])
+      (show 1 * y 0 * U 4 ≤ R * (0.76 * y 0 * B) by linarith only [hvn]) (by positivity)
+    linarith only [hi,mul_nonneg h₀.le hB]
+  have hcap : B ≤ 1.2 := by
+    obtain ⟨x,hx,hx'⟩ := (hu 4).attained
+    obtain ⟨z,hz,hz'⟩ := (hu 5).attained
+    have tx : x 4 + x 5 + x 6 + x 7 = R := congrFun (hS.totals x hx) 1
+    have tz : z 0 + z 1 + z 2 + z 3 + z 5 + z 7 = E := congrFun (hS.totals z hz) 0
+    have nx := hS.nonneg x hx
+    have nz := hS.nonneg z hz
+    have h₄ : U 4 ≤ 0.76 * R := by
+      rw [← hx']
+      norm_num [obs,Filters.read]
+      rw [abs_le]
+      constructor <;> linarith only [hp,hp',hr,hE,tx,nx 4,nx 5,nx 6,nx 7]
+    have h₅ : U 5 ≤ E := by
+      rw [← hz']
+      norm_num [obs,Filters.read]
+      rw [abs_le]
+      constructor <;> linarith only [tz,he,nz 0,nz 1,nz 2,nz 3,nz 5,nz 7,
+        hy.1 0,hy.1 1,hy.1 2,hy.1 3,hy.1 5,hy.1 7]
+    apply le_of_mul_le_mul_left _ (hy.1 4)
+    linarith only [h₄,h₅,hv',ht,hp',he,hr,hE,hy.1 0,hy.1 1,hy.1 2,hy.1 3,hy.1 7]
+  have hzero : U 6 = 0 := by
+    rcases hB.eq_or_lt with he|he
+    · rw [← he,mul_zero,mul_zero] at h₆
+      exact le_antisymm h₆ (hu 6).pos
+    exact (q.tilted_output hk hm hy hS hu hr hp' ho (by linarith only [hocc,hy.1 0])
+      hn hT hcap he hv' hX hrem h₆ hY hC hj hsmall).elim
+  have hz : M 5 = 0 := by
+    obtain ⟨x,hx,he⟩ := (h 5).attained
+    exact le_antisymm (he.ge.trans (((hu 6).bound x hx).trans_eq hzero)) (h 5).pos
+  obtain ⟨h₀,hz',ht',hv',hd⟩ := comparison hk hm hy hS h (recycle_bounds hk hm hy)
+  rw [hz,mul_zero] at h₀ hz' ht' hv' hd
+  apply recover hk hm hy hS hv
+  intro i
+  apply abs_nonpos_iff.mp
+  apply ((h i).bound v hv).trans
+  fin_cases i <;> norm_num <;> first | assumption | exact hz.le
+
+
+/-- A rate test using only the top of the equilibrium output interval. -/
+theorem two_percent_test (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+    (hy : Growth.PositiveSteady k m E R y)
+    (hr : 35 * E ≤ R) (hp : 0.24 * R ≤ y 6 + y 7)
+    (hp' : y 6 + y 7 ≤ 0.30 * R)
+    (hc : 15 * k 8 * R ≤ k 9 + k 10 + m) :
+    Global k m E R := by
+  apply two_percent_global hk hm hE hy hr hp hp'
+  have h₇ := hy.2 7
+  norm_num [envz_field] at h₇
+  apply le_of_mul_le_mul_left _ (add_pos (add_pos (hk 9) (hk 10)) hm)
+  linarith only [h₇,mul_le_mul_of_nonneg_right hc (hy.1 0).le,
+    mul_le_mul_of_nonneg_left hp' (mul_pos (hk 8) (hy.1 0)).le,
+    mul_pos (mul_pos (hk 8) (hy.1 0)) (hy.1 7)]
+
+/-- Intermediate competition at 1.6 percent occupancy. -/
+theorem two_percent_example :
+    ∃ (k : Fin 11 → ℝ) (y : State), (∀ i, 0 < k i) ∧
+      Growth.PositiveSteady k 1 1 35 y ∧ Global k 1 1 35 ∧
+      y 0 = 0.5 ∧ y 6 + y 7 = 0.27 * 35 ∧ k 0 = 1 ∧
+      loadRatio k 1 = 20 ∧ k 10 * y 7 = 10.41 ∧
+      0.01 * y 0 < y 7 ∧ 15 * k 8 * 35 ≤ k 9 + k 10 + 1 ∧
+      90 < cycleRate k 1 ∧ 60 < donorExit k 1 (y 4) := by
+  let y : State := ![0.5,0.092,0.1,0.1,25.35,0.2,9.442,0.008]
+  let k : Fin 11 → ℝ := ![1,1.008/0.092,20.36/0.092,1,201.6,20.26/(0.1*25.35),1,
+    19.86/0.2,10.426/(0.5*9.442),1,10.41/0.008]
+  have hk : ∀ i, 0 < k i := by intro i; fin_cases i <;> norm_num [k]
+  have hy : Growth.PositiveSteady k 1 1 35 y := by
+    constructor
+    · intro i; fin_cases i <;> norm_num [y]
+    unfold Growth.Steady
+    rw [envz_field]
+    intro i
+    fin_cases i <;> norm_num [k,y]
+  refine ⟨k,y,hk,hy,?_,?_⟩
+  · apply two_percent_test hk zero_lt_one zero_lt_one hy
+    all_goals norm_num [k,y]
+  norm_num [k,y,loadRatio,cycleRate,donorExit]
+
+end LeanTheory.CRN.Design.Critical.Driven

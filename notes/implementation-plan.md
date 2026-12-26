@@ -91,6 +91,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Arbitrary sensor partition](reasoning/2026-12-19-global-convergence/268_partition.md) treats high competition via a combined kinetic test.
 [All competition ratios](reasoning/2026-12-19-global-convergence/269_band.md) reduces the additional conditions in the stimulated band to 400h≤a.
 [One percent removal occupancy](reasoning/2026-12-19-global-convergence/270_one_percent.md) improves the all-competition test to 100h≤a.
+[Reweighted removal](reasoning/2026-12-19-global-convergence/271_reweighted.md) improves the stimulated-band condition to 50h≤a.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

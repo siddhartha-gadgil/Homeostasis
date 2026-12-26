@@ -813,3 +813,4 @@ without certified integration error bounds.
 [268](268_partition.md) removes the ADP fraction ceiling at na≥300E and 100h≤a.
 [269](269_band.md) covers every competition ratio at 400h≤a with no other sensor comparison.
 [270](270_one_percent.md) allows 100h≤a at every competition ratio.
+[271](271_reweighted.md) cancels the direct complex error in the residual and allows 50h≤a at all competition ratios.

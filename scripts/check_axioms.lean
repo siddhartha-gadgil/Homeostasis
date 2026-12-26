@@ -1254,3 +1254,12 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.one_percent_global
 #print axioms LeanTheory.CRN.Design.Critical.Driven.one_percent_test
 #print axioms LeanTheory.CRN.Design.Critical.Driven.one_percent_example
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.removal_row
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.tilted_gap
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.tilted_input
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.tilted_stock
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.tilted_output
+#print axioms LeanTheory.CRN.Design.Critical.Driven.double_removal
+#print axioms LeanTheory.CRN.Design.Critical.Driven.two_percent_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.two_percent_test
+#print axioms LeanTheory.CRN.Design.Critical.Driven.two_percent_example
