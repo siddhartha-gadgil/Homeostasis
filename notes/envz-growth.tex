@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 0e28f77143a9f57d6fcd4aa08b09a19e97c60335/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 9e273d3435949d81c34c191d7abe3038099eec3e/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 0e28f77143a9f57d6fcd4aa08b09a19e97c60335/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 9e273d3435949d81c34c191d7abe3038099eec3e/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -41,7 +41,7 @@ model, one closed and one growing, identify all eleven shared rate
 constants up to the growth time scale. Lean verifies global well-posedness.
 At positive growth, at least $35$-fold OmpR excess and
 $24$--$30\%$ equilibrium phosphorylation, global asymptotic stability
-follows if the removal complex is at most $1/40$ as abundant as
+follows if the removal complex is at most $1/25$ as abundant as
 uncomplexed ADP-bound EnvZ, at any nucleotide competition ratio.
 These hypotheses lack joint experimental verification.
 Separately, when seven first-order rates are near a common value,
@@ -135,7 +135,7 @@ growth rates and totals remains open.
 For $m>0$, $I/E\ge35$ and $24$--$30\%$ phosphorylation,
 one further comparison suffices at all nucleotide competition
 ratios. It suffices that the OmpR-P removal complex be at most
-$2.5\%$ as abundant as uncomplexed ADP-bound EnvZ
+$4\%$ as abundant as uncomplexed ADP-bound EnvZ
 (Theorem~\ref{thm:singleband}). Counts \cite{CI} and fractions
 \cite{BWS} leave these pools unresolved.
 
@@ -369,9 +369,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 0e28f77143a9f57d6fcd4aa08b09a19e97c60335/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 9e273d3435949d81c34c191d7abe3038099eec3e/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 0e28f77143a9f57d6fcd4aa08b09a19e97c60335/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 9e273d3435949d81c34c191d7abe3038099eec3e/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9990,7 +9990,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 0e28f77143a9f57d6fcd4aa08b09a19e97c60335/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 9e273d3435949d81c34c191d7abe3038099eec3e/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10537,7 +10537,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 0e28f77143a9f57d6fcd4aa08b09a19e97c60335/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 9e273d3435949d81c34c191d7abe3038099eec3e/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -18599,7 +18599,7 @@ competition ratios. It leaves the total ADP-bound fraction free.
 For any positive kinetics and growth suppose
 \[
  I\ge35E,\qquad 0.24I\le P_*=y_*+h_*\le0.30I,\qquad
- 40h_*\le a_* .
+ 25h_*\le a_* .
 \]
 Then the positive equilibrium is globally asymptotically stable from
 every nonnegative start, uniformly attracting compact sets at fixed
@@ -18608,13 +18608,13 @@ ADP release, phosphate supply, transfer or donor occupancy.
 \end{theorem}
 
 \begin{corollary}[Removal kinetics alone within the abundance and output range]
-In Theorem~\ref{thm:singleband} one may replace $40h_*\le a_*$
-by $12kI\le N+O+m$.
+In Theorem~\ref{thm:singleband} one may replace $25h_*\le a_*$
+by $7.5kI\le N+O+m$.
 \end{corollary}
 \begin{proof}
 Use $Qh_*=ka_*y_*$ with $Q=N+O+m$ and $y_*\le0.30I$.
 \end{proof}
-\proofs{\lean{EnvZDrivenReweighted}{698}{fortieth_test}.}
+\proofs{\lean{EnvZDrivenReweighted}{755}{four_percent_test}.}
 
 Mattison and Kenney reported weaker binding of phosphorylated OmpR
 to soluble EnvZc \cite{MK}. Yoshida et al.\ found similar affinities
@@ -18629,7 +18629,9 @@ two ranges separately and do not establish all three hypotheses together.
 The key is to count a bound OmpR-P molecule with a different
 weight when estimating the loss of phosphate. This lets the removal
 term depend on the entire ADP-bound pool even as the complex
-exchanges molecules with the free pools.
+exchanges molecules with the free pools. For a large excursion,
+sensor conservation also limits how much of a change in total
+phosphorylation can be hidden by binding to EnvZ.
 
 \begin{lemma}[Reweighted removal identity]
 For positive rates and growth let $\eta=O/(Q+ky_*)$ and put
@@ -18664,32 +18666,32 @@ $X_0\le Eb_0$ without using the competition ceiling.
 Hence $Y\le2Eb_0$, $T,C_0\le3Eb_0$ and $b_0\le1.2$.
 
 \emph{Bounding the removal complex.}
-Put $D_0=Eb_0$. Since $y_*\ge0.236I$, $kI\le0.106Q$.
+Put $D_0=Eb_0$. Since $y_*\ge0.236I$, $kI\le0.17Q$.
 The complex peak comparison gives
 \[
- H_0\le0.187D_0,\qquad nH_0\le0.143na_*b_0+1.22D_0,\qquad
- H_0\le0.63a_*b_0 .
+ H_0\le0.30D_0,\qquad nH_0\le0.23na_*b_0+1.96D_0,\qquad
+ H_0\le1.014a_*b_0 .
 \]
-Indeed multiply $X_0-H_0+a_*V/I$ by $0.106$, using
+Indeed multiply $X_0-H_0+a_*V/I$ by $0.17$, using
 $a_*V/I\le0.76a_*b_0$ and, for the second bound,
 $n(X_0-H_0)\le0.585na_*b_0+11.5D_0$
 from Theorem~\ref{thm:signedstock}. For the third,
-$X_0-H_0\le5.13a_*b_0$ directly if $E\le5.13a_*$. Otherwise
+$X_0-H_0\le5.2a_*b_0$ directly if $E\le5.2a_*$. Otherwise
 $G_*\ge0.8E$ and $wG_*=n[(A+m)a_*+mh_*]$ gives
-$4wE\le5.13n(A+m)a_*$. Apply the combined time estimate
+$4wE\le5.2n(A+m)a_*$. Apply the combined time estimate
 $n(A+m)(X_0-H_0)\le4wD_0$ of Theorem~\ref{thm:seriestimes}.
-\proofs{\lean{EnvZDrivenReweighted}{485}{double_removal}.}
+\proofs{\lean{EnvZDrivenReweighted}{542}{double_removal}.}
 
 \emph{Comparing the peaks with the same sign.}
 Assume $b_0>0$. At a peak $u$ of $|\Delta W_\eta|$ choose
 $\varepsilon=\pm1$ with $\varepsilon\Delta W_\eta(u)=|\Delta W_\eta(u)|$.
 The correction from $P$ to $W_\eta$ has deviation at most
-$2.75D_0+H_0\le2.94D_0$. Using $V=r_*b_0-C_0$ gives
+$(2.75-2\theta)D_0+H_0\le(3.05-2\theta)D_0$. Using $V=r_*b_0-C_0$ gives
 \[
- \varepsilon\Delta W_\eta(u)\ge(r_*-5.94E)b_0,\qquad
- \varepsilon\Delta P(u)\ge(r_*-8.88E)b_0 .
+ \varepsilon\Delta W_\eta(u)\ge(r_*-(6.05-2\theta)E)b_0,\qquad
+ \varepsilon\Delta P(u)\ge(r_*-9.10E)b_0 .
 \]
-In particular $\varepsilon\Delta y(u)\ge1.37y_*b_0$ and
+In particular $\varepsilon\Delta y(u)\ge1.34y_*b_0$ and
 $\varepsilon\Delta r(u)\le0$.
 At a maximum $v$ of $\varepsilon\mathcal L$ the drift signs give
 $|\Delta P(v)|\le3D_0$. Retain the ATP and donor quarter bounds
@@ -18705,11 +18707,11 @@ $v$. By maximality,
  \begin{aligned}
  (1-s)\varepsilon[Z(v)-Z(u)]
  &\ge\varepsilon[\mathcal D(u)-\mathcal D(v)]\\
- &\ge(r_*-11.88E+2\theta E-0.374\delta E)b_0\\
- &\ge(10.9+2\theta)D_0\ge2K_0+1.4D_0 .
+ &\ge(r_*-12.10E+4\theta E-0.60\delta E)b_0\\
+ &\ge(10.3+4\theta)D_0\ge2K_0+2.1D_0 .
  \end{aligned}
 \]
-Here $r_*\ge0.70I-E\ge22.83E+0.374\delta E$ since
+Here $r_*\ge0.70I-E\ge22.44E+0.60\delta E$ since
 $\delta E\le E+(E+0.30I)/15$.
 Take $z=v$ for negative sign and a maximum of $Z$ for positive
 sign. In the latter case $X(z)\ge0.83a_*$ by the mixed maximum
@@ -18720,7 +18722,7 @@ argument of Theorem~\ref{thm:scarceadp}.
 \emph{Controlling the adverse stock change at $u$.}
 Write $d_u=-\varepsilon\Delta X(u)$.
 Since $|\Delta Z+n\Delta X|\le K_0$, the gap gives
-$nd_u+1.4D_0\le|\Delta Z(z)|-K_0$.
+$nd_u+2.1D_0\le|\Delta Z(z)|-K_0$.
 To bound the donor term in the signed comparison, let $\xi$
 maximize $|\Delta Z|$ and let $\sigma$ be its sign. Only
 $\sigma\Delta X(\xi)<0$ requires an upper bound on free EnvZ-P,
@@ -18729,85 +18731,111 @@ For $\sigma=-1$ conservation gives $p(\xi)\le G(\xi)<G_*$.
 For $\sigma=1$ this point maximizes $Z$, so
 $r(\xi)\ge0.83r_*$ and the stationary mixed equation gives
 \[
- 0.83wG(\xi)\le n(A+m)X(\xi)\le1.025n(A+m)a_*\le1.025wG_* .
+ 0.83wG(\xi)\le n(A+m)X(\xi)\le1.04n(A+m)a_*\le1.04wG_* .
 \]
-Thus $p(\xi)\le1.235G_*$ in either case. Using the bound only
+Thus $p(\xi)\le1.254G_*$ in either case. Using the bound only
 where it is needed avoids a factor $(1+n)/n$ in extending the
 estimate to the entire core.
 \proofs{\lean{EnvZDrivenSignedPeak}{95}{BalanceRow.signed_mixed_local},
 \lean{EnvZDrivenReweighted}{173}{BalanceRow.top_donor}.}
 
-Since $11.5E+0.374\delta E\le0.52r_*$, the signed input
+Since $11.5E+0.60\delta E\le0.535r_*$, the signed input
 estimate of Theorem~\ref{thm:signedstock} at $z$ now gives, with
 $L_0=w+n(A+m)$,
 \[
- L_0 E(nd_u+1.4D_0)\le n[EnAH_0+0.52w(1.235G_*)D_0] .
+ L_0 E(nd_u+2.1D_0)\le n[EnAH_0+0.535w(1.254G_*)D_0] .
 \]
-Using $wE\le L_0 X_*$, $EnA\le1.03L_0G_*$
-and the bound on $nH_0$ gives $Ed_u\le0.82a_*G_*b_0$ since
-$0.52\cdot1.235\cdot1.025+0.143\cdot1.03<0.82$.
-Consequently for $\kappa=0.82a_*/E$,
+Using $wE\le L_0 X_*$, $EnA\le1.05L_0G_*$
+and the bound on $nH_0$ gives $Ed_u\le0.94a_*G_*b_0$ since
+$0.535\cdot1.254\cdot1.04+0.23\cdot1.05<0.94$.
+Consequently for $\kappa=0.94a_*/E$,
 \[
- d_u\le\kappa G_*b_0,\qquad d_u+\kappa X_*b_0\le0.82a_*b_0 .
+ d_u\le\kappa G_*b_0,\qquad d_u+\kappa X_*b_0\le0.94a_*b_0 .
 \]
 \proofs{\lean{EnvZDrivenReweighted}{147}{BalanceRow.tilted_input},
 \lean{EnvZDrivenReweighted}{220}{BalanceRow.tilted_stock}.}
 
-If $\varepsilon=1$ and $b_0\le0.11$, then
-$d_u\le0.091a_*$ and $H_0\le0.07a_*$, so $a(u)\ge0.63a_*$.
-For $\varepsilon=1$ and $b_0\ge0.11$, the gap is at least
-$10.9D_0\ge E+1.22D_0$. Since $0\le Z+nX\le E$,
-$nX(u)\ge0.83na_*+1.22D_0$.
-Subtract $nh(u)\le nh_*+0.143na_*b_0+1.22D_0$
-and use $b_0\le1.2$ to obtain the same lower bound.
-Whenever $a(u)\ge0.63a_*$, the inequality $1.37\cdot0.63>0.82$
-gives
+\emph{Large excursions of free OmpR-P.}
+Every sensor coefficient in $W_\eta-y$ lies in $[0,1]$.
+Consequently $0\le W_\eta-y\le E$. At a point attaining $V$ this
+gives $V\le|\Delta W_\eta(u)|+E+H_0$. For $\varepsilon=1$,
+using $C_0\le E$,
+\[
+ \Delta y(u)\ge V-2E-H_0\ge r_*b_0-3E-H_0 .
+\]
+This estimate complements the bound proportional to $b_0$.
+
+We claim
 \[
  \varepsilon[a(u)\Delta y(u)+y_*\Delta X(u)]\ge\kappa X_*y_*b_0 .
 \]
-Otherwise $\varepsilon=-1$ and $\varepsilon\Delta a(u)\ge0$,
-so expanding the product with $y(u)\ge0$ bounds the left side
-below by $a_*\varepsilon\Delta y(u)-y_*H_0$.
-For $\kappa\le0.7$ use $H_0\le0.63a_*b_0$ and $X_*\le1.025a_*$.
-For $\kappa\ge0.7$ use $a_*\ge0.8E$ and $H_0\le0.187Eb_0$.
-Both give $H_0+\kappa X_*b_0\le1.37a_*b_0$, proving the claim.
+If $a(u)\ge0.705a_*$ this follows from $0.705\cdot1.34>0.94$.
+For $\varepsilon=1$ and $b_0\le0.13$, we have $d_u\le0.123a_*$
+and $H_0\le1.014a_*b_0$, giving this lower bound on $a(u)$.
+For larger $b_0$ the gap is at least $10.3D_0\ge E+1.96D_0$.
+Since $0\le Z+nX\le E$, we get $nX(u)\ge0.83na_*+1.96D_0$.
+Subtracting $nh(u)\le nh_*+0.23na_*b_0+1.96D_0$ yields
+$a(u)\ge(0.79-0.23b_0)a_*$, sufficient up to $b_0=0.36$.
+On $[0.36,1.2]$, the new estimate and $r_*\ge0.70I-E$,
+$y_*\le0.30I$, $I\ge35E$ give
+$10.5\Delta y(u)\ge(23.2b_0-3)y_*$.
+Concavity and the two endpoint values give
+\[
+ (0.79-0.23b_0)(23.2b_0-3)\ge0.94\cdot10.5b_0 .
+\]
+Hence $a(u)\Delta y(u)\ge0.94a_*y_*b_0$, proving the claim
+also for these excursions.
+
+For $\varepsilon=-1$ and $a(u)<0.705a_*$, expand the product
+using $\varepsilon\Delta a(u)\ge0$ and $y(u)\ge0$. The left side
+of the claim is at least $a_*\varepsilon\Delta y(u)-y_*H_0$.
+When $\kappa\le0.31$, $H_0\le1.014a_*b_0$ and $X_*\le1.04a_*$
+give $H_0+\kappa X_*b_0\le1.34a_*b_0$. Otherwise
+$(\kappa-0.31)(E-a_*)\ge0$ gives
+$\kappa a_*\le1.25a_*-0.31E$. Thus
+$0.30E+1.04\kappa a_*\le1.34a_*$, giving the same result.
 As before $\varepsilon\Delta(M+P)(u)>\kappa(M_*+P_*)b_0$.
 Thus in $W_\eta'$ the combined loss exceeds
 $\kappa wG_*b_0$, whereas $\varepsilon w\Delta G(u)=wd_u$
 is at most this amount. This contradicts stationarity.
 Zero radius gives the equilibrium by reconstruction.
 \end{proof}
-\proofs{\lean{EnvZDrivenReweighted}{342}{BalanceRow.tilted_output},
-\lean{EnvZDrivenReweighted}{530}{fortieth_global},
-\gc{272_local_donor.md}{free donor at the mixed peak}.}
+\proofs{\lean{EnvZDrivenReweighted}{345}{BalanceRow.residual_range},
+\lean{EnvZDrivenReweighted}{361}{BalanceRow.tilted_output},
+\lean{EnvZDrivenReweighted}{587}{four_percent_global},
+\gc{273_excursions.md}{large output excursions}.}
 
 \begin{proposition}[Small removal complex with substantial flux]
 Both versions of the test hold in a model example at $27\%$
 phosphorylation with catalytic removal exceeding dilution loss
-and $h_*/a_*=0.022$, above the earlier cutoff $1/50$.
+and $h_*/a_*=0.035$, above the earlier cutoff $1/40$.
 \end{proposition}
 \begin{proof}
 Take $E=m=1$, $I=35$ and
 \[
  (a_*,z_*,t_*,p_*,r_*,c_*,y_*,h_*)=
- (0.5,0.089,0.1,0.1,25.35,0.2,9.439,0.011).
+ (0.5,0.0825,0.1,0.1,25.35,0.2,9.4325,0.0175).
 \]
-Set $A=D=U=N=1$, $F=202.2$, $B=1.011/z_*$,
-$C=20.42/z_*$ and
+Set $A=D=U=N=1$, $F=203.5$, $B=1.0175/z_*$,
+$C=20.55/z_*$ and
 \[
- b=\frac{20.32}{p_*r_*},\quad J=\frac{19.92}{c_*},\qquad
- k=\frac{10.492}{a_*y_*},\quad O=\frac{10.47}{h_*}.
+ b=\frac{20.45}{p_*r_*},\quad J=\frac{20.05}{c_*},\qquad
+ k=\frac{10.635}{a_*y_*},\quad O=\frac{10.6}{h_*}.
 \]
-Substitution gives $n=20$, $f=20.22/0.189>90$ and
-$g=19.92/0.3>60$. Here $40h_*=0.44<a_*$ and
-$12kI/Q=12Ih_* /(a_*y_*)<1<15kI/Q$, while
-$Oh_*=10.47>9.75=m(M_*+P_*)$.
+Substitution gives $n=20$, $f=20.35/0.1825>90$ and
+$g=20.05/0.3>60$. Here $25h_*=0.4375<a_*$ and
+$7.5kI/Q=7.5Ih_* /(a_*y_*)<1<12kI/Q$, while
+$Oh_*=10.6>9.75=m(M_*+P_*)$.
 \end{proof}
-\proofs{\lean{EnvZDrivenReweighted}{756}{fortieth_example}.
+\proofs{\lean{EnvZDrivenReweighted}{857}{four_percent_example}.
+The $2.5\%$ case \gc{272_local_donor.md}{using the local donor bound},
+\lean{EnvZDrivenReweighted}{770}{fortieth_global},
+\lean{EnvZDrivenReweighted}{779}{fortieth_test},
+\lean{EnvZDrivenReweighted}{832}{fortieth_example}.
 The two percent case \gc{271_reweighted.md}{with reweighted removal},
-\lean{EnvZDrivenReweighted}{713}{two_percent_global},
-\lean{EnvZDrivenReweighted}{722}{two_percent_test},
-\lean{EnvZDrivenReweighted}{732}{two_percent_example}.
+\lean{EnvZDrivenReweighted}{789}{two_percent_global},
+\lean{EnvZDrivenReweighted}{798}{two_percent_test},
+\lean{EnvZDrivenReweighted}{808}{two_percent_example}.
 The one percent case \gc{270_one_percent.md}{with the original weight},
 \lean{EnvZDrivenCoincident}{69}{BalanceRow.reserve_gap},
 \lean{EnvZDrivenCoincident}{164}{BalanceRow.reserve_stock},
@@ -20013,7 +20041,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 0e28f77143a9f57d6fcd4aa08b09a19e97c60335/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 9e273d3435949d81c34c191d7abe3038099eec3e/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -20387,7 +20415,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 0e28f77143a9f57d6fcd4aa08b09a19e97c60335/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 9e273d3435949d81c34c191d7abe3038099eec3e/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -20429,8 +20457,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 0e28f77143a9f57d6fcd4aa08b09a19e97c60335/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 0e28f77143a9f57d6fcd4aa08b09a19e97c60335/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 9e273d3435949d81c34c191d7abe3038099eec3e/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 9e273d3435949d81c34c191d7abe3038099eec3e/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -20657,7 +20685,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 0e28f77143a9f57d6fcd4aa08b09a19e97c60335/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 9e273d3435949d81c34c191d7abe3038099eec3e/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
@@ -20729,7 +20757,7 @@ Theorem~\ref{thm:abundance35} requires no sensor occupancy or
 flux data given the kinetic and phosphorylation conditions.
 At positive growth, $I/E\ge35$ and $24$--$30\%$ phosphorylation,
 Theorem~\ref{thm:singleband} needs only one additional removal
-comparison. Either $40h_*\le a_*$ or $12kI\le N+O+m$ suffices.
+comparison. Either $25h_*\le a_*$ or $7.5kI\le N+O+m$ suffices.
 It remains open whether abundance and phosphorylation
 alone suffice in this range.
 In the limit of rare ADP binding, Theorem~\ref{thm:rarecomplete}
