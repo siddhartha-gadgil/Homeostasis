@@ -8,8 +8,8 @@ PROBLEM_SOLVING / WITH_LEAN / AUTONOMOUS. Principal target is local exponential 
 
 ## Lean coverage, 26 December 2026
 
-The remaining external inputs to the local proof are strict positivity of
-Hurwitz minors 4 and 5. The goal is to remove those inputs in order.
+The sole remaining external input for local stability is strict positivity of
+the fifth Hurwitz minor at a positive equilibrium.
 The following modules all use the namespace
 `LeanTheory.CRN.Design.Growth.Jacobian`.
 
@@ -30,3 +30,6 @@ The following modules all use the namespace
   prove the third minor positive at every positive state. The remaining
   inputs are explicit in `of_two_minors`. See the
   [grouped proof](06_third_minor.md) for the algebra and growth shift.
+- [GrowthFourth](../../../LeanTheory/Design/EnvZGrowthFourth.lean)
+  derives the fourth sign from the fifth. The [determinant argument](07_fourth_minor.md)
+  reduces the local conclusion to the single hypothesis of `of_fifth`.
