@@ -1176,3 +1176,13 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.throughput_global
 #print axioms LeanTheory.CRN.Design.Critical.Driven.throughput_test
 #print axioms LeanTheory.CRN.Design.Critical.Driven.throughput_example
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.donor_quarter
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.exit_drift
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.exit_cost
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.exit_stock
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.donor_amount
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.exit_control
+#print axioms LeanTheory.CRN.Design.Critical.Driven.donor_exit_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.donor_exit_test
+#print axioms LeanTheory.CRN.Design.Critical.Driven.donor_exit_family
+#print axioms LeanTheory.CRN.Design.Critical.Driven.donor_exit_unbounded

@@ -803,3 +803,4 @@ without certified integration error bounds.
 [258](258_cross_peak.md) bounds free ADP-bound sensor by comparing two maxima independently of the release rate.
 [259](259_filter_energy.md) improves the uniform donor gain from three to two by a joint energy at simultaneous filter readings.
 [260](260_throughput.md) proves global stability even when ADP release falls below effective ATP throughput and 16h≤a.
+[261](261_donor_exit.md) replaces the throughput ceiling by a transfer comparison at fixed or growing competition.

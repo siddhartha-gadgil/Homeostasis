@@ -81,6 +81,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Mixed and balanced peaks](reasoning/2026-12-19-global-convergence/258_cross_peak.md) bound free sensor on complete trajectories without a release test.
 [Joint filter energy](reasoning/2026-12-19-global-convergence/259_filter_energy.md) gives a weighted donor bound for every rate ordering.
 [Release below throughput](reasoning/2026-12-19-global-convergence/260_throughput.md) proves global stability under 16h≤a and 3f≤4A+m.
+[Effective transfer](reasoning/2026-12-19-global-convergence/261_donor_exit.md) permits unbounded ATP throughput relative to release at n≥4 and 3g≤4A.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal
