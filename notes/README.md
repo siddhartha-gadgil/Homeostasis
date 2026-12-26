@@ -5,6 +5,8 @@ development, dependencies, barriers and the boundary between exploratory and Lea
 Domain projects should add topic-specific notes here rather than treating notes only as coding
 instructions.
 
+- [Global asymptotic stability and growth-dependent robustness in the EnvZ–OmpR model](envz-growth.tex)
+  is a single LaTeX file. If the preview ends early, [open the complete source](https://raw.githubusercontent.com/siddhartha-gadgil/Homeostasis/main/notes/envz-growth.tex).
 - [`implementation-plan.md`](implementation-plan.md): registries for multiple goals, questions and
   notes, their dependency graph, priorities, evidence gates and progress log.
 - [`note-template.md`](note-template.md): required metadata and sections for a research note,
