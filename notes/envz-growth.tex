@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 96d10ca1db21aa3b57d1bec060ea1102d0ac5995/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo a2f3593a73357bd853412bdea10f05d3d72dd73a/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 96d10ca1db21aa3b57d1bec060ea1102d0ac5995/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo a2f3593a73357bd853412bdea10f05d3d72dd73a/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -38,11 +38,11 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \begin{abstract}
 Two exact positive equilibrium vectors of the eight-species EnvZ--OmpR
 model, one closed and one growing, identify all eleven shared rate
-constants up to the growth time scale. Lean verifies global
-well-posedness and a stability test using equilibrium concentrations
-alone. At positive growth, at least $35$-fold OmpR excess, at most
-$30\%$ phosphorylation and two small sensor pool bounds suffice for
-global asymptotic stability without rate or flux measurements.
+constants up to the growth time scale. Lean verifies global well-posedness.
+At positive growth, at least $35$-fold OmpR excess and
+$24$--$30\%$ equilibrium phosphorylation, global asymptotic stability
+follows if the removal complex is at most $1/400$ as abundant as
+uncomplexed ADP-bound EnvZ, at any nucleotide competition ratio.
 These hypotheses lack joint experimental verification.
 Separately, when seven first-order rates are near a common value,
 polyhedral certificates and a higher-dimensional Bendixson
@@ -133,11 +133,10 @@ growth rates and totals remains open.
 \subsection*{Which convergence results matter for biology?}
 \textbf{Sensor occupancy.}
 For $m>0$, $I/E\ge35$ and $24$--$30\%$ phosphorylation,
-either $a_*/E\ge50/53$ or both $99(p_*+c_*)\le z_*+t_*$ and
-$h_*\le0.018a_*$ suffice (Theorems~\ref{thm:near}
-and~\ref{thm:matched}). High competition permits fast production
-and delivery without a separate ADP fraction cutoff
-(Theorem~\ref{thm:adppartition}). Counts \cite{CI} and fractions
+one further comparison suffices at all nucleotide competition
+ratios. The OmpR-P removal complex must satisfy $400h_*\le a_*$
+relative to uncomplexed ADP-bound EnvZ for this test
+(Theorem~\ref{thm:singleband}). Counts \cite{CI} and fractions
 \cite{BWS} leave these pools unresolved.
 
 \textbf{What equilibria reveal.} With shared kinetics, full closed
@@ -370,9 +369,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 96d10ca1db21aa3b57d1bec060ea1102d0ac5995/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo a2f3593a73357bd853412bdea10f05d3d72dd73a/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 96d10ca1db21aa3b57d1bec060ea1102d0ac5995/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo a2f3593a73357bd853412bdea10f05d3d72dd73a/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9991,7 +9990,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 96d10ca1db21aa3b57d1bec060ea1102d0ac5995/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo a2f3593a73357bd853412bdea10f05d3d72dd73a/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10538,7 +10537,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 96d10ca1db21aa3b57d1bec060ea1102d0ac5995/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo a2f3593a73357bd853412bdea10f05d3d72dd73a/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -18589,6 +18588,155 @@ selected rates. The separate abundance and phosphorylation studies
 \cite{CI,BWS} do not establish these comparisons or the removal
 occupancy in the same growth condition.
 
+\subsection*{A single removal comparison for all nucleotide competition ratios}
+
+The preceding results trade strong nucleotide competition against
+constraints on the partition of EnvZ. A smaller removal complex
+relative to the free ADP-bound pool allows one test across all
+competition ratios. It leaves the total ADP-bound fraction free.
+
+\begin{theorem}[One additional occupancy test]\label{thm:singleband}
+For any positive kinetics and growth suppose
+\[
+ I\ge35E,\qquad 0.24I\le P_*=y_*+h_*\le0.30I,\qquad
+ 400h_*\le a_* .
+\]
+Then the positive equilibrium is globally asymptotically stable from
+every nonnegative start, uniformly attracting compact sets at fixed
+parameters. There is no further test on nucleotide competition,
+ADP release, phosphate supply, transfer or donor occupancy.
+\end{theorem}
+
+\begin{corollary}[Removal kinetics alone within the abundance and output range]
+In Theorem~\ref{thm:singleband} one may replace $400h_*\le a_*$
+by $120kI\le N+O+m$.
+\end{corollary}
+\begin{proof}
+Use $Qh_*=ka_*y_*$ with $Q=N+O+m$ and $y_*\le0.30I$.
+\end{proof}
+\proofs{\lean{EnvZDrivenBandGlobal}{221}{band_test}.}
+
+Mattison and Kenney reported weaker binding of phosphorylated OmpR
+to soluble EnvZc \cite{MK}. Yoshida et al.\ found similar affinities
+for the two phosphorylation states \cite{YCI}. Neither study determines
+$h_*/a_*$ for the ADP-bound sensor in the growth condition of interest.
+This ratio also depends on catalytic exit and dilution. In particular,
+rapid removal can keep the complex sparse even at substantial flux.
+The abundance and phosphorylation studies \cite{CI,BWS} motivate the
+two ranges separately and do not establish all three hypotheses together.
+
+\begin{proof}[Proof of Theorem~\ref{thm:singleband}]
+Use Theorems~\ref{thm:catalyticexit}, \ref{thm:throughput},
+\ref{thm:donorreturn} and~\ref{thm:fastcompetition} to leave
+$O\ge15m$, $A\le D+F$, $g\ge A$ and $n\ge7$.
+On a compact invariant core put $b_0=(V+C_0)/r_*$.
+The stock estimate in Theorem~\ref{thm:fastcompetition} gives
+$X_0\le Eb_0$ without using the competition ceiling.
+Hence $Y\le2Eb_0$, $T,C_0\le3Eb_0$ and $b_0\le1.2$.
+
+\emph{Bounding the removal complex.}
+If $E\le5.1a_*$ then $X_0-H_0\le5.1a_*b_0$ directly.
+Otherwise $G_*\ge0.8E$, so
+$4wE\le5.1n(A+m)a_*$ by $wG_*=n[(A+m)a_*+mh_*]$.
+The combined time estimate in Theorem~\ref{thm:seriestimes}
+gives $n(A+m)(X_0-H_0)\le4wEb_0$, with the same conclusion.
+Here $y_*\ge0.236I$ implies $kI\le0.0106Q$, so the signed
+complex peak gives
+\[
+ H_0\le0.0106(5.1+0.76)a_*b_0\le0.064a_*b_0 .
+\]
+\proofs{\lean{EnvZDrivenBandGlobal}{25}{band_removal}.}
+
+\emph{Comparing the peaks with the same sign.}
+Assume $b_0>0$. At a peak $u$ of $|\Delta W|$ choose
+$\varepsilon=\pm1$ with $\varepsilon\Delta W(u)=|\Delta W(u)|$.
+The correction bound $2.814Eb_0$ of Theorem~\ref{thm:adppartition}
+and $V=r_*b_0-C_0$ give
+\[
+ \varepsilon\Delta W(u)\ge(r_*-5.814E)b_0,\qquad
+ \varepsilon\Delta P(u)\ge(r_*-8.628E)b_0 .
+\]
+In particular $\varepsilon\Delta y(u)\ge1.4y_*b_0$ and
+$\varepsilon\Delta r(u)\le0$.
+At a maximum $v$ of $\varepsilon\mathcal L$ the drift signs give
+$|\Delta P(v)|\le3Eb_0$. Let $\mathcal D=\mathcal L-(1-s)Z$.
+Since $|\Delta\mathcal D-\Delta P|\le2.75Eb_0+\delta H_0$,
+maximality gives
+\[
+ \begin{aligned}
+ (1-s)\varepsilon[Z(v)-Z(u)]
+ &\ge\varepsilon[\mathcal D(u)-\mathcal D(v)]\\
+ &\ge(r_*-11.628E-0.128\delta E)b_0\ge11.5Eb_0 .
+ \end{aligned}
+\]
+The last step uses $\delta E\le E+(E+0.30I)/15$.
+Take $z=v$ for negative sign and a maximum of $Z$ for positive
+sign. In the latter case $X(z)\ge0.83a_*$ by the mixed maximum
+argument of Theorem~\ref{thm:scarceadp}.
+\proofs{\lean{EnvZDrivenCoincident}{25}{BalanceRow.signed_top},
+\lean{EnvZDrivenCoincident}{69}{BalanceRow.coincident_gap}.}
+
+\emph{Controlling the adverse stock change at $u$.}
+Write $d_u=-\varepsilon\Delta X(u)$.
+Since $|\Delta Z+n\Delta X|\le K_0\le5.75Eb_0$, the preceding
+gap gives $nd_u\le|\Delta Z(z)|-K_0$.
+The bound $nG(x)\le1.254(1+n)G_*$ gives $p(x)\le1.44G_*$
+everywhere. Thus the signed comparison of
+Theorem~\ref{thm:signedstock} at $z$ gives, with $L_0=w+n(A+m)$,
+\[
+ L_0 E d_u\le EnAH_0+0.55w(1.44G_*)Eb_0 .
+\]
+Using $wE\le L_0(a_*+h_*)$ and $EnA\le1.02L_0G_*$
+as before gives $Ed_u\le0.9a_*G_*b_0$.
+Consequently for $\kappa=0.9a_*/E$,
+\[
+ d_u\le\kappa G_*b_0,\qquad d_u+H_0\le(1.02-\kappa)a_*b_0 .
+\]
+
+If $\varepsilon=1$ and $b_0\le0.1$ then $d_u\le0.09a_*$.
+For $\varepsilon=1$ and $b_0\ge0.1$, $Z(z)-Z(u)\ge E$ forces
+$X(u)\ge X(z)$ since $0\le Z+nX\le E$.
+Either way $h(u)\le0.087a_*$ gives $a(u)\ge0.73a_*$.
+Whenever this last lower bound holds, the product estimate of
+Theorem~\ref{thm:adppartition} gives
+$\varepsilon\Delta(ay)(u)\ge\kappa a_*y_*b_0$.
+In the remaining case $\varepsilon=-1$ and $a(u)<0.73a_*$,
+the same inequality follows from
+$\varepsilon\Delta(ay)(u)\ge a_*\varepsilon\Delta y(u)$.
+As before $\varepsilon\Delta(M+P)(u)>\kappa(M_*+P_*)b_0$.
+Thus in the residual equation the combined loss exceeds
+$\kappa wG_*b_0$, whereas $\varepsilon w\Delta G(u)=wd_u$
+is at most this amount. This contradicts stationarity.
+Zero radius gives the equilibrium by reconstruction.
+\end{proof}
+\proofs{\lean{EnvZDrivenCoincident}{146}{BalanceRow.coincident_stock},
+\lean{EnvZDrivenCoincident}{271}{BalanceRow.coincident_output},
+\lean{EnvZDrivenBandGlobal}{70}{band_global}.}
+
+\begin{proposition}[Small removal complex with substantial flux]
+Both versions of the test hold in a model example at $27\%$
+phosphorylation with catalytic removal exceeding dilution loss.
+\end{proposition}
+\begin{proof}
+Take $E=m=1$, $I=35$ and
+\[
+ (a_*,z_*,t_*,p_*,r_*,c_*,y_*,h_*)=
+ (0.5,0.099,0.1,0.1,25.35,0.2,9.449,0.001).
+\]
+Set $A=D=U=N=1$, $F=200.2$, $B=1.001/z_*$,
+$C=20.22/z_*$ and
+\[
+ b=\frac{20.12}{p_*r_*},\quad J=\frac{19.72}{c_*},\qquad
+ k=\frac{10.272}{a_*y_*},\quad O=\frac{10.27}{h_*}.
+\]
+Substitution gives $n=20$, $f=20.02/0.199>90$ and
+$g=19.72/0.3>60$. Here $400h_*=0.4<a_*$ and
+$120kI/Q=120Ih_* /(a_*y_*)<1$, while
+$Oh_*=10.27>9.75=m(M_*+P_*)$.
+\end{proof}
+\proofs{\lean{EnvZDrivenBandGlobal}{237}{band_example},
+\gc{269_band.md}{one removal comparison}.}
+
 \subsection*{A relaxation time when both free regulator pools are abundant}
 When both free OmpR and free OmpR-P greatly outnumber EnvZ,
 redistribution of sensor can change only a small fraction of
@@ -19778,7 +19926,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 96d10ca1db21aa3b57d1bec060ea1102d0ac5995/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo a2f3593a73357bd853412bdea10f05d3d72dd73a/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -20152,7 +20300,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 96d10ca1db21aa3b57d1bec060ea1102d0ac5995/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo a2f3593a73357bd853412bdea10f05d3d72dd73a/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -20194,8 +20342,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 96d10ca1db21aa3b57d1bec060ea1102d0ac5995/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 96d10ca1db21aa3b57d1bec060ea1102d0ac5995/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo a2f3593a73357bd853412bdea10f05d3d72dd73a/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo a2f3593a73357bd853412bdea10f05d3d72dd73a/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -20422,7 +20570,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 96d10ca1db21aa3b57d1bec060ea1102d0ac5995/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo a2f3593a73357bd853412bdea10f05d3d72dd73a/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
@@ -20492,6 +20640,10 @@ OmpR-P removal kinetics. Each requires the equilibrium fraction at the
 specified growth rate. At $I/E\ge35$,
 Theorem~\ref{thm:abundance35} requires no sensor occupancy or
 flux data given the kinetic and phosphorylation conditions.
+At positive growth, $I/E\ge35$ and $24$--$30\%$ phosphorylation,
+Theorem~\ref{thm:singleband} needs only one additional removal
+comparison. It remains open whether abundance and phosphorylation
+alone suffice in this range.
 In the limit of rare ADP binding, Theorem~\ref{thm:rarecomplete}
 requires no output measurement, even with arbitrary ADP release,
 OmpR-P capture and growth rates. Its proof combines a planar
