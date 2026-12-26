@@ -40,3 +40,7 @@ The following modules all use the namespace
   $a^2t=cv g-ag^2-ev^2$. Since $v>0$, it suffices to prove
   $a(g/v)^2+e<c(g/v)$ by `of_quadratic`. This last inequality is open
   in Lean.
+- [GrowthCorners](../../../LeanTheory/Design/EnvZGrowthCorners.lean)
+  replaces the adaptive reductions with [four explicit polynomial signs](08_corners.md).
+  Lean proves the interpolation, all bounds and the implication to stability.
+  The four coefficient checks are external.

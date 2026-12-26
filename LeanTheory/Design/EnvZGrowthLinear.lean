@@ -14,13 +14,13 @@ noncomputable section
 namespace LeanTheory.CRN.Design.Growth.Jacobian
 
 /-- The removal balance controls the sole negative term of the linear coefficient. -/
-theorem shift_linear {A B C D F G H I J L M N O : ℝ}
+theorem shift_linear_lower {A B C D F G H I J L M N O : ℝ}
     (hA : 0 < A) (hB : 0 < B) (hC : 0 < C) (hD : 0 < D) (hF : 0 < F)
     (hG : 0 < G) (hH : 0 < H) (hI : 0 < I) (hJ : 0 < J)
     (hL : 0 < L) (hM : 0 < M) (hN : 0 < N) (hO : 0 < O)
-    {m : ℝ} (hm : 0 ≤ m) (hbal : B * L * O ≤ C * ((A + m) * (N + O + m) + m * L)) :
+    {m : ℝ} (hm : 0 ≤ m) :
     let a := raw A B C D F G H I J L M N O
-    0 < shift a m 5 := by
+    0 < shift a m 5 + H * J * B * L * O - H * J * C * ((A + m) * (N + O + m) + m * L) := by
   intro a
   let v := B+C+D+F
   let u := B*(D+F)
@@ -47,8 +47,8 @@ theorem shift_linear {A B C D F G H I J L M N O : ℝ}
     unfold r
     linarith only [mul_le_mul hj hi (mul_pos hA hC).le ht.le,
       show 0 < A*C*F+L*(u+C*F) by positivity]
-  have hmain : B*L*O < r+2*m*q+3*m^2*p := by
-    linarith only [hbal,hr,mul_le_mul_of_nonneg_left hq hm,
+  have hmain : C*((A+m)*(N+O+m)+m*L) < r+2*m*q+3*m^2*p := by
+    linarith only [hr,mul_le_mul_of_nonneg_left hq hm,
       mul_le_mul_of_nonneg_left hp (sq_nonneg m),
       show 0 ≤ m*C*(A+N+O+L)+2*m^2*C by positivity]
   have h₅ : H*J*r-H*J*B*L*O ≤ a 5 := by
@@ -73,6 +73,19 @@ theorem shift_linear {A B C D F G H I J L M N O : ℝ}
   linarith only [mul_lt_mul_of_pos_left hmain (mul_pos hH hJ),h₅,
     mul_le_mul_of_nonneg_left h₄ hm,mul_le_mul_of_nonneg_left h₃ (sq_nonneg m),
     show 0 ≤ 4*m^3*a 2+5*m^4*a 1+6*m^5 by positivity]
+
+/-- The removal balance controls the sole negative term of the linear coefficient. -/
+theorem shift_linear {A B C D F G H I J L M N O : ℝ}
+    (hA : 0 < A) (hB : 0 < B) (hC : 0 < C) (hD : 0 < D) (hF : 0 < F)
+    (hG : 0 < G) (hH : 0 < H) (hI : 0 < I) (hJ : 0 < J)
+    (hL : 0 < L) (hM : 0 < M) (hN : 0 < N) (hO : 0 < O)
+    {m : ℝ} (hm : 0 ≤ m) (hbal : B * L * O ≤ C * ((A + m) * (N + O + m) + m * L)) :
+    let a := raw A B C D F G H I J L M N O
+    0 < shift a m 5 := by
+  have hi := shift_linear_lower hA hB hC hD hF hG hH hI hJ hL hM hN hO hm
+  intro a
+  change 0 < shift a m 5 + H * J * B * L * O - H * J * C * ((A + m) * (N + O + m) + m * L) at hi
+  linarith only [hi,mul_le_mul_of_nonneg_left hbal (mul_pos hH hJ).le]
 
 /-- Strict positivity of the linear coefficient at every positive equilibrium. -/
 theorem linear_positive {k : Fin 11 → ℝ} {m E R : ℝ} {x : Fin 8 → ℝ}
