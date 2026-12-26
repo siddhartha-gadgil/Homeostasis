@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo f18910b04124f2c0287e247af020335bb8e977dc/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 96d10ca1db21aa3b57d1bec060ea1102d0ac5995/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo f18910b04124f2c0287e247af020335bb8e977dc/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 96d10ca1db21aa3b57d1bec060ea1102d0ac5995/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -135,9 +135,9 @@ growth rates and totals remains open.
 For $m>0$, $I/E\ge35$ and $24$--$30\%$ phosphorylation,
 either $a_*/E\ge50/53$ or both $99(p_*+c_*)\le z_*+t_*$ and
 $h_*\le0.018a_*$ suffice (Theorems~\ref{thm:near}
-and~\ref{thm:matched}). With scarce ADP-bound sensor,
-Theorem~\ref{thm:scarceadp} permits fast supply and transfer
-even at high competition. Counts \cite{CI} and fractions
+and~\ref{thm:matched}). High competition permits fast production
+and delivery without a separate ADP fraction cutoff
+(Theorem~\ref{thm:adppartition}). Counts \cite{CI} and fractions
 \cite{BWS} leave these pools unresolved.
 
 \textbf{What equilibria reveal.} With shared kinetics, full closed
@@ -370,9 +370,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo f18910b04124f2c0287e247af020335bb8e977dc/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 96d10ca1db21aa3b57d1bec060ea1102d0ac5995/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo f18910b04124f2c0287e247af020335bb8e977dc/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 96d10ca1db21aa3b57d1bec060ea1102d0ac5995/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9991,7 +9991,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo f18910b04124f2c0287e247af020335bb8e977dc/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 96d10ca1db21aa3b57d1bec060ea1102d0ac5995/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10538,7 +10538,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo f18910b04124f2c0287e247af020335bb8e977dc/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 96d10ca1db21aa3b57d1bec060ea1102d0ac5995/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -18367,7 +18367,7 @@ $V\le0.76I b_0$ in the signed removal peak inequality gives
  \end{aligned}
 \]
 \proofs{\lean{EnvZDrivenSignedPeak}{222}{BalanceRow.stock_gap},
-\lean{EnvZDrivenScarce}{146}{scarce_removal}.}
+\lean{EnvZDrivenScarce}{167}{scarce_removal}.}
 
 \emph{A floor for available sensor.}
 Let $u,v$ maximize $Z,\mathcal L$ respectively. As before
@@ -18390,7 +18390,7 @@ and $a\ge0.73a_*$.
 \proofs{\lean{EnvZDrivenCrossPeak}{26}{BalanceRow.mixed_floor},
 \lean{EnvZDrivenCrossPeak}{86}{BalanceRow.cross_stock},
 \gc{258_cross_peak.md}{comparison of maxima},
-\lean{EnvZDrivenScarce}{191}{BalanceRow.scarce_bounds}.}
+\lean{EnvZDrivenScarce}{212}{BalanceRow.scarce_bounds}.}
 
 \emph{Returning to the output.}
 Suppose $b_0>0$. For the residual $W$ of Theorem~\ref{thm:mixed},
@@ -18419,8 +18419,8 @@ whereas $w|\Delta G|\le wX_0\le0.2wG_*b_0$ by $5a_*\le E$
 and $h_*\le0.01a_*$. This contradicts stationarity.
 Thus $b_0=0$ and reconstruction gives the claim.
 \end{proof}
-\proofs{\lean{EnvZDrivenScarce}{26}{BalanceRow.scarce_output},
-\lean{EnvZDrivenScarce}{260}{scarce_global}.}
+\proofs{\lean{EnvZDrivenScarce}{147}{BalanceRow.scarce_output},
+\lean{EnvZDrivenScarce}{281}{scarce_global}.}
 
 \begin{proposition}[Unbounded flux at fixed concentrations]
 All eight equilibrium concentrations can remain fixed and positive
@@ -18444,7 +18444,7 @@ Substitution gives $Ft_*=\tau$, $0.402n=0.398f=\tau$ and
 $0.4g=\tau-0.4$. Thus $na_*\ge100E$ and both occupancy bounds
 hold with equality.
 \end{proof}
-\proofs{\lean{EnvZDrivenScarce}{336}{scarce_family},
+\proofs{\lean{EnvZDrivenScarce}{357}{scarce_family},
 \gc{267_scarce.md}{signed feedback at low ADP occupancy}.}
 
 The example shows that even a fully resolved steady concentration
@@ -18453,6 +18453,141 @@ The theorem permits $a_*/E$ to decrease as $n$ grows and imposes no
 separate donor share. The reported abundance and phosphorylation
 measurements \cite{CI,BWS} do not jointly verify the two occupancy
 bounds or the required competition ratio.
+
+\subsection*{High competition across sensor partitions}
+
+When much EnvZ carries ADP, the amount $G_*$ available for phosphate
+production and delivery can be much smaller than $E$. Keeping this
+amount in the feedback estimate removes the separate upper bound
+on the ADP fraction. The price is a stronger lower bound on $na_*/E$.
+
+\begin{theorem}[High competition without a separate ADP fraction cutoff]
+\label{thm:adppartition}
+For positive kinetics and growth assume $I\ge35E$ and
+$0.24I\le P_*\le0.30I$. If
+\[
+ 100h_*\le a_*,\qquad na_*\ge300E ,
+\]
+the positive equilibrium is globally asymptotically stable from all
+nonnegative starts, uniformly attracting compact sets at fixed
+parameters. There is no separate restriction on $a_*/E$ or $M_*/G_*$.
+For $5a_*\le E$, Theorem~\ref{thm:scarceadp} needs only $na_*\ge100E$.
+\end{theorem}
+
+\begin{proof}
+As before take $O>15m$. Since $n\ge300$, the proof of
+Theorem~\ref{thm:scarceadp} through the bound $a\ge0.73a_*$
+still applies. In particular, for $b_0=(V+C_0)/r_*$ we have
+$d_0=Eb_0$ and $H_0\le0.064a_*b_0$.
+
+\emph{Retaining the fraction outside the ADP stock.}
+At a maximum $u$ of $Z$, if $G(u)\ge G_*$ then
+$X(u)\le X_*\le1.04a_*$. The previous mixed drift estimate
+$0.83wG(u)\le n(A+m)X(u)$ gives $G(u)\le1.254G_*$.
+This also holds when $G(u)<G_*$. For every $x$,
+$0\le Z+nX\le G$ and $X+G=E$ give
+$nG(x)\le(1+n)G(u)$. Hence $p(x)\le1.26G_*$.
+
+Apply Lemma~\ref{lem:jointfilter} again with
+$F_0=\max\{X_0,1.26G_*b_0\}$. Now $Y\le2F_0$ and
+$C_0,T\le3F_0$, so $K_0\le8F_0$ in Theorem~\ref{thm:signedstock}.
+Retain the original $Eb_0$ estimate on $B_0+C_0+2J_0$, but use
+$p(u)\le1.26G_*$ in the signed comparison. At a stock peak this gives
+\[
+ L_0 E(nX_0-16F_0)
+ \le n[EnAH_0+0.55w(1.26G_*)Eb_0],\qquad L_0=w+n(A+m).
+\]
+Since $wG_*=n[(A+m)a_*+mh_*]$, we have
+$wE\le L_0(a_*+h_*)$ and $L_0G_*=n[(A+m)E-Ah_*]$,
+so $EnA\le1.02L_0G_*$. Substitution yields
+\[
+ E(nX_0-16F_0)\le0.766na_*G_*b_0.
+\]
+If $F_0=1.26G_*b_0$ use $na_*\ge300E$.
+If $F_0=X_0$ use $n\ge300$. Either way
+$EX_0\le0.85a_*G_*b_0$.
+\proofs{\lean{EnvZDrivenPartition}{26}{BalanceRow.partition_stock}.}
+
+\emph{A common output estimate.}
+Put $\kappa=0.85a_*/E$. Then
+\[
+ X_0\le\kappa G_*b_0,\qquad
+ X_0+H_0\le(1.02-\kappa)a_*b_0
+\]
+by $G_*+a_*\le E$. The formal proof of Theorem~\ref{thm:scarceadp}
+uses this same pair of inequalities with $\kappa=0.192$, since
+$G_*\ge0.798E$ there. This gives a shared proof of the final step
+alongside the direct estimate with $0.2$ above.
+
+Suppose $b_0>0$. As $H_0\le0.064Eb_0$, the residual correction
+$|\Delta W-\Delta P|$ is at most $2.814Eb_0$.
+At a peak of $|\Delta W|$, orient $\varepsilon$ by $\Delta P$.
+Then $\varepsilon\Delta P\ge(r_*-8.628E)b_0$.
+Subtracting the bounds on $|\Delta c|$, $|\Delta h|$ and
+$|\Delta M|$ as appropriate gives
+\[
+ \varepsilon\Delta r\le0,\quad
+ \varepsilon\Delta y\ge1.4y_*b_0,\quad
+ \varepsilon\Delta(M+P)>\kappa(M_*+P_*)b_0
+\]
+using $I\ge35E$ and $\kappa\le1$. Thus
+\[
+ \varepsilon\Delta(ay)\ge[0.73\cdot1.4-(1.02-\kappa)]a_*y_*b_0
+ \ge\kappa a_*y_*b_0 .
+\]
+In the residual drift the combined losses now exceed
+$\kappa wG_*b_0$, while $w|\Delta G|$ is at most this amount.
+Stationarity is impossible. Thus $b_0=0$ and reconstruction concludes.
+\end{proof}
+\proofs{\lean{EnvZDrivenScarce}{26}{BalanceRow.shared_output},
+\lean{EnvZDrivenPartition}{142}{partition_global}.}
+
+\begin{corollary}[Kinetic test without individual sensor readings]
+Under the same growth, abundance and phosphorylation assumptions,
+put $L=A+m$. It suffices that
+\[
+ 100k(0.30I)\le Q,\qquad
+ 303\left(\frac1n+\frac Lf+\frac{L}{m+g(0.67I)}\right)\le1 .
+\]
+\end{corollary}
+\begin{proof}
+The complex balance gives $100h_*\le a_*$ and
+$r_*\ge0.70I-E\ge0.67I$. Since
+\[
+ f(z_*+t_*)=(m+g(r_*))M_*=n(La_*+mh_*)\le1.01na_*L ,
+\]
+summing the bounds for $a_*+h_*$, $z_*+t_*$ and $M_*$
+gives $E\le1.01na_*$ times the parenthesized sum, hence
+$300E\le na_*$.
+\end{proof}
+\proofs{\lean{EnvZDrivenPartition}{224}{partition_test}.}
+
+\begin{proposition}[Half the sensor in the free ADP-bound form]
+Both kinetic tests can hold at $a_*/E=1/2$ and $P_*/I=0.27$.
+\end{proposition}
+\begin{proof}
+Take $E=m=1$, $I=35$ and
+\[
+ (a_*,z_*,t_*,p_*,r_*,c_*,y_*,h_*)=
+ (0.5,0.096,0.1,0.1,25.35,0.2,9.446,0.004).
+\]
+Set $A=D=U=N=1$, $F=15000$, $B=1.004/z_*$, $C=1500.2/z_*$ and
+\[
+ b=\frac{1500.1}{p_*r_*},\quad J=\frac{1499.7}{c_*},\qquad
+ k=\frac{1490.258}{a_*y_*},\quad O=\frac{1490.25}{h_*}.
+\]
+Substitution gives $Ft_*=1500$, $n=1500/1.004$, $f=1500/0.196$
+and $g(r_*)=1499.7/0.3$. The first test has
+$100k(0.30I)/Q<0.89$ and the second left side is below $0.407$.
+\end{proof}
+\proofs{\lean{EnvZDrivenPartition}{291}{partition_example},
+\gc{268_partition.md}{high competition across sensor partitions}.}
+
+The kinetic comparison requires rapid phosphate production and donor
+turnover relative to ADP release plus dilution. The example uses
+selected rates. The separate abundance and phosphorylation studies
+\cite{CI,BWS} do not establish these comparisons or the removal
+occupancy in the same growth condition.
 
 \subsection*{A relaxation time when both free regulator pools are abundant}
 When both free OmpR and free OmpR-P greatly outnumber EnvZ,
@@ -19643,7 +19778,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo f18910b04124f2c0287e247af020335bb8e977dc/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 96d10ca1db21aa3b57d1bec060ea1102d0ac5995/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -20017,7 +20152,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo f18910b04124f2c0287e247af020335bb8e977dc/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 96d10ca1db21aa3b57d1bec060ea1102d0ac5995/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -20059,8 +20194,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo f18910b04124f2c0287e247af020335bb8e977dc/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo f18910b04124f2c0287e247af020335bb8e977dc/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 96d10ca1db21aa3b57d1bec060ea1102d0ac5995/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 96d10ca1db21aa3b57d1bec060ea1102d0ac5995/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -20287,7 +20422,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo f18910b04124f2c0287e247af020335bb8e977dc/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 96d10ca1db21aa3b57d1bec060ea1102d0ac5995/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
