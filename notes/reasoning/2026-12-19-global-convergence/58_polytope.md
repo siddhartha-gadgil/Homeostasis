@@ -25,8 +25,8 @@ allows perturbations in all rate directions near equality but requires
 control of the relative association rates. This theorem uses an
 explicit lower-dimensional family instead. It includes arbitrarily
 small positive J and arbitrarily large I, with a common certificate.
-Lean verifies the positive-growth theorem and nonincrease at zero
-growth. The final convergence argument at zero growth is analytical.
+Lean verifies the dynamics at every nonnegative growth rate. The
+closed system uses a separate argument above threshold.
 
 ## Why these rates
 
@@ -141,13 +141,16 @@ at that instant and write
 \]
 For sufficiently small $\epsilon>0$ the map $S=\mathrm{Id}+\epsilon T$
 takes K into K by convex combination of the checked maps and the
-identity. Since $\ell(Tx)=0$ for all active facets, $Sx$ belongs to
-the minimal face containing x. The whole face maps into itself:
-x lies in its relative interior, so any other point on that face
-appears with positive weight in a two-point convex decomposition of x
-inside the face. Apply S and use the defining property of a face.
-The Cesàro means of $S^j x$ therefore have a limit point in this
-proper face fixed by S, hence a nonzero vector in $\ker T$.
+identity. Suppose $T$ were injective. Choose $w$ with $Tw=x$ by finite
+dimensionality. Hahn--Banach supplies a linear functional $f$ dominated
+by the gauge with $f(x)=1$. Every such functional has $f(Tx)=0$ by
+differentiating along the complete orbit at its maximum. Consequently
+$f\circ S$ has the same properties. Iterating gives
+\[
+ (f\circ S^n)(w)=f(w)+n\epsilon\le\|w\|_K,
+\]
+a contradiction. Thus a positive maximum requires a nonzero vector in
+$\ker T$. This argument only needs a convex ball and a two-sided orbit.
 
 But $WT$ as a row functional acts by $k a^{\rm abs}y/2$, since
 $L=1$. Interiority forces $y=0$ on the kernel. The h, $a+h$, t
@@ -170,7 +173,7 @@ argument to unrestricted rates would require additional information.
 After building the library with `lake build LeanTheory`, run
 [`lean/check_polytope.sh`](lean/check_polytope.sh). The script compiles
 the following modules from source in a fresh directory and checks the
-axiom reports for the two dynamical conclusions.
+axiom reports for the three dynamical conclusions.
 
 * [Ball](lean/PolytopeBall.lean) and [Weights](lean/PolytopeWeights.lean)
   verify 1,152 integer convex combinations in the kernel. The numerical
@@ -186,6 +189,16 @@ axiom reports for the two dynamical conclusions.
   uniform attraction on compact sets and Lyapunov stability. The proof
   maximizes the gauge over a compact set of complete trajectories and
   applies the estimate one unit of time into the past.
+* [Support](lean/PolytopeSupport.lean) formalizes the argument by
+  iteration of supporting functionals. [Kernel](lean/PolytopeKernel.lean)
+  proves injectivity even when the free OmpR coefficient vanishes.
+  [Equilibrium](lean/PolytopeEquilibrium.lean) constructs the positive
+  closed equilibrium above threshold by the intermediate value theorem.
+  [Closed](lean/PolytopeClosed.lean) proves `closed_global`, including
+  Lyapunov stability and uniform attraction on compact sets of admissible
+  starts. At and below threshold the existing
+  [critical_relaxation](../../../LeanTheory/Design/EnvZCritical.lean#L358)
+  applies by `setpoint`.
 
-[Polytope](lean/Polytope.lean) separately verifies the dilution margin,
-the frozen drift and a scalar kernel implication for the closed case.
+[Polytope](lean/Polytope.lean) contains earlier independent algebraic
+lemmas for the margin, drift and scalar kernel calculation.
