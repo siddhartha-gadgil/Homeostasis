@@ -79,6 +79,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Catalytic comparison](reasoning/2026-12-19-global-convergence/256_catalytic.md) replaces total ATP exit by productive exit in the release test.
 [Effective ATP throughput](reasoning/2026-12-19-global-convergence/257_cycle_release.md) permits arbitrarily fast productive ATP exit relative to ADP release.
 [Mixed and balanced peaks](reasoning/2026-12-19-global-convergence/258_cross_peak.md) bound free sensor on complete trajectories without a release test.
+[Joint filter energy](reasoning/2026-12-19-global-convergence/259_filter_energy.md) gives a weighted donor bound for every rate ordering.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

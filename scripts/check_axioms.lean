@@ -1157,3 +1157,12 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.cross_stock
 #print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.cross_free
 #print axioms LeanTheory.CRN.Design.Critical.Driven.free_sensor_half
+#print axioms LeanTheory.CRN.Design.Critical.Driven.excess_projection
+#print axioms LeanTheory.CRN.Design.Critical.Driven.excess_support
+#print axioms LeanTheory.CRN.Design.Critical.Driven.excess_damping
+#print axioms LeanTheory.CRN.Design.Critical.Driven.excess_cost
+#print axioms LeanTheory.CRN.Design.Critical.Driven.excess_balance
+#print axioms LeanTheory.CRN.Design.Critical.Driven.excess_stationary
+#print axioms LeanTheory.CRN.Design.Critical.Driven.excess_gain
+#print axioms LeanTheory.CRN.Design.Critical.Driven.energy_gain
+#print axioms LeanTheory.CRN.Design.Critical.Driven.energy_stock

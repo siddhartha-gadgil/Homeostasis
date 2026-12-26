@@ -313,6 +313,8 @@ public import LeanTheory.Design.EnvZDrivenCatalytic
 public import LeanTheory.Design.EnvZDrivenCatalyticGlobal
 public import LeanTheory.Design.EnvZDrivenCycleRelease
 public import LeanTheory.Design.EnvZDrivenCrossPeak
+public import LeanTheory.Design.EnvZDrivenFilterEnergy
+public import LeanTheory.Design.EnvZDrivenEnergyGain
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay
