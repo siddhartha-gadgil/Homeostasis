@@ -1296,3 +1296,9 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Growth.Jacobian.velocity_derivative
 #print axioms LeanTheory.CRN.Design.Growth.Jacobian.growing_local
 #print axioms LeanTheory.CRN.Design.Growth.Jacobian.closed_local
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.response_eq
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.constant_positive
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.full_constant_positive
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.first_positive
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.sextic
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.of_four_minors
