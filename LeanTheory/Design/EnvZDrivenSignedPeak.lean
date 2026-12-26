@@ -218,18 +218,17 @@ theorem BalanceRow.signed_band (q : BalanceRow k m E y n γ θ j l w β s δ)
     mul_le_mul_of_nonneg_left hi hE.le,mul_le_mul_of_nonneg_left hC hE.le,
     mul_le_mul_of_nonneg_left hH (mul_nonneg hE.le q.hd)]
 
-/-- The stock deviation scales with the equilibrium free ADP fraction,
-up to an explicit inverse competition correction. -/
-theorem BalanceRow.relative_stock (q : BalanceRow k m E y n γ θ j l w β s δ)
+/-- Separate the removal-complex cost before using its occupancy bound. -/
+theorem BalanceRow.stock_gap (q : BalanceRow k m E y n γ θ j l w β s δ)
     (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
     (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
     (h : ∀ i, Peak S (obs y i) (M i))
     (hr : 35 * E ≤ R) (hp : y 6 + y 7 ≤ 0.30 * R) (ho : 15 * m ≤ k 10)
-    (hl : 0.24 * R ≤ y 6 + y 7) (hh : y 7 ≤ 0.0625 * y 0)
+    (hh : y 7 ≤ 0.0625 * y 0)
     (hX : M 0 ≤ D) (hY : M 3 ≤ 2 * D) (hC : M 5 ≤ 3 * D)
     (hH : M 6 ≤ 0.4 * D) (hj : j * M 5 ≤ 0.75 * D)
-    (hT : M 2 ≤ 3 * D) (hV : E * M 4 ≤ y 4 * D) :
-    n * E * M 0 ≤ (0.95 * n * y 0 + 14.55 * E) * D := by
+    (hT : M 2 ≤ 3 * D) :
+    n * E * (M 0 - M 6) ≤ (0.585 * n * y 0 + 11.5 * E) * D := by
   have hD := (h 0).pos.trans hX
   have hn := q.hn₀
   have hP (v) (hv : v ∈ S) : v 3 ≤ E := by
@@ -276,6 +275,23 @@ theorem BalanceRow.relative_stock (q : BalanceRow k m E y n γ θ j l w β s δ)
       mul_le_mul_of_nonneg_right hw (mul_nonneg hn.le hD),
       mul_le_mul_of_nonneg_left hh (mul_nonneg (mul_pos hn hL).le hD),
       mul_nonneg (mul_pos (mul_pos hn hL) (hy.1 0)).le hD]
+  exact hZ
+
+/-- The stock deviation scales with the equilibrium free ADP fraction,
+up to an explicit inverse competition correction. -/
+theorem BalanceRow.relative_stock (q : BalanceRow k m E y n γ θ j l w β s δ)
+    (hk : ∀ i, 0 < k i) (hm : 0 < m) (hE : 0 < E)
+    (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
+    (h : ∀ i, Peak S (obs y i) (M i))
+    (hr : 35 * E ≤ R) (hp : y 6 + y 7 ≤ 0.30 * R) (ho : 15 * m ≤ k 10)
+    (hl : 0.24 * R ≤ y 6 + y 7) (hh : y 7 ≤ 0.0625 * y 0)
+    (hX : M 0 ≤ D) (hY : M 3 ≤ 2 * D) (hC : M 5 ≤ 3 * D)
+    (hH : M 6 ≤ 0.4 * D) (hj : j * M 5 ≤ 0.75 * D)
+    (hT : M 2 ≤ 3 * D) (hV : E * M 4 ≤ y 4 * D) :
+    n * E * M 0 ≤ (0.95 * n * y 0 + 14.55 * E) * D := by
+  have hD := (h 0).pos.trans hX
+  have hn := q.hn₀
+  have hZ := q.stock_gap hk hm hE hy hS h hr hp ho hh hX hY hC hH hj hT
   have ht' : y 4 + y 5 + y 6 + y 7 = R := congrFun (equilibrium_totals hm y hy.2) 1
   have hv : n * E * y 0 * M 4 ≤ R * (0.76 * n * y 0 * D) := by
     linarith only [mul_le_mul_of_nonneg_left hV (mul_pos hn (hy.1 0)).le,

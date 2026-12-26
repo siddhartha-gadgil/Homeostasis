@@ -87,6 +87,7 @@ stable identifiers when titles or priorities change; detailed work belongs in no
 [Dilution discount](reasoning/2026-12-19-global-convergence/264_weighted.md) retains the exact weight and reaches n=35 at R=35E.
 [Combined residence times](reasoning/2026-12-19-global-convergence/265_series.md) permits unbounded competition at 8w≤9(A+m) and 16h≤a.
 [Signed regulator feedback](reasoning/2026-12-19-global-convergence/266_signed.md) controls ADP variation even above the combined turnover ceiling.
+[Scarce ADP-bound sensor](reasoning/2026-12-19-global-convergence/267_scarce.md) closes the high-competition feedback for 5a≤E, 100h≤a and na≥100E.
 
 Project: **Homeostasis** — mathematical homeostasis in biochemical reaction networks: chemical
 reaction network theory (CRNT), absolute concentration robustness (ACR), infinitesimal

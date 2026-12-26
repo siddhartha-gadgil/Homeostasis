@@ -1229,3 +1229,9 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.relative_stock
 #print axioms LeanTheory.CRN.Design.Critical.Driven.stock_fraction
 #print axioms LeanTheory.CRN.Design.Critical.Driven.stock_from_regulator
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.scarce_output
+#print axioms LeanTheory.CRN.Design.Critical.Driven.scarce_removal
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.scarce_bounds
+#print axioms LeanTheory.CRN.Design.Critical.Driven.scarce_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.scarce_family
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.stock_gap

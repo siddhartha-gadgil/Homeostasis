@@ -326,6 +326,7 @@ public import LeanTheory.Design.EnvZDrivenFastReturn
 public import LeanTheory.Design.EnvZDrivenSeries
 public import LeanTheory.Design.EnvZDrivenFastCompetition
 public import LeanTheory.Design.EnvZDrivenSignedPeak
+public import LeanTheory.Design.EnvZDrivenScarce
 public import LeanTheory.Design.EnvZStockWitness
 public import LeanTheory.Design.EnvZStockPeak
 public import LeanTheory.Design.EnvZStockAssay
