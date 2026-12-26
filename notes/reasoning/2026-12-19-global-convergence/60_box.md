@@ -19,7 +19,7 @@ on $[0.99,1.01]$ for the rates gives lower bounds $0.7,2.8$
 respectively. The cubic coefficient is $B/J$. Thus $0\le L\le L_0$.
 Each of $\theta,\beta$ lies between $(1\pm\delta)/2$.
 Since $\alpha=C(1-\theta)/B$ and $L_0=\alpha/\beta$,
-$|\alpha-1/2|\le2\delta$ and $|L_0-1|\le5\delta$.
+$|\alpha-1/2|\le1.6\delta$ and $|L_0-1|\le5\delta$.
 
 ## A finite certificate
 
@@ -67,3 +67,54 @@ over the rationals. Run python3 verify_box.py with assertions enabled,
 SciPy and SymPy installed. Interpolating between endpoints proves
 nonexpansion. The dilution and zero-growth arguments in 58 and 59
 complete the proof.
+
+
+## Lean proof and replay
+
+Use the first reaction as the time unit. After `lake build LeanTheory`,
+run [check_box.sh](lean/check_box.sh). This compiles each local module
+in a fresh directory and checks the three final axiom reports. SciPy and
+SymPy were used to find the sparse witnesses and are unnecessary for replay.
+
+[BoxRates](lean/BoxRates.lean) bounds the equilibrium coefficient
+directly from the eight equations. The sufficient margin simplifies
+on writing $d=1/(D+F)+1/J$. It suffices to check
+$1+dO\ge O+\alpha+\beta$ and $d\ge\beta$, since the
+remaining term $m^2(O+m)/(J(D+F))$ is nonnegative. The ratio
+bounds give $|\alpha-1/2|\le1.6\delta$, which leaves enough
+room after dividing by $\beta$ in the estimate on $L_0$.
+
+[BoxData](lean/BoxData.lean) uses the integer units of ball.txt.
+It stores 86 records, since two of the 84 distinct projected columns
+occur at two different radial scales. The three projection indices
+in each record lead to columns with identical scale coefficients.
+[BoxWeights](lean/BoxWeights.lean) verifies all $86\cdot2\cdot18$
+tests, including repeated targets and the zero displacement of $L$
+at the lower endpoint. There are 2,067 distinct targets with the
+choice of cone or ball included. The checks are exact integer equalities
+and inequalities. Each signed-column index is checked before use.
+
+[BoxBall](lean/BoxBall.lean) establishes the geometry of the moving
+ball, [BoxWitness](lean/BoxWitness.lean) converts the witnesses into
+gauge bounds, and [BoxInterpolate](lean/BoxInterpolate.lean) interpolates
+the nine displacements with weights $1/13$ for the eight first-order
+rates and $5/13$ for the upper endpoint. On the face the interpolated
+bound is the linear functional $-W/96000$, which evaluates to the
+required radial factor. [BoxInvariant](lean/BoxInvariant.lean) proves
+invariance for the whole ball and all intermediate values of $L$.
+
+[BoxSecant](lean/BoxSecant.lean) connects this calculation to the actual
+mass-action field. [ConvexFlow](lean/ConvexFlow.lean) proves the
+comparison principle for a convex neighbourhood of zero and the
+supporting-functional argument in [58](58_polytope.md) in general
+finite dimension. [BoxGlobal](lean/BoxGlobal.lean) proves exponential
+decay on prescribed totals and global asymptotic stability for every
+positive growth rate, allowing arbitrary nonnegative starting totals.
+
+At zero growth, [BoxKernel](lean/BoxKernel.lean) proves injectivity,
+[BoxEquilibrium](lean/BoxEquilibrium.lean) constructs the positive
+equilibrium and [BoxClosed](lean/BoxClosed.lean) proves global
+asymptotic stability above threshold with the stationary corner
+excluded. Both stability results include uniform convergence on
+compact sets of admissible starts. For the on- and below-threshold
+claim use [critical_relaxation](../../../LeanTheory/Design/EnvZCritical.lean#L358).
