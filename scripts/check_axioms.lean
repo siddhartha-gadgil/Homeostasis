@@ -1137,3 +1137,13 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.coupled_example
 #print axioms LeanTheory.CRN.Design.Critical.Driven.coupled_gain
 #print axioms LeanTheory.CRN.Design.Critical.Driven.coupled_stock
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.slow_contrast
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.supply_scale
+#print axioms LeanTheory.CRN.Design.Critical.Driven.scaled_removal
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.branch_control
+#print axioms LeanTheory.CRN.Design.Critical.Driven.catalytic_global
+#print axioms LeanTheory.CRN.Design.Critical.Driven.catalytic_test
+#print axioms LeanTheory.CRN.Design.Critical.Driven.catalytic_family
+#print axioms LeanTheory.CRN.Design.Critical.Driven.parallel_refined
+#print axioms LeanTheory.CRN.Design.Critical.Driven.parallel_rates
+#print axioms LeanTheory.CRN.Design.Critical.Driven.BalanceRow.general_peak

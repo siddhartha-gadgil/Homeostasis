@@ -20,7 +20,7 @@ variable {k : Fin 11 → ℝ} {m E R : ℝ} {y : State}
 
 
 /-- Both filters exert negative feedback on the same input. -/
-theorem parallel_gain {α : Type*} [TopologicalSpace α] {S : Set α}
+theorem parallel_refined {α : Type*} [TopologicalSpace α] {S : Set α}
     {u v du dv : α → ℝ} {L a B U V : ℝ} {w dw : α → ℝ} {K b C W m : ℝ}
     (p : Copy.Center.Pair S u v du dv) (q : Copy.Center.Pair S u w du dw)
     (hu : Peak S u U) (hv : Peak S v V) (hw : Peak S w W)
@@ -29,7 +29,8 @@ theorem parallel_gain {α : Type*} [TopologicalSpace α] {S : Set α}
     (hd : ∀ x ∈ S, du x = -m * u x - v x - w x)
     (he : ∀ x ∈ S, |dv x + L * v x - a * u x| ≤ L * B)
     (hf : ∀ x ∈ S, |dw x + K * w x - b * u x| ≤ K * C)
-    : (m + a/L + b/K) * U ≤ 3 * (B+C) := by
+    : (m + a/L + b/K) * U ≤ 3 * (B+C) ∧
+      (25 * b ≤ 4 * K ^ 2 → (m + a/L + b/K) * U ≤ 2.4 * (B+C)) := by
   have hD (x) (hx : x ∈ S) : |du x| ≤ m * U + V + W := by
     rw [hd x hx]
     apply (abs_sub _ _).trans
@@ -48,16 +49,60 @@ theorem parallel_gain {α : Type*} [TopologicalSpace α] {S : Set α}
   rw [show v z - a / L * u z + (w z - b / K * u z) =
     -((m + a / L + b / K) * u z) by linarith only [hstat],
     abs_neg,abs_mul,abs_of_pos (by positivity : 0 < m + a / L + b / K),hz'] at h
-  linarith only [h,hV,hW,mul_nonneg hm.le hu.pos]
+  refine ⟨by linarith only [h,hV,hW,mul_nonneg hm.le hu.pos],?_⟩
+  intro hgain
+  let f := fun x => w x - b / K * u x
+  obtain ⟨x,hx,hmax⟩ := q.compact.exists_isMaxOn ⟨z,hz⟩
+    (q.second.sub ((continuousOn_const (c := b / K)).mul q.first)).abs
+  obtain ⟨r,hr,hc',h₃,h₄⟩ := q.path x hx
+  have hh := stationary (u := f) (du := fun t => dw t - b / K * du t) hx
+    (fun _ hw => hmax hw) r hr hc' (h₄.sub (h₃.const_mul (b / K)))
+  have hb' : b / K ≤ 0.16 * K := (div_le_iff₀ hK).mpr (by linarith only [hgain])
+  have hi : |dw x| ≤ K * (0.16 * (m * U + V + W)) := by
+    rw [sub_eq_zero.mp hh,abs_mul,abs_of_nonneg (div_nonneg hb hK.le)]
+    exact (mul_le_mul hb' (hD x hx) (abs_nonneg _) (by positivity)).trans_eq (by ring)
+  have hj : |f z| ≤ C + 0.16 * (m * U + V + W) := by
+    apply (show |f z| ≤ |f x| from hmax hz).trans
+    apply le_of_mul_le_mul_left _ hK
+    have hid : K*f x = (dw x + K*w x - b*u x) - dw x := by
+      unfold f
+      rw [mul_sub,← mul_assoc K,mul_div_cancel₀ _ hK.ne']
+      ring
+    rw [← abs_of_pos hK,← abs_mul,abs_of_pos hK,hid,mul_add]
+    exact (abs_sub _ _).trans (add_le_add (hf x hx) hi)
+  have hs := (abs_add_le _ _).trans (add_le_add (hv' z hz) hj)
+  unfold f at hs
+  rw [show v z - a / L * u z + (w z - b / K * u z) =
+    -((m + a / L + b / K) * u z) by linarith only [hstat],
+    abs_neg,abs_mul,abs_of_pos (by positivity : 0 < m + a / L + b / K),hz'] at hs
+  have ht : 0 ≤ B+C := by
+    have hb₀ := nonneg_of_mul_nonneg_right ((abs_nonneg _).trans (he z hz)) hL
+    have hc₀ := nonneg_of_mul_nonneg_right ((abs_nonneg _).trans (hf z hz)) hK
+    exact add_nonneg hb₀ hc₀
+  linarith only [hs,hV,hW,ht,mul_nonneg hm.le hu.pos]
+
+/-- Both filters exert negative feedback on the same input. -/
+theorem parallel_gain {α : Type*} [TopologicalSpace α] {S : Set α}
+    {u v du dv : α → ℝ} {L a B U V : ℝ} {w dw : α → ℝ} {K b C W m : ℝ}
+    (p : Copy.Center.Pair S u v du dv) (q : Copy.Center.Pair S u w du dw)
+    (hu : Peak S u U) (hv : Peak S v V) (hw : Peak S w W)
+    (hm : 0 < m) (hL : 0 < L) (hK : 0 < K)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (h₁ : 4 * a ≤ L ^ 2) (h₂ : 4 * b ≤ K ^ 2)
+    (hd : ∀ x ∈ S, du x = -m * u x - v x - w x)
+    (he : ∀ x ∈ S, |dv x + L * v x - a * u x| ≤ L * B)
+    (hf : ∀ x ∈ S, |dw x + K * w x - b * u x| ≤ K * C)
+    : (m + a/L + b/K) * U ≤ 3 * (B+C) := by
+  exact (parallel_refined p q hu hv hw hm hL hK ha hb h₁ h₂ hd he hf).1
 
 /-- A bound on combined ADP stock error and regulator forcing controls
 both outer peaks and the donor peak, uniformly in the residence times. -/
-theorem parallel_stock (hk : ∀ i, 0 < k i) (hm : 0 < m)
+theorem parallel_rates (hk : ∀ i, 0 < k i) (hm : 0 < m)
     (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
     (h : ∀ i, Peak S (obs y i) (M i)) {P : ℝ} (hp : ∀ x ∈ S, x 3 ≤ P)
     {V : ℝ} (hv₀ : ∀ x ∈ S, |x 4 - y 4| ≤ V)
     {D : ℝ} (hX : M 0 ≤ D) (hW : P * V / y 4 ≤ D) :
-    M 3 ≤ 3 * D ∧ M 5 ≤ 4 * D ∧ M 2 ≤ 4 * D := by
+    M 3 ≤ 3 * D ∧ M 5 ≤ 4 * D ∧ M 2 ≤ 4 * D ∧
+      (4 * (k 3 + k 4 + m) ≤ k 2 → M 3 ≤ 2.4 * D) := by
   let L := k 5 * y 4 + k 6 + k 7 + m
   let g := k 7 * (k 5 * y 4) / L
   let W := P * V / y 4
@@ -113,22 +158,45 @@ theorem parallel_stock (hk : ∀ i, 0 < k i) (hm : 0 < m)
     rw [equation hm hy hS x hx]
     norm_num [rhs]
     ring
-  have hY : M 3 ≤ 3 * D := by
+  have hY₀ : M 3 ≤ 3 * D ∧ (4 * (k 3 + k 4 + m) ≤ k 2 → M 3 ≤ 2.4 * D) := by
     have ha := div_pos (mul_pos (hk 7) ht) hL
     have hb := div_pos (mul_pos (hk 4) (hk 2)) hK
-    apply le_of_mul_le_mul_left _ (add_pos (add_pos hm ha) hb)
-    have hi := parallel_gain (paired hS y 3 5 (k 7)) (paired hS y 3 2 (-k 4))
+    have hi := parallel_refined (paired hS y 3 5 (k 7)) (paired hS y 3 2 (-k 4))
       (h 3) hv hw hm hL hK (mul_pos (hk 7) ht).le (mul_pos (hk 4) (hk 2)).le hg hq hd he hf
     unfold g W at hi
-    linarith only [hi,mul_le_mul_of_nonneg_left hW ha.le,mul_le_mul_of_nonneg_left hX hb.le,
+    constructor
+    · apply le_of_mul_le_mul_left _ (add_pos (add_pos hm ha) hb)
+      linarith only [hi.1,mul_le_mul_of_nonneg_left hW ha.le,mul_le_mul_of_nonneg_left hX hb.le,
+        mul_nonneg hm.le ((h 0).pos.trans hX)]
+    intro hh
+    have hq' : 25 * (k 4 * k 2) ≤ 4 * K ^ 2 := by
+      have ht₀ : 4 * k 4 ≤ k 2 := by linarith only [hh,hk 3,hm]
+      have hs : k 2 + k 4 ≤ K := by unfold K; linarith only [hk 3,hm]
+      linarith only [mul_nonneg (sub_nonneg.mpr ht₀)
+        (show 0 ≤ 4*k 2-k 4 by linarith only [ht₀,hk 4]),
+        mul_self_le_mul_self (add_pos (hk 2) (hk 4)).le hs]
+    apply le_of_mul_le_mul_left _ (add_pos (add_pos hm ha) hb)
+    linarith only [hi.2 hq',mul_le_mul_of_nonneg_left hW ha.le,mul_le_mul_of_nonneg_left hX hb.le,
       mul_nonneg hm.le ((h 0).pos.trans hX)]
+  have hY := hY₀.1
   have hc := (cascade_split hk hm hy hS h ((hS.nonneg _ (h 3).attained.choose_spec.1 3).trans
     (hp _ (h 3).attained.choose_spec.1)) hp ((abs_nonneg _).trans
       (hv₀ _ (h 3).attained.choose_spec.1)) hv₀).1
-  refine ⟨hY,by linarith only [hc,hW,hY],?_⟩
+  refine ⟨hY,by linarith only [hc,hW,hY],?_,hY₀.2⟩
   have ht' : y 2 / (y 1 + y 2) ≤ 1 :=
     (div_le_one (add_pos (hy.1 1) (hy.1 2))).mpr (by linarith only [hy.1 1])
   linarith only [nucleotide_atp hk hm hy hS h,hX,hY,
     mul_le_mul_of_nonneg_right ht' (add_nonneg (h 0).pos (h 3).pos)]
+
+/-- A bound on combined ADP stock error and regulator forcing controls
+both outer peaks and the donor peak, uniformly in the residence times. -/
+theorem parallel_stock (hk : ∀ i, 0 < k i) (hm : 0 < m)
+    (hy : Growth.PositiveSteady k m E R y) (hS : Core k m E R S)
+    (h : ∀ i, Peak S (obs y i) (M i)) {P : ℝ} (hp : ∀ x ∈ S, x 3 ≤ P)
+    {V : ℝ} (hv₀ : ∀ x ∈ S, |x 4 - y 4| ≤ V)
+    {D : ℝ} (hX : M 0 ≤ D) (hW : P * V / y 4 ≤ D) :
+    M 3 ≤ 3 * D ∧ M 5 ≤ 4 * D ∧ M 2 ≤ 4 * D := by
+  obtain ⟨a,b,c,_⟩ := parallel_rates hk hm hy hS h hp hv₀ hX hW
+  exact ⟨a,b,c⟩
 
 end LeanTheory.CRN.Design.Critical.Driven

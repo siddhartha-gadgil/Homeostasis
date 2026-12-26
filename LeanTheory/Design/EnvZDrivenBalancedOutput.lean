@@ -100,13 +100,13 @@ theorem BalanceRow.correction_bound (q : BalanceRow k m E y n γ θ j l w β s �
 
 
 /-- A peak of the combined observable controls the output peak. -/
-theorem BalanceRow.output_peak (q : BalanceRow k m E y n γ θ j l w β s δ)
+theorem BalanceRow.general_peak (q : BalanceRow k m E y n γ θ j l w β s δ)
     (hk : ∀ i, 0 < k i) (hm : 0 < m) (hy : Growth.PositiveSteady k m E R y)
     (hS : Core k m E R S) (h : ∀ i, Peak S (obs y i) (M i))
     {J : ℝ} (hJ : 7 * D ≤ J)
-    (ha : k 3 + k 4 ≤ k 0)
+    (hc : ∀ x ∈ S, |γ * obs y 2 x - n * obs y 0 x| ≤ M 2 + n * M 6)
     (hY : M 3 ≤ 3 * D) (hC : M 5 ≤ 4 * D) (hH : M 6 ≤ D)
-    (hn : (1 + n) * M 6 + 6 * D ≤ J) :
+    (hT : M 2 ≤ 4 * D) (hn : M 2 + n * M 6 + 3 * D ≤ J) :
     M 4 ≤ 4 * D + 2 * J + 2 * δ * M 6 := by
   let L := balancedRow n γ θ j l β s δ
   obtain ⟨x,hx,hx'⟩ := (h 4).attained
@@ -120,17 +120,28 @@ theorem BalanceRow.output_peak (q : BalanceRow k m E y n γ θ j l w β s δ)
     have hw := (((((h' 3).add (h' 5)).sub ((h' 5).const_mul j)).const_mul θ).add
       ((h' 2).const_mul (γ-l))).sub (((h' 0).add (h' 7)).const_mul n)
     exact (hv.add (hw.const_mul (1-s))).add ((h' 7).const_mul (β-δ)))
-  obtain ⟨ht,_,hc⟩ := q.contrast_bound hk hm hy hS h ha
   have hD : 0 ≤ D := by linarith only [hY,(h 3).pos]
-  have hT : M 2 ≤ 4 * D := by linarith only [ht,hY,hH]
   have hv := q.stationary_bound hk hm hy hS h hu hs
     (by linarith only [hD,hY]) hC (by linarith only [hD,hH])
   have corr (v) (h' : v ∈ S) : |L v - L y - obs y 4 v| ≤ J + δ * M 6 :=
-    q.correction_bound hk hm hJ h h' (hc v h') hY hC hT (by linarith only [ht,hY,hn])
+    q.correction_bound hk hm hJ h h' (hc v h') hY hC hT hn
   have ax := abs_sub (L x - L y) (L x - L y - obs y 4 x)
   rw [sub_sub_cancel,hx'] at ax
   have au := abs_add_le (L u - L y - obs y 4 u) (obs y 4 u)
   rw [sub_add_cancel] at au
   linarith only [ax,au,hu',hv,corr x hx,corr u hu]
+
+/-- A peak of the combined observable controls the output peak. -/
+theorem BalanceRow.output_peak (q : BalanceRow k m E y n γ θ j l w β s δ)
+    (hk : ∀ i, 0 < k i) (hm : 0 < m) (hy : Growth.PositiveSteady k m E R y)
+    (hS : Core k m E R S) (h : ∀ i, Peak S (obs y i) (M i))
+    {J : ℝ} (hJ : 7 * D ≤ J)
+    (ha : k 3 + k 4 ≤ k 0)
+    (hY : M 3 ≤ 3 * D) (hC : M 5 ≤ 4 * D) (hH : M 6 ≤ D)
+    (hn : (1 + n) * M 6 + 6 * D ≤ J) :
+    M 4 ≤ 4 * D + 2 * J + 2 * δ * M 6 := by
+  obtain ⟨ht,_,hc⟩ := q.contrast_bound hk hm hy hS h ha
+  exact q.general_peak hk hm hy hS h hJ hc hY hC hH
+    (by linarith only [ht,hY,hH]) (by linarith only [ht,hY,hn])
 
 end LeanTheory.CRN.Design.Critical.Driven
