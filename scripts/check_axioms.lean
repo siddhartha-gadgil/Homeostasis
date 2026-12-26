@@ -1285,3 +1285,5 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Critical.Driven.sixteenth_global
 #print axioms LeanTheory.CRN.Design.Critical.Driven.sixteenth_test
 #print axioms LeanTheory.CRN.Design.Critical.Driven.sixteenth_example
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.bounds
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.equilibrium_bounds
