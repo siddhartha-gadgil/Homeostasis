@@ -23,9 +23,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 76f6c761fa70dc98d80870d4193d01c52afaa09b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 13c98946c6c15bdc6c9fe289cd0ca10137854070/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 76f6c761fa70dc98d80870d4193d01c52afaa09b/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 13c98946c6c15bdc6c9fe289cd0ca10137854070/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -135,9 +135,9 @@ growth rates and totals remains open.
 For $m>0$, $I/E\ge35$ and $24$--$30\%$ phosphorylation,
 either $a_*/E\ge50/53$ or both $99(p_*+c_*)\le z_*+t_*$ and
 $h_*\le0.018a_*$ suffice (Theorems~\ref{thm:near}
-and~\ref{thm:matched}). With $16h_*\le a_*$, compare ADP release
-to ATP throughput or, for $n\ge4$, to transfer per donor
-(Theorems~\ref{thm:throughput} and~\ref{thm:donorexit}). Counts \cite{CI} and fractions
+and~\ref{thm:matched}). With $16h_*\le a_*$, transfer per donor
+no faster than ADP release suffices at any ATP throughput
+(Theorem~\ref{thm:donorreturn}). Counts \cite{CI} and fractions
 \cite{BWS} leave these pools unresolved.
 
 \textbf{What equilibria reveal.} With shared kinetics, full closed
@@ -370,9 +370,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 76f6c761fa70dc98d80870d4193d01c52afaa09b/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 13c98946c6c15bdc6c9fe289cd0ca10137854070/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 76f6c761fa70dc98d80870d4193d01c52afaa09b/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 13c98946c6c15bdc6c9fe289cd0ca10137854070/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -9991,7 +9991,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 76f6c761fa70dc98d80870d4193d01c52afaa09b/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 13c98946c6c15bdc6c9fe289cd0ca10137854070/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10538,7 +10538,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 76f6c761fa70dc98d80870d4193d01c52afaa09b/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 13c98946c6c15bdc6c9fe289cd0ca10137854070/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -17791,6 +17791,137 @@ requires the abundance, output and kinetic comparisons to hold at
 the same growth condition. The separate measurements \cite{CI,BWS}
 leave the transfer rate per donor unresolved.
 
+\subsection*{Comparing ADP release with phosphate delivery alone}
+
+A comparison of two unimolecular rates avoids both nucleotide tests.
+Here $J$ measures delivery by an occupied transfer complex and $A$
+measures dissociation of ADP from EnvZ. The effective rate $g$ is $J$
+times the fraction of donors in the transfer complex, so a direct
+comparison of $J$ with $A$ can be conservative.
+
+\begin{theorem}[Transfer no faster per donor than ADP release]\label{thm:donorreturn}
+Let the rates and growth be positive, $I\ge35E$ and
+$0.24I\le P_*\le0.30I$. If
+\[
+ 16h_*\le a_*,\qquad g=\frac{Jbr_*}{br_*+U+J+m}\le A ,
+\]
+the positive equilibrium is globally asymptotically stable from
+every nonnegative start, with uniform attraction on compact sets at
+fixed parameters. No comparison involving $n$ or $f$ is needed.
+In particular $0.30kI\le Q/16$ and $J\le A$ suffice.
+\end{theorem}
+
+The kinetic version removes the need to resolve individual sensor
+states. It still requires separate estimates of transfer catalysis,
+ADP dissociation and removal kinetics. Total ADP production
+\cite{GhoshADP} does not measure $A$, and the separate observations
+of abundance and phosphorylation \cite{CI,BWS} leave these comparisons
+open. Theorem~\ref{thm:donorexit} retains the wider range up to
+$g=4A/3$ when $n\ge4$.
+
+\begin{proof}
+The final assertion uses $g\le J$ and $Qh_*=ka_*y_*$.
+As before exclude $O\le15m$ and $\alpha\le2$ by
+Theorem~\ref{thm:catalyticexit}, and $A\ge D+F$ by
+Theorem~\ref{thm:throughput}. Then $F\ge8m$ gives
+$n=\alpha(D+F)/(D+F+m)\ge1.75$.
+Use the same $L,\eta,Z_2,d_0$ as in Theorem~\ref{thm:donorexit}
+and assume $d_0>0$. Lemma~\ref{lem:jointfilter} again gives
+$Y\le2d_0$, $C_0,T\le3d_0$. We prove
+\[
+ (1+n)(X_0-H_0)\le2d_0 .
+\]
+
+\emph{Small transfer rate.} Suppose $g\le0.4A$.
+Take positive $\mu_1,\mu_2$ with sum $C+D+F$ and product $CF$,
+which exist since $C+D+F>2\sqrt{CF}$. With $u=\Delta M$
+and $v=\mu_1u+F\Delta t$, the two balances read
+\[
+ u'+(m+\mu_1)u=v-J\Delta c,\qquad
+ v'+(m+\mu_2)v=-\mu_1J\Delta c-FC\Delta X .
+\]
+Taking peaks successively gives $(m+f)Y\le JC_0+fX_0$.
+The slow release estimate and $nBz_*=f(z_*+t_*)$ now give
+\[
+ nL(X_0-H_0)\le f(Y-X_0)\le JC_0\le g(Y+d_0)\le1.2A d_0 .
+\]
+This proves the claim since $1.2(1+1/1.75)<2$.
+\proofs{\lean{EnvZDrivenReturnGain}{29}{return_gain},
+\lean{EnvZDrivenReturnGain}{87}{return_stock}.}
+
+\emph{Comparable rates.} Let $0.4A\le g\le A$, $b_1=br_*$
+and $\ell=b_1+U+J+m$. Choose a weight $q>0$ and write
+$J_0=J-q(\ell-L)$. Require
+\[
+ qb_1\le A,\qquad J_0\ge0,\qquad
+ 3J_0 b_1\le(qb_1+2m)\ell .
+\]
+For $Jb_1\le A(\ell-L)$ set $q=J/(\ell-L)$, giving $J_0=0$.
+Otherwise set $q=A/b_1$. The last inequality then follows from
+$3AL\le(4A-3g+2m)\ell$, using $\ell\ge4g$ and $0.4A\le g\le A$.
+
+Define $W_q=Z_2+\eta(u-q\Delta c)$. Then
+\[
+ W_q'+LW_q=\eta[(A-qb_1)u-J_0\Delta c-qbp\Delta r]-nA\Delta h .
+\]
+We have $C_0\le3b_1d_0/\ell$ and $|bp\Delta r|\le b_1d_0$.
+The three weight inequalities bound the bracket by $2Ld_0$
+in absolute value. Hence $|W_q|\le2\eta d_0+nH_0$.
+At an absolute peak of the same expression with zero weight,
+\[
+ (qL+J)W_0=JW_q+q\eta Au-qnA\Delta h .
+\]
+Thus $W_0$ obeys the same bound. Adding $(1-\eta)u$ yields
+$|Z_2+u|\le2d_0+nH_0$. The stock argument of
+Theorem~\ref{thm:donorexit} gives the claim.
+\proofs{\lean{EnvZDrivenReturnGain}{112}{return_weight},
+\lean{EnvZDrivenReturnPair}{27}{BalanceRow.return_drift},
+\lean{EnvZDrivenReturnPair}{51}{BalanceRow.return_pair},
+\lean{EnvZDrivenReturnPair}{91}{BalanceRow.return_cost}.}
+
+In both cases $na_*\le M_*$ since
+$n(La_*+mh_*)=(m+g)M_*$. Thus $(1+n)a_*\le E$, and the
+complex peak at scale $1+n$ gives
+$(1+n)H_0\le0.265(2+0.76)d_0$.
+Hence $H_0\le0.28d_0$ and $X_0<d_0$ since $n\ge1.75$.
+The contrast bound gives $|Z_2|\le2d_0+nH_0\le4d_0$.
+With correction at most $7d_0+\delta H_0$ the output estimate
+becomes $E(V+C_0)\le(21E+0.56\delta E)d_0<r_*d_0$.
+This contradicts positive radius. At zero radius reconstruction
+finishes the proof.
+\end{proof}
+\proofs{\lean{EnvZDrivenReturnGlobal}{27}{return_load},
+\lean{EnvZDrivenReturnGlobal}{51}{BalanceRow.return_amount},
+\lean{EnvZDrivenReturnGlobal}{78}{BalanceRow.return_control},
+\lean{EnvZDrivenReturnGlobal}{134}{return_global},
+\lean{EnvZDrivenReturnGlobal}{223}{return_test}.}
+
+\begin{proposition}[Unbounded throughput below the previous competition cutoff]
+The kinetic test in Theorem~\ref{thm:donorreturn} allows
+$f/A\to\infty$ at fixed $3<n<4$.
+\end{proposition}
+\begin{proof}
+Take $E=m=1$, $I=35$, $0<u\le0.01$ and
+\[
+ (a_*,z_*,t_*,p_*,r_*,c_*,y_*,h_*)=
+ (0.13,u,u,0.3635-2u,25.05,0.5,9.4435,0.0065).
+\]
+Choose $A=75$, $B=9.8865/u$, $D=U=N=1$, $F=31/u$, $C=2+F$,
+\[
+ b=\frac{31.1365+2u}{p_*r_*},\quad J=60.273+4u,\quad
+ k=\frac{20.6995+2u}{a_*y_*},\quad O=\frac{20.6865+2u}{h_*}.
+\]
+Direct substitution verifies the equilibrium with $P_*=9.45$,
+$J<A$ and $0.30kI/Q=10.5h_* /(a_*y_*)<1/16$.
+Here $n=31/9.8865$ and $f=31/(2u)$.
+\end{proof}
+\proofs{\lean{EnvZDrivenReturnGlobal}{256}{return_family},
+\lean{EnvZDrivenReturnGlobal}{302}{return_unbounded},
+\gc{262_return.md}{effective transfer and ADP release}.}
+Several rates vary together as the free and ATP-bound sensor pools
+shrink. The example shows how the new comparison extends the model
+regime at fixed phosphorylation and phosphate supply.
+
 \subsection*{A relaxation time when both free regulator pools are abundant}
 When both free OmpR and free OmpR-P greatly outnumber EnvZ,
 redistribution of sensor can change only a small fraction of
@@ -18980,7 +19111,7 @@ $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$,
 also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 76f6c761fa70dc98d80870d4193d01c52afaa09b/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 13c98946c6c15bdc6c9fe289cd0ca10137854070/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -19354,7 +19485,7 @@ existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation
 flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 76f6c761fa70dc98d80870d4193d01c52afaa09b/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 13c98946c6c15bdc6c9fe289cd0ca10137854070/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -19396,8 +19527,8 @@ the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended
 space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 76f6c761fa70dc98d80870d4193d01c52afaa09b/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 76f6c761fa70dc98d80870d4193d01c52afaa09b/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 13c98946c6c15bdc6c9fe289cd0ca10137854070/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 13c98946c6c15bdc6c9fe289cd0ca10137854070/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -19624,7 +19755,7 @@ $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just
 one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 76f6c761fa70dc98d80870d4193d01c52afaa09b/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 13c98946c6c15bdc6c9fe289cd0ca10137854070/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
