@@ -1302,3 +1302,11 @@ open LeanTheory.CRN.Design.Growth
 #print axioms LeanTheory.CRN.Design.Growth.Jacobian.first_positive
 #print axioms LeanTheory.CRN.Design.Growth.Jacobian.sextic
 #print axioms LeanTheory.CRN.Design.Growth.Jacobian.of_four_minors
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.raw_eq
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.shift_eq
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.extract
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.block_coeff
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.shift_second
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.raw_second
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.second_positive
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.of_three_minors
