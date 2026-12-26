@@ -25,8 +25,8 @@ allows perturbations in all rate directions near equality but requires
 control of the relative association rates. This theorem uses an
 explicit lower-dimensional family instead. It includes arbitrarily
 small positive J and arbitrarily large I, with a common certificate.
-The calculation uses exact rational arithmetic. The ODE argument is
-analytical.
+Lean verifies the positive-growth theorem and nonincrease at zero
+growth. The final convergence argument at zero growth is analytical.
 
 ## Why these rates
 
@@ -165,6 +165,27 @@ secant gains. Arbitrary switching in this family is controlled in the
 common norm, but [33](33_switching.md) shows that extending the same
 argument to unrestricted rates would require additional information.
 
-[Lean](lean/Polytope.lean) verifies the dilution margin, the general
-frozen drift and the last scalar kernel implication. The vertex
-checks and the dynamical argument are separate from those lemmas.
+## Lean verification
+
+After building the library with `lake build LeanTheory`, run
+[`lean/check_polytope.sh`](lean/check_polytope.sh). The script compiles
+the following modules from source in a fresh directory and checks the
+axiom reports for the two dynamical conclusions.
+
+* [Ball](lean/PolytopeBall.lean) and [Weights](lean/PolytopeWeights.lean)
+  verify 1,152 integer convex combinations in the kernel. The numerical
+  search software is unnecessary for replay.
+* [Rates](lean/PolytopeRates.lean) interpolates over the entire parameter
+  region. [Secant](lean/PolytopeSecant.lean) establishes the equilibrium
+  capture bound and the exact nonlinear difference equation.
+* [Gauge](lean/PolytopeGauge.lean) proves nonincrease from right slopes
+  without requiring differentiability of the norm.
+* [Global](lean/PolytopeGlobal.lean) proves `decay` on the prescribed
+  class for all nonnegative growth rates. For positive growth,
+  `paired_global` proves convergence from arbitrary nonnegative starts,
+  uniform attraction on compact sets and Lyapunov stability. The proof
+  maximizes the gauge over a compact set of complete trajectories and
+  applies the estimate one unit of time into the past.
+
+[Polytope](lean/Polytope.lean) separately verifies the dilution margin,
+the frozen drift and a scalar kernel implication for the closed case.
