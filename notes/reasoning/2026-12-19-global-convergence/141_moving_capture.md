@@ -154,3 +154,27 @@ trajectories. Dividing the errors by their positive maxima on
 those sets and extracting normalized trajectories through maxima
 as in 111 gives a nonzero bounded whole-line solution of the
 limiting linearization. This is impossible, proving uniformity.
+
+## Lean coverage
+
+[MovingGlobal.every_transfer](lean/MovingGlobal.lean) proves the full
+centre result with positive dissociation and $J\ge1$. In particular
+there is no upper bound on J or on the ratio of dissociation to
+catalytic delivery. The positive equilibrium theorem covers all
+positive totals at positive growth and $R>Y$ at zero growth with
+the admissibility convention of 04. The neighbourhood extension and
+the limiting case $I=0$ remain separate from this theorem.
+
+Run `bash lean/check_chemical.sh --affine` after the library build.
+The [generator](computations/emit_moving.py) uses exact rational solves
+and emits Lean witnesses at both endpoints of $s=2/J$. There are 390
+fixed directions and four moving directions up to sign. Each image
+is bounded between two points of the hull agreeing in all coordinates
+except c. On the face this uses products of interval weights for
+the three coordinates a, h and d. The [interpolation proof](lean/MovingBounds.lean)
+checks cancellation of the quadratic term when both coefficients and
+directions move. [MovingStep](lean/MovingStep.lean) relates the checked
+images to the error generator. [MovingSafe](lean/MovingSafe.lean)
+gives a common step of length $1/(100+J-2)$ for each of the two
+transfer drifts at fixed J. In total Lean checks 3,148 image bounds,
+including repetitions and zero images.

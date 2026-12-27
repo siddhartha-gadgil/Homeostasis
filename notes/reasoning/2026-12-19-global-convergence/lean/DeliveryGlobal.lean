@@ -55,15 +55,14 @@ def Decay (k : Nine.Rates) (m E R u : ℝ) (x : Species) :=
     (∀ t ∈ Icc a b, 0 ≤ y t) → (∀ t ∈ Icc a b, envzCons (y t) = envzCons x) →
     Real.exp ((m-u)*b) * gauge S (pick (y b-x)) ≤ Real.exp ((m-u)*a) * gauge S (pick (y a-x))
 
-theorem global (hb : 0 < b) (hi : 0 < I) (hj : 1 ≤ J) (hl : 0 < l)
+theorem of_control (hb : 0 < b) (hi : 0 < I) (hj : 1 ≤ J) (hl : 0 < l)
     (hm : 0 ≤ m) (he : 0 < E) (hr : 0 < R)
     (hx : Growth.PositiveSteady (rates b I J l) m E R x)
-    (tx : envzCons x = ![E,R]) (ht : Region J (b*x 4) I) :
+    (tx : envzCons x = ![E,R]) (p : Control (l*x 6) J (b*x 4) I) :
     Chemical.Stable (rates b I J l) m E R x ∧
       Decay (rates b I J l) m E R (loss (l*x 6)) x ∧ (0 < m → loss (l*x 6) < m) := by
   have hp := Equal.pos hb hi (zero_lt_one.trans_le hj) hl
   have bound := capture_bound hm hx
-  obtain ⟨p⟩ := choose (mul_pos hl (hx.1 6)).le bound.1 (mul_pos hb (hx.1 4)).le hj hi.le ht
   let q := witnessOfBody hp p.body
   have safe := safeAt p hb hl
   refine ⟨?_,⟨p.ball,p.body,?_⟩,fun h => loss_lt h bound.2⟩
@@ -87,6 +86,16 @@ theorem global (hb : 0 < b) (hi : 0 < I) (hj : 1 ≤ J) (hl : 0 < l)
     exact ⟨T,hT y rfl hd⟩
   · intro y a b hab hd hn ht
     exact q.decay_shift (reverse := true) safe hx hab hd hn ht
+
+theorem global (hb : 0 < b) (hi : 0 < I) (hj : 1 ≤ J) (hl : 0 < l)
+    (hm : 0 ≤ m) (he : 0 < E) (hr : 0 < R)
+    (hx : Growth.PositiveSteady (rates b I J l) m E R x)
+    (tx : envzCons x = ![E,R]) (ht : Region J (b*x 4) I) :
+    Chemical.Stable (rates b I J l) m E R x ∧
+      Decay (rates b I J l) m E R (loss (l*x 6)) x ∧ (0 < m → loss (l*x 6) < m) := by
+  have bound := capture_bound hm hx
+  obtain ⟨p⟩ := choose (mul_pos hl (hx.1 6)).le bound.1 (mul_pos hb (hx.1 4)).le hj hi.le ht
+  exact of_control hb hi hj hl hm he hr hx tx p
 
 /-- Eliminate capture entirely by overlapping the two sufficient inequalities. -/
 theorem independent (hj : 1 ≤ J) (test : (J-2)*(I-1) ≤ 1) (G : ℝ) : Region J G I := by
