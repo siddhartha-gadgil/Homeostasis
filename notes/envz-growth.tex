@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo c9aa8fa1ab8193c09db2c69f099b2561312e6be7/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 47884c54059f2bd896b44cd64eaaac6c5bac92b7/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -151,6 +151,9 @@ $6.25\%$ as abundant as uncomplexed ADP-bound EnvZ
 and growing equilibria identify all rates relative to dilution
 (Theorem~\ref{thm:pairedrates}). Two growing states can certify
 stability without a closed reference (Theorem~\ref{thm:growingpair}).
+For an open set of concentration ratios, one growing equilibrium and
+a bound on removal catalysis suffice even when all four dissociation
+rates are unknown (Theorem~\ref{thm:profilecone}).
 
 \textbf{Without a phosphorylation measurement.}
 Theorem~\ref{thm:singlerate} needs only $64kI\le m$.
@@ -10128,6 +10131,50 @@ as in the \gc{lean/NetMatchedRay.lean\#L23}{$E=6.2$ example}.
 Even exact steady concentrations across many totals at one growth rate cannot identify either dissociation rate
 when both associations are unknown. At \gc{lean/NetMatchedGlobal.lean\#L28}{$v=0.28$} the entire
 \gc{342_matched.md}{matched family} retains $26.04\%$ phosphorylation and stability, without a common settling-time guarantee.
+
+\begin{theorem}[A single steady profile and a catalytic bound]\label{thm:profilecone}
+For $m>0$ and $O\le80m$, suppose the positive equilibrium $(a,z,t,p,r,c,y,h)$
+is a positive multiple of a profile in a sufficiently small \gc{lean/NetProfileCone.lean\#L11}{open neighborhood}
+of $(1,2,5,10,597,3,199,1)$. The same neighborhood guarantees global asymptotic stability
+for every compatible positive rate vector, with attraction uniform on compact sets of nonnegative starts.
+
+More generally, given $O\le2em$, use the triangle deviations $(X,Y,Z,P,H)$ and write
+$r',y'$ for current free levels. Set $j=(y+h+oh)/c$, $f=(jc+p+c)/t$, $G=(a+(1-\ell)h)/z$.
+It suffices that for common real weights $x_0,y_0,u_0$ the form
+\[
+\begin{aligned}
+ \mathcal Q={}&j(1+r/c)P^2+[e(1+y/h)-e^2/2]H^2+(j/p)r'P(Z+P)-(e/a)y'H(X-H)\\
+ &-x_0X[G(Y-X)+\ell H-X]-u_0Z[f(Y-Z)+jP-Z]\\
+ &-y_0Y[(f+1)((t/z)(X-Y)+d(Z-Y))+(1-d)(jP-Y)]
+\end{aligned}
+\]
+be positive semidefinite at the \gc{lean/NetProfile.lean\#L38}{24 combinations}
+$o\in\{0,2e\}$, $\ell,d\in\{0,1\}$, $(r',y')\in\{(0,0),(I,0),(0,I)\}$.
+\end{theorem}
+\begin{proof}
+\gc{lean/NetProfileBox.lean\#L50}{Separate affine interpolation} covers the actual pools and
+$o=O/m$, $\ell=A/(A+m)$, $d=D/(D+F+m)$, where the
+\gc{lean/NetProfileRates.lean\#L14}{balances} give $j=J/m$, $f=F/m$.
+Weight the squares of $(W,P,H,X,Y,Z)$ by
+$(1,J/(bp),me/(ka),x_0m/(A+m),y_0(1-d),u_0)$.
+In the \gc{lean/NetProfileBalance.lean\#L16}{triangle calculation} the changed removal weight costs at most
+\gc{lean/NetProfileChemical.lean\#L32}{$|(me-O)HW|\le m(W^2+e^2H^2)/2$}.
+Thus the \gc{lean/NetProfileRow.lean\#L16}{negative half derivative} is at least $m(\mathcal Q+W^2/2)$,
+giving the same \gc{lean/NetProfileGlobal.lean\#L14}{stationary contradiction}.
+
+At the displayed center use $e=40$ and $(24000,88,39)$.
+The \gc{lean/NetProfileExample.lean\#L15}{five-pivot checks} hold even after
+\gc{lean/NetProfileMargin.lean\#L47}{subtracting $Y^2$}.
+Continuity gives a \gc{lean/NetProfileNeighborhood.lean\#L12}{common neighborhood} for the finite tests,
+which are \gc{lean/NetProfileScale.lean\#L30}{invariant under common concentration scaling}.
+\end{proof}
+For any positive profile prescribe $A,D,U,N,O$ freely and
+\gc{lean/NetProfileRealize.lean\#L19}{solve for the other rates} from
+$J=mj$, $F=mf$, $Bz=Aa+m(a+h)$, $Cz=(D+F+m)t$ and the two complex balances.
+Thus even under the cap \gc{lean/NetProfileCone.lean\#L25}{all four release rates can vary independently}.
+The \gc{343_profile.md}{constructed center} has $I/E=800/22$, $25\%$ pooled phosphorylation and $h=a$.
+Those summaries alone cannot certify this test. It uses all eight concentrations,
+with no numerical tolerance or joint experimental calibration of the profile and $O/m$.
 
 \begin{theorem}[Independent variation of both association rates]
 For $m>0$ use $1/m$ as the time unit, dividing all kinetic constants including $b,k$ by $m$.
