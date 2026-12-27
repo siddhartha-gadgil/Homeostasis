@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 63efa58a80792a7ab9bf012cba16b35b8fbb5c4e/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo eb11ba33808a6b24f8059e59fc1e3247cdef7d7d/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -2938,7 +2938,7 @@ Neither test specifies output or settling time.
 
 \begin{theorem}[A planar obstruction at slow transfer]
 Fix $k_1,\ldots,k_5,k_{10},k_{11}>0$ and $0<l\le M$. There are
-\gc{lean/NetSlowCorePlaneFailure.lean\#L15}{$\delta,K>0$} such that if
+\gc{lean/NetSlowCorePlaneFailure.lean\#L41}{$\delta,K>0$} such that if
 $l\le k_9E\le M$, $k_8<\delta$ and global asymptotic stability fails
 under the preceding conventions, some nonsingleton compact invariant core embeds
 in the plane by $(u,c)=(y+h,c)$. On this core, with $X=(a,z,t,h)$,
@@ -2975,7 +2975,7 @@ The \gc{364_planar_failure.md}{projection} need not describe arbitrary transient
 Under the same hypotheses, decreasing $\delta$ if necessary, put $J=k_8$,
 $\beta=k_{11}/(k_{10}+k_{11})$, $k_1d=1$, $k_3g=k_2d$, $k_5q=k_4g$ and $V=q+g$.
 For $L=(V+d)(a+h)+Vz+qt$ and $v=u-\beta h-\beta k_9uL$, a failure supplies
-a core \gc{lean/NetSlowCoreSignFailure.lean\#L39}{embedded by $(v,c)$} with
+a core \gc{lean/NetSlowCoreSignFailure.lean\#L106}{embedded by $(v,c)$} with
 \gc{lean/NetSlowCoreSigns.lean\#L27}{secant bounds}
 \begin{align*}
  \Delta v\ge0&\implies\Delta v'\le J\Delta v/4+
@@ -3001,8 +3001,59 @@ $\Delta c'\le-J\Delta c+k_6(I+E)(|\Delta v|+O(JD))$.
 Since $k_6(I+E)\to0$ along failures, this yields the
 \gc{lean/NetSlowCoreFluxC.lean\#L17}{second bound}.
 \end{proof}
-The diagonal bounds sum to $-J/4$ only on the embedded core. They do not
-control the interior of a putative cycle, so cycle exclusion remains open.
+
+\begin{theorem}[Bendixson criterion on a compact set]
+Let $v,c,f,g$ be continuous observables on a compact space $S$.
+Suppose $\Delta f\le A\Delta v$ when $\Delta c=0,\ \Delta v\ge0$ and
+$\Delta g\le B\Delta c$ when $\Delta v=0,\ \Delta c\ge0$, with $A+B<0$.
+No \gc{lean/NetSlowCoreJordan.lean\#L9}{simple closed absolutely continuous curve}
+can have position and derivative $((v,c),(f,g))$ realized at each time by a point of $S$.
+\end{theorem}
+\begin{proof}
+Any two values of $f-Av$ admit an affine interpolant nonincreasing in $v$,
+using $c$ alone if the heights differ. For fixed first point, take smooth minima
+over second points to approximate from above everywhere while retaining the
+lower tolerance at the first point. Then take smooth maxima over first points.
+Both steps use \gc{lean/NetSlowCoreGlue.lean\#L9}{finite subcovers} and
+$(x+y+\sqrt{(x-y)^2+\eta^2})/2$ or its negated counterpart, preserving
+monotonicity and strict margins for sufficiently small $\eta$.
+Restoring $Av$ and repeating vertically gives
+\gc{lean/NetSlowCoreDirection.lean\#L22}{$C^1$ approximants} $F,G$ on the plane
+within $\varepsilon$ of $f,g$ on $S$, with $F_v+G_c\le A+B$ everywhere.
+For a loop of duration $T$ enclosing $D$,
+\gc{lean/NetSlowCoreGreen.lean\#L9}{Tau Ceti's Jordan flux identity} gives
+\[
+ 0<-(A+B)|D|\le\left|\oint F\,dc-G\,dv\right|
+ \le\varepsilon T\max_S(|f|+|g|),
+\]
+a contradiction. The interior need not belong to the projection.
+\end{proof}
+
+\begin{theorem}[No sustained cycles at slow transfer]
+Fix $k_1,\ldots,k_5,k_{10},k_{11}>0$ and $0<l\le M$.
+For some $\delta>0$, whenever $l\le k_9E\le M$ and $0<k_8<\delta$,
+\gc{lean/NetSlowCoreAperiodic.lean\#L28}{every nonnegative periodic solution is constant}
+for arbitrary remaining positive rates and totals at $m>0$, and on the prescribed
+class at $m=0$ with $I>Y$. Every complete trajectory on an admissible compact
+invariant core is \gc{lean/NetSlowCoreAperiodic.lean\#L9}{constant or injective}.
+\end{theorem}
+\begin{proof}
+Under global stability, uniform attraction from the remote past
+\gc{lean/NetSlowCoreRepeat.lean\#L23}{collapses each admissible core}.
+Otherwise the \gc{lean/NetSlowCoreSignFailure.lean\#L39}{corrected chart and bounds}
+apply on every such core. A repeated nonstationary state has a
+\gc{lean/NetSlowCoreReturn.lean\#L9}{first positive return} since its velocity is nonzero.
+Uniqueness shifts any earlier repeated pair back to the starting point, so the
+projected loop is simple, \gc{lean/NetSlowCoreNoLoop.lean\#L9}{impossible} since
+$A+B=J/4-J/2<0$. A nonconstant periodic orbit would supply such a core.
+At positive growth periodicity forces the
+\gc{lean/NetSlowCoreCycleTotal.lean\#L24}{prescribed totals}, and at zero growth
+uniqueness prevents any encounter with $P_0$.
+\end{proof}
+The \gc{366_no_cycles.md}{exclusion} covers even oscillations hidden in bound complexes,
+uniformly in OmpR dosage and without comparing transfer catalysis to association.
+Damped transients remain possible. Nonperiodic complete dynamics and hence
+global stability in this wider range remain unresolved.
 
 \page{All protein totals near equal rates}
 \label{sec:equal}
