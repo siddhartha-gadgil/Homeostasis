@@ -16,10 +16,10 @@ theorem last_channels (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 < 
       (∀ x ∈ T, velocity k M E R x ≠ 0) ∧ T ⊆ closure (basin k M E R p) ∧
       Disjoint T (basin k M E R p) ∧ (∀ n > M, Robust.good (k,n,E,R)) ∧
       (∃ y z, WholeAdjoint k M E R T y z ∧ (∃ t, z t (C-U) ≠ 0) ∧
-        (Removal.fast k M → ∃ t, z t (H-A) ≠ 0)) ∧
+        (Removal.admissible k M → ∃ t, z t (H-A) ≠ 0)) ∧
       ∀ d : Projection, ∃ μ : Measure (d.normals k M E R T), IsProbabilityMeasure μ ∧
         d.base μ = T ∧ (0 < ∫ u, (u.val.2 (C-U))^2 ∂μ) ∧
-        (Removal.fast k M → 0 < ∫ u, (u.val.2 (H-A))^2 ∂μ) ∧
+        (Removal.admissible k M → 0 < ∫ u, (u.val.2 (H-A))^2 ∂μ) ∧
         (∀ g ∈ d.gradients h.1, ∫ u, g u ∂μ = 0) ∧ Projection.moments μ) := by
   obtain ⟨M,p,T,mm,fail,eq,min,no,sub,dis,above,_,_⟩ := fixed_obstruction hk hm he hr bad
   have hp := hm.trans_le mm
@@ -59,7 +59,7 @@ theorem global_of_channel (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 
     (cert : ∀ M ≥ m, Robust.good (k,M,E,R) ∨
       ∀ (S : Set Species) (h : Minimal (invariant k M E R) S),
         (∀ x ∈ S, velocity k M E R x ≠ 0) →
-        ∃ (d : Projection) (v : Species), (v = C-U ∨ (v = H-A ∧ Removal.fast k M)) ∧
+        ∃ (d : Projection) (v : Species), (v = C-U ∨ (v = H-A ∧ Removal.admissible k M)) ∧
           ∀ u : d.normals k M E R S, u.val.2 v ≠ 0 →
           ∃ g ∈ d.gradients h.1, 0 ≤ g ∧ 0 < g u) :
     Robust.good (k,m,E,R) := by

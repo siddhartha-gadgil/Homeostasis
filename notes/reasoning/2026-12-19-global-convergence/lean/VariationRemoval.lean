@@ -27,17 +27,16 @@ theorem energy_form (d : Projection) (c : ℝ) : d.Form (energy c) := by
   have eq : total c (a • z) = |a| * total c z := by simp [total,abs_mul,mul_add]
   rw [energy,energy,eq,mul_pow,sq_abs]
 
-theorem rise {y : ℝ → Bundle} (c : ℝ)
+theorem face_rise {y : ℝ → Bundle} (N : Covector Species → ℝ) (v : Species)
+    (touch : (y 0).2 v = N (y 0).2) (below : ∀ w : Covector Species, w v ≤ N w)
     (d : HasDerivAt y (coupled k m E R (y 0)) 0)
-    (a : action k m E R (y 0) (face c (y 0).2) < m*total c (y 0).2) :
-    ∀ᶠ s in 𝓝[>] (0:ℝ), total c (y 0).2 < total c (y s).2 := by
-  let v := face c (y 0).2
+    (a : action k m E R (y 0) v < m*N (y 0).2) :
+    ∀ᶠ s in 𝓝[>] (0:ℝ), N (y 0).2 < N (y s).2 := by
   have b := (ContinuousLinearMap.snd ℝ Species (Covector Species)).hasFDerivAt.comp_hasDerivAt 0 d
   have z : HasDerivAt (fun t => (y t).2 v)
       (-(y 0).2 (fderiv ℝ (velocity k m E R) (y 0).1 v)) 0 :=
     (ContinuousLinearMap.apply ℝ ℝ v).hasFDerivAt.comp_hasDerivAt 0 b
   have pos : 0 < -(y 0).2 (fderiv ℝ (velocity k m E R) (y 0).1 v) := by
-    unfold v
     rw [action,touch] at a
     linarith
   have up := z.tendsto_slope_zero_right.eventually (lt_mem_nhds pos)
@@ -45,7 +44,7 @@ theorem rise {y : ℝ → Bundle} (c : ℝ)
   filter_upwards [up,ps] with t h ht
   simp only [zero_add,smul_eq_mul] at h
   rw [← touch]
-  exact (sub_pos.mp (pos_of_mul_pos_right h (inv_pos.mpr ht).le)).trans_le (below _ _ _)
+  exact (sub_pos.mp (pos_of_mul_pos_right h (inv_pos.mpr ht).le)).trans_le (below _)
 
 theorem increase (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 < R)
     (h : invariant k m E R S) (q : Model k E R (region m E R)) {u : Bundle}
@@ -72,7 +71,7 @@ theorem increase (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 < R)
     intro t ht
     have pos := positive hk hm he hr h.1 _ (q.physical hm h hu t).1
     have v := balance hk hm (u := q.liftFlow t u) pos (rm t) (link t) cp hc th e fast ht
-    have b := rise c (d t) (by rw [eq]; exact v)
+    have b := face_rise (total c) (face c (y t 0).2) (touch _ _) (below _ _) (d t) (by rw [eq]; exact v)
     rw [eq] at b
     filter_upwards [b] with s hs
     unfold f
