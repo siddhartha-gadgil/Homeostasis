@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 7ed5818275a8256213ee968f9ca0822ecbfa87e5/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 8bdf2a326cb45bf048990097db3efeac04635fb7/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -8956,15 +8956,17 @@ and \gc{lean/VariationSupport.lean\#L16}{minimality gives equality} with $T$.
 See \gc{lean/VariationFull.lean\#L10}{Variation.last\_full}.
 \end{proof}
 
-\begin{corollary}[Strictness at one state or on binding directions]
+\begin{corollary}[Strictness at one state or on transfer binding alone]
 In coordinates $(a,z,t,h,c,r)$ with totals restored, write $d_b=e_c-e_r$ and $d_k=e_h-e_a$.
 Every probability satisfying the rank-one identities obeys
 \gc{lean/VariationReach.lean\#L83}{Binding.visible},
-$\int (z(d_b)^2+z(d_k)^2)\,d\mu>0$.
+$\int (z(d_b)^2+z(d_k)^2)\,d\mu>0$. At the last positive-growth failure, the
+\gc{lean/VariationTransferTest.lean\#L12}{probability constructed above} satisfies
+$\int z(d_b)^2\,d\mu>0$, and some bounded entire adjoint detects $d_b$ at some time.
 To prove stability at $m>0$, for each $M\ge m$ either establish stability directly or choose a projection
 for each candidate equilibrium-free minimal set at the fixed supplies. Cover either
 \gc{lean/VariationRigidity.lean\#L35}{all eligible directions at one state} or
-\gc{lean/VariationInputTest.lean\#L14}{all pairs detecting at least one binding direction}
+\gc{lean/VariationTransferTest.lean\#L40}{all pairs with $z(d_b)\ne0$}
 across that set. Each covered pair needs a test derivative positive there and nonnegative on the entire
 set of eligible pairs. The test may depend on the pair.
 \end{corollary}
@@ -8977,15 +8979,34 @@ $L_0$, since \gc{lean/VariationBinding.lean\#L25}{$Df-L_0$} adds only dilution a
 The \gc{lean/VariationReach.lean\#L22}{two binding columns} then give invisibility of $e_z-e_r$
 and $A(e_z-e_a)-Oe_r$. Apply $L_0$ to both and use $L_0e_r=0$ to obtain invisibility of
 $L_0e_a=A(e_z-e_a)$. This forces $e_r,e_z,e_a,e_h,e_c$ invisible, then $L_0e_z$ gives $e_t$,
-contradicting normalization. This proves the strict integral inequality.
+contradicting normalization. This proves the \gc{296_binding.md}{joint inequality} and suffices for
+the \gc{lean/VariationInputTest.lean\#L14}{two-input criterion}.
+
+For transfer alone suppose $z(d_b)$ vanishes along a lifted orbit at growth $M>0$. Write $z_i=z(e_i)$,
+$\mathcal D=M-d/dt$ and $P=B(z_a-z_z)$, $Q=C(z_z-z_t)$, $W=CFz_t/D$.
+Differentiating twice in succession gives $J(z_z-z_r)=0$ and $ka\,z(d_k)=Q-P$.
+Eliminating this binding term using $a>0$ gives the \gc{lean/VariationTransfer.lean\#L43}{exact system}
+\[
+ \mathcal DP=-AP+B(1+y/a)(Q-P),\quad
+ \mathcal DQ=C(P-Q)+D(W-Q),\quad \mathcal DW=F(Q-W).
+\]
+If $G=\max(P^2,Q^2,W^2)$ vanishes, these relations force $z|_V=0$. At any maximizing component $s$,
+\gc{lean/VariationMaximum.lean\#L14}{$s\mathcal Ds\le0$}, hence $(s^2)'\ge2MG$.
+For a covector detecting a redistribution, $G$ therefore \gc{lean/VariationGrowth.lean\#L12}{increases strictly in unit time}
+since a positive maximum before the right endpoint is impossible. Maximizing $G$ on the compact lifted
+orbit closure \gc{lean/VariationDetect.lean\#L12}{rules out permanent invisibility} for the bounded adjoint.
+The \gc{lean/VariationForm.lean\#L46}{time-shift identity} preserves the integral of every continuous
+degree-two homogeneous function of $z|_V$. If the transfer integral vanished, applying this to $z(d_b)^2$
+at each time would give permanent invisibility at every support point by continuity. Strict increase of $G$
+there \gc{lean/VariationChannel.lean\#L14}{contradicts preservation of its integral}.
 
 At the last failure every nonnegative test derivative vanishes throughout the support. By
 \gc{295_support.md}{projection}, some direction at each state
 \gc{lean/VariationRigidity.lean\#L12}{annihilates all such derivatives simultaneously}.
-By the strict inequality some support pair detects binding. Either covering thus gives a contradiction.
+Some support pair detects transfer binding. Either covering thus gives a contradiction.
 \end{proof}
-The \gc{296_binding.md}{joint constraint} on the transfer and removal associations gives no individual
-lower bound or estimate of experimental response size. Finding the tests for arbitrary kinetics remains open.
+Thus a hypothetical failure must register in the adjoint through \gc{297_transfer.md}{association of EnvZ-P with free OmpR}.
+This gives neither a response size nor the analogous conclusion for removal alone. Finding the tests for arbitrary kinetics remains open.
 Polarization of the \gc{294_measure.md}{rank-one identities} recovers cross terms. The next analytical result
 treats every minimal set and normalizes a Euclidean matrix measure to unit trace, which may require rescaling.
 
