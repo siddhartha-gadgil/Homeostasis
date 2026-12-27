@@ -77,11 +77,19 @@ meeting the closure of the physical basin contains an equilibrium.
 The basin here is defined on the fixed-total class.
 Run `lean/check_area.sh` after `lake build LeanTheory`.
 
-## Next step
+## Connectedness and complete trajectories
 
-It remains to construct such a core without equilibria assuming
-failure. A candidate is the omega set of a boundary trajectory on
-the fixed-total class. Use local attraction, connectedness of that
-class and continuity of the flow for the boundary argument.
-Finally lift convergence on the class to arbitrary initial totals
-using uniform attraction and the complete-trajectory reduction.
+[Orbit.omega](lean/AreaOrbit.lean) constructs a core from a trajectory
+starting in the basin closure. Finite-time continuous dependence
+keeps the trajectory in the closure. If the equilibrium is unique,
+the preceding theorem puts it in this omega set. Local attraction
+then gives a relative neighbourhood of the starting point in the
+basin. [full_basin](lean/AreaBasin.lean) applies connectedness to
+the closures of the basin and its complement on the prescribed
+class. Finally, a complete trajectory accumulates in backward time
+at some point in that class. Starting sufficiently far in the past
+near this point forces the trajectory into any stable neighbourhood
+before time zero. This proves `global_attractor` under local
+stability and the return condition. The next step is to supply these
+hypotheses from the local exponential estimate and steady-state
+uniqueness.
