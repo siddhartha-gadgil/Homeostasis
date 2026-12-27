@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 6558b2615dcf584423fc4c47d1ee6c1cffd76665/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo cf5d883c02ddfeef17d407caf6cf4851ca2d27fc/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -9800,58 +9800,88 @@ Thus the \gc{314_donor.md}{donor test} covers \gc{lean/NetFastOutside.lean\#L31}
 ATP capture, autophosphorylation and total EnvZ change together with $b$, so the example cannot isolate an experimental effect of varying $b$ alone.
 
 \begin{theorem}[Independent variation of both association rates]
-Fix $m=1$, $E=3.2$, $I=500$ and
+For $m>0$ use $1/m$ as the time unit, dividing all kinetic constants including $b,k$ by $m$.
+In these units assume positive rates and totals with $J=n\ge30$ and $I\ge nE$. Require
 \[
- (A,B,C,D,F,b,U,J,k,N,O)=(0.1,0.21,133,1,131,b,1,130,k,1,10).
+ (A,B,N,O)=(0.1,0.21,1,10),\qquad
+ 0\le C-n\le3,\quad 0\le F-n\le1,\quad D,U\le1.
 \]
-For \gc{lean/NetIndependent.lean\#L14}{every $b,k>0$} the equilibrium is globally asymptotically stable, with uniform attraction on compact sets of nonnegative starts at each fixed pair.
-For \gc{lean/NetIndependent.lean\#L44}{$b\ge10$} we also have
+For \gc{lean/NetPhysical.lean\#L12}{every $b,k>0$} the equilibrium is globally asymptotically stable, with uniform attraction on compact sets of nonnegative starts at fixed parameters.
+If also $32\le n\le32.5$, $35\le I/E\le35.2$ and $bE\ge20$, then
+\gc{lean/NetPhysical.lean\#L22}{for every $k>0$}
 \[
- 0.24\le(y_*+h_*)/I\le0.28,\qquad 9.5ka_*\le h_*\le(35/3)ka_* .
+ 0.24\le(y_*+h_*)/I\le0.30,\qquad (2/3)kEa_*\le h_*\le0.9kEa_* .
 \]
 \end{theorem}
 \begin{proof}
-Put $u=ka_*$ and $q=bp_*$. Omitting stars, the \gc{lean/NetAssociation.lean\#L22}{equilibrium balances} give
-$z=t=c+p/131$, $1.1a+h=0.21z$, $qr=132c$, $uy=12h$ and $y=130c-11h$.
-Thus $3c\le E$, $r\ge340$ and $q\le1$. For $b\ge3/5$ use $p\le132c/204$ and
-$E\le3.21(c+p/131)+p$ to obtain $99\le y+h\le140$ and $300\le130/q\le700$.
-For $b\ge10$ replace $204$ by $3400$ to get $120\le y+h\le140$ and $114\le y\le140$, proving the concentration bounds.
-If $u\ge1/20$, then $130c\le251h\le251\cdot0.21(c+p/131)$, so $bpr=132c$ gives \gc{lean/NetAssociation.lean\#L37}{$500b\le2$}.
+Omitting stars, the \gc{lean/NetBudget.lean\#L22}{equilibrium balances} give
+\[
+ \begin{gathered}Cz=(D+F+1)t,\quad Ft=(n+1)c+p,\quad bpr=(U+n+1)c,\\
+ 1.1a+h=0.21z,\quad uy=12h,\quad y+11h=nc,\end{gathered}
+\]
+where $u=ka_*$ and $q=bp_*$. Thus $t\ge c$, $z\ge0.9t$, $E\ge2.9c$ and $q\le3/5$ since $r\ge I-(n+1)c\ge5I/8$.
+If $nu\ge8$, then $y\le1.5nh$, hence $c\le2h\le0.42z$.
+Using $nz\le1.1[(n+1)c+p]$ gives $(n+2)c\le p$ and \gc{lean/NetRatio.lean\#L11}{$bI\le2$}.
+On stationary support the \gc{lean/NetRegime.lean\#L28}{inventory bound} gives $r\ge5I/8$ since $nT\ge2.8$.
 
-Write $V=-W=\Delta(y+h)$, $G=\Delta a$, $P=\Delta c$, $g=br$ and $s=ky$. The reserve with $B_y=160$ gives $340\le r\le500$ on stationary support.
-The \gc{lean/NetKinetics.lean\#L20}{deviation equations} are
+Write $V=-W=\Delta(y+h)$, $G=\Delta a$, $P=\Delta c$, $Q=Z+P$, $g=br$ and $s=ky$ at the current state.
+The \gc{lean/NetRaw.lean\#L20}{deviation equations} are
 \[
 \begin{aligned}
- \dot X&=0.21Y-1.21X-0.1G,&\dot Y&=133X-135Y+Z+130P,\\
- \dot Z&=131Y-132Z+130P,&\dot V&=130P-10X+10G-V,\\
- \dot G&=0.21Y+(10.79+u)X-(12.1+u+s)G-uV,&\dot P&=-g(Z+P)-q(V+P)-132P .
+ \dot X&=0.21Y-1.21X-0.1G,&\dot Y&=C(X-Y)+D(Z-Y)+nP-Y,\\
+ \dot Z&=F(Y-Z)+nP-Z,&\dot V&=nP-10X+10G-V,\\
+ \dot G&=0.21Y+(10.79+u)X-(12.1+u+s)G-uV,&\dot P&=-gQ-q(V+P)-(U+n+1)P .
 \end{aligned}
 \]
-Use $2\mathcal L=V^2+\alpha X^2+\beta Y^2+\gamma Z^2+wG^2+\lambda L^2$.
-Set $j=wu$ and take the \gc{lean/NetBothStorage.lean\#L16}{first applicable row}.
+Put $V_0=V/n$. Completing squares using the bounds on $C-n,D,F-n$ gives
+\gc{lean/NetResidual.lean\#L17}{the first two estimates} below and, when $g/n\ge15/8$, \gc{lean/NetDrive.lean\#L21}{the third}.
 \[
-\begin{array}{c|c|rrr|ccc|l}
- &L&\alpha&\beta&\gamma&w&\lambda&\tau&\text{ranges}\\ \hline
- u\ge1/20&P&1000&4&4&10/u&200&0&w\in[0,200],\ g\in[0,2]\\
- b\le3/5&P&18000&90&75&100&200&100&j\in[0,5],\ g\in[0,300]\\
- \text{otherwise}&Z+P&180000&440&460&300&130/q&100&\lambda\in[300,700],\ j\in[0,15]
-\end{array}
+\begin{aligned}
+ Y\dot Y/n&\le Y(X-Y+P)+X^2/20+Z^2/60,\\
+ Z\dot Z/n&\le Z(Y-Z+P)+Y^2/60,\\
+ Q\dot Q/n&\le Q(Y-Z)-15Q^2/8-qV_0Q+Y^2/60+Z^2/30 .
+\end{aligned}
 \]
-For $(\xi,M)=(130-200q,P)$ in the first two rows and $(-130,Z)$ in the last, the mixed terms involving $V$ satisfy
+Indeed the excess numerator in the last estimate is bounded by
+$(F-n)Q(Y-Z)+(q+U)QZ-(1+q+U)Q^2\le Y^2/2+Z^2$.
+
+For $nu\le8$ take $2\mathcal L=V_0^2+\alpha X^2+(\beta Y^2+\gamma Z^2+3M^2)/n+G^2/25$.
+Use $(\alpha,\beta,\gamma,M)=(8,2,1.5,P)$ if $bI\le3n$ and $(14,3,3,Q)$ otherwise.
+The \gc{lean/NetRemainder.lean\#L15}{$V_0,X,G$ contribution} to $\dot{\mathcal L}+V_0^2/8$ is at most
 \[
- \xi VM-10VX+(10-j)VG\le7V^2/8+8450M^2+200X^2+\tau G^2
+ V_0P-V_0^2/2+(0.25-1.21\alpha)X^2-0.364G^2
+ +(0.4316-0.1\alpha)XG+0.0084YG+0.21\alpha XY
 \]
-by \gc{lean/NetAllowance.lean\#L18}{completing squares} with respective $V^2$ coefficients $1/2,1/8,1/4$.
-Drop the losses $wsG^2$ and, in the \gc{lean/NetDissipation.lean\#L14}{first two rows}, $200qP^2$.
-In the \gc{lean/NetDissipation.lean\#L28}{last row} use $g\ge204$ in $\lambda gL^2$.
-The resulting lower bound for $-\dot{\mathcal L}-V^2/8$ is affine in the two displayed parameters.
-\gc{lean/NetEliminate.lean\#L20}{Eliminate} $G,X,L,Z$ in order. The four pivots are positive and the remaining $Y^2$ coefficient nonnegative at the four corners of
-\gc{lean/NetCorners.lean\#L18}{row one}, \gc{lean/NetCorners.lean\#L36}{row two} and \gc{lean/NetCorners.lean\#L54}{row three}.
-Interpolation and stationary polarization finish the proof.
+by allocating $V_0^2/8,V_0^2/4$ to the $X,G$ cross terms and dropping the $s$ loss.
+In the first case use $P\dot P/n\le-(g/n)PQ-qV_0P-P^2$ and
+$(1-3q)V_0P\le(V_0^2+P^2)/2$. In the second $g/n\ge15/8$, so use the third estimate and
+$(1-3q)V_0Q-V_0Z\le V_0^2/2+Q^2+Z^2$.
+\gc{lean/NetPanel.lean\#L21}{Completing squares} in $G,X,M,Z$ leaves a nonpositive multiple of $Y^2$, checking $g/n=0,3$ and interpolating in the \gc{lean/NetNormal.lean\#L33}{first case}.
+
+For $nu\ge8$ we have $g\le2$. Take
+$2\mathcal L=V^2+1400X^2+500(Y^2+Z^2)/n+2nP^2+wG^2$ with $w=\min(200,10/u)$, $j=wu$.
+Put $\tau=0$ if $j=10$ and $100$ otherwise. The mixed terms in $V$ cost at most $7V^2/8+(nP)^2/2+200X^2+\tau G^2$ by squares.
+Using $500YP+(500-2ng)ZP\le1.5(nP)^2+95(Y^2+Z^2)$ gives
+\[
+\begin{aligned}
+ -\dot{\mathcal L}-V^2/8\ge{}&(12.1w+j-\tau)G^2+1469X^2+395(Z^2+Y^2)\\
+ &-(10.79w+j-140)XG-0.21wYG-794XY-500ZY .
+\end{aligned}
+\]
+\gc{lean/NetSpare.lean\#L12}{Nonnegativity} follows by squares at
+\gc{lean/NetPetite.lean\#L16}{$(w,j,\tau)=(0,10,0),(200,10,0),(200,0,100),(200,10,100)$}
+and interpolating on the two segments. Either way stationarity forces zero mean square $V$, so
+\gc{lean/NetWhole.lean\#L11}{stationary polarization} gives stability.
+
+For the \gc{lean/NetCells.lean\#L12}{35-fold prediction}, $z\ge13t/14$ and $1.1(a+h)\ge0.21z$ give the upper bound via $y+h\le nc$.
+Thus $r\ge23E$ and $460p\le34.5c$. Substitute $32(t-c)\le c+p$, $32z\le35t$ and $h\le a+h\le0.21z$ in
+$E=a+h+z+t+p+c$ and $y+h=nc-10h$ for the lower bound. Now $8E\le y\le10.8E$ and $uy=12h$ give the ratio.
 \end{proof}
-With both supplies and all other kinetics fixed, the \gc{317_both_associations.md}{model} permits arbitrarily small or large $h_*/a_*$ as $k$ varies at $b\ge10$.
-Supply of ADP-bound EnvZ limits removal, so the partition of that sensor pool can change dramatically while total phosphorylation stays in a narrow band.
-The illustrative constants give neither a strain calibration nor a uniform relaxation time over association rates.
+At $(E,I,n,C,F,D,U)=(3.2,500,130,133,131,1,1)$ and \gc{lean/NetIndependent.lean\#L44}{$b\ge10$}
+the corresponding bounds are $0.24\le(y_*+h_*)/I\le0.28$ and $9.5ka_*\le h_*\le(35/3)ka_*$.
+In both examples removal-complex occupancy relative to free ADP-bound EnvZ can vary without bound while total phosphorylation stays in a narrow range.
+The \gc{318_turnover_band.md}{turnover comparison} allows faster delivery relative to dilution as OmpR excess increases.
+The separate abundance and phosphorylation measurements do not establish these constructed kinetic assumptions or a common relaxation time.
 
 \Needspace{15\baselineskip}
 \subsection*{How high can total phosphorylation rise?}
