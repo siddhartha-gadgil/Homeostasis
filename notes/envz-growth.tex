@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo e5699292d7b1f200288d9de9062431ec3df752cb/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 4d7b58cdc5537cf8760ef41dccc8e08e22af80b1/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -2807,7 +2807,7 @@ The maximum of $c$ gives $k_8c\le P$. At the
 $jk_9ay+k_{11}h/2\le(1+j)P$.
 At a minimum of $a$ with $k_9a\le1$, bounding $y$ by $y+h$ at that maximum gives
 \gc{lean/NetJointStockMinimum.lean\#L18}{$k_9ay\le D_1P$}.
-Thus $k_9P\le q$ implies \gc{lean/NetJointStockMinimum.lean\#L43}{$k_9a+m\ge q$}.
+Thus $k_9P\le q$ implies \gc{lean/NetJointStockMinimum.lean\#L44}{$k_9a+m\ge q$}.
 Otherwise the minima of $z,a$ give
 $k_2 k_9mE\le(k_2+k_3+1)[(k_1+1)k_9\min a+D_1 k_9P]<k_2\rho$.
 With $f_0,\ell_0$ from the all-growth absolute deviation proof take
@@ -2829,6 +2829,55 @@ The factors bound transfer binding per free OmpR and removal binding per ADP-bou
 Either can grow without bound if the other decreases sufficiently.
 The \gc{360_binding_product.md}{product cutoff} remains qualitative because the axis radius is unquantified.
 Theorem~\ref{thm:drivencapture} instead pairs removal binding with ADP capture at positive dilution.
+
+\begin{theorem}[Slow phosphate delivery]
+Fix $L>0$ and $k_1,\ldots,k_5,k_{10},k_{11}>0$. Put
+\[
+ \eta=\min\{k_8,k_6(E+I)k_8/(k_7+k_8)\},\qquad
+ P=\min\{k_8\min(E,I),k_6EI k_8/(k_7+k_8)\}.
+\]
+For $k_7+k_8\ge L$, the preceding \gc{lean/NetSlowCoreGlobal.lean\#L66}{stability conclusion}
+holds if $\max(\eta,k_9P)<\varepsilon$. The \gc{lean/NetSlowCoreGlobal.lean\#L20}{explicit cutoff}
+depends only on $L$ and the \gc{lean/NetSlowCoreSeven.lean\#L46}{seven fixed rates}.
+One positive minimum works on each \gc{lean/NetSlowCoreBox.lean\#L52}{compact positive box}.
+\end{theorem}
+\begin{proof}
+On a compact invariant core the maximum of $c$ gives $k_8c\le P$ throughout.
+Put $X=(a,z,t,h)$ and $u=y+h$. For $k_9mE\le\rho$, the
+\gc{lean/NetSlowCoreRadius.lean\#L16}{low supply cutoff}, repeat the preceding
+\gc{lean/NetSlowCoreLoad.lean\#L16}{two weighted balances} on $X$ with $k_8c$ as input.
+The first bounds $y$, the second bounds $k_9a$.
+Write $D_X$ for the weighted absolute difference with the second weights.
+For positive $q,\lambda$ as in the \gc{361_slow_certificate.md}{detailed estimates}, set
+$s=\lambda k_8/(2\eta)$, $D=\max(D_X,s|\Delta c|)$.
+Maximize $D^2-\lambda^2(\Delta u)^2$ over pairs on the core.
+At a positive maximum take a signed linear support $F$ of the active branch, with $F=D$.
+Along complete paths the \gc{lean/NetSlowCoreForces.lean\#L15}{bounds} for $\partial=\partial_t+m$ are
+$\lambda|\partial\Delta u|\le qD/2$ and $\partial F\le-qD$.
+Indeed the sensor branch uses the bound on $k_9a$ and
+$\Delta(ay)=y_2\Delta a+a_1(\Delta u-\Delta h)$.
+The complex branch retains damping $k_7+k_8+k_6(r_1+p_2)$ and uses
+$s\le\lambda$ or $2sk_6(E+I)\le\lambda(k_7+k_8)$.
+Thus $F^2-\lambda^2(\Delta u)^2$ has strictly negative derivative at its maximum, impossible.
+Hence \gc{lean/NetSlowCoreProjection.lean\#L26}{$D\le\lambda|\Delta u|$}.
+Conservation makes every coordinate Lipschitz in $u$, so at both extrema of $u$ all velocities vanish.
+Uniqueness \gc{lean/NetSlowCoreCollapse.lean\#L44}{collapses the core}.
+
+For $k_9mE\ge\rho$ reuse the preceding minimum and
+\gc{lean/NetJointStockOutput.lean\#L13}{equilibrium output estimates} with flux bound $P$.
+Let $M_0$ be the peak unweighted absolute deviation of $(X,y)$.
+At a peak of $|\Delta c|$ the complex equation gives
+\gc{lean/NetSlowCorePeak.lean\#L38}{$k_8|\Delta c|\le\eta M_0$}.
+At the weighted maximum the same signed derivative argument on these five coordinates gives
+$0\le-q_1D_0+(V+K)\eta M_0$, with $D_0$ the unweighted deviation there,
+$K$ the largest weight and $q_1$ the positive lower bound on $k_9a+m$.
+The \gc{lean/NetSlowCoreHigh.lean\#L18}{cutoff} makes this impossible for $M_0>0$ by comparison of the weights.
+\end{proof}
+Since \gc{lean/NetSlowCoreUniform.lean\#L17}{$P\le\eta\min(E,I)$}, bounded $k_9\min(E,I)$
+allows arbitrarily fast binding when transfer catalysis is sufficiently slow and $k_7\ge L$.
+Rapid dissociation also works at fixed binding and totals.
+The analytical Theorem~\ref{thm:slowtransfer} allows vanishing exit rates for convergence.
+Here the stability bounds can be conservative and give no common settling time.
 
 \page{All protein totals near equal rates}
 \label{sec:equal}
