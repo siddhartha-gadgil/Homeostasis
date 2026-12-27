@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo ba1e3f8bad609491eb59774bec44072594ded2dc/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 77293e6c9154b984dd1cbad07b278faf8329ef40/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -4304,7 +4304,7 @@ Dilution gives the stated gauge estimate. The compact maximum argument at positi
 the supporting functional argument above the closed threshold give the stability conclusions.
 \end{proof}
 \proofs{\gc{lean/AffineTerms.lean\#L36}{spanning}, \gc{lean/AffineCheck.lean\#L13}{interpolation},
-\gc{lean/AffineCheck.lean\#L49}{check}, \gc{lean/AffineCapture.lean\#L33}{preservation},
+\gc{lean/AffineCheck.lean\#L49}{check}, \gc{lean/AffineCapture.lean\#L63}{preservation},
 \gc{lean/AffineOperators.lean\#L26}{operators}, \gc{lean/AffineOperators.lean\#L52}{base step},
 \gc{lean/AffineMiddle.lean\#L21}{secant drift}, \gc{lean/AffineMiddle.lean\#L53}{coverage},
 \gc{lean/AffineGlobal.lean\#L10}{stability}, \gc{lean/AffineGlobal.lean\#L40}{decay},
@@ -5313,154 +5313,122 @@ half. Here it can approach either zero or one. At positive growth
 the delivery fraction becomes $J/(U+J+m)$ because dilution
 also removes complexes.
 
-\begin{theorem}[Eight nearly equal rates at every growth rate]
-\label{thm:slowgrowth}
+\begin{theorem}[Independent capture and dissociation at equal rates]\label{thm:equalcapture}
+Set $A=B=C=D=F=N=O=1$. For $J=1$, all $U,b,k,E,I>0$ and $m\ge0$, the positive
+equilibrium exists and is globally asymptotically stable, provided $I>Y=1/k$ when $m=0$.
+Attraction is uniform on compact admissible sets. At positive growth every nonnegative
+start is allowed. At zero growth fix both totals and exclude $P_0$ from attraction.
+The norm estimate of Theorem~\ref{thm:rateorder} holds on prescribed totals for $m\ge0$.
+
+For $0<J\le1$ the same stability and norm estimates hold at a positive equilibrium if
+$g=br_*\ge1$. The totals test $b(I-E-1/k)\ge1$ suffices for existence and these conclusions
+at every growth rate. For $m=0$ and $I\le Y$ the boundary classification applies directly.
+\end{theorem}
+
+Thus sufficiently abundant free OmpR allows arbitrarily slow catalytic transfer. The test controls
+how quickly free EnvZ-P encounters OmpR. It does not ensure rapid delivery after capture or a large
+phosphorylated fraction. At $J=1$ even the encounter condition drops out. The model then predicts
+recovery at every point of the sensor titration curve, including the optimum, for any positive growth rate.
+
+\begin{proof}
+The equilibrium bound $L=ky_*\le1$ gives $r_*=I-y_*-c_*-h_*\ge I-1/k-E$, proving the totals test.
+Use the exact differences $\Delta(bpr)=g\Delta p+bp\Delta r$ and
+$\Delta(kay)=L\Delta a+ka\Delta y$, with unstarred concentrations evaluated on the trajectory.
+The \gc{139_equal_growth.md}{two norms} have constant generator costs.
+For $g\le1$ at $J=1$, the ball has \gc{computations/equal_growth_weak.json}{100 opposite pairs}
+of generators. For $g\ge1$ at $0<J\le1$ it has \gc{computations/equal_growth_strong.json}{146 pairs}.
+Both use Euler steps of size $1/100$ at $L=0,1$ and interpolate by convexity.
+The first interpolates between $g=0,1$ at $J=1$. The second fixes $g=1$, interpolates
+between $J=0,1$ and handles $g-1$ by a separate binding replacement. The other three
+updates are the same as in Theorem~\ref{thm:allcapture}.
+
+The \gc{computations/verify_equal_growth.py}{rational checks} count 552 and 825 distinct nonzero images.
+Lean verifies all images including zeros and repeats, explicit spanning decompositions and the operator
+identities from the \gc{computations/emit_equal.py}{generated witnesses}. The drift before dilution
+therefore preserves each ball under sufficiently short Euler steps. This gives the norm bound.
+The closed kernel argument uses only the reference identity $WM_Lx=\beta(L-kY)a$, valid for
+arbitrary positive rates independently of the chosen ball. Thus the supporting functional proof
+above the closed threshold applies to either ball. At positive growth use strict decay on complete
+limiting trajectories to handle displaced initial totals.
+\end{proof}
+\proofs{\gc{lean/AnyWitness.lean\#L35}{reference drift}, \gc{lean/EqualOperators.lean\#L25}{operators},
+\gc{lean/EqualOperators.lean\#L39}{spanning}, \gc{lean/EqualOperators.lean\#L51}{Euler step},
+\gc{lean/EqualGlobal.lean\#L16}{rapid capture}, \gc{lean/EqualGlobal.lean\#L58}{supports},
+\gc{lean/EqualGlobal.lean\#L75}{Equal.totals}, \gc{lean/EqualGlobal.lean\#L103}{Equal.all\_speeds},
+\gc{lean/check_chemical.sh}{\texttt{check\_chemical.sh --affine}}.}
+
+\textbf{Choosing the ATP direction.} The construction halved the initial length assigned to ATP-bound EnvZ.
+Start with $t=1$ and the other deviations zero. Reset $c$ to $-1$ at fixed $w$.
+At $J=L=1$ with dissociation omitted, $a'=z'=0$ and $a^{(3)}=z''=-1$ initially.
+Yet on a supporting face for $W$ allowing both values of $L$ would require $a\ge0$
+by the argument of \gc{131_switch_floor.md}{Section~\ref{sec:norm}}. Shortening the direction
+avoids this constraint.
+
+\begin{theorem}[Eight nearly equal rates at every growth rate]\label{thm:slowgrowth}
 There is an $\epsilon>0$ such that
 \[
  \max_{q\in\{A,B,C,D,J,N,O\}} |q/F-1|\le\epsilon
 \]
-implies global convergence for all $U,b,k,E,I>0$ and $m\ge0$,
-with the closed convention of Section~\ref{sec:boundary}.
-When all eight rates equal one, the exponential estimate of
-Theorem~\ref{thm:rateorder} holds for positive growth on the
-prescribed totals. With the other seven rates still one, both
-conclusions extend to $0<J\le1$ if $br_*\ge1$ at the positive
-equilibrium.
+implies global convergence for all $U,b,k,E,I>0$ and $m\ge0$, with the closed convention of Section~\ref{sec:boundary}.
 \end{theorem}
+The extension to nearby rates is analytical. The tolerance is uniform across the closed threshold
+and over all ratios of association constants. Its numerical value and applicability to cells remain unknown.
 
-For the additional range, $b(I-E-1/k)\ge1$ suffices at
-every growth rate since $y_*\le1/k$ and $c_*+h_*\le E$.
-Thus a sufficiently large free OmpR pool permits arbitrarily
-slow catalytic transfer.
+\textbf{Uniformity at slow growth.} The \gc{111_slow_growth.md}{closed comparison} uses the
+\gc{computations/verify_slow_growth.py}{original two norms} at $L=1$.
+At a positive maximum of the norm on a compact interior invariant set, a small Euler step
+for the deviation matrix preserves the minimal face containing the normalized maximizer.
+Averaging iterates gives a fixed point on this face, contradicting the trivial kernel.
+This also excludes nonzero bounded trajectories of the equilibrium linearization on the entire time axis.
 
-The same eight-rate tolerance works across the closed threshold and for
-any ratio between the association constants. Thus an abundance
-series in this rate region gives the eventual output of
-Section~\ref{sec:cost} even if encounters become rare or most
-complexes dissociate before transferring phosphate. The proof
-gives no numerical tolerance for the eight rates.
+For hypothetical failures as growth vanishes and the eight rates approach equality, the bounded
+region above allows passage to a closed limit, possibly with $U=0$. At or below threshold the
+boundary linearization remains irreducible even then, so the threshold argument still applies.
+Above threshold the \gc{06_logarithm.md}{shifted weight} excludes the boundary. The closed result
+forces the limiting invariant sets to shrink to the positive equilibrium. Dividing deviations by their
+maximum size would then give a bounded solution of the limiting linearization with norm one at time zero.
 
-\textbf{Using the equilibrium to constrain binding.}
-The \gc{111_slow_growth.md}{proof} first treats the closed model
-with the eight rates equal to one. Write $\Delta$ for deviation
-from the positive equilibrium above threshold and use actual
-concentrations without stars.
-Then
-\[
- \Delta(bpr)=br_*\Delta p+bp\Delta r,\qquad
- \Delta(kay)=ky_*\Delta a+ka\Delta y .
-\]
-Two coefficients are now fixed by the equilibrium. The
-\gc{computations/verify_slow_growth.py}{polyhedral norm checks}
-separate $br_*\le1$ from $br_*\ge1$.
-Both use $ky_*=1$. At a positive maximum of the norm on a
-compact interior invariant set, a small Euler step for the
-deviation matrix at that point preserves the minimal face of
-the norm ball containing the normalized maximizer. Averaging
-iterates gives a fixed point on this face. Yet the weighted
-balance and the transfer equation force the kernel of that
-matrix to be trivial. This also excludes nonzero bounded
-trajectories of the equilibrium linearization on the entire time
-axis. The \gc{computations/slow_growth_strong.json}{$br_*\ge1$ norm}
-even works at $0<J\le1$ with the other seven rates equal to one.
-
-\textbf{Uniformity.} For hypothetical failures as growth vanishes
-and the eight rates approach equality, the bounded region above
-allows passage to a closed limit, possibly with $U=0$. At or
-below threshold the boundary linearization remains irreducible
-even then, so the threshold argument still applies. Above
-threshold the \gc{06_logarithm.md}{shifted weight} excludes the
-boundary. The closed result forces the limiting invariant sets
-to shrink to the positive equilibrium. Dividing deviations by
-their maximum size would then give a bounded solution of the
-limiting linearization with norm one at time zero, a contradiction.
-
-\textbf{Extending to all growth rates.}
-At the centre with $F=1$ the equilibrium coefficient $L=ky_*$
-can now vary across $[0,1]$. The
-\gc{139_equal_growth.md}{proof} uses two new norms. For
-$g=br_*\le1$ the ball has
-\gc{computations/equal_growth_weak.json}{100 opposite pairs}
-of generators. For $g\ge1$ it has
-\gc{computations/equal_growth_strong.json}{146 pairs}.
-The \gc{computations/verify_equal_growth.py}{exact checker}
-verifies 552 and 825 distinct nonzero images respectively.
-Both tests use $L=0,1$ and interpolate by convexity.
-The first also interpolates between $g=0,1$ at $J=1$.
-The second fixes $g=1$, interpolates between $J=0,1$ and
-handles $g-1$ by a separate binding replacement. Thus before
-dilution the norm cannot increase.
-
-The construction halved the initial length assigned to the
-ATP-bound direction. To see why, start with $t=1$ and the
-other deviations zero. Reset $c$ to $-1$ at fixed $w$.
-At $J=L=1$ with dissociation omitted, $a'=z'=0$ and
-$a'''=z''=-1$ initially. Yet on a supporting face for $W$
-allowing both values of $L$ would require $a\ge0$ by the
-argument of \gc{131_switch_floor.md}{Section~\ref{sec:norm}}.
-Shortening the direction avoids this constraint.
-
-For nearby rates use the same $g=br_*$ and replace $L$ in
-the comparison matrix by $L/(kY)\in[0,1]$. As in
-Theorem~\ref{thm:closedcapture}, a perturbation of size
-$\eta$ in the normalized rates changes the bounded part of the
-drift by $\OO(\eta)$. The unbounded coefficients remain
-unchanged. Dilution absorbs the perturbation above the slow
-growth cutoff, after reducing the rate tolerance if necessary.
+For nearby rates use the same $g=br_*$ and replace $L$ in the comparison matrix by $L/(kY)\in[0,1]$.
+As in Theorem~\ref{thm:closedcapture}, a perturbation of size $\eta$ in the normalized rates changes
+the bounded part of the drift by $\OO(\eta)$. The unbounded coefficients remain unchanged. Dilution
+absorbs the perturbation above the slow growth cutoff, after reducing the rate tolerance if necessary.
 
 \Needspace{12\baselineskip}
 \subsection*{Explicit bounds from dilution and OmpR binding}
-At positive growth or above the closed threshold write $p_*$
-for free EnvZ-P at the positive equilibrium. Then $bp_*$
+At positive growth or above the closed threshold write $p_*$ for free EnvZ-P at the positive equilibrium. Then $bp_*$
 is the association rate per free OmpR molecule there. The sum
 $U+bp_*$ measures how quickly reversible binding alone redistributes
 unphosphorylated OmpR between its free and bound forms at fixed EnvZ-P.
 
 \begin{theorem}[Dilution or rapid reversible binding]
-Set $A=B=C=D=F=N=O=1$ and take $0<J\le1$.
-For arbitrary $b,k,U,E,I>0$ global convergence holds if
+Set $A=B=C=D=F=N=O=1$ and take $0<J\le1$. For arbitrary $b,k,U,E,I>0$ global convergence holds if
 \[
  m\ge\tfrac18\qquad\text{or}\qquad U+bp_*+\tfrac12m\ge1 .
 \]
 \end{theorem}
 
-These tests remain useful for small $J$ when $br_*<1$.
-The second works
-even at zero growth if $U+bp_*\ge1$. It can be evaluated using
-the equilibrium reduction, with $p_*$ recalculated at the chosen
-growth rate. These bounds use the common first-order rate as the
-unit of inverse time.
+These tests remain useful for small $J$ when $br_*<1$. The second works
+even at zero growth if $U+bp_*\ge1$. It can be evaluated using the equilibrium reduction, with $p_*$ recalculated at the chosen
+growth rate. These bounds use the common first-order rate as the unit of inverse time.
 
-The \gc{112_growth_binding.md}{proof} now expands
-$\Delta(bpr)=br\Delta p+bp_*\Delta r$. Since $0\le ky_*\le1$,
-the \gc{computations/verify_growth_binding.py}{rational checks}
-need only the endpoints of the intervals for $J$ and $ky_*$.
-The first norm uses \gc{computations/binding_growth.json}{216
-opposite pairs} and absorbs growth loss $1/8$. The second uses
+The \gc{112_growth_binding.md}{proof} now expands $\Delta(bpr)=br\Delta p+bp_*\Delta r$. Since $0\le ky_*\le1$,
+the \gc{computations/verify_growth_binding.py}{rational checks} need only the endpoints of the intervals for $J$ and $ky_*$.
+The first norm uses \gc{computations/binding_growth.json}{216 opposite pairs} and absorbs growth loss $1/8$. The second uses
 \gc{computations/binding_mix.json}{30 opposite pairs} and combines
 three estimates with weights summing to one and bounded respectively
 by $m/2,U,bp_*$. Each norm is nonexpanding under its own test. Even at equality
-a positive maximum on an interior omega set would force a nonzero
-kernel vector by the face argument. Choosing
-its sign gives $\Delta c>0$ and $\Delta p,\Delta r<0$ by the
-balances, contradicting
-$br\Delta p+bp_*\Delta r=(U+J+m)\Delta c$.
+a positive maximum on an interior omega set would force a nonzero kernel vector by the face argument. Choosing
+its sign gives $\Delta c>0$ and $\Delta p,\Delta r<0$ by the balances, contradicting $br\Delta p+bp_*\Delta r=(U+J+m)\Delta c$.
 
 \Needspace{16\baselineskip}
 \subsection*{Fast catalytic transfer}
-Groban et al.\ observed completion of EnvZ-to-OmpR transfer in
-under $40$ ms in a rapid quenched-flow assay \cite{Groban}.
-They removed free ATP and used a tenfold excess of regulator.
-This single turnover includes the encounter between proteins.
-It neither determines the catalytic rate $J$ by itself nor times
-the return of both proteins through a complete cycle.
+Groban et al.\ observed completion of EnvZ-to-OmpR transfer in under $40$ ms in a rapid quenched-flow assay \cite{Groban}.
+They removed free ATP and used a tenfold excess of regulator. This single turnover includes the encounter between proteins.
+It neither determines the catalytic rate $J$ by itself nor times the return of both proteins through a complete cycle.
 
-Once the transfer complex forms, increasing $J$ shortens
-its residence time $1/(U+J+m)$ and increases the probability
-$J/(U+J+m)$ of delivering phosphate. Encounters can still be
-rare. The following test compares $J$ with the common rate
-of seven other steps while allowing the encounter rate
-$g=br_*$ to vary independently.
+Once the transfer complex forms, increasing $J$ shortens its residence time $1/(U+J+m)$ and increases the probability
+$J/(U+J+m)$ of delivering phosphate. Encounters can still be rare. The following test compares $J$ with the common rate
+of seven other steps while allowing the encounter rate $g=br_*$ to vary independently.
 
 \begin{theorem}[No upper bound on catalytic transfer]\label{thm:fastdelivery}
 Normalize time by $F=1$. There is an $\epsilon>0$ such that
@@ -5468,64 +5436,44 @@ Normalize time by $F=1$. There is an $\epsilon>0$ such that
   \max_{q\in\{A,B,C,D,N,O\}} |q-1|\le\epsilon,\qquad
   J\ge1-\epsilon
 \]
-imply global convergence for all $U,b,k,E,I>0$ and $m\ge0$,
-with the closed convention of Section~\ref{sec:boundary}.
-At $A=B=C=D=N=O=1$, $J\ge1$ and $m>0$, some norm
-of the error on prescribed totals decays at least as fast
+imply global convergence for all $U,b,k,E,I>0$ and $m\ge0$, with the closed convention of Section~\ref{sec:boundary}.
+At $A=B=C=D=N=O=1$, $J\ge1$ and $m>0$, some norm of the error on prescribed totals decays at least as fast
 as $\exp[-(m-2(ky_*-1)_+)\tau]$.
 \end{theorem}
 
 At equality of the seven reference rates, this covers catalytic
 transfer at least as fast as phosphate removal. Even so, the probability of delivery
-per complex can approach zero if $U$ is large. Convergence
-holds throughout this range of transfer efficiencies and for
+per complex can approach zero if $U$ is large. Convergence holds throughout this range of transfer efficiencies and for
 arbitrarily scarce free OmpR. The tolerance around seven equal rates is qualitative. The test requires no information about protein abundance,
 association rates or growth.
 
 \textbf{At the seven equal reference rates.}
-The \gc{140_rapid_delivery.md}{first argument} treats
-$J\ge1$ and $U\ge(g-1)(J-1)$. For $g>1$
-change $c$ to $c/g$ keeping $w=c+r$ fixed. This replaces
-$(g,J,U)$ by $(1,gJ,U-(g-1)(J-1))$ with a nonnegative
-last entry. The binding replacement for the regulator becomes
-a convex combination of that replacement and setting $c$ to
-zero. For $J\ge2$, $g\ge1$ and $U\le g$ an alternative
-construction starts at $g=1$, $J=2$ and $U=0,1$.
-Two additional maps allow increases of $g$ alone or of
-$g$ and $U$ together. Increasing $J$ further uses the map
-transferring the deviation in $c$ to $z$ at fixed $r$.
-The \gc{computations/verify_rapid_delivery.py}{exact checks}
+The \gc{140_rapid_delivery.md}{first argument} treats $J\ge1$ and $U\ge(g-1)(J-1)$. For $g>1$
+change $c$ to $c/g$ keeping $w=c+r$ fixed. This replaces $(g,J,U)$ by $(1,gJ,U-(g-1)(J-1))$ with a nonnegative
+last entry. The binding replacement for the regulator becomes a convex combination of that replacement and setting $c$ to
+zero. For $J\ge2$, $g\ge1$ and $U\le g$ an alternative construction starts at $g=1$, $J=2$ and $U=0,1$.
+Two additional maps allow increases of $g$ alone or of $g$ and $U$ together. Increasing $J$ further uses the map
+transferring the deviation in $c$ to $z$ at fixed $r$. The \gc{computations/verify_rapid_delivery.py}{exact checks}
 cover \gc{computations/slow_capture.json}{227},
 \gc{computations/moderate_capture.json}{226} and
 \gc{computations/rapid_delivery.json}{241} opposite pairs of
-generators for $0\le g\le1/2$, $1/2\le g\le1$ and the
-alternative construction respectively.
+generators for $0\le g\le1/2$, $1/2\le g\le1$ and the alternative construction respectively.
 
 \textbf{A norm that varies with transfer time.}
 For $J\ge2$, $g>1$ and $U\le(g-1)(J-1)$ the
 \gc{141_moving_capture.md}{second argument} starts at the
-given $J$ with $g=1$, $U=0$. Set $s=1/J$. Write $P$
-for the capture generator and $D_c$ for dissociation of $c$.
-The remaining terms are a nonnegative combination of
-$P$ and $sP+(1-s)D_c$ since $U/(J-1)\le g-1$.
-The \gc{computations/moving_capture.json}{norm ball}
-uses 390 fixed pairs and four pairs depending on $s$.
-On the face $W=1$, put $d=a-t$ and $x=z+2(a+h)$.
-The four added directions have $x=0$, $d=1/5$,
-$a\in\{0,2/5\}$, $h\in\{0,1/5\}$ and $c=sd$.
-Hence $Jc=d$ stays fixed even as $J$ grows.
-The \gc{computations/verify_moving_capture.py}{exact checks}
-verify 2126 fixed images and ten tests on the moving directions.
-Six tests use a common set of weights for the two endpoint
-representations at $s=0,1/2$. Affinity then gives the same
+given $J$ with $g=1$, $U=0$. Set $s=1/J$. Write $P$ for the capture generator and $D_c$ for dissociation of $c$.
+The remaining terms are a nonnegative combination of $P$ and $sP+(1-s)D_c$ since $U/(J-1)\le g-1$.
+The \gc{computations/moving_capture.json}{norm ball} uses 390 fixed pairs and four pairs depending on $s$.
+On the face $W=1$, put $d=a-t$ and $x=z+2(a+h)$. The four added directions have $x=0$, $d=1/5$,
+$a\in\{0,2/5\}$, $h\in\{0,1/5\}$ and $c=sd$. Hence $Jc=d$ stays fixed even as $J$ grows.
+The \gc{computations/verify_moving_capture.py}{exact checks} verify 2126 fixed images and ten tests on the moving directions.
+Six tests use a common set of weights for the two endpoint representations at $s=0,1/2$. Affinity then gives the same
 representation for every intermediate $s$.
 
-For $1\le J\le2$ the remaining case has
-$g\ge1$ and $U\le(g-1)(J-1)\le g-1$. The extra generators
-can therefore be taken to be $P$ and $(P+D_c)/2$.
-For $J\le2$ the equilibrium bound also gives $ky_*\le1$.
-The \gc{computations/verify_delivery_middle.py}{rational checks}
-on $[1,3/2]$ and $[3/2,2]$ use
+For $1\le J\le2$ the remaining case has $g\ge1$ and $U\le(g-1)(J-1)\le g-1$. The extra generators
+can therefore be taken to be $P$ and $(P+D_c)/2$. For $J\le2$ the equilibrium bound also gives $ky_*\le1$.
+The \gc{computations/verify_delivery_middle.py}{rational checks} on $[1,3/2]$ and $[3/2,2]$ use
 \gc{computations/delivery_lower.json}{222} and
 \gc{computations/delivery_upper.json}{235} opposite pairs,
 with 1335 and 1400 distinct nonzero images respectively.
@@ -5575,7 +5523,7 @@ to equilibration.
 
 \textbf{The remaining closed case.}
 Take $A=B=C=D=F=N=O=1$ and $m=0$. At a positive equilibrium
-$ky_*=1$. Theorems~\ref{thm:fastdelivery} and~\ref{thm:slowgrowth}
+$ky_*=1$. Theorems~\ref{thm:fastdelivery} and~\ref{thm:equalcapture}
 cover $J\ge1$ and the case $0<J\le1$ with $g=br_*\ge1$
 respectively. The \gc{142_closed_transfer.md}{proof} covers the
 remaining square in $(J,g)$ using norms of the form
@@ -5655,7 +5603,7 @@ the transformed coefficients are
  \widetilde U=U+J+g-\widetilde J-\widetilde g+(1-\lambda)v.
 \]
 For the second test take $\lambda=J$. Then $\widetilde U\ge0$
-and the first norm of Theorem~\ref{thm:slowgrowth} applies.
+and the first norm of Theorem~\ref{thm:equalcapture} applies.
 In the first test we need only $J,g\le1$ by the previous theorems.
 For $g>J$ take $\lambda=J/g$ to interchange $J$ and $g$.
 
@@ -5751,7 +5699,7 @@ with $\lambda=4J$. Then
 The transformed dissociation coefficient is nonnegative at
 $U\ge(1-4J)_+(1/4-g)_+$. The norms at $\widetilde J=1/4$
 allow this time dependence. For $g>1$ use
-Theorem~\ref{thm:slowgrowth} when $J\le1$.
+Theorem~\ref{thm:equalcapture} when $J\le1$.
 
 For uniformity suppose failures approach the seven equal
 rates with $\epsilon\downarrow0$. As in
@@ -5806,7 +5754,7 @@ The \gc{computations/verify_output_rows.py}{395 checks}
 include the transfer replacement generated by $P$ on the
 fixed forms, so their drift can be tested at $g=0$.
 The moving rows, including $W$, use the joint drift with
-$gP$ retained. For $g\ge1$ use Theorem~\ref{thm:slowgrowth}.
+$gP$ retained. For $g\ge1$ use Theorem~\ref{thm:equalcapture}.
 
 \Needspace{16\baselineskip}
 \subsection*{An area test when delivery is slow}
