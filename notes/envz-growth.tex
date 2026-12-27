@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo d857c0491d0d0e60ee30bb30775547799ed9ec33/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo d4c444dc6426d83769b7f52cc7d0c19d4b2ed311/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -3289,7 +3289,7 @@ For positive rates, totals and dilution $m$, write $J=k_8$ and set
 \[
  G=\frac{CF}{C+D+F+m},\quad H=\frac{GJ}{G+J+m},\quad P=\max\{H,JO/(J+m)\},\quad Q=\max\{O,P-m\}.
 \]
-If \gc{lean/RadiiGlobal.lean\#L83}{$2(AQ+BP)\le m^2$}, the positive equilibrium is globally asymptotically stable
+If \gc{lean/RadiiGlobal.lean\#L84}{$2(AQ+BP)\le m^2$}, the positive equilibrium is globally asymptotically stable
 from every nonnegative start, with uniform attraction on compact sets at fixed parameters.
 In particular, \gc{lean/RadiiComparison.lean\#L8}{$2(A+B)\max\{O,\min(G,J)\}\le m^2$} suffices.
 \end{theorem}
@@ -3308,10 +3308,10 @@ Use \gc{lean/RadiiLift.lean\#L16}{$\Delta(bpr)=br\Delta p+bp_*\Delta r$} through
 
 On a compact invariant set let $s$ be the maximum of $|X|$ and all $(u_i-u_j)/(w_i+w_j)$.
 If a pair attains $s>0$, put $c_0=u_j+w_js$. Then $|u_l-c_0|\le w_ls$ for each $l$.
-At an upper endpoint the \gc{lean/RadiiFaces.lean\#L90}{drift} satisfies $H_l\le mw_ls$.
+At an upper endpoint the \gc{lean/RadiiFaces.lean\#L121}{drift} satisfies $H_l\le mw_ls$.
 Rows 3 and 5 have nonpositive drift. At the top of row 1,
 $H_1\le[C(M+1-Z)+D(M+\delta-Z)]s=mZs$, with equality forcing row 4 to its top.
-For row 2 the \gc{lean/RadiiFaces.lean\#L46}{inequality $F(Z-M-\delta)\le m(M+\delta)$}
+For row 2 the \gc{lean/RadiiFaces.lean\#L47}{inequality $F(Z-M-\delta)\le m(M+\delta)$}
 is equivalent to the bound on $G(1-\delta)$.
 In rows $2,4,6$ equality forces the preceding node to its upper endpoint, so all chains of equalities end at a strict bound.
 Reflect for lower endpoints. Thus some maximizing pair has a strictly negative derivative,
@@ -3320,7 +3320,7 @@ At $|X|=s>0$, stationarity and strictness of all pair bounds now imply
 \[
  (m+A+B)s<[B(2M+1)+A(2L+1)]s\le(m+A+B)s .
 \]
-Hence $s=0$, giving \gc{lean/RadiiCore.lean\#L60}{only the equilibrium} and stability as above.
+Hence $s=0$, giving \gc{lean/RadiiCore.lean\#L61}{only the equilibrium} and stability as above.
 The simpler bound follows since $P,Q\le\max\{O,\min(G,J)\}$.
 \end{proof}
 Autophosphorylation and transfer act in series, so either can limit delivery. With slow ADP exchange
@@ -3350,8 +3350,39 @@ This contradicts stationarity. Reflection excludes the reverse ordering, proving
 \gc{lean/RadiiAugment.lean\#L50}{zero diameter}.
 \end{proof}
 Removal speed still enters $P$, but $A(A+B)$ replaces $AQ$. For example,
-\gc{lean/RadiiCancel.lean\#L47}{$O\ge2m$, $A=m/2$, $4B(O+m/2)\le m^2$ and $\min(G,J)\le O$}
+\gc{lean/RadiiCancel.lean\#L48}{$O\ge2m$, $A=m/2$, $4B(O+m/2)\le m^2$ and $\min(G,J)\le O$}
 give $P\le O$ and satisfy this test while $2AQ\ge2m^2$ excludes the preceding one.
+
+At equilibrium the autophosphorylation flux per free EnvZ is $\Phi=CF/(D+F+m)$.
+Per free plus ATP-bound EnvZ it is $G$. Limiting this input can bound removal turnover even when the catalytic capacity of the phosphatase is unknown.
+
+\begin{theorem}[Five upstream rates at arbitrary totals]
+For positive kinetics, totals and dilution,
+\gc{lean/RadiiUpstream.lean\#L62}{global asymptotic stability} with the same compact attraction holds if
+\[
+ 2[A(A+B)+\max\{BG,(A+m)\Phi\}]\le m^2 .
+\]
+For example, \gc{lean/RadiiBranches.lean\#L7}{$A\le0.1m$, $B\le0.21m$ and $\Phi\le0.42m$} suffice.
+Both association rates, both complex dissociation rates and both catalytic rates $J,O$ are unrestricted.
+\end{theorem}
+\begin{proof}
+First modify cancellation for $M\le L\le O/m$. Put $q=mL/O$ and reduce $w_5$ to $L+q$.
+At the top of node 5 the drift is at most $[ky_*(1-q)-Nq]s$, since the term with coefficient $ka$ is nonpositive.
+By $(N+O+m)h_*=ka_*y_*$ this is \gc{lean/RadiiInput.lean\#L42}{strictly below $m(L+q)s$} for $s>0$ if
+\[
+ Oh_*<mL(a_*+h_*).
+\]
+Node 6 still satisfies $Oq=mL$, and $(m+2(A+B))L\le(O/A)(m+A-2BM)$ follows from
+$2[A(A+B)+BmM]\le m^2$ and $L\le O/m$.
+
+Choose $mM=\max\{G,(A+m)\Phi/B\}$. For $O\le mM$, $P\le mM$ and $P\le O+m$ since $H\le G\le\Phi\le m/2$, so ordinary cancellation applies.
+Otherwise take \gc{lean/RadiiUpstream.lean\#L7}{$L=W=M$, $\delta=0$}. Node 2 uses $G\le mM$.
+Summing the \gc{lean/RadiiInput.lean\#L23}{$p,c,y,h$ balances} and using the ADP balance gives
+\[
+ Oh_*<FT_*=\Phi z_*,\qquad Bz_*=(A+m)a_*+mh_*\le(A+m)(a_*+h_*),
+\]
+where $T$ denotes ATP-bound EnvZ. These imply the \gc{lean/RadiiInput.lean\#L57}{strict removal bound} above.
+\end{proof}
 
 \begin{theorem}[Free regulator reserve]
 For $M\ge f\ge G/m$ the same \gc{lean/RadiiExcess.lean\#L36}{global stability} holds if
@@ -3362,8 +3393,7 @@ For $M\ge f\ge G/m$ the same \gc{lean/RadiiExcess.lean\#L36}{global stability} h
 \end{theorem}
 \begin{proof}
 For $L=O/m\ge M$, retain the seventh node and the formula for $Z$, taking $W=M$ and $\delta=(f-M)/(1+f)$.
-Then $G(1-\delta)\le m(M+\delta)$. Write $T$ for ATP-bound EnvZ.
-At its maximum, \gc{lean/RadiiSupply.lean\#L24}{$FT=G(z+T)\le fmE$}, so this upper bound on $FT$ holds throughout.
+Then $G(1-\delta)\le m(M+\delta)$. At the maximum of $T$, \gc{lean/RadiiSupply.lean\#L24}{$FT=G(z+T)\le fmE$}, so this upper bound on $FT$ holds throughout.
 At a maximum of $p+c+y+h$ its derivative is $FT-Oh-m(p+c+y+h)=0$, giving
 \gc{lean/RadiiSupply.lean\#L35}{$r\ge I-fE$}. At equilibrium $mp_*\le FT_*\le fm(E-p_*)$, so
 \gc{lean/RadiiSupply.lean\#L48}{$(1+f)p_*\le fE$}. Thus at the top of row 3
@@ -3373,15 +3403,24 @@ If $O/m\le M$, then $P\le Mm$. For $P\le O+m$ use the cancellation theorem.
 Otherwise $P=H\le G\le fm$ and $Q=P-m\le(f-1)m$, so the second inequality gives the original six-node test.
 \end{proof}
 \begin{theorem}[Serial phosphate delivery at 35-fold OmpR excess]
-For $I\ge35E$ it suffices for \gc{lean/RadiiPathway.lean\#L7}{global asymptotic stability} that
+For $I\ge35E$ it suffices for \gc{lean/RadiiTurnover.lean\#L38}{global asymptotic stability} that
 \[
- A\le0.1m,\qquad B\le0.21m,\qquad O\le10m,\qquad H\le1.8m .
+ A\le0.1m,\qquad B\le0.21m,\qquad H\le1.8m,\qquad Oh_*\le10m(a_*+h_*) .
 \]
+The last bound follows from either $O\le10m$ or \gc{lean/RadiiBranches.lean\#L42}{$kE\le50m/9$}.
+Alternatively \gc{lean/RadiiBranches.lean\#L17}{$B\ge0.2m$ and $\Phi\le1.8m$} imply both final bounds.
+In all cases \gc{lean/RadiiBranches.lean\#L30}{$(y_*+h_*)/I<9/175$}.
 \end{theorem}
 \begin{proof}
-Take $M=2.23$, $f=G/m$, $\tau=m/J$, $L=O/m$ and $\delta=(f-M)/(1+f)$.
+At any positive equilibrium $(J+m)c_*\le FT_*\le G(E-c_*)$, so
+\gc{lean/RadiiTurnover.lean\#L45}{$Oh_*+m(y_*+h_*)=Jc_*\le HE$}.
+Hence $y_*+h_*<1.8E\le9I/175$ and $kE\le50m/9$ implies $ky_*\le10m$, sufficient by the $h$ balance.
+The alternative follows from $H\le\Phi$ and the preceding ADP balance since $1.8\cdot1.1\le10\cdot0.2$.
+
+Take $M=2.23$, $f=G/m$, $\tau=m/J$, $L=\min(O/m,10.05)$ and $\delta=(f-M)/(1+f)$.
 Then $2[A(A+B)+BmM]\le m^2$. For $L\le M$ use the preceding split, now with $H\le1.8m$.
-For $L\ge M$, take \gc{lean/RadiiLink.lean\#L30}{$W=M(1+\tau)$}, giving $J(W-M)=mM$.
+For $L\ge M$ the modified cancellation bound is strict since $a_*>0$ when $L=O/m$ and $10<10.05$ otherwise.
+Take \gc{lean/RadiiLink.lean\#L30}{$W=M(1+\tau)$}, giving $J(W-M)=mM$.
 At a peak of $y+h$, \gc{lean/RadiiSerial.lean\#L23}{$m(y+h)\le JE$}. Hence
 \[
  I-r\le E\min\{f,1+1/\tau\}\le(2.1+9\tau)E .
@@ -3389,7 +3428,7 @@ At a peak of $y+h$, \gc{lean/RadiiSerial.lean\#L23}{$m(y+h)\le JE$}. Hence
 Indeed $H\le1.8m$ gives $f\le1.8[1+(1+f)\tau]$. For $\tau\le5/18$ use
 $(2.1+9\tau)(1-1.8\tau)\ge1.8(1+\tau)$, and for larger $\tau$ use
 \gc{lean/RadiiSerial.lean\#L40}{$1+1/\tau$}.
-Substituting the bound on $f$ and then $L\le10$, $r\ge(32.9-9\tau)E$ gives respectively
+Substituting the bound on $f$ and then $L\le10.05$, $r\ge(32.9-9\tau)E$ gives respectively
 \[
  (1+f)(W-M-\delta)\ge43f/180,\qquad (L-W)E\le43r/180 .
 \]
@@ -3398,11 +3437,11 @@ Together with $(1+f)p_*\le fE$ these give
 Thus row 3 again has nonpositive upper drift and cancellation finishes the proof.
 \end{proof}
 The \gc{325_serial_delivery.md}{delivery rate bound} includes delays at successive steps and dilution.
-Since \gc{lean/RadiiPathway.lean\#L45}{$H\le\min(C,F,J)$}, any one slow step suffices.
-Even \gc{lean/RadiiPathway.lean\#L52}{$C=F=J=6m$} works at every $D$, since $G\le3m$ then gives $H\le1.8m$.
-Both association rates and both complex dissociation rates remain unrestricted.
-These constructed conditions have no joint experimental calibration. $H$ is a rate in the stability estimate
-and determines neither the steady flux nor the phosphorylated fraction.
+Since \gc{lean/RadiiPathway.lean\#L54}{$H\le\min(C,F,J)$}, any one slow step suffices.
+Even \gc{lean/RadiiPathway.lean\#L61}{$C=F=J=6m$} works at every $D$, since $G\le3m$ then gives $H\le1.8m$.
+The \gc{326_upstream.md}{occupancy comparison} allows rapid catalysis when little ADP-bound sensor is in the removal complex.
+This is a low-output regime. Its strict ceiling of $9/175$ (about $5.14\%$) excludes the stimulated $24$--$30\%$ range.
+The kinetic inequalities lack joint experimental calibration.
 
 \page{When both protein pools are large}
 \label{sec:pools}
