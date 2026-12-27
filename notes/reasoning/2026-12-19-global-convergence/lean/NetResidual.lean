@@ -9,26 +9,42 @@ open MeasureTheory
 variable {n : ℝ}
 variable {z v : Species}
 
-theorem residual (band : Region k n) (row : System k n x p z v) :
-    (1/k 2*Y z*Y v ≤ Y z*(X z-Y z+(n/k 2)*z 5)+(U z)^2/24) ∧
-    (1/k 4*U z*U v ≤ U z*(Y z-U z+(n/k 4)*z 5)) := by
-  have pc := band.pos 2
-  have pf := band.pos 4
-  constructor
-  · rw [row.atp,one_div,inv_mul_eq_div,div_mul_eq_mul_div,div_le_iff₀ pc]
-    have h : k 3*Y z*(U z-Y z) ≤ k 2*(U z)^2/24 := by
-      linarith only [mul_nonneg (band.pos 3).le (sq_nonneg (U z-2*Y z)),
-        mul_le_mul_of_nonneg_right band.release (sq_nonneg (U z))]
-    linarith only [h,sq_nonneg (Y z),
-      congrArg (fun s => s*(Y z*z 5)) (div_mul_cancel₀ n pc.ne')]
-  · rw [row.total,one_div,inv_mul_eq_div,div_mul_eq_mul_div,div_le_iff₀ pf]
-    linarith only [sq_nonneg (U z),congrArg (fun s => s*(U z*z 5)) (div_mul_cancel₀ n pf.ne')]
+def delay (k : Nine.Rates) (n : ℝ) := k 3/k 2*(n/k 4)
 
 theorem fraction (band : Region k n) :
-    n/k 2 ∈ Icc (0:ℝ) 1 ∧ n/k 4 ∈ Icc (0:ℝ) 1 := by
+    0 ≤ n/k 2 ∧ 0 ≤ delay k n ∧ n/k 2+delay k n ≤ 7/6 ∧ n/k 4 ∈ Icc (0:ℝ) 1 := by
   have pn : 0 < n := by linarith [band.big]
-  exact ⟨⟨(div_pos pn (band.pos 2)).le,(div_le_one (band.pos 2)).mpr band.cl⟩,
-    ⟨(div_pos pn (band.pos 4)).le,(div_le_one (band.pos 4)).mpr band.fl⟩⟩
+  have pc := band.pos 2
+  have pf := band.pos 4
+  have pd := band.pos 3
+  unfold delay
+  refine ⟨by positivity,by positivity,?_,by positivity,(div_le_one pf).mpr band.fl⟩
+  field_simp
+  linarith only [band.effective]
+
+theorem residual (band : Region k n) (row : System k n x p z v)
+    (b g : ℝ) (pb : 0 ≤ b) (pg : 0 ≤ g) :
+    b*(1/k 2)*Y z*Y v+(g+b*(k 3/k 2))*(1/k 4)*U z*U v ≤
+      b*Y z*(X z-Y z+(n/k 2)*z 5)+g*U z*(Y z-U z+(n/k 4)*z 5)+
+      b*delay k n*U z*z 5-b*delay k n*(Y z-U z)^2 := by
+  have pc := band.pos 2
+  have pf := band.pos 4
+  have pd := band.pos 3
+  have dl : delay k n ≤ k 3/k 2 :=
+    mul_le_of_le_one_right (by positivity) (fraction band).2.2.2.2
+  have h : ∀ y u X C : ℝ,
+      b*(1/k 2)*y*(k 2*(X-y)+k 3*(u-y)+n*C-y)+
+      (g+b*(k 3/k 2))*(1/k 4)*u*(k 4*(y-u)+n*C-u) =
+      b*y*(X-y+(n/k 2)*C)+g*u*(y-u+(n/k 4)*C)+b*delay k n*u*C-
+      b*(k 3/k 2)*(y-u)^2-b*(1/k 2)*y^2-(g+b*(k 3/k 2))*(1/k 4)*u^2 := by
+    intros
+    unfold delay
+    field_simp
+    ring
+  rw [row.atp,row.total,h]
+  linarith only [mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left dl pb) (sq_nonneg (Y z-U z)),
+    mul_nonneg (show 0 ≤ b*(1/k 2) by positivity) (sq_nonneg (Y z)),
+    mul_nonneg (show 0 ≤ (g+b*(k 3/k 2))*(1/k 4) by positivity) (sq_nonneg (U z))]
 
 end Wide
 #print axioms Wide.residual

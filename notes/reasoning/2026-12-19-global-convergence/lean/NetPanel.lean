@@ -19,24 +19,24 @@ theorem four {x c u y d n q f : ℝ} (test : Four x c u y d n q f) (X Y U C : �
     pivot pu U ((f+2*(1/(4*c))*n*q)*Y),mul_nonneg py (sq_nonneg Y)]
 
 
-def block (a b u r X Y U C : ℝ) :=
-  (8-1/4-64/90)*X^2+(3*(u+r)-1/2)*C^2+(3/2-2/24)*U^2+(2-21/400*8-1/500)*Y^2-
-    2*X*Y-(2*a)*Y*C-(3/2*b-3*r)*U*C-3/2*U*Y
+def block (a j b u r X Y U C : ℝ) :=
+  (5-1/4-25/90)*X^2+(10/3*(u+r)-1/2)*C^2+(4/3+2*j)*U^2+(2-21/400*5-1/500+2*j)*Y^2-
+    2*X*Y-(2*a)*Y*C-(4/3*b+2*j-10/3*r)*U*C-(4/3+4*j)*U*Y
 
-set_option maxHeartbeats 2400000 in
-theorem vertices {a b u r : ℝ} (ha : a = 0 ∨ a = 1) (hb : b = 0 ∨ b = 1)
+set_option maxHeartbeats 6000000 in
+theorem vertices {a j b u r : ℝ} (ha : (a = 0 ∧ j = 0) ∨ (a = 7/6 ∧ j = 0) ∨ (a = 0 ∧ j = 7/6)) (hb : b = 0 ∨ b = 1)
     (h : (u = 1 ∧ r = 0) ∨ (u = 0 ∧ r = 5/8) ∨ (u = 0 ∧ r = 1))
-    (X Y U C : ℝ) : 0 ≤ block a b u r X Y U C := by
+    (X Y U C : ℝ) : 0 ≤ block a j b u r X Y U C := by
   unfold block
   apply four
-  rcases ha with rfl|rfl <;> rcases hb with rfl|rfl <;>
+  rcases ha with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases hb with rfl|rfl <;>
     rcases h with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> norm_num [Four]
 
-theorem panel {a b u r : ℝ} (ha : a ∈ Icc (0:ℝ) 1) (hb : b ∈ Icc (0:ℝ) 1)
+theorem panel {a j b u r : ℝ} (ha : 0 ≤ a) (hj : 0 ≤ j) (ht : a+j ≤ 7/6) (hb : b ∈ Icc (0:ℝ) 1)
     (nu : 0 ≤ u) (hr : u+r ≤ 1) (lr : 5/8*(1-u) ≤ r)
-    (X Y U C : ℝ) : 0 ≤ block a b u r X Y U C := by
-  have row (a b : ℝ) (x : a = 0 ∨ a = 1) (y : b = 0 ∨ b = 1) :
-      0 ≤ block a b u r X Y U C := by
+    (X Y U C : ℝ) : 0 ≤ block a j b u r X Y U C := by
+  have row (a j b : ℝ) (x : (a = 0 ∧ j = 0) ∨ (a = 7/6 ∧ j = 0) ∨ (a = 0 ∧ j = 7/6)) (y : b = 0 ∨ b = 1) :
+      0 ≤ block a j b u r X Y U C := by
     have l := mul_nonneg nu (vertices x y (Or.inl ⟨rfl,rfl⟩) X Y U C)
     have m := mul_nonneg (sub_nonneg.mpr hr)
       (vertices x y (Or.inr (Or.inl ⟨rfl,rfl⟩)) X Y U C)
@@ -44,15 +44,16 @@ theorem panel {a b u r : ℝ} (ha : a ∈ Icc (0:ℝ) 1) (hb : b ∈ Icc (0:ℝ)
       (vertices x y (Or.inr (Or.inr ⟨rfl,rfl⟩)) X Y U C)
     unfold block at l m h ⊢
     linarith only [l,m,h]
-  have col (a : ℝ) (x : a = 0 ∨ a = 1) : 0 ≤ block a b u r X Y U C := by
-    have l := mul_nonneg (sub_nonneg.mpr hb.2) (row a 0 x (Or.inl rfl))
-    have h := mul_nonneg hb.1 (row a 1 x (Or.inr rfl))
+  have col (a j : ℝ) (x : (a = 0 ∧ j = 0) ∨ (a = 7/6 ∧ j = 0) ∨ (a = 0 ∧ j = 7/6)) : 0 ≤ block a j b u r X Y U C := by
+    have l := mul_nonneg (sub_nonneg.mpr hb.2) (row a j 0 x (Or.inl rfl))
+    have h := mul_nonneg hb.1 (row a j 1 x (Or.inr rfl))
     unfold block at l h ⊢
     linarith only [l,h]
-  have l := mul_nonneg (sub_nonneg.mpr ha.2) (col 0 (Or.inl rfl))
-  have h := mul_nonneg ha.1 (col 1 (Or.inr rfl))
-  unfold block at l h ⊢
-  linarith only [l,h]
+  have l := mul_nonneg (sub_nonneg.mpr ht) (col 0 0 (Or.inl ⟨rfl,rfl⟩))
+  have m := mul_nonneg ha (col (7/6) 0 (Or.inr (Or.inl ⟨rfl,rfl⟩)))
+  have h := mul_nonneg hj (col 0 (7/6) (Or.inr (Or.inr ⟨rfl,rfl⟩)))
+  unfold block at l m h ⊢
+  linarith only [l,m,h]
 
 theorem mixed {s : ℝ} (ls : -1 ≤ s) (us : s ≤ 1) (P C U : ℝ) :
     s*P*C ≤ 1/2*P^2+1/2*C^2 ∧ s*P*C-P*U ≤ 1/2*P^2+C^2+U^2 := by

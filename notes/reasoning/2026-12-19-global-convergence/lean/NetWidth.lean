@@ -18,7 +18,7 @@ theorem lateral (band : Region k n) (X Y : ℝ) :
   linarith only [mul_nonneg (band.pos 1).le (sq_nonneg (Y-2*X)),
     mul_le_mul_of_nonneg_right band.b (sq_nonneg Y)]
 
-theorem width (band : Region k n) (a : ℝ) (pa : 8 ≤ a) (X Y H : ℝ) :
+theorem width (band : Region k n) (a : ℝ) (pa : 5 ≤ a) (X Y H : ℝ) :
     a*k 1*X*(Y-X)+((k 9+k 10-k 1)/25-a*k 0)*X*H+k 1/25*Y*H ≤
     a^2/90*X^2+(21/400*a+1/500)*Y^2+24/100*H^2 := by
   have na : 0 ≤ a := by linarith

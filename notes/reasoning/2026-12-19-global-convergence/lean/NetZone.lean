@@ -25,11 +25,11 @@ theorem zone (band : Region k n) (hr : 0 < R) (ab : Supply k n E R) (hp : Growth
     linarith only [r,nn 5,nn 6,nn 7]
   rcases le_total 8 (n*(k 8*p 0)) with u|u
   · obtain ⟨w,t,safe⟩ := petite band pu
-    refine ⟨pick 5,1,1400,500*(1/k 2),500*(1/k 4),w,2*n*(n/exitRate k),one_pos,?_⟩
+    refine ⟨pick 5,1,1400,300*(1/k 2),(240+300*(k 3/k 2))*(1/k 4),w,2*n*(n/exitRate k),one_pos,?_⟩
     intro x hx _
     exact spare band (raw band hp hx) (mul_nonneg (band.pos 8).le (hx.1 6))
       pd.le ud (mul_nonneg (band.pos 5).le (hx.1 4)) ((mul_le_mul_of_nonneg_left (cap x hx) pn.le).trans (l u)) safe
-  refine ⟨pick 5,(1/n)^2,8,2*(1/k 2),3/2*(1/k 4),1/25,3*unitCost k R,by positivity,?_⟩
+  refine ⟨pick 5,(1/n)^2,5,2*(1/k 2),(4/3+2*(k 3/k 2))*(1/k 4),1/25,10/3*unitCost k R,by positivity,?_⟩
   intro x hx r
   exact normal band (raw band hp hx) pu.le u (mul_nonneg (band.pos 8).le (hx.1 6))
     pd.le ud hr hx r

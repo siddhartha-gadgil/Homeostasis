@@ -27,8 +27,8 @@ theorem spare (band : Region k n) (row : System k n x p z v) (ns : 0 ≤ k 8*x 6
     (pd : 0 ≤ k 5*p 3) (ud : n*(k 5*p 3) ≤ 3/5*exitRate k)
     (lg : 0 ≤ k 5*x 4) (ug : n*(k 5*x 4) ≤ 2*exitRate k)
     {w t : ℝ} (safe : Aid k w (w*(k 8*p 0)) t) :
-    work (pick 5) 1 1400 (500*(1/k 2)) (500*(1/k 4)) w (2*n*(n/exitRate k)) z v ≤ 0 := by
-  obtain ⟨d,g⟩ := residual band row
+    work (pick 5) 1 1400 (300*(1/k 2)) ((240+300*(k 3/k 2))*(1/k 4)) w (2*n*(n/exitRate k)) z v ≤ 0 := by
+  have d := residual band row 300 240 (by norm_num) (by norm_num)
   have pn : 0 < n := by linarith [band.big]
   have pe : 0 < exitRate k := by unfold exitRate; have := band.pos 6; have := band.pos 7; positivity
   let r := n/exitRate k
@@ -40,24 +40,33 @@ theorem spare (band : Region k n) (row : System k n x p z v) (ns : 0 ≤ k 8*x 6
     (V z) (n*z 5) (X z) (z 0)
   have q := margin band safe (X z) (Y z) (z 0)
   have xy := lateral band (X z) (Y z)
-  have pair (r T : ℝ) (l : -50/3*n ≤ r) (u : r ≤ 50/3*n) :
-      r*T*z 5 ≤ 3/4*(n*z 5)^2+95*T^2 := by
-    linarith only [sq_nonneg (r*z 5-190*T),sq_nonneg (n*z 5),
-      mul_nonneg (mul_nonneg (sub_nonneg.mpr u) (sub_nonneg.mpr l)) (sq_nonneg (z 5))]
-  obtain ⟨⟨lc,uc⟩,⟨lf,uf⟩⟩ := fraction band
-  have yh := pair (500*(n/k 2)) (Y z) (by linarith) (by linarith [band.big])
-  have uh := pair (500*(n/k 4)-2*n*(r*(k 5*x 4))) (U z)
-    (by linarith only [lf,pn,mul_le_mul_of_nonneg_left gp pn.le])
-    (by linarith only [uf,band.big,mul_nonneg pn.le (mul_nonneg pr.le lg)])
+  obtain ⟨lc,lj,uc,lf,uf⟩ := fraction band
+  have yh : 300*(n/k 2)*Y z*z 5 ≤ 1/2*(n*z 5)^2+70*(Y z)^2 := by
+    let a := 300*(n/k 2)
+    have pa : 0 ≤ a := by unfold a; positivity
+    have ua : a ≤ 35/3*n := by unfold a; linarith [band.big]
+    linarith only [sq_nonneg (a*z 5-140*Y z),sq_nonneg (n*z 5),
+      mul_le_mul_of_nonneg_right (pow_le_pow_left₀ pa ua 2) (sq_nonneg (z 5))]
+  let b := 240*(n/k 4)+300*delay k n-2*n*(r*(k 5*x 4))
+  have bl : -20*n ≤ b := by
+    unfold b
+    linarith only [lf,lj,pn,mul_le_mul_of_nonneg_left gp pn.le]
+  have bu : b ≤ 20*n := by
+    unfold b
+    linarith only [uf,uc,lc,band.big,mul_nonneg pn.le (mul_nonneg pr.le lg)]
+  have uh : b*U z*z 5 ≤ (n*z 5)^2+100*(U z)^2 := by
+    linarith only [sq_nonneg (b*z 5-200*U z),
+      mul_nonneg (mul_nonneg (sub_nonneg.mpr bu) (sub_nonneg.mpr bl)) (sq_nonneg (z 5))]
+  unfold b at uh
   have cc := capture band row pd (mul_pos pn pr).le
   have e : r*exitRate k = n := div_mul_cancel₀ _ pe.ne'
   unfold work
   change _+2*n*r*(z 5*v 5)+_+_+_+_+_ ≤ 0
   rw [row.pool,row.sensor,row.adp]
-  linarith only [q,h,yh,uh,d,g,cc,xy,mul_nonneg (mul_nonneg (mul_pos pn pr).le lg) (sq_nonneg (z 5)),
+  linarith only [q,h,yh,uh,d,mul_nonneg lj (sq_nonneg (Y z-U z)),cc,xy,mul_nonneg (mul_nonneg (mul_pos pn pr).le lg) (sq_nonneg (z 5)),
     mul_nonneg (mul_nonneg safe.1 ns) (sq_nonneg (z 0)),
     congrArg (fun b => b*(n*(z 5)^2)) e,sq_nonneg (X z),sq_nonneg (U z),sq_nonneg (Y z),
-    sq_nonneg (5*Y z-25/2*X z),sq_nonneg (5*Y z-15/2*U z)]
+    sq_nonneg (12*Y z-52*X z),sq_nonneg (6*Y z-7*U z)]
 
 end Wide
 #print axioms Wide.spare
