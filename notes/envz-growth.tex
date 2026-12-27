@@ -25,9 +25,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 900fdfac7ea5c74bb91c743bdead16375815686b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo c4560e5b4850f4b466a1973def11a6679f2afc44/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 900fdfac7ea5c74bb91c743bdead16375815686b/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo c4560e5b4850f4b466a1973def11a6679f2afc44/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -206,6 +206,8 @@ At zero growth the convention of Section~\ref{sec:boundary} applies.
 as EnvZ varies at fixed OmpR could reveal sequestration.
 Theorem~\ref{thm:totaloutput} tests which fractions a change in
 OmpR-P binding alone can reproduce at fixed growth and abundance.
+At positive growth, increasing this binding rate lowers both free and total OmpR-P at equilibrium
+while increasing the amount bound to EnvZ (Theorem~\ref{thm:outputorder}).
 In one model example the full $23$--$27\%$ interval is attainable with global stability
 (Corollary~\ref{cor:outputfractions}). This comparison requires a separate binding rate for
 each target and does not identify the mechanism of the experimental response.
@@ -374,9 +376,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 900fdfac7ea5c74bb91c743bdead16375815686b/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo c4560e5b4850f4b466a1973def11a6679f2afc44/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 900fdfac7ea5c74bb91c743bdead16375815686b/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo c4560e5b4850f4b466a1973def11a6679f2afc44/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -1014,7 +1016,7 @@ The earlier \record{growth-stability}{computations/certify.py}{adaptive
 certificate} gives an alternative check. Lean verifies the
 Routh--Hurwitz implication used above.
 \proofs{\lean{EnvZGrowthResolvent}{100}{Jacobian.sextic},
-\href{\repo 900fdfac7ea5c74bb91c743bdead16375815686b/LeanTheory/Certificates/RouthHurwitz6.lean\#L204}{\texttt{isHurwitz\_of\_charpoly6}},
+\href{\repo c4560e5b4850f4b466a1973def11a6679f2afc44/LeanTheory/Certificates/RouthHurwitz6.lean\#L204}{\texttt{isHurwitz\_of\_charpoly6}},
 \lean{EnvZGrowthResolvent}{114}{Jacobian.of_four_minors},
 \lean{EnvZGrowthMinors}{153}{Jacobian.of_three_minors},
 \lean{EnvZGrowthThird}{199}{Jacobian.of_two_minors}.}
@@ -4050,12 +4052,40 @@ gives the convergence claim by Theorem~\ref{thm:freecapture}.
 \gc{lean/OutputExact.lean\#L33}{necessity}, \gc{lean/OutputExact.lean\#L39}{uniqueness},
 \gc{lean/OutputExact.lean\#L64}{Output.exact\_test}.}
 
-\textbf{Direction of the response.} The following \gc{134_total_phosphorylation.md}{analytical deduction}
-is separate from the Lean proof. The feasible targets above $E$, if any, form an interval because $E_0$
-increases continuously to infinity at its pole. Since $\partial_c\mathcal C_u>0$, the root and hence
-$k(u)$ vary continuously. Equilibrium uniqueness for fixed $k$ makes this function injective.
-At the upper endpoint $E_0(u)=E$ the root tends to $c_0$, so $h$ and $k$ tend to zero while $a,y$
-remain positive in the limit. Thus $k(u)$ is strictly decreasing.
+\begin{theorem}[Ordering of free and bound regulator]\label{thm:outputorder}
+Compare two positive equilibria at the same $m>0$, totals and positive kinetic constants
+except for $k$. Write $u_i=y_i+h_i$. Without any rate ordering or restriction $u_i>E$,
+\[
+ u_1<u_2\quad\Longrightarrow\quad h_2<h_1,\qquad r_2<r_1,\qquad y_1<y_2,\qquad k_2<k_1 .
+\]
+\end{theorem}
+\begin{proof}
+If $h_1\le h_2$, then $Jc=Oh+mu$ gives $c_1<c_2$. Thus $r_1>r_2$ and
+$p_1<p_2$ by $r=I-u-c$ and $bpr=(U+J+m)c$. This contradicts the common sensor total
+\[
+ E=[1+T(J+m)]c+(1+mT)p+Ah/(A+m).
+\]
+Hence $h_2<h_1$, so $y_2>y_1$. If $r_1\le r_2$ then $c_2<c_1$ and $p_2<p_1$,
+again contradicting the sensor total. Thus $r_2<r_1$.
+Since $Jc/h=O+mu/h$, the ratio $c/h$ increases strictly from the first equilibrium
+to the second. The transfer balance and the decrease in $r$ give the same for $p/h$.
+Dividing the balances for $t,z,a$ by $h$ gives successive strict increases in
+$t/h,z/h,a/h$. Finally $k=(N+O+m)/[(a/h)y]$ decreases strictly.
+\end{proof}
+\proofs{\gc{lean/OutputMono.lean\#L8}{Realizes.budget}, \gc{lean/OutputMono.lean\#L41}{Realizes.pools},
+\gc{lean/OutputMono.lean\#L58}{Realizes.antitone}.}
+
+Equal total outputs force equal $k$ by the uniqueness argument above. Thus weaker OmpR-P
+binding alone raises the free output by \emph{more} than the rise in total phosphorylation,
+since $y_2-y_1=(u_2-u_1)+(h_1-h_2)$. This is an equilibrium prediction. Comparing samples
+that also differ in growth, abundance or other kinetic constants need not give this ordering.
+
+\textbf{Continuity and the endpoint.} Under Theorem~\ref{thm:totaloutput}, the following
+\gc{134_total_phosphorylation.md}{analytical deductions} are separate from the Lean proof.
+The feasible targets above $E$, if any, form an interval because $E_0$ increases continuously
+to infinity at its pole. Since $\partial_c\mathcal C_u>0$, the root and hence $k(u)$ vary
+continuously. At the upper endpoint $E_0(u)=E$ the root tends to $c_0$, so $h$ and $k$
+tend to zero while $a,y$ remain positive in the limit.
 
 \begin{corollary}[A stable interval of total phosphorylation]\label{cor:outputfractions}
 Set $N=O=C=F=b=E=1$, $A=2$, $B=10$, $D=5$, $J=1/2$, $U=1/100$, $I=35$ and $m=1/1000$.
@@ -10255,7 +10285,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 900fdfac7ea5c74bb91c743bdead16375815686b/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo c4560e5b4850f4b466a1973def11a6679f2afc44/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10802,7 +10832,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 900fdfac7ea5c74bb91c743bdead16375815686b/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo c4560e5b4850f4b466a1973def11a6679f2afc44/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -19141,7 +19171,7 @@ simultaneously at all rational times along almost every trajectory, hence at all
 $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$, also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 900fdfac7ea5c74bb91c743bdead16375815686b/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo c4560e5b4850f4b466a1973def11a6679f2afc44/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -19461,7 +19491,7 @@ six entries and small enough that $KX>J_0$. All limiting paths inherit this cons
 any point of a limiting path, nonnegativity and two-sided existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 900fdfac7ea5c74bb91c743bdead16375815686b/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo c4560e5b4850f4b466a1973def11a6679f2afc44/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -19495,8 +19525,8 @@ signal by the resulting skew identities. Thus projecting the derivatives onto th
 there. Apply the frequency estimate with residual penalty from the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 900fdfac7ea5c74bb91c743bdead16375815686b/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 900fdfac7ea5c74bb91c743bdead16375815686b/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo c4560e5b4850f4b466a1973def11a6679f2afc44/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo c4560e5b4850f4b466a1973def11a6679f2afc44/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -19679,7 +19709,7 @@ If one positive equilibrium had larger $a$, it would have larger $z,t,c,h$. The 
 $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 900fdfac7ea5c74bb91c743bdead16375815686b/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo c4560e5b4850f4b466a1973def11a6679f2afc44/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
