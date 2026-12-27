@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo e6e173ff3fdc97e8b75bfb94e420bc365cc2b449/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 94dfb065432b8d4974d63770db9028fdabbb11db/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -1959,6 +1959,42 @@ twice. A large measured OmpR to EnvZ ratio alone does not
 establish either test. The scalar description concerns complete
 motions in the limiting set. It does not make transient sensor
 concentrations functions of a single assay reading.
+
+\begin{theorem}[Weak transfer association and limited EnvZ synthesis]
+Fix $I>0$ and arbitrary positive kinetics except $k_6$. Put
+\[
+ f=\frac1{k_{10}+k_{11}},\quad d=\frac{1+k_9If}{k_1},\quad
+ g=\frac{1+k_2d}{k_3},\quad \tau=\frac{1+k_4g}{k_5},\quad \ell=\frac1{k_8},
+\]
+and $V=\tau+g$, $w=V+d$, $w_+=w+f+\ell$. For $E,k_6>0$, $m\ge0$ and $I>Y$ if $m=0$,
+the stability and attraction conclusions of Theorem~\ref{thm:scarcesensor}
+hold with the same admissible starts whenever
+\[
+ \max\{k_6 E,mE/I\}<\rho,\qquad
+ \rho=\frac{\Lambda(I)}{1+k_9 w_+(2V+\ell)I/w}.
+\]
+This \gc{lean/NetWeakCaptureGlobal.lean\#L41}{positive cutoff} is
+\gc{lean/NetWeakCaptureUniform.lean\#L17}{independent of $k_6,E,m$}.
+\end{theorem}
+\begin{proof}
+On a compact invariant core take $S=wa+Vz+\tau t+(V+\ell)c+(w+f)h$.
+The \gc{lean/NetWeakCapture.lean\#L18}{balances} give
+\[
+ \dot S=VmE+(V+\ell)k_6pr-(E-p)-k_9fa(I-y)-k_7(V+\ell)c-mS .
+\]
+At a maximum $\dot S=0$. Since $wa\le S\le w_+(E-p)$, throughout the core
+\gc{lean/NetWeakCaptureBound.lean\#L34}{$wa\le w_+[VmE+(V+\ell)k_6EI]$}.
+Hence $k_6p+k_9a<\Lambda(I)$ and the \gc{lean/NetWeakCaptureTest.lean\#L17}{cut projection}
+applies directly with $H=I$ since $y\le I$.
+\end{proof}
+Abundant EnvZ can accumulate as free EnvZ-P, leaving little ADP-bound sensor for removal.
+At zero growth the permitted dosage grows as $1/k_6$ without restrictions on other kinetic ratios.
+At positive growth the additional bound limits absolute sensor synthesis $mE$.
+The analytical Theorem~\ref{thm:slowtransfer} gives convergence with broader uniformity in growth
+and kinetics when binding is weak. Here Lean certifies global asymptotic stability with an
+\gc{357_weak_capture.md}{explicit cutoff} and no smallness requirement on $k_6I$.
+The cutoff depends on $I$ and the other rates, whereas Corollary~\ref{cor:lowdose}
+gives uniformity over five rates within a profile family.
 
 \subsection*{Fast capture even when free acceptor is scarce}
 Near the closed threshold almost all OmpR can carry phosphate.
@@ -10369,7 +10405,7 @@ The \gc{lean/NetClosedProfileEnergy.lean\#L55}{compact core criterion} applies w
 In this family free OmpR-P therefore approaches its undiluted robust set point in the closed system.
 A common neighborhood gives no \gc{355_closed_profile.md}{common relaxation rate} as growth vanishes.
 
-\begin{corollary}[Unbounded sensor dosage under slow transfer association]
+\begin{corollary}[Unbounded sensor dosage under slow transfer association]\label{cor:lowdose}
 For fixed positive kinetics put
 \[
  \zeta=A/B,\quad \tau=C\zeta/(D+F),\quad \chi=F\tau/J,\quad
