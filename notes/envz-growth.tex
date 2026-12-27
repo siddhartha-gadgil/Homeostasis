@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 7d5bcef3e492314259ea6828a0bd9ffb040a1a18/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo c9aa8fa1ab8193c09db2c69f099b2561312e6be7/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -10110,6 +10110,24 @@ For $v\le0.05$ even the \gc{lean/NetFastOutside.lean\#L12}{two common vertices} 
 The origin forces $\beta,\gamma\ge0$, yet summing its form on $(0,1,1,2,0)$ and the $(500,0)$ form on $(0,0,1,-1/2,0)$ gives a negative result.
 Thus the \gc{314_donor.md}{donor test} covers \gc{lean/NetFastOutside.lean\#L31}{unbounded transfer association} in this constructed family.
 ATP capture, autophosphorylation and total EnvZ change together with $b$, so the example cannot isolate an experimental effect of varying $b$ alone.
+
+\begin{corollary}[Two dissociation rates invisible at fixed growth]
+Fix $m>0$. Choose $U',N'>0$ independently and replace $(b,U,k,N)$ by $(ub,U',wk,N')$, where
+$u=(U'+J+m)/(U+J+m)$ and $w=(N'+O+m)/(N+O+m)$.
+Every positive equilibrium is preserved. If the full triangle test holds, its
+\gc{lean/NetMatchedGlobal.lean\#L13}{global stability conclusion} holds for every such pair.
+\end{corollary}
+\begin{proof}
+The two \gc{lean/NetMatched.lean\#L14}{complex balances} scale by $u,w$, leaving catalytic fluxes unchanged.
+The prices become $\lambda/u,\nu/w$, so the \gc{lean/NetMatched.lean\#L48}{triangle form}
+retains $\lambda b,\lambda(U+J+m),\nu k,\nu(N+O+m)$.
+The donor test likewise permits \gc{lean/NetMatchedDonor.lean\#L23}{arbitrary matched removal changes}.
+Its transfer terms can change, so we use the preceding \gc{lean/NetMatchedRay.lean\#L8}{endpoint checks for $u\ge1$},
+as in the \gc{lean/NetMatchedRay.lean\#L23}{$E=6.2$ example}.
+\end{proof}
+Even exact steady concentrations across many totals at one growth rate cannot identify either dissociation rate
+when both associations are unknown. At \gc{lean/NetMatchedGlobal.lean\#L28}{$v=0.28$} the entire
+\gc{342_matched.md}{matched family} retains $26.04\%$ phosphorylation and stability, without a common settling-time guarantee.
 
 \begin{theorem}[Independent variation of both association rates]
 For $m>0$ use $1/m$ as the time unit, dividing all kinetic constants including $b,k$ by $m$.
