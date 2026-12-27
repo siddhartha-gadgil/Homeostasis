@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 785b803155b2478627a94e84df159a24217023c5/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 1377eb6d9000a803fb06fb0e468048f14fce2fcb/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5522,14 +5522,12 @@ Lean checks $390\cdot8+4\cdot7=3148$ image bounds, including repetitions and zer
 The \gc{computations/emit_moving.py}{generator} supplies two convex combinations for each image,
 agreeing with it except for lower and upper bounds on $c$. When the weights and directions both
 interpolate between $s=0,1$, write $V_{ij}$ for the sum using weights at $i$ and directions at $j$.
-Checking $V_{00}+V_{11}=V_{01}+V_{10}$ cancels the quadratic term. The endpoint inequalities
-therefore hold throughout, and convexity gives membership of the image.
+Checking $V_{00}+V_{11}=V_{01}+V_{10}$ cancels the quadratic term. The endpoint inequalities therefore hold throughout, and convexity gives membership of the image.
 
 On fixed directions, combine the step of length $1/100$ at $J=2$ with the transfer update in
 proportions $100:(J-2)$. On moving directions shorten the step at the actual $J$ by mixing
 with the identity. This gives the same step length $1/(100+J-2)$ on all generators at both
-endpoints of the capped output coefficient. The interpolation, excess loss and stability arguments
-of Theorem~\ref{thm:fixeddelivery} now apply.
+endpoints of the capped output coefficient. The interpolation, excess loss and stability arguments of Theorem~\ref{thm:fixeddelivery} now apply.
 \end{proof}
 \proofs{\gc{lean/MovingHull.lean\#L42}{body}, \gc{lean/MovingBounds.lean\#L51}{interpolation},
 \gc{lean/MovingBounds.lean\#L121}{containment}, \gc{lean/MovingStep.lean\#L50}{operator identities},
@@ -5549,21 +5547,15 @@ The Lean stability theorem assumes $U>0$. The following analytical extension als
 the limiting dynamics at $U=0$ in its compactness argument. It gives no numerical tolerance.
 
 \textbf{Persistence at nearby rates.}
-For a hypothetical sequence of failures tending to the seven
-equal rates with $\liminf J\ge1$, the bounded region from
-Theorem~\ref{thm:fastcomplex} allows a limit with finite
+For a hypothetical sequence of failures tending to the seven equal rates with $\liminf J\ge1$, the bounded region from Theorem~\ref{thm:fastcomplex} allows a limit with finite
 $J\ge1$. At positive limiting growth the strict decay just
-proved excludes a nontrivial limiting invariant set. At zero
-growth the face and threshold arguments for
-Theorem~\ref{thm:slowgrowth} apply for the limiting $J$,
-even allowing $U=0$. The same normalization of shrinking
-deviations rules out failures arbitrarily close to equilibrium.
+proved excludes a nontrivial limiting invariant set. At zero growth the face and threshold arguments for Theorem~\ref{thm:slowgrowth} apply for the limiting $J$,
+even allowing $U=0$. The same normalization of shrinking deviations rules out failures arbitrarily close to equilibrium.
 
 \Needspace{16\baselineskip}
 \subsection*{Slow growth without a comparison to the transfer rate}
 At fixed $m$, decreasing $J$ slows catalytic delivery and makes dilution a more important competing exit from the complex.
-Can the circuit still settle when transfer takes far longer than the cell doubling time? The next result permits precisely
-this ordering, even with very slow dissociation.
+Can the circuit still settle when transfer takes far longer than the cell doubling time? The next result permits precisely this ordering, even with very slow dissociation.
 
 \begin{theorem}[Unrestricted transfer at slow growth]\label{thm:anytransfer}
 There exists $\epsilon>0$ such that
@@ -5576,13 +5568,12 @@ imply global convergence for all $J,U,b,k,E,I>0$, with the closed convention of 
 
 The smallness assumption compares growth to autophosphorylation, leaving $m/J$ unrestricted. At zero growth a transfer complex
 can have any mean residence time $1/(J+U)$ and any probability $J/(J+U)$ of delivering phosphate, independently. Slow growth
-alone does not establish the required kinetic ratios. The proof gives neither a numerical growth threshold nor a uniform time
-to equilibration.
+alone does not establish the required kinetic ratios. The proof gives neither a numerical growth threshold nor a uniform time to equilibration.
 
 \begin{theorem}[Closed transfer at equal reference rates]
-Let $A=B=C=D=F=N=O=1$, $m=0$, $b,U,J,k,E>0$ and $I>1/k$.
-The positive equilibrium with $y_*=1/k$ is Lyapunov stable on the totals class and attracts every
+Let $A=B=C=D=F=N=O=1$, $m=0$, $b,U,J,k,E,I>0$. If $I>1/k$, the positive equilibrium with $y_*=1/k$ is Lyapunov stable on the totals class and attracts every
 start there except the fully phosphorylated boundary state $P_0$, uniformly on compact sets excluding $P_0$.
+For $0<I\le1/k$ every start on the class converges to $P_0$. Hence for all positive totals the limiting free output from admissible starts is $\min\{I,1/k\}$.
 \end{theorem}
 
 Thus even a long-lived complex with a small chance of delivering phosphate is compatible with recovery
@@ -5621,13 +5612,13 @@ and is bounded by testing both signs of small coordinate vectors. Duality transf
 \gc{lean/DualStep.lean\#L39}{transposed steps} to this body. Interpolating the
 \gc{lean/DualBox.lean\#L17}{corners} covers the \gc{lean/DualGlobal.lean\#L11}{square}.
 The \gc{lean/DualClosed.lean\#L29}{closed stability argument} then gives
-\gc{lean/DualGlobal.lean\#L47}{Dual.closed\_transfer}.
+\gc{lean/DualGlobal.lean\#L47}{Dual.closed\_transfer} above threshold. Combining with critical relaxation
+for smaller totals and at equality gives \gc{lean/DualOutput.lean\#L10}{Dual.closed\_output}.
 \end{proof}
 
 \textbf{Extension to nearby rates.}
 The extension in Theorem~\ref{thm:anytransfer} to nearby rates and slow positive growth uses a separate analytical
-argument. The face and kernel argument of Theorem~\ref{thm:slowgrowth} applies for each $J>0$, including
-the limit $U=0$ outside the formal closed stability theorem.
+argument. The face and kernel argument of Theorem~\ref{thm:slowgrowth} applies for each $J>0$, including the limit $U=0$ outside the formal closed stability theorem.
 For a hypothetical sequence of failures approaching equal reference rates and zero growth, the corollary to
 Theorem~\ref{thm:fastcomplex} keeps $J/F$ bounded above and away from zero. Thus the same compactness and linearization
 argument gives a single neighbourhood for all transfer rates.
@@ -5638,8 +5629,7 @@ Abundant regulator can accelerate the binding of EnvZ-P without changing the cat
 We now ask how much free OmpR suffices to remove the slow growth assumption when delivery is relatively slow.
 
 \begin{theorem}[Capture and release at every growth rate]\label{thm:outputrows}
-Set $A=B=C=D=F=N=O=1$. At a positive equilibrium write $g=br_*$. Each of the following suffices for global convergence
-with the closed convention of Section~\ref{sec:boundary}.
+Set $A=B=C=D=F=N=O=1$. At a positive equilibrium write $g=br_*$. Each of the following suffices for global convergence with the closed convention of Section~\ref{sec:boundary}.
 \[
  \begin{array}{ll}
  g\ge1/4,& J\ge1/4,\\
@@ -5665,13 +5655,11 @@ Writing $v$ for $b$ times the actual free EnvZ-P concentration, the transformed 
 For the second test take $\lambda=J$. Then $\widetilde U\ge0$ and the first norm of Theorem~\ref{thm:equalcapture} applies.
 Lean checks this pullback in \gc{lean/TransferReturn.lean\#L12}{Equal.return\_supports},
 using $\widetilde U=U-(1-J)(1-g)+(1-J)v$. For $g\ge1$ the strong capture norm already applies.
-On prescribed totals \gc{lean/AffineGlobal.lean\#L40}{Supports.decay} gives the factor $e^{-mt}$, including
-nonincrease at zero growth.
+On prescribed totals \gc{lean/AffineGlobal.lean\#L40}{Supports.decay} gives the factor $e^{-mt}$, including nonincrease at zero growth.
 
 \begin{theorem}[Chemical exit from the transfer complex]
 Let $A=B=C=D=F=N=O=1$ with $b,k,U,J,E,I>0$ and $m\ge0$. At $m=0$ assume $I>1/k$.
-The positive equilibrium is globally asymptotically stable, with uniform attraction on compact sets of admissible
-starts, if
+The positive equilibrium is globally asymptotically stable, with uniform attraction on compact sets of admissible starts, if
 \[
  (1-J)_+\bigl(1-(b(I-E-1/k))_+\bigr)\le U.
 \]
@@ -5680,8 +5668,7 @@ In particular, $U+J\ge1$ suffices regardless of the protein abundances within th
 \begin{proof}
 Theorem~\ref{thm:fastdelivery} covers $J\ge1$. For $J\le1$ the reserve estimate above gives
 $g\ge(b(I-E-1/k))_+$, so the pullback or the strong capture norm applies. At zero growth the usual
-exception $P_0$ remains. At positive growth the conclusion includes arbitrary nonnegative starting totals.
-Finally $U+J\ge1$ implies $(1-J)_+\le U$. See
+exception $P_0$ remains. At positive growth the conclusion includes arbitrary nonnegative starting totals. Finally $U+J\ge1$ implies $(1-J)_+\le U$. See
 \gc{lean/TransferReturn.lean\#L48}{Equal.return\_totals} and
 \gc{lean/TransferReturn.lean\#L79}{Equal.fast\_exit}.
 \end{proof}
@@ -5690,7 +5677,7 @@ The two chemical exits shorten the residence of bound OmpR, but only the $J$ cha
 Thus the stability test can hold even when the conditional delivery probability $J/(U+J)$ among chemical exits is arbitrarily
 small. This comparison assumes the seven equal reference rates and gives no lower bound on OmpR-P.
 
-The first test in Theorem~\ref{thm:outputrows} uses a separate argument outside this Lean verification.
+The first test in Theorem~\ref{thm:outputrows} uses \gc{lean/FaceMerge.lean\#L14}{a second family of norms}.
 We need only $J,g\le1$ by the previous theorems. For $g>J$ take $\lambda=J/g$ to interchange $J$ and $g$.
 
 \textbf{Linear forms varying with the equilibrium.}
@@ -5698,8 +5685,7 @@ For $1/4\le g\le J\le1$ put $s=1-ky_*\in[0,1]$. Adjoin the forms $W-sd$ to a fix
 \gc{computations/output_rows_face.json}{29 slopes} $d$.
 If $B_0$ is the drift matrix with the capture term $g$ retained but before the other binding terms, dissociation and dilution,
 then $WB_0=-sa/2$ with $a$ the first coordinate row. Thus an Euler step changes the slope to $d+(dB_0+a/2)/100$.
-The \gc{computations/verify_output_rows.py}{exact checks} keep these slopes in their convex hull and verify the binding
-and dissociation replacements. The fixed lists have
+The \gc{computations/verify_output_rows.py}{exact checks} keep these slopes in their convex hull and verify the binding and dissociation replacements. The fixed lists have
 \gc{computations/output_rows_lower.json}{428 rows} for
 $1/4\le g\le3/8$ and \gc{computations/output_rows_upper.json}{341 rows} for $3/8\le g\le1$. As in the closed proof, the maximum
 absolute value of the forms is nonincreasing before dilution.
@@ -5725,6 +5711,18 @@ regulator reserve permits a lower catalytic rate in this test. It gives no lower
 Catalytic transfer delivers phosphate, dissociation returns the reactants unchanged, and capture brings them together.
 A lower bound on any one of these rates can suffice for convergence while the other two vary freely.
 
+\begin{theorem}[Combined exit at the equal reference rates]
+Set $A=B=C=D=F=N=O=1$, with $b,k,J,U,E,I>0$ and $m\ge0$. Require $I>1/k$ if $m=0$. The positive equilibrium is globally asymptotically stable with the usual closed exception if
+\[
+ (1-4J)_+\bigl(1/4-(b(I-E-1/k))_+\bigr)\le U.
+\]
+In particular $\max\{J+U,b(I-E-1/k)\}\ge1/4$ suffices.
+\end{theorem}
+
+This reduces the abundance-independent exit requirement from $1$ to $1/4$. The mean chemical residence time
+can reach four reference time units even if both exits individually fall below the quarter rate. Neither the
+probability of successful transfer nor the output fraction is bounded below by this comparison.
+
 \begin{theorem}[Three transfer tests at every growth rate]\label{thm:quarter}
 Normalize time by $F=1$. There exists $\epsilon>0$ such that if $\max_{q\in\{A,B,C,D,N,O\}}|q-1|\le\epsilon$, then
 \[
@@ -5735,8 +5733,7 @@ at a positive equilibrium with $g=br_*$ it suffices that
 \[
  U\ge (1-4J)_+(1/4-g)_+-\epsilon .
 \]
-At the seven equal rates, if $J\le1$ and $U\ge(1-4J)_+(1/4-g)_+$, the exponential estimate of
-Theorem~\ref{thm:rateorder} holds for $m>0$ on prescribed totals.
+At the seven equal rates, if $J\le1$ and $U\ge(1-4J)_+(1/4-g)_+$, the exponential estimate of Theorem~\ref{thm:rateorder} holds for $m>0$ on prescribed totals.
 \end{theorem}
 
 The first test uses only rates and totals. In particular, no reserve of free OmpR is required if $J$ or $U$ reaches a
@@ -5760,7 +5757,15 @@ For $J<1/4$ and $g\le1$ use the change of transfer coordinate with $\lambda=4J$.
 The transformed dissociation coefficient is nonnegative at $U\ge(1-4J)_+(1/4-g)_+$. The norms at $\widetilde J=1/4$
 allow this time dependence. For $g>1$ use Theorem~\ref{thm:equalcapture} when $J\le1$.
 
-For uniformity suppose failures approach the seven equal rates with $\epsilon\downarrow0$. As in
+Lean verifies the moving rows by interpolating three signed coefficient lists of absolute sum at most one
+with weights $(1-s)^2,2s(1-s),s^2$ in the normalized parameter of each interval. After multiplying the
+quadratic target by $(1-s)+s$, the \gc{lean/FaceTest.lean\#L30}{four cubic coefficients} agree.
+The \gc{lean/FaceStep.lean\#L54}{transpose argument} and \gc{lean/FaceQuarter.lean\#L35}{combined cover}
+give the \gc{lean/FaceReturn.lean\#L35}{scaled test}. For $J\le1$ insert $g\ge(b(I-E-1/k))_+$, obtaining
+\gc{lean/FaceQuarter.lean\#L37}{Face.quarter\_totals} together with the fast case.
+The required dissociation rate is at most $(1/4-J)_+$ and is nonpositive if the reserve reaches $1/4$, proving \gc{lean/FaceQuarter.lean\#L45}{Face.quarter\_exit}.
+
+The nearby-rate extension is analytical. For uniformity suppose failures approach the seven equal rates with $\epsilon\downarrow0$. As in
 Theorem~\ref{thm:neardelivery}, pass to a bounded parameter limit with $J>0$, allowing $U=0$. Theorem~\ref{thm:anytransfer}
 rules out vanishing growth. At positive limiting growth the equilibria converge along a subsequence to an interior
 equilibrium, so $g$ passes to the limit. If $J\le1$, then $g\ge b(I-E-1/k)$ at the limit and either hypothesis gives
@@ -5773,48 +5778,34 @@ Continue with $A=B=C=D=F=N=O=1$. The ratio $L=ky_*=y_*/Y$ compares equilibrium f
 closed set point. In particular, $L$ is fixed along any trajectory, even when the instantaneous output fluctuates.
 
 \begin{proposition}[Obstruction to independent switching]
-Let $M_{J,L}$ denote the deviation drift before dilution
-with transfer binding and dissociation omitted, retaining
+Let $M_{J,L}$ denote the deviation drift before dilution with transfer binding and dissociation omitted, retaining
 $L\Delta a$ in the output binding flux but omitting
 $ka\Delta y$. For each $0<l\le1$ and sufficiently small
-fixed $J>0$, the flows at $L=0,l$ and the binding replacements
-setting $\Delta r$ or $\Delta y$ to zero have no common
-nonexpanding norm.
+fixed $J>0$, the flows at $L=0,l$ and the binding replacements setting $\Delta r$ or $\Delta y$ to zero have no common nonexpanding norm.
 \end{proposition}
 
-The \gc{145_slow_switch.md}{proof} constructs a finite
-product with an eigenvalue below $-1$. This persists for
-nearby positive coefficients. Switching $L$ independently
-is impossible within one autonomous system, so this gives
-no counterexample to chemical convergence.
+The \gc{145_slow_switch.md}{proof} constructs a finite product with an eigenvalue below $-1$. This persists for nearby positive coefficients. Switching $L$ independently
+is impossible within one autonomous system, so this gives no counterexample to chemical convergence.
 
 \begin{theorem}[Slow delivery with a specified equilibrium output]
-At any growth rate, if $0<J\le3/100$ and a positive equilibrium
-satisfies $ky_*\ge3/4$, global convergence holds with the
-closed convention of Section~\ref{sec:boundary}.
-At positive growth on the prescribed totals the exponential
-estimate of Theorem~\ref{thm:rateorder} holds.
+At any growth rate, if $0<J\le3/100$ and a positive equilibrium satisfies $ky_*\ge3/4$, global convergence holds with the closed convention of Section~\ref{sec:boundary}.
+At positive growth on the prescribed totals the exponential estimate of Theorem~\ref{thm:rateorder} holds.
 \end{theorem}
 
-The test asks whether the computed equilibrium retains at
-least $75\%$ of the closed free output. It does not predict
+The test asks whether the computed equilibrium retains at least $75\%$ of the closed free output. It does not predict
 that growth preserves this much output, or that $75\%$ of
-all OmpR is phosphorylated. The \gc{146_output_product.md}{proof}
-for $g\le1$ combines the same 29 slopes with
+all OmpR is phosphorylated. The \gc{146_output_product.md}{proof} for $g\le1$ combines the same 29 slopes with
 \gc{computations/output_rows_product.json}{74 fixed forms}.
-The \gc{computations/verify_output_rows.py}{395 checks}
-include the transfer replacement generated by $P$ on the
-fixed forms, so their drift can be tested at $g=0$.
+The \gc{computations/verify_output_rows.py}{395 checks} include the transfer replacement generated by $P$ on the fixed forms, so their drift can be tested at $g=0$.
 The moving rows, including $W$, use the joint drift with
 $gP$ retained. For $g\ge1$ use Theorem~\ref{thm:equalcapture}.
+Lean uses a \gc{lean/FaceProductBox.lean\#L8}{half step} to handle the capture replacement and drift
+together. Given the positive equilibrium on the prescribed totals, \gc{lean/FaceMerge.lean\#L23}{Face.slow\_high} proves asymptotic stability and the norm estimate.
 
 \Needspace{16\baselineskip}
 \subsection*{An area test when delivery is slow}
-The previous output condition involves a predicted equilibrium.
-A dynamical test instead controls the actual free OmpR-P on
-trajectories that could obstruct convergence. This distinction
-matters when dilution and slow delivery leave little regulator
-phosphorylated at equilibrium.
+The previous output condition involves a predicted equilibrium. A dynamical test instead controls the actual free OmpR-P on
+trajectories that could obstruct convergence. This distinction matters when dilution and slow delivery leave little regulator phosphorylated at equilibrium.
 
 \begin{theorem}[Slow delivery and bounded output binding]\label{thm:slowarea}
 Let $A=B=C=D=F=N=O=1$ and $0<J\le1$. Suppose
@@ -5831,16 +5822,11 @@ $ky\le2$ on every compact interior invariant set on the
 prescribed totals.
 \end{theorem}
 
-Here $ky$ is the rate of capture of free OmpR-P per molecule
-of ADP-bound EnvZ. Small $kI$ limits this rate directly.
-The second test limits the amount of sensor that can take
-part in an excursion. The third bounds the supply of fresh
-sensor plus the release of sensor by catalytic transfer. It
-allows larger protein totals when growth and delivery are
+Here $ky$ is the rate of capture of free OmpR-P per molecule of ADP-bound EnvZ. Small $kI$ limits this rate directly. The second test limits the amount of sensor that can take
+part in an excursion. The third bounds the supply of fresh sensor plus the release of sensor by catalytic transfer. It allows larger protein totals when growth and delivery are
 both slow. All three tests work at any positive growth when
 $J\le1/20$.
-For a bound independent of $b,U$ replace the minimum
-by $\min(E,I)$.
+For a bound independent of $b,U$ replace the minimum by $\min(E,I)$.
 
 \textbf{Bounding the peak.}
 Put $M=\max ky$ on such a set. The
@@ -5851,106 +5837,71 @@ For the last test use the cumulative concentrations
 $(h,h+a,h+a+z,h+a+z+t)$. The transfer balance gives
 $mE+Jc\le P$ on complete trajectories. Bounding $ky$ by
 $M$ in the first row then gives a stable cooperative linear
-comparison with equilibrium $P(M,M+2,M+4,M+5)$.
-Comparison from the past bounds all four concentrations by
-these amounts. Thus $M<1+kP(11+3M)/2$, excluding $M>2$
+comparison with equilibrium $P(M,M+2,M+4,M+5)$. Comparison from the past bounds all four concentrations by these amounts. Thus $M<1+kP(11+3M)/2$, excluding $M>2$
 when $kP\le2/17$.
 
 \textbf{A higher-dimensional Bendixson argument.}
-The \gc{147_block_area.md}{proof} follows two infinitesimal
-variations on the six-dimensional class of fixed totals.
-Write $x_i$ for the variations of $(a,z,t,h,c+r)$ and $c_i$
-for the variation of $c$, for $i=1,2$. Their oriented area
-has two parts
+The \gc{147_block_area.md}{proof} follows two infinitesimal variations on the six-dimensional class of fixed totals. Write $x_i$ for the variations of $(a,z,t,h,c+r)$ and $c_i$
+for the variation of $c$, for $i=1,2$. Their oriented area has two parts
 \[
                  T=x_1\wedge x_2,\qquad Z=c_1x_2-c_2x_1 .
 \]
-The first part has ten components, the second five.
-Use the larger of two norms, one on each block.
-Replacing $c_i$ by a linear form in $x_i$ leaves $T$
-unchanged and determines the new $Z$ from $T$.
-Conversely, catalytic delivery contributes
+The first part has ten components, the second five. Use the larger of two norms, one on each block. Replacing $c_i$ by a linear form in $x_i$ leaves $T$
+unchanged and determines the new $Z$ from $T$. Conversely, catalytic delivery contributes
 $J(e_z-e_w)\wedge Z$ to $\dot T$, where $w=c+r$.
-The \gc{computations/verify_block_area.py}{exact certificate}
-uses seven opposite pairs generating the $Z$ ball and
+The \gc{computations/verify_block_area.py}{exact certificate} uses seven opposite pairs generating the $Z$ ball and
 \gc{computations/block_area.json}{273 forms} measuring $T$.
-It verifies 774 convex hull tests. The replacements are
-nonexpanding, and the first block absorbs the delivery term
-up to $J=1/20$. The excess contributes at most
+It verifies 774 convex hull tests. The replacements are nonexpanding, and the first block absorbs the delivery term up to $J=1/20$. The excess contributes at most
 $3(J-1/20)_+$ to the logarithmic growth rate.
-Dilution acts on both variations, so areas decay exponentially
-at rate at least $2m-3(J-1/20)_+$. This estimate concerns
+Dilution acts on both variations, so areas decay exponentially at rate at least $2m-3(J-1/20)_+$. This estimate concerns
 areas on a fixed class and gives no pairwise distance bound.
 
-The \gc{36_transverse.md}{basin boundary argument} in
-Section~\ref{sec:area} explains why this implies global
-convergence. A failure would give a compact invariant set
-away from equilibrium supporting a transverse direction with
-nonnegative average growth. Pairing that direction with the
-flow would contradict strict area decay since the speed stays
-bounded above and away from zero. At zero growth use
-Theorem~\ref{thm:anytransfer} directly.
+The \gc{36_transverse.md}{basin boundary argument} in Section~\ref{sec:area} explains why this implies global convergence. A failure would give a compact invariant set
+away from equilibrium supporting a transverse direction with nonnegative average growth. Pairing that direction with the
+flow would contradict strict area decay since the speed stays bounded above and away from zero. At zero growth use Theorem~\ref{thm:anytransfer} directly.
 
 \Needspace{15\baselineskip}
 \subsection*{Very slow delivery without an abundance restriction}
-At zero growth a small $J$ can mean either a long wait
-for release, when $U$ is also small, or many unsuccessful
-binding events, when $U$ is large compared with $J$. Both
+At zero growth a small $J$ can mean either a long wait for release, when $U$ is also small, or many unsuccessful binding events, when $U$ is large compared with $J$. Both
 possibilities are covered by one explicit bound.
 
 \begin{theorem}[Very slow delivery at every growth rate]\label{thm:verylow}
 Normalize time by $F=1$. At $A=B=C=D=N=O=1$, the condition
 $0<J\le1/50$ suffices for global convergence for every
 $m\ge0$ and all $U,b,k,E,I>0$, with the closed convention
-of Section~\ref{sec:boundary}. More generally, there exists
-an $\epsilon>0$ such that the same conclusion holds if
+of Section~\ref{sec:boundary}. More generally, there exists an $\epsilon>0$ such that the same conclusion holds if
 \[
  \max_{q\in\{A,B,C,D,N,O\}}|q-1|\le\epsilon,\qquad
  0<J\le1/50+\epsilon .
 \]
 \end{theorem}
 
-No comparison of dilution with delivery is required. In
-particular, the probability $J/(J+U+m)$ of delivery per
-complex may be small even if most complexes would deliver
-phosphate without growth. The bound is sufficient. It gives
-neither a lower limit on phosphorylated output nor an estimate
-of the transfer rate in cells.
+No comparison of dilution with delivery is required. In particular, the probability $J/(J+U+m)$ of delivery per complex may be small even if most complexes would deliver
+phosphate without growth. The bound is sufficient. It gives neither a lower limit on phosphorylated output nor an estimate of the transfer rate in cells.
 
 \textbf{The supply of free sensor.}
-At the equal rates, take $0<m\le1/8$ and scale concentrations
-to $k=1$. The proof bounds the actual
-peak $M=\max y$ on any compact interior invariant set.
-Theorem~\ref{thm:slowarea} handles $E\le6/7$. For larger
-totals the key is to control the relative variation of
+At the equal rates, take $0<m\le1/8$ and scale concentrations to $k=1$. The proof bounds the actual peak $M=\max y$ on any compact interior invariant set.
+Theorem~\ref{thm:slowarea} handles $E\le6/7$. For larger totals the key is to control the relative variation of
 $j=Jc+mE$, which itself can be large. Put $q=j'/j$,
 $P=p+c$ and $w=r+c$. Differentiating the transfer balance gives
 \[
  q'=\frac{J}{j}(brP'+bpw')-(U+J+m+br+bp+q)q .
 \]
-Since $P',w'\ge-j$ and $q\ge-(U+J+m)$, a negative minimum
-gives $q\ge-J$. The \gc{148_supply.md}{earlier argument}
-used a uniform bound on $q$ for $J\le1/300$
+Since $P',w'\ge-j$ and $q\ge-(U+J+m)$, a negative minimum gives $q\ge-J$. The \gc{148_supply.md}{earlier argument} used a uniform bound on $q$ for $J\le1/300$
 (\gc{computations/verify_peak.py}{integer check}).
-The \gc{149_envelope.md}{sharper estimate} retains the
-unknown peak $M$. Moderate peaks limit how much sensor
-can be sequestered in $h$. Larger peaks demand a larger
+The \gc{149_envelope.md}{sharper estimate} retains the unknown peak $M$. Moderate peaks limit how much sensor can be sequestered in $h$. Larger peaks demand a larger
 binding flux for a given amount of ADP-bound sensor.
 
-Suppose $y(0)=M\ge2$. Comparing the cumulative sensor pools
-after division by $j$ and bounding the maxima of $h/j$ and
+Suppose $y(0)=M\ge2$. Comparing the cumulative sensor pools after division by $j$ and bounding the maxima of $h/j$ and
 $(y+5h/8-1+3z/20+t/8)/j$ gives $H=\max(h/j)\le14.2$.
 For an upper bound $V\ge M$, put
 \[
  n=1.98,\quad r_0=1-(1+V/n)/50,\quad
  D_0=(n-1/n)r_0-1 .
 \]
-When $D_0>0$, replacing $y$ by $V$ and $m+q$ by $-1/50$
-in the cumulative comparison of Theorem~\ref{thm:slowarea}
-gives the equilibrium $(1,r_0,r_0/n,V/n)/D_0$ in coordinates
+When $D_0>0$, replacing $y$ by $V$ and $m+q$ by $-1/50$ in the cumulative comparison of Theorem~\ref{thm:slowarea} gives the equilibrium $(1,r_0,r_0/n,V/n)/D_0$ in coordinates
 $(a,z,t,h)/j$. Thus we may take $H_V=\min(14.2,V/(nD_0))$
-as an upper bound on $H$, retaining $14.2$ otherwise.
-Applying the equation for $q$ at its maximum gives
+as an upper bound on $H$, retaining $14.2$ otherwise. Applying the equation for $q$ at its maximum gives
 \[
        m+q\le(H_V+0.17)/50+5m/3 .
 \]
@@ -5961,8 +5912,7 @@ $X'=(S(y)-m\,\mathrm{Id})X+e_z j$. For $2\le M\le80$ the
 \gc{computations/verify_peak_envelope.py}{integer checker}
 constructs piecewise linear columns $\xi$ on $[0,16]$ for
 37 ranges of $M$. In each range take $V$ at the upper
-endpoint and round $(H_V+0.17)/50$ up to a multiple $d$
-of $1/800$. The checks give
+endpoint and round $(H_V+0.17)/50$ up to a multiple $d$ of $1/800$. The checks give
 \[
  \begin{gathered}
  \xi(0)\le(M,0,0,-1)^\top,\quad
@@ -5972,68 +5922,44 @@ of $1/800$. The checks give
  \int_0^{16}\tau\xi_z(\tau)\,d\tau\le8N_0 .
  \end{gathered}
 \]
-Differentiate $e^{(d-m)\tau}\xi(\tau)^\top X(-\tau)$.
-The supply bound and Jensen's inequality give
+Differentiate $e^{(d-m)\tau}\xi(\tau)^\top X(-\tau)$. The supply bound and Jensen's inequality give
 \[
  \frac{Ma(0)-h(0)}{j(0)}
  \ge\int_0^{16} e^{-5m\tau/3}\xi_z(\tau)\,d\tau
  \ge N_0 e^{-40m/3}>\frac1{1+50m}
  \ge\frac{Jc(0)}{j(0)} .
 \]
-Here $\log(1+50m)\ge40m/3$ by concavity on $[0,1/8]$.
-This contradicts $y'(0)=0$. For $M\ge80$ the proof
-instead uses $d=0.288+5m/3$. After time $3/(M+1)$,
+Here $\log(1+50m)\ge40m/3$ by concavity on $[0,1/8]$. This contradicts $y'(0)=0$. For $M\ge80$ the proof instead uses $d=0.288+5m/3$. After time $3/(M+1)$,
 $e^{d\tau}\xi$ can jump down to $(0.65,0.65,0,0.65)^\top$
-and continue under a constant matrix. Integrating this tail
-gives the same contradiction.
+and continue under a constant matrix. Integrating this tail gives the same contradiction.
 
 \textbf{From the peak to convergence.}
-Restoring units, $ky<2$ gives strict area decay by
-Theorem~\ref{thm:slowarea}. Above $m=1/8$ use the earlier
-dilution test. To pass to nearby rates, take a convergent
-subsequence of hypothetical failures as for
-Theorem~\ref{thm:quarter}. Theorem~\ref{thm:anytransfer}
-excludes vanishing growth. At limiting growth in $(0,1/8]$
-the compact invariant supports from the basin boundary
-argument have an interior invariant limit along a subsequence.
-The strict peak bound puts all sufficiently late supports
-within $ky\le2$. The negative area estimate persists under
-small matrix perturbations, a contradiction. Above $1/8$
-the strict dilution estimate persists instead.
+Restoring units, $ky<2$ gives strict area decay by Theorem~\ref{thm:slowarea}. Above $m=1/8$ use the earlier dilution test. To pass to nearby rates, take a convergent
+subsequence of hypothetical failures as for Theorem~\ref{thm:quarter}. Theorem~\ref{thm:anytransfer} excludes vanishing growth. At limiting growth in $(0,1/8]$
+the compact invariant supports from the basin boundary argument have an interior invariant limit along a subsequence. The strict peak bound puts all sufficiently late supports
+within $ky\le2$. The negative area estimate persists under small matrix perturbations, a contradiction. Above $1/8$ the strict dilution estimate persists instead.
 
 \Needspace{15\baselineskip}
 \subsection*{Convergence below the closed set point}
-Free OmpR-P can fall appreciably below its closed set point
-as growth removes phosphate from the regulator pool. A deficit of at least one eighth guarantees that the predicted
-free output will be reached. Scarcity of regulator can also
-cause such a deficit, so the test does not identify its cause.
+Free OmpR-P can fall appreciably below its closed set point as growth removes phosphate from the regulator pool. A deficit of at least one eighth guarantees that the predicted
+free output will be reached. Scarcity of regulator can also cause such a deficit, so the test does not identify its cause.
 
 \begin{theorem}[A test from the predicted free output]\label{thm:outloss}
-Set $A=B=C=D=F=N=O=1$ and $m>0$. For all $J,U,b,k,E,I>0$
-there is global convergence if the equilibrium satisfies
+Set $A=B=C=D=F=N=O=1$ and $m>0$. For all $J,U,b,k,E,I>0$ there is global convergence if the equilibrium satisfies
 \[
                    L=ky_*=y_*/Y\le 7/8 .
 \]
-For $\max(J,g)\le1/16$ one may replace $7/8$ by $9/10$.
-Independently of output, $m\ge1/54$ suffices for all
-positive $J,U,b,k,E,I$.
+For $\max(J,g)\le1/16$ one may replace $7/8$ by $9/10$. Independently of output, $m\ge1/54$ suffices for all positive $J,U,b,k,E,I$.
 \end{theorem}
 
-This is a comparison with the kinetic set point $Y=1/k$.
-If $I\le Y$, no positive closed equilibrium has that output.
-Even above the threshold, $L$ measures free output relative
-to the closed value and differs from the total phosphorylated
-fraction $(y_*+h_*)/I$. The criterion can be evaluated by
-solving the equilibrium equation alone.
+This is a comparison with the kinetic set point $Y=1/k$. If $I\le Y$, no positive closed equilibrium has that output. Even above the threshold, $L$ measures free output relative
+to the closed value and differs from the total phosphorylated fraction $(y_*+h_*)/I$. The criterion can be evaluated by solving the equilibrium equation alone.
 
-The \gc{150_output_tiles.md}{proof} uses
-Theorems~\ref{thm:verylow} and~\ref{thm:quarter} outside
+The \gc{150_output_tiles.md}{proof} uses Theorems~\ref{thm:verylow} and~\ref{thm:quarter} outside
 $1/50<J<1/4$, $g<1/4$. When $g>J$, the change of transfer
 coordinate in Theorem~\ref{thm:outputrows} interchanges
 $g$ and $J$. Thus it suffices to cover $0\le g\le J$
-on seven rectangles in $(J,L)$. Each cell below links to
-the generators of a symmetric norm ball and gives the number
-of opposite pairs.
+on seven rectangles in $(J,L)$. Each cell below links to the generators of a symmetric norm ball and gives the number of opposite pairs.
 
 \begin{center}
 \small
@@ -6058,8 +5984,7 @@ $[1/8,1/4]$ &
 \end{tabular}
 \end{center}
 
-The \gc{computations/verify_output_rows.py}{exact checker}
-verifies the three replacements and the Euler step of length
+The \gc{computations/verify_output_rows.py}{exact checker} verifies the three replacements and the Euler step of length
 $1/100$ at both endpoints of each interval for $J,L$ with
 $g=0,J$. Convexity covers the intervening parameters, including
 the time-dependent dissociation coefficient after interchanging
@@ -6067,9 +5992,7 @@ $g$ and $J$. Hence the deviation norm is nonincreasing before
 dilution. Positive growth gives strict decay.
 
 \textbf{Reduction to the last three intervals.}
-At any failure, the output test requires $L>7/8$. The
-near-set-point result therefore excludes $J\le3/100$.
-Theorem~\ref{thm:quarter} requires $J,g<1/4$ and
+At any failure, the output test requires $L>7/8$. The near-set-point result therefore excludes $J\le3/100$. Theorem~\ref{thm:quarter} requires $J,g<1/4$ and
 $U<(1-4J)(1/4-g)$. The equilibrium balances give
 \[
  \frac1L\ge(1+m/J)(1+m/g)-\frac m{(1+m)(2+m)} .
