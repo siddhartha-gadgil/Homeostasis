@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 484e5980f07d1028d83000c79d93596dab617c6f/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 9a236e379bf7bfc08ce69b68be4ac2a2dfa08922/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -3164,57 +3164,64 @@ Growth removes all forms at the same fractional rate. This permits a test that
 remains useful when concentrations are uncertain and bounds based on the largest
 possible association flux would be large.
 
-\Needspace{6\baselineskip}
-\begin{theorem}[Abundance-independent dilution bound]
-For arbitrary kinetic rates and arbitrary protein totals,
-every nonnegative start converges to the positive equilibrium when
+\Needspace{8\baselineskip}
+\begin{theorem}[Weighted dilution bound]
+Let all rates and totals be positive. For any $\lambda\ge1$, put $d=k_{11}-k_2+(\lambda-1)k_1$.
+The positive equilibrium is globally asymptotically stable from all nonnegative starts, with uniform
+attraction on compact sets, if
 \[
-                  m\ge\max\{k_2,k_3,k_{11},k_{11}+k_3-k_2\}.
+ m\ge\max\{\lambda k_2,k_3/\lambda\}+d_+ .
 \]
 \end{theorem}
-Only the two rates of nucleotide binding to free EnvZ and the catalytic
-release rate from $h$ enter this bound. Neither bimolecular association
-constant needs to be small. This is a sufficient condition. It gives
-no estimate of the dilution at which living cells operate.
+\begin{corollary}[Asymmetric nucleotide binding]
+For $k_2\le k_3$, taking $\lambda=\sqrt{k_3/k_2}$ gives the sufficient condition
+\[
+ m\ge\sqrt{k_2k_3}+\bigl(k_{11}-k_2+(\sqrt{k_3/k_2}-1)k_1\bigr)_+ .
+\]
+At $\lambda=1$ the original bound $m\ge\max\{k_2,k_3,k_{11},k_{11}+k_3-k_2\}$ holds for either ordering.
+\end{corollary}
+When ADP binding dominates the removal rate plus the weighted ADP release correction, the geometric mean
+of the two nucleotide binding rates suffices. This can reduce the cutoff substantially when ATP binding is faster.
+The test needs neither transfer kinetics nor protein abundances. It gives no measured growth threshold or
+evidence of oscillations below the bound.
 
-\textbf{Proof.} Use deviations on a compact omega set. Introduce seven
-coordinates defined up to a common translation by
+\begin{proof}
+Use deviations from equilibrium on a compact set of complete trajectories on prescribed totals.
+With $x=(u_7-u_6)/\lambda$ define seven coordinates up to translation by
 \[
 \begin{aligned}
- \Delta a&=u_7-u_5,&\Delta z&=u_4-u_1-u_7+u_6,&
+ \Delta a&=x+u_6-u_5,&\Delta z&=u_4-u_1-x,&
  \Delta t&=u_1-u_2,&\Delta p&=u_2-u_3,\\
  \Delta r&=u_6-u_3,&\Delta c&=u_3-u_4,&
  \Delta y&=u_4-u_5,&\Delta h&=u_5-u_6 .
 \end{aligned}
 \]
-The totals ensure consistency. Write $\dot u=H-mu$ modulo translations.
-Rows 2 through 6 of $H$ are sums of terms $b_{ij}(u_j-u_i)$ with
-$b_{ij}\ge0$ by expanding the two binding fluxes with coefficients
-$(r_*,p)$ and $(y_*,a)$. The two exceptional rows are
+The totals ensure consistency. The \gc{lean/WidthLift.lean\#L47}{weighted equations} give
+$\dot u=H-mu$ modulo translations. Expanding the binding fluxes with coefficients $(r_*,p)$ and $(y_*,a)$
+makes rows 2 through 6 of $H$ sums of terms $b_{ij}(u_j-u_i)$ with $b_{ij}\ge0$.
+Writing $Q=k_3/\lambda$, the two exceptional rows are
 \[
 \begin{aligned}
- H_1&=k_3(u_4-u_1)+k_4(u_2-u_1)-k_3(u_7-u_6),\\
- H_7&=k_2(u_4-u_1)+(k_{11}+k_1)(u_5-u_7)
-                  +(k_{11}-k_2)(u_7-u_6).
+ H_1&=k_3(u_4-u_1)+k_4(u_2-u_1)-Q(u_7-u_6),\\
+ H_7&=\lambda k_2(u_4-u_1)+(k_{11}+\lambda k_1)(u_5-u_7)+d(u_7-u_6).
 \end{aligned}
 \]
-At a positive maximum of the diameter normalize the range to $[0,1]$.
-Every top and bottom pair satisfies $H_i-H_j=m$, by stationarity of
-each maximizing difference. Regular rows have the opposite weak signs.
-With just one exceptional row, put it on top by reversing differences
-if needed. Its upper bound is $k_3$ or $\max(k_2,k_{11})$. Equality
-requires $u_4=1$, giving a regular top as well, a contradiction.
+At a positive maximum of the diameter normalize the range to $[0,1]$. Every top and bottom pair satisfies
+$H_i-H_j=m$ by stationarity of each \gc{lean/WidthDrift.lean\#L45}{maximizing difference}.
+Regular rows have opposite weak signs. With just one exceptional row, put it on top by reversing differences
+if needed. Its upper bound is $Q$ or $\lambda k_2+d_+$. Equality requires $u_4=1$, giving a regular top as well,
+a contradiction.
 
-For $u_7=1,u_1=0$ the difference is bounded by
-$(k_2-k_3)_++(k_{11}-k_2+k_3)_+$, at most the stated threshold.
-Equality forces $u_5=1$, hence $H_7=H_5\le0$. Now $H_1\le-m$
-forces $u_4=0$, contradicting $H_1=H_4\ge0$.
-Thus the diameter vanishes.
-
-\proofs{\gc{lean/Diameter.lean\#L14}{firstRowStrict},
-\gc{lean/Diameter.lean\#L25}{seventhRowStrict},
-\gc{lean/Diameter.lean\#L38}{pairedRowsStrict} check the scalar inequalities.}
-The \gc{40_diameter.md}{full argument} permits a variable weight.
+For $u_7=1,u_1=0$ we have $H_7-H_1\le(\lambda k_2-k_3)_++(d+Q)_+\le m$ since $Q\le k_3$.
+Equality forces $u_5=1$, hence $H_7=H_5\le0$. Now $H_1\le-m\le-Q$ forces $u_4=0$,
+contradicting $H_1=H_4\ge0$. Thus \gc{lean/WidthPeak.lean\#L77}{ties are excluded} and every such set
+is \gc{lean/WidthCore.lean\#L39}{contained in the equilibrium}. The complete-trajectory argument gives
+\gc{lean/WidthGlobal.lean\#L62}{Width.weighted}, including equality. Substitution gives
+\gc{lean/WidthGlobal.lean\#L73}{Width.geometric} and \gc{lean/WidthGlobal.lean\#L54}{Width.dilution}.
+\end{proof}
+The \gc{283_width.md}{verified proof} also allows $0<\lambda<1$ when
+$\lambda\ge k_9y_* /(k_{10}+k_9y_*)$ keeps row 5 regular and $m$ also dominates the paired bound
+$(\lambda k_2-k_3)_++(d+Q)_+$. See \gc{lean/WidthGlobal.lean\#L9}{Width.Test.global}.
 An \gc{41_exchange_diameter.md}{alternative choice of coordinates}
 keeps the bound finite as $k_2,k_3$ grow at fixed ratio. For example,
 if $k_2=k_3$ and $k_1=k_4=k_5=k_{11}=1$, then $m\ge5/2$ suffices.
