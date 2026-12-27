@@ -69,8 +69,5 @@ At Δc≥0, conservation and the binding reaction give
 The last smallness inequality gives the [second row](lean/NetSlowCoreFluxC.lean).
 The original embedding and the first bound imply the corrected embedding.
 
-The remaining Green theorem step requires control of flux on a filled
-region. A possible route is to approximate the two corrected components
-v'−Jv/4 and c'+Jc/2 on the compact set by smooth functions decreasing
-in their respective coordinates, then use Tau Ceti's
-`TauCeti.Green.green_ac_flux_jordan`. This step is open here.
+The [Green theorem argument in 366](366_no_cycles.md) uses these
+secants to exclude periodic orbits by smooth approximation.

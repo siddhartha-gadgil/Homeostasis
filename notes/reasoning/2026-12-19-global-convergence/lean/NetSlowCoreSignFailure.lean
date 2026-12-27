@@ -36,15 +36,15 @@ theorem chart_embedding (hs : Core k m E R S) (proj : PlaneBound S K)
   exact Prod.ext (sub_eq_zero.mp (abs_nonpos_iff.mp l)) ac
 
 set_option maxHeartbeats 1800000 in
-theorem sign_failure (hk : ∀ i, 0 < k i) (plo : 0 < lo) (phi : 0 < hi) :
+theorem sign_all (hk : ∀ i, 0 < k i) (plo : 0 < lo) (phi : 0 < hi) :
     ∃ δ b g d β : ℝ, 0 < δ ∧ 0 < b ∧ 0 < g ∧ 0 < d ∧ 0 < β ∧
       ∀ j : Nine.Rates, (∀ i, 0 < j i) → seven j = seven k →
       ∀ E R m : ℝ, 0 < E → 0 < R → 0 ≤ m → (m = 0 → Growth.Y j < R) →
       lo ≤ j 8*E → j 8*E ≤ hi → j 7 < δ → ¬ ClassGlobal j m E R →
-      ∃ S, Core j m E R S ∧ (m = 0 → ∀ z ∈ S, 0 < Critical.W j z) ∧
-        ¬ S.Subsingleton ∧ Signs j m E R b g d β S ∧
+      ∀ S, Core j m E R S → (m = 0 → ∀ z ∈ S, 0 < Critical.W j z) →
+        Signs j m E R b g d β S ∧
         Topology.IsEmbedding (fun x : S => chart j b g d β x) := by
-  obtain ⟨δ,K,pδ,pK,failures⟩ := plane_failure hk plo phi
+  obtain ⟨δ,K,pδ,pK,failures⟩ := plane_all hk plo phi
   obtain ⟨A,C,H,pa,pc,ph,scale⟩ := uniform_scale hk phi
   let d := 1/k 0
   let g := k 1*d/k 2
@@ -69,9 +69,9 @@ theorem sign_failure (hk : ∀ i, 0 < k i) (plo : 0 < lo) (phi : 0 < hi) :
   have pe : 0 < ε := by unfold ε; positivity
   obtain ⟨σ,pσ,bnd⟩ := plane_limit hk plo phi pe
   refine ⟨min δ σ,b,g,d,β,lt_min pδ pσ,pb,pg,pd,pβ,?_⟩
-  intro j hj eq E R m he hr hm hy low cap small fail
-  obtain ⟨S,hs,hw,nt,proj,_⟩ := failures j hj eq E R m he hr hm hy low cap
-    (small.trans_le (min_le_left _ _)) fail
+  intro j hj eq E R m he hr hm hy low cap small fail S hs hw
+  obtain ⟨proj,_⟩ := failures j hj eq E R m he hr hm hy low cap
+    (small.trans_le (min_le_left _ _)) fail S hs hw
   obtain ⟨r,a⟩ := bnd j hj eq E R m he hr hm hy low cap (small.trans_le (min_le_right _ _)) fail
   simp only [ε,le_min_iff] at r
   obtain ⟨u,v,w⟩ := r
@@ -100,9 +100,28 @@ theorem sign_failure (hk : ∀ i, 0 < k i) (plo : 0 < lo) (phi : 0 < hi) :
     have z : j 7 ≤ 1/(8*B) := by linarith only [w,n,hm,hj 6]
     change B*j 7 ≤ _
     linarith only [(le_div_iff₀ (by positivity : 0 < 8*B)).mp z]
-  exact ⟨S,hs,hw,nt,sg,chart_embedding hs proj sg⟩
+  exact ⟨sg,chart_embedding hs proj sg⟩
 
 #print axioms chart_embedding
+theorem sign_failure (hk : ∀ i, 0 < k i) (plo : 0 < lo) (phi : 0 < hi) :
+    ∃ δ b g d β : ℝ, 0 < δ ∧ 0 < b ∧ 0 < g ∧ 0 < d ∧ 0 < β ∧
+      ∀ j : Nine.Rates, (∀ i, 0 < j i) → seven j = seven k →
+      ∀ E R m : ℝ, 0 < E → 0 < R → 0 ≤ m → (m = 0 → Growth.Y j < R) →
+      lo ≤ j 8*E → j 8*E ≤ hi → j 7 < δ → ¬ ClassGlobal j m E R →
+      ∃ S, Core j m E R S ∧ (m = 0 → ∀ z ∈ S, 0 < Critical.W j z) ∧
+        ¬ S.Subsingleton ∧ Signs j m E R b g d β S ∧
+        Topology.IsEmbedding (fun x : S => chart j b g d β x) := by
+  obtain ⟨δ,b,g,d,β,pδ,pb,pg,pd,pβ,run⟩ := sign_all hk plo phi
+  refine ⟨δ,b,g,d,β,pδ,pb,pg,pd,pβ,?_⟩
+  intro j hj eq E R m he hr hm hy low cap small fail
+  have core : ∃ S, Core j m E R S ∧ (m = 0 → ∀ z ∈ S, 0 < Critical.W j z) ∧
+      ¬ S.Subsingleton := by
+    by_contra! h
+    exact fail (class_global hj he hr hm hy (fun s hs hw => h s hs hw))
+  obtain ⟨S,hs,hw,nt⟩ := core
+  exact ⟨S,hs,hw,nt,run j hj eq E R m he hr hm hy low cap small fail S hs hw⟩
+
+#print axioms sign_all
 #print axioms sign_failure
 end SlowCore
 end

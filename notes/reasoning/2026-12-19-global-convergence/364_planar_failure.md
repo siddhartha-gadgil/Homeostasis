@@ -72,6 +72,5 @@ is at most λ/T≤(T₀/T)(1+1/P)J. Compactness and injectivity give the
 embedding. The earlier compact-core criterion supplies a non-singleton
 core under failure.
 
-The result does not exclude a cycle or prove a sign for planar
-divergence. Extending a vector field off the projected compact set
-with the required sign remains a separate step.
+The embedding alone does not exclude a cycle. The [coordinate correction](365_corrected_output.md)
+and [Green theorem argument](366_no_cycles.md) supply that step.
