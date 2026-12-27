@@ -25,9 +25,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo fb7053f234d449731a340e69a23059852da6fb82/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 1f5431e86b1bb90ed0b509504f2a924cb6ad96c1/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo fb7053f234d449731a340e69a23059852da6fb82/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 1f5431e86b1bb90ed0b509504f2a924cb6ad96c1/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -197,8 +197,8 @@ measurements \cite{BWS}.
 \textbf{Mathematical benchmarks.} Nearly equal first-order rates,
 rapid dilution and EnvZ excess give further tests
 (Sections~\ref{sec:independent}, \ref{sec:area} and~\ref{sec:delays}).
-Theorem~\ref{thm:rateorder} bounds relaxation across all abundances
-using only rate comparisons. Theorem~\ref{thm:fluxform}
+Theorems~\ref{thm:rateorder} and~\ref{thm:slowdissociation} bound relaxation across all abundances
+using only rate comparisons. The latter allows nearly every transfer complex to deliver phosphate at zero growth. Theorem~\ref{thm:fluxform}
 instead uses the predicted equilibrium for a specified set of rates.
 At zero growth the convention of Section~\ref{sec:boundary} applies.
 
@@ -371,9 +371,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo fb7053f234d449731a340e69a23059852da6fb82/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 1f5431e86b1bb90ed0b509504f2a924cb6ad96c1/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo fb7053f234d449731a340e69a23059852da6fb82/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 1f5431e86b1bb90ed0b509504f2a924cb6ad96c1/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -1011,7 +1011,7 @@ The earlier \record{growth-stability}{computations/certify.py}{adaptive
 certificate} gives an alternative check. Lean verifies the
 Routh--Hurwitz implication used above.
 \proofs{\lean{EnvZGrowthResolvent}{100}{Jacobian.sextic},
-\href{\repo fb7053f234d449731a340e69a23059852da6fb82/LeanTheory/Certificates/RouthHurwitz6.lean\#L204}{\texttt{isHurwitz\_of\_charpoly6}},
+\href{\repo 1f5431e86b1bb90ed0b509504f2a924cb6ad96c1/LeanTheory/Certificates/RouthHurwitz6.lean\#L204}{\texttt{isHurwitz\_of\_charpoly6}},
 \lean{EnvZGrowthResolvent}{114}{Jacobian.of_four_minors},
 \lean{EnvZGrowthMinors}{153}{Jacobian.of_three_minors},
 \lean{EnvZGrowthThird}{199}{Jacobian.of_two_minors}.}
@@ -3655,12 +3655,12 @@ functional argument above excludes a positive maximum. The closed result follows
 \gc{lean/NineLift.lean\#L40}{output binding}, \gc{lean/NineProject.lean\#L43}{projections},
 \gc{lean/NineCone.lean\#L23}{cone}, \gc{lean/NineCorner.lean\#L33}{trapezoid},
 \gc{lean/NineStep.lean\#L38}{corrected step}, \gc{lean/NineBase.lean\#L77}{base drift},
-\gc{lean/NineSecant.lean\#L48}{secant equation}, \gc{lean/NineGlobal.lean\#L11}{decay},
+\gc{lean/NineSecant.lean\#L65}{secant equation}, \gc{lean/NineGlobal.lean\#L11}{decay},
 \gc{lean/NineGlobal.lean\#L53}{attractor}, \gc{lean/NineGlobal.lean\#L84}{nine\_global},
 \gc{lean/NineEquilibrium.lean\#L9}{setpoint}, \gc{lean/NineEquilibrium.lean\#L41}{closed equilibrium},
 \gc{lean/NineKernel.lean\#L7}{frozen drift}, \gc{lean/NineKernel.lean\#L48}{injectivity},
 \gc{lean/NineClosed.lean\#L11}{closed attractor}, \gc{lean/NineClosed.lean\#L59}{closed\_global},
-\gc{lean/NineOrder.lean\#L12}{Nine.rate\_order}, \lean{EnvZCritical}{358}{critical_relaxation}.}
+\gc{lean/NineOrder.lean\#L49}{Nine.rate\_order}, \lean{EnvZCritical}{358}{critical_relaxation}.}
 
 \Needspace{16\baselineskip}
 \subsection*{When almost every transfer complex delivers phosphate}
@@ -3679,9 +3679,9 @@ Put $K=N+O$ and $\beta=O/K$. Suppose
  N\ge J+\frac{ACF}{B(D+F)\beta},\qquad U\ge\frac{FK}{D}.
  \end{gathered}
 \]
-Then the global convergence and exponential norm estimate of
-Theorem~\ref{thm:rateorder} hold under the same conventions for
-all $E,I,b,k>0$ and every $m\ge0$.
+All conclusions of Theorem~\ref{thm:rateorder} hold for every $E,I,b,k>0$ and $m\ge0$,
+including Lyapunov stability and uniform attraction on compact admissible sets whenever
+the positive equilibrium exists, and the $e^{-m\tau}$ bound on its prescribed totals.
 \end{theorem}
 
 For example, take $N=O=C=1$, $J=1/2$, $B=10$, $A=2$ and
@@ -3701,23 +3701,41 @@ keeps its catalytic rate fixed while ATP dissociates increasingly
 rapidly. In both, the effective supply $CF/(D+F)$ tends to
 zero. Transfer success is conditional on forming a transfer complex. It gives no guarantee of a large phosphate flux.
 
-\textbf{Accommodating slow dissociation in the norm.} The
-\gc{130_transfer_success.md}{proof} replaces the interval for
-the five base directions by
+For any tolerance $\eta>0$, choosing $\epsilon=\min(1,\eta/4)$ and $D=5+2/\epsilon$
+in the second path makes the closed delivery probability exceed $1-\eta$ on both paths.
+These examples illustrate kinetic possibilities under the model assumptions.
+\proofs{\gc{lean/SuccessExamples.lean\#L9}{example\_order},
+\gc{lean/SuccessExamples.lean\#L20}{near\_certain}.}
+
+\begin{proof}
+The \gc{130_transfer_success.md}{enlarged ball} uses the preceding cone with
+$d=K/D$, $b_0=1+F/D$, $\gamma=b_0J/(B-4K/3)$, $\sigma=C\gamma/(D+F-K)$ and
 \[
-        -(1+F/D)(a+z+h)-t\le c\le w .
+             -b_0(a+z+h)-t\le c\le w .
 \]
-The extra factor cancels the ATP-bound term on differentiating
-the slack at the lower endpoint. The inequality $U\ge FK/D$
-then suffices to keep this endpoint inside the ball.
-At the opposite end the earlier construction used $U\ge O$.
-The new ball includes a direction changing $c$ and $r$ by
-opposite amounts at fixed $w$, together with additional
-directions of weight $1+U/J$. For instance the unit change in
-$c$ at fixed $w$ loses weight at rate $U+J$ and generates
-$e_z-e_w$ at rate $J$. Its cost is covered exactly since
-$J(1+U/J)=U+J$. Checking the other generators gives the same
-decay bound in the new norm.
+The factor $b_0$ cancels the ATP-bound term in the derivative of the lower slack,
+leaving $U\ge Fd$ sufficient there. Write $u,v$ for points of the unit simplex in
+$(a,z,t)$, with $u_t\le d$. In coordinates $((a,z,t),h,w)$ take $(u,-1,1)$ at
+cost one and $(-v,0,1)$ and $(u-v,-1,1)$ at cost $\rho=1+U/J$, all with $0\le c\le1$.
+Include $e_c$ at cost one. This changes $c$ and $r$ oppositely at fixed $w$.
+Its drift $J(e_z-e_w)-(U+J)e_c$ is affordable since $J\rho=U+J$.
+
+Take the closed convex hull of both signs after division by cost. Output binding
+does not increase the tilted ray's cost by $2(\gamma+\theta\sigma)\le\beta$.
+For the paired corrections to a small Euler step, match the entire positive simplex
+mass to an equal part of the negative mass and use the single negative direction
+for the remainder. Thus only the larger mass costs $\rho$ per unit, and every lift
+from zero to that mass is available. Lean checks the step and the three binding
+projections on the whole ball. This supplies the common certificate of the preceding
+proof, including the supporting functional argument above the closed threshold.
+Both certificates can be replayed with \gc{lean/check_nine.sh}{\texttt{check\_nine.sh --success}}.
+\end{proof}
+\proofs{\gc{lean/SuccessRates.lean\#L49}{rate bounds}, \gc{lean/SuccessBody.lean\#L141}{ball},
+\gc{lean/SuccessProject.lean\#L75}{projections}, \gc{lean/SuccessMix.lean\#L11}{mixtures},
+\gc{lean/SuccessCost.lean\#L77}{allocation}, \gc{lean/SuccessPair.lean\#L9}{paired step},
+\gc{lean/SuccessBase.lean\#L60}{base\_safe}, \gc{lean/SuccessOrder.lean\#L12}{certificate},
+\gc{lean/NineGlobal.lean\#L11}{decay}, \gc{lean/NineOrder.lean\#L12}{Certificate.global},
+\gc{lean/SuccessOrder.lean\#L28}{Success.rate\_order}.}
 
 \Needspace{13\baselineskip}
 \begin{proposition}[Why the examples vary phosphate supply]
@@ -10393,7 +10411,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo fb7053f234d449731a340e69a23059852da6fb82/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 1f5431e86b1bb90ed0b509504f2a924cb6ad96c1/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10940,7 +10958,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo fb7053f234d449731a340e69a23059852da6fb82/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 1f5431e86b1bb90ed0b509504f2a924cb6ad96c1/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -19279,7 +19297,7 @@ simultaneously at all rational times along almost every trajectory, hence at all
 $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$, also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo fb7053f234d449731a340e69a23059852da6fb82/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 1f5431e86b1bb90ed0b509504f2a924cb6ad96c1/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -19599,7 +19617,7 @@ six entries and small enough that $KX>J_0$. All limiting paths inherit this cons
 any point of a limiting path, nonnegativity and two-sided existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo fb7053f234d449731a340e69a23059852da6fb82/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 1f5431e86b1bb90ed0b509504f2a924cb6ad96c1/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -19633,8 +19651,8 @@ signal by the resulting skew identities. Thus projecting the derivatives onto th
 there. Apply the frequency estimate with residual penalty from the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo fb7053f234d449731a340e69a23059852da6fb82/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo fb7053f234d449731a340e69a23059852da6fb82/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 1f5431e86b1bb90ed0b509504f2a924cb6ad96c1/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 1f5431e86b1bb90ed0b509504f2a924cb6ad96c1/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -19817,7 +19835,7 @@ If one positive equilibrium had larger $a$, it would have larger $z,t,c,h$. The 
 $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo fb7053f234d449731a340e69a23059852da6fb82/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 1f5431e86b1bb90ed0b509504f2a924cb6ad96c1/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
