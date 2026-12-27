@@ -86,4 +86,14 @@ So $r_2<r_1$ and $y_1<y_2$. Dividing the phosphate balance by h
 shows that $c/h$ strictly increases, and hence so do $p/h$, $t/h$,
 $z/h$ and $a/h$. The binding balance gives
 $k=(N+O+m)/[(a/h)y]$, proving $k_2<k_1$. Lean uses cross multiplication.
-The continuity and endpoint limit above remain informal.
+
+[OutputFormula](lean/OutputFormula.lean) constructs the continuous inverse
+on the attainable range using the smaller root of the quadratic obtained
+by multiplying the sensor budget by $R-u-c$. At the upper endpoint the
+same formula gives zero binding and is continuous there.
+[OutputEndpoint](lean/OutputEndpoint.lean) proves that the floor cost
+increases strictly up to the pole. After clearing the positive denominator,
+the endpoint equation has opposite signs at zero and at the pole
+$JR/(J+m)$. Its unique positive solution below that pole cuts out exactly
+the feasible interval. The equivalence with physical attainment requires
+$u>E$ and $CF\le BO$ as above.
