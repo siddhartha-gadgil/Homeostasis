@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo fa5ba0b5ad9c68e2f107d078dfc72eaa1d5cf248/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo e5699292d7b1f200288d9de9062431ec3df752cb/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -2765,6 +2765,70 @@ of OmpR-P to ADP-bound EnvZ guarantees stability at every positive
 growth rate. This concerns formation of the removal complex.
 The subsequent catalytic rate is among the fixed parameters,
 and the cutoff remains qualitative.
+
+\begin{theorem}[A single product of binding rates]
+Fix the nine positive first-order rates. There is a \gc{lean/NetJointStockGlobal.lean\#L16}{$\delta>0$}
+such that for all positive association rates and totals and all $m\ge0$,
+\[
+                         (k_6E)(k_9I)<\delta
+\]
+implies global asymptotic stability with uniform attraction on compact sets at fixed parameters.
+Allow all nonnegative starts at positive growth. At $m=0$ require $I>Y$ and use the prescribed class excluding $P_0$.
+\end{theorem}
+\begin{proof}
+First fix $k_9$. With $P=k_6EI$ we give an \gc{lean/NetJointStockScale.lean\#L14}{explicit test}
+$k_6(E+I),k_9P<\varepsilon$ independent of $k_6$ in its cutoff.
+
+\textbf{Low synthesis.} Write $D_0=E-p$. Keeping the donor separate at the minimum
+of the constrained integrator in Theorem~\ref{thm:scarcesensor} gives
+\gc{lean/NetJointStock.lean\#L15}{$y\le Y+LD_0$}, $L=1+\alpha+\beta$.
+Use the limited-synthesis weights and stock $S$ above, recalculating with
+$f=1/k_{11}$, $d=1/k_1$, $\ell=f+1/k_8$. Then
+\[
+ (S+fy)'=VmE+(V+\ell)k_6pr-D_0-k_7(V+\ell)c-m(S+fy).
+\]
+At its \gc{lean/NetJointStockPeak.lean\#L33}{maximum}, $D_0\le VmE+(V+\ell)P$.
+Since $S\le(w+f+\ell)D_0$, for $k_9mE,k_9P\le1$ we get throughout the core
+\[
+ y\le H=Y+\frac{(w+f+\ell+fL)(2V+\ell)}{k_9f}.
+\]
+Use the original limited-synthesis weights, primed, evaluated at $H$.
+For $k_6E,k_9P,k_9mE<\rho=\min\{1,\Lambda(H)/(1+w'_+(2V'+\ell')/w')\}$,
+the \gc{lean/NetJointStockLow.lean\#L44}{stock estimate} with $r\le I$ gives
+$k_6p+k_9a<\Lambda(H)$ as required for projection.
+
+\textbf{High synthesis.} Suppose $k_9mE\ge\rho$. Put $j=k_{11}/(2k_{10})$,
+$D_1=(1+j)(1/j+2/k_{11})$ and
+\[
+ q=\min\{1,k_8,k_2\rho/[(k_2+k_3+1)(k_1+1+D_1)]\}.
+\]
+The maximum of $c$ gives $k_8c\le P$. At the
+\gc{lean/NetJointStockFlux.lean\#L36}{maximum} of $(1+j)y+h$,
+$jk_9ay+k_{11}h/2\le(1+j)P$.
+At a minimum of $a$ with $k_9a\le1$, bounding $y$ by $y+h$ at that maximum gives
+\gc{lean/NetJointStockMinimum.lean\#L18}{$k_9ay\le D_1P$}.
+Thus $k_9P\le q$ implies \gc{lean/NetJointStockMinimum.lean\#L43}{$k_9a+m\ge q$}.
+Otherwise the minima of $z,a$ give
+$k_2 k_9mE\le(k_2+k_3+1)[(k_1+1)k_9\min a+D_1 k_9P]<k_2\rho$.
+With $f_0,\ell_0$ from the all-growth absolute deviation proof take
+\[
+ \varepsilon=\min\{\rho,q/[\ell_0+(1+k_{10}/k_{11})(2f_0+1)]\}.
+\]
+Since $(k_9a_*+m)y_*\le(1+k_{10}/k_{11})P$, the test gives
+$k_9y_*(2f_0+1)\le1$ and $\ell_0 k_6(E+I)<q$.
+The same \gc{lean/NetJointStockHigh.lean\#L60}{signed derivative estimate} applies.
+
+Finally \gc{lean/NetJointStockUnits.lean\#L16}{rescale} as in Corollary~\ref{cor:scaledaxes}.
+Now $k_9=1$ and $P$ equals the original product.
+The \gc{lean/NetJointStockAxes.lean\#L18}{axis tests} cover $\min(E,I)<r_0$ independently of $k_6$
+for some $0<r_0\le Y$, so only small $E$ matters at zero growth above threshold.
+Otherwise $k_6(E+I)\le2P/r_0$. Thus
+\gc{lean/NetJointStockNormalized.lean\#L14}{$\delta=\min(\varepsilon,r_0\varepsilon/2)$} suffices.
+\end{proof}
+The factors bound transfer binding per free OmpR and removal binding per ADP-bound EnvZ.
+Either can grow without bound if the other decreases sufficiently.
+The \gc{360_binding_product.md}{product cutoff} remains qualitative because the axis radius is unquantified.
+Theorem~\ref{thm:drivencapture} instead pairs removal binding with ADP capture at positive dilution.
 
 \page{All protein totals near equal rates}
 \label{sec:equal}
