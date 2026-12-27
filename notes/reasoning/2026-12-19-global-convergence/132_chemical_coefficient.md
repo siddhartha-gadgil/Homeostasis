@@ -138,3 +138,15 @@ by $\omega\ge O$ and (1), including the lower lift.
 Thus all the small Euler steps preserve the ball. The error
 equation itself has not changed, so the norm decay and the
 closed kernel argument of 129 finish the proof.
+
+## Lean progress
+
+The [rate comparisons](lean/ChemicalRates.lean), [cone estimate](lean/ChemicalCone.lean)
+and [allocation for the cost-one simplex](lean/ChemicalCost.lean) are verified.
+Run `bash lean/check_chemical.sh` after building LeanTheory.
+The formal cone argument retains the tilt from 130 and narrows the lower
+lift using $\eta=F/(D+C)$. Since $a+z+h\ge0$, this puts each starting
+vector in the old cone. Its first five derivatives are independent of
+the transfer dissociation rate, so the old comparison at $FK/D$ suffices
+for these coordinates. The two lift inequalities use the true rates.
+These checks are partial and do not yet establish the convergence theorem.
