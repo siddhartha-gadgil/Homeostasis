@@ -76,6 +76,18 @@ theorem return_totals (hb : 0 < b) (hi : 0 < I) (hj : 0 < J) (hl : 0 < l)
     ((mul_le_mul_of_nonneg_left (sub_le_sub_left low 1) (sub_nonneg.mpr slow)).trans test)
   exact ⟨x,hx,tx,h.stable hm he hr hx tx⟩
 
+theorem fast_exit (hb : 0 < b) (hi : 0 < I) (hj : 0 < J) (hl : 0 < l)
+    (hm : 0 ≤ m) (he : 0 < E) (hr : 0 < R)
+    (hy : m = 0 → Growth.Y (rates b I J l) < R)
+    (exit : 1 ≤ I+J) :
+    ∃ x, Growth.PositiveSteady (rates b I J l) m E R x ∧ envzCons x = ![E,R] ∧
+      Chemical.Stable (rates b I J l) m E R x := by
+  apply return_totals hb hi hj hl hm he hr hy
+  have h : max 0 (1-J) ≤ I := max_le hi.le (by linarith)
+  exact (mul_le_of_le_one_right (le_max_left _ _)
+    (sub_le_self _ (le_max_left _ _))).trans h
+
+#print axioms fast_exit
 #print axioms return_supports
 #print axioms return_totals
 end
