@@ -1,3 +1,4 @@
+import TotalOutput
 import FlatOutput
 namespace GlobalEnvZ.Flat
 open Nine Area LeanTheory.CRN.Design LeanTheory.CRN.Design.Phase Set Filter Topology
@@ -45,19 +46,38 @@ theorem cluster_core (hm : 0 < m) {z : ℝ → Species}
     (fun _ : Unit => z) _ kc (fun _ => mem) (fun _ => hd) w ((eq w).mpr hw)
   exact ⟨g,hg,fun t => (eq _).mp (hs t),fun t => hasDerivAt_pi.mpr (dg t)⟩
 
+structure Observer where
+  read : Species → ℝ
+  continuous : Continuous read
+  zero : read 0 = 0
+  deriv : ∀ {z : ℝ → Species} {v : Species} {t : ℝ}, HasDerivAt z v t →
+    HasDerivAt (fun u => read (z u)) (read v) t
+  fixed : ∀ {k : Nine.Rates} {m E R y : ℝ} {S : Set Species},
+    Support k m E R S → (∀ i, 0 < k i) → 0 < m → 0 < E →
+    (∀ x ∈ S, read x = y) → S.Subsingleton
+
+def free : Observer :=
+  ⟨fun x => x 6,continuous_apply 6,rfl,fun d => hasDerivAt_pi.mp d 6,constant⟩
+
+def total : Observer :=
+  ⟨Total.output,by unfold Total.output; fun_prop,by simp [Total.output],
+    fun d => (hasDerivAt_pi.mp d 6).add (hasDerivAt_pi.mp d 7),Total.constant⟩
+
+namespace Observer
+variable (o : Observer)
 theorem output_limit (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 < R)
     (hp : Growth.PositiveSteady k m E R p) {z : ℝ → Species} (hz : 0 ≤ z 0)
     (hd : ∀ t, 0 ≤ t → HasDerivAt z (velocity k m E R (z t)) t)
-    (hy : Tendsto (fun t => z t 6) atTop (𝓝 y)) :
-    Tendsto z atTop (𝓝 p) ∧ y = p 6 := by
+    (hy : Tendsto (fun t => o.read (z t)) atTop (𝓝 y)) :
+    Tendsto z atTop (𝓝 p) ∧ y = o.read p := by
   obtain ⟨w,_,_,nw,uniq⟩ := initial_value k m E R hk hm.le he hr _ hz
   have hn (t) (ht : 0 ≤ t) : 0 ≤ z t := by rw [uniq z rfl hd ht]; exact nw _ ht
   obtain ⟨⟨c,ne⟩,lim⟩ := cluster_core hm hn hd
-  have f : ∀ x ∈ {x | MapClusterPt x atTop z}, x 6 = y := by
+  have f : ∀ x ∈ {x | MapClusterPt x atTop z}, o.read x = y := by
     intro x hx
     obtain ⟨ψ,hψ,hψ'⟩ := (show MapClusterPt x atTop z from hx).exists_seq_tendsto
-    exact tendsto_nhds_unique ((continuous_apply 6).continuousAt.tendsto.comp hψ) (hy.comp hψ')
-  have one := constant (of_core c ne) hk hm he f
+    exact tendsto_nhds_unique (o.continuous.continuousAt.tendsto.comp hψ) (hy.comp hψ')
+  have one := o.fixed (of_core c ne) hk hm he f
   obtain ⟨x,hx⟩ := ne
   obtain ⟨g,hg,mg,dg⟩ := c.lift x hx
   have eq : g = fun _ => x := funext fun t => one (mg t) hx
@@ -73,39 +93,72 @@ theorem output_limit (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 < R
 theorem slow_output (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 < R)
     (hp : Growth.PositiveSteady k m E R p) {z : ℝ → Species} (hz : 0 ≤ z 0)
     (hd : ∀ t, 0 ≤ t → HasDerivAt z (velocity k m E R (z t)) t) :
-    Tendsto (fun t => velocity k m E R (z t) 6) atTop (𝓝 0) ↔ Tendsto z atTop (𝓝 p) := by
-  have cont : Continuous (fun v => velocity k m E R v 6) :=
-    (continuous_apply 6).comp (smooth_velocity k m E R).continuous
+    Tendsto (fun t => o.read (velocity k m E R (z t))) atTop (𝓝 0) ↔ Tendsto z atTop (𝓝 p) := by
+  have cont : Continuous (fun v => o.read (velocity k m E R v)) :=
+    o.continuous.comp (smooth_velocity k m E R).continuous
   constructor
   · intro h
     obtain ⟨w,_,_,nw,uniq⟩ := initial_value k m E R hk hm.le he hr _ hz
     have hn (t) (ht : 0 ≤ t) : 0 ≤ z t := by rw [uniq z rfl hd ht]; exact nw _ ht
     obtain ⟨⟨c,ne⟩,lim⟩ := cluster_core hm hn hd
-    have f : ∀ x ∈ {x | MapClusterPt x atTop z}, velocity k m E R x 6 = 0 := by
+    have f : ∀ x ∈ {x | MapClusterPt x atTop z}, o.read (velocity k m E R x) = 0 := by
       intro x hx
       obtain ⟨ψ,hψ,hψ'⟩ := (show MapClusterPt x atTop z from hx).exists_seq_tendsto
       exact tendsto_nhds_unique (cont.continuousAt.tendsto.comp hψ) (h.comp hψ')
-    have flat : ∀ x ∈ {x | MapClusterPt x atTop z}, x 6 = p 6 := by
+    have flat : ∀ x ∈ {x | MapClusterPt x atTop z}, o.read x = o.read p := by
       intro x hx
       obtain ⟨g,hg,mg,dg⟩ := c.lift x hx
-      have d (t : ℝ) : HasDerivAt (fun u => g u 6) 0 t := by
-        simpa only [f _ (mg t)] using hasDerivAt_pi.mp (dg t) 6
-      have eq : (fun t => g t 6) = fun _ => x 6 := by
+      have d (t : ℝ) : HasDerivAt (fun u => o.read (g u)) 0 t := by
+        simpa only [f _ (mg t)] using o.deriv (dg t)
+      have eq : (fun t => o.read (g t)) = fun _ => o.read x := by
         funext t
         rw [← hg]
         exact is_const_of_deriv_eq_zero (fun u => (d u).differentiableAt)
           (fun u => (d u).deriv) t 0
-      exact (output_limit hk hm he hr hp (c.nonneg _ (mg 0)) (fun t _ => dg t)
-        (show Tendsto (fun t => g t 6) atTop (𝓝 (x 6)) by rw [eq]; exact tendsto_const_nhds)).2
-    have one := constant (of_core c ne) hk hm he flat
+      exact (o.output_limit hk hm he hr hp (c.nonneg _ (mg 0)) (fun t _ => dg t)
+        (show Tendsto (fun t => o.read (g t)) atTop (𝓝 (o.read x)) by rw [eq]; exact tendsto_const_nhds)).2
+    have one := o.fixed (of_core c ne) hk hm he flat
     obtain ⟨x,hx⟩ := ne
     have l := lim x (fun _ hw => one hw hx)
-    exact (output_limit hk hm he hr hp hz hd ((continuous_apply 6).continuousAt.tendsto.comp l)).1
+    exact (o.output_limit hk hm he hr hp hz hd (o.continuous.continuousAt.tendsto.comp l)).1
   intro h
-  have e : velocity k m E R p 6 = 0 := hp.2 6
+  have e : o.read (velocity k m E R p) = 0 := by rw [show velocity k m E R p = 0 from funext hp.2,o.zero]
   simpa only [Function.comp_def,e] using cont.continuousAt.tendsto.comp h
 
 #print axioms slow_output
 
+
+end Observer
+
+theorem output_limit (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 < R)
+    (hp : Growth.PositiveSteady k m E R p) {z : ℝ → Species} (hz : 0 ≤ z 0)
+    (hd : ∀ t, 0 ≤ t → HasDerivAt z (velocity k m E R (z t)) t)
+    (hy : Tendsto (fun t => z t 6) atTop (𝓝 y)) :
+    Tendsto z atTop (𝓝 p) ∧ y = p 6 :=
+  Observer.output_limit free hk hm he hr hp hz hd hy
+
+theorem total_output_limit (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 < R)
+    (hp : Growth.PositiveSteady k m E R p) {z : ℝ → Species} (hz : 0 ≤ z 0)
+    (hd : ∀ t, 0 ≤ t → HasDerivAt z (velocity k m E R (z t)) t)
+    (hy : Tendsto (fun t => Total.output (z t)) atTop (𝓝 y)) :
+    Tendsto z atTop (𝓝 p) ∧ y = Total.output p :=
+  Observer.output_limit total hk hm he hr hp hz hd hy
+
+theorem slow_output (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 < R)
+    (hp : Growth.PositiveSteady k m E R p) {z : ℝ → Species} (hz : 0 ≤ z 0)
+    (hd : ∀ t, 0 ≤ t → HasDerivAt z (velocity k m E R (z t)) t) :
+    Tendsto (fun t => velocity k m E R (z t) 6) atTop (𝓝 0) ↔ Tendsto z atTop (𝓝 p) :=
+  Observer.slow_output free hk hm he hr hp hz hd
+
+theorem total_slow_output (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 < R)
+    (hp : Growth.PositiveSteady k m E R p) {z : ℝ → Species} (hz : 0 ≤ z 0)
+    (hd : ∀ t, 0 ≤ t → HasDerivAt z (velocity k m E R (z t)) t) :
+    Tendsto (fun t => Total.output (velocity k m E R (z t))) atTop (𝓝 0) ↔ Tendsto z atTop (𝓝 p) :=
+  Observer.slow_output total hk hm he hr hp hz hd
+
+#print axioms output_limit
+#print axioms slow_output
+#print axioms total_output_limit
+#print axioms total_slow_output
 end
 end GlobalEnvZ.Flat

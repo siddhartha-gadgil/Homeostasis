@@ -11,8 +11,8 @@ state. The starting time after which the equivalence holds may depend
 on that state. It is also enough for the output derivative to tend to
 zero, without assuming an output limit. Neither the times nor the
 tolerance are estimated. This gives no practical sampling protocol,
-no conclusion from early quiet observations, and no claim for total
-phosphorylated regulator. The last section treats bounded readout error.
+no conclusion from early quiet observations, and no claim here for total
+phosphorylated regulator until [287](287_total.md). The last section treats bounded readout error.
 
 ## Why free output cannot hide persistent motion
 

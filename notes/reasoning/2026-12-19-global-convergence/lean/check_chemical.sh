@@ -114,12 +114,12 @@ if [[ $mode == --slow || $mode == --center ]]; then
 fi
 
 if [[ $mode == --center ]]; then
-  for module in FaceBand1 FaceBand3 FaceBands FaceGlobal AreaCenter AreaSeries AreaSpan AreaCutoff AreaMinimal AreaVisits FlatBox FlatBounds FlatOutput FlatLimit FlatSignal FlatRun FlatGrid; do
+  for module in FaceBand1 FaceBand3 FaceBands FaceGlobal AreaCenter AreaSeries AreaSpan AreaCutoff AreaMinimal AreaVisits FlatBox FlatBounds FlatOutput TotalBox TotalBounds TotalOutput FlatLimit FlatSignal FlatRun FlatGrid; do
     dir="$src"
     case "$module" in FaceBand[13]) dir="$out" ;; esac
     lean -j2 -DwarningAsError=true -R "$dir" -o "$out/$module.olean" "$dir/$module.lean" | tee "$out/$module.log"
   done
-  for name in Priced.Face.{Band1.complete,Band3.complete,fiftieth,effective_exit} Area.{center,center_global,center_radius,open_series,series_radius,center_series,uniform_span,lower_cutoff,width_above,exchange_above,last_failure,boundary_core,recurrent,last_obstruction,uniform_visits} Flat.{constant,output_limit,slow_output,recurring_signal,samples,late_samples,regular_grid,noisy_grid}; do
+  for name in Priced.Face.{Band1.complete,Band3.complete,fiftieth,effective_exit} Area.{center,center_global,center_radius,open_series,series_radius,center_series,uniform_span,lower_cutoff,width_above,exchange_above,last_failure,boundary_core,recurrent,last_obstruction,uniform_visits} Flat.{constant,output_limit,slow_output,recurring_signal,samples,late_samples,regular_grid,noisy_grid,total_output_limit,total_slow_output,total_recurring_signal,total_late_samples,total_regular_grid,total_noisy_grid} Total.constant; do
     grep -Fxq "'GlobalEnvZ.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out"/*.log
   done
 fi
