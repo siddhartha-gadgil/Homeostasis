@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 78e4f5cb77b1eca26fdee73a922dd0dc0bacf0de/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 2d6d159ad24ea9682c1452c0e7a2915d2fc7e62d/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -156,7 +156,9 @@ stability without a closed reference (Theorem~\ref{thm:growingpair}).
 Near a constructed profile with $25\%$ pooled phosphorylation,
 one growing equilibrium suffices without kinetic measurements.
 This test uses all eight concentrations up to common scaling
-(Theorem~\ref{thm:widecone}).
+(Theorem~\ref{thm:widecone}). For a family spanning all abundance ratios
+we can also vary both protein totals independently near their reference values
+while keeping kinetics fixed (Theorem~\ref{thm:doseuniform}).
 
 \textbf{Without a phosphorylation measurement.}
 Theorem~\ref{thm:singlerate} needs only $64kI\le m$.
@@ -10340,7 +10342,39 @@ with \gc{lean/NetPartitionSym.lean\#L40}{symmetric storage}, so
 At fixed totals, $q$ and the complexed regulator $c+h=4s\in(0,\min(2E/11,I/200)]$
 vary independently. Free OmpR-P is $Iq-s$ even at fixed pooled output.
 Six rates can vary by balance. The \gc{352_uniform_partition.md}{interval} has no quantified width,
-so this gives no particular experimental range, common settling time or response at fixed kinetics.
+so it certifies no particular experimental range.
+
+\begin{theorem}[Independent dosage changes at fixed kinetics]\label{thm:doseuniform}
+There is one \gc{lean/NetDoseGlobal.lean\#L11}{$e_0>0$} for all preceding reference equilibria
+$s(1,2,5,p_+,600L-3,3,200L-1,1)$ with $s>0$, $L\ge1$, $p_+\ge10$.
+Hold all rates and $m>0$ fixed. If $|E'-E|\le eE$ and $|I'-I|\le eI$ with $0\le e\le e_0$,
+the new equilibrium is globally asymptotically stable from all nonnegative starts,
+uniformly attracting compact sets at fixed parameters. For $0\le e\le1/10$ the same dosage bounds
+give relative changes of at most \gc{lean/NetDoseTotals.lean\#L49}{$30e$} in each equilibrium concentration.
+\end{theorem}
+\begin{proof}
+Write $\hat x=x'/x-1$ for each species. The \gc{lean/NetDoseCompare.lean\#L11}{balances}
+give $\hat z=\hat t$, $1+\hat h=(1+\hat a)(1+\hat y)$ and $1+\hat c=(1+\hat p)(1+\hat r)$.
+Moreover $\hat t$ lies between $\hat a$ and $(\hat a+\hat h)/2$ and between $\hat c$ and $\hat p$,
+while $\hat c$ lies between $\hat y$ and $\hat h$.
+\gc{lean/NetDoseOrder.lean\#L30}{Multiply all changes by a common sign} to make $\hat a\ge0$.
+Then $\hat h\ge\hat y$. If $\hat y\ge0$, the two totals give $\hat p\le3e$, $\hat r\le2e$,
+so the product bounds give \gc{lean/NetDoseSame.lean\#L21}{$\hat c\le8e$, $\hat t\le8e$, $\hat h\le24e$}.
+Otherwise $\hat c\le\hat h<\hat t\le\hat p$ and $\hat r\le0$.
+The sensor total gives $\hat p\le3e-1.1\hat y$, hence the regulator total gives
+\gc{lean/NetDose.lean\#L41}{$\hat y\ge-6e$}. Substitution in the averages and totals
+\gc{lean/NetDoseOrder.lean\#L52}{bounds all absolute changes by $30e$}.
+
+Undo the sign. Keep $s,L$, using donor levels $10(1+\hat p)$ and $p_+(1+\hat p)$.
+Inverting the preceding profile transformation changes the reference $r$ by
+$(600-3/L)\hat r-(3-3/L)\hat c$ and $y$ by $(200-1/L)\hat y-(1-1/L)\hat h$.
+Thus the \gc{lean/NetDoseNormalize.lean\#L26}{reference distance is at most $18100e$}.
+For the preceding neighborhood radius $\varepsilon$, take $e_0=\min(1/10,\varepsilon/20000)$.
+\end{proof}
+One can \gc{lean/NetDoseGlobal.lean\#L44}{choose kinetics once} at any such baseline and independently
+perturb synthesis $mE,mI$. The common stability tolerance remains unquantified.
+The $10\%$ cutoff concerns sensitivity alone. Neither unchanged phosphorylation nor
+a common settling time follows from the \gc{353_fixed_kinetics.md}{dosage result}.
 
 \begin{theorem}[Independent variation of both association rates]
 For $m>0$ use $1/m$ as the time unit, dividing all kinetic constants including $b,k$ by $m$.
