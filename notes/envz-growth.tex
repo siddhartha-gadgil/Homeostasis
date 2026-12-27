@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 7ac7e10f1a21df53e2cfa38375ca0ce2949fd5e5/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 560dfb1dfec6c9d309d011a9d9e4ebee12be78f4/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -12727,7 +12727,7 @@ with uniform attraction on compact sets of admissible starts follows if
 \begin{proof}
 Set $S=W/Z$, $g=W/(2E)$, $L=g/\alpha$, $V=gBT$, $d=B/K$.
 Since $qT\ge1$, \gc{lean/ResidenceExchangeSimple.lean\#L9}{$V\ge L\ge1/2$ and $1+d\le2(L+V)$}.
-These suffice at \gc{lean/ResidenceExchangeScale.lean\#L9}{scale $S$}, where $E\le S$, $35S\le I$ and $7ZS/2\le P\le10.5S$.
+These suffice at \gc{lean/ResidenceExchangeScale.lean\#L32}{scale $S$}, where $E\le S$, $35S\le I$ and $7ZS/2\le P\le10.5S$.
 Write $\gamma=\min(1/2,X/(X+z))$, $X=a+h$, $\rho=\lambda/B$.
 Combining $Aa\le Bz$, $KX\le(K+ky)a$ and $\lambda(K+ky)\le AK\ell_a$ eliminates $A$,
 giving \gc{lean/ResidenceExchangeCost.lean\#L26}{$\gamma(\ell_a+\rho)\le\ell_a$}.
@@ -12741,7 +12741,7 @@ Otherwise bound it by $(L+V)(\ell_a+\rho)+(L+V-1)(\rho-\ell_a)$ and
 \gc{lean/ResidenceExchangeCost.lean\#L10}{apply the preceding link}.
 Hence $u=2\gamma(\ell_a+\chi)E/S$ satisfies \gc{lean/ResidenceExchange.lean\#L53}{$u+2w\le Z$}.
 The \gc{lean/ResidenceExchangeWidth.lean\#L12}{width bound $(1+u)S$} and transfer share at most $(Z-u)/4$
-give the \gc{lean/ResidenceExchangeBand.lean\#L9}{scaled endpoint test} of Theorem~\ref{thm:absolutepool}.
+give the \gc{lean/ResidenceExchangeBand.lean\#L96}{scaled endpoint test} of Theorem~\ref{thm:absolutepool}.
 \end{proof}
 For $20$--$30\%$ or $24$--$30\%$ total phosphorylation respectively, $W=ZI/35$.
 This \gc{338_exchange.md}{comparison} leaves ADP release, both associations and both transfer exits free
@@ -12749,6 +12749,29 @@ conditional on the pools. Separate measurements do not establish the joint hypot
 A \gc{lean/ResidenceExchangeExample.lean\#L10}{synthetic example} at $m=E=1$, $I=70$, $P=18$
 passes with $h=30a$, $\alpha>3.8$, $\nu>5K$ and $P<8(1+\gamma\alpha)E$,
 outside both $16h\le a$ and the preceding weighted free-pool test.
+
+\begin{theorem}[Phosphate demand from dilution]
+In the same model, with arbitrary positive totals, let $g\ge0$ and $qE-mP\le gE\min(B,K)$.
+The same stability and uniform attraction follow if
+\gc{lean/ResidenceDemandPool.lean\#L9}{$\min(P,Q)\ge(9+8g)E$}.
+Alternatively, for $I\ge35E$ and $P\le0.30I$ it suffices that
+\gc{lean/ResidenceDemandBand.lean\#L41}{$P\ge0.10ZI$ and $g=ZI/(70E)$} for $Z=2$ or $2.4$.
+\end{theorem}
+\begin{proof}
+Since $mP\le Ft\le qz$, putting $\delta=X/(X+z)$ gives
+\gc{lean/ResidenceDemand.lean\#L10}{$\delta qE=qE-qzE/(X+z)\le qE-mP$}.
+Thus \gc{lean/ResidenceDemand.lean\#L29}{$\delta\alpha\le g$ and $\delta\nu\le gK$}.
+The weighted two-pool test applies in the first case since $h\le X$ and $\min(y,r)\ge\min(P,Q)-E$.
+In the bands, $\alpha X\le2\gamma\alpha E\le2gE\le y$ ensures the potential exists, and
+\gc{lean/ResidenceStockBudget.lean\#L12}{$\gamma(\ell_a+\chi)\le g(\ell_a/\alpha+\lambda T)=g(1-w)$}.
+Use the preceding \gc{lean/ResidenceExchangeBand.lean\#L9}{endpoint argument}
+at \gc{lean/ResidenceExchangeScale.lean\#L9}{$S=I/35$}.
+\end{proof}
+Replacing diluted OmpR-P consumes at least $mP$ of the supply ceiling $qE$,
+limiting the sensor available for removal without measuring ADP release or regulator binding.
+The \gc{339_demand.md}{ceiling} may be unattainable and $P$ may change with growth, so no monotonicity in $m$ follows.
+A \gc{lean/ResidenceDemandExample.lean\#L10}{synthetic equilibrium} with $m=E=1$, $I=35$, $P=8.5$,
+$B=K=0.9$, $h=99a$ and $\alpha>10$ passes the demand test despite failing the preceding exchange test and $16h\le a$.
 
 \begin{corollary}[A test independent of ADP capture]
 Under the abundance and phosphorylation hypotheses of Theorem~\ref{thm:cycletime}, it suffices that for some $G\ge0$,
