@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 46540c8528b0b54089e47bbb5a7157cd03b1ecac/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 4c66f41f96f447f11143f718ce89def7865ee494/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -8937,10 +8937,10 @@ Every probability satisfying the rank-one identities obeys \gc{lean/VariationRea
 $\int (z(d_b)^2+z(d_k)^2)\,d\mu>0$. At the last positive-growth failure $M$, the
 \gc{lean/VariationTransferTest.lean\#L12}{probability constructed above} satisfies
 $\int z(d_b)^2\,d\mu>0$, and some bounded entire adjoint detects $d_b$ at some time.
-If $J(O-A)<(A+M)O$ or $(1-A/O)C<D+F+M$, the same measure satisfies $\int z(d_k)^2\,d\mu>0$ and the same adjoint detects $d_k$, possibly at a different time.
+If $A/O+(A+M)/J+(D+F+M)/C>1$, the same measure satisfies $\int z(d_k)^2\,d\mu>0$ and the same adjoint detects $d_k$, possibly at a different time.
 To prove stability at $m>0$, for each $M\ge m$ either establish stability directly or choose a projection
 for each candidate equilibrium-free minimal set at the fixed supplies. Cover either \gc{lean/VariationRigidity.lean\#L35}{all eligible directions at one state} or
-\gc{lean/VariationTransferTest.lean\#L87}{all pairs with $z(d_b)\ne0$} across that set. Under either comparison one may instead
+\gc{lean/VariationTransferTest.lean\#L87}{all pairs with $z(d_b)\ne0$} across that set. Under this inequality one may instead
 \gc{lean/VariationTransferTest.lean\#L58}{cover all pairs with $z(d_k)\ne0$}. Each covered pair needs a test derivative positive there and nonnegative on the entire
 set of eligible pairs. The test may depend on the pair.
 \end{corollary}
@@ -8980,32 +8980,36 @@ $X=(P,L,R,G,S)=(z_z-z_a,z_t-z_z,-z_t,z_c-z_r,z_a-z_c+\eta z_r)$. Then $z_z-z_c=S
 \end{aligned}
 \]
 The entries sum to $(\eta-1)z_r$, so \gc{lean/VariationSigned.lean\#L27}{$H=\|X\|_1\ge2|P|$}.
-Under the first comparison pair the rows with the fixed current signs. Each nonnegative transition cancels or loses mass, leaving
+If $\rho=A/O$ satisfies $\rho+(A+M)/J>1$, pair the rows with the fixed current signs. Each nonnegative transition cancels or loses mass, leaving
 \gc{lean/VariationColumns.lean\#L27}{$\operatorname{sgn}(X)\cdot\mathcal DX\le2(J\theta-A)_+|P|<MH$}
 since $J\theta<A+M$ and $H>0$ whenever $z|_V\ne0$. Thus the touching signed sum increases to the right.
 This yields \gc{lean/VariationRemoval.lean\#L49}{strict unit-time increase} of $H^2$.
 
-For the ATP comparison it remains to consider $\rho=A/O\le1$. Replace $S$ by $Y=z_z-z_c$.
-Differentiating $z_r=\rho P$ gives $\rho\delta=\beta G$ for $\delta=\mathcal DP$, and $L+R+G+Y=-\rho P$.
-Thus $H_*=(2-\rho)|P|+|L|+|R|+|G|+|Y|\ge2|L|$. With $s_i=\operatorname{sgn}(i)$ and $s_0=1$,
-discarding nonpositive transfers gives the \gc{lean/VariationSlowRows.lean\#L68}{signed upper bound}
-\[
- (2-\rho)s_P\delta+(s_Y-s_L)(AP+\delta)-\rho|\delta|+D(s_R-s_L)L+F(s_L-s_R)R .
-\]
-If $s_L\ne s_P$, both $s_P\delta$ and $s_P(AP+\delta)$ are nonpositive. If $s_L=s_P\ne s_Y$, the first
-three terms sum to at most zero. Only equal signs with $s_P\delta>0$ can give a gain. Then $G$ shares that sign, forcing $R$ opposite with $|R|\ge|L|>0$. The bound is then at most
-\gc{lean/VariationSlowSign.lean\#L74}{$2((1-\rho)C-D-F)|L|<MH_*$}.
-Hence \gc{lean/VariationSlowGrowth.lean\#L39}{$H_*^2$ increases strictly in unit time} as well. In either case compactness and the shift identity again give
-\gc{lean/VariationBoth.lean\#L49}{adjoint detection} and \gc{lean/VariationBoth.lean\#L39}{strict integral positivity}.
+Otherwise choose $\max(0,1-\rho-(D+F+M)/C)<\xi<(A+M)/J\le1-\rho$.
+Replace $S$ by $Y=z_z-z_c-\xi P$. With $\delta=\mathcal DP$ we have $\rho\delta=\beta G$ by differentiation,
+and $L+R+G+Y=-(\rho+\xi)P$. Thus
+\gc{lean/VariationSlowRows.lean\#L52}{$H_*=(2-\rho-\xi)|P|+|L|+|R|+|G|+|Y|\ge2\max(|P|,|L|)$}.
+Write $s_i$ for the current signs, taking $s_0=1$. In the
+\gc{lean/VariationSlowRows.lean\#L77}{signed row sum}, if $s_G=s_Y$ the $J\xi$ terms cancel and
+$\beta|G|+\xi s_Y\delta=(\rho+\xi)|\delta|$. A positive gain then
+\gc{lean/VariationSlowSign.lean\#L74}{requires} $s_P=s_L=s_Y$ and $s_P\delta>0$.
+Hence $R$ has opposite sign and $|R|\ge|L|$, bounding the gain by $2((1-\rho-\xi)C-D-F)|L|<MH_*$.
+If $s_G\ne s_Y$, use $s_G\delta\ge0$. The sum is nonpositive when $s_Y=s_P$ and otherwise
+\gc{lean/VariationBlend.lean\#L14}{at most $2(J\xi-A)|P|<MH_*$}.
+Thus \gc{lean/VariationSlowGrowth.lean\#L39}{$H_*^2$ increases strictly in unit time}.
+Compactness and the shift identity again give \gc{lean/VariationBoth.lean\#L88}{adjoint detection}
+and \gc{lean/VariationBoth.lean\#L78}{strict integral positivity}.
 
 At the last failure every nonnegative test derivative vanishes throughout the support. By \gc{295_support.md}{projection}, some direction at each state
 \gc{lean/VariationRigidity.lean\#L12}{annihilates all such derivatives simultaneously}.
 Some support pair detects the chosen binding direction. Each covering thus gives a contradiction.
 \end{proof}
 Thus a hypothetical failure must register in the adjoint through \gc{297_transfer.md}{association of EnvZ-P with free OmpR}.
-For \gc{298_removal.md}{ADP-bound EnvZ binding free OmpR-P}, either comparison can be checked at $m$. ADP release $A\ge JO/(J+O)$ suffices at every positive growth. So does
-\gc{299_atp.md}{$C\le D+F$}, meaning entry into ATP-bound EnvZ is no faster than ATP release and autophosphorylation combined, regardless of transfer catalysis $J$.
-These comparisons alone establish neither convergence nor an experimental response size. Their applicability in cells requires kinetic data. Finding the tests for arbitrary kinetics remains open.
+For ADP-bound EnvZ binding free OmpR-P, the \gc{300_blend.md}{combined comparison} can be
+\gc{lean/VariationBoth.lean\#L38}{checked at $m$}. Faster exit from ATP-bound EnvZ relative to capture can compensate
+for slow ADP release relative to transfer and removal. For $A=D=F=1$, $O=J=4$, $C=6$, $M=1/2$ the sum is
+\gc{lean/VariationBoth.lean\#L44}{$25/24$} although omitting either of the last two terms gives less than one.
+The comparison alone establishes neither convergence nor a cellular response size.
 Polarization of the \gc{294_measure.md}{rank-one identities} recovers cross terms. The next analytical result
 treats every minimal set and normalizes a Euclidean matrix measure to unit trace, which may require rescaling.
 
