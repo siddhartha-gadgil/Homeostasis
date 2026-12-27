@@ -4,7 +4,7 @@ open LeanTheory.CRN.Design LeanTheory.CRN.Design.Phase
 open LeanTheory.CRN.Design.Critical LeanTheory.CRN.Design.Critical.Damping
 open LeanTheory.CRN.Design.Sensor
 noncomputable section
-variable {k : Fin 11 → ℝ} {m E R L : ℝ} {x : State}
+variable {k : Fin 11 → ℝ} {m E R U L : ℝ} {x : State}
 
 def burden (m E : ℝ) (x : State) := m*(x 6+x 7+E)/E
 
@@ -12,7 +12,7 @@ def releaseLoad (k : Fin 11 → ℝ) (m E L : ℝ) (x : State) : Prop :=
   k 10*x 7+burden m E x*(x 0+x 7) ≤ (L*k 0)*x 0
 
 theorem load_cost (hk : ∀ i, 0 < k i) (hm : 0 ≤ m)
-    (hx : Growth.PositiveSteady k m E R x) (rel : releaseLoad k m E L x)
+    (hx : Growth.PositiveSteady k m E U x) (rel : releaseLoad k m E L x)
     {r : ℝ} (hr : 0 ≤ r) (le : r ≤ burden m E x) :
     r + k 8*x 6*((k 10+r)/(k 9+k 10)) ≤ (L*k 0)*(1+m/(k 9+k 10)) := by
   have h := hx.2 7
@@ -29,7 +29,7 @@ theorem load_cost (hk : ∀ i, 0 < k i) (hm : 0 ≤ m)
     mul_nonneg (mul_nonneg hm hr) a.le]
 
 theorem load_potential (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
-    (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E,R])
+    (hx : Growth.PositiveSteady k m E U x) (tx : envzCons x = ![E,U])
     (ab : 35*E ≤ R) (lo : 0.24*R ≤ x 6+x 7)
     (scale : L*E ≤ R/35) (hl : 0 ≤ L) (exit : m ≤ k 9+k 10) (rel : releaseLoad k m E L x) :
     ∃ l : Potential (freeze k x hk hx.1) (k 10), l.rate ≤ burden m E x ∧
@@ -43,7 +43,7 @@ theorem load_potential (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
   have hK := add_pos (hk 9) (hk 10)
   have hn : Nonempty (Potential q (k 10)) := by
     by_cases ha : competition q ≤ 2*L
-    · apply equilibrium_potential k m E R x hk hm hx tx
+    · apply equilibrium_potential k m E U x hk hm hx tx
       linarith only [mul_le_mul_of_nonneg_right ha he.le,ab,lo,he,hh,scale]
     apply potential_exists
     have h := load_cost hk hm hx rel (le_refl 0) pos
@@ -56,7 +56,7 @@ theorem load_potential (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
     x (fun i => (hx.1 i).le) tx).1
   have b : l.rate ≤ burden m E x := by
     apply (le_div_iff₀ he).mpr
-    rw [potential_rate k m E R x hk hx l tx]
+    rw [potential_rate k m E U x hk hx l tx]
     apply mul_le_mul_of_nonneg_left _ hm
     unfold Potential.W
     linarith [hx.1 7]
