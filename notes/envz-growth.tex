@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 83798e952c78f78e80fe22b71b15bc3eafece067/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 710b5e01301f6d1a4a23194caa06aae6ecbd5229/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -12574,6 +12574,48 @@ $F=K=8.5$, $O=8.499$, $A=8.5+0.0016999/u$ and $\alpha>4900$.
 Both comparisons are equalities at $M=F$. Every eligible $M$ is at least $8.49$ and
 \gc{lean/ResidenceReleaseOutside.lean\#L8}{fails the earlier $2.1$ test} with $Y=xI$.
 The \gc{lean/ResidenceReleaseOutside.lean\#L39}{unbounded ratio $h_*/a_*$} here comes with unbounded ADP release $A$.
+
+\begin{theorem}[Release and removal without delivery timing]
+Keep the hypotheses on the equilibrium and totals of Theorem~\ref{thm:releaseflux}.
+Omit stars and put $P=y+h$, $K=N+O$. The same global asymptotic stability and compact attraction hold if
+\gc{lean/ResidenceLoadKinetic.lean\#L9}{$K\ge21m$ and $A\ge23m+3kP$}, or under any one row below.
+\[
+\begin{array}{c|c|l|ccc}
+ \text{Extra condition}&\text{Exit}&\text{Release flux}&LE/S&d&Z_0\\ \hline
+ \text{none}&K\ge21m&Aa\ge2Oh+23m(a+h)&1/2&23/47&15/14\\
+ 3p\le E&K\ge15m&Aa\ge Oh+11.5m(a+h)&1&23/141&11/6\\
+ I\ge70E&K\ge20m&Aa\ge Oh+22m(a+h)&1/2&22/48&1.075
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+The kinetic test gives row one by $(K+m)h=kay\le kaP$ and $2O+23m\le3(K+m)$.
+For the last three columns put $S=I/35$ and $D_0=m(P+E)/E$.
+Each row gives $Oh+D_0(a+h)\le LAa$ and $(P+E)p\le drE$ since $P+E\le11.5S$, $r\ge23.5S$,
+improving to $11S,24S$ in the last row. Thus for $0\le s\le D_0$,
+\[
+ a[s+ky(O+s)/K]=sa+(1+m/K)(O+s)h\le(1+m/K)LAa .
+\]
+The potential of Theorem~\ref{thm:cycletime} exists since either $\alpha E\le2LE\le y$ or the bound at $s=0$ gives $kyO/K\le2LA<\alpha A$.
+Its sensor contribution is at least $-E$, so the stationary identity gives $\lambda\le D_0$.
+At $s=\lambda$ we obtain $\ell_a\le L(1+m/K)$, and $\chi=(\lambda-N)_+/K\le D_0/K$. Hence
+\[
+ (\ell_a+\chi)E/S\le LE/S+m(P+E+LE)/(KS)\le Z_0 .
+\]
+Since $v=\lambda p/r\le md$, $v/(m+u+v)\le d/(1+d)$.
+Each row gives $Z_0+4d/(1+d)\le2.4$, as required by the scaled endpoint estimates of Theorem~\ref{thm:absolutepool}.
+\end{proof}
+\proofs{\gc{lean/ResidenceLoad.lean\#L14}{flux}, \gc{lean/ResidenceLoad.lean\#L31}{potential},
+\gc{lean/ResidenceLoadShare.lean\#L9}{transfer share}, \gc{lean/ResidenceLoadShare.lean\#L20}{scaled test},
+\gc{lean/ResidenceLoadBand.lean\#L41}{first two rows}, \gc{lean/ResidenceLoadKinetic.lean\#L24}{last row}.}
+
+The \gc{335_release_load.md}{kinetic test} needs neither sensor occupancy nor the partition of OmpR-P.
+Its dilution coefficients stay fixed as $I/E$ increases, though $kP$ still depends on absolute concentration.
+The separate measurements motivating this band do not establish these kinetic inequalities.
+For $n\ge26$ an \gc{lean/ResidenceLoadFamily.lean\#L17}{exact family} with $m=E=1$, $I=4n$, $P=n$,
+$A=700$, $N=1$, $O=20$ and $k=220/(n-0.01)$ passes with $h=10a$ and $\alpha>n$.
+Here \gc{lean/ResidenceLoadOutside.lean\#L9}{$KT<1$} excludes every $M\le K$ in Theorem~\ref{thm:releaseflux},
+and the \gc{196_removal.md}{earlier removal test} fails. Other rates also vary with $n$.
 
 \begin{corollary}[A test independent of ADP capture]
 Under the abundance and phosphorylation hypotheses of Theorem~\ref{thm:cycletime}, it suffices that for some $G\ge0$,
