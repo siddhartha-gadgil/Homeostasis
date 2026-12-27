@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 710b5e01301f6d1a4a23194caa06aae6ecbd5229/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 464a2a6049ed1485a99d78073d883fba55003e69/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -12576,21 +12576,25 @@ Both comparisons are equalities at $M=F$. Every eligible $M$ is at least $8.49$ 
 The \gc{lean/ResidenceReleaseOutside.lean\#L39}{unbounded ratio $h_*/a_*$} here comes with unbounded ADP release $A$.
 
 \begin{theorem}[Release and removal without delivery timing]
-Keep the hypotheses on the equilibrium and totals of Theorem~\ref{thm:releaseflux}.
-Omit stars and put $P=y+h$, $K=N+O$. The same global asymptotic stability and compact attraction hold if
-\gc{lean/ResidenceLoadKinetic.lean\#L9}{$K\ge21m$ and $A\ge23m+3kP$}, or under any one row below.
+For positive rates, $m\ge0$ and $E>0$, take a positive equilibrium on the prescribed totals.
+Omit stars and suppose $I\ge35E$, $8.4E\le P=y+h\le0.30I$. Put $K=N+O$.
+Global asymptotic stability and compact attraction as in Theorem~\ref{thm:releaseflux} hold if
+\gc{lean/ResidenceLoadKinetic.lean\#L25}{$K\ge21m$ and $A\ge23m+3kP$}, or under any one row below.
 \[
 \begin{array}{c|c|l|ccc}
  \text{Extra condition}&\text{Exit}&\text{Release flux}&LE/S&d&Z_0\\ \hline
  \text{none}&K\ge21m&Aa\ge2Oh+23m(a+h)&1/2&23/47&15/14\\
  3p\le E&K\ge15m&Aa\ge Oh+11.5m(a+h)&1&23/141&11/6\\
- I\ge70E&K\ge20m&Aa\ge Oh+22m(a+h)&1/2&22/48&1.075
+ I\ge70E,\ P\ge16.8E&K\ge20m&Aa\ge Oh+22m(a+h)&1/2&22/48&1.075
 \end{array}
 \]
 \end{theorem}
 \begin{proof}
 The kinetic test gives row one by $(K+m)h=kay\le kaP$ and $2O+23m\le3(K+m)$.
-For the last three columns put $S=I/35$ and $D_0=m(P+E)/E$.
+Use \gc{lean/ResidenceLoadKinetic.lean\#L9}{$V=\max(35E,10P/3)$} in the first two rows and $V=\max(70E,10P/3)$ in the last.
+Then $V\le I$ and $0.24V\le P\le0.30V$. As in \lean{EnvZScaledPools}{22}{extend_band},
+the scale $S=V/35$ works since $r=I-P-c\ge V-P-S$ and increasing the regulator total only relaxes the pool bound.
+Put $D_0=m(P+E)/E$.
 Each row gives $Oh+D_0(a+h)\le LAa$ and $(P+E)p\le drE$ since $P+E\le11.5S$, $r\ge23.5S$,
 improving to $11S,24S$ in the last row. Thus for $0\le s\le D_0$,
 \[
@@ -12606,12 +12610,13 @@ Since $v=\lambda p/r\le md$, $v/(m+u+v)\le d/(1+d)$.
 Each row gives $Z_0+4d/(1+d)\le2.4$, as required by the scaled endpoint estimates of Theorem~\ref{thm:absolutepool}.
 \end{proof}
 \proofs{\gc{lean/ResidenceLoad.lean\#L14}{flux}, \gc{lean/ResidenceLoad.lean\#L31}{potential},
-\gc{lean/ResidenceLoadShare.lean\#L9}{transfer share}, \gc{lean/ResidenceLoadShare.lean\#L20}{scaled test},
-\gc{lean/ResidenceLoadBand.lean\#L41}{first two rows}, \gc{lean/ResidenceLoadKinetic.lean\#L24}{last row}.}
+\gc{lean/ResidenceLoadShare.lean\#L10}{transfer share}, \gc{lean/ResidenceLoadShare.lean\#L21}{scaled test},
+\gc{lean/ResidenceLoadBand.lean\#L41}{first two rows}, \gc{lean/ResidenceLoadKinetic.lean\#L40}{last row}.}
 
 The \gc{335_release_load.md}{kinetic test} needs neither sensor occupancy nor the partition of OmpR-P.
 Its dilution coefficients stay fixed as $I/E$ increases, though $kP$ still depends on absolute concentration.
-The separate measurements motivating this band do not establish these kinetic inequalities.
+The lower limit $8.4E$ means $24\%$ phosphorylation at $I=35E$ and $12\%$ at $I=70E$.
+The separate measurements motivating the original band do not establish these kinetic inequalities.
 For $n\ge26$ an \gc{lean/ResidenceLoadFamily.lean\#L17}{exact family} with $m=E=1$, $I=4n$, $P=n$,
 $A=700$, $N=1$, $O=20$ and $k=220/(n-0.01)$ passes with $h=10a$ and $\alpha>n$.
 Here \gc{lean/ResidenceLoadOutside.lean\#L9}{$KT<1$} excludes every $M\le K$ in Theorem~\ref{thm:releaseflux},
