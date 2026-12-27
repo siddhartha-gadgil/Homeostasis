@@ -12,12 +12,17 @@ def independentTest (k : Fin 11 → ℝ) (Y M : ℝ) : Prop :=
   let S := (K+H)/(k 0*K)
   P ≤ 1 ∧ P+M*S+max 0 ((k 10+M)/K-1) ≤ 2.1
 
-theorem independent (k : Fin 11 → ℝ) (m E R f : ℝ) (x : State)
+theorem observed (k : Fin 11 → ℝ) (m E R f : ℝ) (x : State)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E,R])
     (hR : 35*E ≤ R) (hf : x 6+x 7 = f*R) (lo : 0.24 ≤ f) (hi : f ≤ 3/10)
     (M : ℝ) (hM : 0 < M) (hT : 1 ≤ M*delay k)
-    (htest : independentTest k (f*R) M) :
+    (Y : ℝ) (sy : x 6 ≤ Y)
+    (htest : let K := k 9+k 10
+             let H := k 8*Y
+             let P := H*k 10/(k 0*K)
+             let S := (K+H)/(k 0*K)
+             P ≤ 1 ∧ P+M*S+max 0 ((k 10+M)/K-1) ≤ 2.125) :
     Cut.ClassGlobal k m E R := by
   have hr : 0 < R := by linarith
   have he : x 0 + x 1 + x 2 + x 3 + x 5 + x 7 = E := congrFun tx 0
@@ -31,8 +36,8 @@ theorem independent (k : Fin 11 → ℝ) (m E R f : ℝ) (x : State)
   let q := freeze k x hk hx.1
   let P := q.H*k 10/(q.A*q.K)
   let S := (q.K+q.H)/(q.A*q.K)
-  have hH : q.H ≤ k 8*(f*R) :=
-    mul_le_mul_of_nonneg_left (by linarith [hx.1 7]) (hk 8).le
+  have hH : q.H ≤ k 8*Y :=
+    mul_le_mul_of_nonneg_left sy (hk 8).le
   have bp := div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hH (hk 10).le)
     (mul_pos q.hA q.hK).le
   have bs := div_le_div_of_nonneg_right (add_le_add (le_refl q.K) hH)
@@ -61,7 +66,7 @@ theorem independent (k : Fin 11 → ℝ) (m E R f : ℝ) (x : State)
     (one_div_pos.mpr q.hJ)
   have hw' : w ≤ 1 := by linarith only [time,mul_nonneg l.nonneg hcy.le]
   have hkq : q.K-k 9 = k 10 := by change k 9+k 10-k 9 = _; ring
-  have hz : l.a+l.extra+1.1*w ≤ 2.1 := by
+  have hz : l.a+l.extra+1.125*w ≤ 2.125 := by
     apply interpolate q.hK (hk 9).le l.nonneg hw time hM hT a.le _ p
     · rw [hkq]
       exact le_trans (add_le_add (add_le_add bp (mul_le_mul_of_nonneg_left bs hM.le))
@@ -83,6 +88,17 @@ theorem independent (k : Fin 11 → ℝ) (m E R f : ℝ) (x : State)
   rw [show (1:ℝ)/4*(2-(2-2*w)) = w/2 by ring] at b
   exact b
 
+theorem independent (k : Fin 11 → ℝ) (m E R f : ℝ) (x : State)
+    (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hE : 0 < E)
+    (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E,R])
+    (hR : 35*E ≤ R) (hf : x 6+x 7 = f*R) (lo : 0.24 ≤ f) (hi : f ≤ 3/10)
+    (M : ℝ) (hM : 0 < M) (hT : 1 ≤ M*delay k)
+    (htest : independentTest k (f*R) M) :
+    Cut.ClassGlobal k m E R := by
+  apply observed k m E R f x hk hm hE hx tx hR hf lo hi M hM hT (f*R) (by linarith [hx.1 7])
+  exact ⟨htest.1,htest.2.trans (by norm_num : (2.1:ℝ) ≤ 2.125)⟩
+
+#print axioms observed
 #print axioms independent
 end
 end GlobalEnvZ.Residence
