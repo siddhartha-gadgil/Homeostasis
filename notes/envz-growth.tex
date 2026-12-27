@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo cb81b9a2272d7c85d9090c587d55231ef39fd40a/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 610005a7db96ab3cfe43053a59ebcbf9c36065bb/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -8807,7 +8807,28 @@ Minimality gives visits from every point, and finite-time continuity and compact
 
 The maximizing supplies can differ from the original ones. Thus the \gc{285_last.md}{conditional result}
 locates a possible loss of reproducibility across an EnvZ titration without assuming a finite upper dose.
-It establishes neither an actual failure nor periodicity. The following transverse, adjoint and matrix measure conclusions at fixed supplies are separate analytical arguments.
+
+\begin{corollary}[Long transients on the stable side of a hypothetical failure]
+Under the preceding failure hypothesis there are fixed supplies and one nonnegative preparation for which
+the following holds. For either readout choose levels $a<c$ and a length $L>0$ as above.
+For any $N\in\mathbb N$ and $\epsilon>0$ there is an integer $j>2LN$ such that for every constant growth rate
+sufficiently close to $M$ from above, the readout visits both $o<a$ and $o>c$ in each interval
+$[2Li,2Li+L]$, $0\le i<N$. At time $j$ all eight concentrations are within $\epsilon$ of their initial values,
+and the trajectory ultimately converges to the positive equilibrium for that growth rate.
+\end{corollary}
+\begin{proof}
+Inside the obstruction choose a \gc{lean/AreaReturn.lean\#L12}{minimal nonempty compact subset} invariant
+forward under the time-one map. The cluster set of an integer-sampled orbit there is nonempty, compact and
+forward invariant by continuity. Minimality therefore gives \gc{lean/AreaReturn.lean\#L27}{arbitrarily late
+integer returns} near its start. Choose such a return and two strict readings in each of the finitely many
+intervals. All these tests \gc{lean/AreaTransient.lean\#L25}{persist by continuity} in growth.
+Maximality of $M$ gives convergence. See \gc{lean/AreaTransient.lean\#L47}{Area.long\_transients}.
+\end{proof}
+Synthesis tracks each choice of growth to keep the same target totals. The growth interval can shrink as
+more swings or closer returns are required. These \gc{288_transients.md}{conditional predictions}
+establish neither an actual failure nor periodicity.
+
+The following transverse, adjoint and matrix measure conclusions at fixed supplies are separate analytical arguments.
 
 \begin{theorem}[Transverse and adjoint conditions at the last failure]
 Fix arbitrary positive rates and totals. If global convergence fails for some $m\ge0$, it fails at a largest value $m_*$.
@@ -8837,7 +8858,7 @@ candidate would prove convergence for all growth rates at the chosen kinetics an
 The \gc{35_gap.md}{closedness of failure} and the
 \gc{40_diameter.md}{large dilution bound} give $m_*$.
 Take a minimal subset of a failing omega set. The
-\gc{156_last_failure.md}{proof} uses a recurrent point
+\gc{156_last_failure.md}{proof} uses the integer-time recurrence just proved
 in any such $K$. Along an integer near return take small disks normal to the flow, with the initial disk also used as the final target. The maps to successive disks are
 smooth with uniform derivative bounds since $|f|$ stays away from zero. Write $T_n$ for the linearization of the cyclic matching equations on $n$ disks.
 
