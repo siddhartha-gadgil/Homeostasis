@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo b02a23fb94f7cb01a16df3f9d38785b72ceff99a/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 46540c8528b0b54089e47bbb5a7157cd03b1ecac/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -8715,28 +8715,22 @@ $q=v+\OO(\varepsilon)$ uniformly.
 
 \Needspace{16\baselineskip}
 \subsection*{Slower modulation increases the leading mean deficit}
-Write $A_0=\gamma(E+Y)$, $B_0=\beta v_a k$ and use angle
-brackets for a period mean. A fixed waveform allows us to
-change the frequency while preserving its mean and range.
+Write $A_0=\gamma(E+Y)$, $B_0=\beta v_a k$ and use angle brackets for a period mean. A fixed waveform allows us to change the frequency while preserving its mean and range.
 
 \begin{theorem}[Frequency ordering]\label{thm:frequency}
-Set $\kappa(\tau)=K(\omega\varepsilon\tau)$ with $K$ smooth,
-nonconstant and of period one. In phase $\theta=\omega s$ put
+Set $\kappa(\tau)=K(\omega\varepsilon\tau)$ with $K$ smooth, nonconstant and of period one. In phase $\theta=\omega s$ put
 \[
  G(\theta)=\beta v_a(kd+YK(\theta)),\qquad
  R(G)=\frac{G+\sqrt{G^2+4A_0B_0}}{2B_0}.
 \]
-The mean $\langle Z\rangle$ decreases strictly with $\omega>0$,
-and
+The mean $\langle Z\rangle$ decreases strictly with $\omega>0$, and
 \[
  \lim_{\omega\downarrow0}\langle Z\rangle=\langle R(G)\rangle,
  \qquad \lim_{\omega\to\infty}\langle Z\rangle=R(\langle G\rangle).
 \]
 \end{theorem}
 
-For any two distinct fixed scaled frequencies, the slower
-waveform therefore gives lower mean free OmpR-P at sufficiently
-small positive growth. This follows from the uniform remainder
+For any two distinct fixed scaled frequencies, the slower waveform therefore gives lower mean free OmpR-P at sufficiently small positive growth. This follows from the uniform remainder
 in Theorem~\ref{thm:periodiclaw}.
 
 \textbf{Proof.} Following the symmetric matrix approach of
@@ -8744,9 +8738,7 @@ Liu, Lou and Song \cite{LLS}, put $c_0=\sqrt{A_0B_0}$ and
 \[
  H(\theta)=\begin{pmatrix}G(\theta)&c_0\\c_0&0\end{pmatrix}.
 \]
-The positive period matrix has a simple Perron eigenvalue.
-Its right and left eigenvectors give positive periodic
-columns $p,q$ with $q^\top p=1$ satisfying
+The positive period matrix has a simple Perron eigenvalue. Its right and left eigenvectors give positive periodic columns $p,q$ with $q^\top p=1$ satisfying
 $\omega p'=Hp-\lambda p$ and $-\omega q'=Hq-\lambda q$,
 where primes denote phase derivatives. Taking a ratio gives
 $Z=\sqrt{A_0/B_0}\,p_1/p_2$. Averaging the logarithmic
@@ -8765,11 +8757,8 @@ $w_i=\log(p_i/q_i)$ one obtains
        \log\frac{p_1q_2}{p_2q_1}\right\rangle\le0 .
  \end{aligned}
 \]
-Equality forces the forward and backward ratios to agree.
-Their opposite derivatives would then vanish, which requires
-constant $G$. At high frequency the phase derivative of $Z$
-is $\OO(1/\omega)$, so averaging gives the root at the mean.
-At low frequency the frozen root has logarithmic derivative
+Equality forces the forward and backward ratios to agree. Their opposite derivatives would then vanish, which requires constant $G$. At high frequency the phase derivative of $Z$
+is $\OO(1/\omega)$, so averaging gives the root at the mean. At low frequency the frozen root has logarithmic derivative
 $\OO(\omega)$ in slow time. Logarithmic contraction gives
 the mean of those roots in the limit.
 
@@ -8786,10 +8775,8 @@ $M\ge m_0$, attained at finite positive supplies. At these supplies the boundary
 in the prescribed class contains a nonempty compact minimal invariant set without stationary points. Every complete orbit in that set has the whole set as its forward limit set.
 \end{theorem}
 \begin{proof}
-Minimize $u=1/m$ over the closed complement of the extended open region for stable titrations
-in $[0,1/m_0]\times[0,I_0]$ with coordinates $(u,I)$. The gain test covers both axes, so the
-minimum has $u,I>0$. Failure of stability over the titration supplies a finite $E>0$ at
-\gc{lean/AreaCutoff.lean\#L93}{the largest failing growth rate}.
+Minimize $u=1/m$ over the closed complement of the extended open region for stable titrations in $[0,1/m_0]\times[0,I_0]$ with coordinates $(u,I)$. The gain test covers both axes, so the
+minimum has $u,I>0$. Failure of stability over the titration supplies a finite $E>0$ at \gc{lean/AreaCutoff.lean\#L93}{the largest failing growth rate}.
 
 By contraposition of the connected basin argument, a compact set of complete trajectories omitting the
 equilibrium meets its basin closure. A forward limit set from a point of intersection remains in that
@@ -8799,8 +8786,7 @@ nonempty intersection by compactness, invariant by uniqueness of complete trajec
 in the set. This proves \gc{lean/AreaMinimal.lean\#L102}{Area.last\_obstruction}. Every forward limit set
 there is nonempty and invariant, so minimality gives \gc{lean/AreaMinimal.lean\#L65}{recurrence}.
 \end{proof}
-On this minimal set, for each of \gc{lean/FlatSignal.lean\#L41}{$o=y$} and
-\gc{lean/FlatSignal.lean\#L50}{$o=y+h$}, there are two fixed levels $l<h$
+On this minimal set, for each of \gc{lean/FlatSignal.lean\#L41}{$o=y$} and \gc{lean/FlatSignal.lean\#L50}{$o=y+h$}, there are two fixed levels $l<h$
 and a length $T>0$. Every complete trajectory there visits both $o<l$ and $o>h$ in every interval of length $T$.
 Indeed constant output would force stationarity. Choose two neighbourhoods with separated outputs.
 Minimality gives visits from every point, and finite-time continuity and compactness give a common time bound.
@@ -8862,8 +8848,7 @@ Only one adjacent block of norm at most one enters each row, so
 \[
  \|T(dw)\|_1\le\frac{2}{1-r}\|Tw\|_\infty+(r^{-1}-1)\|dw\|_1 .
 \]
-Take $r$ close to one, then the residual small. Since $\|dw\|_1\ge1$,
-\gc{lean/VariationDual.lean\#L10}{finite-dimensional duality} gives unit covectors with arbitrarily small
+Take $r$ close to one, then the residual small. Since $\|dw\|_1\ge1$, \gc{lean/VariationDual.lean\#L10}{finite-dimensional duality} gives unit covectors with arbitrarily small
 \gc{lean/VariationTranspose.lean\#L61}{maximum transpose residual}. In the
 \gc{lean/VariationCochain.lean\#L43}{recentered limit}, the time column gives orthogonality.
 Testing the state columns on the velocity \gc{lean/VariationTransport.lean\#L48}{eliminates the phase multiplier},
@@ -8885,8 +8870,7 @@ Under the same hypothesis, a whole orbit $\xi$ in the minimal set carries a boun
 \]
 \end{corollary}
 \begin{proof}
-Put $P(t)=D\phi_t(\xi_0)$ and $z(t)=z_0P(t)^{-1}$. The flow law gives
-\gc{lean/VariationSamples.lean\#L10}{agreement at integers}. Compactness over the minimal set and a unit
+Put $P(t)=D\phi_t(\xi_0)$ and $z(t)=z_0P(t)^{-1}$. The flow law gives \gc{lean/VariationSamples.lean\#L10}{agreement at integers}. Compactness over the minimal set and a unit
 time interval gives \gc{lean/VariationSamples.lean\#L38}{boundedness between samples}. Differentiate \gc{lean/VariationTime.lean\#L40}{$z(t)P(t)=z_0$} using
 \gc{lean/VariationForward.lean\#L29}{$\dot P=Df(\xi)P$} to obtain the
 \gc{lean/VariationBack.lean\#L10}{adjoint equation}. Transport of the velocity gives orthogonality.
@@ -8907,17 +8891,14 @@ $x$ of this set and some $z$ nonzero on $\ker\mathcal C$, the field $f$ at growt
 \]
 \end{theorem}
 \begin{proof}
-Openness of stability and the dilution bound give a \gc{lean/VariationFixed.lean\#L8}{last failure}
-by compactness on a closed growth interval. The basin and adjoint arguments apply there.
+Openness of stability and the dilution bound give a \gc{lean/VariationFixed.lean\#L8}{last failure} by compactness on a closed growth interval. The basin and adjoint arguments apply there.
 The joint orbit of concentrations and covectors has \gc{lean/VariationLift.lean\#L57}{compact closure},
 invariant in both time directions by continuity of the flow and inverse derivative. Orthogonality extends
 to the closure. Maximize $G^2$ there. If the maximum is positive, the maximizing covector detects a
 redistribution and differentiation in time gives the \gc{lean/VariationCritical.lean\#L19}{stationarity identity}.
-Otherwise $G$ vanishes on the original orbit and its initial point suffices.
-See \gc{lean/VariationFixed.lean\#L26}{Variation.fixed\_obstruction}.
+Otherwise $G$ vanishes on the original orbit and its initial point suffices. See \gc{lean/VariationFixed.lean\#L26}{Variation.fixed\_obstruction}.
 \end{proof}
-Thus one can vary growth while adjusting synthesis to preserve both protein supplies. To
-\gc{lean/VariationFixed.lean\#L46}{prove stability at $m$}, for each $M\ge m$ either establish
+Thus one can vary growth while adjusting synthesis to preserve both protein supplies. To \gc{lean/VariationFixed.lean\#L46}{prove stability at $m$}, for each $M\ge m$ either establish
 stability directly or find one such $G$ whose displayed directional derivative never vanishes at eligible
 pairs on the prescribed class. The \gc{293_extrema.md}{criterion} supplies no such function in general.
 The candidate point can depend on $G$ and only the derivative along the dynamics must vanish.
@@ -8952,16 +8933,14 @@ and \gc{lean/VariationSupport.lean\#L16}{minimality gives equality} with $T$. Se
 \end{proof}
 
 \begin{corollary}[Strictness at one state or for a single association reaction] In coordinates $(a,z,t,h,c,r)$ with totals restored, write $d_b=e_c-e_r$ and $d_k=e_h-e_a$.
-Every probability satisfying the rank-one identities obeys
-\gc{lean/VariationReach.lean\#L83}{Binding.visible},
+Every probability satisfying the rank-one identities obeys \gc{lean/VariationReach.lean\#L83}{Binding.visible},
 $\int (z(d_b)^2+z(d_k)^2)\,d\mu>0$. At the last positive-growth failure $M$, the
 \gc{lean/VariationTransferTest.lean\#L12}{probability constructed above} satisfies
 $\int z(d_b)^2\,d\mu>0$, and some bounded entire adjoint detects $d_b$ at some time.
-If $J(O-A)<(A+M)O$, the same measure satisfies $\int z(d_k)^2\,d\mu>0$ and the same adjoint detects $d_k$, possibly at a different time.
+If $J(O-A)<(A+M)O$ or $(1-A/O)C<D+F+M$, the same measure satisfies $\int z(d_k)^2\,d\mu>0$ and the same adjoint detects $d_k$, possibly at a different time.
 To prove stability at $m>0$, for each $M\ge m$ either establish stability directly or choose a projection
-for each candidate equilibrium-free minimal set at the fixed supplies. Cover either
-\gc{lean/VariationRigidity.lean\#L35}{all eligible directions at one state} or
-\gc{lean/VariationTransferTest.lean\#L87}{all pairs with $z(d_b)\ne0$} across that set. Under the displayed comparison one may instead
+for each candidate equilibrium-free minimal set at the fixed supplies. Cover either \gc{lean/VariationRigidity.lean\#L35}{all eligible directions at one state} or
+\gc{lean/VariationTransferTest.lean\#L87}{all pairs with $z(d_b)\ne0$} across that set. Under either comparison one may instead
 \gc{lean/VariationTransferTest.lean\#L58}{cover all pairs with $z(d_k)\ne0$}. Each covered pair needs a test derivative positive there and nonnegative on the entire
 set of eligible pairs. The test may depend on the pair.
 \end{corollary}
@@ -8982,8 +8961,7 @@ Eliminating this binding term using $a>0$ gives the \gc{lean/VariationTransfer.l
  \mathcal DP=-AP+B(1+y/a)(Q-P),\quad
  \mathcal DQ=C(P-Q)+D(W-Q),\quad \mathcal DW=F(Q-W).
 \]
-If $G=\max(P^2,Q^2,W^2)$ vanishes, these relations force $z|_V=0$. At any maximizing component $s$,
-\gc{lean/VariationMaximum.lean\#L14}{$s\mathcal Ds\le0$}, hence $(s^2)'\ge2MG$.
+If $G=\max(P^2,Q^2,W^2)$ vanishes, these relations force $z|_V=0$. At any maximizing component $s$, \gc{lean/VariationMaximum.lean\#L14}{$s\mathcal Ds\le0$}, hence $(s^2)'\ge2MG$.
 For a covector detecting a redistribution, $G$ therefore \gc{lean/VariationGrowth.lean\#L12}{increases strictly in unit time}
 since a positive maximum before the right endpoint is impossible. Maximizing $G$ on the compact lifted
 orbit closure \gc{lean/VariationDetect.lean\#L12}{rules out permanent invisibility} for the bounded adjoint.
@@ -9002,20 +8980,32 @@ $X=(P,L,R,G,S)=(z_z-z_a,z_t-z_z,-z_t,z_c-z_r,z_a-z_c+\eta z_r)$. Then $z_z-z_c=S
 \end{aligned}
 \]
 The entries sum to $(\eta-1)z_r$, so \gc{lean/VariationSigned.lean\#L27}{$H=\|X\|_1\ge2|P|$}.
-Pair the rows with the fixed current signs. Each nonnegative transition cancels or loses mass, leaving
+Under the first comparison pair the rows with the fixed current signs. Each nonnegative transition cancels or loses mass, leaving
 \gc{lean/VariationColumns.lean\#L27}{$\operatorname{sgn}(X)\cdot\mathcal DX\le2(J\theta-A)_+|P|<MH$}
 since $J\theta<A+M$ and $H>0$ whenever $z|_V\ne0$. Thus the touching signed sum increases to the right.
-The same \gc{lean/VariationRemoval.lean\#L50}{unit-time argument} for $H^2$ proves
-\gc{lean/VariationBoth.lean\#L29}{adjoint detection} and \gc{lean/VariationBoth.lean\#L18}{strict integral positivity}.
+This yields \gc{lean/VariationRemoval.lean\#L49}{strict unit-time increase} of $H^2$.
 
-At the last failure every nonnegative test derivative vanishes throughout the support. By
-\gc{295_support.md}{projection}, some direction at each state
+For the ATP comparison it remains to consider $\rho=A/O\le1$. Replace $S$ by $Y=z_z-z_c$.
+Differentiating $z_r=\rho P$ gives $\rho\delta=\beta G$ for $\delta=\mathcal DP$, and $L+R+G+Y=-\rho P$.
+Thus $H_*=(2-\rho)|P|+|L|+|R|+|G|+|Y|\ge2|L|$. With $s_i=\operatorname{sgn}(i)$ and $s_0=1$,
+discarding nonpositive transfers gives the \gc{lean/VariationSlowRows.lean\#L68}{signed upper bound}
+\[
+ (2-\rho)s_P\delta+(s_Y-s_L)(AP+\delta)-\rho|\delta|+D(s_R-s_L)L+F(s_L-s_R)R .
+\]
+If $s_L\ne s_P$, both $s_P\delta$ and $s_P(AP+\delta)$ are nonpositive. If $s_L=s_P\ne s_Y$, the first
+three terms sum to at most zero. Only equal signs with $s_P\delta>0$ can give a gain. Then $G$ shares that sign, forcing $R$ opposite with $|R|\ge|L|>0$. The bound is then at most
+\gc{lean/VariationSlowSign.lean\#L74}{$2((1-\rho)C-D-F)|L|<MH_*$}.
+Hence \gc{lean/VariationSlowGrowth.lean\#L39}{$H_*^2$ increases strictly in unit time} as well. In either case compactness and the shift identity again give
+\gc{lean/VariationBoth.lean\#L49}{adjoint detection} and \gc{lean/VariationBoth.lean\#L39}{strict integral positivity}.
+
+At the last failure every nonnegative test derivative vanishes throughout the support. By \gc{295_support.md}{projection}, some direction at each state
 \gc{lean/VariationRigidity.lean\#L12}{annihilates all such derivatives simultaneously}.
 Some support pair detects the chosen binding direction. Each covering thus gives a contradiction.
 \end{proof}
 Thus a hypothetical failure must register in the adjoint through \gc{297_transfer.md}{association of EnvZ-P with free OmpR}.
-For \gc{298_removal.md}{ADP-bound EnvZ binding free OmpR-P}, one can check the comparison at $m$.
-It holds for every positive growth if ADP release satisfies $A\ge JO/(J+O)$. Neither a cellular rate ordering nor a response size follows. Finding the tests for arbitrary kinetics remains open.
+For \gc{298_removal.md}{ADP-bound EnvZ binding free OmpR-P}, either comparison can be checked at $m$. ADP release $A\ge JO/(J+O)$ suffices at every positive growth. So does
+\gc{299_atp.md}{$C\le D+F$}, meaning entry into ATP-bound EnvZ is no faster than ATP release and autophosphorylation combined, regardless of transfer catalysis $J$.
+These comparisons alone establish neither convergence nor an experimental response size. Their applicability in cells requires kinetic data. Finding the tests for arbitrary kinetics remains open.
 Polarization of the \gc{294_measure.md}{rank-one identities} recovers cross terms. The next analytical result
 treats every minimal set and normalizes a Euclidean matrix measure to unit trace, which may require rescaling.
 
