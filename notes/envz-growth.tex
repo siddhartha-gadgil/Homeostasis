@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 4e39a45666908a29d895d438e3f7cbb3ae1c9179/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo b85461336be5d4f4f10832cbf6770bcf1dc61f77/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -10262,20 +10262,20 @@ The same compactness and \gc{lean/NetCubeExcessRegion.lean\#L105}{interpolation}
 give \gc{lean/NetCubeExcessCone.lean\#L18}{all four tests} on one neighborhood.
 \end{proof}
 \begin{theorem}[Globally stable quarter phosphorylation at every pair of totals]
-For any $E,I,m>0$ let $s=\min(E/22,I/800)$. The profile
+For any $E,I,m>0$ take any $0<s\le\min(E/22,I/800)$. The profile
 \[
  (a,z,t,p,r,c,y,h)=(s,2s,5s,E-12s,3I/4-3s,3s,I/4-s,s)
 \]
-has \gc{lean/NetRatioCubeTotals.lean\#L19}{$(y+h)/I=1/4$}.
+has \gc{lean/NetRatioCubeLoadTotals.lean\#L14}{$(y+h)/I=1/4$}.
 For every positive rate vector making it steady it is
-\gc{lean/NetRatioCubeTotals.lean\#L29}{globally asymptotically stable},
+\gc{lean/NetRatioCubeLoadTotals.lean\#L24}{globally asymptotically stable},
 with attraction uniform on compact sets of nonnegative starts at fixed rates.
-One may \gc{lean/NetRatioCubeTotals.lean\#L56}{prescribe $A,D,U,N,O>0$ independently}
+One may \gc{lean/NetRatioCubeLoadTotals.lean\#L43}{prescribe $A,D,U,N,O>0$ independently}
 and solve the six remaining balances as above.
 \end{theorem}
 \begin{proof}
-For $s=I/800$ use the \gc{lean/NetCubeExcessRatio.lean\#L14}{preceding donor family}.
-Otherwise work in units of $s=E/22$. Put $L=I/(800s)\ge1$, $M=mL$.
+Work in units of $s$, so $L=I/(800s)\ge1$ and the donor level $p_+=E/s-12\ge10$ vary independently.
+Put $M=mL$ and first take $p_+=10$.
 The reference free pools are $600L-3,200L-1$, and $3J=O+200M$, $5F=3J+13m$.
 Divide $V,r',y'$ by $L$ in Theorem~\ref{thm:widecone}, retaining their names.
 Multiply $1-i,1-n$ by $1-1/(200L)$ and the last velocity by $L$.
@@ -10296,11 +10296,30 @@ $(24000M/O,88,39,200J/(J+m),8000M/(O+m),1)$.
 Absorb $(40M-O)HV$ by $M(V^2+1600H^2)/2$.
 The \gc{lean/NetRatioCubeLow.lean\#L37}{48 checks} at endpoints of $\ell,d,m/M,O/M$
 and the three pool vertices leave $MV^2/2$.
-\gc{lean/NetRatioCubeGlobal.lean\#L36}{Stationary averaging} finishes both cases.
+
+For larger $p_+$ use the same donor interpolation as above.
+\gc{lean/NetRatioCubeLoadScale.lean\#L28}{Replace $r'$ by $10r'/p_+$} and put
+$\rho=m(p_+-10)/(5(F+m))$. The velocity becomes $\mathcal D+\rho\mathcal T$,
+where $\mathcal T$ contains only the two replacement rows from the donor proof.
+Let $S_0$ retain the $X$ multiplier of $Q$, omit $Y,Z$ and retain the last block
+for low removal or use the \gc{lean/NetRatioCubeLimit.lean\#L12}{adjusted block} for high removal.
+Restoring the $Y,Z$ rows of $Q$ in $S_0$ and replacing those of $\mathcal D$ by those of $\mathcal T$
+gives $Q_\infty,\mathcal D_\infty$. The \gc{lean/NetRatioCubeLoadRule.lean\#L18}{identity}
+\[
+ ((Q+\rho S_0)v)^\top(\mathcal D+\rho\mathcal T)v
+ =(Qv)^\top\mathcal Dv+\rho(Q_\infty v)^\top\mathcal D_\infty v
+\]
+gives the same estimate after division by $1+\rho$, with
+\gc{lean/NetRatioCubeLoadLift.lean\#L38}{symmetric physical storage}.
+The second endpoint passes the same \gc{lean/NetRatioCubeLimitLow.lean\#L37}{48}
+and \gc{lean/NetRatioCubeLimitInside.lean\#L57}{288 checks}.
+\gc{lean/NetRatioCubeLoadGlobal.lean\#L37}{Stationary averaging} concludes the proof.
 \end{proof}
-Even as $E/I\to0$ a fixed sensor partition supports this output while the complexed
-regulator fraction $4s/I$ vanishes. The \gc{350_all_totals.md}{constructed kinetics}
-generally change with abundance. The theorem leaves the effect of changing totals at fixed rates open.
+At fixed totals the complexed regulator $c+h=4s$ spans $(0,\min(2E/11,I/200)]$.
+Free OmpR-P is $I/4-s$ and the free EnvZ-P fraction approaches one as $s\downarrow0$.
+Thus identical pooled output can accompany different sensor partitions.
+Six \gc{351_variable_partition.md}{rates set by balance} can vary along this family,
+with no common settling-time guarantee as $s\downarrow0$.
 
 \begin{theorem}[Independent variation of both association rates]
 For $m>0$ use $1/m$ as the time unit, dividing all kinetic constants including $b,k$ by $m$.
