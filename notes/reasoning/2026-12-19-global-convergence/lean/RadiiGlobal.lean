@@ -61,7 +61,7 @@ theorem frame (hk : ∀ i, 0 < k i) (hm : 0 < m)
       rw [g]
       linarith only [mul_pos j hm,mul_pos p hm]
     linarith only [v,congrArg (fun x => k 7*x) ep,congrArg (fun x => k 7*x) eq]
-  · exact po.trans eq.ge
+  · exact Or.inl (po.trans eq.ge)
   · apply le_of_mul_le_mul_left _ hm
     change m*(P/m) ≤ m*(Q/m+1)
     linarith only [ep,eq,pm]
@@ -70,7 +70,8 @@ theorem criterion (hk : ∀ i, 0 < k i) (hm : 0 < m)
     (h : 2*(k 0*secondRate k m+k 1*firstRate k m) ≤ m^2) :
     Test k m (firstRate k m/m) (secondRate k m/m) ((delivery k m)/((delivery k m)+k 7+m))
       (max (firstRate k m/m+(delivery k m)/((delivery k m)+k 7+m)) (secondRate k m/m)) := by
-  refine ⟨frame hk hm,le_rfl,?_⟩
+  refine ⟨frame hk hm,?_,le_rfl,?_⟩
+  · rw [mul_div_cancel₀ _ hm.ne']; exact le_max_left _ _
   let P := firstRate k m
   let Q := secondRate k m
   have ep : m*(P/m) = P := by field_simp

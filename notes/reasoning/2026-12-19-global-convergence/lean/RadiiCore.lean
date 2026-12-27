@@ -32,7 +32,8 @@ theorem Frame.fit (a : Frame k m M N d L) (hx : 0 ≤ x) (hp : 0 ≤ p)
 theorem Frame.strict (t : Frame k m M N d L) (h : Area.Support k m E R S)
     (hp : Growth.PositiveSteady k m E R p) {s : ℝ} (ps : 0 < s)
     (bound : ∀ y ∈ S, |stock (y-p)| ≤ s)
-    (mx : ∀ y ∈ S, ∀ i j, ratio k m M N d L p y i j ≤ s) (hx : x ∈ S) (fit : Reserve M N d L p x) :
+    (mx : ∀ y ∈ S, ∀ i j, ratio k m M N d L p y i j ≤ s) (hx : x ∈ S) (fit : Reserve M N d L p x)
+    (guard : Safe k m N (k 8*p 6)) :
     ∀ i j, node (x-p) i-node (x-p) j < (w k m M N d L i+w k m M N d L j)*s := by
   have xp : 0 ≤ p := fun i => (hp.1 i).le
   have tx := (h.totals _ hx).trans (Critical.equilibrium_totals t.growth p hp.2).symm
@@ -41,7 +42,7 @@ theorem Frame.strict (t : Frame k m M N d L) (h : Area.Support k m E R S)
     rw [mul_comm]
     exact (div_le_iff₀ (add_pos (t.wp i) (t.wp j))).mp (mx y hy i j)
   obtain ⟨l,u⟩ := abs_le.mp (bound x hx)
-  apply t.no_pair (t.rates (h.nn _ hx) xp) (t.fit _ _ fit) _ ps l u (box x hx)
+  apply t.no_pair (t.rates (h.nn _ hx) xp) (t.fit _ _ fit) guard _ ps l u (box x hx)
   intro i j tie
   obtain ⟨z,hz,hd,hs⟩ := h.curve x hx
   have peak : IsLocalMax (fun r => node (z r-p) i-node (z r-p) j) 0 := by
@@ -75,7 +76,7 @@ theorem Test.singleton (t : Test k m M N d L) (h : Area.Support k m E R S)
     simpa using q
   by_contra! pos
   have strict := fun z hz => t.strict h hp pos bound box (x := z) hz
-    (full_reserve t.full (fun i => (hp.1 i).le) (h.nn _ hz))
+    (full_reserve t.full (fun i => (hp.1 i).le) (h.nn _ hz)) (safe_full t.pos t.growth t.cap _)
   have lt : ratio k m M N d L p x i j < s := by
     apply (div_lt_iff₀ (add_pos (t.wp i) (t.wp j))).mpr
     rw [mul_comm]

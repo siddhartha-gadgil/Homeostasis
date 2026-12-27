@@ -16,7 +16,8 @@ def delta (u : Six) (X t : ℝ) (i : Fin 6) := u i-u 5+t*X
 def correction (k : Nine.Rates) (u : Six) (X t : ℝ) :=
   t*k 1*(u 0-u 3)+(k 0+k 1)*(t*X)
 
-theorem Shift.upper (h : Shift k m M N d L t) (r : Rates) (fit : Fit r M N d L) (u : Six) {X s : ℝ}
+theorem Shift.upper (h : Shift k m M N d L t) (r : Rates) (fit : Fit r M N d L)
+    (guard : r.h*(1-slack k m N)-r.n*slack k m N < m*(N+slack k m N)) (u : Six) {X s : ℝ}
     (ps : 0 < s) (lx : -s ≤ X) (ux : X ≤ s)
     (mx : ∀ i j, u i-u j < (w k m M N d L i+w k m M N d L j)*s)
     (bound : ∀ i, delta u X t i ≤ (w k m M N d L i+(t-N))*s)
@@ -30,7 +31,7 @@ theorem Shift.upper (h : Shift k m M N d L t) (r : Rates) (fit : Fit r M N d L) 
     unfold c
     linarith only [this]
   have e : u i = c+w k m M N d L i*s := by unfold c; unfold delta at tie; linarith only [tie]
-  have row := (h.face r fit u ps lx ux box).1 i e
+  have row := (h.face r fit guard u ps lx ux box).1 i e
   have a := mx 3 0
   have b := mx i 5
   change u i-u 5 < (w k m M N d L i+N)*s at b
@@ -44,7 +45,8 @@ theorem Shift.upper (h : Shift k m M N d L t) (r : Rates) (fit : Fit r M N d L) 
     mul_lt_mul_of_pos_left low (add_pos (h.pos 0) (h.pos 1)),
     mul_lt_mul_of_pos_left aa (mul_pos pt (h.pos 1))]
 
-theorem Shift.gap (h : Shift k m M N d L t) (r : Rates) (fit : Fit r M N d L) (u : Six) {X s : ℝ}
+theorem Shift.gap (h : Shift k m M N d L t) (r : Rates) (fit : Fit r M N d L)
+    (guard : r.h*(1-slack k m N)-r.n*slack k m N < m*(N+slack k m N)) (u : Six) {X s : ℝ}
     (ps : 0 < s) (mx : ∀ i j, u i-u j < (w k m M N d L i+w k m M N d L j)*s)
     (bound : ∀ i, |delta u X t i| ≤ (w k m M N d L i+(t-N))*s)
     (i : Fin 6) (eq : flow k r u X i-correction k u X t = m*delta u X t i) :
@@ -59,7 +61,7 @@ theorem Shift.gap (h : Shift k m M N d L t) (r : Rates) (fit : Fit r M N d L) (u
   intro a
   rcases le_total 0 (delta u X t i) with z|z
   · rw [abs_of_nonneg z] at a
-    exact (h.upper r fit u ps lx ux mx (fun j => (abs_le.mp (bound j)).2) i a).ne eq
+    exact (h.upper r fit guard u ps lx ux mx (fun j => (abs_le.mp (bound j)).2) i a).ne eq
   rw [abs_of_nonpos z] at a
   have rev (j) : delta (-u) (-X) t j = -delta u X t j := by simp [delta]; ring
   have neg (j l) : (-u) j-(-u) l < (w k m M N d L j+w k m M N d L l)*s := by
@@ -67,7 +69,7 @@ theorem Shift.gap (h : Shift k m M N d L t) (r : Rates) (fit : Fit r M N d L) (u
     linarith only [mx l j]
   have down (j) : delta (-u) (-X) t j ≤ (w k m M N d L j+(t-N))*s := by
     rw [rev]; linarith only [(abs_le.mp (bound j)).1]
-  have e := h.upper r fit (-u) ps (by linarith : -s ≤ -X) (by linarith) neg down i ((rev i).trans a)
+  have e := h.upper r fit guard (-u) ps (by linarith : -s ≤ -X) (by linarith) neg down i ((rev i).trans a)
   have fr : flow k r (-u) (-X) i = -flow k r u X i := by fin_cases i <;> simp [flow] <;> ring
   have cr : correction k (-u) (-X) t = -correction k u X t := by simp [correction]; ring
   rw [fr,cr,rev] at e

@@ -4,7 +4,8 @@ open Nine LeanTheory.CRN.Design LeanTheory.CRN.Design.Phase Set Filter Topology
 noncomputable section
 variable {k : Nine.Rates} {m E R M N d L : ℝ} {x p : Species} {S : Set Species}
 
-theorem Frame.no_pair (h : Frame k m M N d L) (r : Rates) (fit : Fit r M N d L) (u : Six) {X s : ℝ}
+theorem Frame.no_pair (h : Frame k m M N d L) (r : Rates) (fit : Fit r M N d L)
+    (guard : r.h*(1-slack k m N)-r.n*slack k m N < m*(N+slack k m N)) (u : Six) {X s : ℝ}
     (ps : 0 < s) (lx : -s ≤ X) (ux : X ≤ s)
     (mx : ∀ i j, u i-u j ≤ (w k m M N d L i+w k m M N d L j)*s)
     (eq : ∀ i j, u i-u j = (w k m M N d L i+w k m M N d L j)*s →
@@ -19,8 +20,8 @@ theorem Frame.no_pair (h : Frame k m M N d L) (r : Rates) (fit : Fit r M N d L) 
     change -u a ≤ _
     unfold c
     linarith only [mx i a,e]
-  obtain ⟨l,el,sl⟩ := (h.face r fit u ps lx ux box).2 i (by unfold c; linarith only [e])
-  have sj := (h.face r fit (-u) ps (by linarith : -s ≤ -X) (by linarith) low).1 j
+  obtain ⟨l,el,sl⟩ := (h.face r fit guard u ps lx ux box).2 i (by unfold c; linarith only [e])
+  have sj := (h.face r fit guard (-u) ps (by linarith : -s ≤ -X) (by linarith) low).1 j
     (by change -u j = _; unfold c; ring)
   have neg : flow k r (-u) (-X) j = -flow k r u X j := by
     fin_cases j <;> simp [flow] <;> ring
@@ -34,7 +35,7 @@ theorem Test.feedback_gap (h : Test k m M N d L) (u : Six) {X s : ℝ}
   have b := mx 4 5
   have c := mx 0 3
   have e := mx 5 4
-  simp [w] at a b c e
+  simp [w,slack_full (h.pos 10) h.cap] at a b c e
   have z := mul_le_mul_of_nonneg_right h.inlet_bound.2.1 ps.le
   have p : 0 < m+k 0+k 1 := add_pos (add_pos h.growth (h.pos 0)) (h.pos 1)
   have f := mul_le_mul_of_nonneg_right h.feedback ps.le

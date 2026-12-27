@@ -4,7 +4,7 @@ open Nine LeanTheory.CRN.Design LeanTheory.CRN.Design.Phase Set Filter Topology
 noncomputable section
 variable {k : Nine.Rates} {m E R M d : ℝ} {x p : Species} {S : Set Species}
 
-theorem link {f t o : ℝ} (pf : 0 < f) (he : 0 < E) (ho : o ≤ 10)
+theorem link {f t o : ℝ} (pf : 0 < f) (he : 0 < E) (ho : o ≤ 201/20)
     (a : f ≤ 9/5*(1+(1+f)*t)) (pn : 0 ≤ p 3) (xn : 0 ≤ x 4)
     (don : (1+f)*p 3 ≤ f*E) (ret : (329/10-9*t)*E ≤ x 4) (pt : 0 ≤ t) :
     Reserve (223/100) o ((f-223/100)/(1+f)) (223/100*(1+t)) p x := by
@@ -27,10 +27,10 @@ theorem link {f t o : ℝ} (pf : 0 < f) (he : 0 < E) (ho : o ≤ 10)
   linarith only [loss,mul_le_mul_of_nonneg_right don (sub_nonneg.mpr l),
     mul_le_mul_of_nonneg_left cost pf.le]
 
-theorem serial_frame (hk : ∀ i, 0 < k i) (hm : 0 < m) (fast : 223/100 ≤ k 10/m)
+theorem serial_frame (hk : ∀ i, 0 < k i) (hm : 0 < m) {N : ℝ} (fast : 223/100 ≤ N) (upper : N ≤ k 10/m)
     (margin : 2*(k 0*(k 0+k 1)+k 1*(223/100*m)) ≤ m^2) :
     let f := delivery k m/m
-    Shift k m (223/100) (k 10/m) ((f-223/100)/(1+f)) (223/100*(1+m/k 7)) (k 10/k 0) := by
+    Shift k m (223/100) N ((f-223/100)/(1+f)) (223/100*(1+m/k 7)) (k 10/k 0) := by
   intro f
   have a := hk 0
   have b := hk 1
@@ -39,7 +39,7 @@ theorem serial_frame (hk : ∀ i, 0 < k i) (hm : 0 < m) (fast : 223/100 ≤ k 10
   have pf : 0 < f := div_pos (delivery_pos hk hm) hm
   let d := (f-223/100)/(1+f)
   have e : d*(1+f) = f-223/100 := div_mul_cancel₀ _ (by positivity)
-  refine ⟨⟨hk,hm,by norm_num,?_,?_,?_,?_,?_,?_,div_pos o hm,by linarith⟩,
+  refine ⟨⟨hk,hm,by norm_num,?_,?_,?_,?_,?_,?_,by linarith,by linarith⟩,
     div_mul_cancel₀ _ a.ne',?_,?_⟩
   · change 0 < 223/100+d
     apply pos_of_mul_pos_left _ (show 0 ≤ 1+f by positivity)
@@ -51,10 +51,12 @@ theorem serial_frame (hk : ∀ i, 0 < k i) (hm : 0 < m) (fast : 223/100 ≤ k 10
     rw [show delivery k m = f*m from (div_mul_cancel₀ _ hm.ne').symm]
     linarith only [congrArg (fun z => z*m) e]
   · linarith only [div_mul_cancel₀ m j.ne']
-  · exact (show m*(k 10/m) = k 10 by field_simp).ge
-  · apply div_lt_div_of_pos_left o a
+  · exact Or.inr fast
+  · apply lt_of_le_of_lt upper
+    apply div_lt_div_of_pos_left o a
     by_contra! hi
     linarith only [margin,mul_pos b hm,mul_pos a b,pow_le_pow_left₀ hm.le hi 2,sq_pos_of_pos hm]
+  apply le_trans (mul_le_mul_of_nonneg_left upper (by positivity))
   field_simp
   linarith only [margin]
 

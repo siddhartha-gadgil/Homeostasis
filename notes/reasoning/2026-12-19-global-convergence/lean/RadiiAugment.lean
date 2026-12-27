@@ -48,7 +48,8 @@ theorem distance_peak (h : Area.Support k m E R S) (hx : x ∈ S) (i : Fin 6)
   exact e.hasDerivAt_eq_zero a
 
 theorem Shift.singleton (a : Shift k m M N d L t) (h : Area.Support k m E R S)
-    (hp : Growth.PositiveSteady k m E R p) (fit : ∀ z ∈ S, Reserve M N d L p z) : ∀ y ∈ S, y = p := by
+    (hp : Growth.PositiveSteady k m E R p)
+    (guard : Safe k m N (k 8*p 6)) (fit : ∀ z ∈ S, Reserve M N d L p z) : ∀ y ∈ S, y = p := by
   obtain ⟨x,hx,i,j,mx⟩ := maximum h p M N d L
   let W (l) := w k m M N d L l+(t-N)
   have pw (l) : 0 < W l := add_pos (a.wp l) (sub_pos.mpr a.room)
@@ -77,7 +78,7 @@ theorem Shift.singleton (a : Shift k m M N d L t) (h : Area.Support k m E R S)
     have q := (div_le_iff₀ (add_pos (a.wp u) (a.wp v))).mp ((box z hz u v).trans ns)
     simpa using q
   by_contra! pos
-  have strict := fun z hz => a.strict h hp pos abs box (x := z) hz (fit z hz)
+  have strict := fun z hz => a.strict h hp pos abs box (x := z) hz (fit z hz) guard
   have lt : ratio k m M N d L p x i j < s := by
     apply (div_lt_iff₀ (add_pos (a.wp i) (a.wp j))).mpr
     rw [mul_comm]
@@ -93,7 +94,7 @@ theorem Shift.singleton (a : Shift k m M N d L t) (h : Area.Support k m E R S)
   have xp : 0 ≤ p := fun i => (hp.1 i).le
   have row := a.drift (E := E) (R := R) (h.nn _ (hy l)) xp (totals _ (hy l)) l
   rw [show velocity k m E R p = 0 from funext hp.2,sub_zero,zero] at row
-  exact (a.gap _ (a.fit (h.nn _ (hy l)) xp (fit _ (hy l))) _ pos (strict _ (hy l)) (bound _ (hy l)) l (sub_eq_zero.mp row.symm)).ne atTop
+  exact (a.gap _ (a.fit (h.nn _ (hy l)) xp (fit _ (hy l))) guard _ pos (strict _ (hy l)) (bound _ (hy l)) l (sub_eq_zero.mp row.symm)).ne atTop
 
 #print axioms Shift.singleton
 end

@@ -35,11 +35,12 @@ structure Frame (k : Nine.Rates) (m M N d L : ℝ) : Prop where
   hi : d ≤ 1
   kinase : delivery k m*(1-d) ≤ m*(M+d)
   transfer : k 7*(L-M) ≤ m*M
-  removal : k 10 ≤ m*N
+  removal : k 10 ≤ m*N ∨ M ≤ N
   second : 0 < N
   range : M ≤ N+1
 
 structure Test (k : Nine.Rates) (m M N d L : ℝ) : Prop extends Frame k m M N d L where
+  cap : k 10 ≤ m*N
   full : max (M+d) N ≤ L
   feedback : 2*(k 0*N+k 1*M) ≤ m
 
@@ -67,7 +68,36 @@ theorem Frame.inlet_bound (h : Frame k m M N d L) :
   apply le_of_mul_le_mul_right _ (show 0 < k 2+k 3+m by positivity)
   linarith only [q,congrArg (fun z => k 4*z) e]
 
-def w (k : Nine.Rates) (m M N d L : ℝ) : Six := ![inlet k m M d,M+d,L,M,N+1,N]
+def slack (k : Nine.Rates) (m N : ℝ) := min 1 (m*N/k 10)
+
+def Safe (k : Nine.Rates) (m N y : ℝ) :=
+  y*(1-slack k m N)-k 9*slack k m N < m*(N+slack k m N)
+
+theorem slack_full (o : 0 < k 10) (cap : k 10 ≤ m*N) : slack k m N = 1 :=
+  min_eq_left ((one_le_div o).mpr cap)
+
+theorem safe_full (hk : ∀ i, 0 < k i) (hm : 0 < m) (cap : k 10 ≤ m*N) (y : ℝ) :
+    Safe k m N y := by
+  rw [Safe,slack_full (hk 10) cap]
+  linarith only [hk 9,hk 10,hm,cap]
+
+theorem automatic (hk : ∀ i, 0 < k i) (hm : 0 < m) (y : ℝ) :
+    Safe k m (k 10/m) y :=
+  safe_full hk hm (show k 10 ≤ m*(k 10/m) by rw [mul_div_cancel₀ _ hm.ne']) y
+
+theorem Frame.space (h : Frame k m M N d L) :
+    0 < slack k m N ∧ k 10*slack k m N ≤ m*N ∧ M ≤ N+slack k m N := by
+  have p := h.pos 10
+  have q := div_pos (mul_pos h.growth h.second) p
+  have a : 0 < slack k m N := lt_min one_pos q
+  refine ⟨a,?_,?_⟩
+  · rw [mul_comm]
+    exact (le_div_iff₀ p).mp (min_le_right _ _)
+  rcases h.removal with u|u
+  · rw [slack_full p u]; exact h.range
+  linarith only [u,a]
+
+def w (k : Nine.Rates) (m M N d L : ℝ) : Six := ![inlet k m M d,M+d,L,M,N+slack k m N,N]
 
 def flow (k : Nine.Rates) (r : Rates) (u : Six) (X : ℝ) : Six :=
   ![k 2*(u 3-u 0-X)+k 3*(u 1-u 0),
@@ -79,6 +109,7 @@ def flow (k : Nine.Rates) (r : Rates) (u : Six) (X : ℝ) : Six :=
 
 theorem Frame.wp (h : Frame k m M N d L) (i) : 0 < w k m M N d L i := by
   have := h.inlet_bound.1
+  have := h.space.1
   have := h.base
   have := h.second
   have := h.lo
@@ -87,7 +118,8 @@ theorem Frame.wp (h : Frame k m M N d L) (i) : 0 < w k m M N d L i := by
 
 def Fit (r : Rates) (M N d L : ℝ) := r.g*(M+d-L)+r.v*(N-L) ≤ 0
 
-theorem Frame.face (h : Frame k m M N d L) (r : Rates) (fit : Fit r M N d L) (u : Six) {X s c : ℝ}
+theorem Frame.face (h : Frame k m M N d L) (r : Rates) (fit : Fit r M N d L)
+    (guard : r.h*(1-slack k m N)-r.n*slack k m N < m*(N+slack k m N)) (u : Six) {X s c : ℝ}
     (ps : 0 < s) (lx : -s ≤ X) (ux : X ≤ s)
     (box : ∀ i, u i ≤ c+w k m M N d L i*s) :
     (∀ i, u i = c+w k m M N d L i*s → flow k r u X i ≤ m*w k m M N d L i*s) ∧
@@ -103,7 +135,7 @@ theorem Frame.face (h : Frame k m M N d L) (r : Rates) (fit : Fit r M N d L) (u 
   have us := mul_le_mul_of_nonneg_right h.hi ps.le
   have ms := mul_pos (mul_pos h.growth h.base) ps
   have ns := mul_pos (mul_pos h.growth h.second) ps
-  have mn := mul_le_mul_of_nonneg_right h.range ps.le
+  have mn := mul_le_mul_of_nonneg_right h.space.2.2 ps.le
   have s1 := mul_le_mul_of_nonneg_right h.link ps.le
   have s3 := mul_pos (mul_pos h.growth (h.base.trans_le h.link)) ps
   let Z := inlet k m M d
@@ -127,12 +159,13 @@ theorem Frame.face (h : Frame k m M N d L) (r : Rates) (fit : Fit r M N d L) (u 
     have a2 := mul_le_mul_of_nonneg_left (show u 5-u 2 ≤ (N-L)*s by linarith only [o,e]) v
     have a3 := mul_nonpos_of_nonneg_of_nonpos a (show u 3-u 2 ≤ 0 by linarith only [q,e,s1])
     linarith only [a1,a2,a3,mul_le_mul_of_nonneg_right fit ps.le,s3]
-  have fifth (e : u 4 = c+(N+1)*s) : flow k r u X 4 < m*(N+1)*s := by
+  have fifth (e : u 4 = c+(N+slack k m N)*s) : flow k r u X 4 < m*(N+slack k m N)*s := by
     simp [flow]
-    exact lt_of_le_of_lt (add_nonpos (add_nonpos
-      (mul_nonpos_of_nonneg_of_nonpos l (by linarith))
-      (mul_nonpos_of_nonneg_of_nonpos b (by linarith)))
-      (mul_nonpos_of_nonneg_of_nonpos y (by linarith))) (by linarith [mul_pos h.growth ps])
+    have a1 := mul_nonpos_of_nonneg_of_nonpos l (show u 3-u 4 ≤ 0 by linarith only [q,mn,e])
+    have a2 := mul_le_mul_of_nonneg_left (show u 5-u 4 ≤ -(slack k m N)*s by linarith only [o,e]) b
+    have a3 := mul_le_mul_of_nonneg_left
+      (show u 5+X-u 4 ≤ (1-slack k m N)*s by linarith only [o,e,ux]) y
+    linarith only [a1,a2,a3,mul_lt_mul_of_pos_right guard ps]
   have second (e : u 1 = c+(M+d)*s) : flow k r u X 1 ≤ m*(M+d)*s ∧
       (flow k r u X 1 < m*(M+d)*s ∨ u 0 = c+Z*s) := by
     simp [flow]
@@ -155,9 +188,9 @@ theorem Frame.face (h : Frame k m M N d L) (r : Rates) (fit : Fit r M N d L) (u 
     intro ne
     linarith only [mul_lt_mul_of_pos_left (lt_of_le_of_ne p ne) (h.pos 7),congrArg (fun x => k 7*x) e,a]
   have sixth (e : u 5 = c+N*s) : flow k r u X 5 ≤ m*N*s ∧
-      (flow k r u X 5 < m*N*s ∨ u 4 = c+(N+1)*s) := by
+      (flow k r u X 5 < m*N*s ∨ u 4 = c+(N+slack k m N)*s) := by
     simp [flow]
-    have a := mul_le_mul_of_nonneg_right h.removal ps.le
+    have a := mul_le_mul_of_nonneg_right h.space.2.1 ps.le
     constructor
     · linarith only [mul_le_mul_of_nonneg_left f (h.pos 10).le,congrArg (fun x => k 10*x) e,a]
     apply or_iff_not_imp_right.mpr

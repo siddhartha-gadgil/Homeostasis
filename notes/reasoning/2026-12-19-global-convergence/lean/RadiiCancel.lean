@@ -6,13 +6,13 @@ variable {k : Nine.Rates} {m E R M d L : ℝ} {x p : Species} {S : Set Species}
 
 variable {N t : ℝ}
 
-theorem Shift.global (a : Shift k m M N d L t) (full : max (M+d) N ≤ L) (he : 0 < E) (hr : 0 < R) :
+theorem Shift.global (a : Shift k m M N d L t) (cap : k 10 ≤ m*N) (full : max (M+d) N ≤ L) (he : 0 < E) (hr : 0 < R) :
     Robust.good (k,m,E,R) := by
   have v : Robust.valid (k,m,E,R) := ⟨a.pos,a.growth,he,hr⟩
   obtain ⟨p,hp,_⟩ := Growth.unique_equilibrium a.pos a.growth he hr
   apply Robust.good_of_isolated v
   intro S h x hx y hy
-  have eq := a.singleton (Area.of_core h ⟨x,hx⟩) hp (fun z hz => full_reserve full (fun i => (hp.1 i).le) ((Area.of_core h ⟨x,hx⟩).nn z hz))
+  have eq := a.singleton (Area.of_core h ⟨x,hx⟩) hp (safe_full a.pos a.growth cap _) (fun z hz => full_reserve full (fun i => (hp.1 i).le) ((Area.of_core h ⟨x,hx⟩).nn z hz))
   exact (eq x hx).trans (eq y hy).symm
 
 theorem adjusted (hk : ∀ i, 0 < k i) (hm : 0 < m)
@@ -42,7 +42,8 @@ theorem cancellation (hk : ∀ i, 0 < k i) (hm : 0 < m)
     (scale : firstRate k m ≤ k 10+m)
     (small : 2*(k 0*(k 0+k 1)+k 1*firstRate k m) ≤ m^2)
     (he : 0 < E) (hr : 0 < R) : Robust.good (k,m,E,R) :=
-  (adjusted hk hm scale small).global le_rfl he hr
+  (adjusted hk hm scale small).global
+    (by rw [mul_div_cancel₀ _ hm.ne']; exact le_max_left _ _) le_rfl he hr
 
 theorem fast_removal (hk : ∀ i, 0 < k i) (hm : 0 < m)
     (speed : 2*m ≤ k 10) (release : 2*k 0 = m)

@@ -26,7 +26,7 @@ theorem abundance_frame (hk : ∀ i, 0 < k i) (hm : 0 < m)
     linarith only [mul_le_mul_of_nonneg_right hf (show 0 ≤ 1-d by linarith),
       congrArg (fun z => z*m) e]
   · rw [sub_self,mul_zero]; positivity
-  · exact (show m*(k 10/m) = k 10 by field_simp).ge
+  · exact Or.inl (show m*(k 10/m) = k 10 by field_simp).ge
   · apply div_lt_div_of_pos_left o a
     by_contra! hi
     linarith only [margin,mul_pos b (mul_pos pm hm),mul_pos a b,pow_le_pow_left₀ hm.le hi 2,sq_pos_of_pos hm]
@@ -58,7 +58,7 @@ theorem excess (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 < R)
     apply Robust.good_of_isolated (show Robust.valid (k,m,E,R) from ⟨hk,hm,he,hr⟩)
     intro S h x hx y hy
     have core := Area.of_core h ⟨x,hx⟩
-    have eq := a.singleton core hp (fun _ hz => reserve hk hm hf le supply fast hp core hz)
+    have eq := a.singleton core hp (automatic hk hm _) (fun _ hz => reserve hk hm hf le supply fast hp core hz)
     exact (eq x hx).trans (eq y hy).symm
   rcases le_total (firstRate k m) (k 10+m) with h|h
   · have u := p.trans (max_le (mul_le_mul_of_nonneg_right le hm.le) ((div_le_iff₀ hm).mp slow))
