@@ -114,12 +114,12 @@ if [[ $mode == --slow || $mode == --center ]]; then
 fi
 
 if [[ $mode == --center ]]; then
-  for module in FaceBand1 FaceBand3 FaceBands FaceGlobal AreaCenter AreaSeries AreaSpan; do
+  for module in FaceBand1 FaceBand3 FaceBands FaceGlobal AreaCenter AreaSeries AreaSpan AreaCutoff AreaMinimal; do
     dir="$src"
     case "$module" in FaceBand[13]) dir="$out" ;; esac
     lean -j2 -DwarningAsError=true -R "$dir" -o "$out/$module.olean" "$dir/$module.lean" | tee "$out/$module.log"
   done
-  for name in Priced.Face.{Band1.complete,Band3.complete,fiftieth,effective_exit} Area.{center,center_global,center_radius,open_series,series_radius,center_series,uniform_span}; do
+  for name in Priced.Face.{Band1.complete,Band3.complete,fiftieth,effective_exit} Area.{center,center_global,center_radius,open_series,series_radius,center_series,uniform_span,lower_cutoff,width_above,exchange_above,last_failure,boundary_core,recurrent,last_obstruction}; do
     grep -Fxq "'GlobalEnvZ.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out"/*.log
   done
 fi
