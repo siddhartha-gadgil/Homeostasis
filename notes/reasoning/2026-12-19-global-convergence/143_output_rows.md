@@ -97,3 +97,19 @@ The frozen generator admits a nonexpanding short step before
 scalar dilution as in 139. This proves the norm estimate, and
 translation from the past on the omega set proves convergence
 at positive growth. At zero growth use 142.
+
+## Lean coverage of the return test
+
+[TransferReturn](lean/TransferReturn.lean) proves the second test at
+positive rates. `Equal.return_supports` pulls the weak ball back by
+scaling the complex coordinate by $J$, preserving the sum of complex
+and free unphosphorylated regulator. For $J\le1$ this also provides
+the prescribed-total estimate via `Supports.decay`.
+Combining with the moving hull, `Equal.return_totals` proves stability if
+$$
+  \max(0,1-J)\big(1-\max(0,b(R-E-1/k))\big)\le I .
+$$
+In particular $I+J\ge1$ suffices independently of abundance.
+This covers positive growth and zero growth above threshold.
+The moving dual face argument below the return bound is separate.
+Run `bash check_chemical.sh --affine` from the Lean directory.

@@ -37,12 +37,12 @@ if [[ ${1:-} == --affine ]]; then
   python3 -B "$src/../computations/emit_equal.py" "$out"
   python3 -B "$src/../computations/emit_delivery.py" "$out"
   python3 -B "$src/../computations/emit_moving.py" "$out"
-  for module in AffineHull AffineTerms AffineCheck AffineCapture AffineOperators CaptureColumns CaptureFamily0 CaptureFamily1 CaptureFamily2 AffineMiddle AffineGlobal AnyWitness EqualTarget EqualWeak EqualStrong EqualOperators EqualGlobal DeliveryRule DeliveryCase{0..4} DeliveryField DeliverySlow DeliveryPull DeliveryHigh DeliveryBound DeliveryGlobal MovingData MovingGenerated MovingHull MovingBounds MovingStep MovingSafe MovingGlobal; do
+  for module in AffineHull AffineTerms AffineCheck AffineCapture AffineOperators CaptureColumns CaptureFamily0 CaptureFamily1 CaptureFamily2 AffineMiddle AffineGlobal AnyWitness EqualTarget EqualWeak EqualStrong EqualOperators EqualGlobal DeliveryRule DeliveryCase{0..4} DeliveryField DeliverySlow DeliveryPull DeliveryHigh DeliveryBound DeliveryGlobal MovingData MovingGenerated MovingHull MovingBounds MovingStep MovingSafe MovingGlobal TransferReturn; do
     dir="$src"
     if [[ "$module" == Capture* || "$module" == EqualWeak || "$module" == EqualStrong || "$module" == DeliveryCase* || "$module" == MovingGenerated ]]; then dir="$out"; fi
     lean -j2 -DwarningAsError=true -R "$dir" -o "$out/$module.olean" "$dir/$module.lean" | tee "$out/$module.log"
   done
-  for name in Family0.complete Family1.complete Family2.complete covers all_speeds Equal.Weak.cert Equal.Strong.cert Equal.supports Equal.totals Equal.all_speeds Delivery.Case{0..4}.complete Delivery.global Delivery.all_capture Moving.Generated.complete Moving.Frame.contains Moving.Frame.safe Moving.every_transfer; do
+  for name in Family0.complete Family1.complete Family2.complete covers all_speeds Equal.Weak.cert Equal.Strong.cert Equal.supports Equal.totals Equal.all_speeds Delivery.Case{0..4}.complete Delivery.global Delivery.all_capture Moving.Generated.complete Moving.Frame.contains Moving.Frame.safe Moving.every_transfer Equal.return_supports Equal.return_totals; do
     grep -Fxq "'GlobalEnvZ.Priced.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out"/*.log
   done
 fi
