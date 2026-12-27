@@ -61,6 +61,30 @@ theorem upstream (hm : 0 < m) (he : 0 < E) (band : Region (m⁻¹ • k) n)
     mul_le_mul_of_nonneg_left ab (one_div_pos.mpr pn).le,
     congrArg (fun s => s*E) (one_div_mul_cancel pn.ne')]
 
+theorem slow_phosphorylation (hm : 0 < m) (he : 0 < E)
+    (band : Region (m⁻¹ • k) n) (hi : n ≤ 38) (slow : 2*(m⁻¹ • k) 4 ≤ n)
+    (ab : 35*E ≤ R) : Robust.good (k,m,E,R) := by
+  apply throughput hm he band
+  let h := m⁻¹ • k
+  have pn : 0 < n := by linarith [band.big]
+  have pc : 0 < h 2 := band.pos 2
+  have pd : 0 < h 3 := band.pos 3
+  have pf : 0 < h 4 := band.pos 4
+  have j : h 7 = n := band.j
+  have t : 3 ≤ n*cycle h := by
+    rw [cycle,j]
+    have f : 2 ≤ n*(1/h 4) := by
+      rw [← mul_div_assoc,mul_one,le_div_iff₀ pf]
+      exact slow
+    linarith only [f,one_div_mul_cancel pn.ne',
+      show 0 ≤ n*((h 3+h 4)/(h 2*h 4)) by positivity]
+  have hr : 0 < R := lt_of_lt_of_le (by positivity) ab
+  change (1+1/n)*E ≤ 3/8*cycle h*R
+  apply le_of_mul_le_mul_left _ pn
+  linarith only [mul_le_mul_of_nonneg_right t hr.le,ab,he,
+    mul_le_mul_of_nonneg_right hi he.le,congrArg (fun s => s*E) (one_div_mul_cancel pn.ne')]
+
+#print axioms slow_phosphorylation
 #print axioms upstream
 
 #print axioms prediction

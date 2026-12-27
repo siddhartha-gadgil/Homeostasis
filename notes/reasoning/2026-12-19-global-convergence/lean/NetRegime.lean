@@ -15,13 +15,14 @@ structure Region (k : Nine.Rates) (n : ℝ) : Prop where
   a : k 0 ≤ 1/10
   b : k 1 ≤ 21/100
   effective : n*(k 3+k 4) ≤ 7/6*(k 2*k 4)
-  fl : n ≤ k 4
+  speed : n ≤ 5/2*k 4
   j : k 7 = n
   rev : k 9+k 10 ≤ 11
   floor : 8 ≤ k 10
   cat : k 10 ≤ 10
 
 structure Band (k : Nine.Rates) (n : ℝ) : Prop extends Region k n where
+  fl : n ≤ k 4
   cl : n ≤ k 2
   cu : k 2 ≤ n+3
   d : k 3 ≤ 1

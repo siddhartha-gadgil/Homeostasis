@@ -19,24 +19,34 @@ theorem four {x c u y d n q f : ℝ} (test : Four x c u y d n q f) (X Y U C : �
     pivot pu U ((f+2*(1/(4*c))*n*q)*Y),mul_nonneg py (sq_nonneg Y)]
 
 
-def block (a j b u r X Y U C : ℝ) :=
-  (5-1/4-25/90)*X^2+(10/3*(u+r)-1/2)*C^2+(4/3+2*j)*U^2+(2-21/400*5-1/500+2*j)*Y^2-
-    2*X*Y-(2*a)*Y*C-(4/3*b+2*j-10/3*r)*U*C-(4/3+4*j)*U*Y
+def block (a j β γ e t u r X Y U C : ℝ) :=
+  (5-1/4-25/90)*X^2+(10/3*(u+r)-1/2)*C^2+(γ+e*j)*U^2+(β-21/400*5-1/500+e*j)*Y^2-
+    β*X*Y-(β*a)*Y*C-(t+β*j-10/3*r)*U*C-(γ+2*e*j)*U*Y
 
-set_option maxHeartbeats 6000000 in
-theorem vertices {a j b u r : ℝ} (ha : (a = 0 ∧ j = 0) ∨ (a = 7/6 ∧ j = 0) ∨ (a = 0 ∧ j = 7/6)) (hb : b = 0 ∨ b = 1)
+def Profile (β γ e t : ℝ) :=
+  (β = 2 ∧ γ = 4/3 ∧ e = 2 ∧ t ∈ Icc (0:ℝ) (4/3)) ∨
+  (β = 1 ∧ γ = 11/9*e ∧ t = 11/9 ∧ e ∈ Icc (2/5:ℝ) 1)
+
+set_option maxHeartbeats 12000000 in
+theorem vertices {a j β γ e t u r : ℝ} (ha : (a = 0 ∧ j = 0) ∨ (a = 7/6 ∧ j = 0) ∨ (a = 0 ∧ j = 7/6))
+    (hb : (β = 2 ∧ γ = 4/3 ∧ e = 2 ∧ (t = 0 ∨ t = 4/3)) ∨
+        (β = 1 ∧ γ = 11/9*e ∧ t = 11/9 ∧ (e = 2/5 ∨ e = 1)))
     (h : (u = 1 ∧ r = 0) ∨ (u = 0 ∧ r = 5/8) ∨ (u = 0 ∧ r = 1))
-    (X Y U C : ℝ) : 0 ≤ block a j b u r X Y U C := by
+    (X Y U C : ℝ) : 0 ≤ block a j β γ e t u r X Y U C := by
   unfold block
   apply four
-  rcases ha with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases hb with rfl|rfl <;>
+  rcases ha with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;>
+    rcases hb with ⟨rfl,rfl,rfl,rfl|rfl⟩|⟨rfl,rfl,rfl,rfl|rfl⟩ <;>
     rcases h with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> norm_num [Four]
 
-theorem panel {a j b u r : ℝ} (ha : 0 ≤ a) (hj : 0 ≤ j) (ht : a+j ≤ 7/6) (hb : b ∈ Icc (0:ℝ) 1)
+theorem panel {a j β γ e t u r : ℝ} (ha : 0 ≤ a) (hj : 0 ≤ j) (ht : a+j ≤ 7/6)
+    (hb : Profile β γ e t)
     (nu : 0 ≤ u) (hr : u+r ≤ 1) (lr : 5/8*(1-u) ≤ r)
-    (X Y U C : ℝ) : 0 ≤ block a j b u r X Y U C := by
-  have row (a j b : ℝ) (x : (a = 0 ∧ j = 0) ∨ (a = 7/6 ∧ j = 0) ∨ (a = 0 ∧ j = 7/6)) (y : b = 0 ∨ b = 1) :
-      0 ≤ block a j b u r X Y U C := by
+    (X Y U C : ℝ) : 0 ≤ block a j β γ e t u r X Y U C := by
+  have row (a j β γ e t : ℝ) (x : (a = 0 ∧ j = 0) ∨ (a = 7/6 ∧ j = 0) ∨ (a = 0 ∧ j = 7/6))
+      (y : (β = 2 ∧ γ = 4/3 ∧ e = 2 ∧ (t = 0 ∨ t = 4/3)) ∨
+        (β = 1 ∧ γ = 11/9*e ∧ t = 11/9 ∧ (e = 2/5 ∨ e = 1))) :
+      0 ≤ block a j β γ e t u r X Y U C := by
     have l := mul_nonneg nu (vertices x y (Or.inl ⟨rfl,rfl⟩) X Y U C)
     have m := mul_nonneg (sub_nonneg.mpr hr)
       (vertices x y (Or.inr (Or.inl ⟨rfl,rfl⟩)) X Y U C)
@@ -44,9 +54,16 @@ theorem panel {a j b u r : ℝ} (ha : 0 ≤ a) (hj : 0 ≤ j) (ht : a+j ≤ 7/6)
       (vertices x y (Or.inr (Or.inr ⟨rfl,rfl⟩)) X Y U C)
     unfold block at l m h ⊢
     linarith only [l,m,h]
-  have col (a j : ℝ) (x : (a = 0 ∧ j = 0) ∨ (a = 7/6 ∧ j = 0) ∨ (a = 0 ∧ j = 7/6)) : 0 ≤ block a j b u r X Y U C := by
-    have l := mul_nonneg (sub_nonneg.mpr hb.2) (row a j 0 x (Or.inl rfl))
-    have h := mul_nonneg hb.1 (row a j 1 x (Or.inr rfl))
+  have col (a j : ℝ) (x : (a = 0 ∧ j = 0) ∨ (a = 7/6 ∧ j = 0) ∨ (a = 0 ∧ j = 7/6)) : 0 ≤ block a j β γ e t u r X Y U C := by
+    rcases hb with ⟨rfl,rfl,rfl,hl,hu⟩|⟨rfl,rfl,rfl,hl,hu⟩
+    · have l := mul_nonneg (sub_nonneg.mpr hu) (row a j 2 (4/3) 2 0 x (Or.inl ⟨rfl,rfl,rfl,Or.inl rfl⟩))
+      have h := mul_nonneg hl (row a j 2 (4/3) 2 (4/3) x (Or.inl ⟨rfl,rfl,rfl,Or.inr rfl⟩))
+      unfold block at l h ⊢
+      linarith only [l,h]
+    have l := mul_nonneg (sub_nonneg.mpr hu)
+      (row a j 1 (11/9*(2/5)) (2/5) (11/9) x (Or.inr ⟨rfl,rfl,rfl,Or.inl rfl⟩))
+    have h := mul_nonneg (sub_nonneg.mpr hl)
+      (row a j 1 (11/9*1) 1 (11/9) x (Or.inr ⟨rfl,rfl,rfl,Or.inr rfl⟩))
     unfold block at l h ⊢
     linarith only [l,h]
   have l := mul_nonneg (sub_nonneg.mpr ht) (col 0 0 (Or.inl ⟨rfl,rfl⟩))

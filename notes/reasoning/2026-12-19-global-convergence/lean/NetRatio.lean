@@ -67,11 +67,11 @@ theorem ratio (band : Region k n) (ab : Supply k n E R) (hp : Growth.PositiveSte
   have yc : p 5 ≤ 2*p 7 := by
     apply le_of_mul_le_mul_left _ pn
     linarith only [output,yy,oh,mul_le_mul_of_nonneg_right band.big h.le,h]
-  have zz : n*p 1 ≤ 5/4*((n+1)*p 5+p 3) := by
+  have zz : n*p 1 ≤ 32/25*((n+1)*p 5+p 3) := by
     apply le_of_mul_le_mul_left _ (band.pos 2)
-    have u : n*(k 3+k 4+1) ≤ 5/4*(k 2*k 4) := by
+    have u : n*(k 3+k 4+1) ≤ 32/25*(k 2*k 4) := by
       linarith only [band.effective,mul_pos pn (band.pos 3),
-        mul_le_mul_of_nonneg_left (band.big.trans band.fl) pn.le,pn]
+        mul_le_mul_of_nonneg_left (show 12 ≤ k 4 by linarith [band.big,band.speed]) pn.le,pn]
     linarith only [mul_le_mul_of_nonneg_right u t.le,congrArg (fun v => n*v) atp,
       congrArg (fun v => k 2*v) supply]
   have mid : n*p 5 ≤ 5/4*p 3 := by
