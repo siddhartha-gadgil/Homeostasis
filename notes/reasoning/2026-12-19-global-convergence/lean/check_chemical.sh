@@ -37,7 +37,7 @@ if [[ ${1:-} == --affine || ${1:-} == --dual || ${1:-} == --face || ${1:-} == --
   python3 -B "$src/../computations/emit_equal.py" "$out"
   python3 -B "$src/../computations/emit_delivery.py" "$out"
   python3 -B "$src/../computations/emit_moving.py" "$out"
-  for module in AffineHull AffineTerms AffineCheck AffineCapture AffineOperators CaptureColumns CaptureFamily0 CaptureFamily1 CaptureFamily2 AffineMiddle AffineGlobal AnyWitness EqualTarget EqualWeak EqualStrong EqualOperators EqualGlobal DeliveryRule DeliveryCase{0..4} DeliveryField DeliverySlow DeliveryPull DeliveryHigh DeliveryBound DeliveryGlobal MovingData MovingGenerated MovingHull MovingBounds MovingStep MovingSafe MovingGlobal TransferReturn; do
+  for module in AffineHull AffineTerms AffineCheck AffineCapture AffineOperators CaptureColumns CaptureFamily0 CaptureFamily1 CaptureFamily2 AffineMiddle AffineGlobal AnyWitness EqualTarget EqualWeak EqualStrong EqualRates EqualOperators EqualGlobal DeliveryRule DeliveryCase{0..4} DeliveryField DeliverySlow DeliveryPull DeliveryHigh DeliveryBound DeliveryGlobal MovingData MovingGenerated MovingHull MovingBounds MovingStep MovingSafe MovingGlobal TransferReturn; do
     dir="$src"
     if [[ "$module" == Capture* || "$module" == EqualWeak || "$module" == EqualStrong || "$module" == DeliveryCase* || "$module" == MovingGenerated ]]; then dir="$out"; fi
     lean -j2 -DwarningAsError=true -R "$dir" -o "$out/$module.olean" "$dir/$module.lean" | tee "$out/$module.log"

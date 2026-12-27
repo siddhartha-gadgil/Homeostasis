@@ -1,3 +1,4 @@
+import EqualRates
 import EqualWeak
 import EqualStrong
 import AffineOperators
@@ -7,7 +8,6 @@ open Nine Set
 open Regulator (drivenMap driven driven_eq)
 noncomputable section
 
-def rates (b I J l : ℝ) : Rates := ![1,1,1,1,1,b,I,J,l,1,1]
 def basic (J L G : ℝ) := drivenMap (rates 1 0 J 1) L G
 
 def step (strong : Bool) (L t : ℝ) :=

@@ -140,3 +140,30 @@ decay forces uniform transverse contraction, contradicting the
 nonnegative transverse growth measure of 36. This is the
 higher-dimensional Bendixson step. The estimate on areas does
 not assert contraction of distances between arbitrary solutions.
+
+## Lean coverage
+
+For $0\le J\le1/20$, $m,k>0$ and $b,I\ge0$,
+[Support.transverse](lean/AreaTangent.lean) proves the exponential
+area estimate along a whole trajectory in a nonempty compact
+nonnegative set on prescribed totals satisfying any of the three
+tests. At each point the set must contain a two-sided curve tangent
+to the vector field. [Support.bound](lean/AreaPeak.lean) uses only
+this tangency. For the supply test let $A,B,C,D$ be the four
+separate maxima of the cumulative amounts. At the maximizing
+points the four balances give
+\[
+  2A\le Y(B-A),\quad 2B\le A+C,\quad
+  2C\le B+D+P,\quad D\le C+P .
+\]
+Thus $C\le B+2P$, $B\le A+2P$ and $A\le YP$,
+recovering the comparison bounds without passing to the infinite past.
+
+[Area.contraction](lean/AreaSystem.lean) works for two variations
+whenever $ky\le2$ along the interval. The proof checks 2,440
+row images of eight operators in Lean. Run
+`lean/check_area.sh` after `lake build LeanTheory`. The replay uses
+[exact reconstruction](computations/emit_area.py) from saved
+supports and does not require the floating-point search.
+The extension to larger $J$ and the argument excluding invariant
+basin boundaries remain informal here.
