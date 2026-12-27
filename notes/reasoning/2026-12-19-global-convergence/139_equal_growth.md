@@ -89,3 +89,21 @@ norms are fixed, so the argument of [138](138_affine_costs.md)
 absorbs this perturbation into dilution above the slow-growth
 cutoff of 111. Below that cutoff 111 itself applies, uniformly
 over all remaining parameters.
+
+## Lean coverage
+
+[EqualGlobal](lean/EqualGlobal.lean) proves the exact centre and the
+additional range, including the sufficient test on totals. The result
+covers positive growth with arbitrary positive totals and zero growth
+above the threshold with the usual exclusion of the boundary equilibrium.
+The nearby-rate extension remains a separate analytical argument.
+
+Use `bash lean/check_chemical.sh --affine` from this directory after
+the library build. The [generator](computations/emit_equal.py) recovers
+the signed decompositions from the two support files. Lean verifies all
+images including repeated and zero images, both spanning conditions and
+the [operator identities](lean/EqualOperators.lean). The two bodies share
+the proof of the [unequal-rate price estimates](lean/AffineCheck.lean)
+with constant prices. The [reference functional](lean/AnyWitness.lean)
+works for any positive rates, independently of which invariant body is
+used for the error dynamics.

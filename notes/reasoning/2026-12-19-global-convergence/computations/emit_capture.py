@@ -6,7 +6,7 @@ images, prices and spanning identities. Run with an output directory.
 from fractions import Fraction
 from pathlib import Path
 import json
-import math
+from price_tools import solve, denominator, terms
 import sys
 
 here = Path(__file__).resolve().parent
@@ -21,21 +21,6 @@ scale = 10**10
 intervals = [(4, 21), (21, 48), (48, 78)]
 
 
-def solve(indices, y):
-    """Express y using signed coefficients of the unsigned columns."""
-    ids = [j % n for j in indices]
-    mat = [[Fraction(vertices[j][i]) for j in ids] + [Fraction(y[i])] for i in range(6)]
-    for j in range(len(ids)):
-        pivot = next(i for i in range(j, 6) if mat[i][j])
-        mat[pivot], mat[j] = mat[j], mat[pivot]
-        mat[j] = [v / mat[j][j] for v in mat[j]]
-        for i in range(6):
-            if i != j and mat[i][j]:
-                mat[i] = [x-mat[i][j]*v for x, v in zip(mat[i], mat[j])]
-    assert all(not r[-1] for r in mat[len(ids):])
-    return [(i, mat[j][-1]) for j, i in enumerate(ids) if mat[j][-1]]
-
-
 def image(i, j, s, ends):
     a, z, t, h, w, c = vertices[i]
     if j < 3:
@@ -47,14 +32,6 @@ def image(i, j, s, ends):
     return [v+Fraction(d, 2400) for v, d in zip(vertices[i], delta)]
 
 
-def terms(w, den):
-    return "[" + ",".join(f"({i},{int(a*den)})" for i, a in w) + "]"
-
-
-def denominator(w):
-    return math.lcm(*(a.denominator for _, a in w))
-
-
 def vector_file():
     lines = ["import AffineCapture", "namespace GlobalEnvZ.Priced", "def columns : ℕ → Row"]
     for i, v in enumerate(vertices):
@@ -63,7 +40,7 @@ def vector_file():
                   "    ∀ i : Fin 6, ∃ a w, d.axis i a w = true := by",
                   "  intro i", "  fin_cases i"])
     for i in range(6):
-        w = solve([164, 57, 50, 44, 171, 172], [int(j == i) for j in range(6)])
+        w = solve(vertices, [164, 57, 50, 44, 171, 172], [int(j == i) for j in range(6)])
         a = denominator(w)
         lines.append(f"  · refine ⟨{a},{terms(w,a)},?_⟩")
         lines.append("    unfold Data.axis Data.valid")
@@ -92,7 +69,7 @@ def family(k, ends):
             pair = []
             for s in range(2):
                 idx = j if j < 3 else j+2*(1-s)
-                pair.append(solve(supports[idx*n+i], image(i, j, s, ends)))
+                pair.append(solve(vertices, supports[idx*n+i], image(i, j, s, ends)))
             den = denominator(pair[0]+pair[1])
             lines += [f"  · refine ⟨⟨{den},{terms(pair[0],den)},{terms(pair[1],den)}⟩,?_⟩",
                       "    kernel_fact"]
