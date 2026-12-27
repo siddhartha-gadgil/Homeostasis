@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 99e09bb86775ce893cfe010e0bd91609df347ce3/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 97f10b55cb572a48e9417aeda239d408a7cb2942/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -8827,7 +8827,7 @@ Maximality of $M$ gives convergence. See \gc{lean/AreaTransient.lean\#L47}{Area.
 Synthesis tracks each choice of growth to keep the same target totals. The growth interval can shrink as
 more swings or closer returns are required. These \gc{288_transients.md}{conditional predictions} establish neither an actual failure nor periodicity.
 
-\begin{theorem}[Sampled transverse variation at positive growth]
+\begin{theorem}[Sampled transverse and adjoint conditions at positive growth]
 Under the same failure hypothesis, a minimal set on the basin boundary at $M$ carries an orbit
 $x_{i+1}=\phi_1(x_i)$ and sequences $v_i\in\mathbb R^8$, $\tau_i\in\mathbb R$ for $i\in\mathbb Z$ with
 \[
@@ -8835,6 +8835,11 @@ $x_{i+1}=\phi_1(x_i)$ and sequences $v_i\in\mathbb R^8$, $\tau_i\in\mathbb R$ fo
  \|v_i\|_\infty,|\tau_i|\le1 .
 \]
 Here $v_i\ne0$ for some $i$, $f$ is the full velocity and $\phi_1$ the time-one map at fixed growth.
+On the same set a possibly different orbit $\xi_{i+1}=\phi_1(\xi_i)$ carries covectors
+$z_i\in(\mathbb R^8)^*$ with $z_0\ne0$, $\|z_i\|\le1$ and
+\[
+ z_i f(\xi_i)=0,\qquad z_i=z_{i+1}D\phi_1(\xi_i)\qquad(i\in\mathbb Z).
+\]
 \end{theorem}
 \begin{proof}
 Use a \gc{lean/VariationFlow.lean\#L31}{smooth extension} near the physical region with growth frozen.
@@ -8846,12 +8851,29 @@ a nonconstant periodic orbit despite global attraction. The linearized matching 
 theorem would give such a match, since in the maximum norm the \gc{lean/VariationUniform.lean\#L7}{local approximation radius} works independently of the number of segments.
 
 Recenter unit approximate null vectors at a maximizing index. Compactness in the two-sided product yields a \gc{lean/VariationChain.lean\#L60}{bounded exact sequence}. Separating the
-\gc{lean/VariationNormal.lean\#L48}{time and state derivatives} gives the displayed equations.
+\gc{lean/VariationNormal.lean\#L48}{time and state derivatives} gives the transverse equations.
 If every $v_i$ vanished, nonzero velocity would force every $\tau_i$ to vanish, contradicting normalization. See \gc{lean/VariationLast.lean\#L8}{Variation.last\_normal}.
+
+For the cyclic linearization $T$ choose a block vector $w$ with $\|w\|_\infty=\|w_j\|=1$
+and small maximum residual. Sum \gc{lean/VariationWeight.lean\#L31}{geometric weights}
+of ratio $0<r<1$ in both directions from $j$, counting the centre once. The weights $d_i$ satisfy
+$d_j\ge1$, $\sum d_i\le2/(1-r)$ and $|d_{i+1}-d_i|\le(r^{-1}-1)d_{i+1}$.
+Only one adjacent block of norm at most one enters each row, so
+\[
+ \|T(dw)\|_1\le\frac{2}{1-r}\|Tw\|_\infty+(r^{-1}-1)\|dw\|_1 .
+\]
+Take $r$ close to one, then the residual small. Since $\|dw\|_1\ge1$,
+\gc{lean/VariationDual.lean\#L10}{finite-dimensional duality} gives unit covectors with arbitrarily small
+\gc{lean/VariationTranspose.lean\#L61}{maximum transpose residual}. In the
+\gc{lean/VariationCochain.lean\#L43}{recentered limit}, the time column gives orthogonality.
+Testing the state columns on the velocity \gc{lean/VariationTransport.lean\#L48}{eliminates the phase multiplier},
+giving the \gc{lean/VariationAdjoint.lean\#L15}{nonzero adjoint}. See \gc{lean/VariationPair.lean\#L9}{Variation.last\_pair}.
 \end{proof}
-Thus a hypothetical obstruction would carry a bounded concentration perturbation even after correcting for
-shifts in timing. The \gc{289_variation.md}{verified result} concerns integer samples at positive growth.
-The continuous-time, adjoint and matrix measure conclusions below use a separate analytical argument at fixed supplies.
+The \gc{290_adjoint.md}{sampled adjoint} describes a bounded linear readout of small concentration changes
+whose value is preserved under linearized propagation and which ignores shifts in timing.
+It need not be an experimentally measured output. These verified covectors act on all eight concentrations
+at fixed positive growth. The following continuous-time and matrix measure conclusions on the six-dimensional
+totals class use a separate analytical argument.
 
 \begin{theorem}[Transverse and adjoint conditions at the last failure]
 Fix arbitrary positive rates and totals. If global convergence fails for some $m\ge0$, it fails at a largest value $m_*$.
