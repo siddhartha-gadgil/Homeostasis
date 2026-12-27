@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 799e97258f46fb8e302ccf1526af21208bec4505/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 967a86549398ae8a8d75419b4a3e97346ec12f3b/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -6020,6 +6020,34 @@ Indeed, the \gc{lean/FaceQuarter.lean\#L35}{quarter-rate cover} or the high-outp
 Apply the \gc{lean/FaceDose.lean\#L47}{minimum} and \gc{lean/FaceDose.lean\#L38}{two-dose} formulas.
 The two doses describe different sensor abundances. Each system has just one attracting equilibrium,
 so a free output measurement alone can leave the EnvZ abundance ambiguous even after equilibration.
+
+\begin{theorem}[Dilution as an exit from the transfer complex]
+Set $A=B=C=D=F=N=O=1$ and let $m,J,U,b,k,E,I>0$. The positive equilibrium is globally asymptotically stable if
+\[
+ m+U+J\ge1/50\qquad\text{and}\qquad (m\ge1/54\ \text{or}\ J\le3/100).
+\]
+In particular $m\ge1/50$ suffices independently of both association rates, transfer kinetics and protein totals.
+\end{theorem}
+\begin{proof}
+For $J\le3/100$, the preceding exit and high-output tests leave only $J,g<1/50$ and $L<3/4$.
+After scaling by $\lambda=50J$, set $u=((1-50J)(1/50-g)-U)_+$. Then $\widetilde U+u\ge0$ and
+$u<m$ by the exit inequality and $g>0$. The first, fourth and fifth column lists contain the unit complex
+axis vector, and every column has complex coordinate of magnitude at most one. Hence projection $P_c$
+onto that axis is \gc{lean/FaceAxis.lean\#L11}{nonexpanding}. Split the scalar loss $-u\,\mathrm{Id}$
+as $-uP_c+u(P_c-\mathrm{Id})$. The first term supplies the extra return rate in coordinates keeping
+$w$ fixed, the second is a nonexpanding step generator, and $m-u>0$ remains for strict decay.
+This proves \gc{lean/FaceShift.lean\#L65}{Face.slow\_growth\_exit}.
+
+For $J>3/100$, the quarter-rate test leaves $J,g<1/4$. At $m\ge1/54$ the
+\gc{lean/FaceGrowth.lean\#L10}{equilibrium bound} derived below gives $L\le7/8$,
+so the verified output test applies since $50J>1$. This yields \gc{lean/FaceGrowth.lean\#L41}{Face.growth\_global}
+and \gc{lean/FaceGrowth.lean\#L65}{Face.one\_fiftieth}.
+\end{proof}
+
+Dilution removes both partners in the complex without delivering phosphate. It can therefore shorten the
+complex lifetime enough for stability while reducing the signal. The numerical cutoff compares model rates
+and has no cellular calibration here. The analytical $1/54$ bound without the exit inequality in
+Theorem~\ref{thm:outloss} also uses the separate peak argument.
 
 \textbf{Reduction to the last three intervals.}
 At any failure, the output test requires $L>7/8$. The near-set-point result therefore excludes $J\le3/100$. Theorem~\ref{thm:quarter} requires $J,g<1/4$ and
