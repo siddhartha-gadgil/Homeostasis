@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 9a236e379bf7bfc08ce69b68be4ac2a2dfa08922/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 2bf10d2f774b04947cefe3a8587ed7d3eb36d34e/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -3160,14 +3160,11 @@ Both signs persist on an interval, excluding every nonzero rational
 filter in this family. The autonomous convergence question remains open.
 \page{A dilution bound independent of abundance}
 \label{sec:diameter}
-Growth removes all forms at the same fractional rate. This permits a test that
-remains useful when concentrations are uncertain and bounds based on the largest
-possible association flux would be large.
+Growth removes all forms at the same fractional rate. This permits a test that remains useful when concentrations are uncertain and bounds based on the largest possible association flux would be large.
 
 \Needspace{8\baselineskip}
 \begin{theorem}[Weighted dilution bound]
-Let all rates and totals be positive. For any $\lambda\ge1$, put $d=k_{11}-k_2+(\lambda-1)k_1$.
-The positive equilibrium is globally asymptotically stable from all nonnegative starts, with uniform
+Let all rates and totals be positive. For any $\lambda\ge1$, put $d=k_{11}-k_2+(\lambda-1)k_1$. The positive equilibrium is globally asymptotically stable from all nonnegative starts, with uniform
 attraction on compact sets, if
 \[
  m\ge\max\{\lambda k_2,k_3/\lambda\}+d_+ .
@@ -3182,12 +3179,10 @@ At $\lambda=1$ the original bound $m\ge\max\{k_2,k_3,k_{11},k_{11}+k_3-k_2\}$ ho
 \end{corollary}
 When ADP binding dominates the removal rate plus the weighted ADP release correction, the geometric mean
 of the two nucleotide binding rates suffices. This can reduce the cutoff substantially when ATP binding is faster.
-The test needs neither transfer kinetics nor protein abundances. It gives no measured growth threshold or
-evidence of oscillations below the bound.
+The test needs neither transfer kinetics nor protein abundances. It gives no measured growth threshold or evidence of oscillations below the bound.
 
 \begin{proof}
-Use deviations from equilibrium on a compact set of complete trajectories on prescribed totals.
-With $x=(u_7-u_6)/\lambda$ define seven coordinates up to translation by
+Use deviations from equilibrium on a compact set of complete trajectories on prescribed totals. With $x=(u_7-u_6)/\lambda$ define seven coordinates up to translation by
 \[
 \begin{aligned}
  \Delta a&=x+u_6-u_5,&\Delta z&=u_4-u_1-x,&
@@ -3198,8 +3193,7 @@ With $x=(u_7-u_6)/\lambda$ define seven coordinates up to translation by
 \]
 The totals ensure consistency. The \gc{lean/WidthLift.lean\#L47}{weighted equations} give
 $\dot u=H-mu$ modulo translations. Expanding the binding fluxes with coefficients $(r_*,p)$ and $(y_*,a)$
-makes rows 2 through 6 of $H$ sums of terms $b_{ij}(u_j-u_i)$ with $b_{ij}\ge0$.
-Writing $Q=k_3/\lambda$, the two exceptional rows are
+makes rows 2 through 6 of $H$ sums of terms $b_{ij}(u_j-u_i)$ with $b_{ij}\ge0$. Writing $Q=k_3/\lambda$, the two exceptional rows are
 \[
 \begin{aligned}
  H_1&=k_3(u_4-u_1)+k_4(u_2-u_1)-Q(u_7-u_6),\\
@@ -3209,22 +3203,51 @@ Writing $Q=k_3/\lambda$, the two exceptional rows are
 At a positive maximum of the diameter normalize the range to $[0,1]$. Every top and bottom pair satisfies
 $H_i-H_j=m$ by stationarity of each \gc{lean/WidthDrift.lean\#L45}{maximizing difference}.
 Regular rows have opposite weak signs. With just one exceptional row, put it on top by reversing differences
-if needed. Its upper bound is $Q$ or $\lambda k_2+d_+$. Equality requires $u_4=1$, giving a regular top as well,
-a contradiction.
+if needed. Its upper bound is $Q$ or $\lambda k_2+d_+$. Equality requires $u_4=1$, giving a regular top as well, a contradiction.
 
-For $u_7=1,u_1=0$ we have $H_7-H_1\le(\lambda k_2-k_3)_++(d+Q)_+\le m$ since $Q\le k_3$.
-Equality forces $u_5=1$, hence $H_7=H_5\le0$. Now $H_1\le-m\le-Q$ forces $u_4=0$,
-contradicting $H_1=H_4\ge0$. Thus \gc{lean/WidthPeak.lean\#L77}{ties are excluded} and every such set
-is \gc{lean/WidthCore.lean\#L39}{contained in the equilibrium}. The complete-trajectory argument gives
+For $u_7=1,u_1=0$ we have $H_7-H_1\le(\lambda k_2-k_3)_++(d+Q)_+\le m$ since $Q\le k_3$. Equality forces $u_5=1$, hence $H_7=H_5\le0$. Now $H_1\le-m\le-Q$ forces $u_4=0$,
+contradicting $H_1=H_4\ge0$. Thus \gc{lean/WidthPeak.lean\#L77}{ties are excluded} and every such set is \gc{lean/WidthCore.lean\#L39}{contained in the equilibrium}. The complete-trajectory argument gives
 \gc{lean/WidthGlobal.lean\#L62}{Width.weighted}, including equality. Substitution gives
 \gc{lean/WidthGlobal.lean\#L73}{Width.geometric} and \gc{lean/WidthGlobal.lean\#L54}{Width.dilution}.
 \end{proof}
 The \gc{283_width.md}{verified proof} also allows $0<\lambda<1$ when
 $\lambda\ge k_9y_* /(k_{10}+k_9y_*)$ keeps row 5 regular and $m$ also dominates the paired bound
 $(\lambda k_2-k_3)_++(d+Q)_+$. See \gc{lean/WidthGlobal.lean\#L9}{Width.Test.global}.
-An \gc{41_exchange_diameter.md}{alternative choice of coordinates}
-keeps the bound finite as $k_2,k_3$ grow at fixed ratio. For example,
-if $k_2=k_3$ and $k_1=k_4=k_5=k_{11}=1$, then $m\ge5/2$ suffices.
+
+\begin{theorem}[Fast nucleotide binding]
+Write $(A,B,C,D,F,O)=(k_1,k_2,k_3,k_4,k_5,k_{11})$. For positive rates and totals, suppose
+\[
+ B\le C,\qquad (B+C)O\le CD,\qquad CF+BA\le BD.
+\]
+Then $m\ge D$ suffices for global asymptotic stability. More generally choose $0\le t\le B/(B+C)$ and put
+\[
+ g=1-t,\quad e=B-tC/g,\quad L=tD/g,\quad H=O/g,\quad P=e+t(A-D),\quad Y_0=\max(H,L)+P_+ .
+\]
+Without the three comparisons it suffices that
+\[
+ m\ge\max\{D,tD+gA,Fg,Y_0,\max(H,L-F)+(Fg+P)_+\}.
+\]
+\end{theorem}
+\begin{proof}
+In the preceding proof with $\lambda=1$ replace coordinates 1 and 7 by $u_8=u_1+x$ and $u_9=(u_7-tu_8)/g$. With $(Z,T,V,W)=(\Delta z,\Delta t,-\Delta a,\Delta h)$, the
+\gc{lean/ExchangeLift.lean\#L28}{exceptional rows} now read
+\[
+ H_2=FT,\qquad H_8=(B+C)Z-DT+AV,\qquad H_9=eZ+LT+AV+HW .
+\]
+Here $T=u_6-u_2+g(u_8-u_9)$. At the normalized top these rows are bounded by $Fg,\max(D,tD+gA),Y_0$ respectively, with equality forcing a regular top in row $6,4,5$ respectively.
+Thus every top drift is strictly below $m$ and by reflection every bottom drift exceeds $-m$. Since their difference is $m$, the top drift is positive and the bottom drift negative. In particular $u_5>0$.
+The pair $u_2=1,u_8=0$ forces $T\le0$. For $u_8=1,u_9=0$,
+$H_8-H_9=(CZ-DT-OW)/g<\max(H,L)$ using $u_5>0$. Finally for $u_2=1,u_9=0$,
+\[
+ H_2-H_9=(L-F)(1-u_6)+Hu_6+(Fg+P)u_8-eu_4-(A+H)u_5<m.
+\]
+This \gc{lean/ExchangeBounds.lean\#L132}{excludes every pair}, giving
+\gc{lean/ExchangeCore.lean\#L39}{zero diameter} and \gc{lean/ExchangeGlobal.lean\#L9}{global stability}.
+For the \gc{lean/ExchangeGlobal.lean\#L61}{first assertion} take $t=B/(B+C)$. Then $e=0$, $Fg+P\le0$, $A\le D$ and $H,L\le D$.
+\end{proof}
+Thus ATP dissociation can set the dilution cutoff even as both nucleotide binding rates grow at fixed ratio. For $B=C\ge10$, $(A,D,F,O)=(1,4,3,2)$, \gc{lean/ExchangeGlobal.lean\#L107}{$m=4$ suffices}
+while every allowed weight in the \gc{41_exchange_diameter.md}{earlier test} requires $m\ge Fg+Y_0>4$. For $B=C$ and $A=D=F=O=1$, \gc{lean/ExchangeGlobal.lean\#L50}{$m\ge5/2$ suffices}.
+These \gc{284_exchange.md}{comparisons} concern sufficient bounds, without a physiological calibration.
 
 \page{When both protein pools are large}
 \label{sec:pools}
