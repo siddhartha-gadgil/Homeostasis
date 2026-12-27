@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 8d0e89410b60bc962f12f5e3210485c3e83b45b2/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 0e3f480d105b99689ba5925d36ad873fe1a9c4af/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -54,7 +54,7 @@ polyhedral certificates and a higher-dimensional Bendixson
 argument give global convergence for all growth rates, totals,
 association rates and transfer-complex exit rates. At exact equality
 Lean verifies the full topological proof for positive growth and
-slow transfer under three alternative bounds on peak binding. These results
+transfer at most $1/50$ as fast as autophosphorylation, with no abundance restriction. These results
 allow arbitrary starting totals at positive growth. At zero growth
 the conserved totals and an exceptional stationary mixture matter.
 For any positive kinetics and EnvZ total, Lean verifies global
@@ -5972,78 +5972,72 @@ At zero growth a small $J$ can mean either a long wait for release, when $U$ is 
 possibilities are covered by one explicit bound.
 
 \begin{theorem}[Very slow delivery at every growth rate]\label{thm:verylow}
-Normalize time by $F=1$. At $A=B=C=D=N=O=1$, the condition
-$0<J\le1/50$ suffices for global convergence for every
-$m\ge0$ and all $U,b,k,E,I>0$, with the closed convention
-of Section~\ref{sec:boundary}. More generally, there exists an $\epsilon>0$ such that the same conclusion holds if
-\[
- \max_{q\in\{A,B,C,D,N,O\}}|q-1|\le\epsilon,\qquad
- 0<J\le1/50+\epsilon .
-\]
+Set $A=B=C=D=F=N=O=1$. For $0<J\le1/50$, arbitrary $U,b,k,E,I>0$ and any $m>0$, the unique positive
+equilibrium is globally asymptotically stable from arbitrary nonnegative starts, with uniform attraction
+on compact sets. At $m=0$ this holds for $I>1/k$ on prescribed totals excluding $P_0$.
 \end{theorem}
 
-No comparison of dilution with delivery is required. In particular, the probability $J/(J+U+m)$ of delivery per complex may be small even if most complexes would deliver
-phosphate without growth. The bound is sufficient. It gives neither a lower limit on phosphorylated output nor an estimate of the transfer rate in cells.
+No comparison of dilution with delivery is required. The probability $J/(J+U+m)$ of delivery per complex may
+be small even if most complexes would deliver phosphate without growth. The theorem gives neither a lower
+limit on phosphorylated output nor an estimate of the transfer rate in cells.
 
-\textbf{The supply of free sensor.}
-At the equal rates, take $0<m\le1/8$ and scale concentrations to $k=1$. The proof bounds the actual peak $M=\max y$ on any compact interior invariant set.
-Theorem~\ref{thm:slowarea} handles $E\le6/7$. For larger totals the key is to control the relative variation of
-$j=Jc+mE$, which itself can be large. Put $q=j'/j$,
-$P=p+c$ and $w=r+c$. Differentiating the transfer balance gives
+\begin{proof}
+Use \gc{lean/DualGlobal.lean\#L47}{closed stability} at $m=0$ and
+\gc{lean/FaceGrowth.lean\#L65}{the dilution bound} for $m\ge1/50$.
+For $0<m\le1/50$ the \gc{276_six_minima.md}{six-minima proof} bounds $M=\max ky$ on each compact set of
+complete trajectories. Put $j=Jc+mE$, $q=j'/j$, $s=m+q$, $P=p+c$ and $w=r+c$. Then
 \[
  q'=\frac{J}{j}(brP'+bpw')-(U+J+m+br+bp+q)q .
 \]
-Since $P',w'\ge-j$ and $q\ge-(U+J+m)$, a negative minimum gives $q\ge-J$. The \gc{148_supply.md}{earlier argument} used a uniform bound on $q$ for $J\le1/300$
-(\gc{computations/verify_peak.py}{integer check}).
-The \gc{149_envelope.md}{sharper estimate} retains the unknown peak $M$. Moderate peaks limit how much sensor can be sequestered in $h$. Larger peaks demand a larger
-binding flux for a given amount of ADP-bound sensor.
+Since $P',w'\ge-j$ and $q\ge-(U+J+m)$, a negative minimum gives
+\gc{lean/AreaSupply.lean\#L82}{$q\ge-J$}. Suppose $M>2$. The preceding supply test gives $1/(kE)<8.5(m+J)$.
 
-Suppose $y(0)=M\ge2$. Comparing the cumulative sensor pools after division by $j$ and bounding the maxima of $h/j$ and
-$(y+5h/8-1+3z/20+t/8)/j$ gives $H=\max(h/j)\le14.2$.
-For an upper bound $V\ge M$, put
+Write $a,z,t,h$ locally for the corresponding concentrations divided by $j$, $L=ky$ and $u=(y-1/k)/j$. Then
 \[
- n=1.98,\quad r_0=1-(1+V/n)/50,\quad
- D_0=(n-1/n)r_0-1 .
+ (\partial_t+s)(a,z,t,h)=(z-a+2h-La,\ a+t-2z+1,\ z-2t,\ La-2h).
 \]
-When $D_0>0$, replacing $y$ by $V$ and $m+q$ by $-1/50$ in the cumulative comparison of Theorem~\ref{thm:slowarea} gives the equilibrium $(1,r_0,r_0/n,V/n)/D_0$ in coordinates
-$(a,z,t,h)/j$. Thus we may take $H_V=\min(14.2,V/(nD_0))$
-as an upper bound on $H$, retaining $14.2$ otherwise. Applying the equation for $q$ at its maximum gives
-\[
-       m+q\le(H_V+0.17)/50+5m/3 .
-\]
+Taking cumulative maxima and maximizing $u+5h/8+3z/20+t/8$ gives the
+\gc{lean/AreaEnvelope.lean\#L26}{bounds} $h,t\le H\le\min(14.2,2M-1.25)$ and $u+5h/8\le8.85$.
+Indeed at the maximum $h_0$ of $h$, the cumulative bound $a+h\le2.25+1.08h_0$ gives
+$1.98h_0\le M(2.25+0.08h_0)$, enough for the refinement up to $M=7.725$.
+At a positive maximum of $q$, the transfer equation bounds it by the larger of $Jt$ and
+$J(h+m(y/j+h))$. Using $m/(kj)\le1/(kE)$ gives the
+\gc{lean/AreaNormalized.lean\#L76}{effective dilution bound}
+$s\le d=\min(M/25-1/50,3/10)+2m$.
 
-\textbf{Looking backward from a peak.}
-Write $X=(a,z,t,h)^\top$ and
-$X'=(S(y)-m\,\mathrm{Id})X+e_z j$. For $2\le M\le80$ the
-\gc{computations/verify_peak_envelope.py}{integer checker}
-constructs piecewise linear columns $\xi$ on $[0,16]$ for
-37 ranges of $M$. In each range take $V$ at the upper
-endpoint and round $(H_V+0.17)/50$ up to a multiple $d$ of $1/800$. The checks give
+Let $X,Z,T,z_0,t_0,D$ be the separate minima of $a+h,a+h+z,a+h+z+t,z,t,Ma-h$, respectively.
+With $n=2+d$, the \gc{lean/AreaChain.lean\#L43}{balances at these minima} give
 \[
- \begin{gathered}
- \xi(0)\le(M,0,0,-1)^\top,\quad
- \xi'\le(S(l)^\top-d\,\mathrm{Id})\xi\quad(0\le l\le M),\\
- \xi_z\ge0,\quad \xi(16)\ge0,\quad
- N_0=\int_0^{16}\xi_z(\tau)\,d\tau>1,\quad
- \int_0^{16}\tau\xi_z(\tau)\,d\tau\le8N_0 .
- \end{gathered}
+ nX\ge Z,\quad nZ\ge X+T+1,\quad (1+d)T\ge Z+1,\quad
+ nMz_0\ge D+Mt_0+M,\quad nt_0\ge z_0 .
 \]
-Differentiate $e^{(d-m)\tau}\xi(\tau)^\top X(-\tau)$. The supply bound and Jensen's inequality give
+At the last minimum $(M+2+s)D\ge M(z+h)$ since $L\le M$. Thus $D\ge0$ and
+$(M+1)(z+h)=M(a+z+h)+z-D$ gives
 \[
- \frac{Ma(0)-h(0)}{j(0)}
- \ge\int_0^{16} e^{-5m\tau/3}\xi_z(\tau)\,d\tau
- \ge N_0 e^{-40m/3}>\frac1{1+50m}
- \ge\frac{Jc(0)}{j(0)} .
+ (M^2+4M+2+d(M+1))D\ge M^2 Z+Mz_0.
 \]
-Here $\log(1+50m)\ge40m/3$ by concavity on $[0,1/8]$. This contradicts $y'(0)=0$. For $M\ge80$ the proof instead uses $d=0.288+5m/3$. After time $3/(M+1)$,
-$e^{d\tau}\xi$ can jump down to $(0.65,0.65,0,0.65)^\top$
-and continue under a constant matrix. Integrating this tail gives the same contradiction.
+At the output maximum $D\le Ma-h\le Jc/j\le1/r_0$, where $r_0=1+50m$.
+The first five inequalities yield $Z\ge n^2/B_0$ and $Mz_0\ge f(D+M)$ with
+$B_0=n^2(1+d)-(1+d)-n>0$, $f=2/3-5d/9\le n/(n^2-1)$. Substitution forces
+\[
+ M^2n^2r_0+B_0\big((r_0M+1)f-M^2-4M-2-d(M+1)\big)\le0 .
+\]
+Expansion in nonnegative factors on $[2,8]$ and $[8,\infty)$ gives
+\gc{lean/AreaMargin.lean\#L78}{strict positivity}, a contradiction.
+Thus \gc{lean/AreaNormalized.lean\#L130}{$ky\le2$}, and the
+\gc{lean/AreaSlow.lean\#L12}{area and basin proof} applies. See
+\gc{lean/AreaAll.lean\#L14}{Area.all\_growth} and \gc{lean/AreaAll.lean\#L27}{Area.slow\_delivery}.
+\end{proof}
 
-\textbf{From the peak to convergence.}
-Restoring units, $ky<2$ gives strict area decay by Theorem~\ref{thm:slowarea}. Above $m=1/8$ use the earlier dilution test. To pass to nearby rates, take a convergent
-subsequence of hypothetical failures as for Theorem~\ref{thm:quarter}. Theorem~\ref{thm:anytransfer} excludes vanishing growth. At limiting growth in $(0,1/8]$
-the compact invariant supports from the basin boundary argument have an interior invariant limit along a subsequence. The strict peak bound puts all sufficiently late supports
-within $ky\le2$. The negative area estimate persists under small matrix perturbations, a contradiction. Above $1/8$ the strict dilution estimate persists instead.
+\textbf{Analytical extension to nearby rates.}
+For some $\epsilon>0$, $\max_{q\in\{A,B,C,D,N,O\}}|q/F-1|\le\epsilon$ and
+$0<J/F\le1/50+\epsilon$ imply global convergence with the closed convention of Section~\ref{sec:boundary}.
+Normalize $F=1$. For a convergent subsequence of hypothetical failures as in Theorem~\ref{thm:quarter},
+Theorem~\ref{thm:anytransfer} excludes vanishing growth. For limiting $m\in(0,1/8]$ the compact invariant
+supports have an interior invariant limit. Here the \gc{149_envelope.md}{backward integration argument}
+with its \gc{computations/verify_peak_envelope.py}{integer certificate} gives the strict margin $ky<2$
+at the limit. Thus $ky\le2$ on sufficiently late supports, and strict area decay persists under small matrix
+perturbations, a contradiction. Above $1/8$ the strict dilution estimate persists instead.
 
 \Needspace{15\baselineskip}
 \subsection*{Convergence below the closed set point}
@@ -6110,7 +6104,7 @@ For $L\le7/8$, Lean joins the \gc{lean/FaceWindow.lean\#L13}{seven regions} to t
 Below $J=1/50$ use $\lambda=50J$ in the transfer coordinate change for $g\le1$. Then $\widetilde U=U+(1-50J)(g-1/50+v)\ge0$. Strong capture covers $g>1$.
 For larger $L$ use the slow high-output test. This gives \gc{lean/FaceWindow.lean\#L21}{Face.slow\_window}.
 Since the required bound is at most $(1/50-J)_+$, \gc{lean/FaceWindow.lean\#L33}{Face.slow\_exit} follows.
-The unrestricted small-$J$ peak argument in Theorem~\ref{thm:verylow} remains separate from this verification.
+For smaller combined exit rates Theorem~\ref{thm:verylow} supplies an independent verified proof when $J\le1/50$.
 \end{proof}
 
 \begin{corollary}[EnvZ doses giving an attracting output]
@@ -6385,32 +6379,22 @@ attracting every start. The smallness bound is independent of the waveforms, the
 \end{theorem}
 Growth and catalytic delivery must both be slow in magnitude. Their ratio may vary, as may the rate of capture and the chance
 of dissociation before transfer. Agreement under a common input allows a continuing time-dependent response. The assumption
-that synthesis tracks growth immediately excludes a separate
-delay in protein production. No particular osmotic treatment
-is identified with these four changes.
+that synthesis tracks growth immediately excludes a separate delay in protein production. No particular osmotic treatment is identified with these four changes.
 
-Matching growth alone would be a much weaker comparison.
-In chemostats at the same growth rate, Liu and Ferenci found
-more than fortyfold higher \emph{ompF} expression under glucose
-limitation than under nitrogen limitation \cite{LF}.
-This measurement reflects transcriptional regulation beyond
-the eight concentrations studied here. The theorem requires
-the same transfer kinetics as well as the same dilution history
-and makes no prediction of equal porin expression across
-nutrient conditions.
+Matching growth alone would be a much weaker comparison. In chemostats at the same growth rate, Liu and Ferenci found
+more than fortyfold higher \emph{ompF} expression under glucose limitation than under nitrogen limitation \cite{LF}.
+This measurement reflects transcriptional regulation beyond the eight concentrations studied here. The theorem requires
+the same transfer kinetics as well as the same dilution history and makes no prediction of equal porin expression across nutrient conditions.
 
 \textbf{Proof.} The \gc{164_variable.md}{argument} first proves
-uniqueness of bounded nonnegative solutions on the entire real
-line, allowing measurable inputs within the same intervals.
-Since $m\ge\epsilon\inf\lambda>0$, the totals of such a solution
-equal $E,I$ by their scalar balances. Retain $P=y+h$ and
+uniqueness of bounded nonnegative solutions on the entire real line, allowing measurable inputs within the same intervals.
+Since $m\ge\epsilon\inf\lambda>0$, the totals of such a solution equal $E,I$ by their scalar balances. Retain $P=y+h$ and
 $X=(a,z,t,h)^\top$. Put
 \[
  x=(a+h,z,t)^\top,\quad \ell=(1+\alpha,1,\theta),\quad
  \mathcal D=\partial_s+m(s),\quad Z=\mathbf1^\top X .
 \]
-The exponential estimate of Theorem~\ref{thm:delivery} with
-forcing $Jc+mE$ gives $X=\OO(\epsilon)$ and hence
+The exponential estimate of Theorem~\ref{thm:delivery} with forcing $Jc+mE$ gives $X=\OO(\epsilon)$ and hence
 $|P'|+|y'|=\OO(\epsilon)$ almost everywhere. Moreover
 \[
  \mathcal D(P-Y-\beta h-\ell x)
@@ -6418,18 +6402,14 @@ $|P'|+|y'|=\OO(\epsilon)$ almost everywhere. Moreover
 \]
 Where the expression in parentheses is positive, $y>Y$ since
 $\ell x\ge(1+\alpha)h$. Its positive part therefore decays
-at least at rate $\inf m$ and vanishes by boundedness in the
-past. This gives $y\le Y+\OO(\epsilon)$ uniformly.
+at least at rate $\inf m$ and vanishes by boundedness in the past. This gives $y\le Y+\OO(\epsilon)$ uniformly.
 
-Take differences of two entire solutions in the order $1-2$
-and set $D_*=\|\Delta P\|_\infty$. The exact equation
+Take differences of two entire solutions in the order $1-2$ and set $D_*=\|\Delta P\|_\infty$. The exact equation
 \[
  (\mathcal D+U+J+b(r_1+p_2))\Delta c
    =-b(r_1\Delta Z+p_2\Delta P)
 \]
-gives $\|\Delta c\|_\infty\le D_*+\|\Delta Z\|_\infty$.
-The equation for $\Delta X$ has the same stable evolution as
-for $X_1$, with forcing
+gives $\|\Delta c\|_\infty\le D_*+\|\Delta Z\|_\infty$. The equation for $\Delta X$ has the same stable evolution as for $X_1$, with forcing
 $J\Delta c\,e_z+ka_2\Delta y(e_h-e_a)$.
 Thus for a uniform constant $C_0$,
 \[
@@ -6441,62 +6421,40 @@ $\Delta c=\OO(D_*)$ and $\Delta P'=\OO(\epsilon D_*)$.
 Whenever $\Delta P(s)\ge0$, we also have
 $\Delta c(s)\le C_1\epsilon D_*$. Indeed
 $\Delta P(s-v)\ge-C_2\epsilon D_*v$ for $v\ge0$, and the
-scalar equation for $\Delta c$ integrates this bound against
-a kernel decaying at least as fast as $e^{-v\inf U}$.
+scalar equation for $\Delta c$ integrates this bound against a kernel decaying at least as fast as $e^{-v\inf U}$.
 
-Define $W=\Delta P-\beta\Delta h-(y_1/Y)\ell\Delta x$.
-Since $\mathcal D\ell\Delta x=J\Delta c-A\alpha\Delta a$,
+Define $W=\Delta P-\beta\Delta h-(y_1/Y)\ell\Delta x$. Since $\mathcal D\ell\Delta x=J\Delta c-A\alpha\Delta a$,
 \[
  \mathcal DW=J(1-y_1/Y)\Delta c-k\beta a_2\Delta y
                    -(y_1'/Y)\ell\Delta x .
 \]
 If $D_*>0$, choose the order of subtraction so that
 $\sup\Delta P=D_*$. Then $\sup W\ge(1-C_3\epsilon)D_*$.
-Wherever $W>D_*/2$, both $\Delta P$ and $\Delta y$ are
-positive. If $y_1\le Y$ use the upper bound on $\Delta c$,
-and otherwise use $y_1-Y=\OO(\epsilon)$ and
+Wherever $W>D_*/2$, both $\Delta P$ and $\Delta y$ are positive. If $y_1\le Y$ use the upper bound on $\Delta c$, and otherwise use $y_1-Y=\OO(\epsilon)$ and
 $|\Delta c|=\OO(D_*)$. In either case
 \[
  W'\le-\epsilon(\inf\lambda)D_*/2+C_4\epsilon^2D_*<0 .
 \]
-Integration backwards would make $W$ unbounded. This contradicts
-the supremum estimate, so $D_*=0$. The difference bounds and
-totals recover equality in all species.
+Integration backwards would make $W$ unbounded. This contradicts the supremum estimate, so $D_*=0$. The difference bounds and totals recover equality in all species.
 
-Finally, if two solutions stay separated along a sequence of
-times tending to infinity, translate both to those times.
-Bounded totals and derivatives give locally uniform subsequential
-limits. On compact intervals take common weak-star limits of
-the inputs in $L^\infty$ by diagonal extraction. The bounds
-persist, and the equations are affine in the four inputs, so
-the integral equations pass to the limit. The two entire
-solutions for this limiting input contradict uniqueness.
-For periodic inputs the period map on the compact convex
-class of prescribed totals has a fixed point by Brouwer's
-theorem. The two sources and the reaction paths imply positivity.
-Synchronization gives uniqueness and attraction.
+Finally, if two solutions stay separated along a sequence of times tending to infinity, translate both to those times.
+Bounded totals and derivatives give locally uniform subsequential limits. On compact intervals take common weak-star limits of
+the inputs in $L^\infty$ by diagonal extraction. The bounds persist, and the equations are affine in the four inputs, so
+the integral equations pass to the limit. The two entire solutions for this limiting input contradict uniqueness. For periodic inputs the period map on the compact convex
+class of prescribed totals has a fixed point by Brouwer's theorem. The two sources and the reaction paths imply positivity. Synchronization gives uniqueness and attraction.
 
 \textbf{Which memory is lost?} Two cultures could enter the
-same sequence of conditions with different initial distributions
-of OmpR-P. In this model even their complex occupancies eventually
-agree under the specified common rates. A periodically driven
-culture may still show a phase lag, and a nonperiodic input need
-not yield a repeating signal. Variability in target expression
-levels or cell-specific kinetic constants lies outside this
-prediction.
+same sequence of conditions with different initial distributions of OmpR-P. In this model even their complex occupancies eventually
+agree under the specified common rates. A periodically driven culture may still show a phase lag, and a nonperiodic input need
+not yield a repeating signal. Variability in target expression levels or cell-specific kinetic constants lies outside this prediction.
 
 \page{Slow autophosphorylation of EnvZ}
 \label{sec:autophos}
-The supply of phosphorylated EnvZ limits how often transfer can start. We first
-slow the chemical conversion of ATP-bound EnvZ, allowing rapid encounters with
-OmpR.
+The supply of phosphorylated EnvZ limits how often transfer can start. We first slow the chemical conversion of ATP-bound EnvZ, allowing rapid encounters with OmpR.
 
-Wang et al.\ observed increased autophosphorylation of the cytoplasmic
-domain of EnvZ at high osmolality \cite{Wang}. This makes variation
-in phosphate supply a biologically motivated question. The assay
-does not identify a change in $F$ alone. In the model ATP binding,
-dissociation and chemical conversion all contribute to the effective
-rate in Section~\ref{sec:effective}.
+Wang et al.\ observed increased autophosphorylation of the cytoplasmic domain of EnvZ at high osmolality \cite{Wang}. This makes variation
+in phosphate supply a biologically motivated question. The assay does not identify a change in $F$ alone. In the model ATP binding,
+dissociation and chemical conversion all contribute to the effective rate in Section~\ref{sec:effective}.
 
 \Needspace{6\baselineskip}
 \begin{theorem}[Slow autophosphorylation]
@@ -6507,20 +6465,15 @@ $\delta>0$ depending only on these eight ranges such that
    \text{global convergence for every } b,k,E,I>0,\quad m\ge0.
 \]
 \end{theorem}
-Slow conversion of ATP-bound EnvZ to phosphorylated EnvZ therefore
-rules out sustained oscillations even when both complexes form rapidly.
+Slow conversion of ATP-bound EnvZ to phosphorylated EnvZ therefore rules out sustained oscillations even when both complexes form rapidly.
 The OmpR total can track the moving closed set point, proportional to
 $F/(k(D+F))$, on either side.
 
 \textbf{Where topology enters.} A proper basin of attraction in a
-connected region has a nonempty relative boundary. Use the interior
-of the prescribed class, cutting off a neighbourhood of the exceptional
-stationary point at zero growth above threshold. Uniform transverse
-contraction along the basin boundary would make small transverse disks
-follow it forever after small adjustments of time. Each disk meets the
-basin, a contradiction. Thus a \gc{36_transverse.md}{failure of convergence}
-precludes uniform exponential decay of tangent areas on a compact
-invariant set away from equilibria.
+connected region has a nonempty relative boundary. Use the interior of the prescribed class, cutting off a neighbourhood of the exceptional
+stationary point at zero growth above threshold. Uniform transverse contraction along the basin boundary would make small transverse disks
+follow it forever after small adjustments of time. Each disk meets the basin, a contradiction. Thus a \gc{36_transverse.md}{failure of convergence}
+precludes uniform exponential decay of tangent areas on a compact invariant set away from equilibria.
 
 \textbf{First bound $kE$.} In units with $E=1$ write $g=br$, $v=bp$,
 $w=ka$, $q=ky$. On these sets $q,h\to0$ as $F\to0$. When $bE$ also
@@ -6531,78 +6484,57 @@ their trace, omitting dilution, is
  -F\pi_t-\frac{J}{U+J}(g+v)-\beta w,\qquad
  \pi_t=\frac{AC}{A(C+D)+BD}.
 \]
-Here $\pi_t$ is the ATP-bound share of the isolated nucleotide chain.
-A weighted norm controls the faster directions even as the trace
+Here $\pi_t$ is the ATP-bound share of the isolated nucleotide chain. A weighted norm controls the faster directions even as the trace
 vanishes. See the \gc{computations/verify_autophosphorylation.py}{block identities}.
 
 When $bE\to\infty$, $g,v$ may spike. The
 \gc{88_transfer_records.md}{area argument} tracks six determinants
-of four reaction coordinates, weighted by $e^{F^2t}$. Failure would
-allow arbitrarily large first records. Near equality propagates
-backwards, forcing the integrals of $g,v,w,m$ to vanish on fixed
-intervals in the open past of a limiting record. The normalized
-growth at the record is at most $F^2-2m-F(\pi_t+o(1))<0$,
-contradicting first attainment.
+of four reaction coordinates, weighted by $e^{F^2t}$. Failure would allow arbitrarily large first records. Near equality propagates
+backwards, forcing the integrals of $g,v,w,m$ to vanish on fixed intervals in the open past of a limiting record. The normalized
+growth at the record is at most $F^2-2m-F(\pi_t+o(1))<0$, contradicting first attainment.
 
 \textbf{Unbounded $kE$.} The \gc{89_active_scale.md}{full proof}
-rescales each past interval by the active sensor pool $a+h+z+t$
-at its endpoint. This gives $q/(1+w)\to0$ uniformly. Along a
-subsequence either $w$ stays bounded on fixed past intervals and the
-record argument applies, or $w$ diverges uniformly there. In the
-latter case the four reaction coordinates mix or lose mass, contracting
-areas by a fixed factor even for arbitrarily large $g,v$.
+rescales each past interval by the active sensor pool $a+h+z+t$ at its endpoint. This gives $q/(1+w)\to0$ uniformly. Along a
+subsequence either $w$ stays bounded on fixed past intervals and the record argument applies, or $w$ diverges uniformly there. In the
+latter case the four reaction coordinates mix or lose mass, contracting areas by a fixed factor even for arbitrarily large $g,v$.
 
 \page{Low effective phosphorylation}
 \label{sec:effective}
-Sections~\ref{sec:effective}--\ref{sec:jointslow} develop the estimates
-for Theorem~\ref{thm:uniformslow}, progressively relaxing restrictions
-on transfer and growth. What matters for the previous theorem is how often free EnvZ
-enters the ATP-bound state and goes on to acquire a phosphate.
-In the absence of dilution, ATP binding occurs at rate $C$ per
-free sensor. Once bound, ATP dissociation competes with
-autophosphorylation. The probability that phosphorylation occurs
-first is $F/(D+F)$. Define
+Sections~\ref{sec:effective}--\ref{sec:jointslow} develop the estimates for Theorem~\ref{thm:uniformslow}, progressively relaxing restrictions
+on transfer and growth. What matters for the previous theorem is how often free EnvZ enters the ATP-bound state and goes on to acquire a phosphate.
+In the absence of dilution, ATP binding occurs at rate $C$ per free sensor. Once bound, ATP dissociation competes with
+autophosphorylation. The probability that phosphorylation occurs first is $F/(D+F)$. Define
 \[
    \lambda=D+F,\qquad \theta_0=\frac C\lambda,\qquad
    \epsilon=\frac{CF}{D+F}.
 \]
-The effective rate $\epsilon$ has an exact steady-state meaning.
-At zero growth $Ft=\epsilon z$. At positive growth the steady flux
-is $Ft=\epsilon z\,\lambda/(\lambda+m)$. Moreover the closed set
-point is $Y=A\epsilon/(Bk\beta)$.
+The effective rate $\epsilon$ has an exact steady-state meaning. At zero growth $Ft=\epsilon z$. At positive growth the steady flux
+is $Ft=\epsilon z\,\lambda/(\lambda+m)$. Moreover the closed set point is $Y=A\epsilon/(Bk\beta)$.
 
 \Needspace{6\baselineskip}
 \begin{theorem}[Small effective phosphorylation rate]
-Fix compact positive ranges for $A,B,U,J,N,O$.
-For any fixed $\lambda_0,H>0$ there is a $\delta>0$ such that
+Fix compact positive ranges for $A,B,U,J,N,O$. For any fixed $\lambda_0,H>0$ there is a $\delta>0$ such that
 \[
   \lambda\ge\lambda_0,\qquad \theta_0\le H,\qquad
   0<\epsilon<\delta
 \]
 guarantee convergence for all $b,k,E,I>0$ and $m\ge0$.
 \end{theorem}
-Section~\ref{sec:autophos} follows by keeping $C,D$ in compact
-positive ranges and decreasing $F$.
+Section~\ref{sec:autophos} follows by keeping $C,D$ in compact positive ranges and decreasing $F$.
 
-For example, in fixed time units take $C=F=n$ and $D=n^3$.
-All three rates diverge, yet $\theta_0=1/(1+n^2)$ and
+For example, in fixed time units take $C=F=n$ and $D=n^3$. All three rates diverge, yet $\theta_0=1/(1+n^2)$ and
 $\epsilon=n/(1+n^2)$. Thus for sufficiently large $n$ the model
-converges at every abundance and dilution rate. The opposite
-limit of negligible dissociation is also covered, for example
-when $F=1$ and $D=C=1/n$.
+converges at every abundance and dilution rate. The opposite limit of negligible dissociation is also covered, for example when $F=1$ and $D=C=1/n$.
 
 \textbf{How fast exchange enters the proof.} A steady flux estimate
-alone cannot bound transient motion. On complete trajectories in a
-putative recurrent set write $Z=a+h+z+t$ and $V=Z-t$. Then
+alone cannot bound transient motion. On complete trajectories in a putative recurrent set write $Z=a+h+z+t$ and $V=Z-t$. Then
 $Ft\le2\epsilon Z$. Indeed, for $\theta_0\ge1/2$ this follows from
 $F\le2\epsilon$. Otherwise $V'\ge-CV$, so integrating
 $t'=Cz-(\lambda+m)t$ from the past and using $z\le V$ yields
 $t\le CV/(\lambda-C)\le2\theta_0 Z$.
 
-The \gc{90_effective_phosphorylation.md}{area proof} rescales
-the variation of $t$ by dividing by $\theta_0$. This replaces the
-coefficient $F$ by $\epsilon$ in the feedback to the four reaction
-coordinates. Even as $\lambda\to\infty$, the rescaled variation
+The \gc{90_effective_phosphorylation.md}{area proof} rescales the variation of $t$ by dividing by $\theta_0$. This replaces the
+coefficient $F$ by $\epsilon$ in the feedback to the four reaction coordinates. Even as $\lambda\to\infty$, the rescaled variation
 tracks a stable linear response. With weight $e^{\epsilon^2 t}$
 the upper bound on normalized growth at a possible record becomes
 \[
