@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 4d7b58cdc5537cf8760ef41dccc8e08e22af80b1/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 41afbfbdadfb2ebf5d048c5e905f37a9b48ab85a/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -2836,10 +2836,10 @@ Fix $L>0$ and $k_1,\ldots,k_5,k_{10},k_{11}>0$. Put
  \eta=\min\{k_8,k_6(E+I)k_8/(k_7+k_8)\},\qquad
  P=\min\{k_8\min(E,I),k_6EI k_8/(k_7+k_8)\}.
 \]
-For $k_7+k_8\ge L$, the preceding \gc{lean/NetSlowCoreGlobal.lean\#L66}{stability conclusion}
+For $k_7+k_8\ge L$, the preceding \gc{lean/NetSlowCoreGlobal.lean\#L126}{stability conclusion}
 holds if $\max(\eta,k_9P)<\varepsilon$. The \gc{lean/NetSlowCoreGlobal.lean\#L20}{explicit cutoff}
 depends only on $L$ and the \gc{lean/NetSlowCoreSeven.lean\#L46}{seven fixed rates}.
-One positive minimum works on each \gc{lean/NetSlowCoreBox.lean\#L52}{compact positive box}.
+One positive minimum works on each \gc{lean/NetSlowCoreBox.lean\#L74}{compact positive box}.
 \end{theorem}
 \begin{proof}
 On a compact invariant core the maximum of $c$ gives $k_8c\le P$ throughout.
@@ -2878,6 +2878,28 @@ allows arbitrarily fast binding when transfer catalysis is sufficiently slow and
 Rapid dissociation also works at fixed binding and totals.
 The analytical Theorem~\ref{thm:slowtransfer} allows vanishing exit rates for convergence.
 Here the stability bounds can be conservative and give no common settling time.
+
+\begin{corollary}[Free OmpR can replace the exit bound]
+Fix the preceding seven-rate box and $G,M>0$. For $d=I-E-Y$ there is
+\gc{lean/NetSlowCoreExcess.lean\#L45}{one $\delta>0$} giving the same stability at all growth rates if
+$k_6d,k_9d\ge G$, $k_9E\le M$ and $k_8<\delta$, for arbitrary $k_7>0$.
+\end{corollary}
+\begin{proof}
+In the low supply case the first weighted balance gives
+\gc{lean/NetSlowCoreCeiling.lean\#L42}{$y\le Y+(H-Y)\rho$}, with $H$ its ceiling at unit cutoff.
+Bound $k_9H\le H_0$ on the box by \gc{lean/NetSlowCoreSeven.lean\#L23}{normalization} and continuity.
+Take $L=\min(G/2,G/(2H_0))$. Since \gc{lean/NetSlowCoreReserve.lean\#L16}{$\rho\le L$}
+and $c+h\le E$, $k_6r\ge k_6d/2\ge L$.
+If $k_7+k_8<L$ then $\eta=k_8$ and $s=\lambda/2$.
+On the complex branch $\max(\|\Delta X\|_1,|\Delta u|)\le|\Delta c|/2$,
+retaining \gc{lean/NetSlowCoreComplex.lean\#L42}{at least $L/2$ binding damping}.
+The \gc{lean/NetSlowCoreGlobal.lean\#L66}{other estimates} stand.
+For the resulting \gc{lean/NetSlowCoreExcess.lean\#L16}{common cutoff $\sigma$} on $\eta,k_9P$,
+take $\delta=\min(\sigma,\sigma/M)$ since $P\le k_8E$.
+\end{proof}
+OmpR in excess of the set point and a full sensor pool of complexes can thus permit
+both transfer exits to approach zero. The \gc{362_free_acceptor.md}{reserve} is needed only
+on the invariant set and gives no bound on how quickly trapped complexes turn over.
 
 \page{All protein totals near equal rates}
 \label{sec:equal}
