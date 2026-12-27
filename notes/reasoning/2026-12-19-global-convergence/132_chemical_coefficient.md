@@ -139,7 +139,7 @@ Thus all the small Euler steps preserve the ball. The error
 equation itself has not changed, so the norm decay and the
 closed kernel argument of 129 finish the proof.
 
-## Lean progress
+## Lean verification
 
 The [rate comparisons](lean/ChemicalRates.lean), [cone estimate](lean/ChemicalCone.lean)
 and [allocation for the cost-one simplex](lean/ChemicalCost.lean) are verified.
@@ -151,6 +151,47 @@ the transfer dissociation rate, so the old comparison at $FK/D$ suffices
 for these coordinates. The two lift inequalities use the true rates.
 The [cost-one step](lean/ChemicalStep.lean) and
 [both additional families](lean/ChemicalPair.lean) give the
-[adjusted base step](lean/ChemicalBase.lean). These checks are partial.
-They still need to be applied to the secant equation at a positive
-equilibrium to obtain the convergence theorem.
+[adjusted base step](lean/ChemicalBase.lean).
+[Global stability and the decay bound](lean/ChemicalGlobal.lean) hold
+under (1). The [total concentration tests](lean/ChemicalTotals.lean)
+give (2) and (3), including existence of the positive equilibrium.
+
+## A direct growth cutoff from the same norm
+
+Under the comparisons of this note write
+\[
+ B_* = 1+F/D,\quad r=(V_0-I-bp_*)_+,\quad M=B_*(V_0-I)_+ .
+\]
+The prescribed-total decay estimate holds at rate $m-B_*r$.
+When this rate is positive we obtain global asymptotic stability,
+including convergence for arbitrary nonnegative initial totals.
+In particular this holds for every $m>0$ with $m\ge M$ since
+$bp_*>0$. A single check of (2) at $M$ therefore suffices at every
+growth rate, with the usual closed-system boundary convention.
+Indeed the right hand side of (2) increases with m.
+
+Use the ball above at $v_0=bp_*+r$. The key estimate is
+$|c-w|\le B_*$ on the ball. On the base cone use
+$1+\eta\le B_*$ and $B_*\theta=1$ to bound $w-c$ by
+$B_* W$. All other generators have $|c-w|\le1$ before
+division by their costs. Thus $P:x\mapsto (c-w)e_c/B_*$
+maps the ball into itself. For the exact secant operator S the
+shift $S-rB_*\mathrm{Id}$ is the operator with the inflated
+coefficient plus $rB_*(P-\mathrm{Id})$. Both summands admit
+nonexpanding Euler steps. The weighted-flow argument now applies
+with exponent $m-rB_*$.
+
+For the comparison $M\le(J+O)/4$, put $j=J/K$. The first
+entry of $B_*V_0$ is at most
+$(J+O)(1-j)(j+1/2)(1+2(1-j)/5)/3$, using $O+J\le K$,
+$C\le K/2$ and $D\ge 5K/2$. The factor multiplying $J+O$
+is at most $1/4$ since $1-10j+32j^2-8j^3\ge (1-5j)^2$
+on $[0,1/4]$. The second entry is at most
+$2J/5+4JO/(25K)\le 2J/5+O/25\le (J+O)/4$.
+
+The [norm estimate](lean/ChemicalNorm.lean),
+[shifted decay theorem](lean/ChemicalLoss.lean) and
+[cutoff comparison](lean/ChemicalBound.lean) are checked in Lean.
+The [examples](lean/ChemicalExamples.lean) include the closed case
+above and the all-growth case with the smaller threshold $E\ge13.86$
+at $R=1$, using $M\le 0.3$.

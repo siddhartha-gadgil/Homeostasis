@@ -10,8 +10,8 @@ noncomputable section
 
 
 def Config.cert {k : Nine.Rates} (q : Config k) : Nine.Certificate k :=
-  ⟨q.pos,by linarith [q.test.supply,q.pos 10],q.test.flux,q.shape.toShape,q.shape.ball,
-    q.shape.body,q.shape.safe q.test.small,q.base_safe,q.drift⟩
+  ⟨⟨q.pos,q.shape.toShape,q.shape.ball,q.shape.body,q.drift⟩,
+    by linarith [q.test.supply,q.pos 10],q.test.flux,q.shape.safe q.test.small,q.base_safe⟩
 
 def ordered {k : Nine.Rates} (hp : ∀ i, 0 < k i)
     (hb : 5*K k ≤ k 1) (hd : 5*K k/2 ≤ k 3) (hc : k 2 ≤ K k/2)

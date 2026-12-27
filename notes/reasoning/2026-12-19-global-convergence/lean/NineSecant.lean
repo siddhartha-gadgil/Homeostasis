@@ -34,20 +34,26 @@ def secant (k : Rates) (x y : Species) : X →L[ℝ] X :=
 
 /-- Inputs shared by different choices of the six-dimensional Lyapunov ball.
 The linear functional W is used for the kernel at zero growth. -/
-structure Certificate (k : Rates) where
+structure Witness (k : Rates) where
   pos : ∀ i, 0 < k i
-  ja : k 7 ≤ k 0
-  flux : k 2*k 4 ≤ k 1*k 10
   shape : Shape
   ball : Set X
   body : Flow.Body ball
-  safe : ∀ j, Flow.Safe ball (fun x => projection j x - x)
-  base_safe : ∀ {L : ℝ}, 0 ≤ L → L ≤ Lmax k → Flow.Safe ball (base k L)
   drift : ∀ L x, shape.W (base k L x) = shape.β*(L-Lmax k)*x 0
 
+def Witness.SafeAt (q : Witness k) (x : Species) : Prop :=
+  ∀ y : Species, 0 ≤ y → Flow.Safe q.ball (secant k x y)
+
+/-- A single body valid for all positive steady states and totals. -/
+structure Certificate (k : Rates) extends Witness k where
+  ja : k 7 ≤ k 0
+  flux : k 2*k 4 ≤ k 1*k 10
+  safe : ∀ j, Flow.Safe ball (fun x => projection j x - x)
+  base_safe : ∀ {L : ℝ}, 0 ≤ L → L ≤ Lmax k → Flow.Safe ball (base k L)
+
 def Config.cert (q : Config k) : Certificate k :=
-  ⟨q.pos,q.test.ja,q.test.flux,q.shape,q.shape.ball,q.shape.body,q.shape.safe,
-    q.base_safe,q.drift⟩
+  ⟨⟨q.pos,q.shape,q.shape.ball,q.shape.body,q.drift⟩,q.test.ja,q.test.flux,
+    q.shape.safe,q.base_safe⟩
 
 theorem secant_step (q : Certificate k) (hm : 0 ≤ m) (hx : Growth.PositiveSteady k m E R x)
     (hy : 0 ≤ y) : Flow.Safe q.ball (secant k x y) := by
