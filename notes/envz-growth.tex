@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo d23746e6fb31e9cd3f75a74d992641f77c660221/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 79d8e89ef6682be2250750a9c78f330ec2a1c79d/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -9798,6 +9798,29 @@ For $v\le0.05$ even the \gc{lean/NetFastOutside.lean\#L12}{two common vertices} 
 The origin forces $\beta,\gamma\ge0$, yet summing its form on $(0,1,1,2,0)$ and the $(500,0)$ form on $(0,0,1,-1/2,0)$ gives a negative result.
 Thus the \gc{314_donor.md}{donor test} covers \gc{lean/NetFastOutside.lean\#L31}{unbounded transfer association} in this constructed family.
 ATP capture, autophosphorylation and total EnvZ change together with $b$, so the example cannot isolate an experimental effect of varying $b$ alone.
+
+\begin{corollary}[Varying transfer association alone]
+Fix $m=1$, $E=3.2$, $I=500$ and
+\[
+ (A,B,C,D,F,b,U,J,k,N,O)=(0.1,0.21,133,1,131,b,1,130,2,1,10).
+\]
+For \gc{lean/NetThreshold.lean\#L10}{every $b\ge10$} the equilibrium is globally asymptotically stable with uniform attraction on compact sets of nonnegative starts.
+At equilibrium $0.24\le(y_*+h_*)/I\le0.28$ and $h_*\ge19a_*$.
+\end{corollary}
+\begin{proof}
+Omit stars. The \gc{lean/NetFixed.lean\#L24}{balances} give $z=t=c+p/131$, $1.1a+h=0.21z$, $bpr=132c$, $ay=6h$ and $y+h=130c-10h$.
+Thus $3c\le E$ gives $r\ge340$ and $p\le132c/3400$. Since $E\le3.21(c+p/131)+p$, we have $c\ge0.98$.
+Using $h\le0.21E$ yields $120\le y+h\le140$, hence $y\ge114$ and $h\ge19a$. Substitution gives
+\gc{lean/NetFixed.lean\#L38}{$300\le\lambda=130r/(132c)\le500$ and $100\le\nu=5/a\le700$}.
+Take $B_y=160$, which satisfies the reserve bound, and weights $(400000,500,500)$.
+Freeze only the explicit $b$ in the donor form at 10. The five pivots pass at the
+\gc{lean/NetFixedBox.lean\#L16}{eight corners} of the $(\lambda,\nu,y)$ box with $0\le y\le160$.
+\gc{lean/NetFixedBox.lean\#L24}{Affine interpolation} and the \gc{lean/NetFixedBox.lean\#L36}{nonnegative correction}
+$340\lambda(b-10)Q^2$ at $r=340$ finish the proof.
+\end{proof}
+Here the \gc{315_fixed_transfer.md}{single-rate perturbation} keeps both supplies and all other kinetics fixed.
+The phosphorylation and occupancy bounds are predictions requiring no separate assays to apply the test.
+The illustrative cutoff is sufficient and carries no claim of a bifurcation or strain calibration.
 
 \Needspace{15\baselineskip}
 \subsection*{How high can total phosphorylation rise?}
