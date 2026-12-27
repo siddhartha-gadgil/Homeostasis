@@ -29,3 +29,17 @@ done
 for name in Order.all_capture Order.free_slack bounds geometry Test.cone potential Potential.increment Potential.pair Potential.top Shape.body Shape.bind_output Shape.mix Shape.safe corner_step single_step pair_step Config.base_safe all_capture rate_order decay totals sample_global gain_bound rapid; do
   grep -Fxq "'GlobalEnvZ.Nucleotide.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out"/*.log
 done
+
+# Recover the sparse signed coefficients from note 138. Only the generated
+# Lean proofs are trusted. Keep the working directory on the pinned toolchain.
+if [[ ${1:-} == --affine ]]; then
+  python3 "$src/../computations/emit_capture.py" "$out"
+  for module in AffineHull AffineTerms AffineCheck AffineCapture AffineOperators CaptureColumns CaptureFamily0 CaptureFamily1 CaptureFamily2 AffineMiddle AffineGlobal; do
+    dir="$src"
+    if [[ "$module" == Capture* ]]; then dir="$out"; fi
+    lean -j2 -DwarningAsError=true -R "$dir" -o "$out/$module.olean" "$dir/$module.lean" | tee "$out/$module.log"
+  done
+  for name in Family0.complete Family1.complete Family2.complete covers all_speeds; do
+    grep -Fxq "'GlobalEnvZ.Priced.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out"/*.log
+  done
+fi

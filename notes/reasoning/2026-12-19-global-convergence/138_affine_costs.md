@@ -108,3 +108,25 @@ argument gives exponential decay with exponent $m-C\eta$.
 For the rest choose $\eta$ sufficiently small so that both
 $\eta$ and $C\eta$ are within the slow-growth bound of 137.
 This proves the theorem.
+
+## Formal coverage at the centre
+
+[AffineGlobal.all_speeds](lean/AffineGlobal.lean) proves global asymptotic
+stability in the positive equilibrium regime at the exact centre, for
+all positive totals and independent positive b, I and k. On the
+prescribed totals the proof gives exponential decay in the gauge at
+positive growth. At zero growth the positive equilibrium statement
+assumes $R>Y$ and uses the admissibility convention above.
+The extension to an open neighbourhood is a separate argument.
+
+Run `bash lean/check_chemical.sh --affine` from this directory after
+building the Lean library. The [generator](computations/emit_capture.py)
+uses Python standard-library rational arithmetic. Its output is checked
+by Lean in a temporary directory. Neither the linear solves nor the
+external rank checks enter the trusted proof. The checker verifies
+spanning by explicit axis decompositions, the price comparisons,
+and the signed coordinate identities for all 3,633 representations.
+[AffineCheck](lean/AffineCheck.lean) proves the interpolation inequality,
+[AffineOperators](lean/AffineOperators.lean) identifies the operators
+in the coordinates $w=c+r,c$, and [AffineMiddle](lean/AffineMiddle.lean)
+joins the three intervals to the two outer ranges of 135.
