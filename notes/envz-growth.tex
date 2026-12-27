@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 90e79dff0dd7c4e322e16a8c4b5aac30db6dab35/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 3db93085c4f66175ce326a5b33ba97cbd0902ebb/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -10343,6 +10343,31 @@ At fixed totals, $q$ and the complexed regulator $c+h=4s\in(0,\min(2E/11,I/200)]
 vary independently. Free OmpR-P is $Iq-s$ even at fixed pooled output.
 Six rates can vary by balance. The \gc{352_uniform_partition.md}{interval} has no quantified width,
 so it certifies no particular experimental range.
+
+\begin{theorem}[Profile stability down to zero dilution]
+The preceding general profile statement holds with
+\gc{lean/NetClosedProfileGlobal.lean\#L10}{one reference neighborhood for all $m\ge0$},
+provided the positive equilibrium has the prescribed totals.
+At $m=0$ restrict starts to that class and exclude the absorbing state $p=E$, $y=I$.
+Attraction remains uniform on compact sets of admissible starts at fixed parameters.
+\end{theorem}
+\begin{proof}
+At $m=0$ the explicit dilution term vanishes. On any compact invariant core avoiding the
+absorbing state, \gc{lean/NetClosedProfile.lean\#L11}{free OmpR is positive}.
+Indeed at $r=0$ a complete trajectory has $\dot r=Uc+Oh=0$, so $c=h=0$, $y=I$.
+Then $a>0$ on the core gives $\dot h=kaI>0$ at a minimum.
+
+Write $I_0$ for the reference regulator total. The vertex $d=i=n=0$, $1/L=1$,
+$(r',y')=(I_0,0)$ remains \gc{lean/NetClosedProfileMargin.lean\#L41}{strict by compactness of the unit sphere}.
+Its \gc{lean/NetClosedProfileStrict.lean\#L28}{interpolation weight}
+$(1-d)(1-i)(1-n)r'/(LI_0)$ is positive in the normalized variables.
+Thus the \gc{lean/NetClosedProfileRow.lean\#L19}{quadratic derivative} is strictly negative away from equilibrium.
+At both \gc{lean/NetClosedProfileExtrema.lean\#L11}{extrema} on the core a complete trajectory has derivative zero.
+Both occur at the equilibrium, forcing constancy and hence a singleton core.
+The \gc{lean/NetClosedProfileEnergy.lean\#L55}{compact core criterion} applies without assuming positive definiteness.
+\end{proof}
+In this family free OmpR-P therefore approaches its undiluted robust set point in the closed system.
+A common neighborhood gives no \gc{355_closed_profile.md}{common relaxation rate} as growth vanishes.
 
 \begin{theorem}[Independent dosage changes at fixed kinetics]\label{thm:doseuniform}
 There is one \gc{lean/NetDoseGlobal.lean\#L11}{$e_0>0$} for all preceding reference equilibria
