@@ -15,9 +15,9 @@ def stock (b g d f l : ℝ) (x : Species) :=
   (b+g+d)*x 0+(b+g)*x 1+b*x 2+(b+g+l)*x 5+(b+g+d+f)*x 7
 
 set_option maxHeartbeats 2000000 in
-theorem balance (hf : (k 9+k 10)*f=1) (hd : k 0*d=1+k 8*R*f)
+theorem balance {I : ℝ} (hf : (k 9+k 10)*f=1) (hd : k 0*d=1+k 8*R*f)
     (hg : k 2*g=1+k 1*d) (hb : k 4*b=1+k 3*g) (hl : k 7*l=1) :
-    stock b g d f l (velocity k m E R x) =
+    stock b g d f l (velocity k m E I x) =
     (b+g)*m*E+(b+g+l)*k 5*x 3*x 4 -
     (x 0+x 1+x 2+x 5+x 7) - k 8*f*x 0*(R-x 6) -
     k 6*(b+g+l)*x 5-m*stock b g d f l x := by

@@ -38,9 +38,10 @@ theorem positive (hk : ∀ i, 0 < k i) (hr : 0 < R) : 0 < gain k R := by
 theorem radius_pos (hk : ∀ i, 0 < k i) (hr : 0 < R) : 0 < radius k R :=
   div_pos (feedback hk (budget hk hr).pos).2.1 (positive hk hr)
 
-theorem scale (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) (hm : 0 ≤ m)
-    (hy : m = 0 → Growth.Y k < R)
-    (small : max (m/R) (k 5)*E < radius k R) : ClassGlobal k m E R := by
+theorem scale_upper {I : ℝ} (hiR : I ≤ R) (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < I) (hm : 0 ≤ m)
+    (hy : m = 0 → Growth.Y k < I)
+    (small : max (m/R) (k 5)*E < radius k R) : ClassGlobal k m E I := by
+  have hR := hr.trans_le hiR
   let f := 1/(k 9+k 10)
   let d := (1+k 8*R*f)/k 0
   let g := (1+k 1*d)/k 2
@@ -60,15 +61,15 @@ theorem scale (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) (hm : 0 ≤ m)
   have pg : 0 < g := by unfold g; positivity
   have pb : 0 < b := by unfold b; positivity
   have pl : 0 < l := by unfold l; positivity
-  apply test hk he hr hm hy pb pg pd pf pl (by unfold f; field_simp)
+  apply test hiR hk he hr hm hy pb pg pd pf pl (by unfold f; field_simp)
     (by unfold d; field_simp) (by unfold g; field_simp)
     (by unfold b; field_simp) (by unfold l; field_simp)
-  apply lt_of_le_of_lt _ ((lt_div_iff₀ (positive hk hr)).mp small)
+  apply lt_of_le_of_lt _ ((lt_div_iff₀ (positive hk hR)).mp small)
   let u := max (m/R) (k 5)
   have cmp : estimate b g d f l k m E R ≤
       u*E+k 8*((b+g+d+f+l)*((b+g)*(u*R)*E+(b+g+l)*u*E*R)/(b+g+d)) := by
     have p5 := hk 5
-    have mu : m ≤ u*R := (div_le_iff₀ hr).mp (le_max_left _ _)
+    have mu : m ≤ u*R := (div_le_iff₀ hR).mp (le_max_left _ _)
     have ku : k 5 ≤ u := le_max_right _ _
     have pu := p5.trans_le ku
     unfold estimate
@@ -76,6 +77,11 @@ theorem scale (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) (hm : 0 ≤ m)
   apply cmp.trans
   change _ ≤ u*E*(1+k 8*((b+g+d+f+l)*((b+g)*R+(b+g+l)*R)/(b+g+d)))
   exact le_of_eq (by ring)
+
+theorem scale (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) (hm : 0 ≤ m)
+    (hy : m = 0 → Growth.Y k < R)
+    (small : max (m/R) (k 5)*E < radius k R) : ClassGlobal k m E R :=
+  scale_upper le_rfl hk he hr hm hy small
 
 #print axioms radius_pos
 #print axioms scale

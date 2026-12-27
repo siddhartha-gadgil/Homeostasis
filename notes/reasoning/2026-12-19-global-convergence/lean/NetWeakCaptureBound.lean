@@ -31,7 +31,7 @@ theorem sandwich (pb : 0 < b) (pg : 0 < g) (pd : 0 < d) (pf : 0 < f) (pl : 0 < l
     mul_nonneg (add_pos (add_pos (add_pos pg pd) pf) pl).le (hn 2),
     mul_nonneg (add_pos pd pf).le (hn 5),mul_nonneg pl.le (hn 7)]
 
-theorem peak (hk : ∀ j, 0 < k j) (hm : 0 ≤ m) (hs : Core k m E R S) (hx : x ∈ S)
+theorem peak {I : ℝ} (hi : I ≤ R) (hk : ∀ j, 0 < k j) (hm : 0 ≤ m) (hs : Core k m E I S) (hx : x ∈ S)
     (pb : 0 < b) (pg : 0 < g) (pd : 0 < d) (pf : 0 < f) (pl : 0 < l)
     (hf : (k 9+k 10)*f=1) (hd : k 0*d=1+k 8*R*f)
     (hg : k 2*g=1+k 1*d) (hb : k 4*b=1+k 3*g) (hl : k 7*l=1) :
@@ -40,7 +40,7 @@ theorem peak (hk : ∀ j, 0 < k j) (hm : 0 ≤ m) (hs : Core k m E R S) (hx : x 
   rw [balance hf hd hg hb hl] at eq
   have hn := hs.nonneg z hz
   have a : z 0+z 1+z 2+z 3+z 5+z 7 = E := congrFun (hs.totals z hz) 0
-  have u : z 4+z 5+z 6+z 7 = R := congrFun (hs.totals z hz) 1
+  have u : z 4+z 5+z 6+z 7 = I := congrFun (hs.totals z hz) 1
   obtain ⟨lo,hi⟩ := sandwich pb pg pd pf pl hn
   apply ((sandwich pb pg pd pf pl (hs.nonneg x hx)).1.trans (hx'.trans hi)).trans
   apply mul_le_mul_of_nonneg_left _ (by positivity)

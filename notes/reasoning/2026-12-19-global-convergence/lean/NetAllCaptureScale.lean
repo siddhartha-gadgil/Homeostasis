@@ -11,9 +11,10 @@ open Coupled Coupled.Wide Profile Cube Partition
 open Critical Critical.Cut
 variable {b g d f l : ℝ}
 
-theorem scale (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) (hm : 0 ≤ m)
-    (hy : m = 0 → Growth.Y k < R)
-    (small : k 5*(R+E) < threshold k R) : ClassGlobal k m E R := by
+theorem scale_upper {I : ℝ} (hiR : I ≤ R) (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < I) (hm : 0 ≤ m)
+    (hy : m = 0 → Growth.Y k < I)
+    (small : k 5*(R+E) < threshold k R) : ClassGlobal k m E I := by
+  have hR := hr.trans_le hiR
   let d := 2/k 0
   let g := (1+k 1*d)/k 2
   let b := (1+k 3*g)/k 4
@@ -23,17 +24,17 @@ theorem scale (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) (hm : 0 ≤ m)
   let ρ := WeakCapture.radius k R
   change k 5*(R+E) < min ρ (q/(l+fee k R f)) at small
   obtain ⟨lo,hi⟩ := lt_min_iff.mp small
-  have pr : 0 < ρ := WeakCapture.radius_pos hk hr
+  have pr : 0 < ρ := WeakCapture.radius_pos hk hR
   rcases lt_or_ge (m*E) (R*ρ) with low|high
-  · apply WeakCapture.scale hk he hr hm hy
+  · apply WeakCapture.scale_upper hiR hk he hr hm hy
     rw [max_mul_of_nonneg _ _ he.le]
     apply max_lt
-    · rw [div_mul_eq_mul_div,div_lt_iff₀ hr]
+    · rw [div_mul_eq_mul_div,div_lt_iff₀ hR]
       change m*E < ρ*R
       linarith only [low]
     change k 5*E < ρ
-    linarith only [lo,mul_pos (hk 5) hr]
-  have pm : 0 < m := pos_of_mul_pos_left ((mul_pos hr pr).trans_le high) he.le
+    linarith only [lo,mul_pos (hk 5) hR]
+  have pm : 0 < m := pos_of_mul_pos_left ((mul_pos hR pr).trans_le high) he.le
   have h0 := hk 0
   have h1 := hk 1
   have h2 := hk 2
@@ -57,10 +58,25 @@ theorem scale (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) (hm : 0 ≤ m)
       (min_le_right _ _).trans (min_le_right _ _)⟩
   have cap := ((le_div_iff₀ pc).mp hq.2.2).trans
     (mul_le_mul_of_nonneg_left high (mul_pos h8 h1).le)
+  have capI : q*cost k I ≤ k 8*k 1*(m*E) := by
+    apply le_trans _ cap
+    unfold cost
+    gcongr
+  have smallI : k 5*(I+E) < q/(l+fee k I f) := by
+    have h5 := hk 5
+    unfold fee at hi ⊢
+    apply lt_of_le_of_lt _ (hi.trans_le (show q/(l+(1+k 9/k 10)*R*k 8*(2*f+1)) ≤ q/(l+(1+k 9/k 10)*I*k 8*(2*f+1)) by gcongr))
+    gcongr
   exact above hk pm he hr pb pg pd pf pl (by unfold d; field_simp)
     (by unfold g; field_simp) (by unfold b; field_simp) (by unfold f; field_simp)
-    rfl pq hq.1 hq.2.1 cap hi
+    rfl pq hq.1 hq.2.1 capI smallI
 
+theorem scale (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) (hm : 0 ≤ m)
+    (hy : m = 0 → Growth.Y k < R)
+    (small : k 5*(R+E) < threshold k R) : ClassGlobal k m E R :=
+  scale_upper le_rfl hk he hr hm hy small
+
+#print axioms scale_upper
 #print axioms scale
 end AllCapture
 end
