@@ -196,12 +196,8 @@ initial totals off the prescribed class.
 For $m=0$ use 04 at and below threshold. Above threshold, at a
 positive maximum of the error norm on an interior compact omega
 set, freeze the generator T. A small step identity plus
-$\epsilon T$ preserves the ball and the minimal face of the
-normalized maximizing vector, as in 58. Indeed all its active
-facet functionals have zero derivative along the complete orbit,
-and a relative interior point mapping into its face forces the
-whole face to map into it. Cesàro averaging on that proper face
-gives a nonzero vector killed by T. But $L=L_0$ and
+$\epsilon T$ preserves the ball. By the supporting-functional argument of
+[58](58_polytope.md), this gives a nonzero vector killed by T. But $L=L_0$ and
 $WT x=\beta k a^{\rm abs}y$ force $y=0$ on the kernel.
 Then $Kh=L_0a$, $Bz=Aa$, $(D+F)t=Cz$, $Jc=Oh$.
 If a is nonzero, both $r=-h-c$ and $p=-a-z-t-h-c$ have
@@ -234,5 +230,28 @@ Then
 Consequently $\epsilon(C+dL+D+F)\le1$ protects the upper edge
 even when the starting point is strictly below it.
 
-These modules verify the scalar estimates. The assembly into a common
-norm and the dynamical conclusion for this family still need a Lean proof.
+## Formal assembly and convergence
+
+[The combined theorem](lean/NineOrder.lean) takes the physical rates
+and inequalities (1) directly. It covers arbitrary nonnegative initial
+states at positive growth and the closed classification with prescribed
+totals. Both positive-equilibrium cases include Lyapunov stability and
+uniform attraction on compact sets of admissible starts.
+
+[The ball](lean/NineBody.lean) is defined by the closed symmetric convex
+hull of the entire base cone cut off at unit cost together with the lifted
+trapezoid. Tau Ceti's closed convex hull bound gives compactness in finite
+dimension. A strictly feasible point and its negative give a neighbourhood
+of zero. [Gauge bounds](lean/NineGauge.lean) and [the lift](lean/NineLift.lean)
+control the output binding update by splitting c into its positive and
+negative parts. [The signed correction](lean/NineStep.lean) and
+[the three projections](lean/NineProject.lean) use this same ball.
+[The base step](lean/NineBase.lean) uses one step size for all its points.
+
+[The secant](lean/NineSecant.lean) is the exact difference of the two
+mass-action velocities in the six chosen coordinates after removing
+dilution. [The positive-growth proof](lean/NineGlobal.lean) also gives the
+exponential error estimate on prescribed totals. At zero growth above
+threshold, [injectivity](lean/NineKernel.lean) and [existence of the
+equilibrium](lean/NineEquilibrium.lean) give [global stability](lean/NineClosed.lean)
+by the general [supporting-functional theorem](lean/ConvexFlow.lean).
