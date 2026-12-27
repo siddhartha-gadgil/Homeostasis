@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo d4c444dc6426d83769b7f52cc7d0c19d4b2ed311/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 002c8148ce24de8cb6d69e4fcac561fe08fd9e40/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -3320,7 +3320,7 @@ At $|X|=s>0$, stationarity and strictness of all pair bounds now imply
 \[
  (m+A+B)s<[B(2M+1)+A(2L+1)]s\le(m+A+B)s .
 \]
-Hence $s=0$, giving \gc{lean/RadiiCore.lean\#L61}{only the equilibrium} and stability as above.
+Hence $s=0$, giving \gc{lean/RadiiCore.lean\#L120}{only the equilibrium} and stability as above.
 The simpler bound follows since $P,Q\le\max\{O,\min(G,J)\}$.
 \end{proof}
 Autophosphorylation and transfer act in series, so either can limit delivery. With slow ADP exchange
@@ -3329,6 +3329,28 @@ For \gc{lean/RadiiComparison.lean\#L33}{$O=10m$, $A+B\le m/20$ and $\min(G,J)\le
 Neither preceding test applies at any weight. They require respectively
 $m\ge O+(\lambda-1)(A+B)$ and $m\ge O/(1-t)$.
 This constructed example predicts convergence without implying that growth preserves the output level.
+
+\begin{theorem}[ATP capture and removal catalysis alone]
+For positive rates, totals and dilution, \gc{lean/RadiiCapture.lean\#L6}{$2C\le m$ and $2O\le m$}
+suffice for the same global asymptotic stability and compact attraction.
+Another sufficient pair, independent of ADP release, is
+\gc{lean/RadiiCapture.lean\#L26}{$P+Q\le m$ and $2BP\le m^2$}.
+\end{theorem}
+\begin{proof}
+Keep the six-node endpoint argument but estimate $\xi=\Delta h=u_5-u_6$ separately. With $V=u_4-u_6$,
+\[
+ \dot\xi=ka(V-\xi)+ky_*(X-\xi)-(N+O+m)\xi .
+\]
+For $g\ge1$, $kE(M+L-g)\le(N+O+m)g$ implies \gc{lean/RadiiComplex.lean\#L8}{$|\xi|\le gs$}.
+Indeed at a larger absolute maximum the signed derivative is negative since $|V|\le(M+L)s$, $|X|\le s$ and $0\le a\le E$.
+At $|X|=s>0$ we would have $(m+A+B)s<[B(M+Z)+Ag]s$ by strict pair separation.
+Thus \gc{lean/RadiiRelease.lean\#L8}{$B(M+Z-1)+A(g-1)\le m$} excludes this peak.
+Take $g=1$. For the first test use $M=L=W=1/2$, $\delta=0$. The endpoint bounds hold since
+$G\le C\le m/2$, $O\le m/2$ and $Z=(3C+D)/(2(C+D+m))\le1/2$.
+For the second use the \gc{lean/RadiiRelease.lean\#L44}{original radii}, with $M+L\le1$ and $Z\le M+1$.
+\end{proof}
+The \gc{327_complex.md}{first test} allows arbitrarily fast ADP exchange, autophosphorylation and transfer.
+It assumes that ATP capture and catalytic removal are slow relative to dilution, a regime unverified in stimulated cells.
 
 \begin{theorem}[Cancellation of the removal flux]
 With the preceding notation and positive rates, totals and dilution, the same global stability and compact attraction hold
