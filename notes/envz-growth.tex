@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 1b01466035c86013dbe3f1b7d118580a8db2e5e3/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 83798e952c78f78e80fe22b71b15bc3eafece067/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -13758,11 +13758,6 @@ At the first setting put $Q=E+y+oh$. Then \gc{lean/ResidencePanelFit.lean\#L59}{
  p=g c/r,\quad a=\frac{L(S-p)-\delta Q}{L-\delta},\quad
  H=\frac{Aa}{m}=\frac{Q-a}{L}-a-h .
 \]
-Set $D_0=(Q-a)/(E-a-h-p)$. If $I\ge35E$ and $0.24I\le P\le0.30I$ at this first setting alone,
-\gc{lean/ResidencePanelGlobal.lean\#L16}{global asymptotic stability} there, with uniform attraction on compact sets of nonnegative starts, follows if
-\[
- 16h\le a \qquad\text{or}\qquad D_0\le o,\quad D_0(a+h)+oh\le H .
-\]
 \end{theorem}
 \begin{proof}
 Write $V=(1+A/m)a+h$. The preceding balances give $Q=a+LV$ and
@@ -13775,16 +13770,51 @@ Thus $v$ cannot be \gc{lean/ResidencePanelCurve.lean\#L10}{affine at all three p
 Dependence would make the columns $h,h/y,S$ singular, hence also $y,1,Sv$ by row scaling.
 But $JSv=(J+m)Ev-(J+O+m)y-m(E+y)v$ then forces $v$ affine, proving \gc{lean/ResidencePanelRank.lean\#L28}{independence}.
 
-The first test uses Theorem~\ref{thm:singleband}. For the second put $W=m(Q-a)=mz+(F+m)t$.
-Then $W\ge Jc$ and $W(C+D+F)/(CF)\ge z+t$ by $Cz=(D+F+m)t$.
-Thus $WT\ge z+t+c=E-a-h-p$, so \gc{lean/ResidencePanelDelay.lean\#L39}{$M=mD_0$ satisfies $MT\ge1$}.
-Now $M\le O$ and $M(a+h)+Oh\le Aa$ give Theorem~\ref{thm:releaseflux}.
 \end{proof}
-In an \gc{lean/ResidencePanelExample.lean\#L20}{exact example} varying only $I$ at $m=E=1$, the free outputs are $8.95,8,8.5$.
-At $I=35$, $P=9$, $a=h=1/20$, $H=5/2$ and $D_0=109/8$.
-The \gc{lean/ResidencePanelExample.lean\#L29}{second test succeeds} despite $L=109/26>2$, $o=20<29$ and $16h>a$.
-These \gc{333_panels.md}{three observations} avoid nucleotide-state assays and reaction timing but require resolving both complexes
-and preserving rates and growth. Exact recovery gives no error guarantee near singular readings or small $L-\delta$.
+
+\begin{theorem}[Exact delivery times from three readings]
+In the same setting put $B_0=P+oh$, $j=c/B_0$, $d=(E-a-h-p-c)/(B_0+p+c)$ and $\psi(u)=u+u^2/4$.
+For $T=(C+D+F)/(CF)+1/J$, the \gc{lean/ResidenceSerialExact.lean\#L32}{compatible times} are exactly
+\[
+ mT=j+u,\qquad 0<u<d<\psi(u).
+\]
+For each such time, one set of rates reproduces all original positive equilibrium readings at this growth rate, even as both totals vary.
+For $s>0$ put $q=1/s-j$. Then \gc{lean/ResidenceSerialSharp.lean\#L28}{$msT\ge1$ for every compatible choice}
+if and only if $q\le0$ or $\psi(q)\le d$.
+\end{theorem}
+\begin{proof}
+The balances $Jc=mB_0$ and $Ft=m(B_0+p+c)$ give
+\gc{lean/ResidenceSerialRange.lean\#L44}{$j=m/J$, $d=m(z+t)/(Ft)$}.
+Since $Cz=(D+F+m)t$, we get $d=u+m^2/(CF)$ with $u=m(C+D+F)/(CF)$.
+Thus $(C+D+F)^2>4CF$ gives the \gc{lean/ResidenceSerialRange.lean\#L27}{strict inequalities}.
+Conversely choose any allowed $u$ and set $\rho=\sqrt{d-u}<u/2$.
+Replace only \gc{lean/ResidenceSerialSwap.lean\#L15}{four rates} by
+\[
+ C'=F'=m/\rho,\qquad D'=m(u-2\rho)/\rho^2,\qquad B'=B(d-m/F)/(d-\rho).
+\]
+At each equilibrium set $z'=(d-\rho)Ft/m$, $t'=\rho Ft/m$. These preserve $z+t,Bz,Ft$ and enforce
+$C'z'=(D'+F'+m)t'$, hence \gc{lean/ResidenceSerialSwap.lean\#L33}{all balances}.
+Finally $msT\ge1$ means $u\ge q$. The lower endpoint solves $\psi(u)=d$, giving the stated equivalence.
+\end{proof}
+
+\begin{corollary}[Stability at the first setting]
+Suppose $I\ge35E$ and $0.24I\le P\le0.30I$ there. The equilibrium is globally asymptotically stable
+from all nonnegative starts, uniformly attracting compact sets, if $16h\le a$ or if some $s>0$
+passes the timing test and satisfies \gc{lean/ResidenceSerialTest.lean\#L34}{$s\le o$ and $s(a+h)+oh\le H$}.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:singleband} or take $M=ms$ in Theorem~\ref{thm:releaseflux},
+using \gc{lean/ResidenceSerialTest.lean\#L12}{$MT\ge1$}.
+\end{proof}
+The \gc{lean/ResidenceSerialCompare.lean\#L30}{earlier choice} $s=(Q-a)/(E-a-h-p)$ always passes the timing test but may be too large.
+In an \gc{lean/ResidenceSerialExample.lean\#L20}{exact example} varying only $I$ at $m=E=1$, free outputs are $8.95,8,8.5$.
+At $I=35$, $P=9$, $a=h=1/20$, $p=c=1/10$, $H=2.3$ and $o=20$.
+Release requires $s\le13$, excluding the earlier $109/8$, while
+\gc{lean/ResidenceSerialExample.lean\#L29}{$s=13$ succeeds} since $\psi(1/13-1/100)<7/102=d$.
+
+The \gc{333_panels.md}{three observations} require resolving both complexes at unchanged growth and kinetics.
+More such steady readings cannot resolve the \gc{334_timing.md}{timing ambiguity}. Sharpness applies only to timing.
+The stability conditions are sufficient, with no error guarantee near singular readings or small $L-\delta$.
 
 \subsection*{Two consecutive binding steps at arbitrary protein totals}
 Formation of the removal complex requires ADP capture by free
