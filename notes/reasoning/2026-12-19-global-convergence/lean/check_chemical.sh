@@ -12,7 +12,7 @@ modules="ConvexFlow NineRates NineCapture NineCorner NineCone NineBody NineGauge
 modules+=" SuccessRates SuccessCorner SuccessCost SuccessCone SuccessBody SuccessGauge SuccessLift SuccessMix SuccessStep SuccessProject"
 modules+=" ChemicalRates ChemicalCost ChemicalCone ChemicalStep ChemicalPair ChemicalBase NineSecant NineGlobal NineKernel NineEquilibrium NineClosed NineOrder ChemicalGlobal ChemicalTotals ChemicalNorm ChemicalLoss ChemicalBound ChemicalExamples"
 modules+=" RegulatorRates RegulatorCone RegulatorBase RegulatorGlobal RegulatorTotals RegulatorCombined RegulatorReserve"
-modules+=" OutputRoot OutputBalance OutputConstruct OutputExact OutputRange OutputMono"
+modules+=" OutputRoot OutputBalance OutputConstruct OutputExact OutputRange OutputMono OutputFormula OutputEndpoint"
 for module in $modules; do
   lean -R "$src" -o "$out/$module.olean" "$src/$module.lean" | tee "$out/$module.log"
 done
@@ -22,6 +22,6 @@ done
 for name in rates Test.cone Config.base_safe rate_order decay totals sample_growth combined sample_combined growth_reserve demand_anti sample_reserve; do
   grep -Fxq "'GlobalEnvZ.Regulator.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out"/*.log
 done
-for name in root accounting construct realize exact_test fractions Realizes.antitone; do
+for name in root accounting construct realize exact_test fractions Realizes.antitone Realizes.inverse endpoint ceiling; do
   grep -Fxq "'GlobalEnvZ.Output.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out"/*.log
 done
