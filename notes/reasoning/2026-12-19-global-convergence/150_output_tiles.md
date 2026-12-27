@@ -54,3 +54,29 @@ Consequently
 For $m\ge1/54$ this exceeds $8/7$. Finally
 [146](146_output_product.md) now excludes $J\le3/100$ from
 any remaining failure.
+
+## Formal coverage of the output test
+
+[FaceWindow](lean/FaceWindow.lean) verifies the following at the equal
+centre for positive rates, including zero growth above threshold.
+When $0<J\le1$ and either $L\le7/8$ or $J\le3/100$, the test
+$$
+  \max(0,1-50J)(1/50-g)\le I
+$$
+suffices for global asymptotic stability and the prescribed-total
+decay estimate. In particular $J\le3/100$ and $J+I\ge1/50$ work
+independently of protein abundance and both association rates. The
+proof uses all seven column lists and the product test of 146.
+The small-delivery peak proof in 149 is a separate argument.
+
+[FaceDose](lean/FaceDose.lean) gives the sensor dose interpretation.
+Given a cover from $1/n$ to one, the usual minimum regulator
+requirement and the two sensor abundances above it apply to
+globally attracting positive equilibria if $J+I\ge1/n$ or
+$J\le3/100$ and the target is at least three quarters of the closed set
+point. Use [Face.quarter](lean/FaceQuarter.lean) for $n=4$.
+These are two different EnvZ totals in different systems, with
+a unique attracting equilibrium at each total. The target is free
+OmpR-P and growth is positive in this statement.
+
+Run `bash check_chemical.sh --tiles` from the Lean directory.

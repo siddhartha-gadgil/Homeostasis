@@ -32,7 +32,7 @@ done
 
 # Recover the sparse signed coefficients from notes 138 through 141. Only the generated
 # Lean proofs are trusted. Keep the working directory on the pinned toolchain.
-if [[ ${1:-} == --affine || ${1:-} == --dual || ${1:-} == --face ]]; then
+if [[ ${1:-} == --affine || ${1:-} == --dual || ${1:-} == --face || ${1:-} == --tiles ]]; then
   python3 -B "$src/../computations/emit_capture.py" "$out"
   python3 -B "$src/../computations/emit_equal.py" "$out"
   python3 -B "$src/../computations/emit_delivery.py" "$out"
@@ -48,7 +48,7 @@ if [[ ${1:-} == --affine || ${1:-} == --dual || ${1:-} == --face ]]; then
 fi
 
 # Note 142 uses polar bodies of rational row hulls.
-if [[ ${1:-} == --dual || ${1:-} == --face ]]; then
+if [[ ${1:-} == --dual || ${1:-} == --face || ${1:-} == --tiles ]]; then
   python3 -B "$src/../computations/emit_dual.py" "$out"
   for module in DualRule DualBody DualStep DualBox DualClosed DualUpper DualSmall DualMiddle DualGlobal DualOutput; do
     dir="$src"
@@ -61,7 +61,7 @@ if [[ ${1:-} == --dual || ${1:-} == --face ]]; then
 fi
 
 # Output-dependent row hulls and the complementary fixed column hull.
-if [[ ${1:-} == --face ]]; then
+if [[ ${1:-} == --face || ${1:-} == --tiles ]]; then
   python3 -B "$src/../computations/emit_face.py" "$out"
   python3 -B "$src/../computations/emit_tile.py" "$out"
   for module in FaceData FaceTest FaceStep FaceBox FaceScale FaceReturn FaceExit TileData TileStep TileBox FaceUpper FaceLower FaceFar FaceNear FaceProduct FaceProductBox FaceRegions FaceMerge FaceQuarter; do
@@ -70,6 +70,18 @@ if [[ ${1:-} == --face ]]; then
     lean -j2 -DwarningAsError=true -R "$dir" -o "$out/$module.olean" "$dir/$module.lean" | tee "$out/$module.log"
   done
   for name in contains safe box Core.swap Core.supports_scaled totals one_rate tilePoint tileBox {Upper,Lower,Far,Near,Product}.complete product both slow_high quarter quarter_totals quarter_exit; do
+    grep -Fxq "'GlobalEnvZ.Priced.Face.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out"/*.log
+  done
+fi
+
+if [[ ${1:-} == --tiles ]]; then
+  python3 -B "$src/../computations/emit_prisms.py" "$out" --tiles
+  for module in FacePrism FaceUnion FaceExtend FaceDose FaceTile{1..7} FaceBand2 FaceTiles FaceWindow; do
+    dir="$src"
+    case "$module" in FaceTile[1-7]|FaceBand2) dir="$out" ;; esac
+    lean -j2 -DwarningAsError=true -R "$dir" -o "$out/$module.olean" "$dir/$module.lean" | tee "$out/$module.log"
+  done
+  for name in prism tilePrism Region.merge extend minimum_dose two_doses Tile{1..7}.complete Band2.complete low_output slow_window slow_exit; do
     grep -Fxq "'GlobalEnvZ.Priced.Face.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out"/*.log
   done
 fi

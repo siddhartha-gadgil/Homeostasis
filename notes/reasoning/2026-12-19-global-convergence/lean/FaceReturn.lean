@@ -29,10 +29,12 @@ theorem Core.supports_scaled {r j g : ℝ} (p : Core (l*x 6) j g) (hb : 0 < b)
   ext i
   fin_cases i <;> simp [adjust_apply,ej,eg,B,Z,P,U,Q,H,vec,Nine.base,rates,K,update,-mul_eq_zero] <;> ring_nf!
 
-def Cover (n : ℝ) := ∀ L ∈ Icc (0:ℝ) 1, ∀ J ∈ Icc (1/n:ℝ) 1, ∀ G ∈ Icc (0:ℝ) 1,
+def CoverAt (n L : ℝ) := ∀ J ∈ Icc (1/n:ℝ) 1, ∀ G ∈ Icc (0:ℝ) 1,
     Nonempty (Core L J G)
 
-theorem sufficient {n : ℝ} (hn : 1 ≤ n) (cover : Cover n) (hb : 0 < b) (hi : 0 < I)
+def Cover (n : ℝ) := ∀ L ∈ Icc (0:ℝ) 1, CoverAt n L
+
+theorem sufficient {n : ℝ} (hn : 1 ≤ n) (cover : l*x 6 ∈ Icc (0:ℝ) 1 → CoverAt n (l*x 6)) (hb : 0 < b) (hi : 0 < I)
     (hj : 0 < J) (hl : 0 < l) (hm : 0 ≤ m)
     (hx : Growth.PositiveSteady (rates b I J l) m E R x)
     (small : J ≤ 1) (test : max 0 (1-n*J)*(1/n-b*x 4) ≤ I) :
@@ -48,11 +50,11 @@ theorem sufficient {n : ℝ} (hn : 1 ≤ n) (cover : Cover n) (hb : 0 < b) (hi :
   · exact Equal.supports hb hi hj hl hm hx small (.inr big)
   have hg := mul_pos hb (hx.1 4)
   rcases le_total (1/n) J with high|low
-  · obtain ⟨p⟩ := cover _ hL _ ⟨high,small⟩ _ ⟨hg.le,bound⟩
+  · obtain ⟨p⟩ := cover hL _ ⟨high,small⟩ _ ⟨hg.le,bound⟩
     exact p.supports hb hi hj hl
   have h4 : n*J ≤ 1 := (le_div_iff₀' hn0).mp low
   have h0 : 0 < n*J := by positivity
-  obtain ⟨p⟩ := cover _ hL (1/n) ⟨le_rfl,(div_le_iff₀ hn0).mpr (by simpa using hn)⟩ (n*J*(b*x 4))
+  obtain ⟨p⟩ := cover hL (1/n) ⟨le_rfl,(div_le_iff₀ hn0).mpr (by simpa using hn)⟩ (n*J*(b*x 4))
     ⟨(mul_pos h0 hg).le,(mul_le_of_le_one_left hg.le h4).trans bound⟩
   rw [max_eq_right (sub_nonneg.mpr h4)] at test
   exact p.supports_scaled hb hi hj hl h0 h4 (by field_simp) rfl (by
@@ -85,7 +87,7 @@ theorem totals {n : ℝ} (hn : 1 ≤ n) (cover : Cover n) (hb : 0 < b) (hi : 0 <
   have low : max 0 (b*(R-E-1/l)) ≤ b*x 4 := max_le (mul_pos hb (hx.1 4)).le
     (mul_le_mul_of_nonneg_left (by
       linarith only [t0,t1,ly,hx.1 0,hx.1 1,hx.1 2,hx.1 3]) hb.le)
-  have h := sufficient hn cover hb hi hj hl hm hx slow
+  have h := sufficient hn (cover _) hb hi hj hl hm hx slow
     ((mul_le_mul_of_nonneg_left (sub_le_sub_left low (1/n)) (le_max_left _ _)).trans test)
   exact ⟨x,hx,tx,h.stable hm he hr hx tx⟩
 
