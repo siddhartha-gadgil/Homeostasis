@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo b85461336be5d4f4f10832cbf6770bcf1dc61f77/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 78e4f5cb77b1eca26fdee73a922dd0dc0bacf0de/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -10261,21 +10261,27 @@ have the same strict margin at the center without augmentation.
 The same compactness and \gc{lean/NetCubeExcessRegion.lean\#L105}{interpolation} arguments
 give \gc{lean/NetCubeExcessCone.lean\#L18}{all four tests} on one neighborhood.
 \end{proof}
-\begin{theorem}[Globally stable quarter phosphorylation at every pair of totals]
-For any $E,I,m>0$ take any $0<s\le\min(E/22,I/800)$. The profile
+\begin{theorem}[One interval of stable outputs for every pair of totals]
+There exists \gc{lean/NetPartitionOutput.lean\#L42}{$\delta>0$} such that for every $|q-1/4|<\delta$,
+$E,I,m>0$ and $0<s\le\min(E/22,I/800)$ the positive profile
 \[
- (a,z,t,p,r,c,y,h)=(s,2s,5s,E-12s,3I/4-3s,3s,I/4-s,s)
+ (s,2s,5s,E-12s,I(1-q)-3s,3s,Iq-s,s)
 \]
-has \gc{lean/NetRatioCubeLoadTotals.lean\#L14}{$(y+h)/I=1/4$}.
-For every positive rate vector making it steady it is
-\gc{lean/NetRatioCubeLoadTotals.lean\#L24}{globally asymptotically stable},
-with attraction uniform on compact sets of nonnegative starts at fixed rates.
-One may \gc{lean/NetRatioCubeLoadTotals.lean\#L43}{prescribe $A,D,U,N,O>0$ independently}
-and solve the six remaining balances as above.
+has \gc{lean/NetPartitionOutput.lean\#L33}{pooled fraction $q$} and is globally asymptotically stable
+for every compatible positive rate vector, uniformly attracting compact sets of nonnegative starts
+at fixed parameters. One may prescribe $A,D,U,N,O>0$ independently and solve the six remaining balances.
+
+More generally, for every reference $(a,z,t,p,r,c,y,h)$ in one
+\gc{lean/NetPartitionGlobal.lean\#L68}{neighborhood} of the center of Theorem~\ref{thm:widecone},
+the same stability holds whenever the following profile is steady, for any $s>0,L\ge1,p_+\ge p$:
+\[
+ s(a,z,t,p_+,L(r+c)-c,c,L(y+h)-h,h).
+\]
 \end{theorem}
 \begin{proof}
-Work in units of $s$, so $L=I/(800s)\ge1$ and the donor level $p_+=E/s-12\ge10$ vary independently.
-Put $M=mL$ and first take $p_+=10$.
+The \gc{lean/NetPartitionOutput.lean\#L28}{first claim follows} by varying only
+$r=800(1-q)-3$, $y=800q-1$ in the reference and taking $L=I/(800s)$, $p_+=E/s-12$.
+Work in units of $s$ and put $M=mL$. First use the exact center with $p_+=10$.
 The reference free pools are $600L-3,200L-1$, and $3J=O+200M$, $5F=3J+13m$.
 Divide $V,r',y'$ by $L$ in Theorem~\ref{thm:widecone}, retaining their names.
 Multiply $1-i,1-n$ by $1-1/(200L)$ and the last velocity by $L$.
@@ -10313,13 +10319,28 @@ gives the same estimate after division by $1+\rho$, with
 \gc{lean/NetRatioCubeLoadLift.lean\#L38}{symmetric physical storage}.
 The second endpoint passes the same \gc{lean/NetRatioCubeLimitLow.lean\#L37}{48}
 and \gc{lean/NetRatioCubeLimitInside.lean\#L57}{288 checks}.
-\gc{lean/NetRatioCubeLoadGlobal.lean\#L37}{Stationary averaging} concludes the proof.
+
+For nearby references take $Jc=Oh+M(y+h)$, $Ft=Jc+m(p+c)$.
+The \gc{lean/NetPartitionConvert.lean\#L21}{same normalization} uses factors
+$1-c/[L(r+c)]$, $1-h/[L(y+h)]$ on $1-i,1-n$, $p/p_+$ on $r'$ and $\rho=m(p_+-p)/(t(F+m))$.
+For low removal use complex multipliers $(r+c)J/[c(J+m)]$ and $40(y+h)M/[h(O+m)]$.
+All \gc{lean/NetPartitionOpen.lean\#L30}{96 pivot checks persist} by continuity, since the center allows
+subtracting $Y^2$. For high removal replace $r,y$ in the two complex numerators of $\eta$
+by $r+c,y+h$, using the reference regulator total as denominator in those ratios.
+\gc{lean/NetPartitionMatrix.lean\#L53}{Fit the last row and column} as before, blending the last row
+towards $(\eta_6/\xi_6)e_6^\top$ with weight $1-1/L$ to preserve
+\gc{lean/NetPartitionEdge.lean\#L55}{translation along $\xi$} at the singular vertex.
+The \gc{lean/NetPartitionCenter.lean\#L34}{center forms} at both donor endpoints thus retain their
+576 strict margins after augmentation. \gc{lean/NetPartitionTube.lean\#L37}{Compactness on the sphere}
+and \gc{lean/NetPartitionBoxes.lean\#L244}{finite intersection} give one neighborhood.
+The unchanged $Y,Z$ multipliers permit \gc{lean/NetPartitionMix.lean\#L36}{interpolation in $1/(1+\rho)$}
+with \gc{lean/NetPartitionSym.lean\#L40}{symmetric storage}, so
+\gc{lean/NetPartitionGlobal.lean\#L59}{stationary averaging} concludes the proof.
 \end{proof}
-At fixed totals the complexed regulator $c+h=4s$ spans $(0,\min(2E/11,I/200)]$.
-Free OmpR-P is $I/4-s$ and the free EnvZ-P fraction approaches one as $s\downarrow0$.
-Thus identical pooled output can accompany different sensor partitions.
-Six \gc{351_variable_partition.md}{rates set by balance} can vary along this family,
-with no common settling-time guarantee as $s\downarrow0$.
+At fixed totals, $q$ and the complexed regulator $c+h=4s\in(0,\min(2E/11,I/200)]$
+vary independently. Free OmpR-P is $Iq-s$ even at fixed pooled output.
+Six rates can vary by balance. The \gc{352_uniform_partition.md}{interval} has no quantified width,
+so this gives no particular experimental range, common settling time or response at fixed kinetics.
 
 \begin{theorem}[Independent variation of both association rates]
 For $m>0$ use $1/m$ as the time unit, dividing all kinetic constants including $b,k$ by $m$.
