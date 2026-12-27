@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 173f1ba9964ebc47eb1ba435face8860e23980eb/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 79889b1bb042c789b3f35dc74fcbe10dddb98e90/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -12519,20 +12519,21 @@ Choose $M=F$ or $M=J$. Without restricting $\alpha$, either comparison gives the
 \end{theorem}
 \begin{proof}
 More generally take $M>0$ with $MT\ge1$, true for both catalytic rates. Put $e(s)=(s-N)_+/K$.
-It suffices that $P\le1$ and $P+MS+e(M)\le2.1$, using $P,S$ of Theorem~\ref{thm:cycletime}.
+For any upper bound $Y\ge y_*$, use $H=kY$, $P=HO/(AK)$ and $S=(K+H)/(AK)$.
+It suffices that $P\le1$ and $P+MS+e(M)\le17/8$. Here take $Y=xI$.
 Indeed $A(P+MS)=M+H(O+M)/K$ is at most $2A$ or $A$ respectively, with exit penalties zero or at most one.
 The potential exists since $y_*\ge E$ for $\alpha\le1$ and $P_*\le1\le\alpha$ otherwise.
 With $w=\lambda W_*$ we have $\lambda T+w\le1$, hence $\lambda\le M(1-w)$.
 Convexity gives $e(\lambda)\le(\lambda/M)e(M)$, so
-$z_1\le P+\lambda S+e(\lambda)\le1+1.1\lambda/M\le2.1-1.1w$.
+$z_1\le P+\lambda S+e(\lambda)\le1+9\lambda/(8M)\le17/8-9w/8$.
 Retain the denominator in the transfer bound of Theorem~\ref{thm:abundance35} to obtain
 \[
- 4v/(m+u+v)\le4w/(2+w)\le0.3+1.1w\le2.4-z_1 .
+ 4v/(m+u+v)\le4w/(2+w)\le11/40+9w/8\le2.4-z_1 .
 \]
-The middle inequality follows from $11w^2-15w+6>0$. The preceding scaled gain argument applies.
+The middle inequality follows from $45w^2-59w+22>0$. The preceding scaled gain argument applies.
 \end{proof}
 \proofs{\gc{lean/ResidenceFraction.lean\#L9}{fraction bound}, \gc{lean/ResidenceFraction.lean\#L19}{interpolation},
-\gc{lean/ResidenceIndependent.lean\#L15}{general test}, \gc{lean/ResidenceOrderingFree.lean\#L22}{bottleneck},
+\gc{lean/ResidenceIndependent.lean\#L15}{observed test}, \gc{lean/ResidenceIndependent.lean\#L91}{earlier $2.1$ test}, \gc{lean/ResidenceOrderingFree.lean\#L22}{bottleneck},
 \gc{lean/ResidenceOrderingFree.lean\#L70}{three rates}.}
 Each phosphate delivered requires both EnvZ autophosphorylation and catalytic transfer to OmpR.
 Thus \gc{307_bottleneck.md}{either rate} can bound throughput. The second test allows arbitrarily small $N$ at fixed $K$.
@@ -12543,6 +12544,36 @@ It fails the turnover and removal tests and \gc{lean/ResidenceFreeExample.lean\#
 With the same totals, growth, fraction and $A=F=N=10$, a \gc{lean/ResidenceOdds.lean\#L14}{family} varying other rates has
 $H=85.5/(9-u)\le10$ and $\alpha u>0.4$ for $0<u<0.01$, so \gc{lean/ResidenceOdds.lean\#L44}{competition is unbounded}.
 These constructions give no estimate of cellular kinetics.
+
+\begin{theorem}[ADP release flux at stimulated phosphorylation]
+Under the same hypotheses on the positive equilibrium, $I\ge35E$ and $0.24\le x\le0.30$, choose $M>0$ with $MT\ge1$.
+The same \gc{lean/ResidenceRelease.lean\#L8}{global asymptotic stability} and compact attraction follow if
+\[
+ M\le K,\qquad Aa_*\ge Oh_*+M(a_*+h_*) .
+\]
+For $M=F$ or $J$ with $M\le K$, \gc{lean/ResidenceRelease.lean\#L38}{$A\ge2M+O$ and $h_*\le a_*$} suffice.
+\end{theorem}
+\begin{proof}
+Since $Ft_*\ge Jc_*\ge m(y_*+h_*)\ge8mE$ and $Cz_*=(D+F+m)t_*$,
+$8mET\le z_*+t_*+c_*\le E$, giving \gc{lean/ResidenceFlux.lean\#L8}{$8m\le M$}.
+Take $Y=y_*$ above. Then $Ha_*=(K+m)h_*$, so $P\le1$ by $mO\le MK$ and $(O+M)h_*\le Aa_*$.
+Moreover
+\[
+ Aa_*(P+MS)=Ma_*+(1+m/K)(O+M)h_*\le(9/8)Aa_* .
+\]
+Since $e(M)\le1$, the \gc{lean/ResidenceFlux.lean\#L40}{$17/8$ bound} follows.
+The last assertion uses \gc{lean/ResidenceRelease.lean\#L22}{$FT,JT\ge1$} and $h_*/(a_*+h_*)\le1/2$.
+\end{proof}
+The \gc{332_release_flux.md}{flux comparison} amounts to $h_*/(a_*+h_*)\le(A-M)/(A+O)$.
+Knowing this fraction removes the need for either association rate. Unlike $16h_*\le a_*$, this permits most of the ADP-bound pool to be complexed if release is sufficiently fast.
+The kinetic assumptions require evidence beyond the separate abundance and phosphorylation measurements.
+
+For $m=E=1$, $I=35$, $0<u\le10^{-5}$, an \gc{lean/ResidenceReleaseFamily.lean\#L18}{exact family}
+with \gc{lean/ResidenceReleaseFamily.lean\#L13}{specified rates} has $a_*=u$, $h_*=10^{-4}$, $x=0.24$,
+$F=K=8.5$, $O=8.499$, $A=8.5+0.0016999/u$ and $\alpha>4900$.
+Both comparisons are equalities at $M=F$. Every eligible $M$ is at least $8.49$ and
+\gc{lean/ResidenceReleaseOutside.lean\#L8}{fails the earlier $2.1$ test} with $Y=xI$.
+The \gc{lean/ResidenceReleaseOutside.lean\#L39}{unbounded ratio $h_*/a_*$} here comes with unbounded ADP release $A$.
 
 \begin{corollary}[A test independent of ADP capture]
 Under the abundance and phosphorylation hypotheses of Theorem~\ref{thm:cycletime}, it suffices that for some $G\ge0$,
