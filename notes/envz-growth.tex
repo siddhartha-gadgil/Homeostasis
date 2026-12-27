@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo ebbbe88b374d0a35580e2e9debafbc5f09e6c581/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo ac621ecbdfe0332cff07aac29ea8ae0587d58c7a/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -52,9 +52,9 @@ These hypotheses lack joint experimental verification.
 Separately, when seven first-order rates are near a common value,
 polyhedral certificates and a higher-dimensional Bendixson
 argument give global convergence for all growth rates, totals,
-association rates and transfer-complex exit rates. At exact equality
-Lean verifies the full topological proof for positive growth and
-transfer at most $1/50$ as fast as autophosphorylation, with no abundance restriction. These results
+association rates and transfer-complex exit rates. At exact equality Lean verifies
+global asymptotic stability at every positive growth rate, with
+both association and both transfer exit rates independently arbitrary. These results
 allow arbitrary starting totals at positive growth. At zero growth
 the conserved totals and an exceptional stationary mixture matter.
 For any positive kinetics and EnvZ total, Lean verifies global
@@ -5786,7 +5786,7 @@ Lean verifies the moving rows by interpolating three signed coefficient lists of
 with weights $(1-s)^2,2s(1-s),s^2$ in the normalized parameter of each interval. After multiplying the
 quadratic target by $(1-s)+s$, the \gc{lean/FaceTest.lean\#L30}{four cubic coefficients} agree.
 The \gc{lean/FaceStep.lean\#L54}{transpose argument} and \gc{lean/FaceQuarter.lean\#L35}{combined cover}
-give the \gc{lean/FaceReturn.lean\#L35}{scaled test}. For $J\le1$ insert $g\ge(b(I-E-1/k))_+$, obtaining
+give the \gc{lean/FaceReturn.lean\#L37}{scaled test}. For $J\le1$ insert $g\ge(b(I-E-1/k))_+$, obtaining
 \gc{lean/FaceQuarter.lean\#L37}{Face.quarter\_totals} together with the fast case.
 The required dissociation rate is at most $(1/4-J)_+$ and is nonpositive if the reserve reaches $1/4$, proving \gc{lean/FaceQuarter.lean\#L45}{Face.quarter\_exit}.
 
@@ -6156,25 +6156,6 @@ Dilution removes both partners in the complex without delivering phosphate. It c
 complex lifetime enough for stability while reducing the signal. The numerical cutoff compares model rates
 and has no cellular calibration here. Theorem~\ref{thm:verylow} handles the case $m+U+J<1/50$, so the growth bound $m\ge1/54$ also holds on its own.
 
-\begin{corollary}[EnvZ doses giving an attracting output]\label{cor:titration}
-At the seven unit rates let $m,J,U,b,k>0$ and suppose
-\[
- J\le3/100\qquad\text{or}\qquad J+U\ge1/4\qquad\text{or}\qquad m\ge1/54.
-\]
-For fixed $I>0$, the limiting free OmpR-P from every nonnegative start follows the strictly unimodal curve
-and paired-dose law of Theorem~\ref{thm:sensordose}. For a target $y>0$ with $D(y)>0$ in that theorem's notation,
-exactly one EnvZ total attains it at $I=I_{\min}(y)$, exactly two above it and none below.
-\end{corollary}
-\begin{proof}
-For $J\le1/50$ apply Theorem~\ref{thm:verylow}. Otherwise $J+U>1/50$, so the slow exit,
-quarter-rate or dilution test gives \gc{lean/AreaDose.lean\#L71}{Area.across}, stability at every pair of totals.
-Whenever such stability holds at positive growth, \gc{lean/AreaDose.lean\#L79}{Across.titration},
-\gc{lean/AreaDose.lean\#L26}{Across.optimum} and \gc{lean/AreaDose.lean\#L35}{Across.threshold}
-transfer the equilibrium conclusions to long-time outputs.
-\end{proof}
-The same output can therefore arise at different EnvZ abundances even after equilibration.
-Each dose has a unique attracting equilibrium. See the \gc{277_titration.md}{titration argument}.
-
 \textbf{Reduction to the last three intervals.}
 At any failure, the output test requires $L>7/8$. The near-set-point result therefore excludes $J\le3/100$. Theorem~\ref{thm:quarter} requires $J,g<1/4$ and
 $U<(1-4J)(1/4-g)$. The equilibrium balances give
@@ -6224,10 +6205,9 @@ criterion proves \gc{lean/RobustLimit.lean\#L114}{Robust.open\_stability}. Apply
 of a perturbation along a compact parameter family gives \gc{lean/RobustLimit.lean\#L126}{Robust.compact\_radius}.
 \end{proof}
 
-For example, on any compact positive family in Theorem~\ref{thm:verylow}, the seven equal rates may vary
-independently. The \gc{278_open.md}{proof} gives no numerical tolerance for a particular assay, and the
+The \gc{278_open.md}{proof} gives no numerical tolerance for a particular assay, and the
 absolute radius depends on the units. Compactness excludes vanishing growth or reaction rates and unbounded
-totals. The next analytical theorem allows these extremes while controlling six rate ratios.
+totals. The analytical extension below allows these extremes while controlling six rate ratios.
 
 \page{Global convergence with unrestricted phosphotransfer}
 \label{sec:seven}
@@ -6250,7 +6230,13 @@ catalysis in the OmpR-P removal complex. The assumption places no restriction on
 reaction $p+r\rightleftharpoons c\to z+y$. At a fixed positive growth rate the free output therefore approaches the
 abundance-response curve of Section~\ref{sec:cost} even if most complexes dissociate without delivering phosphate. The theorem gives no uniform relaxation time.
 
-\textbf{Completing the proof at equality.}
+\begin{theorem}[Verified global stability at equal reference rates]\label{thm:center}
+Let $A=B=C=D=F=N=O>0$ and $b,U,J,k,E,I>0$. For every $m>0$ the unique positive equilibrium is
+Lyapunov stable and attracts every nonnegative start, uniformly on compact sets of starts. At $m=0$
+the same holds on the fixed class for $I>F/k$, excluding $P_0$.
+A common perturbation radius for all fourteen parameters exists on each compact positive family with $m>0$.
+\end{theorem}
+\begin{proof}
 Normalize $F=1$. At zero growth use Theorem~\ref{thm:anytransfer}. At positive growth and the seven equal rates, the preceding reduction leaves only the
 intervals in which the predicted output is close to the closed set point. Put $j=\max(J,g)$ and $q=\min(J,g)$, interchanging $J,g$ as above when necessary.
 For $3/100\le j\le1/4$ use the 29 slopes of Theorem~\ref{thm:outputrows} and three lists of fixed forms.
@@ -6276,7 +6262,32 @@ the moving forms $W-(1-L)d$ jointly give nonexpansion before dilution, as in the
 fast as $e^{-m\tau}$ in these intervals. A complete trajectory in the omega set has those totals, so applying the estimate
 from arbitrarily far in the past forces it to equal the equilibrium.
 
-\textbf{Why one neighbourhood works.}
+In Lean the \gc{lean/FaceBands.lean\#L9}{upper} and \gc{lean/FaceBands.lean\#L27}{middle} bands
+complete the \gc{lean/FaceGlobal.lean\#L16}{cover down to $1/50$}.
+Thus \gc{lean/FaceGlobal.lean\#L27}{$J+U\ge1/50$} suffices. Below that sum Theorem~\ref{thm:verylow}
+applies directly. The \gc{lean/AreaPhysical.lean\#L25}{time change} dividing all rates and dilution by $F$
+preserves all three stability conclusions. This proves \gc{lean/AreaCenter.lean\#L25}{Area.center\_global}.
+Theorem~\ref{thm:jointopen} yields \gc{lean/AreaCenter.lean\#L46}{Area.center\_radius}.
+\end{proof}
+
+\begin{corollary}[EnvZ doses giving an attracting output]\label{cor:titration}
+Let $A=B=C=D=F=N=O>0$ and $m,J,U,b,k>0$.
+For fixed $I>0$, the limiting free OmpR-P from every nonnegative start follows the strictly unimodal curve
+and paired-dose law of Theorem~\ref{thm:sensordose}. For a target $y>0$ with $D(y)>0$ in that theorem's notation,
+exactly one EnvZ total attains it at $I=I_{\min}(y)$, exactly two above it and none below.
+\end{corollary}
+\begin{proof}
+The \gc{lean/AreaCenter.lean\#L14}{equal-rate theorem} gives stability simultaneously over all positive doses.
+Whenever such stability holds at positive growth, \gc{lean/AreaDose.lean\#L79}{Across.titration},
+\gc{lean/AreaDose.lean\#L26}{Across.optimum} and \gc{lean/AreaDose.lean\#L35}{Across.threshold}
+transfer the equilibrium conclusions to long-time outputs.
+\end{proof}
+The same output can therefore arise at different EnvZ abundances even after equilibration.
+Each dose has a unique attracting equilibrium. See the \gc{277_titration.md}{titration argument}.
+
+\textbf{Why one neighbourhood works over unrestricted scales.}
+The next step goes beyond the \gc{279_center.md}{verified compact-family result}.
+
 The \gc{151_output_cover.md}{proof} argues by contradiction. Scale $E=F=1$ along a sequence of failures with the seven
 rates approaching equality. The bounded region following Theorem~\ref{thm:fastcomplex} gives a convergent subsequence,
 allowing $U=0$ in the limit. Theorem~\ref{thm:anytransfer} excludes limiting $m=0$. Theorems~\ref{thm:quarter} and~\ref{thm:verylow} force $1/50<J<1/4$ at the limit.
@@ -6287,6 +6298,31 @@ norm proofs allow $U=0$ and give strict decay for the limiting equation and its 
 trajectories therefore forces the offending omega sets to shrink to the equilibrium. Divide each deviation by its positive maximum on the set and translate a maximizer to
 time zero. A subsequence would give a bounded solution of the limiting linearized equation on the whole time axis,
 nonzero at time zero. This contradicts strict exponential decay applied from the past.
+
+\begin{theorem}[High EnvZ doses with arbitrary positive kinetics]
+For $m,E,I>0$, the positive equilibrium is globally asymptotically stable if
+$(A+J)(br_*+ky_*)<m^2$. An alternative test independent of the association rates uses
+\[
+ Z=\frac{mE}{B+C+m},\quad P=\frac{FCZ/(D+F+m)-(J+m)I}{m},\quad H=\frac{BZ-mI}{A+m}.
+\]
+It suffices that $2(A+J)(U+J+m)I<m^2P$ and $2(A+J)(N+O+m)I<m^2H$.
+\end{theorem}
+\begin{proof}
+On a compact set of complete trajectories with prescribed totals, let $S,T$ be the respective maxima of
+the sums of positive deviations from equilibrium in $(a+h,z,t,p+c)$ and $(r,c,y,h)$.
+Each pool sums to a constant, so each deviation is bounded in magnitude by its pool maximum.
+At a maximizer, \gc{lean/AreaCut.lean\#L48}{freeze the positive indices}. Their sum has derivative zero,
+and transfers proportional to the source deviation contribute nonpositively.
+Expanding $\Delta(pr)=p\Delta r+r_*\Delta(p+c)-r_*\Delta c$ and similarly $\Delta(ay)$ gives
+\gc{lean/AreaGain.lean\#L48}{$mS\le(A+J)T$ and $mT\le(br_*+ky_*)S$}.
+The strict product test forces $S=T=0$, proving \gc{lean/AreaAbundance.lean\#L8}{global stability}.
+The steady balances give \gc{lean/AreaAbundance.lean\#L26}{$z_*\ge Z$, $p_*\ge P$, $a_*\ge H$}.
+Since $br_*p_*\le(U+J+m)I$ and $ky_*a_*\le(N+O+m)I$, the
+\gc{lean/AreaAbundance.lean\#L56}{alternative test} implies the first.
+\end{proof}
+Both lower bounds grow without limit as $E$ increases at fixed rates, growth and OmpR total. Thus
+\gc{lean/AreaAbundance.lean\#L87}{sufficiently high doses} give a reproducible output even for unequal rates.
+The \gc{280_gain.md}{test} deteriorates at slow growth and does not establish physiological EnvZ excess.
 
 \Needspace{12\baselineskip}
 \begin{corollary}[When slow delivery matters]\label{cor:delivery}
@@ -6603,18 +6639,15 @@ $t\le CV/(\lambda-C)\le2\theta_0 Z$.
 
 The \gc{90_effective_phosphorylation.md}{area proof} rescales the variation of $t$ by dividing by $\theta_0$. This replaces the
 coefficient $F$ by $\epsilon$ in the feedback to the four reaction coordinates. Even as $\lambda\to\infty$, the rescaled variation
-tracks a stable linear response. With weight $e^{\epsilon^2 t}$
-the upper bound on normalized growth at a possible record becomes
+tracks a stable linear response. With weight $e^{\epsilon^2 t}$ the upper bound on normalized growth at a possible record becomes
 \[
  \epsilon^2-2m-\epsilon\left((1+B/A+\theta_0)^{-1}+o(1)\right)<0 .
 \]
-The positive lower bound on the reciprocal is where the restriction
-on $\theta_0$ matters.
+The positive lower bound on the reciprocal is where the restriction on $\theta_0$ matters.
 
 \page{Formation and turnover of the transfer complex}
 \label{sec:turnover}
-Phosphorylated EnvZ binds OmpR at flux $bpr$. The complex
-dissociates at rate $U$ or releases OmpR-P at rate $J$. With
+Phosphorylated EnvZ binds OmpR at flux $bpr$. The complex dissociates at rate $U$ or releases OmpR-P at rate $J$. With
 $\mu_c=U+J$ and dilution counted as an additional exit,
 \[
  \dot c=bpr-(\mu_c+m)c,\qquad
@@ -6636,90 +6669,65 @@ imply global convergence for all $b,k,E,I>0$ and $m\ge0$.
 
 Formation can be arbitrarily slow or fast. At zero growth compare
 $(U,J)=(n^2,n)$ and $(n,n^2)$. Both have the same short residence
-time, yet the successful fractions are $1/(n+1)$ and $n/(n+1)$.
-The same bound on effective phosphorylation works in both cases.
-Consequently a measured residence time alone cannot identify the
-fraction of encounters that replenish OmpR-P.
+time, yet the successful fractions are $1/(n+1)$ and $n/(n+1)$. The same bound on effective phosphorylation works in both cases.
+Consequently a measured residence time alone cannot identify the fraction of encounters that replenish OmpR-P.
 
 \textbf{Why the sum suffices.} The
 \gc{91_transfer_mixing.md}{proof} first controls the integral of
 $Jc$ on the active sensor scale, allowing arbitrarily short response
-times. The two transfer coordinates of the comparison equation can
-be followed backwards as a two-state Markov chain until exit.
-Without exits, the distributions from the two initial states approach
-each other at rate $U+J$. This explains why control of either
-individual rate can be lost.
+times. The two transfer coordinates of the comparison equation can be followed backwards as a two-state Markov chain until exit.
+Without exits, the distributions from the two initial states approach each other at rate $U+J$. This explains why control of either individual rate can be lost.
 
-If $ka$ stays bounded below, either exits are frequent enough to
-contract areas or the two-state chain mixes before exit. In both
-cases each row of the comparison map has a fixed positive weight on
-a common column together with the absorbing zero state. Choosing
+If $ka$ stays bounded below, either exits are frequent enough to contract areas or the two-state chain mixes before exit. In both
+cases each row of the comparison map has a fixed positive weight on a common column together with the absorbing zero state. Choosing
 twice from this pair gives zero determinant. In the remaining case,
 $ka\to0$ on fixed past intervals, a record requires survival in
-the pair with probability tending to one. The two-state mixing
-estimate then restores the negative derivative bound of
-Section~\ref{sec:effective}.
+the pair with probability tending to one. The two-state mixing estimate then restores the negative derivative bound of Section~\ref{sec:effective}.
 
 \Needspace{6\baselineskip}
 \begin{theorem}[Long residence times]
-Drop the lower bound on $U+J$,
-keeping the other ranges and the bounds on $D+F$ and $C/(D+F)$.
-There exist $\delta_1,\delta_2>0$ such that the same conclusion
+Drop the lower bound on $U+J$, keeping the other ranges and the bounds on $D+F$ and $C/(D+F)$. There exist $\delta_1,\delta_2>0$ such that the same conclusion
 holds if $\epsilon<\delta_1$ and $\epsilon/(U+J)<\delta_2$.
 \end{theorem}
-Thus even arbitrarily long residence is allowed when phosphorylation
-slows sufficiently in comparison. The
+Thus even arbitrarily long residence is allowed when phosphorylation slows sufficiently in comparison. The
 \gc{92_relative_turnover.md}{extension} measures time in units of
 $1/(U+J)$. On this scale the rates $N,O$ can diverge together.
-The fraction $O/(N+O)$ stays bounded below, giving a lower bound
-on expected occupation time in one state of the output pair.
-This preserves the mixing estimate.
+The fraction $O/(N+O)$ stays bounded below, giving a lower bound on expected occupation time in one state of the output pair. This preserves the mixing estimate.
 
 \page{Unrestricted transfer in the closed system}
 \label{sec:closedtransfer}
-Without growth, a transfer complex that dissociates returns both
-reactants to the available pools. Even if many encounters fail
-before one delivers phosphate, the proteins are retained. This
-makes it possible to separate persistence of the closed set point
-from the time needed to approach it.
+Without growth, a transfer complex that dissociates returns both reactants to the available pools. Even if many encounters fail
+before one delivers phosphate, the proteins are retained. This makes it possible to separate persistence of the closed set point from the time needed to approach it.
 \Needspace{6\baselineskip}
 \begin{theorem}[Closed system with unrestricted transfer]
-At zero growth the comparison between phosphorylation and
-turnover can be dropped entirely. Keep $A,B,N,O$ in compact
-positive ranges, $D+F\ge\lambda_0>0$ and $C/(D+F)\le H$ for
-fixed $H>0$. There is a $\delta>0$ such that
+At zero growth the comparison between phosphorylation and turnover can be dropped entirely. Keep $A,B,N,O$ in compact
+positive ranges, $D+F\ge\lambda_0>0$ and $C/(D+F)\le H$ for fixed $H>0$. There is a $\delta>0$ such that
 \[
   m=0,\qquad \epsilon=\frac{CF}{D+F}<\delta
 \]
 give convergence for all positive $b,U,J,k,E,I$.
 \end{theorem}
 
-In particular, fix the totals and put $Y=A\epsilon/(Bk\beta)$.
-At and below $I=Y$ all trajectories converge to $p=E$, $y=I$
-with the remaining species absent. Above the threshold all starts
-except that stationary point approach the positive equilibrium
-with free output $Y$. Thus even a transfer complex with very long
-residence cannot sustain oscillations in this regime. The theorem
+In particular, fix the totals and put $Y=A\epsilon/(Bk\beta)$. At and below $I=Y$ all trajectories converge to $p=E$, $y=I$
+with the remaining species absent. Above the threshold all starts except that stationary point approach the positive equilibrium
+with free output $Y$. Thus even a transfer complex with very long residence cannot sustain oscillations in this regime. The theorem
 gives no uniform bound on the time needed to approach the limit.
 
 For example, in fixed time units take $D=F=1$, $C=2/n$ and
 $U=J=1/n^2$. Then $\epsilon=1/n$ and the ratio
 $\epsilon/(U+J)=n/2$ diverges. For sufficiently large $n$ the
-closed theorem applies even though the relative smallness condition
-of Section~\ref{sec:turnover} fails.
+closed theorem applies even though the relative smallness condition of Section~\ref{sec:turnover} fails.
 
 \textbf{A bound on the active sensor pool.} The
 \gc{93_closed_resets.md}{proof} considers a hypothetical sequence
-of failures with $\epsilon\to0$. By Section~\ref{sec:turnover}
-we need only consider $U+J=\OO(\epsilon)$. Write $\Delta$ for
+of failures with $\epsilon\to0$. By Section~\ref{sec:turnover} we need only consider $U+J=\OO(\epsilon)$. Write $\Delta$ for
 deviations from the positive equilibrium and set
 \[
  X=\Delta(a+h+z+t),\quad G=X-\Delta(y+h),\quad D_1=X+\Delta c .
 \]
 On a compact invariant set avoiding equilibrium, take
 $M=\max(\|X\|_\infty,\|\Delta(y+h)\|_\infty)>0$.
-The closed set point identity and a bound $\|\Delta h\|_\infty=o(M)$
-give $\|G\|_\infty\le\|X\|_\infty+o(M)$, so $M\le2\|X\|_\infty+o(M)$.
+The closed set point identity and a bound $\|\Delta h\|_\infty=o(M)$ give $\|G\|_\infty\le\|X\|_\infty+o(M)$, so $M\le2\|X\|_\infty+o(M)$.
 
 \textbf{Conditioning on the last reset.} Put
 $s=\epsilon/(1+B/A+\theta_0)$. Tracking the nucleotide response
@@ -6730,22 +6738,16 @@ gives, with $\|e\|_\infty=o(sM)$,
  D_1'&=U(X-D_1)-sX+e-brD_1+bp_*(G-D_1).
  \end{aligned}
 \]
-Along a fixed trajectory the last two terms are obtained in expectation
-by resetting $D_1$ to zero or $G$ at rates $br$ and $bp_*$, respectively.
-The random resets are a device for solving a deterministic equation.
-Between resets $D_1-X$ decays at rate $U+J$. Conditioning on the
-age $d>0$ of the last reset and its type bounds the absolute conditional
-mean of $X$ by $(1-c_0\min(sd,1))\|X\|_\infty$ for some $c_0>0$.
+Along a fixed trajectory the last two terms are obtained in expectation by resetting $D_1$ to zero or $G$ at rates $br$ and $bp_*$, respectively.
+The random resets are a device for solving a deterministic equation. Between resets $D_1-X$ decays at rate $U+J$. Conditioning on the
+age $d>0$ of the last reset and its type bounds the absolute conditional mean of $X$ by $(1-c_0\min(sd,1))\|X\|_\infty$ for some $c_0>0$.
 Averaging contradicts attainment of the maximum of $|X|$.
 
 \page{When growth and phosphorylation slow together}
 \label{sec:jointslow}
-At positive growth even a slowly turning transfer complex loses
-both proteins to dilution. At the same time synthesis supplies new
-free sensor and regulator. This changes the balance between the
-two routes out of the phosphorylated regulator pool, enzymatic
-removal and dilution. Growth itself can supply the comparison
-scale that complex turnover supplied in Section~\ref{sec:turnover}.
+At positive growth even a slowly turning transfer complex loses both proteins to dilution. At the same time synthesis supplies new
+free sensor and regulator. This changes the balance between the two routes out of the phosphorylated regulator pool, enzymatic
+removal and dilution. Growth itself can supply the comparison scale that complex turnover supplied in Section~\ref{sec:turnover}.
 
 \begin{theorem}[Eight species with unrestricted transfer]
 Fix compact positive ranges for $A,B,N,O$ and constants
@@ -6759,22 +6761,15 @@ guarantee global convergence for every $b,k,U,J,E,I>0$.
 
 For the example in Section~\ref{sec:closedtransfer}, growth at
 $m=1/n$ therefore gives convergence for sufficiently large $n$
-even though $\epsilon/(U+J)=n/2$. The threshold $\delta$ can
-depend on $\eta$, so this theorem alone gives no common threshold
-as $m/\epsilon\to0$. Setting $m=0$ exactly restores
-the closed set point identity used in Section~\ref{sec:closedtransfer}.
-In this joint limit the ratio of growth to effective supply
-alone cannot predict the signal size. Even with the same
-supply, a small transfer rate can further limit the fraction
-reaching OmpR by Corollary~\ref{cor:delivery}.
+even though $\epsilon/(U+J)=n/2$. The threshold $\delta$ can depend on $\eta$, so this theorem alone gives no common threshold
+as $m/\epsilon\to0$. Setting $m=0$ exactly restores the closed set point identity used in Section~\ref{sec:closedtransfer}.
+In this joint limit the ratio of growth to effective supply alone cannot predict the signal size. Even with the same
+supply, a small transfer rate can further limit the fraction reaching OmpR by Corollary~\ref{cor:delivery}.
 
 \textbf{A limit retaining the transfer complex.}
-Write $Z=a+h+z+t$ for the sensor available outside the phosphorylated
-sensor pool and $u=y+h$ for phosphorylated regulator. On the time
-scale $\epsilon t$, the nucleotide fractions can equilibrate while
-the transfer complex still evolves. In the following reduced
-system, $sZ$ supplies phosphorylated sensor, $\kappa Zu$ removes
-phosphate from OmpR and the amount held in $h$ is neglected.
+Write $Z=a+h+z+t$ for the sensor available outside the phosphorylated sensor pool and $u=y+h$ for phosphorylated regulator. On the time
+scale $\epsilon t$, the nucleotide fractions can equilibrate while the transfer complex still evolves. In the following reduced
+system, $sZ$ supplies phosphorylated sensor, $\kappa Zu$ removes phosphate from OmpR and the amount held in $h$ is neglected.
 Here $b,U,J,m$ denote rates in the new time units.
 
 \begin{theorem}[Three-dimensional model]
@@ -6790,106 +6785,77 @@ converges to the unique positive equilibrium.
 
 \textbf{Proof by opposing correlations.} At equilibrium
 $Z=(Jc+mE)/(s+m)$ and $u=Jc/(\kappa Z+m)$ increase with $c$.
-Hence $p,r$ decrease, giving one crossing of the transfer balance.
-The sources force every complete trajectory in the region into
-the interior. Write $X,Q,C_1,P,L$ for deviations of $Z,u,c,p,r$
-from equilibrium. Use $\simeq$ for equality up to the derivative
+Hence $p,r$ decrease, giving one crossing of the transfer balance. The sources force every complete trajectory in the region into
+the interior. Write $X,Q,C_1,P,L$ for deviations of $Z,u,c,p,r$ from equilibrium. Use $\simeq$ for equality up to the derivative
 of a bounded function of state on a compact invariant set.
 
-The product $PL$ measures whether free phosphorylated sensor and
-unphosphorylated regulator are simultaneously in excess. With
+The product $PL$ measures whether free phosphorylated sensor and unphosphorylated regulator are simultaneously in excess. With
 $\gamma=1+(s+m)/J$ and $D_1=U+m+br_*$ the binding equation gives
 \[
  bPL\simeq \frac{((s-U)X-D_1 P)P}{p_*+P}.
 \]
-At fixed $X$ this is concave in $P$. Its tangent at $-\gamma X$
-gives an upper bound with a strictly negative coefficient of $X^2$.
-The linear correction integrates to a bounded endpoint term
-because $P+\gamma X=-X'/J$.
+At fixed $X$ this is concave in $P$. Its tangent at $-\gamma X$ gives an upper bound with a strictly negative coefficient of $X^2$.
+The linear correction integrates to a bounded endpoint term because $P+\gamma X=-X'/J$.
 
-In the other direction set $G=X-Q$, $a_0=m+\kappa Z_*$
-and $d_0=m+s-\kappa u_*>0$. The output balance gives
+In the other direction set $G=X-Q$, $a_0=m+\kappa Z_*$ and $d_0=m+s-\kappa u_*>0$. The output balance gives
 \[
  (a_0+d_0+\kappa G)XQ-GG'=a_0Q^2+d_0X^2 .
 \]
-The coefficient on the left stays positive. Dividing by it
-turns the $GG'$ term into a derivative. Since $P=-X-C_1$ and
+The coefficient on the left stays positive. Dividing by it turns the $GG'$ term into a derivative. Since $P=-X-C_1$ and
 $L=-Q-C_1$, the two pool equations then give
 \[
  PL\simeq C_1^2+\frac{s+m}{J}X^2+\frac{m+\kappa Z}{J}Q^2+
  \left(1+\frac{\kappa u_*}{J}\right)
  \frac{a_0 Q^2+d_0X^2}{a_0+d_0+\kappa G}.
 \]
-Combining the two signs makes $X,Q,C_1$ square integrable along
-each complete trajectory. Uniform continuity forces them to
-vanish at both ends of time. The endpoint terms now cancel, so
-integrating once more forces every deviation to vanish.
+Combining the two signs makes $X,Q,C_1$ square integrable along each complete trajectory. Uniform continuity forces them to
+vanish at both ends of time. The endpoint terms now cancel, so integrating once more forces every deviation to vanish.
 
 \textbf{Returning to eight species.} The
 \gc{94_two_correlations.md}{full argument} scales $E$ to one
-and studies a hypothetical sequence of failures as $\epsilon\to0$.
-Section~\ref{sec:turnover} reduces the problem to $U+J=\OO(\epsilon)$
-in physical units. Growth with $m/\epsilon\to\infty$ damps the pool
-deviations directly. At finite positive limiting $m/\epsilon$,
-normalize by the largest deviation in $Z,u$. For finite positive
-limiting $k/\epsilon$ the reduced coefficients are the limits of
+and studies a hypothetical sequence of failures as $\epsilon\to0$. Section~\ref{sec:turnover} reduces the problem to $U+J=\OO(\epsilon)$
+in physical units. Growth with $m/\epsilon\to\infty$ damps the pool deviations directly. At finite positive limiting $m/\epsilon$,
+normalize by the largest deviation in $Z,u$. For finite positive limiting $k/\epsilon$ the reduced coefficients are the limits of
 $\zeta=(1+B/A+C/(D+F))^{-1}$ and
 $(k/\epsilon)\beta(B/A)\zeta$ for $s$ and $\kappa$, respectively.
-The proof also treats vanishing and diverging binding rates.
-For instance, infinitely fast output binding forces the normalized
-deviation of $u$ to vanish. These separate estimates make the
-conclusion uniform in the association rates. The
+The proof also treats vanishing and diverging binding rates. For instance, infinitely fast output binding forces the normalized
+deviation of $u$ to vanish. These separate estimates make the conclusion uniform in the association rates. The
 \gc{computations/verify_two_correlations.py}{symbolic checks}
 verify the identities used in the proof.
 
 \subsection*{When release of OmpR-P is the slow step}
-Dissociation returns unphosphorylated OmpR to the free pool.
-Catalytic release instead produces OmpR-P. If the latter is
-sufficiently slow compared with the supply of phosphorylated
-EnvZ, convergence follows even when the total turnover of the
+Dissociation returns unphosphorylated OmpR to the free pool. Catalytic release instead produces OmpR-P. If the latter is
+sufficiently slow compared with the supply of phosphorylated EnvZ, convergence follows even when the total turnover of the
 complex is too slow for Section~\ref{sec:turnover} to apply.
 
 \begin{theorem}[Slow catalytic release at every growth rate]
-Keep the bounds on $A,B,N,O,D+F,C/(D+F)$ from
-Section~\ref{sec:closedtransfer}. There are $\delta_1,\delta_2>0$
-such that
+Keep the bounds on $A,B,N,O,D+F,C/(D+F)$ from Section~\ref{sec:closedtransfer}. There are $\delta_1,\delta_2>0$ such that
 \[
    \epsilon=\frac{CF}{D+F}<\delta_1,\qquad J/\epsilon<\delta_2
 \]
 guarantee global convergence for all $b,k,U,E,I>0$ and $m\ge0$.
 \end{theorem}
 
-For example, $C=2/n$, $D=F=1$ and $U=J=1/n^2$ now give
-convergence at every growth rate for sufficiently large $n$.
-This includes $m=1/n^3$, where dilution is even slower than
-either chemical exit from the complex.
+For example, $C=2/n$, $D=F=1$ and $U=J=1/n^2$ now give convergence at every growth rate for sufficiently large $n$.
+This includes $m=1/n^3$, where dilution is even slower than either chemical exit from the complex.
 
-The \gc{95_slow_release.md}{proof} uses the maximum $Q$ of the
-active sensor pool $Z$ on a hypothetical invariant set and at
-equilibrium. If $kQ/\epsilon$ diverges, deviations in the
-phosphorylated regulator pool become negligible on the scale of
-the largest pool deviation. This restores the last-reset estimate
-of Section~\ref{sec:closedtransfer}. For bounded $kQ/\epsilon$,
-the argument separates tangent areas involving the transfer
-complex from those involving only the other coordinates.
-In time units of $1/\epsilon$, feedback to the latter is
-proportional to $J/\epsilon$. A weighted maximum of the two area
+The \gc{95_slow_release.md}{proof} uses the maximum $Q$ of the active sensor pool $Z$ on a hypothetical invariant set and at
+equilibrium. If $kQ/\epsilon$ diverges, deviations in the phosphorylated regulator pool become negligible on the scale of
+the largest pool deviation. This restores the last-reset estimate of Section~\ref{sec:closedtransfer}. For bounded $kQ/\epsilon$,
+the argument separates tangent areas involving the transfer complex from those involving only the other coordinates.
+In time units of $1/\epsilon$, feedback to the latter is proportional to $J/\epsilon$. A weighted maximum of the two area
 norms then contracts even if dissociation is very slow.
 
 \textbf{Reduction to the last case.} Under the fixed bounds above, any sequence
 of failures as $\epsilon\to0$ must have $m>0$ with
 $m/\epsilon\to0$, $J/\epsilon$ bounded above and away from zero,
-and $U/\epsilon$ bounded above. Thus catalytic release would
-have to stay comparable to effective phosphorylation while growth
-becomes much slower than both. Section~\ref{sec:uniformslow}
-excludes this possibility.
+and $U/\epsilon$ bounded above. Thus catalytic release would have to stay comparable to effective phosphorylation while growth
+becomes much slower than both. Section~\ref{sec:uniformslow} excludes this possibility.
 
 \page{A single phosphorylation bound for all growth rates}
 \label{sec:uniformslow}
-We can now separate the supply of phosphorylated EnvZ from the
-entire subsequent transfer reaction. An OmpR molecule can bind
-slowly, dissociate repeatedly before acquiring phosphate, or
-remain in the transfer complex for a long time. The following
+We can now separate the supply of phosphorylated EnvZ from the entire subsequent transfer reaction. An OmpR molecule can bind
+slowly, dissociate repeatedly before acquiring phosphate, or remain in the transfer complex for a long time. The following
 threshold on phosphate supply works in all these regimes.
 
 \begin{theorem}[Low effective phosphorylation]\label{thm:uniformslow}
@@ -6901,27 +6867,19 @@ choices such that
  \frac{C}{D+F}\le H,\qquad
  \epsilon=\frac{CF}{D+F}<\delta
 \]
-imply global convergence for every $b,k,U,J,E,I>0$ and $m\ge0$.
-At positive dilution every nonnegative start converges to the unique
-positive equilibrium. At zero dilution use the conserved totals.
-For $I\le Y$ every start converges to $P_0$. For $I>Y$ every
+imply global convergence for every $b,k,U,J,E,I>0$ and $m\ge0$. At positive dilution every nonnegative start converges to the unique
+positive equilibrium. At zero dilution use the conserved totals. For $I\le Y$ every start converges to $P_0$. For $I>Y$ every
 start except $P_0$ converges to the positive equilibrium.
 \end{theorem}
 
-In the original reaction order, only $k_1,k_2,k_{10},k_{11}$
-must stay in compact positive ranges. No restriction on the
-relative speeds of growth, catalytic release and effective
-phosphorylation remains. In particular, the optimal abundance
-in Section~\ref{sec:cost} maximizes the eventual free OmpR-P
-concentration at positive growth throughout this regime. The
+In the original reaction order, only $k_1,k_2,k_{10},k_{11}$ must stay in compact positive ranges. No restriction on the
+relative speeds of growth, catalytic release and effective phosphorylation remains. In particular, the optimal abundance
+in Section~\ref{sec:cost} maximizes the eventual free OmpR-P concentration at positive growth throughout this regime. The
 theorem gives no numerical cutoff or common relaxation time.
 
-The supply bound in Corollary~\ref{cor:delivery} gives a
-separate prediction for signal size. At fixed $m>0$, the
-fraction of OmpR carrying phosphate is at most
+The supply bound in Corollary~\ref{cor:delivery} gives a separate prediction for signal size. At fixed $m>0$, the fraction of OmpR carrying phosphate is at most
 $(E/I)\epsilon/m$. Thus weakening supply at fixed abundances
-forces a small signal, whereas letting $m$ fall with $\epsilon$
-can leave room for an appreciable response. The convergence
+forces a small signal, whereas letting $m$ fall with $\epsilon$ can leave room for an appreciable response. The convergence
 theorem covers both comparisons.
 
 \textbf{Why the last case needs a different limit.}
@@ -19864,7 +19822,7 @@ Theorem~\ref{thm:oneindex} reduces the unrestricted convergence question to one 
 the closed threshold, failure would force an unstable periodic response to arbitrarily weak modulation of OmpR-P binding to
 ADP-bound EnvZ. The test is conditional. Observing just the attracting response would leave the possibility of other responses unresolved.
 
-The size of the neighbourhood of seven equal rates is unknown. Theorem~\ref{thm:measured} gives a Lean-verified global asymptotic
+Lean verifies Theorem~\ref{thm:center} at equality. The size of the analytical neighbourhood in Theorem~\ref{thm:seven} is unknown. Theorem~\ref{thm:measured} gives a Lean-verified global asymptotic
 stability test using matched measurements of abundance, equilibrium phosphorylation and kinetics. The cited measurements motivate
 the ranges but do not verify them together. Two turnover tests avoid an explicit growth bound and one also allows any ADP
 capture rate. A fourth test uses only growth, ADP release and OmpR-P removal kinetics. Each requires the equilibrium fraction at the
