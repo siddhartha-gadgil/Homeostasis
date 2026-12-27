@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo b3c64729a73c587723bd2e448ed61b857eb98d30/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo d23746e6fb31e9cd3f75a74d992641f77c660221/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -9696,7 +9696,7 @@ Test the \gc{lean/NetChainNorm.lean\#L11}{three squared deviations} and use Cauc
  \|X\|^2\le w[XH]+g_0d\|X\|.
 \]
 Thus $\|X\|\le we+g_0d$, giving \gc{lean/NetBounds.lean\#L13}{$\|Z\|\le T$ and $\|X-wH/2\|\le g_0d+we/2$}.
-In the \gc{lean/NetBinding.lean\#L19}{same binding identity}, $\Delta p=-Z-P$ and $\Delta a=X-H$.
+In the \gc{lean/NetBinding.lean\#L38}{same binding identity}, $\Delta p=-Z-P$ and $\Delta a=X-H$.
 Completing squares gives $rP\Delta p\le IZ^2/4$ and
 \gc{lean/NetCost.lean\#L11}{$(4-2w)yH\Delta a\le I(X-wH/2)^2$}.
 Even with equality allowed, the \gc{lean/NetCost.lean\#L28}{averaged bound} gives $m\|W\|^2\le0$.
@@ -9741,20 +9741,63 @@ By the binding and sensor equations the form plus $mW^2$ equals
 $-\tfrac12\partial_\tau(W^2+\lambda P^2+\nu H^2+\alpha X^2+\beta Y^2+\gamma Z^2)$.
 Stationarity again forces $\|W\|=0$, giving the \gc{lean/NetJoint.lean\#L11}{same contradiction} without any sign requirement on the differentiated expression.
 \end{proof}
-In the preceding example change $p_*$ from $10$ to $0.28$, $E$ to $3.49$, and set $C=135.48$, $F=133.48$, $b=134.2/103.264$, keeping
-\gc{lean/NetShared.lean\#L46}{the pooled fraction and $h_*/a_*$ fixed}.
-Completing \gc{lean/NetPivots.lean\#L33}{squares} with weights $(450000,420,274)$ certifies the
-\gc{lean/NetShared.lean\#L17}{three vertices}, while the impossible corner $(I,I)$ fails with these weights.
-Since $j_0\ge0.98$, even the nonstrict preceding test \gc{lean/NetShared.lean\#L25}{fails for every admissible choice} at $(d,e)=(1,0)$.
 
-The \gc{313_inventory.md}{capacity bound} limits sustained phosphorylation when scarce EnvZ must complete slow serial steps.
-Initial mixtures can transiently exceed it. In the \gc{312_shared_pool.md}{preceding example}, now set
-$p_*=0.26$, $E=3.47$, $C=135.46$, $F=133.46$ and $b=134.2/95.888$.
-The \gc{lean/NetLimited.lean\#L30}{truncated test} works at $B_y=160$ with weights $(310000,420,301)$,
+\begin{theorem}[Free OmpR reserve and a two-point donor test]
+Keep the positive-growth setting. Choose $B_y>0$ with $mTB_y\ge(1+m/J)E$. On stationary support,
+$r\ge I-B_y$ and $y\le B_y$. Thus the preceding form need only pass at
+\gc{lean/NetReserve.lean\#L45}{$(I-B_y,0),(I,0),(I-B_y,B_y)$}.
+
+Alternatively set $Q=Z+P=-\Delta p$. In the preceding form substitute $P=Q-Z$ and replace
+$J(1+r_*/c_*)P^2+\lambda brP(Z+P)$ by
+\[
+ [J+\lambda(U+m+br)]Q^2-\lambda FYQ-[J+\lambda(U-F)]ZQ-\frac{J^2}{2m}Z^2 .
+\]
+Positive semidefiniteness of this modified form for common weights at just $(I-B_y,0)$ and $(I-B_y,B_y)$
+suffices for \gc{lean/NetDonorGlobal.lean\#L11}{global asymptotic stability} with the same uniformity.
+\end{theorem}
+\begin{proof}
+Since $I-r=y+h+c$ and $T-T_0=1/J$, the inventory gives
+\gc{lean/NetReserve.lean\#L11}{$mT(I-r)\le mL+mc/J\le(1+m/J)E$}. Interpolation gives the smaller triangle.
+Replace $\lambda P^2$ in the differentiated sum by $\lambda Q^2$. The transfer balance gives
+\[
+ \dot Q=FY+(bp_*+U-F)Z-(br+m+bp_*+U)Q+bp_*W .
+\]
+The $WQ$ terms cancel by $\lambda bp_*=J$. Completing the square in $mW^2/2-JWZ$ bounds the negative half derivative below by
+\gc{lean/NetDonorRow.lean\#L11}{the modified form plus $mW^2/2$}. The coefficient of $r$ is now $\lambda bQ^2\ge0$.
+Thus \gc{lean/NetDonor.lean\#L31}{interpolation in $y$} at minimum $r$ suffices and the same stationary contradiction applies.
+\end{proof}
+The \gc{313_inventory.md}{capacity bound} restricts sustained phosphorylation, allowing transient excess.
+When free OmpR remains available, association removes free EnvZ-P faster as $b$ increases. Tracking the donor directly retains this damping.
+
+\textbf{A common family of examples.}
+Take $m=1$, $I=500$, $E=3.21+v$ and $0<v\le0.30$ with
+\[
+\begin{aligned}
+ (a,z,t,p,r,c,y,h)_*&=(0.01,1,1,v,368.8,1,130,0.2),\\
+ (A,B,C,D,F)&=(0.1,0.211,135.2+v,1,133.2+v),\\
+ (b,U,J,k,N,O)&=(134.2/(368.8v),1,132.2,24/13,1,10).
+\end{aligned}
+\]
+Every \gc{lean/NetFastGlobal.lean\#L21}{equilibrium} has $26.04\%$ pooled phosphorylation and $h_*/a_*=20$.
+The \gc{lean/NetFastGlobal.lean\#L28}{two-point test} works throughout with
+\gc{lean/NetFastGlobal.lean\#L10}{$B_y=160$} and weights $(400000,500,500)$. Keep $\lambda$ constant and freeze $b$ in the form at its minimum.
+Check \gc{lean/NetFast.lean\#L20}{four endpoint forms} at $v=0,0.30$ and $y=0,160$ by
+\gc{lean/NetPivots.lean\#L33}{completing squares}, then \gc{lean/NetFast.lean\#L27}{interpolate in $v$}.
+Zero is only a coefficient endpoint. Restoring $b$ adds $132.2\cdot340(1/v-1/0.30)Q^2$.
+
+At \gc{lean/NetShared.lean\#L46}{$v=0.28$}, weights $(450000,420,274)$ certify the
+\gc{lean/NetShared.lean\#L17}{full triangle}, while the impossible corner $(I,I)$ fails with these weights.
+Since $j_0\ge0.98$, the removal covariance test \gc{lean/NetShared.lean\#L25}{fails for every admissible choice} at $(d,e)=(1,0)$.
+At $v=0.26$ the \gc{lean/NetLimited.lean\#L30}{truncated test} works with weights $(310000,420,301)$,
 while the \gc{lean/NetLimited.lean\#L18}{full triangle fails for every triple}.
-Indeed the origin forces nonnegative weights by the coordinate axes. Add $0.037$ times the form at $(500,0)$
-on $(0.148,1,4.714,-1.575,0.541)$ to the form at $(0,500)$ on $(0.169,1,0.97,0.956,0.091)$.
-The constant and all three weight coefficients are negative. Both examples are model constructions without cellular calibration.
+Indeed the origin forces nonnegative weights by the coordinate axes. Add $0.037$ times the original form at $(500,0)$
+on $(0.148,1,4.714,-1.575,0.541)$ to that at $(0,500)$ on $(0.169,1,0.97,0.956,0.091)$.
+The constant and all three weight coefficients are negative.
+
+For $v\le0.05$ even the \gc{lean/NetFastOutside.lean\#L12}{two common vertices} of the full and truncated tests are incompatible.
+The origin forces $\beta,\gamma\ge0$, yet summing its form on $(0,1,1,2,0)$ and the $(500,0)$ form on $(0,0,1,-1/2,0)$ gives a negative result.
+Thus the \gc{314_donor.md}{donor test} covers \gc{lean/NetFastOutside.lean\#L31}{unbounded transfer association} in this constructed family.
+ATP capture, autophosphorylation and total EnvZ change together with $b$, so the example cannot isolate an experimental effect of varying $b$ alone.
 
 \Needspace{15\baselineskip}
 \subsection*{How high can total phosphorylation rise?}
