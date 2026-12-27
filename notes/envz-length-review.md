@@ -53,3 +53,33 @@ Two fresh pdfLaTeX passes gave **288 pages** and the source has **409 numbered s
 3. **Separate shared steps from alternative certificates.** NetWhole.lean uses the stationary obstruction, reserve and zero-variance argument. The intervening matrix tests have independent value. Their common example family (9775–9800) has B = 0.211, outside the new bound of 0.21 at unit growth, and separates the tests. Keep the witnesses. State the stationary contradiction once, then cross-reference it. The narrower turnover corollary already takes the short route via the supply inequality. Its output and occupancy estimates add biological predictions beyond stability.
 
 I found no newly redundant long proof. Most of the added length comes from proving coverage of distinct kinetic regimes and identifying which measurements can distinguish them.
+
+## 2026-12-27 follow-up at 1b01466
+
+The symbol collision noted above has been corrected. The following line
+numbers refer to this revision. The page savings come from earlier trial
+builds. The reviewer did not rebuild this revision.
+
+- **Condense “High competition across sensor partitions” (18652–18774).**
+  Keep a remark, the example and the Lean links. Under the same growth,
+  abundance and output assumptions, “One additional occupancy test”
+  (18780–18797) relaxes 100h ≤ a to 16h ≤ a and drops the competition
+  condition. The earlier trial saved one page. Preserve the mixed maximum
+  argument from the preceding subsection, used at 18932.
+- **Prove the dilution-weighted competition bound once** (18187–18375)
+  and deduce the abundance test as a corollary. Keep the shared estimates
+  and signed feedback calculation. This should save a few paragraphs.
+- **Group examples by their common rate construction**, starting at
+  18049–18073 and 18162–18186. Tabulate the hypotheses each separates.
+  Expect a few pages across the section. The earlier eight-page saving
+  required omitting 43 example proofs altogether.
+
+The serial delivery bound (3525–3564) forces phosphorylation below
+5.14%. The turnover result (10198 onward) places it at 24–30%. The
+release-flux test (12548–12576) allows unbounded h/a. These distinctions
+matter when choosing a theorem from measurements. Keep the proofs and
+put a guide to the occupancy theorem and its measurement requirements
+before the supporting arguments. The three-equilibrium result in
+[333](reasoning/2026-12-19-global-convergence/333_panels.md) also
+belongs in that guide because it replaces hidden sensor measurements
+with multiple observations under a common growth rate and kinetics.
