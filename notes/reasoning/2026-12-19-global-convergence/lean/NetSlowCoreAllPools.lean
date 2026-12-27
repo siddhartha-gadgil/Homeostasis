@@ -21,11 +21,11 @@ def poolSize (k : Nine.Rates) (hi : ℝ) :=
   min q (min (q/(hi*(2*f+1))) (q*min b f/(top b g d f*(b+g+top b g d f))))
 
 set_option maxHeartbeats 1400000 in
-theorem all_pools (hk : ∀ i, 0 < k i) (phi : 0 < hi) :
+theorem growth_pools (hk : ∀ i, 0 < k i) (phi : 0 < hi) :
     let δ := poolSize k hi
     0 < δ ∧ ∀ j : Nine.Rates, (∀ i, 0 < j i) → seven j = seven k →
       ∀ E R m : ℝ, 0 < E → 0 < R → 0 ≤ m → (m = 0 → Growth.Y j < R) →
-        j 8*E ≤ hi → j 7 < δ*min 1 (j 5*E) → ClassGlobal j m E R := by
+        j 8*E ≤ hi → j 7 < δ*min 1 (max m (j 5*E)) → ClassGlobal j m E R := by
   let ε := lowSize k hi
   obtain ⟨pe,run⟩ := range_low hk phi
   let q := min 1 (ε/2)
@@ -54,15 +54,20 @@ theorem all_pools (hk : ∀ i, 0 < k i) (phi : 0 < hi) :
   change 0 < δ ∧ _
   refine ⟨by unfold δ; positivity,?_⟩
   intro j hj eq E R m he hr hm hy v small
-  change j 7 < δ*min 1 (j 5*E) at small
-  let l := min 1 (j 5*E)
-  have pl : 0 < l := lt_min zero_lt_one (mul_pos (hj 5) he)
+  change j 7 < δ*min 1 (max m (j 5*E)) at small
+  let l := min 1 (max m (j 5*E))
+  have pl : 0 < l := lt_min zero_lt_one ((mul_pos (hj 5) he).trans_le (le_max_right _ _))
   have one : l ≤ 1 := min_le_left _ _
   have lim := (div_lt_iff₀ pl).mpr small
-  rcases le_total m (q*l) with low|high
-  · apply run j hj eq E R m he hr hm hy v
+  rcases lt_or_ge m (q*l) with low|high
+  · have mm : m < j 5*E := by
+      have lt := low.trans_le (mul_le_of_le_one_left pl.le (show q ≤ 1 from min_le_left _ _))
+      by_contra! ge
+      exact lt.not_ge ((min_le_right _ _).trans_eq (max_eq_left ge))
+    apply run j hj eq E R m he hr hm hy v
     have a : q ≤ ε/2 := min_le_right _ _
     have z : j 7 < q*l := small.trans_le (mul_le_mul_of_nonneg_right (min_le_left _ _) pl.le)
+    rw [← max_eq_right mm.le]
     change m+j 7 ≤ ε*l
     linarith only [mul_le_mul_of_nonneg_right a pl.le,low,z]
   have e0 : j 0 = k 0 := congrFun eq 0
@@ -87,6 +92,18 @@ theorem all_pools (hk : ∀ i, 0 < k i) (phi : 0 < hi) :
   field_simp at a
   linarith only [a]
 
+theorem all_pools (hk : ∀ i, 0 < k i) (phi : 0 < hi) :
+    let δ := poolSize k hi
+    0 < δ ∧ ∀ j : Nine.Rates, (∀ i, 0 < j i) → seven j = seven k →
+      ∀ E R m : ℝ, 0 < E → 0 < R → 0 ≤ m → (m = 0 → Growth.Y j < R) →
+        j 8*E ≤ hi → j 7 < δ*min 1 (j 5*E) → ClassGlobal j m E R := by
+  obtain ⟨p,r⟩ := growth_pools hk phi
+  refine ⟨p,?_⟩
+  intro j hj eq E R m he hr hm hy v small
+  exact r j hj eq E R m he hr hm hy v (small.trans_le
+    (mul_le_mul_of_nonneg_left (min_le_min le_rfl (le_max_right _ _)) p.le))
+
+#print axioms growth_pools
 #print axioms all_pools
 end SlowCore
 end
