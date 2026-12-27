@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 4c66f41f96f447f11143f718ce89def7865ee494/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 1c89a4e87aa5d7f0d23e9ac14fe31496217298fc/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -8769,8 +8769,7 @@ behaviour ever depended on the initial phosphorylation pattern beyond the known 
 the first such growth rate? Local stability persists, so the obstruction would have to occur away from the attracting equilibrium. The following result is conditional.
 
 \begin{theorem}[Last failure over a range of protein supplies]
-Fix positive kinetics and a finite OmpR ceiling $I_0>0$. Suppose global asymptotic stability fails at some
-$m_0>0$, $E>0$, $0<I\le I_0$. Over this entire supply range there is a largest failing growth rate
+Fix positive kinetics and a finite OmpR ceiling $I_0>0$. Suppose global asymptotic stability fails at some $m_0>0$, $E>0$, $0<I\le I_0$. Over this entire supply range there is a largest failing growth rate
 $M\ge m_0$, attained at finite positive supplies. At these supplies the boundary of the equilibrium basin
 in the prescribed class contains a nonempty compact minimal invariant set without stationary points. Every complete orbit in that set has the whole set as its forward limit set.
 \end{theorem}
@@ -8778,13 +8777,11 @@ in the prescribed class contains a nonempty compact minimal invariant set withou
 Minimize $u=1/m$ over the closed complement of the extended open region for stable titrations in $[0,1/m_0]\times[0,I_0]$ with coordinates $(u,I)$. The gain test covers both axes, so the
 minimum has $u,I>0$. Failure of stability over the titration supplies a finite $E>0$ at \gc{lean/AreaCutoff.lean\#L93}{the largest failing growth rate}.
 
-By contraposition of the connected basin argument, a compact set of complete trajectories omitting the
-equilibrium meets its basin closure. A forward limit set from a point of intersection remains in that
+By contraposition of the connected basin argument, a compact set of complete trajectories omitting the equilibrium meets its basin closure. A forward limit set from a point of intersection remains in that
 \gc{lean/AreaMinimal.lean\#L47}{closure}. Descending chains of such nonempty compact invariant sets have
 nonempty intersection by compactness, invariant by uniqueness of complete trajectories. Zorn's lemma gives a
 \gc{lean/AreaMinimal.lean\#L11}{minimal set}. It misses the basin since convergence would place the equilibrium
-in the set. This proves \gc{lean/AreaMinimal.lean\#L102}{Area.last\_obstruction}. Every forward limit set
-there is nonempty and invariant, so minimality gives \gc{lean/AreaMinimal.lean\#L65}{recurrence}.
+in the set. This proves \gc{lean/AreaMinimal.lean\#L102}{Area.last\_obstruction}. Every forward limit set there is nonempty and invariant, so minimality gives \gc{lean/AreaMinimal.lean\#L65}{recurrence}.
 \end{proof}
 On this minimal set, for each of \gc{lean/FlatSignal.lean\#L41}{$o=y$} and \gc{lean/FlatSignal.lean\#L50}{$o=y+h$}, there are two fixed levels $l<h$
 and a length $T>0$. Every complete trajectory there visits both $o<l$ and $o>h$ in every interval of length $T$.
@@ -8795,27 +8792,22 @@ The maximizing supplies can differ from the original ones. Thus the \gc{285_last
 locates a possible loss of reproducibility across an EnvZ titration without assuming a finite upper dose.
 
 \begin{corollary}[Long transients on the stable side of a hypothetical failure]
-Under the preceding failure hypothesis there are fixed supplies and one nonnegative preparation for which
-the following holds. For either readout choose levels $a<c$ and a length $L>0$ as above.
-For any $N\in\mathbb N$ and $\epsilon>0$ there is an integer $j>2LN$ such that for every constant growth rate
-sufficiently close to $M$ from above, the readout visits both $o<a$ and $o>c$ in each interval
-$[2Li,2Li+L]$, $0\le i<N$. At time $j$ all eight concentrations are within $\epsilon$ of their initial values,
-and the trajectory ultimately converges to the positive equilibrium for that growth rate.
+Under the preceding failure hypothesis there are fixed supplies and one nonnegative preparation for which the following holds. For either readout choose levels $a<c$ and a length $L>0$ as above.
+For any $N\in\mathbb N$ and $\epsilon>0$ there is an integer $j>2LN$ such that for every constant growth rate sufficiently close to $M$ from above, the readout visits both $o<a$ and $o>c$ in each interval
+$[2Li,2Li+L]$, $0\le i<N$. At time $j$ all eight concentrations are within $\epsilon$ of their initial values, and the trajectory ultimately converges to the positive equilibrium for that growth rate.
 \end{corollary}
 \begin{proof}
 Inside the obstruction choose a \gc{lean/AreaReturn.lean\#L12}{minimal nonempty compact subset} invariant
 forward under the time-one map. The cluster set of an integer-sampled orbit there is nonempty, compact and
 forward invariant by continuity. Minimality therefore gives \gc{lean/AreaReturn.lean\#L27}{arbitrarily late
 integer returns} near its start. Choose such a return and two strict readings in each of the finitely many
-intervals. All these tests \gc{lean/AreaTransient.lean\#L25}{persist by continuity} in growth.
-Maximality of $M$ gives convergence. See \gc{lean/AreaTransient.lean\#L47}{Area.long\_transients}.
+intervals. All these tests \gc{lean/AreaTransient.lean\#L25}{persist by continuity} in growth. Maximality of $M$ gives convergence. See \gc{lean/AreaTransient.lean\#L47}{Area.long\_transients}.
 \end{proof}
 Synthesis tracks each choice of growth to keep the same target totals. The growth interval can shrink as
 more swings or closer returns are required. These \gc{288_transients.md}{conditional predictions} establish neither an actual failure nor periodicity.
 
 \begin{theorem}[Sampled transverse and adjoint conditions at positive growth]
-Under the same failure hypothesis, a minimal set on the basin boundary at $M$ carries an orbit
-$x_{i+1}=\phi_1(x_i)$ and sequences $v_i\in\mathbb R^8$, $\tau_i\in\mathbb R$ for $i\in\mathbb Z$ with
+Under the same failure hypothesis, a minimal set on the basin boundary at $M$ carries an orbit $x_{i+1}=\phi_1(x_i)$ and sequences $v_i\in\mathbb R^8$, $\tau_i\in\mathbb R$ for $i\in\mathbb Z$ with
 \[
  v_i\cdot f(x_i)=0,\qquad v_{i+1}=D\phi_1(x_i)v_i+\tau_i f(x_{i+1}),\qquad
  \|v_i\|_\infty,|\tau_i|\le1 .
@@ -8825,14 +8817,12 @@ $z_i\in(\mathbb R^8)^*$ with $z_0\ne0$, $\|z_i\|\le1$ and
 \[
  z_i f(\xi_i)=0,\qquad z_i=z_{i+1}D\phi_1(\xi_i)\qquad(i\in\mathbb Z).
 \]
-Writing $\mathcal C$ for the two protein totals map, $\mathcal C v_i=0$ for all $i$ and
-$z_0 w\ne0$ for some $w\in\ker\mathcal C$.
+Writing $\mathcal C$ for the two protein totals map, $\mathcal C v_i=0$ for all $i$ and $z_0 w\ne0$ for some $w\in\ker\mathcal C$.
 \end{theorem}
 \begin{proof}
 Use a \gc{lean/VariationFlow.lean\#L31}{smooth extension} near the physical region with growth frozen.
 At an integer near return, match successive unit orbit segments cyclically, varying each starting state
-and travel time and requiring the state displacement to be normal to the reference velocity.
-At slightly larger growth the mismatch can be arbitrarily small, but a nearby exact match would give
+and travel time and requiring the state displacement to be normal to the reference velocity. At slightly larger growth the mismatch can be arbitrarily small, but a nearby exact match would give
 a nonconstant periodic orbit despite global attraction. The linearized matching operators must therefore be
 \gc{lean/VariationSingular.lean\#L10}{arbitrarily close to singular}. Otherwise the quantitative inverse
 theorem would give such a match, since in the maximum norm the \gc{lean/VariationUniform.lean\#L7}{local approximation radius} works independently of the number of segments.
@@ -8842,49 +8832,65 @@ Recenter unit approximate null vectors at a maximizing index. Compactness in the
 If every $v_i$ vanished, nonzero velocity would force every $\tau_i$ to vanish, contradicting normalization. See \gc{lean/VariationLast.lean\#L8}{Variation.last\_normal}.
 
 For the cyclic linearization $T$ choose a block vector $w$ with $\|w\|_\infty=\|w_j\|=1$ and small maximum residual. Sum \gc{lean/VariationWeight.lean\#L31}{geometric weights}
-of ratio $0<r<1$ in both directions from $j$, counting the centre once. The weights $d_i$ satisfy
-$d_j\ge1$, $\sum d_i\le2/(1-r)$ and $|d_{i+1}-d_i|\le(r^{-1}-1)d_{i+1}$.
+of ratio $0<r<1$ in both directions from $j$, counting the centre once. The weights $d_i$ satisfy $d_j\ge1$, $\sum d_i\le2/(1-r)$ and $|d_{i+1}-d_i|\le(r^{-1}-1)d_{i+1}$.
 Only one adjacent block of norm at most one enters each row, so
 \[
  \|T(dw)\|_1\le\frac{2}{1-r}\|Tw\|_\infty+(r^{-1}-1)\|dw\|_1 .
 \]
 Take $r$ close to one, then the residual small. Since $\|dw\|_1\ge1$, \gc{lean/VariationDual.lean\#L10}{finite-dimensional duality} gives unit covectors with arbitrarily small
-\gc{lean/VariationTranspose.lean\#L61}{maximum transpose residual}. In the
-\gc{lean/VariationCochain.lean\#L43}{recentered limit}, the time column gives orthogonality.
+\gc{lean/VariationTranspose.lean\#L61}{maximum transpose residual}. In the \gc{lean/VariationCochain.lean\#L43}{recentered limit}, the time column gives orthogonality.
 Testing the state columns on the velocity \gc{lean/VariationTransport.lean\#L48}{eliminates the phase multiplier},
 giving the \gc{lean/VariationAdjoint.lean\#L15}{nonzero adjoint}. See \gc{lean/VariationPair.lean\#L9}{Variation.last\_pair}.
 
-Differentiating the \gc{lean/VariationMass.lean\#L48}{totals relaxation law} gives
-$\mathcal C D\phi_1=e^{-M}\mathcal C$. Since $\mathcal C f=0$ along these orbits,
-$\mathcal C v_{i+1}=e^{-M}\mathcal C v_i$. Boundedness in the past forces
-\gc{lean/VariationRestriction.lean\#L63}{$\mathcal C v_i=0$}. The time-one derivative is invertible by
+Differentiating the \gc{lean/VariationMass.lean\#L48}{totals relaxation law} gives $\mathcal C D\phi_1=e^{-M}\mathcal C$. Since $\mathcal C f=0$ along these orbits,
+$\mathcal C v_{i+1}=e^{-M}\mathcal C v_i$. Boundedness in the past forces \gc{lean/VariationRestriction.lean\#L63}{$\mathcal C v_i=0$}. The time-one derivative is invertible by
 the \gc{lean/VariationMass.lean\#L35}{reverse flow}, hence maps $\ker\mathcal C$ onto itself.
 If $z_0$ annihilated this kernel, so would all future covectors. Then $z_i=e^{-M}z_{i+1}$ for $i\ge0$, and boundedness in the future would force $z_0=0$. This proves the
 \gc{lean/VariationRestriction.lean\#L25}{nonzero restriction} in \gc{lean/VariationClass.lean\#L9}{Variation.last\_class}.
 \end{proof}
-\begin{corollary}[Continuous adjoint at a last positive-growth failure]
-Under the same hypothesis, a whole orbit $\xi$ in the minimal set carries a bounded row covector $z$ satisfying
+\begin{corollary}[Continuous transverse variation and adjoint at a last positive-growth failure]
+At the same $M$, every nonempty compact invariant set without equilibria carries a \gc{lean/VariationArea.lean\#L39}{whole orbit $y$ and variation $w$} with
+\[
+ \dot y=f(y),\quad \dot w=Df(y)w,\quad \mathcal Cw=0,\quad
+ \sup_{t\in\mathbb R}\inf_{c\in\mathbb R}\|w(t)-cf(y(t))\|<\infty .
+\]
+The area $f(y)\wedge w$ is bounded and never zero. The minimal set above also carries a possibly different whole orbit $\xi$ and a bounded row covector $z$ satisfying
 \[
  \dot\xi=f(\xi),\quad \dot z=-zDf(\xi),\quad zf(\xi)=0,\quad
  z|_{\ker\mathcal C}\ne0\qquad\text{at every real time}.
 \]
 \end{corollary}
 \begin{proof}
+The sampled construction needs only a recurrent point, available in a minimal subset. Put $w(t)=D\phi_t(x_0)v_0$.
+The derivative transports the velocity exactly, so \gc{lean/VariationPhase.lean\#L20}{$w(i)-v_i$ is parallel to $f(x_i)$} in both time directions.
+On each fractional step the derivative is \gc{lean/VariationQuotient.lean\#L12}{uniformly bounded} by compactness.
+Thus subtracting a multiple of velocity leaves a bounded representative and preserves every area minor.
+\gc{lean/VariationQuotient.lean\#L32}{Parallelism} at any instant would propagate to all samples, forcing every $v_i=0$ by orthogonality. Totals relaxation gives $\mathcal Cw(t)=0$.
+
 Put $P(t)=D\phi_t(\xi_0)$ and $z(t)=z_0P(t)^{-1}$. The flow law gives \gc{lean/VariationSamples.lean\#L10}{agreement at integers}. Compactness over the minimal set and a unit
 time interval gives \gc{lean/VariationSamples.lean\#L38}{boundedness between samples}. Differentiate \gc{lean/VariationTime.lean\#L40}{$z(t)P(t)=z_0$} using
-\gc{lean/VariationForward.lean\#L29}{$\dot P=Df(\xi)P$} to obtain the
-\gc{lean/VariationBack.lean\#L10}{adjoint equation}. Transport of the velocity gives orthogonality.
+\gc{lean/VariationForward.lean\#L29}{$\dot P=Df(\xi)P$} to obtain the \gc{lean/VariationBack.lean\#L10}{adjoint equation}. Transport of the velocity gives orthogonality.
 For the detected redistribution $w$, \gc{lean/VariationAllTime.lean\#L10}{$P(t)w\in\ker\mathcal C$}
 by totals relaxation and invertibility in both time directions, while $z(t)P(t)w=z_0w\ne0$. See \gc{lean/VariationEntire.lean\#L8}{Variation.last\_entire}.
 \end{proof}
-Thus the \gc{292_continuous.md}{verified adjoint} detects redistribution among chemical forms at fixed
-abundances even between samples, ignoring timing shifts. It need not be an experimental readout.
+The \gc{301_area.md}{variation} redistributes protein at fixed supplies in a way that no timing shift explains.
+Only its transverse part need stay bounded. The \gc{292_continuous.md}{adjoint} need not be an experimental readout.
+
+\begin{corollary}[Area test on concentrations]
+Let $F(x,w)$ be continuous, zero at $w=0$ and unchanged by adding multiples of $f(x)$ to $w$. Over each such set suppose $F$ differentiable at every transverse pair ($\mathcal Cw=0$, $f(x)\wedge w\ne0$).
+Then at one such pair \gc{lean/VariationAreaTest.lean\#L15}{$DF(x,w)[f(x),Df(x)w]=0$}.
+\end{corollary}
+\begin{proof}
+\gc{lean/VariationPeak.lean\#L24}{Maximize $F^2$} on the closure of the bounded representatives paired with their states.
+The bound survives every time shift by velocity transport and continuity, even if representatives were chosen discontinuously.
+At a positive maximum differentiate in time. If the maximum is zero use the original variation.
+\end{proof}
+Hence to \gc{lean/VariationAreaTest.lean\#L47}{prove stability at $m>0$}, for each $M\ge m$ establish stability directly or
+exclude such a pair on each candidate equilibrium-free minimal set using a suitable $F$, possibly indefinite.
 
 \begin{theorem}[Scalar test at the original protein supplies]
-Fix positive kinetics, $E,I>0$ and $m>0$. If global asymptotic stability fails, there is a largest
-failing growth $M\ge m$ at these same supplies. A minimal set on its basin boundary carries the preceding
-continuous adjoint. Let $G(x,z)$ be any continuous scalar function of concentrations and covectors,
-zero when $z|_{\ker\mathcal C}=0$ and differentiable elsewhere. At some positive nonequilibrium point
+Fix positive kinetics, $E,I>0$ and $m>0$. If global asymptotic stability fails, there is a largest failing growth $M\ge m$ at these same supplies. A minimal set on its basin boundary carries the preceding
+continuous adjoint. Let $G(x,z)$ be any continuous scalar function of concentrations and covectors, zero when $z|_{\ker\mathcal C}=0$ and differentiable elsewhere. At some positive nonequilibrium point
 $x$ of this set and some $z$ nonzero on $\ker\mathcal C$, the field $f$ at growth $M$ satisfies
 \[
  z f(x)=0,\qquad DG(x,z)[f(x),-zDf(x)]=0.
@@ -8893,15 +8899,13 @@ $x$ of this set and some $z$ nonzero on $\ker\mathcal C$, the field $f$ at growt
 \begin{proof}
 Openness of stability and the dilution bound give a \gc{lean/VariationFixed.lean\#L8}{last failure} by compactness on a closed growth interval. The basin and adjoint arguments apply there.
 The joint orbit of concentrations and covectors has \gc{lean/VariationLift.lean\#L57}{compact closure},
-invariant in both time directions by continuity of the flow and inverse derivative. Orthogonality extends
-to the closure. Maximize $G^2$ there. If the maximum is positive, the maximizing covector detects a
+invariant in both time directions by continuity of the flow and inverse derivative. Orthogonality extends to the closure. Maximize $G^2$ there. If the maximum is positive, the maximizing covector detects a
 redistribution and differentiation in time gives the \gc{lean/VariationCritical.lean\#L19}{stationarity identity}.
 Otherwise $G$ vanishes on the original orbit and its initial point suffices. See \gc{lean/VariationFixed.lean\#L26}{Variation.fixed\_obstruction}.
 \end{proof}
 Thus one can vary growth while adjusting synthesis to preserve both protein supplies. To \gc{lean/VariationFixed.lean\#L46}{prove stability at $m$}, for each $M\ge m$ either establish
 stability directly or find one such $G$ whose displayed directional derivative never vanishes at eligible
-pairs on the prescribed class. The \gc{293_extrema.md}{criterion} supplies no such function in general.
-The candidate point can depend on $G$ and only the derivative along the dynamics must vanish.
+pairs on the prescribed class. The \gc{293_extrema.md}{criterion} supplies no such function in general. The candidate point can depend on $G$ and only the derivative along the dynamics must vanish.
 
 \begin{theorem}[One probability measure for all redistribution tests] Under the preceding positive-growth failure hypothesis, let $T$ be the minimal set supplied by the scalar test.
 Put $V=\ker\mathcal C$ and choose any linear projection $\Pi$ onto $V$. There is a probability measure $\mu$
@@ -8918,25 +8922,19 @@ $z\Pi/\|z\Pi\|$ divides this derivative by $\|z\Pi\|^2$. Enlarge the \gc{lean/Va
 continuous $g$ on the compact set for which a continuous potential vanishing when $z\Pi=0$ over $T$
 has time derivative $\|z\Pi\|^2 g(x,z\Pi/\|z\Pi\|)$ along the lifted flow at detecting pairs with $zf(x)=0$.
 The same maximum argument gives a zero for each such $g$. Hahn--Banach separation from the open cone of strictly positive functions gives a positive functional annihilating this
-\gc{lean/VariationTemporal.lean\#L44}{larger space}. Normalize its value on one and apply
-\gc{lean/VariationSeparate.lean\#L51}{Riesz--Markov--Kakutani}. This includes
-\gc{lean/VariationQuadratic.lean\#L59}{Projection.quadratic} and the
-\gc{lean/VariationMeasure.lean\#L10}{common rank-one identities}.
+\gc{lean/VariationTemporal.lean\#L44}{larger space}. Normalize its value on one and apply \gc{lean/VariationSeparate.lean\#L51}{Riesz--Markov--Kakutani}. This includes
+\gc{lean/VariationQuadratic.lean\#L59}{Projection.quadratic} and the \gc{lean/VariationMeasure.lean\#L10}{common rank-one identities}.
 
-For continuous $w$ take the potential $\int_0^t w(x_s)\|z_s\Pi\|^2\,ds$ along the lifted flow.
-Its \gc{lean/VariationWindow.lean\#L27}{time derivative} is the difference of endpoint values.
+For continuous $w$ take the potential $\int_0^t w(x_s)\|z_s\Pi\|^2\,ds$ along the lifted flow. Its \gc{lean/VariationWindow.lean\#L27}{time derivative} is the difference of endpoint values.
 The linearized flow preserves $V$ in both directions, so $z_t\Pi$ depends only on $z\Pi$ and remains nonzero whenever $z\Pi\ne0$. Normalizing therefore gives
-\gc{lean/VariationCarry.lean\#L66}{$\int w(x_t)\|z_t\Pi\|^2\,d\mu=\int w(x)\,d\mu$}.
-Choose $w$ equal to distance from the compact projection of the support. The left integrand is continuous,
+\gc{lean/VariationCarry.lean\#L66}{$\int w(x_t)\|z_t\Pi\|^2\,d\mu=\int w(x)\,d\mu$}. Choose $w$ equal to distance from the compact projection of the support. The left integrand is continuous,
 nonnegative and hence zero throughout the support. Its weight is positive, so this projection is invariant
 and \gc{lean/VariationSupport.lean\#L16}{minimality gives equality} with $T$. See \gc{lean/VariationFull.lean\#L10}{Variation.last\_full}.
 \end{proof}
 
 \begin{corollary}[Strictness at one state or for a single association reaction] In coordinates $(a,z,t,h,c,r)$ with totals restored, write $d_b=e_c-e_r$ and $d_k=e_h-e_a$.
-Every probability satisfying the rank-one identities obeys \gc{lean/VariationReach.lean\#L83}{Binding.visible},
-$\int (z(d_b)^2+z(d_k)^2)\,d\mu>0$. At the last positive-growth failure $M$, the
-\gc{lean/VariationTransferTest.lean\#L12}{probability constructed above} satisfies
-$\int z(d_b)^2\,d\mu>0$, and some bounded entire adjoint detects $d_b$ at some time.
+Every probability satisfying the rank-one identities obeys \gc{lean/VariationReach.lean\#L83}{Binding.visible}, $\int (z(d_b)^2+z(d_k)^2)\,d\mu>0$. At the last positive-growth failure $M$, the
+\gc{lean/VariationTransferTest.lean\#L12}{probability constructed above} satisfies $\int z(d_b)^2\,d\mu>0$, and some bounded entire adjoint detects $d_b$ at some time.
 If $A/O+(A+M)/J+(D+F+M)/C>1$, the same measure satisfies $\int z(d_k)^2\,d\mu>0$ and the same adjoint detects $d_k$, possibly at a different time.
 To prove stability at $m>0$, for each $M\ge m$ either establish stability directly or choose a projection
 for each candidate equilibrium-free minimal set at the fixed supplies. Cover either \gc{lean/VariationRigidity.lean\#L35}{all eligible directions at one state} or
@@ -8945,11 +8943,9 @@ for each candidate equilibrium-free minimal set at the fixed supplies. Cover eit
 set of eligible pairs. The test may depend on the pair.
 \end{corollary}
 \begin{proof}
-Call $v\in V$ invisible if $z(v)=0$ throughout the support. If also $z(Df(x)v)=z(u)$ there for fixed
-$u\in V$, subtract the constant-weight identities for $u$ and $v+u$ to obtain $\int z(u)^2\,d\mu=0$.
+Call $v\in V$ invisible if $z(v)=0$ throughout the support. If also $z(Df(x)v)=z(u)$ there for fixed $u\in V$, subtract the constant-weight identities for $u$ and $v+u$ to obtain $\int z(u)^2\,d\mu=0$.
 Thus \gc{lean/VariationVisible.lean\#L21}{$u$ is invisible} by continuity. If both binding directions
-were invisible, the invisible space would therefore be invariant under the first-order reaction operator
-$L_0$, since \gc{lean/VariationBinding.lean\#L25}{$Df-L_0$} adds only dilution and binding terms.
+were invisible, the invisible space would therefore be invariant under the first-order reaction operator $L_0$, since \gc{lean/VariationBinding.lean\#L25}{$Df-L_0$} adds only dilution and binding terms.
 The \gc{lean/VariationReach.lean\#L22}{two binding columns} then give invisibility of $e_z-e_r$ and $A(e_z-e_a)-Oe_r$. Apply $L_0$ to both and use $L_0e_r=0$ to obtain invisibility of
 $L_0e_a=A(e_z-e_a)$. This forces $e_r,e_z,e_a,e_h,e_c$ invisible, then $L_0e_z$ gives $e_t$,
 contradicting normalization. This proves the \gc{296_binding.md}{joint inequality} and suffices for the \gc{lean/VariationInputTest.lean\#L14}{two-input criterion}.
@@ -8967,8 +8963,7 @@ since a positive maximum before the right endpoint is impossible. Maximizing $G$
 orbit closure \gc{lean/VariationDetect.lean\#L12}{rules out permanent invisibility} for the bounded adjoint.
 The \gc{lean/VariationForm.lean\#L46}{time-shift identity} preserves the integral of every continuous
 degree-two homogeneous function of $z|_V$. If the transfer integral vanished, applying this to $z(d_b)^2$
-at each time would give permanent invisibility at every support point by continuity. Strict increase of $G$
-there \gc{lean/VariationChannel.lean\#L14}{contradicts preservation of its integral}.
+at each time would give permanent invisibility at every support point by continuity. Strict increase of $G$ there \gc{lean/VariationChannel.lean\#L14}{contradicts preservation of its integral}.
 
 For removal suppose $z_h=z_a$ throughout. Differentiating gives $Oz_r=A(z_z-z_a)$. Set $\eta=\min(1,O/A)$, $\theta=1-\eta A/O$, $\alpha=br$, $\beta=bp$ and
 $X=(P,L,R,G,S)=(z_z-z_a,z_t-z_z,-z_t,z_c-z_r,z_a-z_c+\eta z_r)$. Then $z_z-z_c=S+\theta P$ and the \gc{lean/VariationRelease.lean\#L35}{adjoint equations} give
@@ -8981,37 +8976,27 @@ $X=(P,L,R,G,S)=(z_z-z_a,z_t-z_z,-z_t,z_c-z_r,z_a-z_c+\eta z_r)$. Then $z_z-z_c=S
 \]
 The entries sum to $(\eta-1)z_r$, so \gc{lean/VariationSigned.lean\#L27}{$H=\|X\|_1\ge2|P|$}.
 If $\rho=A/O$ satisfies $\rho+(A+M)/J>1$, pair the rows with the fixed current signs. Each nonnegative transition cancels or loses mass, leaving
-\gc{lean/VariationColumns.lean\#L27}{$\operatorname{sgn}(X)\cdot\mathcal DX\le2(J\theta-A)_+|P|<MH$}
-since $J\theta<A+M$ and $H>0$ whenever $z|_V\ne0$. Thus the touching signed sum increases to the right.
+\gc{lean/VariationColumns.lean\#L27}{$\operatorname{sgn}(X)\cdot\mathcal DX\le2(J\theta-A)_+|P|<MH$} since $J\theta<A+M$ and $H>0$ whenever $z|_V\ne0$. Thus the touching signed sum increases to the right.
 This yields \gc{lean/VariationRemoval.lean\#L49}{strict unit-time increase} of $H^2$.
 
-Otherwise choose $\max(0,1-\rho-(D+F+M)/C)<\xi<(A+M)/J\le1-\rho$.
-Replace $S$ by $Y=z_z-z_c-\xi P$. With $\delta=\mathcal DP$ we have $\rho\delta=\beta G$ by differentiation,
-and $L+R+G+Y=-(\rho+\xi)P$. Thus
-\gc{lean/VariationSlowRows.lean\#L52}{$H_*=(2-\rho-\xi)|P|+|L|+|R|+|G|+|Y|\ge2\max(|P|,|L|)$}.
-Write $s_i$ for the current signs, taking $s_0=1$. In the
-\gc{lean/VariationSlowRows.lean\#L77}{signed row sum}, if $s_G=s_Y$ the $J\xi$ terms cancel and
-$\beta|G|+\xi s_Y\delta=(\rho+\xi)|\delta|$. A positive gain then
-\gc{lean/VariationSlowSign.lean\#L74}{requires} $s_P=s_L=s_Y$ and $s_P\delta>0$.
-Hence $R$ has opposite sign and $|R|\ge|L|$, bounding the gain by $2((1-\rho-\xi)C-D-F)|L|<MH_*$.
-If $s_G\ne s_Y$, use $s_G\delta\ge0$. The sum is nonpositive when $s_Y=s_P$ and otherwise
-\gc{lean/VariationBlend.lean\#L14}{at most $2(J\xi-A)|P|<MH_*$}.
-Thus \gc{lean/VariationSlowGrowth.lean\#L39}{$H_*^2$ increases strictly in unit time}.
-Compactness and the shift identity again give \gc{lean/VariationBoth.lean\#L88}{adjoint detection}
+Otherwise choose $\max(0,1-\rho-(D+F+M)/C)<\xi<(A+M)/J\le1-\rho$. Replace $S$ by $Y=z_z-z_c-\xi P$. With $\delta=\mathcal DP$ we have $\rho\delta=\beta G$ by differentiation,
+and $L+R+G+Y=-(\rho+\xi)P$. Thus \gc{lean/VariationSlowRows.lean\#L52}{$H_*=(2-\rho-\xi)|P|+|L|+|R|+|G|+|Y|\ge2\max(|P|,|L|)$}. Write $s_i$ for the current signs, taking $s_0=1$. In the
+\gc{lean/VariationSlowRows.lean\#L77}{signed row sum}, if $s_G=s_Y$ the $J\xi$ terms cancel and $\beta|G|+\xi s_Y\delta=(\rho+\xi)|\delta|$. A positive gain then
+\gc{lean/VariationSlowSign.lean\#L74}{requires} $s_P=s_L=s_Y$ and $s_P\delta>0$. Hence $R$ has opposite sign and $|R|\ge|L|$, bounding the gain by $2((1-\rho-\xi)C-D-F)|L|<MH_*$.
+If $s_G\ne s_Y$, use $s_G\delta\ge0$. The sum is nonpositive when $s_Y=s_P$ and otherwise \gc{lean/VariationBlend.lean\#L14}{at most $2(J\xi-A)|P|<MH_*$}.
+Thus \gc{lean/VariationSlowGrowth.lean\#L39}{$H_*^2$ increases strictly in unit time}. Compactness and the shift identity again give \gc{lean/VariationBoth.lean\#L88}{adjoint detection}
 and \gc{lean/VariationBoth.lean\#L78}{strict integral positivity}.
 
 At the last failure every nonnegative test derivative vanishes throughout the support. By \gc{295_support.md}{projection}, some direction at each state
-\gc{lean/VariationRigidity.lean\#L12}{annihilates all such derivatives simultaneously}.
-Some support pair detects the chosen binding direction. Each covering thus gives a contradiction.
+\gc{lean/VariationRigidity.lean\#L12}{annihilates all such derivatives simultaneously}. Some support pair detects the chosen binding direction. Each covering thus gives a contradiction.
 \end{proof}
 Thus a hypothetical failure must register in the adjoint through \gc{297_transfer.md}{association of EnvZ-P with free OmpR}.
 For ADP-bound EnvZ binding free OmpR-P, the \gc{300_blend.md}{combined comparison} can be
 \gc{lean/VariationBoth.lean\#L38}{checked at $m$}. Faster exit from ATP-bound EnvZ relative to capture can compensate
 for slow ADP release relative to transfer and removal. For $A=D=F=1$, $O=J=4$, $C=6$, $M=1/2$ the sum is
-\gc{lean/VariationBoth.lean\#L44}{$25/24$} although omitting either of the last two terms gives less than one.
-The comparison alone establishes neither convergence nor a cellular response size.
-Polarization of the \gc{294_measure.md}{rank-one identities} recovers cross terms. The next analytical result
-treats every minimal set and normalizes a Euclidean matrix measure to unit trace, which may require rescaling.
+\gc{lean/VariationBoth.lean\#L44}{$25/24$} although omitting either of the last two terms gives less than one. The comparison alone establishes neither convergence nor a cellular response size.
+Polarization of the \gc{294_measure.md}{rank-one identities} recovers cross terms. The next analytical argument also covers a last failure at zero growth,
+treats every minimal set and normalizes the Euclidean matrix measure to unit trace.
 
 \begin{theorem}[Transverse and adjoint conditions at the last failure]
 Fix arbitrary positive rates and totals. If global convergence fails for some $m\ge0$, it fails at a largest value $m_*$.
@@ -9020,11 +9005,9 @@ $(a,z,t,h,c,r)$ and its derivative $L=Df$.
 \begin{itemize}
 \item Along orbits in $K$, possibly different ones, there exist
 a bounded nonzero variation modulo the flow direction and a bounded nonzero adjoint solution on the whole time axis. Equivalently the first gives a bounded nonzero area
-$f\wedge w$ with $\dot w=Lw$. The adjoint satisfies
-$\dot z=-L^\top z$ and $z^\top f=0$.
+$f\wedge w$ with $\dot w=Lw$. The adjoint satisfies $\dot z=-L^\top z$ and $z^\top f=0$.
 \item There is a positive semidefinite matrix measure $M$ with
-$\operatorname{supp}(\operatorname{tr}M)=K$,
-$\operatorname{tr}M(K)=1$ and $dM\,f=0$, satisfying
+$\operatorname{supp}(\operatorname{tr}M)=K$, $\operatorname{tr}M(K)=1$ and $dM\,f=0$, satisfying
 \[
  \int_K\operatorname{tr}\!\left[
    (D_f P-LP-PL^\top)\,dM\right]=0
@@ -9037,9 +9020,7 @@ Thus a strict sign of $D_fP-LP-PL^\top$ on the nonzero covectors normal to the f
 candidate would prove convergence for all growth rates at the chosen kinetics and totals.
 
 \textbf{Why both directions occur.}
-The \gc{35_gap.md}{closedness of failure} and the
-\gc{40_diameter.md}{large dilution bound} give $m_*$.
-Take a minimal subset of a failing omega set. The
+The \gc{35_gap.md}{closedness of failure} and the \gc{40_diameter.md}{large dilution bound} give $m_*$. Take a minimal subset of a failing omega set. The
 \gc{156_last_failure.md}{proof} uses the integer-time recurrence just proved
 in any such $K$. Along an integer near return take small disks normal to the flow, with the initial disk also used as the final target. The maps to successive disks are
 smooth with uniform derivative bounds since $|f|$ stays away from zero. Write $T_n$ for the linearization of the cyclic matching equations on $n$ disks.
@@ -9053,9 +9034,7 @@ Push $e^{-\alpha|\tau|}zz^\top\,d\tau$ onto the adjoint base orbit and normalize
 $\alpha\sup_K\|P\|$. A weak limit as $\alpha\downarrow0$
 therefore gives the identity. Bounded propagation forward and backward on finite intervals makes the trace support invariant, hence equal to $K$ by minimality.
 
-The same binding argument applied to this matrix measure gives
-$\int_K d_b^\top\,dM\,d_b+\int_K d_k^\top\,dM\,d_k>0$
-by the constant-matrix identities and positivity.
+The same binding argument applied to this matrix measure gives $\int_K d_b^\top\,dM\,d_b+\int_K d_k^\top\,dM\,d_k>0$ by the constant-matrix identities and positivity.
 
 \Needspace{15\baselineskip}
 \subsection*{The least forcing needed to sustain a cycle}
