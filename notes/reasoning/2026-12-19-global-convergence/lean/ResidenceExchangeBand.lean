@@ -1,4 +1,4 @@
-import ResidenceExchangeWidth
+import ResidenceStockBudget
 namespace GlobalEnvZ.Residence
 open LeanTheory.CRN.Design LeanTheory.CRN.Design.Phase
 open LeanTheory.CRN.Design.Critical LeanTheory.CRN.Design.Critical.Damping
@@ -6,12 +6,12 @@ open LeanTheory.CRN.Design.Sensor
 noncomputable section
 variable {k : Fin 11 → ℝ} {m E R : ℝ} {x : State}
 
-theorem exchange_band (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
+theorem stock_band (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E,R])
     {S Z g : ℝ} (hs : E ≤ S) (ab : 35*S ≤ R) (lo : 7*S ≤ x 6+x 7)
     (hi : x 6+x 7 ≤ 10.5*S) (lb : 2 ≤ Z) (ub : Z ≤ 2.4)
     (band : ∃ ρ Y a b n t, ScaledShare.Band Z S R (x 6) (x 4) (x 7) ρ Y a b n t)
-    (hg : 0 ≤ g) (scale : 2*g*E = Z*S) (test : exchangeTest k g) :
+    (hg : 0 ≤ g) (scale : 2*g*E = Z*S) (test : exchangeTest k g ∨ stockTest k x g) :
     Cut.ClassGlobal k m E R := by
   have hr : 0 < R := by linarith
   have hS := he.trans_le hs
@@ -20,10 +20,27 @@ theorem exchange_band (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
   have hc : x 5 ≤ E := by linarith [hx.1 0,hx.1 1,hx.1 2,hx.1 3,hx.1 7]
   have hh : x 7 ≤ E := by linarith [hx.1 0,hx.1 1,hx.1 2,hx.1 3,hx.1 5]
   have hy : 6*S ≤ x 6 := by linarith
-  obtain ⟨l⟩ := equilibrium_potential k m E R x hk hm hx tx (by
-    change Sensor.ratio k*E ≤ x 6
-    linarith only [mul_le_mul_of_nonneg_right test.1 he.le,scale,hy,hS,
-      mul_le_mul_of_nonneg_right ub hS.le])
+  have bound : part x*Sensor.ratio k ≤ g := by
+    rcases test with h|h
+    · have p : 0 < Sensor.ratio k := div_pos (mul_pos (hk 2) (hk 4))
+        (mul_pos (hk 1) (add_pos (hk 3) (hk 4)))
+      exact (mul_le_mul_of_nonneg_right (min_le_left _ _) p.le).trans (by linarith [h.1])
+    exact h.1
+  have adp : x 0+x 7 ≤ 2*part x*E := by
+    have sum : x 0+x 7+x 1 ≤ E := by linarith [hx.1 2,hx.1 3,hx.1 5]
+    unfold part
+    rcases min_choice (1/2 : ℝ) ((x 0+x 7)/(x 0+x 7+x 1)) with h|h <;> rw [h]
+    · linarith [hx.1 1]
+    have v := add_pos (hx.1 0) (hx.1 7)
+    have j := add_pos v (hx.1 1)
+    field_simp
+    linarith only [sum,he]
+  obtain ⟨l⟩ := occupied_potential k m E R x hk hm hx (by
+    change Sensor.ratio k*(x 0+x 7) ≤ x 6
+    have p : 0 < Sensor.ratio k := div_pos (mul_pos (hk 2) (hk 4))
+      (mul_pos (hk 1) (add_pos (hk 3) (hk 4)))
+    linarith only [mul_le_mul_of_nonneg_left adp p.le,
+      mul_le_mul_of_nonneg_right bound he.le,scale,hy,hS,mul_le_mul_of_nonneg_right ub hS.le])
   let z := 2*part x*(l.a+l.extra)*E/S
   have ez : z*S = 2*part x*(l.a+l.extra)*E := div_mul_cancel₀ _ hS.ne'
   have pc : 0 ≤ part x := le_min (by norm_num)
@@ -38,7 +55,10 @@ theorem exchange_band (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
     exact mul_nonneg l.nonneg (div_pos (add_pos q.hJ q.hI) (mul_pos q.hJ q.hg)).le
   have gap : z+2*w ≤ Z := by
     apply le_of_mul_le_mul_right _ hS
-    have co : part x*(l.a+l.extra)+g*w ≤ g := exchange_budget hk hm hx l hg test
+    have co : part x*(l.a+l.extra)+g*w ≤ g := by
+      rcases test with h|h
+      · exact exchange_budget hk hm hx l hg h
+      exact stock_budget hk hx l h
     linarith only [ez,scale,mul_le_mul_of_nonneg_right co he.le,
       congrArg (fun a => a*w) scale,mul_le_mul_of_nonneg_right lb (mul_nonneg wp hS.le)]
   have cap : z ≤ Z := by linarith only [gap,wp]
@@ -73,6 +93,16 @@ theorem exchange_band (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
     ((one_div_pos.mpr (hx.1 4)).le.trans h₂)
     (mul_nonneg (by norm_num) (sub_nonneg.mpr cap)) hs) (by norm_num)
 
+theorem exchange_band (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
+    (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E,R])
+    {S Z g : ℝ} (hs : E ≤ S) (ab : 35*S ≤ R) (lo : 7*S ≤ x 6+x 7)
+    (hi : x 6+x 7 ≤ 10.5*S) (lb : 2 ≤ Z) (ub : Z ≤ 2.4)
+    (band : ∃ ρ Y a b n t, ScaledShare.Band Z S R (x 6) (x 4) (x 7) ρ Y a b n t)
+    (hg : 0 ≤ g) (scale : 2*g*E = Z*S) (test : exchangeTest k g) :
+    Cut.ClassGlobal k m E R := by
+  exact stock_band hk hm he hx tx hs ab lo hi lb ub band hg scale (.inl test)
+
+#print axioms stock_band
 #print axioms exchange_band
 end
 end GlobalEnvZ.Residence
