@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo ff23e474b112b104bbde43d23ca55ef3922e890b/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo a1459441408461407c2bf67c0246dd6636ed5a12/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -11846,31 +11846,26 @@ Use $u=2.4$ for $\lambda\le N$. Otherwise the first test gives $\lambda(1-c_0KT)
 For the second test use $u=2.4$ and $\lambda T\le1$. The simple test takes $c_0=2$ and drops $2d_mKT$ from the allowance.
 Applying the share bound to $z_1-0.4$ yields $j=(2.4-z_1)/4$ as an upper bound.
 
-With the centered widths of Theorem~\ref{thm:abundance35}, the same gain estimate now gives
-\[
- \mathcal G\le(1.7-1.2D_h)A_0+7.1b_0+(3.4+\rho)P_0'
- \le1.7a_0+7.1b_0+(3.4+\rho)n_0<1/1.012 .
-\]
-Indeed $t_0(5.1+\rho)\le1.2a_0$ absorbs the increase for $D_h>0$. The
-\gc{lean/ResidenceStimulated.lean\#L84}{rational certificates} for $(\rho,Y,a_0,b_0,n_0,t_0)$ on the successive intervals split at $0.25,0.27$
-verify the reciprocal and norm bounds and the strict gain estimate. The same finite-interval argument applies.
+Apply the scaled gain and endpoint estimates in the proof of Theorem~\ref{thm:absolutepool} with scale $S=E$ and $Z=2.4$.
 \end{proof}
-\proofs{\gc{lean/ResidenceAllowance.lean\#L9}{allowance}, \gc{lean/ResidenceStimulated.lean\#L38}{band gain},
-\gc{lean/ResidenceMargin.lean\#L52}{centered transfer bound}, \gc{lean/ResidenceGrowth.lean\#L10}{stimulated},
-\gc{lean/ResidenceGrowth.lean\#L58}{stimulated exit}.}
-The earlier $d_m\le N$ test used dissociation alone. Here \gc{306_stimulated.md}{catalytic release} can now cover dilution even for arbitrarily small positive $N$.
-For $\alpha\le2$, $O\ge2.5d_m$ suffices, hence $O\ge28.75m$ at $I=35E$, without measuring transfer or occupancy.
-The experimental comparisons do not establish this kinetic ordering.
+\proofs{\gc{lean/ResidenceAllowance.lean\#L9}{allowance}, \lean{EnvZScaledShare}{95}{sucrose}, \lean{EnvZScaledWidth}{44}{scaled_endpoints},
+\gc{lean/ResidenceMargin.lean\#L9}{stimulated share}, \gc{lean/ResidenceGrowth.lean\#L10}{stimulated}, \gc{lean/ResidenceGrowth.lean\#L58}{stimulated exit}.}
+The simple comparison already follows from \lean{EnvZScaledPools}{56}{high_pool} with $(G,L)=(2,0.4)$.
+For $\alpha\le2$, $O\ge2.5d_m$ suffices even for arbitrarily small positive $N$, hence $O\ge28.75m$ at $I=35E$, without measuring transfer or occupancy.
+The \gc{306_stimulated.md}{joint test} retains the delivery time $T$ alongside dilution, allowing slower removal at the same growth rate.
+The separate abundance and phosphorylation measurements do not establish these kinetic assumptions.
 
-For an \gc{lean/ResidenceRapid.lean\#L13}{exact example} use the same species and rate order as above, $m=E=1$, $I=35$ and
+For an \gc{lean/ResidenceRapid.lean\#L14}{exact example} use the species and rate order above, $m=E=1$, $I=35$ and
 \[
 \begin{gathered}
  (0.76,0.01,0.01,0.01,25.99,0.01,8.8,0.2),\\
- (5.76/0.76,672,1344,1,1342,1342/25.99,1,1340,4.8/(0.76\cdot8.8),1,22).
+ (5.485/0.76,644.5,1289,1,1287,1287/25.99,1,1285,4.25/(0.76\cdot8.8),1,19.25).
 \end{gathered}
 \]
-Here $x=9/35$, $1.99<\alpha<2$ and $5d_m=50<51=7N+2O$. Direct substitution fails the preceding combined residence test,
-$d_m\le N$, $\nu\le N+2K$ and $16h_*\le a_*$.
+Here $x=9/35$, $1.99<\alpha<2$ and $d_m(1-2KT)<9.1=N+0.4K<d_m=10$.
+In the scaled test $E\le S\le I/35$ forces $S=1$. Even with the actual free pool, $m(y_*+E)=9.8>N+(2.4-\alpha)K$,
+so \gc{lean/ResidenceRapid.lean\#L37}{every allowance} with $G\ge\alpha$, $G+L\le2.4$ fails the exit comparison.
+The preceding combined residence test, $\nu\le N+2K$ and $16h_*\le a_*$ also fail.
 
 \begin{corollary}[A test independent of ADP capture]
 Under the abundance and phosphorylation hypotheses of Theorem~\ref{thm:cycletime}, it suffices that for some $G\ge0$,
