@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo a2649874eaf503f5f9c39803098bc633cf2cfb05/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo c0a0d2d0a436796065f67f5c7586e9be7ba91d14/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -10235,6 +10235,37 @@ All five rates $A,D,U,N,O$ can now vary independently, with six compensating cha
 as above. Thus even when the removal flux greatly exceeds dilution, the full profile can
 certify stability. The \gc{348_profile_only.md}{quadratic margin} gives neither a numerical
 profile tolerance nor a common settling time. The result leaves other concentration ratios open.
+
+\begin{theorem}[Unbounded free EnvZ-P]
+In Theorem~\ref{thm:widecone} one \gc{lean/NetCubeExcessCone.lean\#L35}{neighborhood}
+works even if, before common scaling, the reference donor concentration $p$ is increased
+to any $p_+\ge p$. In particular the same global stability holds at every positive multiple of
+\gc{lean/NetCubeExcessCone.lean\#L43}{$(1,2,5,p_+,597,3,199,1)$ for $p_+\ge10$}.
+\end{theorem}
+\begin{proof}
+In the normalized rows replace $r'$ by $r'p/p_+$, still in the regulator triangle,
+and the reference $F$ by $F+m(p_+-p)/t$. Put $\theta=[1+m(p_+-p)/(t(F+m))]^{-1}$.
+Multiplying the new $Y,Z$ rows by $\theta$ gives a
+\gc{lean/NetCubeExcessRaise.lean\#L49}{convex combination} of their reference rows
+and $(F+m)[(t/z)(X-Y)+d(Z-Y)],\ (F+m)(Y-Z)$ with weights $\theta,1-\theta$.
+
+For $O\le80m$ multiply the $Y^2,Z^2$ weights by $\theta$.
+The \gc{lean/NetCubeExcessLow.lean\#L42}{second endpoint} adds
+\gc{lean/NetCubeExcessFlat.lean\#L81}{24 strict pivot checks}.
+For larger $O$ blend the reference storage with one retaining the $X$ term,
+omitting $Y,Z$ and using a \gc{lean/NetCubeExcess.lean\#L14}{new block} on $(P,H,V)$.
+The reference $Y,Z$ multipliers act on both row pairs because $\theta$ is already
+absorbed into the velocities. This gives an \gc{lean/NetCubeExcessLift.lean\#L14}{exact interpolation}
+of the derivative tests. The \gc{lean/NetCubeExcessGap0.lean\#L16}{96 additional forms}
+have the same strict margin at the center without augmentation.
+The same compactness and \gc{lean/NetCubeExcessRegion.lean\#L105}{interpolation} arguments
+give \gc{lean/NetCubeExcessCone.lean\#L18}{all four tests} on one neighborhood.
+\end{proof}
+The displayed profiles \gc{lean/NetCubeExcessRatio.lean\#L14}{realize every $E/I=(p_++12)/800\ge22/800$}
+at $25\%$ pooled phosphorylation, spanning regulator and sensor excess.
+ATP capture, autophosphorylation and transfer association adjust together.
+This \gc{349_unbounded_donor.md}{construction} cannot predict sensor overexpression at fixed kinetics
+or certify stability from abundance alone.
 
 \begin{theorem}[Independent variation of both association rates]
 For $m>0$ use $1/m$ as the time unit, dividing all kinetic constants including $b,k$ by $m$.
