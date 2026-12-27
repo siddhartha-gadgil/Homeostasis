@@ -12,7 +12,7 @@ on that state. It is also enough for the output derivative to tend to
 zero, without assuming an output limit. Neither the times nor the
 tolerance are estimated. This gives no practical sampling protocol,
 no conclusion from early quiet observations, and no claim for total
-phosphorylated regulator or experimental noise.
+phosphorylated regulator. The last section treats bounded readout error.
 
 ## Why free output cannot hide persistent motion
 
@@ -72,3 +72,25 @@ the minimal set with itself by neighbourhoods of initial and target
 points, each with a common finite hitting time. Apply this to two
 points of different output in [FlatSignal](lean/FlatSignal.lean).
 No periodicity assumption is involved.
+
+## Regular sampling with bounded readout error
+
+[FlatGrid.noisy_grid](lean/FlatGrid.lean) strengthens the conclusion
+to one window length $L>0$, threshold $e>0$ and maximum step $h>0$.
+For each trajectory and every sufficiently late $s$, take any
+$0<\delta\le h$ and sample at $s+n\delta$ for the nonnegative
+integers with $n\delta\le L$. If the readings $v_n$ differ from
+the true free output by at most $e/4$ each, then
+$$x(t)\to p\quad\Longleftrightarrow\quad
+  |v_n-v_0|\le e\quad\text{for all those indices}.$$
+The late-time threshold is independent of the grid and errors.
+This concerns observation error only, with the dynamics unchanged.
+
+Indeed $|y'|$ has a common finite upper bound $C\ge1$ once inside
+the eventual box. Cover the finite offsets above by $[0,L]$.
+For $\delta\le\epsilon/(2C)$ use the preceding grid point for
+each offset. If the trajectory does not converge, some true sampled
+difference exceeds $\epsilon/2$ by the mean value theorem. Put
+$e=\epsilon/4$. Observation errors change differences by at most
+$e/2$, whereas convergence eventually puts all true differences
+below $e/2$. The common error allowance is existential.
