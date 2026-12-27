@@ -26,23 +26,21 @@ Otherwise the target z+2w ≤ 2.4 follows with u=c from
 For the second test use u=2.4 and λT ≤ 1.
 Applying share_of_width to z−0.4 gives transfer share ≤ (2.4−z)/4.
 
-The centered gain argument of EnvZShareNumbers works with this new
-share. For D₀=max(0,h/E−1/2) and normalized reciprocal bounds A,b
-and norm bound L the gain before the 1.012 factor is at most
-(1.7−1.2D₀)A+7.1b+(3.4+ρ)L. Set A=a₀+tD₀, L=n+tD₀.
-The rational certificates (ρ,Y,a₀,b,n,t) for the three intervals
-cut at 0.25 and 0.27 are in ResidenceStimulated.cover. They give
-t(5.1+ρ) ≤ 1.2a₀ so the increase is absorbed, with strict gain
-below one even after multiplying by 1.012. The existing endpoint
-theorem now applies.
+Apply ScaledShare.sucrose and scaled_endpoints from [222](222_scaled.md)
+at S=E. The numerical gain and the simple growth condition are already
+available there. The advance is retaining the time T in the same
+inequality as the dilution cost.
 
 **Separation.** ResidenceRapid.rapid_example gives a constructed positive
-equilibrium at m=E=1, R=35, f=9/35, N=1, O=22 with 5d=50 < 51.
-It has α>1.99, misses the combined test of 305, d>N, turnover above
-N+2K and 16h greater than free ADP-bound EnvZ. This checks specific
-comparisons only.
+equilibrium at m=E=1, R=35, f=9/35, N=1, O=19.25. The first joint test
+holds for c=2 despite d=10 > N+0.4K=9.1. Even with the true free pool,
+m(y+E)=9.8 exceeds N+(2.4−α)K. In 222 the scale S must equal 1 and
+G≥α, G+L≤2.4. Thus every allowed L fails the chemical exit comparison
+(ResidenceRapid.outside_scaled). The example also misses the combined
+test of 305, has turnover above N+2K and 16h greater than free ADP-bound
+EnvZ. These are comparisons with specific sufficient tests.
 
-Lean files in lean/ are ResidenceStimulated, ResidenceMargin,
-ResidenceAllowance, ResidenceGrowth and ResidenceRapid. The last two
-contain stimulated, stimulated_exit and rapid_example. All are in
+Lean files in lean/ are ResidenceMargin, ResidenceAllowance,
+ResidenceGrowth and ResidenceRapid. The last two contain stimulated,
+stimulated_exit, rapid_example and outside_scaled. All are in
 check_chemical.sh --center.
