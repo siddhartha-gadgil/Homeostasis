@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo c20cd53ab9331d9b04a712c21d8d5e39d4f4b76f/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo ebbbe88b374d0a35580e2e9debafbc5f09e6c581/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -6191,6 +6191,43 @@ In summary, a failure would require
  g<1/4,\qquad U<(1-4J)(1/4-g),\qquad L>7/8 .
 \]
 If $\max(J,g)\le1/16$, then $L>9/10$ is necessary as well. These inequalities localize the final step of the proof.
+
+\Needspace{14\baselineskip}
+\subsection*{Simultaneous uncertainty in kinetics, growth and protein supply}
+A fitted rate may sit exactly on a sufficient bound. The following result allows small independent errors
+even there, including errors in both protein totals.
+
+\begin{theorem}[Joint openness at positive growth]\label{thm:jointopen}
+Among positive choices of the eleven reaction rates, dilution and the two supply totals, the set giving
+global asymptotic stability with uniform attraction on compact sets of nonnegative starts is open.
+For every compact subset of this stable set, one $\delta>0$ suffices throughout the subset. Changing each
+of the fourteen entries by less than $\delta$ in absolute value preserves positivity and stability.
+\end{theorem}
+\begin{proof}
+At a stable parameter vector the full equilibrium Jacobian $H$ is Hurwitz. Choose a positive definite
+symmetric matrix $P$ with $H^\top P+PH=-\mathrm{Id}$. For every nearby parameter vector $\theta$ the
+quadratic field satisfies the \gc{lean/RobustLocal.lean\#L25}{exact identity}
+\[
+ v_\theta(x)-v_\theta(y)=Dv_\theta((x+y)/2)(x-y).
+\]
+By compactness of the unit sphere the squared $P$-distance between distinct nearby states decreases
+strictly along their solutions near the reference equilibrium. Any compact set of complete trajectories
+there is a \gc{lean/RobustLocal.lean\#L109}{singleton} if nonempty. Otherwise two points of maximal
+$P$-distance would give derivative zero at a two-sided maximum.
+
+All such sets on nearby prescribed totals lie in one compact box. At a common finite time every reference
+solution starting in that box is close to equilibrium by compact-uniform attraction. A
+\gc{lean/RobustLimit.lean\#L20}{finite-time Gronwall estimate} gives the same entry into the contraction
+region for nearby complete trajectories. Every point on one of them is reached in that time from another
+point on it, so the \gc{lean/RobustLimit.lean\#L63}{whole set} lies in the region. The complete-trajectory
+criterion proves \gc{lean/RobustLimit.lean\#L114}{Robust.open\_stability}. Applying the tube lemma to addition
+of a perturbation along a compact parameter family gives \gc{lean/RobustLimit.lean\#L126}{Robust.compact\_radius}.
+\end{proof}
+
+For example, on any compact positive family in Theorem~\ref{thm:verylow}, the seven equal rates may vary
+independently. The \gc{278_open.md}{proof} gives no numerical tolerance for a particular assay, and the
+absolute radius depends on the units. Compactness excludes vanishing growth or reaction rates and unbounded
+totals. The next analytical theorem allows these extremes while controlling six rate ratios.
 
 \page{Global convergence with unrestricted phosphotransfer}
 \label{sec:seven}
