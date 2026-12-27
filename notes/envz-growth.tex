@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 0e3f480d105b99689ba5925d36ad873fe1a9c4af/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo c20cd53ab9331d9b04a712c21d8d5e39d4f4b76f/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -62,7 +62,8 @@ asymptotic stability at sufficiently slow growth with one cutoff
 for all positive OmpR totals up to and slightly above threshold.
 At the closed threshold both OmpR-P deficits decay as inverse time
 from nonstationary starts.
-At positive growth a unique EnvZ abundance maximizes free OmpR-P.
+At positive growth, equilibrium free OmpR-P rises strictly to a unique peak
+as EnvZ abundance increases and then falls strictly.
 Near threshold a scalar periodic equation gives the leading
 square-root loss of free output. Slowing a fixed nonconstant
 modulation of OmpR-P binding increases that loss in the period
@@ -425,11 +426,19 @@ Substitution yields an exact expression for the regulator requirement,
  C&=gy+gA+nbf(y).
  \end{aligned}
 \]
-\Needspace{8\baselineskip}
+Collecting terms in the EnvZ balance gives $E=p+(U+Vy)a+my/k_8$ for positive coefficients $U,V$. Hence
+\[
+ E=E_0+W/s,\qquad E_0=(U+Vy)f(y)g+my/k_8,\qquad W=y+(U+Vy)f(y).
+\]
+\Needspace{9\baselineskip}
 \begin{theorem}[Minimum requirement and optimal sensor abundance]\label{thm:sensordose}
-At fixed positive dilution and totals there is a unique positive
-equilibrium. For each $I>0$ exactly one $E$ maximizes free output.
-Each smaller positive output occurs at exactly two sensor abundances.
+For all positive rates, dilution and totals there is a unique positive equilibrium.
+At fixed $I$, equilibrium free OmpR-P increases strictly with $E$ up to a unique maximum
+and decreases strictly thereafter. Each smaller positive output $y$ occurs at exactly two sensor
+abundances $E_-<E_+$ satisfying
+\[
+ (E_--E_0)(E_+-E_0)=W^2 B/A .
+\]
 \end{theorem}
 At fixed $y$, completing the
 square gives $I_{\min}=C+2\sqrt{AB}$, with equality only at $s=\sqrt{A/B}$.
@@ -442,8 +451,7 @@ enzyme abundance.
 
 \textbf{Uniqueness at fixed totals.} At fixed $s$, the enzyme total increases
 continuously from zero to infinity with $y$. Its inverse $y(s)$ for fixed
-$E$ increases continuously with $s$. Write
-$E=p+(U+Vy)a+my/k_8$ by collecting coefficients, where $U,V>0$. Then
+$E$ increases continuously with $s$. Then
 \[
  ay=\frac{my(E+y)}{D(y)+m(U+Vy)}.
 \]
@@ -454,6 +462,21 @@ As $s\to\infty$, $r\to\infty$. This proves existence and uniqueness of the posit
 \proofs{\lean{EnvZGrowth}{196}{totals}, \lean{EnvZGrowth}{227}{covers},
 \lean{EnvZGrowth}{288}{threshold}, \lean{EnvZGrowth}{305}{two_abundances},
 \lean{EnvZOptimum}{106}{optimum}, \lean{EnvZOptimum}{300}{unique_equilibrium}.}
+
+\textbf{Shape of the titration curve.}
+If two doses give outputs at least $y>0$, each can attain $y$ at regulator cost at most $I$ by the
+preceding monotonicity at fixed $E$. Every intermediate dose corresponds to an intermediate $s$ at this
+target. Strict convexity of $C+A/s+Bs$ makes the cost there strictly less than $I$, so the
+\gc{lean/DoseShape.lean\#L71}{intermediate output} exceeds $y$. Taking the optimum as one endpoint
+gives \gc{lean/DoseShape.lean\#L114}{strict monotonicity on both sides}. For equal outputs,
+subtracting the two costs gives $s_-s_+=A/B$, hence the
+\gc{lean/DoseShape.lean\#L99}{product identity}.
+
+At fixed target, kinetics and growth, the shifted product is independent of total OmpR.
+Thus varying OmpR and finding each pair of matching EnvZ doses tests the predicted relation without measuring
+the transfer complex. This comparison needs known or fitted rates and free OmpR-P measurements.
+Total phosphorylation also includes bound OmpR-P. Section~\ref{sec:cost} concerns equilibria.
+The corollary on \hyperref[cor:titration]{attracting doses} gives conditions for observing this shape after relaxation.
 
 \page{How dilution rounds the threshold}
 \label{sec:threshold}
@@ -6107,17 +6130,6 @@ Since the required bound is at most $(1/50-J)_+$, \gc{lean/FaceWindow.lean\#L33}
 For smaller combined exit rates Theorem~\ref{thm:verylow} supplies an independent verified proof when $J\le1/50$.
 \end{proof}
 
-\begin{corollary}[EnvZ doses giving an attracting output]
-At the same seven unit rates let $m>0$ and fix a positive free OmpR-P target $y$ with $D(y)>0$
-in the notation of Theorem~\ref{thm:sensordose}. Suppose $J+U\ge1/4$ or both $J\le3/100$ and $ky\ge3/4$.
-Exactly one EnvZ total gives this long-time output at $I=I_{\min}(y)$, exactly two above it and none below.
-\end{corollary}
-Indeed, the \gc{lean/FaceQuarter.lean\#L35}{quarter-rate cover} or the high-output test
-\gc{lean/FaceDose.lean\#L14}{guarantees attraction} at every equilibrium realizing the target.
-Apply the \gc{lean/FaceDose.lean\#L47}{minimum} and \gc{lean/FaceDose.lean\#L38}{two-dose} formulas.
-The two doses describe different sensor abundances. Each system has just one attracting equilibrium,
-so a free output measurement alone can leave the EnvZ abundance ambiguous even after equilibration.
-
 \begin{theorem}[Dilution as an exit from the transfer complex]
 Set $A=B=C=D=F=N=O=1$ and let $m,J,U,b,k,E,I>0$. The positive equilibrium is globally asymptotically stable if
 \[
@@ -6142,7 +6154,26 @@ so the verified output test applies since $50J>1$. This yields \gc{lean/FaceGrow
 
 Dilution removes both partners in the complex without delivering phosphate. It can therefore shorten the
 complex lifetime enough for stability while reducing the signal. The numerical cutoff compares model rates
-and has no cellular calibration here. The analytical $1/54$ bound without the exit inequality in Theorem~\ref{thm:outloss} also uses the separate peak argument.
+and has no cellular calibration here. Theorem~\ref{thm:verylow} handles the case $m+U+J<1/50$, so the growth bound $m\ge1/54$ also holds on its own.
+
+\begin{corollary}[EnvZ doses giving an attracting output]\label{cor:titration}
+At the seven unit rates let $m,J,U,b,k>0$ and suppose
+\[
+ J\le3/100\qquad\text{or}\qquad J+U\ge1/4\qquad\text{or}\qquad m\ge1/54.
+\]
+For fixed $I>0$, the limiting free OmpR-P from every nonnegative start follows the strictly unimodal curve
+and paired-dose law of Theorem~\ref{thm:sensordose}. For a target $y>0$ with $D(y)>0$ in that theorem's notation,
+exactly one EnvZ total attains it at $I=I_{\min}(y)$, exactly two above it and none below.
+\end{corollary}
+\begin{proof}
+For $J\le1/50$ apply Theorem~\ref{thm:verylow}. Otherwise $J+U>1/50$, so the slow exit,
+quarter-rate or dilution test gives \gc{lean/AreaDose.lean\#L71}{Area.across}, stability at every pair of totals.
+Whenever such stability holds at positive growth, \gc{lean/AreaDose.lean\#L79}{Across.titration},
+\gc{lean/AreaDose.lean\#L26}{Across.optimum} and \gc{lean/AreaDose.lean\#L35}{Across.threshold}
+transfer the equilibrium conclusions to long-time outputs.
+\end{proof}
+The same output can therefore arise at different EnvZ abundances even after equilibration.
+Each dose has a unique attracting equilibrium. See the \gc{277_titration.md}{titration argument}.
 
 \textbf{Reduction to the last three intervals.}
 At any failure, the output test requires $L>7/8$. The near-set-point result therefore excludes $J\le3/100$. Theorem~\ref{thm:quarter} requires $J,g<1/4$ and
