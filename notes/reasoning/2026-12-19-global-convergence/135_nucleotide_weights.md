@@ -128,3 +128,29 @@ $\rho(O-q(O-x))_+-x$ is at most $\rho J$ at both endpoints,
 by $q\ge1-J/O$ and $(\rho-1)O=\lambda\le J$.
 This finishes the norm check. Apply the same face and kernel
 argument as in 133.
+
+## Lean verification
+
+Run `bash lean/check_chemical.sh` from this directory after building the
+library. [NucleotideGlobal](lean/NucleotideGlobal.lean) proves the
+global stability criterion, the exponential gauge bound on prescribed
+totals and the all-capture result. The gauge uses the
+[weighted ball](lean/NucleotideBody.lean). Its
+[base](lean/NucleotideCone.lean), [top](lean/NucleotideStep.lean) and
+[paired](lean/NucleotidePair.lean) estimates hold throughout the lift
+interval. The [potential inequalities](lean/NucleotidePotential.lean)
+bound the cost of each remaining complex directly.
+
+[NucleotideExamples](lean/NucleotideExamples.lean) gives a test on
+totals alone. In the example, with arbitrary positive b, I and k, any
+one of the following suffices in the positive equilibrium regime.
+
+* $I\ge 2/11$.
+* $bR\le 3/44+I$.
+* $b(R-E-Y)+8I/3\ge 212/165$, where Y is the undiluted set point.
+
+[NucleotideSharp](lean/NucleotideSharp.lean) proves the upper bound
+$(\sqrt g-\sqrt J)^2$ on the gain for any positive q. It also checks
+the radical cutoff in the rapid-capture example above. The bound
+limits this particular sufficient test. It cannot rule out global
+stability by a different argument.
