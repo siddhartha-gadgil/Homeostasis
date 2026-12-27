@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo ac621ecbdfe0332cff07aac29ea8ae0587d58c7a/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 0b510c30ab242c162f3c10268caab454ec8ddbe6/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -6323,6 +6323,26 @@ Since $br_*p_*\le(U+J+m)I$ and $ky_*a_*\le(N+O+m)I$, the
 Both lower bounds grow without limit as $E$ increases at fixed rates, growth and OmpR total. Thus
 \gc{lean/AreaAbundance.lean\#L87}{sufficiently high doses} give a reproducible output even for unequal rates.
 The \gc{280_gain.md}{test} deteriorates at slow growth and does not establish physiological EnvZ excess.
+
+\begin{theorem}[Openness throughout an EnvZ titration]
+For positive kinetics, growth and OmpR supply, global asymptotic stability at every $E>0$ is an open
+property of these thirteen parameters. One absolute perturbation radius works for every $E>0$ throughout
+any compact family having this property, in particular any compact positive family with $A=B=C=D=F=N=O$.
+\end{theorem}
+\begin{proof}
+Write $t=E/(1+E)$ in fixed concentration units. For $0<t<1$ use Theorem~\ref{thm:jointopen}.
+At $t=0$ the \gc{lean/AreaSeries.lean\#L63}{low-dose inequality} $t(f/Y+k_9G)<m(1-t)$
+of Theorem~\ref{thm:centeredsupply} holds strictly. At the other end multiply the two preceding
+high-dose inequalities by $1-t$, replacing $(E,I)$ by $(t,(1-t)I)$ by homogeneity.
+At $t=1$ both left sides vanish and both right sides are \gc{lean/AreaSeries.lean\#L83}{strictly positive}.
+Continuity thus covers both ends without requiring endpoint equilibria. The tube lemma on $[0,1]$ yields
+\gc{lean/AreaSeries.lean\#L119}{Area.open\_series}. Applying it again to parameter addition gives
+\gc{lean/AreaSeries.lean\#L150}{Area.series\_radius}, hence \gc{lean/AreaSeries.lean\#L167}{Area.center\_series}
+by Theorem~\ref{thm:center}.
+\end{proof}
+Thus small changes in the common experimental conditions can preserve attraction along the entire
+\gc{281_series.md}{dose curve}, even though the optimal dose may move. No numerical tolerance or
+uniform relaxation time follows, and the radius need not persist as growth tends to zero.
 
 \Needspace{12\baselineskip}
 \begin{corollary}[When slow delivery matters]\label{cor:delivery}
