@@ -7,12 +7,9 @@ variable {m E R s : ℝ} {k : Nine.Rates} {S : Set Species} {x p : Species}
 
 namespace Fixed
 
-theorem threshold {b : ℝ} (hb : 10 ≤ b) :
-    Robust.good (rates b,1,3.2,500) ∧
-    ∀ p, Growth.PositiveSteady (rates b) 1 3.2 500 p →
-      35*(3.2:ℝ) ≤ 500 ∧ 0.24*500 ≤ V p ∧ V p ≤ 0.28*500 ∧ 19*p 0 ≤ p 7 := by
+theorem above {b : ℝ} (hb : 3/5 ≤ b) :
+    Robust.good (rates b,1,3.2,500) := by
   have hk : ∀ i, 0 < rates b i := by intro i; fin_cases i <;> norm_num [rates]; linarith
-  constructor
   · obtain ⟨p,hp⟩ := Growth.equilibrium_exists hk (by norm_num : (0:ℝ) < 1)
       (by norm_num : (0:ℝ) < 3.2) (by norm_num : (0:ℝ) < 500)
     let a : Prices (rates b) p :=
@@ -31,6 +28,13 @@ theorem threshold {b : ℝ} (hb : 10 ≤ b) :
       exact check hb hp a (Or.inl rfl)
     · norm_num
       exact check hb hp a (Or.inr rfl)
+
+
+theorem threshold {b : ℝ} (hb : 10 ≤ b) :
+    Robust.good (rates b,1,3.2,500) ∧
+    ∀ p, Growth.PositiveSteady (rates b) 1 3.2 500 p →
+      35*(3.2:ℝ) ≤ 500 ∧ 0.24*500 ≤ V p ∧ V p ≤ 0.28*500 ∧ 19*p 0 ≤ p 7 := by
+  refine ⟨above (by linarith),?_⟩
   intro p hp
   obtain ⟨l,h,r,_⟩ := range hb hp
   norm_num

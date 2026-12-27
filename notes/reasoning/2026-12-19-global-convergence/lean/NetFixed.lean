@@ -8,7 +8,7 @@ variable {m E R s : ℝ} {k : Nine.Rates} {S : Set Species} {x p : Species}
 namespace Fixed
 def rates (b : ℝ) : Nine.Rates := ![0.1,0.21,133,1,131,b,1,130,2,1,10]
 variable {b : ℝ}
-def weights : Weights := ⟨400000,500,500⟩
+def weights : Weights := ⟨180000,440,460⟩
 
 structure Rows (b : ℝ) (p : Species) : Prop where
   mass : p 0+p 1+p 2+p 3+p 5+p 7 = 3.2
