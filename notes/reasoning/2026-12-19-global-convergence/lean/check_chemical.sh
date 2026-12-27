@@ -76,12 +76,12 @@ fi
 
 if [[ ${1:-} == --tiles ]]; then
   python3 -B "$src/../computations/emit_prisms.py" "$out" --tiles
-  for module in FacePrism FaceUnion FaceExtend FaceDose FaceTile{1..7} FaceBand2 FaceTiles FaceWindow FaceAxis FaceAxisRegion FaceShift FaceGrowth; do
+  for module in FacePrism FaceUnion FaceExtend FaceDose FaceTile{1..7} FaceBand2 FaceTiles FaceWindow FaceAxis FaceAxisRegion FaceShift FaceGrowth FaceGap; do
     dir="$src"
     case "$module" in FaceTile[1-7]|FaceBand2) dir="$out" ;; esac
     lean -j2 -DwarningAsError=true -R "$dir" -o "$out/$module.olean" "$dir/$module.lean" | tee "$out/$module.log"
   done
-  for name in prism tilePrism Region.merge extend minimum_dose two_doses Tile{1..7}.complete Band2.complete low_output slow_window slow_exit axis_safe first_axis fourth_axis fifth_axis slow_axis growing slow_growth_exit loss_bound growth_global one_fiftieth; do
+  for name in prism tilePrism Region.merge extend minimum_dose two_doses Tile{1..7}.complete Band2.complete low_output slow_window slow_exit axis_safe first_axis fourth_axis fifth_axis slow_axis growing slow_growth_exit loss_bound growth_global one_fiftieth slow_gap gap; do
     grep -Fxq "'GlobalEnvZ.Priced.Face.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out"/*.log
   done
 fi
