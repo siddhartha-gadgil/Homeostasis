@@ -87,3 +87,30 @@ orbits interior. The result just proved forces the omega sets
 to shrink to the equilibrium, so normalizing by their maximum
 error would give a forbidden bounded whole-line solution of
 the linearization. This proves the theorem.
+
+## Lean coverage
+
+[Dual.closed_transfer](lean/DualGlobal.lean) treats the exact equal
+centre at zero growth, positive rates and $R>1/k$. All admissible
+trajectories approach a positive equilibrium with free OmpR-P equal
+to $1/k$. The conclusion includes uniform attraction on compact sets
+of admissible starts and Lyapunov stability on the totals class.
+The exceptional fully phosphorylated boundary state is excluded.
+This allows independent choices of positive lifetime and delivery probability
+strictly between zero and one. The neighbourhood
+in the six rate ratios, positive slow growth and zero dissociation
+require further formalization.
+
+[DualBody](lean/DualBody.lean) proves that taking the polar preserves
+the convex body conditions. The tube lemma applied to the pairing
+gives a neighbourhood of zero and testing both signs of the coordinate
+vectors bounds the polar. [DualStep](lean/DualStep.lean) transfers
+the checked transposed Euler steps to the original field.
+[DualBox](lean/DualBox.lean) interpolates the four corners.
+[DualClosed](lean/DualClosed.lean) uses the closed balance to set
+$L=1$ and joins this square to the strong capture and fast delivery cases.
+
+Run `bash check_chemical.sh --dual` from the Lean directory. The
+[generator](computations/emit_dual.py) reconstructs rational coefficients
+from the supports. The Lean kernel checks the images of all 1,102
+rows under seven maps, including repetitions and zero images.

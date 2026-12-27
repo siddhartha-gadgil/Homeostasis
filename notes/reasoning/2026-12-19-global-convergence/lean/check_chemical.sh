@@ -32,7 +32,7 @@ done
 
 # Recover the sparse signed coefficients from notes 138 through 141. Only the generated
 # Lean proofs are trusted. Keep the working directory on the pinned toolchain.
-if [[ ${1:-} == --affine ]]; then
+if [[ ${1:-} == --affine || ${1:-} == --dual ]]; then
   python3 -B "$src/../computations/emit_capture.py" "$out"
   python3 -B "$src/../computations/emit_equal.py" "$out"
   python3 -B "$src/../computations/emit_delivery.py" "$out"
@@ -44,5 +44,18 @@ if [[ ${1:-} == --affine ]]; then
   done
   for name in Family0.complete Family1.complete Family2.complete covers all_speeds Equal.Weak.cert Equal.Strong.cert Equal.supports Equal.totals Equal.all_speeds Delivery.Case{0..4}.complete Delivery.global Delivery.all_capture Moving.Generated.complete Moving.Frame.contains Moving.Frame.safe Moving.every_transfer Equal.return_supports Equal.return_totals Equal.fast_exit; do
     grep -Fxq "'GlobalEnvZ.Priced.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out"/*.log
+  done
+fi
+
+# Note 142 uses polar bodies of rational row hulls.
+if [[ ${1:-} == --dual ]]; then
+  python3 -B "$src/../computations/emit_dual.py" "$out"
+  for module in DualRule DualBody DualStep DualBox DualClosed DualUpper DualSmall DualMiddle DualGlobal; do
+    dir="$src"
+    case "$module" in DualUpper|DualSmall|DualMiddle) dir="$out" ;; esac
+    lean -j2 -DwarningAsError=true -R "$dir" -o "$out/$module.olean" "$dir/$module.lean" | tee "$out/$module.log"
+  done
+  for name in body safe box closed_of_square Upper.complete Small.complete Middle.complete square closed_transfer; do
+    grep -Fxq "'GlobalEnvZ.Priced.Dual.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out"/*.log
   done
 fi
