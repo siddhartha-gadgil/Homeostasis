@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 8c385eef8ec3693116993ea95528b4f6f842a196/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 9bb73954ba6292ae8b7cccb876198cb6ae0bfb8f/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -10177,27 +10177,27 @@ Those summaries alone cannot certify this test. It uses all eight concentrations
 with no numerical tolerance or joint experimental calibration of the profile and $O/m$.
 
 \begin{theorem}[Unrestricted removal at the central profile]
-At the exact center of Theorem~\ref{thm:profilecone}, set $D=U=N=m$ and
-\gc{lean/NetCoupledRow.lean\#L13}{determine the other rates by the same balances}.
-For arbitrary independent $m,A,O>0$ the equilibrium is
+At the exact center of Theorem~\ref{thm:profilecone}, choose $m,A,O>0$ independently.
+Take positive ATP release and complex dissociation rates with $D+U+N\le12m$ and
+determine the remaining rates by the same balances. The equilibrium is
 \gc{lean/NetCoupledGlobal.lean\#L22}{globally asymptotically stable}
 from every nonnegative start, with uniform attraction on compact sets.
 \end{theorem}
 \begin{proof}
-Only $O>80m$ remains. Write $V=\Delta(y+h)=-W$. Couple the pooled output to both complexes
-by taking twice the storage to be
-\[
- \frac{O}{A+m}X^2+a_1Y^2+2b_1YZ+d_1Z^2+e_1P^2+f_1H^2
- +2V(g_1Y+h_1Z+i_1P+j_1H)+w_1V^2 .
-\]
-Interpolate the ten coefficients in order between the
-\gc{lean/NetCoupled.lean\#L23}{two rational lists} at $\ell=A/(A+m)$.
+Only $O>80m$ needs the release bound. Put $V=\Delta(y+h)=-W$, $\xi=(Y,Z,P,H,V)^\top$.
+Use storage $\mathcal L=[OX^2/(A+m)+\xi^\top M(\ell)\xi]/2$ with a full symmetric
+$5\times5$ block coupling the pooled output to both complexes. Interpolate its fifteen entries
+between the \gc{lean/NetCoupled.lean\#L28}{two rational lists} in
+\gc{lean/NetCoupled.lean\#L34}{matrix order} at $\ell=A/(A+m)$.
 Since $\dot X/(A+m)=(1-\ell/2)(Y-X)+\ell H-X$, the
-\gc{lean/NetCoupledRow.lean\#L16}{velocity identities} make the negative storage derivative
-minus $mV^2/10^5$ separately affine in $\ell$ and $(r',y')$, and linear in $(m,O)$.
-Use $(m,O)=m(1,80)+(O-80m)(0,1)$, the two endpoints of $\ell$ and the three pool vertices.
-The \gc{lean/NetCoupled.lean\#L45}{twelve square decompositions} give
-\gc{lean/NetCoupledRay.lean\#L48}{nonnegativity throughout}.
+\gc{lean/NetCoupledRow.lean\#L16}{velocity identities} make $-\dot{\mathcal L}-mV^2/10^5$
+separately affine in $\ell$ and $(r',y')$, and linear in $(m,O,D,U,N)$.
+The latter vector is a \gc{lean/NetCoupledRay.lean\#L26}{nonnegative combination} of
+$(1,80,0,0,0)$, its three variants with one trailing zero replaced by $12$, and $(0,1,0,0,0)$,
+with coefficients $m-(D+U+N)/12,D/12,U/12,N/12,O-80m$.
+At the two endpoints of $\ell$ and three pool vertices,
+\gc{lean/NetCoupled.lean\#L51}{thirty square decompositions} therefore give
+\gc{lean/NetCoupledRay.lean\#L61}{nonnegativity throughout}.
 By \gc{lean/NetCoupledGlobal.lean\#L17}{polarization} the derivative averages to zero under stationarity,
 forcing zero mean square $V$ as before.
 \end{proof}
