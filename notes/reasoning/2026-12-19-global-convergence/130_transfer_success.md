@@ -218,3 +218,24 @@ All required small steps preserve the ball. The norm decay and
 the closed-system face and kernel argument of 129 now apply
 unchanged. In particular the extra directions affect the norm
 only, leaving the six-dimensional error equation intact.
+
+## Lean verification
+
+[Success.rate_order](lean/SuccessOrder.lean) proves convergence and stability
+using the physical inequalities above. The common
+[certificate theorem](lean/NineOrder.lean) treats both growth regimes.
+[Decay](lean/NineGlobal.lean) applies to the certificate
+`(Success.ordered …).cert` on the prescribed totals.
+[The examples](lean/SuccessExamples.lean) give both parameter paths
+for every positive tolerance in the success probability.
+
+The [rate bounds](lean/SuccessRates.lean) use
+$K\gamma\le 3O/10$, obtained from $FJ/D\le O/10$.
+The [ball](lean/SuccessBody.lean) uses whole lifted simplexes.
+[Mixtures](lean/SuccessMix.lean), [binding projections](lean/SuccessProject.lean)
+and [Euler steps](lean/SuccessBase.lean) are checked for all lifts,
+including intermediate values of c. The [paired correction](lean/SuccessPair.lean)
+uses the [allocation lemma](lean/SuccessCost.lean).
+
+After building LeanTheory, run `bash lean/check_nine.sh --success`
+from this directory to rebuild both certificates and check the axiom reports.
