@@ -14,6 +14,7 @@ also have independent checks. Run these from that directory after the library bu
 - `bash check_nine.sh --success` checks the nine-ray and slow-dissociation proofs.
 - `bash check_observable.sh` checks the connected limit set and scalar observations.
 - `bash check_chemical.sh` checks the association bounds, strict ordering, continuous inverse and exact phosphorylation ceiling.
+- `bash check_chemical.sh --affine` also regenerates the convex hull certificates and checks the transfer and dissociation theorems, including [the abundance-independent exit test](reasoning/2026-12-19-global-convergence/lean/TransferReturn.lean).
 
 The [observable theorem](reasoning/2026-12-19-global-convergence/lean/Observable.lean)
 uses Tau Ceti's compact lifting result to link accumulation values of a
