@@ -2,8 +2,8 @@
 
 ## Lean verification on 27 December 2026
 
-The unrestricted convergence problem remains open. Four sufficient
-rate regimes have complete Lean proofs here, with arbitrary positive
+The unrestricted convergence problem remains open. Six sufficient
+rate regimes have complete Lean proofs here. The first four allow arbitrary positive
 totals and association rates. The theorems distinguish positive growth
 from the closed system, where the threshold and stationary boundary
 exception matter.
@@ -13,13 +13,17 @@ exception matter.
 | [Paired rates](58_polytope.md) and [independent intervals](60_box.md) | [PhysicalRates](lean/PhysicalRates.lean) |
 | [Nine-ray construction](129_nine_rays.md) | [Nine.rate_order](lean/NineOrder.lean) |
 | [Slow complex dissociation](130_transfer_success.md) | [Success.rate_order](lean/SuccessOrder.lean) |
+| [Equilibrium association and dilution](132_chemical_coefficient.md) | [Chemical.all_growth](lean/ChemicalBound.lean) |
+| [Free regulator capture](133_regulator_capture.md) | [Regulator.combined](lean/RegulatorCombined.lean) |
 
-The last regime permits [transfer success arbitrarily close to one](lean/SuccessExamples.lean)
-by varying nucleotide kinetics along with dissociation. It leaves the
-question of vanishing dissociation at fixed remaining rates open.
+The slow-dissociation regime permits [transfer success arbitrarily close to one](lean/SuccessExamples.lean)
+by varying nucleotide kinetics along with dissociation. The last two regimes allow
+arbitrarily small positive dissociation at fixed remaining rates
+and totals under additional abundance conditions.
 
-After `lake build LeanTheory`, run `bash lean/check_box.sh --both` and
-`bash lean/check_nine.sh --success` from this directory. Both rebuild
+After `lake build LeanTheory`, run `bash lean/check_box.sh --both`,
+`bash lean/check_nine.sh --success` and `bash lean/check_chemical.sh`
+from this directory. All three rebuild
 the standalone modules and check the axiom reports.
 
 **Status on 21 December 2026.** The [uniform theorem](151_output_cover.md)

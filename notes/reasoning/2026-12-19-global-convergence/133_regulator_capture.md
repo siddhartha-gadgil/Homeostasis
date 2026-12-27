@@ -85,3 +85,29 @@ lies between $8/35$ and $8.025/35$ since $p_*=1-20c_*$
 and $h_*=c_*/2$. This illustrates the abundance ratio measured by
 [Cai and Inouye](https://pubmed.ncbi.nlm.nih.gov/11973328/)
 with model rates, without fitting cellular phosphorylation data.
+
+## Lean verification and a lower combined threshold
+
+[The regulator criterion and decay estimate](lean/RegulatorGlobal.lean)
+use the exact transfer factorization with the regulator frozen at
+equilibrium, verified in [NineSecant](lean/NineSecant.lean).
+The lifted cone and base estimates are in [RegulatorCone](lean/RegulatorCone.lean)
+and [RegulatorBase](lean/RegulatorBase.lean). The closed argument
+allows either transfer coefficient to vanish in the kernel calculation.
+The [total comparison and 35 to 1 example](lean/RegulatorTotals.lean)
+allow any positive dissociation rate.
+
+The [combined test](lean/RegulatorCombined.lean) uses the
+[improved growth cutoff](132_chemical_coefficient.md).
+Set $W=(V_0-I)_+$ and $M=(1+F/D)W$. The sufficient comparison becomes
+\[
+ bE\ge W[1+T_M(M+G)+(1+J/O)G/J].
+\]
+At $m\le M$ the sensor balance bounds $bE$ by the bracket at
+$(m,g)$ times $bp_*$. If $g<G$, monotonicity therefore forces
+$bp_*\ge W$. For $m>M$ the growth estimate applies.
+For the sample rates one can use $W\le1/4$ and $M\le3/10$,
+giving $bE\ge17.41$ uniformly over $I,k,R,m$ with the closed
+threshold convention.
+
+Run `bash lean/check_chemical.sh` after building LeanTheory.
