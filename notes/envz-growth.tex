@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo c6431992ce81a211dee37106953ebc2eb58c8c2b/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 188142cacfdb8df7661730f9a82df968da5ce4f0/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -12670,6 +12670,41 @@ The \gc{lean/ResidenceTwinFamily.lean\#L17}{balances and comparisons hold} with 
 \]
 Thus \gc{lean/ResidenceTwinFamily.lean\#L50}{every fraction $0<f<1$} occurs for $I\ge\max(13/f,13/(1-f))$
 by taking $P=fI$. Rates vary across this \gc{336_two_pools.md}{synthetic family}, without joint experimental calibration.
+
+\begin{theorem}[Two pools with removal occupancy]
+In the preceding setting let $W=K+m$, $H=kP$ and $q=CF/(D+F)$.
+For \gc{lean/ResidenceWeightedRelease.lean\#L22}{$P,Q\ge13E$} the same global stability holds if
+\[
+ 2q(W+H)\le(B+m)(W+H)+AW,\qquad BH\le K(W+H).
+\]
+In particular \gc{lean/ResidenceWeightedRelease.lean\#L41}{$A\ge2q(1+H/W)$ and $B\le K$} suffice.
+More generally put $X=a+h$, $Z=X+z$, $\theta=h/Z$ and choose $\gamma=X/Z$ or $1/2$.
+For $g\ge0$ it suffices that
+\gc{lean/ResidenceWeighted.lean\#L28}{$\min(y,r)\ge8(1+g)E$, $\gamma\alpha\le g$ and $\theta(\nu-N)\le gK$}.
+\end{theorem}
+\begin{proof}
+Use the separate estimates of Theorem~\ref{thm:splitweights}.
+Since $\alpha X\le2gE\le y$, the potential exists.
+Adding $\nu\gamma\ell_a\le g(\nu-\lambda)$ and $\nu\theta\chi\le g\lambda$ gives
+\gc{lean/ResidenceWeighted.lean\#L9}{$\gamma\ell_a+\theta\chi\le g$}, hence centered width at most $(1+2g)E$.
+For $M$ the larger of $2y$ and the peak free output on a compact invariant set,
+\lean{EnvZComplexPeak}{72}{split_upper} gives $L\le(M/y)gE$.
+If $M>2y$ then $M\le y+2E+(M/y)gE$, impossible by the pool bound.
+Thus \gc{lean/ResidenceWeightedPeak.lean\#L10}{$L\le2gE$}, and the preceding endpoint proof applies with $G=2g$.
+
+Put $D_0=(B+m)(W+H)+AW$. From $Bz=Aa+mX$ and $Wh=kay$ obtain
+\gc{lean/ResidenceWeightedRates.lean\#L14}{$X/Z\le B(W+H)/D_0$ and $h/Z\le BH/D_0$}.
+Take $g=1/2$ and $\gamma=X/Z$. Then $h,c\le E$ give the free pool bounds and
+$\nu\le q$ gives \gc{lean/ResidenceWeightedRates.lean\#L44}{$BH(\nu-N)\le K(W+H)q\le KD_0/2$}.
+\end{proof}
+The $13E$ test leaves transfer kinetics unrestricted. It compares chemical exit $K$ with ADP capture weighted by
+$H/(W+H)$, an upper bound on the complexed fraction of ADP-bound EnvZ.
+At fixed $P,Q\ge13$ and $m=E=1$, an \gc{lean/ResidenceWeightedFamily.lean\#L35}{exact family} has
+$a=h=u$, $A=16P$, $B=(16P+2)u/0.30$ and $K=100Pu\le1$.
+It \gc{lean/ResidenceWeightedOutside.lean\#L28}{passes this test} while $\alpha\ge1/(20u)$ and $\nu\ge P$
+\gc{lean/ResidenceWeightedGap.lean\#L9}{exclude every preceding unweighted two-pool alternative}.
+Both $\alpha$ and $\nu/K$ become \gc{lean/ResidenceWeightedGap.lean\#L40}{unbounded} as $u\downarrow0$.
+The \gc{337_weighted_pools.md}{rates vary} and no uniform relaxation time follows.
 
 \begin{corollary}[A test independent of ADP capture]
 Under the abundance and phosphorylation hypotheses of Theorem~\ref{thm:cycletime}, it suffices that for some $G\ge0$,
