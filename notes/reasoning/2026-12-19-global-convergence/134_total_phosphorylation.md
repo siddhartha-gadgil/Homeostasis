@@ -65,3 +65,25 @@ These endpoints correspond to mean fractions reported for two
 different treatments by [Barbieri, Wu and Stock](https://pmc.ncbi.nlm.nih.gov/articles/PMC3646996/).
 This is a compatibility calculation. It does not infer that the
 treatments change k or that the rates fit the cells.
+
+## Lean coverage and strict ordering
+
+[RegulatorReserve](lean/RegulatorReserve.lean) proves the reserve and its
+growth dependence. [OutputExact](lean/OutputExact.lean) proves the exact
+feasibility and uniqueness test. [OutputRange](lean/OutputRange.lean)
+proves downward feasibility and the stable interval of assay fractions.
+Run `bash lean/check_chemical.sh` from this directory to check these results.
+
+[OutputMono](lean/OutputMono.lean) proves a stronger ordering directly.
+Compare any two positive equilibria with the same totals, growth rate
+and rates other than k. Assume positive growth. No ordering of the
+reaction rates or lower bound on the output is needed.
+
+For $u_1<u_2$, if $h_1\le h_2$ then $c_1<c_2$, $r_1>r_2$ and
+$p_1<p_2$, contradicting the common sensor budget. Thus $h_2<h_1$.
+If $r_1\le r_2$ then $c_2<c_1$ and $p_2<p_1$, again impossible.
+So $r_2<r_1$ and $y_1<y_2$. Dividing the phosphate balance by h
+shows that $c/h$ strictly increases, and hence so do $p/h$, $t/h$,
+$z/h$ and $a/h$. The binding balance gives
+$k=(N+O+m)/[(a/h)y]$, proving $k_2<k_1$. Lean uses cross multiplication.
+The continuity and endpoint limit above remain informal.
