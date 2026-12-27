@@ -33,13 +33,16 @@ theorem low (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) (hm : 0 ≤ m)
   have sharp := capped hk he hm limited weak hs hw (flux S hs)
   refine SlowCore.collapse hk he hr hm hs (SlowCore.graph (t := t) hs hm pq pb pg pd pf pw ?_) hw
   intro x hx p hp
-  have eff : 2*q ≤ k 6+k 7 ∨ (2*w ≤ t ∧ 2*q ≤ k 5*x 4) := by
-    refine exit.imp_right fun e => ⟨e.1,e.2.trans (mul_le_mul_of_nonneg_left ?_ (hk 5).le)⟩
-    have a : x 0+x 1+x 2+x 3+x 5+x 7 = E := congrFun (hs.totals x hx) 0
-    have r : x 4+x 5+x 6+x 7 = R := congrFun (hs.totals x hx) 1
-    have n := hs.nonneg x hx
-    linarith only [a,r,sharp x hx,n 0,n 1,n 2,n 3]
-  apply forces hk hs hx hp pb pg pd pf pw hf hd hg hb pt pq tb safe eff slow j1 j2 o (out p hp)
+  have free (z : Species) (hz : z ∈ S) : R-E-headroom k ρ ≤ z 4+z 3 := by
+    have a : z 0+z 1+z 2+z 3+z 5+z 7 = E := congrFun (hs.totals z hz) 0
+    have r : z 4+z 5+z 6+z 7 = R := congrFun (hs.totals z hz) 1
+    have n := hs.nonneg z hz
+    linarith only [a,r,sharp z hz,n 0,n 1,n 2,n 3]
+  have eff : 2*q ≤ k 6+k 7 ∨ (2*w ≤ t ∧ 2*q ≤ k 5*(x 4+p 3+p 4+x 3)/2) := by
+    refine exit.imp_right fun e => ⟨e.1,?_⟩
+    linarith only [e.2,mul_le_mul_of_nonneg_left (free x hx) (hk 5).le,
+      mul_le_mul_of_nonneg_left (free p hp) (hk 5).le]
+  apply forces (le_refl q) hk hs hx hp pb pg pd pf pw hf hd hg hb pt pq tb safe eff slow j1 j2 o (out p hp)
   have h := load_bound (H := ceiling k) hk he hm hs hw (flux S hs)
     pb pg pd pf (le_refl (0:ℝ)) (by simpa using hf) (by simpa using hd)
     hg hb (fun z hz => by simpa using mul_nonneg pf.le (sub_nonneg.mpr (out z hz))) x hx
