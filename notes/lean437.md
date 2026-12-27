@@ -1,9 +1,10 @@
 # Lean 4.37.0 compatibility and benchmarks
 
-The test worktree pairs Lean and Tau Ceti v4.37.0 with the Mathlib revision
+The upgrade pairs Lean and Tau Ceti v4.37.0 with the Mathlib revision
 from Tau Ceti. As of 27 December 2026 this was the newest matched stable
 pair. Lean 4.37.1 had no corresponding Tau Ceti tag.
 
+The theory server passed `lake build --try-cache --wfail theory_loop`.
 The library passed `lake build --try-cache --wfail LeanTheory` and
 `lake env lean scripts/check_axioms.lean` (14,368 declarations).
 The standalone proofs in [the convergence directory](reasoning/2026-12-19-global-convergence/lean/)
@@ -12,7 +13,7 @@ also have independent checks. Run these from that directory after the library bu
 - `bash check_box.sh --both` checks both earlier rate families.
 - `bash check_nine.sh --success` checks the nine-ray and slow-dissociation proofs.
 - `bash check_observable.sh` checks the connected limit set and scalar observations.
-- `bash check_chemical.sh` checks the estimates for the equilibrium association coefficient.
+- `bash check_chemical.sh` checks the association bounds, strict ordering, continuous inverse and exact phosphorylation ceiling.
 
 The [observable theorem](reasoning/2026-12-19-global-convergence/lean/Observable.lean)
 uses Tau Ceti's compact lifting result to link accumulation values of a
