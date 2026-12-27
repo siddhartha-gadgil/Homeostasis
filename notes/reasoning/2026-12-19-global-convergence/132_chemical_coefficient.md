@@ -149,4 +149,8 @@ lift using $\eta=F/(D+C)$. Since $a+z+h\ge0$, this puts each starting
 vector in the old cone. Its first five derivatives are independent of
 the transfer dissociation rate, so the old comparison at $FK/D$ suffices
 for these coordinates. The two lift inequalities use the true rates.
-These checks are partial and do not yet establish the convergence theorem.
+The [cost-one step](lean/ChemicalStep.lean) and
+[both additional families](lean/ChemicalPair.lean) give the
+[adjusted base step](lean/ChemicalBase.lean). These checks are partial.
+They still need to be applied to the secant equation at a positive
+equilibrium to obtain the convergence theorem.

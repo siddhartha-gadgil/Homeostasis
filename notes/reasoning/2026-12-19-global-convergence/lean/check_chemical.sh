@@ -5,11 +5,15 @@ src=$(cd "$(dirname "$0")" && pwd)
 cd "$src/../../../.."
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
+lake build --try-cache TauCeti.Analysis.Normed.Module.Convex
 path=$(lake env printenv LEAN_PATH)
 export LEAN_PATH="$out:$path"
-for module in NineRates NineCapture NineCorner SuccessRates SuccessCorner SuccessCost SuccessCone ChemicalRates ChemicalCost ChemicalCone; do
+modules="ConvexFlow NineRates NineCapture NineCorner NineCone NineBody NineGauge NineLift NineStep NineProject NineBase"
+modules+=" SuccessRates SuccessCorner SuccessCost SuccessCone SuccessBody SuccessGauge SuccessLift SuccessMix SuccessStep SuccessProject"
+modules+=" ChemicalRates ChemicalCost ChemicalCone ChemicalStep ChemicalPair ChemicalBase"
+for module in $modules; do
   lean -R "$src" -o "$out/$module.olean" "$src/$module.lean" | tee "$out/$module.log"
 done
-for name in bounds floor_le top_lift cone; do
+for name in bounds floor_le top_lift cone corner_step single_step pair_step Config.base_safe; do
   grep -Fxq "'GlobalEnvZ.Chemical.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out"/*.log
 done
