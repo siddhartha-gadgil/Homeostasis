@@ -25,9 +25,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo d11ba57977aee2b581f304e7d1401925ad13206d/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 30c2b84ead4aaf9f69404782dd3c9f2e8461cf23/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo d11ba57977aee2b581f304e7d1401925ad13206d/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 30c2b84ead4aaf9f69404782dd3c9f2e8461cf23/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -371,9 +371,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo d11ba57977aee2b581f304e7d1401925ad13206d/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 30c2b84ead4aaf9f69404782dd3c9f2e8461cf23/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo d11ba57977aee2b581f304e7d1401925ad13206d/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 30c2b84ead4aaf9f69404782dd3c9f2e8461cf23/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -1011,7 +1011,7 @@ The earlier \record{growth-stability}{computations/certify.py}{adaptive
 certificate} gives an alternative check. Lean verifies the
 Routh--Hurwitz implication used above.
 \proofs{\lean{EnvZGrowthResolvent}{100}{Jacobian.sextic},
-\href{\repo d11ba57977aee2b581f304e7d1401925ad13206d/LeanTheory/Certificates/RouthHurwitz6.lean\#L204}{\texttt{isHurwitz\_of\_charpoly6}},
+\href{\repo 30c2b84ead4aaf9f69404782dd3c9f2e8461cf23/LeanTheory/Certificates/RouthHurwitz6.lean\#L204}{\texttt{isHurwitz\_of\_charpoly6}},
 \lean{EnvZGrowthResolvent}{114}{Jacobian.of_four_minors},
 \lean{EnvZGrowthMinors}{153}{Jacobian.of_three_minors},
 \lean{EnvZGrowthThird}{199}{Jacobian.of_two_minors}.}
@@ -3655,8 +3655,8 @@ functional argument above excludes a positive maximum. The closed result follows
 \gc{lean/NineLift.lean\#L40}{output binding}, \gc{lean/NineProject.lean\#L43}{projections},
 \gc{lean/NineCone.lean\#L23}{cone}, \gc{lean/NineCorner.lean\#L33}{trapezoid},
 \gc{lean/NineStep.lean\#L38}{corrected step}, \gc{lean/NineBase.lean\#L77}{base drift},
-\gc{lean/NineSecant.lean\#L71}{secant equation}, \gc{lean/NineGlobal.lean\#L43}{decay},
-\gc{lean/NineGlobal.lean\#L60}{attractor}, \gc{lean/NineGlobal.lean\#L91}{nine\_global},
+\gc{lean/NineSecant.lean\#L71}{secant equation}, \gc{lean/NineGlobal.lean\#L59}{decay},
+\gc{lean/NineGlobal.lean\#L105}{attractor}, \gc{lean/NineGlobal.lean\#L114}{nine\_global},
 \gc{lean/NineEquilibrium.lean\#L9}{setpoint}, \gc{lean/NineEquilibrium.lean\#L41}{closed equilibrium},
 \gc{lean/NineKernel.lean\#L7}{frozen drift}, \gc{lean/NineKernel.lean\#L48}{injectivity},
 \gc{lean/NineClosed.lean\#L11}{closed attractor}, \gc{lean/NineClosed.lean\#L59}{closed\_global},
@@ -3730,7 +3730,7 @@ Both certificates can be replayed with \gc{lean/check_nine.sh}{\texttt{check\_ni
 \gc{lean/SuccessProject.lean\#L75}{projections}, \gc{lean/SuccessMix.lean\#L11}{mixtures},
 \gc{lean/SuccessCost.lean\#L77}{allocation}, \gc{lean/SuccessPair.lean\#L9}{paired step},
 \gc{lean/SuccessBase.lean\#L60}{base\_safe}, \gc{lean/SuccessOrder.lean\#L12}{certificate},
-\gc{lean/NineGlobal.lean\#L43}{decay}, \gc{lean/NineOrder.lean\#L12}{Certificate.global},
+\gc{lean/NineGlobal.lean\#L59}{decay}, \gc{lean/NineOrder.lean\#L12}{Certificate.global},
 \gc{lean/SuccessOrder.lean\#L28}{Success.rate\_order}.}
 
 \Needspace{13\baselineskip}
@@ -3825,23 +3825,72 @@ the closed balances give $E=p_*+(1+JT_0+J/O)c_*$ and $c_*<I-Y$.
 \gc{lean/ChemicalTotals.lean\#L71}{via\_closed}, \gc{lean/ChemicalTotals.lean\#L95}{totals},
 \gc{lean/check_chemical.sh}{\texttt{check\_chemical.sh}}.}
 
-The following deduction and examples are analytical. Checking the first test at $m=(J+O)/4$ gives convergence for every growth rate by monotonicity
-below that cutoff and Section~\ref{sec:area} above it. The latter argument does not extend the norm estimate.
+\Needspace{16\baselineskip}
+\textbf{How dilution offsets a deficit in binding.} Even if the free EnvZ-P pool is too small
+to meet the last test, growth dilutes deviations in all eight pools at once. The following
+estimate quantifies how much of that damping remains available to force convergence.
+\begin{theorem}[A growth cutoff from the transfer deficit]\label{thm:chemicalcut}
+Keep the first-order comparisons of Theorem~\ref{thm:effectiveexit}, omitting $U+bp_*\ge V$.
+Set $B_*=1+F/D$ and $M=B_*(V-U)_+$. At any positive equilibrium put $\xi=(V-U-bp_*)_+$.
+On its prescribed totals a polyhedral norm of the deviations satisfies
+\[
+ \|x(\tau)\|\le e^{-(m-B_*\xi)(\tau-s)}\|x(s)\|\qquad(0\le s\le\tau).
+\]
+If $m>B_*\xi$, the equilibrium is globally asymptotically stable, with uniform attraction
+on compact sets of nonnegative starts. This holds for all $E,I,b,k>0$ whenever $m>0$ and
+$m\ge M$, where $M\le(J+O)/4$. Checking the first totals test above at $M$ or any larger
+rate suffices for all growth rates, with the usual closed classification.
+\end{theorem}
+\begin{proof}
+Use the preceding ball with $v=bp_*+\xi$. Throughout this ball $|w-c|\le B_*$.
+Indeed on the cone, $B_*\theta=1$, $B_*\ge1+\eta$ and the weight bound give
+\[
+ 0\le w-c\le w+H\le B_*[a+(z+\gamma h)+\theta(t+\sigma h)+h+w]\le B_* .
+\]
+On the other generators $|w-c|\le1$. The strip is closed, convex and symmetric, so
+$P x=((c-w)/B_*)e_c$ maps the ball into itself. Increasing $v$ added $\xi(w-c)e_c$
+to the drift. Adding $B_*\xi(Px-x)$ to this modified drift cancels that change
+and subtracts $B_*\xi x$ from the true secant drift before dilution. This extra
+Euler step preserves the ball by convexity. Applying the gauge comparison to
+$e^{(m-B_*\xi)\tau}x(\tau)$ proves the bound. Strict decay excludes a positive
+maximum on the compact core of complete limiting trajectories, giving stability and attraction
+also from displaced totals. For $m>0$ a positive equilibrium exists, and $bp_*>0$
+ensures strict decay even at $m=M>0$.
 
-Take $N=O=C=F=b=k=1$, $J=1/2$, $B=10$, $D=5$, $A=2$. With $E=24$, $I=1$ and $m\le3/8$, we have $V=1/4$ and
-$T_m\le39.25$, so the totals test holds for every $U>0$.
-In this example the effective supply stays at $1/6$ as closed transfer success tends to one.
+To bound $B_*V$ put $j=J/K\le1/4$. Since $J+O\le K$, $F\le O\le(J+O)(1-j)$.
+Also $(J+C)/(D+C)\le(j+1/2)/3$ and $B_*\le1+2O/(5K)\le1+2(1-j)/5$.
+The first term in $B_*V$ is at most $(J+O)/4$ since
+\[
+ 60\left[\frac14-(1-j)\frac{j+1/2}{3}\left(1+\frac{2(1-j)}5\right)\right]
+ =(1-5j)^2+j^2(7-8j)\ge0 .
+\]
+The second is at most $(2J/5)(1+2O/(5K))\le2J/5+O/25\le(J+O)/4$.
+Finally the required sensor total is nondecreasing in $m$, so one check covers
+all smaller rates and the cutoff covers larger ones.
+\end{proof}
+\proofs{\gc{lean/ChemicalNorm.lean\#L14}{regulator}, \gc{lean/ChemicalNorm.lean\#L75}{correction},
+\gc{lean/ChemicalNorm.lean\#L88}{shift\_safe}, \gc{lean/NineGlobal.lean\#L11}{decay\_shift},
+\gc{lean/NineGlobal.lean\#L76}{attractor\_shift}, \gc{lean/ChemicalLoss.lean\#L18}{decay\_with\_loss},
+\gc{lean/ChemicalLoss.lean\#L29}{stable\_with\_loss}, \gc{lean/ChemicalLoss.lean\#L49}{beyond\_cutoff},
+\gc{lean/ChemicalBound.lean\#L11}{scalar bound}, \gc{lean/ChemicalBound.lean\#L55}{cutoff\_le},
+\gc{lean/ChemicalBound.lean\#L75}{monotonicity}, \gc{lean/ChemicalBound.lean\#L92}{all\_growth}.}
+
+Take $N=O=C=F=b=k=1$, $J=1/2$, $B=10$, $D=5$, $A=2$. For $I=1$ we have $V=1/4$,
+$M\le3/10$ and $T_{3/10}=194/5$. Thus $E\ge1+[1+(194/5)(13/10)]/4=693/50$
+suffices for every $U>0$ and $m\ge0$. The effective supply stays at $1/6$ as closed
+transfer success tends to one.
 
 This example reverses the abundance imbalance measured in MC4100 \cite{CI}. At zero growth one can instead set $E=1$,
 $I=35$ and $k=1/(15\cdot34.99)$. Then $y_*=34.99$, $c_*<0.01$ and $p_*=1-20c_*>0.8$. This choice presupposes
 almost complete OmpR phosphorylation, far above the fractions
 discussed in Section~\ref{sec:threshold}. The example demonstrates the
 kinetic possibility without establishing that cells occupy this regime.
+\proofs{\gc{lean/ChemicalExamples.lean\#L15}{sample bounds}, \gc{lean/ChemicalExamples.lean\#L23}{sample\_growth},
+\gc{lean/ChemicalExamples.lean\#L35}{sample\_closed}.}
 
 \Needspace{16\baselineskip}
 \subsection*{Rapid capture by abundant free OmpR}
-Each free EnvZ-P molecule encounters free OmpR at rate
-$br_*$ at equilibrium. This rate can be large even if the
+Each free EnvZ-P molecule encounters free OmpR at rate $br_*$ at equilibrium. This rate can be large even if the
 sensor is scarce and most regulator remains unphosphorylated.
 
 \begin{theorem}[Free regulator and phosphate transfer]\label{thm:freecapture}
@@ -3849,70 +3898,51 @@ In Theorem~\ref{thm:slowdissociation} replace $U\ge FK/D$ by
 \[
  J\le O/2,\qquad br_*\ge G:=\max\left\{O,2J+\frac{2CF}{D+F-J}\right\}
 \]
-at a positive equilibrium. The same convergence and exponential
-norm conclusions hold. In particular, $b(I-E-Y)\ge G$
+at a positive equilibrium. The same convergence and exponential norm conclusions hold. In particular, $b(I-E-Y)\ge G$
 suffices for the binding condition at every growth rate.
 \end{theorem}
 
-Indeed $y_*\le Y$ and $c_*+h_*\le E$, so the free pool
-$r_*=I-y_*-c_*-h_*$ is at least $I-Y-E$.
-The \gc{133_regulator_capture.md}{proof} uses
-$b\Delta(pr)=g\Delta p+bp\Delta r$ with $g=br_*$.
-In deviation coordinates put $X=a+z+t+h$ and
-$\delta=2F/(D+F-J)$. On the five base directions use
-$-2X+\delta t\le c\le w$. At the lower endpoint the
-undiluted drift satisfies
+Indeed $y_*\le Y$ and $c_*+h_*\le E$, so the free pool $r_*=I-y_*-c_*-h_*$ is at least $I-Y-E$.
+The \gc{133_regulator_capture.md}{proof} uses $b\Delta(pr)=g\Delta p+bp\Delta r$ with $g=br_*$.
+In deviation coordinates put $X=a+z+t+h$ and $\delta=2F/(D+F-J)$. On the five base directions use
+$-2X+\delta t\le c\le w$. At the lower endpoint the undiluted drift satisfies
 \[
  (c+2X-\delta t)'=(g-2J)(X-\delta t)+U(2X-\delta t)-\delta Cz .
 \]
-The $z$ direction requires $g\ge2J+C\delta$.
-The other part of the norm uses $U+g\ge O$, giving the
-two terms in $G$.
+The $z$ direction requires $g\ge2J+C\delta$. The other part of the norm uses $U+g\ge O$, giving the two terms in $G$.
 
-Take the same first-order rates as above, $b=E=1$, $I=35$
-and $k=1/120$. Now $Y=8$ and $br_*\ge26$ exceeds $G=15/11$
-for every $U>0$ and $m\ge0$. At zero growth $y_*/I=8/35$.
-Since $p_*=1-20c_*$ and $h_*=c_*/2$, counting bound output
+Take the same first-order rates as above, $b=E=1$, $I=35$ and $k=1/120$. Now $Y=8$ and $br_*\ge26$ exceeds $G=15/11$
+for every $U>0$ and $m\ge0$. At zero growth $y_*/I=8/35$. Since $p_*=1-20c_*$ and $h_*=c_*/2$, counting bound output
 as well gives
 \[
  \frac{8}{35}<\frac{y_*+h_*}{I}<\frac{8.025}{35}.
 \]
-Thus near-certain phosphate transfer per encounter can coexist
-with moderate phosphorylation of the regulator pool. The
-abundance ratio is motivated by MC4100 \cite{CI}. Neither
-that ratio nor the phosphorylation fractions in
+Thus near-certain phosphate transfer per encounter can coexist with moderate phosphorylation of the regulator pool. The
+abundance ratio is motivated by MC4100 \cite{CI}. Neither that ratio nor the phosphorylation fractions in
 Section~\ref{sec:threshold} establish the required kinetics.
 
 \Needspace{14\baselineskip}
 \begin{corollary}[A test independent of regulator abundance]
-Keep the first-order hypotheses of Theorem~\ref{thm:freecapture}
-and put $m_0=(J+O)/4$. If
+Keep the first-order hypotheses of Theorem~\ref{thm:freecapture} and put $m_0=(J+O)/4$. If
 \[
  bE\ge V\left[1+T_{m_0}(m_0+G)+(1+J/O)G/J\right],
 \]
-there is global convergence for all $I,k,U>0$ and $m\ge0$,
-with the usual closed boundary convention.
+there is global convergence for all $I,k,U>0$ and $m\ge0$, with the usual closed boundary convention.
 \end{corollary}
 
-For $m\le m_0$, failure of both equilibrium tests implies
-$v=bp_*<V$ and $g=br_*<G$. But
+For $m\le m_0$, failure of both equilibrium tests implies $v=bp_*<V$ and $g=br_*<G$. But
 \[
  bc_*=\frac{gv}{U+J+m},\quad Ft_*=(J+m)c_*+mp_*,
  \quad Oh_*\le Jc_*,\quad a_*+z_*+t_*\le T_m Ft_* .
 \]
-Summing gives $bE$ strictly below the stated bound.
-For larger $m$ apply Section~\ref{sec:area}.
-At the first-order rates of the example, $bE\ge19$ suffices.
-Here $bE$ is the largest possible association rate per free
-OmpR if all sensor were phosphorylated and free. The test
-requires no estimate of that free fraction.
+Summing gives $bE$ strictly below the stated bound. For larger $m$ apply Theorem~\ref{thm:chemicalcut}.
+At the first-order rates of the example, $bE\ge19$ suffices. Here $bE$ is the largest possible association rate per free
+OmpR if all sensor were phosphorylated and free. The test requires no estimate of that free fraction.
 
 \Needspace{19\baselineskip}
 \subsection*{Matching total phosphorylation at positive growth}
-In the model, total phosphorylated regulator includes both free
-and bound OmpR-P. Fix growth, protein totals and every kinetic
-constant except $k$, the association constant for OmpR-P binding
-to ADP-bound EnvZ. How much of the observed variation could
+In the model, total phosphorylated regulator includes both free and bound OmpR-P. Fix growth, protein totals and every kinetic
+constant except $k$, the association constant for OmpR-P binding to ADP-bound EnvZ. How much of the observed variation could
 this single parameter reproduce in the model?
 
 \begin{theorem}[Total phosphorylated regulator]\label{thm:totaloutput}
@@ -3920,72 +3950,53 @@ Assume $CF\le BO$, $m>0$, $E,I,b>0$ and set
 \[
  T=\frac1F+\left(1+\frac B{A+m}\right)\frac{D+F+m}{CF}.
 \]
-For a target $E<u<I$ put $c_0=mu/J$.
-There is a unique $k>0$ giving $y_*+h_*=u$ when
-$c_0<I-u$ and
+For a target $E<u<I$ put $c_0=mu/J$. There is a unique $k>0$ giving $y_*+h_*=u$ when $c_0<I-u$ and
 \[
  E>E_0(u):=c_0+p_0+T[(J+m)c_0+mp_0],
  \qquad p_0=\frac{(U+J+m)c_0}{b(I-u-c_0)} .
 \]
-Otherwise no such $k$ exists. The selected $k$ decreases strictly
-with $u$ on the feasible interval.
+Otherwise no such $k$ exists. The selected $k$ decreases strictly with $u$ on the feasible interval.
 
 Under the first-order hypotheses of Theorem~\ref{thm:freecapture},
-$b(I-u-E)\ge G$ ensures convergence from every initial mixture
-to the selected equilibrium. Moreover,
+$b(I-u-E)\ge G$ ensures convergence from every initial mixture to the selected equilibrium. Moreover,
 \[
  b\left[I-\frac{E(J+m)}{m[1+T(J+m)]}\right]\ge G
 \]
 guarantees global convergence for \emph{every} $k>0$.
 \end{theorem}
 
-The \gc{134_total_phosphorylation.md}{proof} reconstructs the state
-from $h$ at fixed $u$. Write
+The \gc{134_total_phosphorylation.md}{proof} reconstructs the state from $h$ at fixed $u$. Write
 \[
  c=\frac{Oh+mu}{J},\quad p=\frac{(U+J+m)c}{b(I-u-c)},\quad
  Ft=(J+m)c+mp,\quad
  E=c+p+T Ft+\frac{A}{A+m}h .
 \]
-Here $Cz=(D+F+m)t$ and $(A+m)a=Bz-mh>0$ since $CF\le BO$.
-The required sensor total increases strictly from $E_0(u)$
-at $h=0$. It exceeds $E$ by $h=u$ because $u>E$, or
-diverges earlier as $I-u-c$ tends to zero. The unique root
-gives $k=(N+O+m)h/[a(u-h)]$. This function of $u$ is
-continuous by strict increase of the sensor cost in $h$ and
-injective by uniqueness of equilibrium. It
-tends to zero at the upper endpoint $E_0(u)=E$ since $h$ tends
-to zero there. The interval follows from strict increase of
-$E_0$ up to its pole.
+Here $Cz=(D+F+m)t$ and $(A+m)a=Bz-mh>0$ since $CF\le BO$. The required sensor total increases strictly from $E_0(u)$
+at $h=0$. It exceeds $E$ by $h=u$ because $u>E$, or diverges earlier as $I-u-c$ tends to zero. The unique root
+gives $k=(N+O+m)h/[a(u-h)]$. This function of $u$ is continuous by strict increase of the sensor cost in $h$ and
+injective by uniqueness of equilibrium. It tends to zero at the upper endpoint $E_0(u)=E$ since $h$ tends
+to zero there. The interval follows from strict increase of $E_0$ up to its pole.
 
-For convergence use $r=I-u-c>I-u-E$. For the last assertion,
-$E\ge[1+T(J+m)]c$ and $u\le Jc/m$ give the stated lower
-bound on $br$ directly. This lower bound increases with growth
-since both $m/(J+m)$ and $mT$ increase.
+For convergence use $r=I-u-c>I-u-E$. For the last assertion, $E\ge[1+T(J+m)]c$ and $u\le Jc/m$ give the stated lower
+bound on $br$ directly. This lower bound increases with growth since both $m/(J+m)$ and $mT$ increase.
 
-Take the preceding $35$-fold example with $U=0.01$,
-$m=0.001$ and $k$ variable. The lower bound on free OmpR
-exceeds $9$, so convergence holds for every $k$ at this and
-all larger growth rates. At $m=0.001$, $E_0(8.05)\simeq0.315$ and
-$E_0(9.45)\simeq0.370$, both below $E=1$.
-Thus varying $k$ alone gives every fraction from $23\%$ to
+Take the preceding $35$-fold example with $U=0.01$, $m=0.001$ and $k$ variable. The lower bound on free OmpR
+exceeds $9$, so convergence holds for every $k$ at this and all larger growth rates. At $m=0.001$, $E_0(8.05)\simeq0.315$ and
+$E_0(9.45)\simeq0.370$, both below $E=1$. Thus varying $k$ alone gives every fraction from $23\%$ to
 $27\%$ at positive growth. These endpoints are the reported
 means after procaine and sucrose treatment respectively
 \cite{BWS}. The calculation establishes compatibility with the
 two fractions. The counts and fractions come from different strains.
-The calculation does not identify which rates the treatments
-changed or place the experiments at the assumed growth rate.
+The calculation does not identify which rates the treatments changed or place the experiments at the assumed growth rate.
 
 \Needspace{15\baselineskip}
 \subsection*{Slow and rapid capture with rare dissociation}
-The rate $g=br_*$ measures how quickly phosphorylated EnvZ
-binds free OmpR. Slow capture can limit phosphate delivery
-even when almost every complex that forms delivers phosphate.
-The next result covers both extremes of capture speed at the
+The rate $g=br_*$ measures how quickly phosphorylated EnvZ binds free OmpR. Slow capture can limit phosphate delivery
+even when almost every complex that forms delivers phosphate. The next result covers both extremes of capture speed at the
 same first-order rates.
 
 \begin{theorem}[A family of capture tests]\label{thm:capturefamily}
-Keep the first-order hypotheses of Theorem~\ref{thm:freecapture}
-and assume $Fd\le J$, where
+Keep the first-order hypotheses of Theorem~\ref{thm:freecapture} and assume $Fd\le J$, where
 \[
  d=\frac C{D+F-K+C},\qquad f=\frac{CF}{D+F-J}.
 \] At a positive
@@ -3997,49 +4008,34 @@ equilibrium suppose that some $q\in[1-J/O,2]$ satisfies
  \delta=\frac{qF}{D+F-J}.
  \end{gathered}
 \]
-Then the global convergence and exponential norm conclusions
-of Theorem~\ref{thm:rateorder} hold. In particular, $U\ge f$
-suffices at all abundances, association constants and growth
-rates. Take $q=1$ for $g\le J$, $q=g/J$ for $J\le g\le2J$
+Then the global convergence and exponential norm conclusions of Theorem~\ref{thm:rateorder} hold. In particular, $U\ge f$
+suffices at all abundances, association constants and growth rates. Take $q=1$ for $g\le J$, $q=g/J$ for $J\le g\le2J$
 and $q=2$ above $2J$.
 \end{theorem}
 
-The \gc{135_nucleotide_weights.md}{proof} uses the interval
-$-qX+\delta t\le c\le w$ on the five base directions of
-Theorem~\ref{thm:freecapture}. At its lower endpoint the
-$z$ and $t$ directions give the two inequalities respectively.
-For the other directions the norm assigns different weights
-to free and ATP-bound EnvZ. For a unit sensor pool
-$a+z+t=1$ with phosphate acquisition followed by immediate
-return to $z$, these weights satisfy
+The \gc{135_nucleotide_weights.md}{proof} uses the interval $-qX+\delta t\le c\le w$ on the five base directions of
+Theorem~\ref{thm:freecapture}. At its lower endpoint the $z$ and $t$ directions give the two inequalities respectively.
+For the other directions the norm assigns different weights to free and ATP-bound EnvZ. For a unit sensor pool
+$a+z+t=1$ with phosphate acquisition followed by immediate return to $z$, these weights satisfy
 \[
  (\tau z+s t)'=A\tau-Ft,\qquad
  \tau=\frac{CF}{AC+(D+F)(A+B)},\quad s=\frac{A+B+C}{C}\tau .
 \]
-This identity offsets the varying phosphate flux in the
-derivative of the norm.
+This identity offsets the varying phosphate flux in the derivative of the norm.
 
 The gain $g+J-g/q-Jq$ in the first inequality is maximal at $\sqrt{g/J}$ if this
-lies in the interval and at the nearer endpoint otherwise.
-In the preceding example $J=1/2$ and $f=2/11$. For
-$q=1/2$ and $g\le1/4$ the test becomes $U+1/4-g\ge2/11$. Thus
-$bI\le3/44$ guarantees convergence for every $U>0$ and
-$m\ge0$ since $r_*\le I$. On the rapid side the optimal
-choice at $g=(\sqrt{1/2}+\sqrt{2/11})^2$ gives a gain of
-$2/11$. This $q=1+2/\sqrt{11}$ also satisfies $q-1>\delta$,
-so both inequalities persist for every larger $g$. For small $U$
-there is a gap between these sufficient ranges. At $g=J$
-the largest gain is zero. Failure of the test there gives
+lies in the interval and at the nearer endpoint otherwise. In the preceding example $J=1/2$ and $f=2/11$. For
+$q=1/2$ and $g\le1/4$ the test becomes $U+1/4-g\ge2/11$. Thus $bI\le3/44$ guarantees convergence for every $U>0$ and
+$m\ge0$ since $r_*\le I$. On the rapid side the optimal choice at $g=(\sqrt{1/2}+\sqrt{2/11})^2$ gives a gain of
+$2/11$. This $q=1+2/\sqrt{11}$ also satisfies $q-1>\delta$, so both inequalities persist for every larger $g$. For small $U$
+there is a gap between these sufficient ranges. At $g=J$ the largest gain is zero. Failure of the test there gives
 no evidence of oscillations.
 
 \Needspace{17\baselineskip}
 \subsection*{Every capture speed at every growth rate}
-Changing $b$ affects how often free EnvZ-P binds OmpR.
-Changing $U$ affects how often the resulting complex delivers
-phosphate before dissociating. The next theorem allows both
-constants to vary independently while ADP binding is about ten
-times as fast as ATP binding and catalytic transfer about half
-as fast as phosphate removal.
+Changing $b$ affects how often free EnvZ-P binds OmpR. Changing $U$ affects how often the resulting complex delivers
+phosphate before dissociating. The next theorem allows both constants to vary independently while ADP binding is about ten
+times as fast as ATP binding and catalytic transfer about half as fast as phosphate removal.
 
 \begin{theorem}[All growth rates near unequal first-order rates]\label{thm:closedcapture}
 There is an $\epsilon>0$ such that
@@ -4047,61 +4043,39 @@ There is an $\epsilon>0$ such that
  \left\|F^{-1}(A,B,C,D,J,N,O)-(2,10,1,5,1/2,1,1)\right\|_\infty
  \le\epsilon
 \]
-implies global convergence for every $U,b,k,E,I>0$ and $m\ge0$,
-with the closed convention of Section~\ref{sec:boundary}.
+implies global convergence for every $U,b,k,E,I>0$ and $m\ge0$, with the closed convention of Section~\ref{sec:boundary}.
 At the centre of this neighbourhood and $m>0$ the exponential
 estimate of Theorem~\ref{thm:rateorder} holds on prescribed totals.
 \end{theorem}
 
-In particular, for the rates used to illustrate
-Theorem~\ref{thm:totaloutput} we can vary both protein abundances,
-growth and $k$ without first checking how much OmpR remains free.
-At positive growth the whole sensor titration curve of
+In particular, for the rates used to illustrate Theorem~\ref{thm:totaloutput} we can vary both protein abundances,
+growth and $k$ without first checking how much OmpR remains free. At positive growth the whole sensor titration curve of
 Section~\ref{sec:cost}, including its optimum, describes eventual
-free output. Neither the size of the rate neighbourhood nor the
-applicability of these rate ratios to cells is established.
+free output. Neither the size of the rate neighbourhood nor the applicability of these rate ratios to cells is established.
 
 \textbf{Why fixing the equilibrium coefficient matters.}
-The \gc{136_capture_gap.md}{switching obstruction} occurs
-even at fixed $1/3\le g\le7/10$ and $U=1/1000$. Allowing
-$L=ky_*$ to switch between $1/15$ and any smaller positive
-value, together with changes in the coefficient of $\Delta r$
-in the transfer flux, can give a periodic product with a
-multiplier above one
-(\gc{computations/verify_capture_gap.py}{polynomial checks}).
-This precludes a common nonexpanding norm for those switches.
-At the central rates in units $F=1$, the closed positive
-equilibrium fixes $L=1/15$
-throughout, whatever the value of $k$.
+The \gc{136_capture_gap.md}{switching obstruction} occurs even at fixed $1/3\le g\le7/10$ and $U=1/1000$. Allowing
+$L=ky_*$ to switch between $1/15$ and any smaller positive value, together with changes in the coefficient of $\Delta r$
+in the transfer flux, can give a periodic product with a multiplier above one
+(\gc{computations/verify_capture_gap.py}{polynomial checks}). This precludes a common nonexpanding norm for those switches.
+At the central rates in units $F=1$, the closed positive equilibrium fixes $L=1/15$ throughout, whatever the value of $k$.
 
-The \gc{137_fixed_capture.md}{proof} covers $1/15\le g\le13/10$
-with a norm whose ball has
+The \gc{137_fixed_capture.md}{proof} covers $1/15\le g\le13/10$ with a norm whose ball has
 \gc{computations/capture137.json}{171 opposite pairs} of
-generators. The \gc{computations/verify_capture_middle.py}{integer
-and rational checks} verify 712 distinct nonzero images
-under three replacements and the two endpoint Euler steps.
-Affinity in $g$ gives the entire interval. The face argument
+generators. The \gc{computations/verify_capture_middle.py}{integer and rational checks} verify 712 distinct nonzero images
+under three replacements and the two endpoint Euler steps. Affinity in $g$ gives the entire interval. The face argument
 then gives convergence at the closed centre. Theorem~\ref{thm:capturefamily}
-covers both tails. For nearby rates one checks the underlying
-inequalities directly with $q=0.501$ and $q=1.6$ respectively,
-since some hypotheses of that theorem hold with equality at
-the centre.
+covers both tails. For nearby rates one checks the underlying inequalities directly with $q=0.501$ and $q=1.6$ respectively,
+since some hypotheses of that theorem hold with equality at the centre.
 
 \textbf{Uniformity at slow growth.}
-Suppose convergence fails along a sequence tending to the
-closed centre. Scale $E=1$. Using both expansions of
-$\Delta(bpr)$ restricts the sequence to the middle interval
-and $U+bp_*<2$. The balances and the output bound then give
-$L\to1/15$. Normalize deviations by their maximum norm on
-each limit set. On bounded time intervals before a maximum
-the norm tends uniformly to one, since its possible rate of
-increase tends to zero. The balances force some interval on
-which the actual ADP-bound sensor concentration stays bounded
-away from zero. If $k$ diverges, rapid binding there drives
-the normalized output deviation to zero. Projecting onto
-$\Delta y=0$ along the binding reaction preserves the norm
-ball. Both the finite-rate generator and this projected
-generator have trivial kernel. A constant positive norm on
+Suppose convergence fails along a sequence tending to the closed centre. Scale $E=1$. Using both expansions of
+$\Delta(bpr)$ restricts the sequence to the middle interval and $U+bp_*<2$. The balances and the output bound then give
+$L\to1/15$. Normalize deviations by their maximum norm on each limit set. On bounded time intervals before a maximum
+the norm tends uniformly to one, since its possible rate of increase tends to zero. The balances force some interval on
+which the actual ADP-bound sensor concentration stays bounded away from zero. If $k$ diverges, rapid binding there drives
+the normalized output deviation to zero. Projecting onto $\Delta y=0$ along the binding reaction preserves the norm
+ball. Both the finite-rate generator and this projected generator have trivial kernel. A constant positive norm on
 an interval would give a nonzero kernel vector by averaging
 in a face, a contradiction in either case. This proves the result for sufficiently slow growth.
 
@@ -10421,7 +10395,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo d11ba57977aee2b581f304e7d1401925ad13206d/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 30c2b84ead4aaf9f69404782dd3c9f2e8461cf23/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10968,7 +10942,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo d11ba57977aee2b581f304e7d1401925ad13206d/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 30c2b84ead4aaf9f69404782dd3c9f2e8461cf23/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -19307,7 +19281,7 @@ simultaneously at all rational times along almost every trajectory, hence at all
 $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$, also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo d11ba57977aee2b581f304e7d1401925ad13206d/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 30c2b84ead4aaf9f69404782dd3c9f2e8461cf23/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -19627,7 +19601,7 @@ six entries and small enough that $KX>J_0$. All limiting paths inherit this cons
 any point of a limiting path, nonnegativity and two-sided existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo d11ba57977aee2b581f304e7d1401925ad13206d/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 30c2b84ead4aaf9f69404782dd3c9f2e8461cf23/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -19661,8 +19635,8 @@ signal by the resulting skew identities. Thus projecting the derivatives onto th
 there. Apply the frequency estimate with residual penalty from the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo d11ba57977aee2b581f304e7d1401925ad13206d/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo d11ba57977aee2b581f304e7d1401925ad13206d/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 30c2b84ead4aaf9f69404782dd3c9f2e8461cf23/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 30c2b84ead4aaf9f69404782dd3c9f2e8461cf23/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -19845,7 +19819,7 @@ If one positive equilibrium had larger $a$, it would have larger $z,t,c,h$. The 
 $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo d11ba57977aee2b581f304e7d1401925ad13206d/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 30c2b84ead4aaf9f69404782dd3c9f2e8461cf23/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
