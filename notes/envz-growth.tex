@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 6ee0511cf834ea67049bc39a449bb78596f2cbef/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 63efa58a80792a7ab9bf012cba16b35b8fbb5c4e/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -2969,7 +2969,40 @@ Now $\lambda=O(k_8)$ gives the bound, and conservation gives a
 \gc{lean/NetSlowCorePlaneGraph.lean\#L55}{continuous inverse} on the image.
 \end{proof}
 Pooled OmpR-P and transfer complex occupancy would distinguish all states of this core.
-The \gc{364_planar_failure.md}{projection} neither describes arbitrary transients nor excludes a cycle.
+The \gc{364_planar_failure.md}{projection} need not describe arbitrary transients.
+
+\begin{corollary}[Directional bounds after correcting the output]
+Under the same hypotheses, decreasing $\delta$ if necessary, put $J=k_8$,
+$\beta=k_{11}/(k_{10}+k_{11})$, $k_1d=1$, $k_3g=k_2d$, $k_5q=k_4g$ and $V=q+g$.
+For $L=(V+d)(a+h)+Vz+qt$ and $v=u-\beta h-\beta k_9uL$, a failure supplies
+a core \gc{lean/NetSlowCoreSignFailure.lean\#L39}{embedded by $(v,c)$} with
+\gc{lean/NetSlowCoreSigns.lean\#L27}{secant bounds}
+\begin{align*}
+ \Delta v\ge0&\implies\Delta v'\le J\Delta v/4+
+ [2J+\beta k_9V((J+m)E+IJ)]|\Delta c|,\\
+ \Delta c\ge0&\implies\Delta c'\le-J\Delta c/2+[k_6(I+E)+J/2]|\Delta v|.
+\end{align*}
+\end{corollary}
+\begin{proof}
+Since $L'=V(Jc+mE)-a-mL$, the \gc{lean/NetSlowCoreCorrect.lean\#L46}{correction cancels}
+the instantaneous removal term in $u'=Jc-k_{11}h-mu$, giving
+\[
+ v'=Jc-mv-\beta k_9Vu(Jc+mE)+\beta R,\qquad R=k_9(ah-u'L).
+\]
+For $D=|\Delta u|+|\Delta c|$, the sensor bound and
+\gc{365_corrected_output.md}{uniform estimates} give
+\gc{lean/NetSlowCoreRemainder.lean\#L54}{$|\Delta v-\Delta u|=O(JD)$} and
+\gc{lean/NetSlowCoreRemainder.lean\#L22}{$|\Delta R|=O(J^2D)$}.
+Thus $D\le2(|\Delta v|+|\Delta c|)$, preserving injectivity.
+If $\Delta v\ge0$, then $-\Delta u\le|\Delta c|$, giving the
+\gc{lean/NetSlowCoreFluxU.lean\#L24}{first bound} by expanding the product.
+If $\Delta c\ge0$, binding and conservation give
+$\Delta c'\le-J\Delta c+k_6(I+E)(|\Delta v|+O(JD))$.
+Since $k_6(I+E)\to0$ along failures, this yields the
+\gc{lean/NetSlowCoreFluxC.lean\#L17}{second bound}.
+\end{proof}
+The diagonal bounds sum to $-J/4$ only on the embedded core. They do not
+control the interior of a putative cycle, so cycle exclusion remains open.
 
 \page{All protein totals near equal rates}
 \label{sec:equal}
