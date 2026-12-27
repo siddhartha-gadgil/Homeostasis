@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 8399958b10ac5420f81d6a04f27c7b99478c7af2/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 0674a618603483e0f8ca9b70131ddf5842fc1920/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -8878,8 +8878,7 @@ Only its transverse part need stay bounded. The \gc{292_continuous.md}{adjoint} 
 
 \begin{corollary}[Area test on concentrations]
 Let $F(x,w)$ be continuous, zero at $w=0$ and unchanged by adding multiples of $f(x)$ to $w$. Over each such set suppose $F$ differentiable at every transverse pair ($\mathcal Cw=0$, $f(x)\wedge w\ne0$).
-Then at one such pair \gc{lean/VariationAreaTest.lean\#L15}{$DF(x,w)[f(x),Df(x)w]=0$}.
-Moreover, on the \gc{lean/VariationSection.lean\#L16}{compact section}
+Then at one such pair \gc{lean/VariationAreaTest.lean\#L15}{$DF(x,w)[f(x),Df(x)w]=0$}. Moreover, on the \gc{lean/VariationSection.lean\#L16}{compact section}
 $x\in S,\ \mathcal Cw=0,\ w\cdot f(x)=0,\ \|w\|_\infty=1$ over each such set $S$, one probability $\nu$ satisfies
 \[
  \int DF(x,w)[f(x),Df(x)w]\,d\nu=0,\qquad F(x,w)=P(x,f(x)\wedge w),
@@ -8897,12 +8896,34 @@ and applying Riesz representation gives \gc{lean/VariationAreaMeasure.lean\#L44}
 \end{proof}
 Hence to \gc{lean/VariationAreaTest.lean\#L47}{prove stability at $m>0$}, for each $M\ge m$ establish stability directly or
 exclude such a pair on each candidate equilibrium-free minimal set using a suitable $F$, possibly indefinite.
-Alternatively \gc{lean/VariationMoments.lean\#L60}{cover the section} by choosing at each pair a derivative from the integral tests
-that is positive there and nonnegative throughout the section. Each must vanish on the support, so a cover is impossible at failure.
 
-The \gc{302_area_measure.md}{identities} include concentration-weighted products of two minors. For example, $f_y w_h-f_h w_y$
-compares changes in free and bound OmpR-P under redistribution independently of timing. This probability on perturbations is separate
-from the adjoint measure below. Neither a time average nor full support over $S$ is asserted for $\nu$.
+\begin{corollary}[Local detection by pooled OmpR-P and two complexes]
+For minimal $S$ the \gc{lean/VariationAreaCover.lean\#L11}{same probability} in the area identities can be chosen with support projecting onto all of $S$.
+Write $P=y+h$, with subscripts $P$ denoting summed entries. Some state has $f_P\ne0$. For every continuous weight $\omega\ge0$ positive at any such state,
+\[
+ \int\omega(x)\mathcal R(x,w)\,d\nu>0,\qquad \mathcal R=\sum_{i\in\{c,h\}}(f_P w_i-f_i w_P)^2 .
+\]
+\end{corollary}
+\begin{proof}
+In the separation argument include \gc{lean/VariationAreaTime.lean\#L49}{derivatives along the tangent flow} of continuous tests invariant under timing shifts over $S$ and homogeneous of degree two in $w$.
+Integrating such a test over a time window gives a potential with \gc{lean/VariationAreaWindow.lean\#L31}{endpoint difference} as derivative.
+Thus \gc{lean/VariationAreaShift.lean\#L42}{transport preserves its integral} without renormalizing vectors.
+Test with squared area times distance to the compact projection of the support. Its zero integral persists, and transverse vectors remain transverse.
+Hence the projection is invariant and \gc{lean/VariationAreaBase.lean\#L11}{equals $S$} by minimality.
+
+The constant-output theorem gives a \gc{lean/VariationPool.lean\#L13}{state with $f_P\ne0$}. If $\mathcal R=0$ on an interval there, $w$ agrees with $\lambda f$ on $P,c,h$ for $\lambda=w_P/f_P$.
+Both satisfy $\dot u_P=Ju_c-Ou_h-Mu_P$, so \gc{lean/VariationTiming.lean\#L11}{$\dot\lambda=0$}.
+Thus $w-\lambda f$ vanishes on $c,h,y$. The $h,a,z$ equations successively force zero entries on $a,z,t$ by positivity of $ky,B,D$.
+\gc{lean/VariationRead.lean\#L22}{Both totals} then force zero throughout, contradicting transversality.
+Transport a supported pair above the chosen state to a \gc{lean/VariationReporter.lean\#L34}{nearby time with positive score}.
+Continuity and the shift identity give \gc{lean/VariationLocal.lean\#L12}{strict positivity}.
+\end{proof}
+Thus linearized changes in pooled OmpR-P and the transfer and removal complexes jointly distinguish redistribution from a timing shift.
+The \gc{303_readouts.md}{test} gives no noise tolerance or guarantee for either complex alone. This perturbation measure is separate from the adjoint measure below.
+
+For the stability test above one may instead \gc{lean/VariationMoments.lean\#L60}{cover pairs} using a derivative from the area identities positive at that pair and nonnegative on the whole section.
+It \gc{lean/VariationAreaCover.lean\#L31}{suffices} to cover every direction at one state, or just pairs with $\mathcal R>0$ near one state with $f_P\ne0$.
+Each derivative must vanish throughout the support, contradicting projection in the first case or the integral with a continuous tent weight inside the neighbourhood in the second.
 
 \begin{theorem}[Scalar test at the original protein supplies]
 Fix positive kinetics, $E,I>0$ and $m>0$. If global asymptotic stability fails, there is a largest failing growth $M\ge m$ at these same supplies. A minimal set on its basin boundary carries the preceding
@@ -9058,8 +9079,7 @@ Just above a hypothetical last failure, every unforced mixture settles. How litt
 away from equilibrium? Minimizing the integrated squared changes in the two fluxes gives a second necessary condition for failure.
 The cost measures a mathematical perturbation of reaction currents. It has no assumed relation to cellular energy expenditure.
 
-Write $f_m$ for the field on the six coordinates above,
-$B_0=(d_b,d_k)$ and $\pi$ for a covector. Put
+Write $f_m$ for the field on the six coordinates above, $B_0=(d_b,d_k)$ and $\pi$ for a covector. Put
 \[
  Q(w)=\binom{b w_p w_r}{k w_a w_y},\qquad
  \mathcal H_m(x,\pi)=\pi^\top f_m(x)+\tfrac12|B_0^\top\pi|^2 ,
@@ -9067,16 +9087,13 @@ $B_0=(d_b,d_k)$ and $\pi$ for a covector. Put
 where $w_p,w_y$ follow from conservation of the two totals. The quadratic part of $f_m$ is $B_0Q$.
 
 \begin{theorem}[Periodic orbits of zero Hamiltonian]\label{thm:action}
-If convergence fails at some growth rate, there are
-$m_n\downarrow m_*$ strictly above the last failure and
-nonconstant periodic solutions of periods $T_n$ satisfying
+If convergence fails at some growth rate, there are $m_n\downarrow m_*$ strictly above the last failure and nonconstant periodic solutions of periods $T_n$ satisfying
 \[
  x'=f_{m_n}(x)+B_0u,\quad u=B_0^\top\pi,\quad
  \pi'=-Df_{m_n}(x)^\top\pi,\quad \mathcal H_{m_n}(x,\pi)=0 .
 \]
 The states stay in a common compact interior region separated from the limiting equilibria. Every species has period variance bounded away from zero, yet
-$0<\int_0^{T_n}|u|^2\,d\tau\to0$ and $\|\pi\|_\infty\to0$.
-Conversely, such a sequence with compact separation and vanishing covectors gives failure at the limiting growth.
+$0<\int_0^{T_n}|u|^2\,d\tau\to0$ and $\|\pi\|_\infty\to0$. Conversely, such a sequence with compact separation and vanishing covectors gives failure at the limiting growth.
 
 Write $f=f_{m_n}$ and integrate over one period. For every periodic variation $w$ and input $v$ with $w'=Df(x)w+B_0v$,
 \[
@@ -9089,8 +9106,7 @@ For $d=x-x_*$ relative to the unforced equilibrium at $m_n$,
 \]
 \end{theorem}
 
-The nonzero periodic adjoint gives a multiplier one for
-$w'=Df(x)w$. Here the added fluxes are held fixed when the
+The nonzero periodic adjoint gives a multiplier one for $w'=Df(x)w$. Here the added fluxes are held fixed when the
 state varies. On the orbit one can reproduce the fluxes by adding $u_1/(pr)$ and $u_2/(ay)$ to $b,k$ respectively. These rate changes tend to zero in every fixed smooth norm.
 Holding those rates fixed under a state perturbation changes the derivative, since the products $pr,ay$ then vary. The multiplier conclusion need not carry over. The criterion
 is conditional and gives no example of autonomous oscillation.
@@ -9101,18 +9117,15 @@ barrier on $W$ from Theorem~\ref{thm:entrainment}. Choose these cuts so the reta
 set disjoint from equilibria. No entire trajectory in $K_0$ touches its boundary. The production equations exclude zero
 species, and the field crosses each remaining face strictly. The field is bounded away from zero there, so the short-time flow expansion excludes a period $T_0$ for some small $T_0>0$.
 
-Minimize $\tfrac12\int|u|^2$ over loops in $K_0$ with periods
-$T\ge T_0$ and square-integrable additive controls.
+Minimize $\tfrac12\int|u|^2$ over loops in $K_0$ with periods $T\ge T_0$ and square-integrable additive controls.
 Closing integer returns as in Theorem~\ref{thm:entrainment} gives arbitrarily small costs at $m_*$. The additive directions
 differ from the rate directions only by positive scalar factors on the interior orbit. Six pulse amplitudes therefore suffice
 to adjust each loop to a slightly larger growth rate by the implicit function theorem. Choose the increments decreasing to zero so the costs still tend to zero.
 
 At each such fixed growth, all unforced starts in $K_0$ enter the ellipsoid within a common finite time by global convergence,
-strict inward crossing and compactness. Gronwall's inequality and Cauchy--Schwarz give a positive minimum cost to stay in
-$K_0$ for that duration. Partitioning into such intervals bounds
+strict inward crossing and compactness. Gronwall's inequality and Cauchy--Schwarz give a positive minimum cost to stay in $K_0$ for that duration. Partitioning into such intervals bounds
 the periods at bounded cost for this growth. Rescale to unit time and extract converging periods, weakly converging controls in
-$L^2$ and uniformly converging paths. The integral equations pass
-to the limit and lower semicontinuity gives a minimizer. Its cost is positive since no unforced loop remains in $K_0$.
+$L^2$ and uniformly converging paths. The integral equations pass to the limit and lower semicontinuity gives a minimizer. Its cost is positive since no unforced loop remains in $K_0$.
 
 The minimizing costs vanish along the sequence. Since $T_n\ge T_0$, the periodic extensions have vanishing cost on every bounded
 interval uniformly under translation. Every translated limit is an entire unforced trajectory at $m_*$ in $K_0$. This gives
@@ -9122,8 +9135,7 @@ bound} applies. The same compactness argument with vanishing covectors proves th
 
 \textbf{Stationarity and second variation.} The endpoint
 derivative is onto by the same adjoint calculation as before. With all inequality constraints slack we can solve the loop constraint for six pulse amplitudes. Adding
-$\int\pi^\top(x'-f-B_0u)$ to the cost gives the stated equations
-by stationarity in $x,u$, with matching endpoint covectors. Varying the period on unit time gives zero mean Hamiltonian,
+$\int\pi^\top(x'-f-B_0u)$ to the cost gives the stated equations by stationarity in $x,u$, with matching endpoint covectors. Varying the period on unit time gives zero mean Hamiltonian,
 which is constant by the equations. At fixed period the second variation is nonnegative on the constraint tangent space, giving the inequality since $D^2f[w,w]=2B_0Q(w)$.
 
 On unit intervals the integral of $|B_0^\top\pi|^2$ controls the squared initial covector norm uniformly. Otherwise a translated
@@ -9149,16 +9161,13 @@ Both binding products still contribute to the second derivative of $f$. In parti
 
 Theorem~\ref{thm:single} supplies competitors of vanishing cost at $m_*$ by taking $u=(k_n-k)ay$. They stay outside the local
 trapping ball and inside the retained region for suitably small cuts. The derivative of endpoint minus start in the initial
-state and input together is onto. Otherwise a nonzero periodic adjoint would annihilate $B_1$. Write $Df=L+B_1D(kay)$, with
-$L$ the prescribed-flux linearization. Such an adjoint would
+state and input together is onto. Otherwise a nonzero periodic adjoint would annihilate $B_1$. Write $Df=L+B_1D(kay)$, with $L$ the prescribed-flux linearization. Such an adjoint would
 solve $\pi'=-L^\top\pi$, impossible by exponential decay of the forward evolution of $L$ and periodicity. Thus each loop
 can be continued to slightly higher growth with arbitrarily small additional cost. The same argument justifies the multiplier rule along the minimizing paths.
 
 The compactness and period arguments are unchanged. To estimate the adjoint integrate $\pi'=-L^\top\pi-D(kay)^\top u$ from the
-infinite future with the transpose forward propagator of $L$. Exponential decay and vanishing local $L^2$ costs give
-$\|\pi\|_\infty\to0$. The second variation and integration of
-$(\pi^\top d)'$ give the displayed formulas, as detailed in the
-\gc{168_single_input.md}{one-flux argument}.
+infinite future with the transpose forward propagator of $L$. Exponential decay and vanishing local $L^2$ costs give $\|\pi\|_\infty\to0$. The second variation and integration of
+$(\pi^\top d)'$ give the displayed formulas, as detailed in the \gc{168_single_input.md}{one-flux argument}.
 
 \page{A dilution bound using only phosphate acquisition and removal}
 \label{sec:phosphatedilution}
@@ -9199,10 +9208,7 @@ increase its separation, and the common term $-FT$ cancels between any two of th
 
 \textbf{Controlling the integrated transfer flux.}
 Choose $d=d(G)$ with
-$(p_*-d)(r_*+G-d)=p_*r_*$ and both factors positive.
-Then $d(0)=0$ and $0<d'<1$. Put $e=V-d$ and
-$\lambda=b(r+p_*-d)$. Since $\Delta p=-V$ and
-$\Delta r=G-V$, we have
+$(p_*-d)(r_*+G-d)=p_*r_*$ and both factors positive. Then $d(0)=0$ and $0<d'<1$. Put $e=V-d$ and $\lambda=b(r+p_*-d)$. Since $\Delta p=-V$ and $\Delta r=G-V$, we have
 \[
  se=-UP-\lambda e-FT-sd,\qquad sP=-(U+J)P-\lambda e .
 \]
@@ -9229,8 +9235,7 @@ Set $x=\Delta(a+h)$, $Z=\Delta z$, $L=ky_*$ and $\ell=ka$. Then
 \]
 Treat $JP,-FT$ as inputs. With $H$ prescribed the first three sensor coordinates form a diluted Markov chain, so the absolute contribution from the two inputs to each
 coordinate is bounded by $B_0$. Let $R$ denote their positive response in $x$ with input magnitudes. The separate response to $H$ sums to zero across these three coordinates.
-Eliminating $Z$ gives a cooperative system for $(x,-T)$ with matrix
-$\left(\begin{smallmatrix}-A-B&B\\ C&-C-D\end{smallmatrix}\right)$
+Eliminating $Z$ gives a cooperative system for $(x,-T)$ with matrix $\left(\begin{smallmatrix}-A-B&B\\ C&-C-D\end{smallmatrix}\right)$
 before dilution and input $(AH,0)^\top$. Both kernels have mass at most one by the constant unit input test. With $K_x$ the first kernel this gives
 $|x|\le R+K_x|H|$ and $\|T\|_\infty\le B_0+\|H\|_\infty$.
 
