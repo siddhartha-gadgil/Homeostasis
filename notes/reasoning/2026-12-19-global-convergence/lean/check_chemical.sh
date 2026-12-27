@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Stability certificates for 132 through 135. Run after lake build LeanTheory.
 set -euo pipefail
+mode=${1:-}
+if [[ $mode == --slow ]]; then set -- --tiles; fi
 src=$(cd "$(dirname "$0")" && pwd)
 cd "$src/../../../.."
 out=$(mktemp -d)
@@ -83,5 +85,21 @@ if [[ ${1:-} == --tiles ]]; then
   done
   for name in prism tilePrism Region.merge extend minimum_dose two_doses Tile{1..7}.complete Band2.complete low_output slow_window slow_exit axis_safe first_axis fourth_axis fifth_axis slow_axis growing slow_growth_exit loss_bound growth_global one_fiftieth slow_gap gap; do
     grep -Fxq "'GlobalEnvZ.Priced.Face.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out"/*.log
+  done
+fi
+
+# Combine the two growth regimes. Requires the local proof from verify_blocks.py.
+if [[ $mode == --slow ]]; then
+  blocksrc="$src/../../2026-12-19-growth-stability/computations"
+  blocks=".lake/growth-blocks/$(PYTHONPATH="$blocksrc" python3 -B -c 'import verify_blocks as v; print(v.build_key())')"
+  export LEAN_PATH="$out:$blocks:$path"
+  python3 -B "$src/../computations/emit_area.py" "$out"
+  for module in AreaData AreaOperators AreaGenerated AreaBody AreaWedge AreaFlow AreaSystem AreaPeak AreaTangent AreaTube AreaInward AreaScore AreaSpeed AreaUniform AreaContact AreaOrbit AreaBasin AreaGlobal AreaMargin AreaChain AreaEnvelope AreaSupply AreaNormalized AreaSlow AreaAll; do
+    dir="$src"
+    case "$module" in AreaOperators|AreaGenerated) dir="$out" ;; esac
+    lean -j2 -DwarningAsError=true -R "$dir" -o "$out/$module.olean" "$dir/$module.lean" | tee "$out/$module.log"
+  done
+  for name in no_peak Chain.exclude Chain.envelope Support.slow_peak slow_global all_growth slow_delivery; do
+    grep -Fxq "'GlobalEnvZ.Area.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out"/*.log
   done
 fi
