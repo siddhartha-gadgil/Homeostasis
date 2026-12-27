@@ -60,12 +60,16 @@ theorem flux (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hs : Core k m E R S) (hx : x 
 theorem weight {η : ℝ} (hk : ∀ i, 0 < k i) (pt : 0 < t) (_pq : 0 < q)
     (pb : 0 < b) (pg : 0 < g) (pe : 0 < η) (sp : η = speed k E R)
     (lim : η*(4*(b+g)+8*t) ≤ q*t) :
-    ∃ w : ℝ, 0 < w ∧ (w ≤ t ∨ 2*w*k 5*(R+E) ≤ t*(k 6+k 7)) ∧
+    ∃ w : ℝ, 0 < w ∧ (η = k 7 → 2*w ≤ t) ∧ (w ≤ t ∨ 2*w*k 5*(R+E) ≤ t*(k 6+k 7)) ∧
       2*(b+g)*k 7 ≤ q*w ∧ 4*t*k 7 ≤ q*w := by
   let w := t*k 7/(2*η)
   have h7 := hk 7
   have eq : 2*η*w=t*k 7 := by unfold w; field_simp
-  refine ⟨w,by unfold w; positivity,?_,?_,?_⟩
+  refine ⟨w,by unfold w; positivity,?_,?_,?_,?_⟩
+  · intro e
+    rw [e] at eq
+    apply le_of_mul_le_mul_left _ h7
+    linarith only [eq]
   · unfold speed at sp
     rcases min_choice (k 7) (k 5*(R+E)*k 7/(k 6+k 7)) with h|h
     · left

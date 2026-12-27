@@ -40,8 +40,11 @@ theorem radius_pos (hk : ∀ i, 0 < k i) (pl : 0 < L) : 0 < radius k L := by
   dsimp only
   positivity
 
+def reserve (k : Nine.Rates) (E R L : ℝ) :=
+  k 5*(R-E-headroom k (radius k L))
+
 theorem low_growth (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) (hm : 0 ≤ m)
-    (hy : m = 0 → Growth.Y k < R) (pl : 0 < L) (ex : L ≤ k 6+k 7)
+    (hy : m = 0 → Growth.Y k < R) (pl : 0 < L) (ex : L ≤ k 6+k 7 ∨ L ≤ reserve k E R L)
     (slow : speed k E R ≤ radius k L)
     (small : k 8*capacity k E R ≤ radius k L)
     (limited : k 8*(m*E) ≤ radius k L) : ClassGlobal k m E R := by
@@ -73,17 +76,39 @@ theorem low_growth (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) (hm : 0 ≤ m
     (min_le_right _ _).trans (min_le_left _ _)
   have cap : radius k L ≤ q*t*(b+g+d)/(2*(2*(b+g+d)+f)*(b+g+d+f)*(2*(b+g))) :=
     (min_le_right _ _).trans (min_le_right _ _)
-  obtain ⟨w,pw,a,j1,j2⟩ := weight hk pt pq pb pg (speed_pos hk he hr) rfl
+  obtain ⟨w,pw,half,a,j1,j2⟩ := weight hk pt pq pb pg (speed_pos hk he hr) rfl
     ((le_div_iff₀ (by positivity)).mp (slow.trans lim))
   have o := (le_div_iff₀ (by positivity : 0 < 4*k 10)).mp
     (show t ≤ q*b/(4*k 10) from min_le_right _ _)
   have safe := (le_div_iff₀ (by positivity : 0 < 2*(b+g+d+f))).mp
     (show q ≤ 1/(2*(b+g+d+f)) from min_le_right _ _)
   have qL : q ≤ L/2 := min_le_left _ _
+  have eff : 2*q ≤ k 6+k 7 ∨ (2*w ≤ t ∧ 2*q ≤ reserve k E R L) := by
+    by_cases e : L ≤ k 6+k 7
+    · exact Or.inl (by linarith only [e,qL])
+    have r := ex.resolve_left e
+    refine Or.inr ⟨half ?_,by linarith only [r,qL]⟩
+    have pr := radius_pos hk pl
+    have y := Growth.Y_pos hk
+    have pk := Cut.factor_pos hk
+    have aux : 0 < ceiling k - Growth.Y k := by
+      unfold ceiling
+      dsimp only
+      rw [add_sub_cancel_left]
+      positivity
+    have h := add_pos y (mul_pos aux pr)
+    change 0 < headroom k (radius k L) at h
+    unfold reserve at r
+    unfold speed
+    apply min_eq_left
+    rw [le_div_iff₀ (add_pos h6 h7)]
+    have damp : k 6+k 7 ≤ k 5*(R+E) := by
+      linarith only [e,r,mul_pos h5 he,mul_pos h5 h]
+    simpa only [mul_comm (k 6+k 7) _] using mul_le_mul_of_nonneg_right damp h7.le
   apply low (ρ := radius k L) hk he hr hm hy (fun _ hs _ hx => flux hk hm hs hx) pb pg pd pf pw
     (by unfold f; field_simp) (by unfold d; field_simp) (by unfold g; field_simp)
     (by unfold b; field_simp) pt pq (min_le_left _ _) (by linarith only [safe])
-    (by linarith only [ex,qL]) a j1 j2 (by linarith only [o]) (min_le_left _ _) limited small
+    eff a j1 j2 (by linarith only [o]) (min_le_left _ _) limited small
   rw [mul_comm _ (radius k L)]
   exact (le_div_iff₀ (by positivity)).mp cap
 

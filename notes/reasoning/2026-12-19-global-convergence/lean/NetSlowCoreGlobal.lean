@@ -63,8 +63,8 @@ theorem positive (hk : ∀ i, 0 < k i) (pl : 0 < L) : 0 < cutoff k L := by
   positivity
 
 set_option maxHeartbeats 1800000 in
-theorem global (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) (hm : 0 ≤ m)
-    (hy : m = 0 → Growth.Y k < R) (pl : 0 < L) (ex : L ≤ k 6+k 7)
+theorem global_reserve (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) (hm : 0 ≤ m)
+    (hy : m = 0 → Growth.Y k < R) (pl : 0 < L) (ex : L ≤ k 6+k 7 ∨ L ≤ reserve k E R L)
     (slow : speed k E R < cutoff k L)
     (small : k 8*capacity k E R < cutoff k L) : ClassGlobal k m E R := by
   have pr := radius_pos hk pl
@@ -123,6 +123,13 @@ theorem global (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) (hm : 0 ≤ m)
     (JointStock.output hk pm fl pf pq one cap hp bound) one (by rwa [mul_comm] at gap)
   exact fun _ hs _ hx => JointStock.supply hk pm one cap hs (fl _ hs) hx
 
+theorem global (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) (hm : 0 ≤ m)
+    (hy : m = 0 → Growth.Y k < R) (pl : 0 < L) (ex : L ≤ k 6+k 7)
+    (slow : speed k E R < cutoff k L)
+    (small : k 8*capacity k E R < cutoff k L) : ClassGlobal k m E R :=
+  global_reserve hk he hr hm hy pl (Or.inl ex) slow small
+
+#print axioms global_reserve
 #print axioms positive
 #print axioms global
 end SlowCore

@@ -20,7 +20,7 @@ theorem low (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) (hm : 0 ≤ m)
     (hf : (k 9+k 10)*f=1) (hd : k 0*d=1+k 8*ceiling k*f)
     (hg : k 2*g=1+k 1*d) (hb : k 4*b=1+k 3*g)
     (pt : 0 < t) (pq : 0 < q) (tb : t ≤ b)
-    (safe : 2*q*(b+g+d+f) ≤ 1) (exit : 2*q ≤ k 6+k 7)
+    (safe : 2*q*(b+g+d+f) ≤ 1) (exit : 2*q ≤ k 6+k 7 ∨ (2*w ≤ t ∧ 2*q ≤ k 5*(R-E-headroom k ρ)))
     (slow : w ≤ t ∨ 2*w*k 5*(R+E) ≤ t*(k 6+k 7))
     (j1 : 2*(b+g)*k 7 ≤ q*w) (j2 : 4*t*k 7 ≤ q*w) (o : 4*t*k 10 ≤ q*b)
     (one : ρ ≤ 1) (limited : k 8*(m*E) ≤ ρ) (weak : k 8*P ≤ ρ)
@@ -29,9 +29,17 @@ theorem low (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) (hm : 0 ≤ m)
   apply class_global hk he hr hm hy
   intro S hs hw
   have out := capped hk he hm (limited.trans one) (weak.trans one) hs hw (flux S hs)
+  rw [show headroom k 1 = ceiling k by unfold headroom; ring] at out
+  have sharp := capped hk he hm limited weak hs hw (flux S hs)
   refine SlowCore.collapse hk he hr hm hs (SlowCore.graph (t := t) hs hm pq pb pg pd pf pw ?_) hw
   intro x hx p hp
-  apply forces hk hs hx hp pb pg pd pf pw hf hd hg hb pt pq tb safe exit slow j1 j2 o (out p hp)
+  have eff : 2*q ≤ k 6+k 7 ∨ (2*w ≤ t ∧ 2*q ≤ k 5*x 4) := by
+    refine exit.imp_right fun e => ⟨e.1,e.2.trans (mul_le_mul_of_nonneg_left ?_ (hk 5).le)⟩
+    have a : x 0+x 1+x 2+x 3+x 5+x 7 = E := congrFun (hs.totals x hx) 0
+    have r : x 4+x 5+x 6+x 7 = R := congrFun (hs.totals x hx) 1
+    have n := hs.nonneg x hx
+    linarith only [a,r,sharp x hx,n 0,n 1,n 2,n 3]
+  apply forces hk hs hx hp pb pg pd pf pw hf hd hg hb pt pq tb safe eff slow j1 j2 o (out p hp)
   have h := load_bound (H := ceiling k) hk he hm hs hw (flux S hs)
     pb pg pd pf (le_refl (0:ℝ)) (by simpa using hf) (by simpa using hd)
     hg hb (fun z hz => by simpa using mul_nonneg pf.le (sub_nonneg.mpr (out z hz))) x hx

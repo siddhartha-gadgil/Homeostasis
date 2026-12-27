@@ -17,7 +17,7 @@ theorem forces (hk : ∀ i, 0 < k i) (hs : Core k m E R S) (hx : x ∈ S) (hp : 
     (hf : (k 9+k 10)*f=1) (hd : k 0*d=1+k 8*H*f)
     (hg : k 2*g=1+k 1*d) (hb : k 4*b=1+k 3*g)
     (pt : 0 < t) (pq : 0 < q) (tb : t ≤ b)
-    (safe : 2*q*(b+g+d+f) ≤ 1) (exit : 2*q ≤ k 6+k 7)
+    (safe : 2*q*(b+g+d+f) ≤ 1) (exit : 2*q ≤ k 6+k 7 ∨ (2*w ≤ t ∧ 2*q ≤ k 5*x 4))
     (slow : w ≤ t ∨ 2*w*k 5*(R+E) ≤ t*(k 6+k 7))
     (j1 : 2*(b+g)*k 7 ≤ q*w) (j2 : 4*t*k 7 ≤ q*w) (o : 4*t*k 10 ≤ q*b)
     (hy : p 6 ≤ H) (small : 2*(2*(b+g+d)+f)*k 8*x 0 ≤ q*t) :

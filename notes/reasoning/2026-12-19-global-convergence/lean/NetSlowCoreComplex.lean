@@ -40,7 +40,7 @@ theorem c_row (hk : ∀ i, 0 < k i) (hs : Core k m E R S) (hx : x ∈ S) (hp : p
     mul_le_mul_of_nonneg_left pos (mul_nonneg (hk 5).le (hs.nonneg p hp 3))]
 
 theorem c_bound (hk : ∀ i, 0 < k i) (hs : Core k m E R S) (hx : x ∈ S) (hp : p ∈ S)
-    (pw : 0 < w) (exit : 2*q ≤ k 6+k 7)
+    (pw : 0 < w) (exit : 2*q ≤ k 6+k 7 ∨ (2*w ≤ t ∧ 2*q ≤ k 5*x 4))
     (slow : w ≤ t ∨ 2*w*k 5*(R+E) ≤ t*(k 6+k 7))
     (bound : t*max (size (x-p)) |Cut.total (x-p)| ≤ w*|(x-p) 5|) :
     let z := x-p
@@ -52,6 +52,19 @@ theorem c_bound (hk : ∀ i, 0 < k i) (hs : Core k m E R S) (hx : x ∈ S) (hp :
   have pd : 0 ≤ D := (size_pos z).trans (le_max_left _ _)
   have pb := mul_nonneg (hk 5).le (add_nonneg (xn 4) (pn 3))
   have a := mul_le_mul_of_nonneg_left (c_row hk hs hx hp) pw.le
+  rcases exit with exit|⟨wt,fast⟩
+  swap
+  · rw [abs_mul,abs_of_pos pw]
+    change t*D ≤ w*|z 5| at bound
+    have cmp : 2*D ≤ |z 5| := by
+      apply le_of_mul_le_mul_left _ pw
+      linarith only [bound,mul_le_mul_of_nonneg_right wt pd]
+    have qq : 2*q ≤ k 5*(x 4+p 3) := by
+      linarith only [fast,mul_nonneg (hk 5).le (pn 3)]
+    unfold D z at *
+    linarith only [a,mul_le_mul_of_nonneg_left cmp (mul_nonneg pw.le pb),
+      mul_le_mul_of_nonneg_right qq (mul_nonneg pw.le (abs_nonneg ((x-p) 5))),
+      mul_nonneg (add_pos (hk 6) (hk 7)).le (mul_nonneg pw.le (abs_nonneg ((x-p) 5)))]
   have ex := mul_le_mul_of_nonneg_right exit (mul_nonneg pw.le (abs_nonneg (z 5)))
   rw [abs_mul,abs_of_pos pw]
   change t*D ≤ w*|z 5| at bound

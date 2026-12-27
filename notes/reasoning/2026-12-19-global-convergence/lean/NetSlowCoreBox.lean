@@ -49,28 +49,38 @@ theorem continuous_cutoff (hk : ∀ i, 0 < k i) (pl : 0 < L) :
   exact cr.min ((q.div ((one.add ((c 9).div (c 10) h10.ne')).mul ((two.mul f).add one))
     (by simp only [Pi.mul_apply,Pi.add_apply,Pi.div_apply]; positivity)).min ((q.mul (b.min f)).div (z.mul (v.add z)) (by unfold top; positivity)))
 
-theorem box {lo hi : ℝ} (plo : 0 < lo) (ord : lo ≤ hi) (pl : 0 < L) :
-    ∃ σ : ℝ, 0 < σ ∧ ∀ k : Nine.Rates, (∀ i, 0 < k i) →
-      (∀ i, i < 5 ∨ 8 < i → lo ≤ k i ∧ k i ≤ hi) → L ≤ k 6+k 7 →
-      ∀ E R m : ℝ, 0 < E → 0 < R → 0 ≤ m → (m = 0 → Growth.Y k < R) →
-        speed k E R < σ → k 8*capacity k E R < σ → ClassGlobal k m E R := by
+theorem box_min {lo hi : ℝ} (plo : 0 < lo) (ord : lo ≤ hi)
+    (f : Nine.Rates → ℝ) (contf : ∀ j, (∀ i, 0 < j i) → ContinuousAt f j) :
+    ∃ j, (∀ i, 0 < j i) ∧ ∀ k : Nine.Rates, (∀ i, 0 < k i) →
+      (∀ i, i < 5 ∨ 8 < i → lo ≤ k i ∧ k i ≤ hi) → f j ≤ f (seven k) := by
   let a : Nine.Rates := fun _ => min lo 1
   let b : Nine.Rates := fun _ => max hi 1
   have ab : a ≤ b := fun _ => (min_le_left _ _).trans (ord.trans (le_max_left _ _))
   have pos (j : Nine.Rates) (hj : j ∈ Icc a b) (i : Fin 11) : 0 < j i :=
     (lt_min plo zero_lt_one).trans_le (hj.1 i)
-  have cont : ContinuousOn (fun j => cutoff j L) (Icc a b) :=
-    fun j hj => (SlowCore.continuous_cutoff (pos j hj) pl).continuousWithinAt
+  have cont : ContinuousOn f (Icc a b) :=
+    fun j hj => (contf j (pos j hj)).continuousWithinAt
   obtain ⟨j,hj,mn⟩ := isCompact_Icc.exists_isMinOn (nonempty_Icc.mpr ab) cont
-  refine ⟨cutoff j L,positive (pos j hj) pl,?_⟩
-  intro k hk bounds ex E R m he hr hm hy slow small
+  refine ⟨j,pos j hj,?_⟩
+  intro k _ bounds
   have mem : seven k ∈ Icc a b := by
     have both (i : Fin 11) : a i ≤ seven k i ∧ seven k i ≤ b i := by
       have ok (u : Fin 11) (h : u < 5 ∨ 8 < u) : min lo 1 ≤ k u ∧ k u ≤ max hi 1 :=
         ⟨(min_le_left _ _).trans (bounds u h).1,(bounds u h).2.trans (le_max_left _ _)⟩
       fin_cases i <;> simp only [a,b,seven] <;> first | exact ⟨min_le_right _ _,le_max_right _ _⟩ | exact ok _ (by norm_num)
     exact ⟨fun i => (both i).1,fun i => (both i).2⟩
-  have cmp := (show cutoff j L ≤ cutoff (seven k) L from mn mem).trans_eq (cutoff_eq hk)
+  exact mn mem
+
+theorem box {lo hi : ℝ} (plo : 0 < lo) (ord : lo ≤ hi) (pl : 0 < L) :
+    ∃ σ : ℝ, 0 < σ ∧ ∀ k : Nine.Rates, (∀ i, 0 < k i) →
+      (∀ i, i < 5 ∨ 8 < i → lo ≤ k i ∧ k i ≤ hi) → L ≤ k 6+k 7 →
+      ∀ E R m : ℝ, 0 < E → 0 < R → 0 ≤ m → (m = 0 → Growth.Y k < R) →
+        speed k E R < σ → k 8*capacity k E R < σ → ClassGlobal k m E R := by
+  obtain ⟨j,hj,mn⟩ := box_min plo ord (fun j => cutoff j L)
+    (fun _ hk => continuous_cutoff hk pl)
+  refine ⟨cutoff j L,positive hj pl,?_⟩
+  intro k hk bounds ex E R m he hr hm hy slow small
+  have cmp := (mn k hk bounds).trans_eq (cutoff_eq hk)
   exact global hk he hr hm hy pl ex (slow.trans_le cmp) (small.trans_le cmp)
 
 #print axioms continuous_cutoff
