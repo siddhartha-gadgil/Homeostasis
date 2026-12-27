@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo cb4320baefbbcc3c814205c799715ca9b84d8a8c/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 8d0e89410b60bc962f12f5e3210485c3e83b45b2/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -52,7 +52,9 @@ These hypotheses lack joint experimental verification.
 Separately, when seven first-order rates are near a common value,
 polyhedral certificates and a higher-dimensional Bendixson
 argument give global convergence for all growth rates, totals,
-association rates and transfer-complex exit rates. These results
+association rates and transfer-complex exit rates. At exact equality
+Lean verifies the full topological proof for positive growth and
+slow transfer under three alternative bounds on peak binding. These results
 allow arbitrary starting totals at positive growth. At zero growth
 the conserved totals and an exceptional stationary mixture matter.
 For any positive kinetics and EnvZ total, Lean verifies global
@@ -1067,7 +1069,7 @@ The \href{https://github.com/siddhartha-gadgil/Homeostasis/blob/5cea88e22eb052a0
 at revision \texttt{12dff31} used Lean 4.36.0. The assembled module passed and all three axiom
 reports list only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The check can take hours and tens of GiB per worker. It runs separately from the routine library
-build. A replay with Lean 4.37 is a separate verification.
+build. A separate Lean 4.37 replay verified all 196 blocks and the assembled theorem.
 
 \begin{proposition}[Nonlinear consequence of the reduced Hurwitz test]
 At a steady state $x_*$ with $K_m$ Hurwitz, there are $\rho,c,C_0>0$
@@ -5927,14 +5929,41 @@ The tube contains a neighbourhood of $S$ in the class, so $S$ is disjoint from $
 See \gc{lean/AreaTube.lean\#L36}{the exclusion lemma} and \gc{lean/AreaContact.lean\#L150}{Area.basin\_core}.
 \end{proof}
 
-\textbf{The remaining analytical steps.}
-For positive rates, local attraction and connectedness of the totals class give a basin boundary if the basin is proper.
-Continuity and forward invariance keep a boundary trajectory on that boundary. Its omega limit is a compact set
-of complete trajectories there, excluding the unique equilibrium, contrary to the theorem.
-Uniform attraction on the compact class then forces every complete trajectory there to be stationary.
-The totals of arbitrary starts approach this class, so their omega limits also reduce to the equilibrium.
-This construction and passage to arbitrary initial totals remain outside the \gc{275_tube.md}{verified tube proof}.
-For $J>1/20$ under the strict area bound use the \gc{36_transverse.md}{transverse measure argument}
+\begin{theorem}[Global asymptotic stability from peak binding bounds]
+Set $A=B=C=D=F=N=O=1$, $0<J\le1/20$ and $b,U,k,m,E,I>0$. Suppose
+\[
+ kI\le2\qquad\text{or}\qquad kE\le6/7\qquad\text{or}\qquad
+ k\left(mE+J\min\{E,I,bEI/(U+J+m)\}\right)\le2/17 .
+\]
+The unique positive equilibrium is Lyapunov stable and attracts every nonnegative initial state,
+uniformly on compact sets of starts.
+\end{theorem}
+\begin{proof}
+Positive growth forces each nonnegative equilibrium on the class to be positive, hence unique.
+The local exponential estimate from the 196 Hurwitz blocks supplies a
+\gc{lean/AreaGlobal.lean\#L13}{stable attracting neighbourhood}.
+From a point of the basin closure on the prescribed class, finite-time continuous dependence keeps the
+trajectory in that closure. Its \gc{lean/AreaOrbit.lean\#L75}{omega limit} is compact and contains
+a complete trajectory through each point. By the tube theorem it contains the equilibrium.
+Consequently the trajectory enters the attracting neighbourhood. Continuous dependence at this entry time
+puts a relative neighbourhood of its start in the basin. If the complement were nonempty, its closure
+would meet the basin closure by connectedness of the convex class, a contradiction.
+This proves \gc{lean/AreaBasin.lean\#L37}{full attraction on the class}.
+
+Every complete trajectory on the class has a backward accumulation point by compactness.
+The forward orbit from this point enters any sufficiently small trapping neighbourhood in finite time.
+Starting far enough in the past near that point therefore puts the complete trajectory in any prescribed
+neighbourhood of equilibrium at time zero, proving \gc{lean/AreaBasin.lean\#L91}{Area.global\_attractor}.
+The totals of arbitrary starts relax to the prescribed values. The complete-trajectory reduction
+\gc{lean/AreaGlobal.lean\#L49}{gives uniform attraction and stability}.
+See \gc{lean/AreaGlobal.lean\#L94}{Area.peak\_global} and
+\gc{lean/AreaGlobal.lean\#L110}{Area.peak\_exists\_unique}.
+\end{proof}
+
+Thus even if initial protein amounts differ, shared synthesis and dilution lead to the same free OmpR-P level
+in this regime. None of the peak tests requires a lower bound on successful delivery or on the final signal.
+The \gc{275_tube.md}{verified topological argument} uses exact reference rates. For $J>1/20$ under the strict
+area bound the analytical proof uses the \gc{36_transverse.md}{transverse measure argument}
 of Section~\ref{sec:area}. At zero growth use Theorem~\ref{thm:anytransfer} directly.
 
 \Needspace{15\baselineskip}
