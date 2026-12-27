@@ -18,6 +18,6 @@ for module in $modules; do
   echo "$module"
   lean -j2 -DwarningAsError=true -R "$dir" -o "$out/$module.olean" "$dir/$module.lean" | tee "$out/$module.log"
 done
-for name in Cert.complete Cert.spans body contraction tangent velocity_variation transverse Support.shifted Support.output Support.supply Support.bound Support.transverse; do
+for name in Cert.complete Cert.spans body contraction tangent velocity_variation transverse Support.shifted Support.output Support.supply Support.bound Support.sharp of_core Support.transverse; do
   grep -Fxq "'GlobalEnvZ.Area.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out"/*.log
 done

@@ -156,5 +156,40 @@ theorem Support.bound (h : Support (rates b I J l) m E R S)
 
 #print axioms Support.bound
 
+theorem of_core (h : Critical.Core k m E R S) (hne : S.Nonempty) :
+    Support k m E R S := by
+  refine ⟨h.compact,hne,h.nonneg,h.totals,?_⟩
+  intro x hx
+  obtain ⟨z,hz,hs,hd⟩ := h.lift x hx
+  exact ⟨z,hz,by simpa only [hz] using hd 0,Eventually.of_forall hs⟩
+
+theorem Support.complex (h : Support (rates b I J l) m E R S)
+    (hb : 0 ≤ b) (hd : 0 < I+J+m) :
+    ∀ y ∈ S, y 5 ≤ min (min E R) (b*E*R/(I+J+m)) := by
+  obtain ⟨x,hx,hmax,hv⟩ := h.peak (fun x => x 5) (by fun_prop)
+    (fun _ _ d => hasDerivAt_pi.mp d 5)
+  have nn : ∀ i, 0 ≤ x i := h.nn x hx
+  obtain ⟨e,r⟩ := h.mass hx
+  intro y hy
+  apply le_trans (hmax y hy)
+  have p : x 3 + x 5 ≤ E := by linarith [nn 0,nn 1,nn 2,nn 7]
+  have q : x 4 + x 5 ≤ R := by linarith [nn 6,nn 7]
+  refine le_min (le_min (by linarith [nn 3]) (by linarith [nn 4])) ((le_div_iff₀ hd).mpr ?_)
+  simp [velocity,envz_field,rates] at hv
+  have hp : x 3 ≤ E := by linarith [nn 5]
+  have hq : x 4 ≤ R := by linarith [nn 5]
+  linarith only [hv,mul_le_mul (mul_le_mul_of_nonneg_left hp hb) hq (nn 4)
+    (mul_nonneg hb ((nn 3).trans hp))]
+
+theorem Support.sharp (h : Support (rates b I J l) m E R S)
+    (hl : 0 < l) (hm : 0 < m) (hb : 0 ≤ b) (hj : 0 ≤ J) (hd : 0 < I+J+m)
+    (hs : l*(m*E+J*min (min E R) (b*E*R/(I+J+m))) ≤ 2/17) :
+    ∀ y ∈ S, l*y 6 ≤ 2 :=
+  h.supply hl hm (fun x hx => add_le_add_right
+    (mul_le_mul_of_nonneg_left (h.complex hb hd x hx) hj) _) hs
+
+#print axioms of_core
+#print axioms Support.sharp
+
 end
 end GlobalEnvZ.Area

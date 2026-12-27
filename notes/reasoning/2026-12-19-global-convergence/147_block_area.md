@@ -167,3 +167,9 @@ row images of eight operators in Lean. Run
 supports and does not require the floating-point search.
 The extension to larger $J$ and the argument excluding invariant
 basin boundaries remain informal here.
+
+[Support.sharp](lean/AreaPeak.lean) also proves the refined third
+test with $bER/(I+J+m)$ by maximizing the transfer complex.
+Use this peak estimate with [transverse](lean/AreaTangent.lean).
+The lemma `of_core` supplies the required tangency on any nonempty
+`Critical.Core`.
