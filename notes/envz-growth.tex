@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 2bf10d2f774b04947cefe3a8587ed7d3eb36d34e/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 0d5d117464874375963f1906253d3e8b5c6693cc/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -6383,6 +6383,12 @@ Thus small changes in the common experimental conditions can preserve attraction
 uniform relaxation time follows. The \gc{282_span.md}{radius} may depend on $m_0,I_0$ and the reference
 kinetics. The result applies to constant conditions in each experiment and gives no guarantee for varying growth.
 
+A related \gc{lean/AreaCutoff.lean\#L13}{uniform margin} applies to any compact family of positive kinetics
+and cutoffs $a>0$ ensuring stability for all totals at $m\ge a$. For each $I_0>0$ one $\delta>0$ allows
+rate perturbations smaller than $\delta$ and $m\ge a/(1+\delta)$ for all $E>0$, $0<I\le I_0$.
+Indeed, with $t=a/m$ the compact product with $[0,1]\times[0,I_0]$ lies in the extended open region,
+so a small thickening still lies there.
+
 \Needspace{12\baselineskip}
 \begin{corollary}[When slow delivery matters]\label{cor:delivery}
 Under Theorem~\ref{thm:seven}, write $y_*,h_*$ for the eventual free and bound OmpR-P concentrations at $m>0$. Then
@@ -8734,26 +8740,42 @@ the mean of those roots in the limit.
 
 \page{What the last failure of convergence would require}
 \label{sec:lastfailure}
-Return to constant rates and imagine reducing dilution from
-a value high enough to guarantee convergence. If the long-time
-behaviour ever depended on the initial phosphorylation pattern
-beyond the known closed exception, what would be observable at
-the first such growth rate? Local stability persists, so the
-obstruction would have to occur away from the attracting
-equilibrium. The following result is conditional.
+Return to constant rates and imagine reducing dilution from a value high enough to guarantee convergence. If the long-time
+behaviour ever depended on the initial phosphorylation pattern beyond the known closed exception, what would be observable at
+the first such growth rate? Local stability persists, so the obstruction would have to occur away from the attracting equilibrium. The following result is conditional.
+
+\begin{theorem}[Last failure over a range of protein supplies]
+Fix positive kinetics and a finite OmpR ceiling $I_0>0$. Suppose global asymptotic stability fails at some
+$m_0>0$, $E>0$, $0<I\le I_0$. Over this entire supply range there is a largest failing growth rate
+$M\ge m_0$, attained at finite positive supplies. At these supplies the boundary of the equilibrium basin
+in the prescribed class contains a nonempty compact minimal invariant set without stationary points. Every complete orbit in that set has the whole set as its forward limit set.
+\end{theorem}
+\begin{proof}
+Minimize $u=1/m$ over the closed complement of the extended open region for stable titrations
+in $[0,1/m_0]\times[0,I_0]$ with coordinates $(u,I)$. The gain test covers both axes, so the
+minimum has $u,I>0$. Failure of stability over the titration supplies a finite $E>0$ at
+\gc{lean/AreaCutoff.lean\#L93}{the largest failing growth rate}.
+
+By contraposition of the connected basin argument, a compact set of complete trajectories omitting the
+equilibrium meets its basin closure. A forward limit set from a point of intersection remains in that
+\gc{lean/AreaMinimal.lean\#L47}{closure}. Descending chains of such nonempty compact invariant sets have
+nonempty intersection by compactness, invariant by uniqueness of complete trajectories. Zorn's lemma gives a
+\gc{lean/AreaMinimal.lean\#L11}{minimal set}. It misses the basin since convergence would place the equilibrium
+in the set. This proves \gc{lean/AreaMinimal.lean\#L102}{Area.last\_obstruction}. Every forward limit set
+there is nonempty and invariant, so minimality gives \gc{lean/AreaMinimal.lean\#L65}{recurrence}.
+\end{proof}
+The maximizing supplies can differ from the original ones. Thus the \gc{285_last.md}{conditional result}
+locates a possible loss of reproducibility across an EnvZ titration without assuming a finite upper dose.
+It establishes neither an actual failure nor periodicity. The following transverse, adjoint and matrix measure conclusions at fixed supplies are separate analytical arguments.
 
 \begin{theorem}[Transverse and adjoint conditions at the last failure]
-Fix arbitrary positive rates and totals. If global convergence
-fails for some $m\ge0$, it fails at a largest value $m_*$.
-At $m_*$ there exists a compact minimal invariant set disjoint
-from equilibria. Every such set $K$ has the following properties.
+Fix arbitrary positive rates and totals. If global convergence fails for some $m\ge0$, it fails at a largest value $m_*$.
+At $m_*$ there exists a compact minimal invariant set disjoint from equilibria. Every such set $K$ has the following properties.
 Use the field $f$ on the prescribed totals in coordinates
 $(a,z,t,h,c,r)$ and its derivative $L=Df$.
 \begin{itemize}
 \item Along orbits in $K$, possibly different ones, there exist
-a bounded nonzero variation modulo the flow direction and a
-bounded nonzero adjoint solution on the whole time axis.
-Equivalently the first gives a bounded nonzero area
+a bounded nonzero variation modulo the flow direction and a bounded nonzero adjoint solution on the whole time axis. Equivalently the first gives a bounded nonzero area
 $f\wedge w$ with $\dot w=Lw$. The adjoint satisfies
 $\dot z=-L^\top z$ and $z^\top f=0$.
 \item There is a positive semidefinite matrix measure $M$ with
@@ -8763,47 +8785,29 @@ $\operatorname{tr}M(K)=1$ and $dM\,f=0$, satisfying
  \int_K\operatorname{tr}\!\left[
    (D_f P-LP-PL^\top)\,dM\right]=0
 \]
-for every symmetric polynomial matrix $P$. Here $D_f$
-differentiates each entry along the flow.
+for every symmetric polynomial matrix $P$. Here $D_f$ differentiates each entry along the flow.
 \end{itemize}
 \end{theorem}
 
-Thus a strict sign of $D_fP-LP-PL^\top$ on the nonzero
-covectors normal to the flow excludes a candidate set.
-The test allows $P$ itself to be indefinite. Excluding every
-candidate would prove convergence for all growth rates at the
-chosen kinetics and totals.
+Thus a strict sign of $D_fP-LP-PL^\top$ on the nonzero covectors normal to the flow excludes a candidate set. The test allows $P$ itself to be indefinite. Excluding every
+candidate would prove convergence for all growth rates at the chosen kinetics and totals.
 
 \textbf{Why both directions occur.}
 The \gc{35_gap.md}{closedness of failure} and the
 \gc{40_diameter.md}{large dilution bound} give $m_*$.
 Take a minimal subset of a failing omega set. The
 \gc{156_last_failure.md}{proof} uses a recurrent point
-in any such $K$. Along an integer near return take small
-disks normal to the flow, with the initial disk also used
-as the final target. The maps to successive disks are
-smooth with uniform derivative bounds since $|f|$ stays
-away from zero. Write $T_n$ for the linearization of
-the cyclic matching equations on $n$ disks.
+in any such $K$. Along an integer near return take small disks normal to the flow, with the initial disk also used as the final target. The maps to successive disks are
+smooth with uniform derivative bounds since $|f|$ stays away from zero. Write $T_n$ for the linearization of the cyclic matching equations on $n$ disks.
 
-A uniform inverse bound along any subsequence, in either
-the maximum or sum of the disk norms, would allow a
-contraction argument to close the orbit at slightly larger
-growth. Only the last disk has a mismatch at $m_*$, and
-the increment in growth can be chosen $o(1/n)$.
-This would contradict maximality. Hence $T_n$ and, by
-duality, $T_n^\top$ have approximate null vectors of
-maximum norm one. Translating to an index of maximum size
-and taking limits on successively longer windows gives
+A uniform inverse bound along any subsequence, in either the maximum or sum of the disk norms, would allow a contraction argument to close the orbit at slightly larger
+growth. Only the last disk has a mismatch at $m_*$, and the increment in growth can be chosen $o(1/n)$. This would contradict maximality. Hence $T_n$ and, by
+duality, $T_n^\top$ have approximate null vectors of maximum norm one. Translating to an index of maximum size and taking limits on successively longer windows gives
 the bounded transverse and adjoint solutions.
 
-Push $e^{-\alpha|\tau|}zz^\top\,d\tau$ onto the adjoint
-base orbit and normalize by total trace. Integrating the
-derivative of $z^\top Pz$ by parts gives an error at most
+Push $e^{-\alpha|\tau|}zz^\top\,d\tau$ onto the adjoint base orbit and normalize by total trace. Integrating the derivative of $z^\top Pz$ by parts gives an error at most
 $\alpha\sup_K\|P\|$. A weak limit as $\alpha\downarrow0$
-therefore gives the identity. Bounded propagation forward
-and backward on finite intervals makes the trace support
-invariant, hence equal to $K$ by minimality.
+therefore gives the identity. Bounded propagation forward and backward on finite intervals makes the trace support invariant, hence equal to $K$ by minimality.
 
 The two binding reactions also enter this test. Put
 $d_b=e_c-e_r$ and $d_k=e_h-e_a$. The endpoint argument
@@ -8811,19 +8815,14 @@ of Theorem~\ref{thm:entrainment} and compactness give
 \[
  \int_K d_b^\top\,dM\,d_b+\int_K d_k^\top\,dM\,d_k>0 .
 \]
-Indeed the integral over one time unit of the corresponding
-two squared adjoint components controls the initial squared
-norm uniformly on $K$. Thus both binding directions cannot
+Indeed the integral over one time unit of the corresponding two squared adjoint components controls the initial squared norm uniformly on $K$. Thus both binding directions cannot
 simultaneously escape detection by this measure.
 
 \Needspace{15\baselineskip}
 \subsection*{The least forcing needed to sustain a cycle}
-Just above a hypothetical last failure, every unforced mixture
-settles. How little extra binding flux could maintain a cycle
-away from equilibrium? Minimizing the integrated squared changes
-in the two fluxes gives a second necessary condition for failure.
-The cost measures a mathematical perturbation of reaction currents.
-It has no assumed relation to cellular energy expenditure.
+Just above a hypothetical last failure, every unforced mixture settles. How little extra binding flux could maintain a cycle
+away from equilibrium? Minimizing the integrated squared changes in the two fluxes gives a second necessary condition for failure.
+The cost measures a mathematical perturbation of reaction currents. It has no assumed relation to cellular energy expenditure.
 
 Write $f_m$ for the field on the six coordinates above,
 $B_0=(d_b,d_k)$ and $\pi$ for a covector. Put
@@ -8831,8 +8830,7 @@ $B_0=(d_b,d_k)$ and $\pi$ for a covector. Put
  Q(w)=\binom{b w_p w_r}{k w_a w_y},\qquad
  \mathcal H_m(x,\pi)=\pi^\top f_m(x)+\tfrac12|B_0^\top\pi|^2 ,
 \]
-where $w_p,w_y$ follow from conservation of the two totals.
-The quadratic part of $f_m$ is $B_0Q$.
+where $w_p,w_y$ follow from conservation of the two totals. The quadratic part of $f_m$ is $B_0Q$.
 
 \begin{theorem}[Periodic orbits of zero Hamiltonian]\label{thm:action}
 If convergence fails at some growth rate, there are
@@ -8842,15 +8840,11 @@ nonconstant periodic solutions of periods $T_n$ satisfying
  x'=f_{m_n}(x)+B_0u,\quad u=B_0^\top\pi,\quad
  \pi'=-Df_{m_n}(x)^\top\pi,\quad \mathcal H_{m_n}(x,\pi)=0 .
 \]
-The states stay in a common compact interior region separated
-from the limiting equilibria. Every species has period variance
-bounded away from zero, yet
+The states stay in a common compact interior region separated from the limiting equilibria. Every species has period variance bounded away from zero, yet
 $0<\int_0^{T_n}|u|^2\,d\tau\to0$ and $\|\pi\|_\infty\to0$.
-Conversely, such a sequence with compact separation and vanishing
-covectors gives failure at the limiting growth.
+Conversely, such a sequence with compact separation and vanishing covectors gives failure at the limiting growth.
 
-Write $f=f_{m_n}$ and integrate over one period. For every
-periodic variation $w$ and input $v$ with $w'=Df(x)w+B_0v$,
+Write $f=f_{m_n}$ and integrate over one period. For every periodic variation $w$ and input $v$ with $w'=Df(x)w+B_0v$,
 \[
                  2\int u^\top Q(w)\le\int |v|^2 .
 \]
@@ -8863,166 +8857,109 @@ For $d=x-x_*$ relative to the unforced equilibrium at $m_n$,
 
 The nonzero periodic adjoint gives a multiplier one for
 $w'=Df(x)w$. Here the added fluxes are held fixed when the
-state varies. On the orbit one can reproduce the fluxes by
-adding $u_1/(pr)$ and $u_2/(ay)$ to $b,k$ respectively.
-These rate changes tend to zero in every fixed smooth norm.
-Holding those rates fixed under a state perturbation changes
-the derivative, since the products $pr,ay$ then vary.
-The multiplier conclusion need not carry over. The criterion
+state varies. On the orbit one can reproduce the fluxes by adding $u_1/(pr)$ and $u_2/(ay)$ to $b,k$ respectively. These rate changes tend to zero in every fixed smooth norm.
+Holding those rates fixed under a state perturbation changes the derivative, since the products $pr,ay$ then vary. The multiplier conclusion need not carry over. The criterion
 is conditional and gives no example of autonomous oscillation.
 
 \textbf{Minimizing over periods.} At $m_*$ remove a small open
-attracting ellipsoid around the positive equilibrium from the
-compact class. At zero growth also impose the small lower
-barrier on $W$ from Theorem~\ref{thm:entrainment}. Choose these
-cuts so the retained set $K_0$ still contains a compact invariant
-set disjoint from equilibria. No entire trajectory in $K_0$
-touches its boundary. The production equations exclude zero
-species, and the field crosses each remaining face strictly.
-The field is bounded away from zero there, so the short-time
+attracting ellipsoid around the positive equilibrium from the compact class. At zero growth also impose the small lower
+barrier on $W$ from Theorem~\ref{thm:entrainment}. Choose these cuts so the retained set $K_0$ still contains a compact invariant
+set disjoint from equilibria. No entire trajectory in $K_0$ touches its boundary. The production equations exclude zero
+species, and the field crosses each remaining face strictly. The field is bounded away from zero there, so the short-time
 flow expansion excludes a period $T_0$ for some small $T_0>0$.
 
 Minimize $\tfrac12\int|u|^2$ over loops in $K_0$ with periods
 $T\ge T_0$ and square-integrable additive controls.
-Closing integer returns as in Theorem~\ref{thm:entrainment}
-gives arbitrarily small costs at $m_*$. The additive directions
-differ from the rate directions only by positive scalar factors
-on the interior orbit. Six pulse amplitudes therefore suffice
-to adjust each loop to a slightly larger growth rate by the
-implicit function theorem. Choose the increments decreasing to
-zero so the costs still tend to zero.
+Closing integer returns as in Theorem~\ref{thm:entrainment} gives arbitrarily small costs at $m_*$. The additive directions
+differ from the rate directions only by positive scalar factors on the interior orbit. Six pulse amplitudes therefore suffice
+to adjust each loop to a slightly larger growth rate by the implicit function theorem. Choose the increments decreasing to zero so the costs still tend to zero.
 
-At each such fixed growth, all unforced starts in $K_0$ enter
-the ellipsoid within a common finite time by global convergence,
-strict inward crossing and compactness. Gronwall's inequality
-and Cauchy--Schwarz give a positive minimum cost to stay in
+At each such fixed growth, all unforced starts in $K_0$ enter the ellipsoid within a common finite time by global convergence,
+strict inward crossing and compactness. Gronwall's inequality and Cauchy--Schwarz give a positive minimum cost to stay in
 $K_0$ for that duration. Partitioning into such intervals bounds
-the periods at bounded cost for this growth. Rescale to unit time
-and extract converging periods, weakly converging controls in
+the periods at bounded cost for this growth. Rescale to unit time and extract converging periods, weakly converging controls in
 $L^2$ and uniformly converging paths. The integral equations pass
-to the limit and lower semicontinuity gives a minimizer.
-Its cost is positive since no unforced loop remains in $K_0$.
+to the limit and lower semicontinuity gives a minimizer. Its cost is positive since no unforced loop remains in $K_0$.
 
-The minimizing costs vanish along the sequence. Since $T_n\ge T_0$,
-the periodic extensions have vanishing cost on every bounded
-interval uniformly under translation. Every translated limit
-is an entire unforced trajectory at $m_*$ in $K_0$. This gives
-uniform separation from the faces and excludes periods tending
-to $T_0$ or constant minimizers after discarding finitely many
-terms. The period distributions have invariant limits by averaging
-derivatives of smooth observables. The \gc{35_gap.md}{variance
-bound} applies. The same compactness argument with vanishing
-covectors proves the converse.
+The minimizing costs vanish along the sequence. Since $T_n\ge T_0$, the periodic extensions have vanishing cost on every bounded
+interval uniformly under translation. Every translated limit is an entire unforced trajectory at $m_*$ in $K_0$. This gives
+uniform separation from the faces and excludes periods tending to $T_0$ or constant minimizers after discarding finitely many
+terms. The period distributions have invariant limits by averaging derivatives of smooth observables. The \gc{35_gap.md}{variance
+bound} applies. The same compactness argument with vanishing covectors proves the converse.
 
 \textbf{Stationarity and second variation.} The endpoint
-derivative is onto by the same adjoint calculation as before.
-With all inequality constraints slack we can solve the loop
-constraint for six pulse amplitudes. Adding
+derivative is onto by the same adjoint calculation as before. With all inequality constraints slack we can solve the loop constraint for six pulse amplitudes. Adding
 $\int\pi^\top(x'-f-B_0u)$ to the cost gives the stated equations
-by stationarity in $x,u$, with matching endpoint covectors.
-Varying the period on unit time gives zero mean Hamiltonian,
-which is constant by the equations. At fixed period the second
-variation is nonnegative on the constraint tangent space,
-giving the inequality since $D^2f[w,w]=2B_0Q(w)$.
+by stationarity in $x,u$, with matching endpoint covectors. Varying the period on unit time gives zero mean Hamiltonian,
+which is constant by the equations. At fixed period the second variation is nonnegative on the constraint tangent space, giving the inequality since $D^2f[w,w]=2B_0Q(w)$.
 
-On unit intervals the integral of $|B_0^\top\pi|^2$ controls
-the squared initial covector norm uniformly. Otherwise a translated
-limit normalized to initial norm one would annihilate both columns,
-contradicting the endpoint argument. Thus $\|\pi\|_\infty\to0$.
-Differentiating the equations successively gives the same for each
-fixed derivative of $\pi$ and uniform bounds for derivatives of $x$,
-justifying the rate estimates. Finally
+On unit intervals the integral of $|B_0^\top\pi|^2$ controls the squared initial covector norm uniformly. Otherwise a translated
+limit normalized to initial norm one would annihilate both columns, contradicting the endpoint argument. Thus $\|\pi\|_\infty\to0$.
+Differentiating the equations successively gives the same for each fixed derivative of $\pi$ and uniform bounds for derivatives of $x$, justifying the rate estimates. Finally
 $d'=Df(x)d+B_0(u-Q(d))$. Integrating $(\pi^\top d)'$ gives the
-first identity. Taking $w=d$, $v=u-Q(d)$ in the second variation
-gives the factor three. See the \gc{167_action.md}{variational proof}.
+first identity. Taking $w=d$, $v=u-Q(d)$ in the second variation gives the factor three. See the \gc{167_action.md}{variational proof}.
 
 \Needspace{14\baselineskip}
 \subsection*{Minimizing changes in OmpR-P binding alone}
-Theorem~\ref{thm:single} allows the sensor-to-regulator transfer
-reaction to retain its original kinetics throughout the construction.
+Theorem~\ref{thm:single} allows the sensor-to-regulator transfer reaction to retain its original kinetics throughout the construction.
 Only the flux into the removal complex needs an additive perturbation.
 
 \begin{corollary}[One controlled flux]
-The zero-Hamiltonian sequence of Theorem~\ref{thm:action} exists
-under the same failure hypothesis with $B_1=e_h-e_a$ in place
-of $B_0$ in the Hamiltonian and controlled equations.
-For $u=B_1^\top\pi$ and $w'=Df(x)w+B_1v$ the conclusions on
-variations and equilibrium deviations become
+The zero-Hamiltonian sequence of Theorem~\ref{thm:action} exists under the same failure hypothesis with $B_1=e_h-e_a$ in place
+of $B_0$ in the Hamiltonian and controlled equations. For $u=B_1^\top\pi$ and $w'=Df(x)w+B_1v$ the conclusions on variations and equilibrium deviations become
 \[
  2\int\pi^\top B_0Q(w)\le\int |v|^2,\qquad
  \int\pi^\top B_0Q(d)=\int |u|^2 .
 \]
 \end{corollary}
-Both binding products still contribute to the second derivative
-of $f$. In particular $B_0Q(d)$ need not be parallel to $B_1$,
+Both binding products still contribute to the second derivative of $f$. In particular $B_0Q(d)$ need not be parallel to $B_1$,
 so the substitution giving the factor three no longer follows.
 
-Theorem~\ref{thm:single} supplies competitors of vanishing cost
-at $m_*$ by taking $u=(k_n-k)ay$. They stay outside the local
-trapping ball and inside the retained region for suitably small
-cuts. The derivative of endpoint minus start in the initial
-state and input together is onto. Otherwise a nonzero periodic
-adjoint would annihilate $B_1$. Write $Df=L+B_1D(kay)$, with
+Theorem~\ref{thm:single} supplies competitors of vanishing cost at $m_*$ by taking $u=(k_n-k)ay$. They stay outside the local
+trapping ball and inside the retained region for suitably small cuts. The derivative of endpoint minus start in the initial
+state and input together is onto. Otherwise a nonzero periodic adjoint would annihilate $B_1$. Write $Df=L+B_1D(kay)$, with
 $L$ the prescribed-flux linearization. Such an adjoint would
-solve $\pi'=-L^\top\pi$, impossible by exponential decay of
-the forward evolution of $L$ and periodicity. Thus each loop
-can be continued to slightly higher growth with arbitrarily
-small additional cost. The same argument justifies the multiplier
-rule along the minimizing paths.
+solve $\pi'=-L^\top\pi$, impossible by exponential decay of the forward evolution of $L$ and periodicity. Thus each loop
+can be continued to slightly higher growth with arbitrarily small additional cost. The same argument justifies the multiplier rule along the minimizing paths.
 
-The compactness and period arguments are unchanged. To estimate
-the adjoint integrate $\pi'=-L^\top\pi-D(kay)^\top u$ from the
-infinite future with the transpose forward propagator of $L$.
-Exponential decay and vanishing local $L^2$ costs give
+The compactness and period arguments are unchanged. To estimate the adjoint integrate $\pi'=-L^\top\pi-D(kay)^\top u$ from the
+infinite future with the transpose forward propagator of $L$. Exponential decay and vanishing local $L^2$ costs give
 $\|\pi\|_\infty\to0$. The second variation and integration of
 $(\pi^\top d)'$ give the displayed formulas, as detailed in the
 \gc{168_single_input.md}{one-flux argument}.
 
 \page{A dilution bound using only phosphate acquisition and removal}
 \label{sec:phosphatedilution}
-Autophosphorylation adds a phosphate to the sensor and catalytic
-removal takes one from the regulator. Transfer moves phosphate
-between the two proteins. This distinction leads to a bound
-that stays finite when transfer and nucleotide exchange both
-become arbitrarily fast.
+Autophosphorylation adds a phosphate to the sensor and catalytic removal takes one from the regulator. Transfer moves phosphate
+between the two proteins. This distinction leads to a bound that stays finite when transfer and nucleotide exchange both become arbitrarily fast.
 
 \begin{theorem}[Dilution and phosphate turnover]\label{thm:phosphatedilution}
 For arbitrary positive reaction rates and protein totals, if
 \[
                         m\ge 7F+3O=7k_5+3k_{11},
 \]
-every nonnegative initial mixture converges to the unique
-positive equilibrium.
+every nonnegative initial mixture converges to the unique positive equilibrium.
 \end{theorem}
 
-This test needs no estimate of either protein abundance or
-of the lifetime and success probability of the transfer complex.
-For example, take $F=O=1$ and $A=B=C=D=J=80$ in common time units.
-The bounds in Sections~\ref{sec:diameter} and~\ref{sec:area}
-require $m\ge80$ and $m\ge81/4$, respectively. Here $m=10$
-already suffices. If $J<28F+11O$ the catalytic turnover test
-gives a lower sufficient rate. These comparisons do not
-locate a stability transition or establish that growth in
-cells is fast enough to meet any of the bounds.
+This test needs no estimate of either protein abundance or of the lifetime and success probability of the transfer complex.
+For example, take $F=O=1$ and $A=B=C=D=J=80$ in common time units. The bounds in Sections~\ref{sec:diameter} and~\ref{sec:area}
+require $m\ge80$ and $m\ge81/4$, respectively. Here $m=10$ already suffices. If $J<28F+11O$ the catalytic turnover test gives a lower sufficient rate. These comparisons do not
+locate a stability transition or establish that growth in cells is fast enough to meet any of the bounds.
 
 \textbf{Proof.} Follow the \gc{157_two_rates.md}{argument}
-on a compact omega set, using deviations from the positive
-equilibrium. Write $s=\partial_\tau+m$ and set
+on a compact omega set, using deviations from the positive equilibrium. Write $s=\partial_\tau+m$ and set
 \[
  X=\Delta(a+h+z+t),\; Y_1=\Delta(y+h),\;
  G=X-Y_1,\; P=\Delta c,\; V=X+P,\;
  H=\Delta h,\; T=\Delta t .
 \]
-Here $t$ is ATP-bound EnvZ. With $g=br$ at the current point
-and $v=bp_*$, the balances give
+Here $t$ is ATP-bound EnvZ. With $g=br$ at the current point and $v=bp_*$, the balances give
 \[
  sX=J(V-X)-FT,\quad
  sV=U(X-V)-gV+v(G-V)-FT,\quad sG=OH-FT.
 \]
-Let $M$ be the maximum diameter of $\{0,X,V,G\}$ on the set.
-At an extremizing pair the terms involving $J,U,g,v$ cannot
-increase its separation, and the common term $-FT$ cancels
-between any two of the three moving entries. Thus
+Let $M$ be the maximum diameter of $\{0,X,V,G\}$ on the set. At an extremizing pair the terms involving $J,U,g,v$ cannot
+increase its separation, and the common term $-FT$ cancels between any two of the three moving entries. Thus
 \[
               mM\le f+o,\qquad f=F\|T\|_\infty,\quad
               o=O\|H\|_\infty .
@@ -9043,8 +8980,7 @@ Adding the absolute value inequalities gives
  \le |(1-d')FT+d'OH+m(d-Gd')|
  \le\max(f,o)+mM .
 \]
-Here $d$ and $Gd'$ both lie between $0$ and $G$.
-Integration from the past along complete orbits yields
+Here $d$ and $Gd'$ both lie between $0$ and $G$. Integration from the past along complete orbits yields
 \[
  B_0:=\sup\int_0^\infty e^{-m\sigma}
  (J|P(\tau-\sigma)|+F|T(\tau-\sigma)|)\,d\sigma
