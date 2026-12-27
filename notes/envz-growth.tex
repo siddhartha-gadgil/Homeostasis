@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo e3950dc6522fc14ba3f0917fdcb34fea8c7b340e/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 1f56a9db9f64d3485cbb2997acca220e6d421bcb/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5642,7 +5642,35 @@ Writing $v$ for $b$ times the actual free EnvZ-P concentration, the transformed 
  \widetilde U=U+J+g-\widetilde J-\widetilde g+(1-\lambda)v.
 \]
 For the second test take $\lambda=J$. Then $\widetilde U\ge0$ and the first norm of Theorem~\ref{thm:equalcapture} applies.
-In the first test we need only $J,g\le1$ by the previous theorems. For $g>J$ take $\lambda=J/g$ to interchange $J$ and $g$.
+Lean checks this pullback in \gc{lean/TransferReturn.lean\#L12}{Equal.return\_supports},
+using $\widetilde U=U-(1-J)(1-g)+(1-J)v$. For $g\ge1$ the strong capture norm already applies.
+On prescribed totals \gc{lean/AffineGlobal.lean\#L40}{Supports.decay} gives the factor $e^{-mt}$, including
+nonincrease at zero growth.
+
+\begin{theorem}[Chemical exit from the transfer complex]
+Let $A=B=C=D=F=N=O=1$ with $b,k,U,J,E,I>0$ and $m\ge0$. At $m=0$ assume $I>1/k$.
+The positive equilibrium is globally asymptotically stable, with uniform attraction on compact sets of admissible
+starts, if
+\[
+ (1-J)_+\bigl(1-(b(I-E-1/k))_+\bigr)\le U.
+\]
+In particular, $U+J\ge1$ suffices regardless of the protein abundances within this domain.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:fastdelivery} covers $J\ge1$. For $J\le1$ the reserve estimate above gives
+$g\ge(b(I-E-1/k))_+$, so the pullback or the strong capture norm applies. At zero growth the usual
+exception $P_0$ remains. At positive growth the conclusion includes arbitrary nonnegative starting totals.
+Finally $U+J\ge1$ implies $(1-J)_+\le U$. See
+\gc{lean/TransferReturn.lean\#L48}{Equal.return\_totals} and
+\gc{lean/TransferReturn.lean\#L79}{Equal.fast\_exit}.
+\end{proof}
+
+The two chemical exits shorten the residence of bound OmpR, but only the $J$ channel delivers phosphate.
+Thus the stability test can hold even when the conditional delivery probability $J/(U+J)$ among chemical exits is arbitrarily
+small. This comparison assumes the seven equal reference rates and gives no lower bound on OmpR-P.
+
+The first test in Theorem~\ref{thm:outputrows} uses a separate argument outside this Lean verification.
+We need only $J,g\le1$ by the previous theorems. For $g>J$ take $\lambda=J/g$ to interchange $J$ and $g$.
 
 \textbf{Linear forms varying with the equilibrium.}
 For $1/4\le g\le J\le1$ put $s=1-ky_*\in[0,1]$. Adjoin the forms $W-sd$ to a fixed list, using
