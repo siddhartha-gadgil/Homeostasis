@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 1fbf75d2cf79409c3a6ae9b257fc25e46240b303/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo cb4320baefbbcc3c814205c799715ca9b84d8a8c/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5884,11 +5884,58 @@ for the full supply test.
 \end{proof}
 
 Slow association or rapid dissociation can limit complex occupancy even when both proteins are abundant.
-The extension above $J=1/20$ and the topological deduction of global convergence remain analytical here.
 
-The \gc{36_transverse.md}{basin boundary argument} in Section~\ref{sec:area} explains why this implies global convergence. A failure would give a compact invariant set
-away from equilibrium supporting a transverse direction with nonnegative average growth. Pairing that direction with the
-flow would contradict strict area decay since the speed stays bounded above and away from zero. At zero growth use Theorem~\ref{thm:anytransfer} directly.
+\textbf{A direct topological argument.}
+A possible obstacle to reproducible OmpR-P levels is a persistent motion on the boundary of the basin of the
+steady response. A tube around such a motion would have to admit points that eventually leave for the equilibrium.
+We can rule this out using the peak bound only on the reference motion.
+
+\begin{theorem}[Compact sets meeting the basin closure]
+At the seven unit rates let $0\le J\le1/20$, $m,k>0$ and $b,U\ge0$, with any of the three peak tests in
+Theorem~\ref{thm:slowarea}. Fix an equilibrium on the prescribed totals and let $B$ consist of starts on this
+class with nonnegative trajectories converging to it. Let $S$ be a compact nonnegative subset of the class
+through each point of which runs a complete trajectory in $S$. If $S\cap\overline B\ne\varnothing$,
+then $S$ contains an equilibrium.
+\end{theorem}
+\begin{proof}
+Suppose otherwise. In the six class coordinates write $V$ for velocity at $x\in S$, $A_x$ for its derivative
+including dilution and $D$ for the displacement to a point $z$ on the same class. Define
+\[
+ f=V\wedge D,\qquad p=V\cdot D,\qquad d(x,z)=\max\{\gamma(f),|p|\},
+\]
+where $\gamma$ is the certified area norm. Since $V\ne0$, \gc{lean/AreaScore.lean\#L16}{positivity}
+on unit displacements and compactness give $\|D\|\le C d(x,z)$ uniformly. Thus the closed tube
+$\{z:\exists x\in S,\ d(x,z)\le r\}$ excludes the chosen equilibrium for sufficiently small $r>0$.
+
+At contact $d(x,z)=r$, write the velocity at $z$ as $V+A_xD+N$ with $N=O(r^2)$. Advance the trajectory
+through $x$ at speed $1+q$ while the trajectory through $z$ keeps ordinary time, choosing
+\[
+ q=\frac{2mp+(A_xV)\cdot D+V\cdot(A_xD+N)}{V\cdot V-(A_xV)\cdot D}.
+\]
+The denominator stays uniformly positive, so $q=O(r)$. Differentiating at contact gives $p'=-2mp$ and
+\[
+ f'=A_xV\wedge D+V\wedge A_xD+qA_xV\wedge D+V\wedge N.
+\]
+The first two terms generate the certified area dynamics, with dilution $-2mf$.
+The last two have \gc{lean/AreaUniform.lean\#L45}{uniform} gauge $O(r^2)<2mr$ for small $r$.
+Convexity and the nonexpanding Euler step therefore give a \gc{lean/AreaInward.lean\#L52}{strict inward step}
+for every active component of the maximum. The \gc{lean/AreaContact.lean\#L72}{moving reference} stays in $S$.
+
+Compactness of $S$ makes the tube closed. Continuous induction now keeps any basin trajectory starting in
+the tube inside it for all future time, contradicting convergence to the excluded equilibrium.
+The tube contains a neighbourhood of $S$ in the class, so $S$ is disjoint from $\overline B$.
+See \gc{lean/AreaTube.lean\#L36}{the exclusion lemma} and \gc{lean/AreaContact.lean\#L150}{Area.basin\_core}.
+\end{proof}
+
+\textbf{The remaining analytical steps.}
+For positive rates, local attraction and connectedness of the totals class give a basin boundary if the basin is proper.
+Continuity and forward invariance keep a boundary trajectory on that boundary. Its omega limit is a compact set
+of complete trajectories there, excluding the unique equilibrium, contrary to the theorem.
+Uniform attraction on the compact class then forces every complete trajectory there to be stationary.
+The totals of arbitrary starts approach this class, so their omega limits also reduce to the equilibrium.
+This construction and passage to arbitrary initial totals remain outside the \gc{275_tube.md}{verified tube proof}.
+For $J>1/20$ under the strict area bound use the \gc{36_transverse.md}{transverse measure argument}
+of Section~\ref{sec:area}. At zero growth use Theorem~\ref{thm:anytransfer} directly.
 
 \Needspace{15\baselineskip}
 \subsection*{Very slow delivery without an abundance restriction}
