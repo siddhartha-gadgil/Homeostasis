@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo ca78b34c250bec21e1f055da10347b217b89b368/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo d77ece07f98043311bc392fdb53cc1f9d54888c3/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -8895,6 +8895,33 @@ by totals relaxation and invertibility in both time directions, while $z(t)P(t)w
 \end{proof}
 Thus the \gc{292_continuous.md}{verified adjoint} detects redistribution among chemical forms at fixed
 abundances even between samples, ignoring timing shifts. It need not be an experimental readout.
+
+\begin{theorem}[Scalar test at the original protein supplies]
+Fix positive kinetics, $E,I>0$ and $m>0$. If global asymptotic stability fails, there is a largest
+failing growth $M\ge m$ at these same supplies. A minimal set on its basin boundary carries the preceding
+continuous adjoint. Let $G(x,z)$ be any continuous scalar function of concentrations and covectors,
+zero when $z|_{\ker\mathcal C}=0$ and differentiable elsewhere. At some positive nonequilibrium point
+$x$ of this set and some $z$ nonzero on $\ker\mathcal C$, the field $f$ at growth $M$ satisfies
+\[
+ z f(x)=0,\qquad DG(x,z)[f(x),-zDf(x)]=0.
+\]
+\end{theorem}
+\begin{proof}
+Openness of stability and the dilution bound give a \gc{lean/VariationFixed.lean\#L8}{last failure}
+by compactness on a closed growth interval. The basin and adjoint arguments apply there.
+The joint orbit of concentrations and covectors has \gc{lean/VariationLift.lean\#L57}{compact closure},
+invariant in both time directions by continuity of the flow and inverse derivative. Orthogonality extends
+to the closure. Maximize $G^2$ there. If the maximum is positive, the maximizing covector detects a
+redistribution and differentiation in time gives the \gc{lean/VariationCritical.lean\#L19}{stationarity identity}.
+Otherwise $G$ vanishes on the original orbit and its initial point suffices.
+See \gc{lean/VariationFixed.lean\#L26}{Variation.fixed\_obstruction}.
+\end{proof}
+Thus one can vary growth while adjusting synthesis to preserve both protein supplies. To
+\gc{lean/VariationFixed.lean\#L46}{prove stability at $m$}, for each $M\ge m$ either establish
+stability directly or find one such $G$ whose displayed directional derivative never vanishes at eligible
+pairs on the prescribed class. The \gc{293_extrema.md}{criterion} supplies no such function in general.
+The candidate point can depend on $G$ and only the derivative along the dynamics must vanish.
+
 The next argument for every minimal set at fixed supplies, including the matrix measure, remains analytical.
 
 \begin{theorem}[Transverse and adjoint conditions at the last failure]
@@ -9359,35 +9386,25 @@ Now $ky_*=(N+O+m)h_*/a_*$ and $Q_{aa}\ge1/(m+A)$ yield
  Bz_*=(A+m)a_*+mh_*<2BVh_*,
  \qquad (m+O)h_*\le Ft_*=qz_*.
 \]
-Thus $m+O<2Vq$, a contradiction. The simpler sufficient
-bound follows by expanding with $q_0\le q\le CF/(D+F)$.
-See the \gc{171_supply.md}{supply comparison}.
+Thus $m+O<2Vq$, a contradiction. The simpler sufficient bound follows by expanding with $q_0\le q\le CF/(D+F)$. See the \gc{171_supply.md}{supply comparison}.
 
 \page{A two-variable convergence test from the binding reactions}
 \label{sec:fluxform}
-Both complexes draw on the same regulator pool. Fluctuations
-in one complex therefore affect the material available to the
-other. A balance of two correlations tests whether either
-complex could keep fluctuating. It uses the equilibrium amounts
-and is applicable even at zero growth.
+Both complexes draw on the same regulator pool. Fluctuations in one complex therefore affect the material available to the other. A balance of two correlations tests whether either
+complex could keep fluctuating. It uses the equilibrium amounts and is applicable even at zero growth.
 
-Use the physical rates of Section~\ref{sec:transfer} and a
-positive equilibrium. Define
+Use the physical rates of Section~\ref{sec:transfer} and a positive equilibrium. Define
 \[
  M=\begin{pmatrix}
  -A&B&0\\ A&-B-C&D\\0&C&-D-F
  \end{pmatrix},\qquad Q=(m\,\mathrm{Id}-M)^{-1}.
 \]
-Put $g=JQ_{az}$, $u=J\mathbf1^\top Qe_z$ and $v=FQ_{ta}$.
-The matrix $M$ describes exchange between ADP-bound, free and
-ATP-bound sensor with loss by autophosphorylation. Let $Y_b$
-bound free OmpR-P on compact interior invariant sets. One may
-always take $Y_b=I$.
+Put $g=JQ_{az}$, $u=J\mathbf1^\top Qe_z$ and $v=FQ_{ta}$. The matrix $M$ describes exchange between ADP-bound, free and ATP-bound sensor with loss by autophosphorylation. Let $Y_b$
+bound free OmpR-P on compact interior invariant sets. One may always take $Y_b=I$.
 
 \Needspace{11\baselineskip}
 \begin{theorem}[Two binding correlations]\label{thm:fluxform}
-For arbitrary positive rates and totals and any $m\ge0$,
-global convergence follows if the quadratic form
+For arbitrary positive rates and totals and any $m\ge0$, global convergence follows if the quadratic form
 \[
  \begin{aligned}
  &J(1+r_*/c_*)d^2+O(1+y_*/h_*)e^2\\
@@ -9395,21 +9412,15 @@ global convergence follows if the quadratic form
           -\frac{OY_b}{a_*}(gde+e^2/8)
  \end{aligned}
 \]
-is positive definite in $(d,e)$. Use the closed convention of
-Section~\ref{sec:boundary}. If there is no positive equilibrium,
-that classification applies directly.
+is positive definite in $(d,e)$. Use the closed convention of Section~\ref{sec:boundary}. If there is no positive equilibrium, that classification applies directly.
 \end{theorem}
 
-For a form $D_1d^2+D_{12}de+D_2e^2$ one checks $D_1>0$
-and $4D_1D_2>D_{12}^2$. There is no ordering assumption
-on the individual rates and no unspecified smallness condition.
+For a form $D_1d^2+D_{12}de+D_2e^2$ one checks $D_1>0$ and $4D_1D_2>D_{12}^2$. There is no ordering assumption on the individual rates and no unspecified smallness condition.
 
-This makes a difference when binding and release rates have been
-estimated separately. For example, at fixed $U+J$ the transfer
+This makes a difference when binding and release rates have been estimated separately. For example, at fixed $U+J$ the transfer
 complex has a fixed mean residence time $1/(U+J+m)$, yet changing
 $J$ changes the phosphate flux per complex. The test uses that flux
-and the resulting partition of regulator between free and bound
-forms. A measured lifetime and an overall OmpR-P fraction do not
+and the resulting partition of regulator between free and bound forms. A measured lifetime and an overall OmpR-P fraction do not
 supply those inputs. Failure of the test leaves convergence undecided.
 
 \textbf{A sharper bound for the test.}
@@ -9424,24 +9435,17 @@ $\alpha,\beta,\theta$ of Section~\ref{sec:boundary}. Put
 For $M_0=Y+(1+\alpha)a_b+z_b+\theta t_b$ and
 $M_1=(1+\alpha)ka_b/(N+O)$, if $M_1<1$ one can take
 $Y_b=\min\{I,M_0/(1-M_1)\}$.
-Indeed, let $Y_0=\max y$ on such an invariant set. In the
-four cumulative balances of Theorem~\ref{thm:slowarea}, drop
-dilution losses and bound $ky$ and $Jc+mE$ by $kY_0$ and $j$.
-The resulting stable cooperative comparison bounds the
-cumulative amounts by the partial sums of
+Indeed, let $Y_0=\max y$ on such an invariant set. In the four cumulative balances of Theorem~\ref{thm:slowarea}, drop dilution losses and bound $ky$ and $Jc+mE$ by $kY_0$ and $j$.
+The resulting stable cooperative comparison bounds the cumulative amounts by the partial sums of
 $(kY_0a_b/(N+O),a_b,z_b,t_b)$. In the
 \gc{06_logarithm.md}{shifted bound}
 \[
  y<Y+(1+\alpha)a+z+\theta t+(\alpha+\beta)h
 \]
-increase the coefficient of $h$ to $1+\alpha$ to get a
-nonnegative combination of these partial sums.
-This gives $Y_0\le M_0+M_1Y_0$.
+increase the coefficient of $h$ to $1+\alpha$ to get a nonnegative combination of these partial sums. This gives $Y_0\le M_0+M_1Y_0$.
 
 \textbf{Proof of the quadratic test.}
-If convergence fails, take invariant averages $[\,\cdot\,]$
-on a compact interior invariant set away from equilibrium.
-Use quadratic mean norms and set
+If convergence fails, take invariant averages $[\,\cdot\,]$ on a compact interior invariant set away from equilibrium. Use quadratic mean norms and set
 $P=\Delta c$, $H=\Delta h$, $W=\Delta(r+c)$,
 $d=\|P\|$ and $e=\|H\|$. Multiply the complex balances by
 $P,H$ respectively. Using $\Delta r=W-P$, $\Delta y=-W-H$
@@ -9466,52 +9470,36 @@ $\mathbf1^\top M=-Fe_t^\top$, the sensor total gives
 Thus $\|D_0\|\le ud+ve$ and completing the square gives
 $rP\Delta p\le I D_0^2/4$.
 
-Diagonal similarity makes $M$ symmetric, so $\mathcal Q_{aa}$
-is a convex combination of $1/(s+\lambda)$ for $\lambda>0$.
-For $Z=H/(s+\lambda)$ one has
+Diagonal similarity makes $M$ symmetric, so $\mathcal Q_{aa}$ is a convex combination of $1/(s+\lambda)$ for $\lambda>0$. For $Z=H/(s+\lambda)$ one has
 $[H sZ]=\|sZ\|^2+\lambda m\|Z\|^2$ by averaging a derivative.
 Convexity gives $[HV]\ge\|V\|^2$. Subtracting $Y_b/2$ from
 $y$ in the variable part gives
 \[
  -[yHV]\le(Y_b/2)(e\|V\|-\|V\|^2)\le Y_b e^2/8 .
 \]
-The other term in $[yH\Delta a]$ is at most $Y_bgde$ by
-Cauchy--Schwarz. Substitution proves that the form cannot be
-positive definite unless $d=e=0$. Then the filters and the
-binding balances force all concentrations to be constant on
-the support, a contradiction.
+The other term in $[yH\Delta a]$ is at most $Y_bgde$ by Cauchy--Schwarz. Substitution proves that the form cannot be positive definite unless $d=e=0$. Then the filters and the
+binding balances force all concentrations to be constant on the support, a contradiction.
 
 \textbf{An example with strong sequestration.}
-At zero growth omit stars. Substitute $d=cD_1$, $e=hH_1$
-and divide the form by $Jc=Oh$. Since $gc=a$, $uc=a+z+t$
-and $v=1$, the result is
+At zero growth omit stars. Substitute $d=cD_1$, $e=hH_1$ and divide the form by $Jc=Oh$. Since $gc=a$, $uc=a+z+t$ and $v=1$, the result is
 \[
  (r+c)D_1^2+(y+h)H_1^2-
  \frac{I}{4pc}\big((a+z+t)D_1+hH_1\big)^2
  -Y_b\left(D_1H_1+\frac h{8a}H_1^2\right).
 \]
-Take $a=z=t=r=1$, $p=h=1/10$, $c=y=100$ and $\alpha\le1$.
-Then $I=201.1$ and $j/(Jc)\le2.011$. The peak estimate gives
+Take $a=z=t=r=1$, $p=h=1/10$, $c=y=100$ and $\alpha\le1$. Then $I=201.1$ and $j/(Jc)\le2.011$. The peak estimate gives
 $M_0\le108.044$ and $M_1\le0.004022$, so $Y_b=110$ suffices.
-The diagonal coefficients exceed $55$ and $98$, and the
-mixed coefficient has magnitude below $114$. Hence the test
-passes even though the transfer complex holds most sensor
-and almost half the regulator. At fixed flux the ATP release
-rate and both complex dissociation rates can vary independently
-if the corresponding forward rates are adjusted to preserve
-the equilibrium. This is a model example with no fit to cell data.
+The diagonal coefficients exceed $55$ and $98$, and the mixed coefficient has magnitude below $114$. Hence the test passes even though the transfer complex holds most sensor
+and almost half the regulator. At fixed flux the ATP release rate and both complex dissociation rates can vary independently
+if the corresponding forward rates are adjusted to preserve the equilibrium. This is a model example with no fit to cell data.
 
 \Needspace{15\baselineskip}
 \subsection*{How high can total phosphorylation rise?}
-The equilibrium supply estimate in Corollary~\ref{cor:delivery}
-leaves open how much OmpR-P can accumulate before the system
-settles, or if it never settles. The next bound counts phosphate
-on OmpR even while the protein is bound to EnvZ. It also supplies
+The equilibrium supply estimate in Corollary~\ref{cor:delivery} leaves open how much OmpR-P can accumulate before the system
+settles, or if it never settles. The next bound counts phosphate on OmpR even while the protein is bound to EnvZ. It also supplies
 an upper bound $Y_b$ on free output for Theorem~\ref{thm:fluxform}.
 
-Write $P=y+h$, $x=(a+h,z,t)^\top$, $\ell=(1+\alpha,1,\theta)$
-and $\rho=\mathbf1^\top(-M)^{-1}$, with $M$ as above. For $0<q<O$
-put
+Write $P=y+h$, $x=(a+h,z,t)^\top$, $\ell=(1+\alpha,1,\theta)$ and $\rho=\mathbf1^\top(-M)^{-1}$, with $M$ as above. For $0<q<O$ put
 \[
  K=1+q\rho_z,\qquad
  \lambda=\min\left\{\frac{q}{1+\alpha+q\rho_a},
@@ -9519,45 +9507,34 @@ put
  B(j)=\frac{(Kj-mY)_+}{m+\beta\lambda}.
 \]
 \begin{theorem}[Peak total OmpR-P]\label{thm:peak}
-For arbitrary rates and totals, let $j=\limsup_{\tau\to\infty}Jc(\tau)$.
-Except for $P_0$ at $m=0$, $I>Y$,
+For arbitrary rates and totals, let $j=\limsup_{\tau\to\infty}Jc(\tau)$. Except for $P_0$ at $m=0$, $I>Y$,
 \[
  \limsup_{\tau\to\infty}P(\tau)\le Y+B(j),\qquad
  m\limsup_{\tau\to\infty}P(\tau)\le j .
 \]
-One may use $J\min(E,I)$ in place of $j$.
-For any start on the prescribed totals, let $j_0$ bound $Jc$
-throughout $[0,T]$. Put $Z_0=P(0)+q\rho x(0)$ and
+One may use $J\min(E,I)$ in place of $j$. For any start on the prescribed totals, let $j_0$ bound $Jc$ throughout $[0,T]$. Put $Z_0=P(0)+q\rho x(0)$ and
 $D_0=P(0)-Y-\beta h(0)-\ell x(0)$. For $0\le\tau\le T$,
 \[
  P(\tau)\le Y+B(j_0)+
  e^{-m\tau}\max\{0,Z_0-Y,D_0/(1-\beta)\}.
 \]
 \end{theorem}
-With all sensor initially phosphorylated and all regulator
-free and unphosphorylated, the last term vanishes. In this
-preparation the bound limits overshoot from the outset. It
+With all sensor initially phosphorylated and all regulator free and unphosphorylated, the last term vanishes. In this preparation the bound limits overshoot from the outset. It
 gives no lower estimate of free output or gene expression.
 
 \textbf{Proof.} The scalar balance $(\partial_\tau+m)P=Jc-Oh$
 gives the second asymptotic estimate. For the others, write
 $L=\partial_\tau+m$. Subtract the response to sensor synthesis
-alone, $Lx_b=Mx_b+mE e_z$, using its steady value on the omega
-set and zero initial value in the transient argument. Then
+alone, $Lx_b=Mx_b+mE e_z$, using its steady value on the omega set and zero initial value in the transient argument. Then
 \[
  X=x-x_b,\qquad LX=MX-Me_a h+Jc e_z .
 \]
-The three successive partial sums of $X$ are nonnegative.
-Their equations have nonnegative off-diagonal entries and
-forcing $(Ah,Jc,Jc)^\top$. Their homogeneous matrix is similar
-to the stable $M-m\,\mathrm{Id}$, so comparison applies also
-from the infinite past. Both $\ell$ and $\rho$ are positive
-and decreasing since $\rho_a-\rho_z=1/A$ and
+The three successive partial sums of $X$ are nonnegative. Their equations have nonnegative off-diagonal entries and forcing $(Ah,Jc,Jc)^\top$. Their homogeneous matrix is similar
+to the stable $M-m\,\mathrm{Id}$, so comparison applies also from the infinite past. Both $\ell$ and $\rho$ are positive and decreasing since $\rho_a-\rho_z=1/A$ and
 $C(\rho_z-\rho_t)=1+B/A$. Thus with $T_X=\mathbf1^\top X$,
 $0\le\ell X\le(1+\alpha)T_X$ and $0\le\rho X\le\rho_a T_X$.
 
-Set $Z=P+q\rho X$ and $D_1=P-Y-\beta h-\ell X$.
-Using $\ell M=(-A\alpha,0,0)$ gives
+Set $Z=P+q\rho X$ and $D_1=P-Y-\beta h-\ell X$. Using $\ell M=(-A\alpha,0,0)$ gives
 \[
 \begin{aligned}
  LD_1&=-mY-A\alpha(x_b)_a-k\beta a(y-Y),\\
@@ -9566,41 +9543,29 @@ Using $\ell M=(-A\alpha,0,0)$ gives
 \]
 On an interior omega set a positive maximum of $D_1$ requires
 $y\le Y$ there. At such a point $D_1\le(1-\beta)(Z-Y)$.
-Hence $\max D_1\le(1-\beta)(\max Z-Y)_+$, and evaluating
-the second inequality at a maximum of $Z$ gives the result.
-Boundary limits follow from Section~\ref{sec:boundary}.
+Hence $\max D_1\le(1-\beta)(\max Z-Y)_+$, and evaluating the second inequality at a maximum of $Z$ gives the result. Boundary limits follow from Section~\ref{sec:boundary}.
 
 For the transient estimate let $H$ denote the two terms after
 $Y$ in the bound. Impose $Z-Y\le H$ and $D_1\le(1-\beta)H$.
-On the second face $y\ge Y$, since $y<Y$ would force strict
-inequality there. Thus $LD_1\le0$. On the first face
+On the second face $y\ge Y$, since $y<Y$ would force strict inequality there. Thus $LD_1\le0$. On the first face
 $L(Z-Y)\le Kj_0-mY-\lambda\beta H\le LH$.
-Adding $\epsilon e^\tau$ to $H$ and letting $\epsilon\downarrow0$
-proves the simultaneous \gc{162_peak.md}{barrier estimates}.
+Adding $\epsilon e^\tau$ to $H$ and letting $\epsilon\downarrow0$ proves the simultaneous \gc{162_peak.md}{barrier estimates}.
 
 \textbf{Example with appreciable output binding.}
 In the closed system take equilibrium amounts
 $a=2$, $z=t=r=h=y=1$, $p=100$, $c=10^4$ and rates
 $A=5$, $B=10$, $C=2$, $D=F=O=1$, $N=0.01$, $k=1.01$,
 $J=10^{-4}$ and any $U>0$ with $b=(U+J)c/(pr)$.
-Half the phosphorylated regulator is bound at equilibrium.
-Here $Y=1$, $\alpha=0.1$, $\rho_z=4$ and $\rho_a=4.2$.
-With $q=0.8$, $K=4.2$, $\lambda=0.8/4.46$ and $j\le1.0003$,
+Half the phosphorylated regulator is bound at equilibrium. Here $Y=1$, $\alpha=0.1$, $\rho_z=4$ and $\rho_a=4.2$. With $q=0.8$, $K=4.2$, $\lambda=0.8/4.46$ and $j\le1.0003$,
 we get $Y+B(j)<25$. In the rescaled quadratic form above,
 $Y_b=25$ gives diagonal coefficients exceeding $10^4$ and $0.43$
-and mixed coefficient of magnitude below $26$. This proves
-convergence. Using $Y_b=I=10003$ would give a negative second
-diagonal coefficient, and the earlier estimate requires $M_1<1$
-whereas here $M_1\ge1.1$. The example illustrates the gain
-from bounding the phosphorylated pool separately.
+and mixed coefficient of magnitude below $26$. This proves convergence. Using $Y_b=I=10003$ would give a negative second
+diagonal coefficient, and the earlier estimate requires $M_1<1$ whereas here $M_1\ge1.1$. The example illustrates the gain from bounding the phosphorylated pool separately.
 
 \Needspace{14\baselineskip}
 \subsection*{How rapidly can the free pool be replenished?}
-A large pool of free OmpR-P may change slowly. Its only gains
-come from transfer and from dissociation of the removal complex.
-Over a short interval, much of the bound pool may have no time
-to dissociate. Accounting for these delays improves the test
-even when we know the exact peak concentration.
+A large pool of free OmpR-P may change slowly. Its only gains come from transfer and from dissociation of the removal complex.
+Over a short interval, much of the bound pool may have no time to dissociate. Accounting for these delays improves the test even when we know the exact peak concentration.
 
 \begin{theorem}[Replenishment bound]\label{thm:release}
 In Theorem~\ref{thm:fluxform} put
@@ -9609,31 +9574,24 @@ In Theorem~\ref{thm:fluxform} put
  h_b=\min\left\{E,I,\frac{kY_ba_b}{N+O}\right\},\quad
  Q_+=((m+N+O)\mathrm{Id}-M)^{-1}.
 \]
-Global convergence with the same boundary convention follows
-if the form is positive definite after replacing its last term by
+Global convergence with the same boundary convention follows if the form is positive definite after replacing its last term by
 \[
  -\frac{O}{a_*}\left(Y_bgde+
  e^2\min\left\{\frac{Y_b}{8},
        \frac{j_cQ_{aa}+h_bN(Q_+)_{aa}}2\right\}\right).
 \]
 \end{theorem}
-The cumulative comparison above gives $h\le h_b$.
-For a time increment $w\ge0$,
+The cumulative comparison above gives $h\le h_b$. For a time increment $w\ge0$,
 \[
  y(\tau+w)-y(\tau)\le j_cw+
  h(\tau)\frac{N}{N+O}(1-e^{-(N+O)w}).
 \]
-Indeed each new binding removes one free molecule and returns
-at most one. Of the initially bound pool, at most the displayed
-fraction can reappear through dissociation. This follows by
-integrating the $h$ equation without dilution as an upper
-comparison in the $y$ balance.
+Indeed each new binding removes one free molecule and returns at most one. Of the initially bound pool, at most the displayed
+fraction can reappear through dissociation. This follows by integrating the $h$ equation without dilution as an upper comparison in the $y$ balance.
 
-For a spectral component $V_\lambda=sH/(s+\lambda)$ of $V$
-as above, put $\kappa(w)=\lambda e^{-(m+\lambda)w}$. Then
+For a spectral component $V_\lambda=sH/(s+\lambda)$ of $V$ as above, put $\kappa(w)=\lambda e^{-(m+\lambda)w}$. Then
 $V_\lambda=H-\kappa*H$. Bounding twice the product of present
-and past $H$ by the sum of their squares, using invariance of
-the average and $\int_0^\infty\kappa\le1$, gives
+and past $H$ by the sum of their squares, using invariance of the average and $\int_0^\infty\kappa\le1$, gives
 \[
 \begin{aligned}
  -2[yHV_\lambda]
@@ -9644,15 +9602,12 @@ the average and $\int_0^\infty\kappa\le1$, gives
        \frac{h_bN}{m+\lambda+N+O}\right)e^2 .
 \end{aligned}
 \]
-Dropping the leading fraction and averaging with the spectral
-weights proves the \gc{165_release.md}{sharper test}. In particular
+Dropping the leading fraction and averaging with the spectral weights proves the \gc{165_release.md}{sharper test}. In particular
 $N(Q_+)_{aa}\le1$, so one can also use $(j_cQ_{aa}+h_b)/2$.
 
 \Needspace{12\baselineskip}
 \begin{corollary}[High occupancy of the transfer complex]
-At zero growth write positive equilibrium amounts without stars.
-All starts except $P_0$ on the prescribed totals converge to
-this equilibrium if
+At zero growth write positive equilibrium amounts without stars. All starts except $P_0$ on the prescribed totals converge to this equilibrium if
 \[
  \begin{aligned}
  y&\ge10\big((1+\alpha)(a+h)+z+t+h^2/a\big),\\
@@ -9661,44 +9616,31 @@ this equilibrium if
  \end{aligned}
 \]
 \end{corollary}
-Here $j_c/(Jc)\le I/c\le5/2$, so $M_0\le5y/4$, $M_1\le1/4$,
-and we can take $Y_b=5y/3$, giving $h_b\le25h/6$.
-Solving the three linear equations for $Qe_a$ yields
+Here $j_c/(Jc)\le I/c\le5/2$, so $M_0\le5y/4$, $M_1\le1/4$, and we can take $Y_b=5y/3$, giving $h_b\le25h/6$. Solving the three linear equations for $Qe_a$ yields
 $JcQ_{aa}=(1+\alpha)a$. Thus in the rescaled form the new
 diagonal loss multiplying $H_1^2$ is at most
 \[
  \frac{h}{2a}\left(\frac52(1+\alpha)a+\frac{25}6h\right)
  \le\frac5{24}y .
 \]
-Weighted Cauchy--Schwarz and the bound on $p$ limit the transfer
-square to $(cD_1^2+yH_1^2)/8$. Finally
+Weighted Cauchy--Schwarz and the bound on $p$ limit the transfer square to $(cD_1^2+yH_1^2)/8$. Finally
 $Y_b|D_1H_1|\le2yD_1^2+(25/72)yH_1^2$.
 Both diagonal margins are strictly positive.
 
-For example, $a=z=t=p=1$, $\alpha=1$, $h=16$, $y=3000$
-and $c=r=12000$ meet these tests. The transfer complex holds
-almost all sensor and a substantial share of the regulator.
-The removal complex can greatly outnumber free ADP-bound EnvZ.
-At $h/a\ge16$ the original $Y_bh/(8a)$ penalty alone exceeds
+For example, $a=z=t=p=1$, $\alpha=1$, $h=16$, $y=3000$ and $c=r=12000$ meet these tests. The transfer complex holds almost all sensor and a substantial share of the regulator.
+The removal complex can greatly outnumber free ADP-bound EnvZ. At $h/a\ge16$ the original $Y_bh/(8a)$ penalty alone exceeds
 $y+h$ under these hypotheses. The new result permits arbitrary
-dissociation rates for both complexes and arbitrary ATP release
-if the corresponding forward rates are adjusted to preserve
-flux and occupancy. These amounts illustrate a sufficient
+dissociation rates for both complexes and arbitrary ATP release if the corresponding forward rates are adjusted to preserve flux and occupancy. These amounts illustrate a sufficient
 condition without claiming that cells operate in this regime.
 
 \Needspace{14\baselineskip}
 \subsection*{How soon could a phosphorylated fraction appear?}
-Convergence alone does not imply that the eventual level can be
-reached within one generation. A complementary bound follows
-from counting all phosphates carried by either protein.
-Recombinant EnvZ and OmpR phosphorylation can be tracked
-separately by Phos-tag staining \cite{Kinoshita}. Distinguishing
-the two pools matters because phosphate already carried by EnvZ
-can be transferred before another ATP-dependent reaction occurs.
+Convergence alone does not imply that the eventual level can be reached within one generation. A complementary bound follows from counting all phosphates carried by either protein.
+Recombinant EnvZ and OmpR phosphorylation can be tracked separately by Phos-tag staining \cite{Kinoshita}. Distinguishing
+the two pools matters because phosphate already carried by EnvZ can be transferred before another ATP-dependent reaction occurs.
 
 \begin{corollary}[Lower bound on the time to a signal]\label{cor:risetime}
-Take the prescribed totals and an initially unphosphorylated
-mixture, $p(0)=c(0)=y(0)=h(0)=0$. Put
+Take the prescribed totals and an initially unphosphorylated mixture, $p(0)=c(0)=y(0)=h(0)=0$. Put
 $L=\min\{FE,J\min(E,I)\}$. For all positive kinetics,
 $m\ge0$ and time $s\ge0$,
 \[
@@ -9711,8 +9653,7 @@ Accounting for acquisition and delivery in sequence gives
  \int_0^s e^{-mv}\big(1-e^{-(F+J)v}\big)\,dv
  \le\frac{EFJ}{2}s^2 .
 \]
-In particular a fraction $\varphi>0$ of total OmpR cannot be
-phosphorylated by time $s$ unless
+In particular a fraction $\varphi>0$ of total OmpR cannot be phosphorylated by time $s$ unless
 \[
  s\ge\max\left\{\frac{\varphi I}{L},\sqrt{\frac{2\varphi I}{EFJ}},
              \left(\frac{6\varphi}{bFEJ}\right)^{1/3}\right\}.
@@ -9720,61 +9661,38 @@ phosphorylated by time $s$ unless
 For $m>0$, reaching that fraction by the first doubling requires
 $L\ge2m\varphi I$ and $EFJ/(F+J)>2m\varphi I$.
 \end{corollary}
-Indeed, $P=y+h$ satisfies $P'+mP=Jc-Oh\le J\min(E,I)$
-and $(p+c+P)'+m(p+c+P)=Ft-Oh\le FE$.
-Integration gives the first bound and $p(s)\le FEs$.
-Then $c'\le bIp$ and $P'\le Jc$ give the cubic bound
-by two more integrations. At $s=(\log2)/m$ the first integral
-is $1/(2m)$.
+Indeed, $P=y+h$ satisfies $P'+mP=Jc-Oh\le J\min(E,I)$ and $(p+c+P)'+m(p+c+P)=Ft-Oh\le FE$. Integration gives the first bound and $p(s)\le FEs$.
+Then $c'\le bIp$ and $P'\le Jc$ give the cubic bound by two more integrations. At $s=(\log2)/m$ the first integral is $1/(2m)$.
 
-For the sequential bound take $W=p+c+P$. Since $t\le E-(p+c)$
-and $c\le p+c$,
+For the sequential bound take $W=p+c+P$. Since $t\le E-(p+c)$ and $c\le p+c$,
 \[
  W'+mW\le F(E-W+P),\qquad P'+mP\le J(W-P).
 \]
-The matrix has nonnegative off-diagonal entries, so the solution
-with equality from zero bounds both quantities from above.
-For that solution the difference $Z=W-P$ satisfies
+The matrix has nonnegative off-diagonal entries, so the solution with equality from zero bounds both quantities from above. For that solution the difference $Z=W-P$ satisfies
 $Z'=FE-(F+J+m)Z$. Substitution into $P'+mP=JZ$ gives the
-second integral. Use $1-e^{-v(F+J)}\le v(F+J)$ for its quadratic
-bound and $1-e^{-v(F+J)}<1$ for the doubling test.
+second integral. Use $1-e^{-v(F+J)}\le v(F+J)$ for its quadratic bound and $1-e^{-v(F+J)}<1$ for the doubling test.
 
 At $m>0$ integration to infinity gives the ceiling
 $EFJ/[m(m+F+J)]$. It also bounds the long-time upper limit
-from arbitrary starts. On the omega set the totals are prescribed,
-so compare from the distant past using decay of the two homogeneous
-modes at rates $m$ and $m+F+J$. One may take the smaller of
-this and the bound of Theorem~\ref{thm:peak}. The latter can
-also constrain output at zero growth and allows the initial
+from arbitrary starts. On the omega set the totals are prescribed, so compare from the distant past using decay of the two homogeneous
+modes at rates $m$ and $m+F+J$. One may take the smaller of this and the bound of Theorem~\ref{thm:peak}. The latter can also constrain output at zero growth and allows the initial
 sensor pool to carry phosphate.
 
-For instance, with $I/E=35$, a quarter of OmpR carrying
-phosphate within one doubling requires both $F/m$ and $J/m$
-to be at least $17.5$ by the first test. When $F=J$, accounting
-for both steps requires $J/m>35$. The steady requirement on $J/m$ in
-Section~\ref{sec:finiteabundance} was only $8.75$.
-This comparison uses the same hypothetical fraction and
-assumes no pre-existing phosphate on the proteins. A stimulus
-applied to a culture already carrying OmpR-P would need a
-different initial condition.
+For instance, with $I/E=35$, a quarter of OmpR carrying phosphate within one doubling requires both $F/m$ and $J/m$ to be at least $17.5$ by the first test. When $F=J$, accounting
+for both steps requires $J/m>35$. The steady requirement on $J/m$ in Section~\ref{sec:finiteabundance} was only $8.75$. This comparison uses the same hypothetical fraction and
+assumes no pre-existing phosphate on the proteins. A stimulus applied to a culture already carrying OmpR-P would need a different initial condition.
 
 \Needspace{18\baselineskip}
 \subsection*{Four steps from free EnvZ to phosphorylated OmpR}
-Corollary~\ref{cor:risetime} allows ATP to be bound initially.
-Starting instead with free EnvZ adds a wait for ATP binding
-before autophosphorylation, capture of OmpR and phosphate
-delivery. We can retain both ATP dissociation and unsuccessful
-capture in a comparison that also works during changing growth.
+Corollary~\ref{cor:risetime} allows ATP to be bound initially. Starting instead with free EnvZ adds a wait for ATP binding before autophosphorylation, capture of OmpR and phosphate
+delivery. We can retain both ATP dissociation and unsuccessful capture in a comparison that also works during changing growth.
 
 \begin{theorem}[Four-step bound on total phosphorylation]\label{thm:latency}
-Start on prescribed totals $E,I$. Allow continuous positive
-kinetic rates and continuous $m\ge0$, with synthesis at the
-instantaneous rates $mE,mI$. Put $g=bI$, $L=\partial_s+m$ and
+Start on prescribed totals $E,I$. Allow continuous positive kinetic rates and continuous $m\ge0$, with synthesis at the instantaneous rates $mE,mI$. Put $g=bI$, $L=\partial_s+m$ and
 \[
  P=y+h,\quad V=c+P,\quad W=p+c+P,\quad X=t+p+c+P .
 \]
-A simultaneous upper bound on these four quantities at every
-time is the solution from their initial values with equality in
+A simultaneous upper bound on these four quantities at every time is the solution from their initial values with equality in
 \[
  \begin{aligned}
  LX&\le C(E-X+P)-D(X-W),& LW&\le F(X-W),\\
@@ -9789,8 +9707,7 @@ For constant rates and $z(0)=E$, $r(0)=I$,
  s\ge\left(\frac{24\varphi}{ECFbJ}\right)^{1/4}
  \quad(0<\varphi\le1).
 \]
-The quartic coefficient is sharp at the start. For constant
-rates with $m>0$ and any initial allocation,
+The quartic coefficient is sharp at the start. For constant rates with $m>0$ and any initial allocation,
 \[
  \limsup_{s\to\infty}P(s)\le\frac{ECFgJ}{Q_1Q_2-CFgJ},
  \quad Q_1=(m+C)(m+F)+Dm,\quad Q_2=(m+g)(m+J)+Um .
@@ -9798,37 +9715,24 @@ rates with $m>0$ and any initial allocation,
 \end{theorem}
 
 \textbf{Proof.} The omitted losses in the $X,W,V,P$ equations
-are $C(a+h)+Oh$, $Oh$, $b(I-r)p+Oh$ and $Oh$ respectively.
-The equality system has nonnegative off-diagonal entries, so
-variation of constants proves the \gc{174_latency.md}{comparison}
-even for varying rates.
+are $C(a+h)+Oh$, $Oh$, $b(I-r)p+Oh$ and $Oh$ respectively. The equality system has nonnegative off-diagonal entries, so
+variation of constants proves the \gc{174_latency.md}{comparison} even for varying rates.
 
 In that system the four amounts
 $E-X+P,X-W,W-V,V-P$ sum to $E$. They describe a sensor
-cycling through the free, ATP-bound, phosphorylated and
-transfer-complex states, with reset to free sensor at rate $m$.
-They stay nonnegative. From the all-free start,
+cycling through the free, ATP-bound, phosphorylated and transfer-complex states, with reset to free sensor at rate $m$. They stay nonnegative. From the all-free start,
 $X-W\le CEs$, so $W-V\le W-P\le FCEs^2/2$ by integrating
-the supply into the two phosphorylated sensor states.
-Then $V-P\le gFCEs^3/6$. Integrating the delivery rate gives
-the quartic bound. In the original equations the leading terms
+the supply into the two phosphorylated sensor states. Then $V-P\le gFCEs^3/6$. Integrating the delivery rate gives the quartic bound. In the original equations the leading terms
 of $t,p,c$ are respectively $CEs$, $FCEs^2/2$ and
 $gFCEs^3/6$ by Taylor expansion. Since $0\le h\le P$,
 $P'=Jc-Oh-mP$ gives the same leading coefficient.
 
-At fixed positive growth the equality matrix has row sums
-at most $-m$, so every solution approaches its stationary
-value. Eliminating $X,V$ there gives $Q_1W=CF(E+P)$ and
+At fixed positive growth the equality matrix has row sums at most $-m$, so every solution approaches its stationary value. Eliminating $X,V$ there gives $Q_1W=CF(E+P)$ and
 $Q_2P=gJW$. Solving yields the ceiling.
 
-The regulator total cancels from the fractional rise bound
-because even the fastest allowed capture per EnvZ-P is $bI$.
-This cancellation gives no independence of the actual response
-from abundance. In particular, free substrate can be depleted.
-For positive growth $Q_1>C(m+F)$ and $Q_2>g(m+J)$, so the
-new ceiling is strictly below the two-step supply ceiling in
-Corollary~\ref{cor:risetime}. Neither estimate requires
-convergence or a measurement of the ADP-bound pool.
+The regulator total cancels from the fractional rise bound because even the fastest allowed capture per EnvZ-P is $bI$. This cancellation gives no independence of the actual response
+from abundance. In particular, free substrate can be depleted. For positive growth $Q_1>C(m+F)$ and $Q_2>g(m+J)$, so the new ceiling is strictly below the two-step supply ceiling in
+Corollary~\ref{cor:risetime}. Neither estimate requires convergence or a measurement of the ADP-bound pool.
 
 \textbf{Using the ceiling to test convergence.}
 Denote the four-step ceiling by $P_b$. In the stationary
