@@ -58,8 +58,13 @@ theorem Frame.strict (t : Frame k m M N d L) (h : Area.Support k m E R S)
   unfold node at *
   linarith only [e,f i,f j]
 
-theorem Test.singleton (t : Test k m M N d L) (h : Area.Support k m E R S)
-    (hp : Growth.PositiveSteady k m E R p) : ∀ y ∈ S, y = p := by
+theorem Frame.singleton_of_gap (t : Frame k m M N d L) (h : Area.Support k m E R S)
+    (hp : Growth.PositiveSteady k m E R p)
+    (fit : ∀ z ∈ S, Reserve M N d L p z) (guard : Safe k m N (k 8*p 6))
+    (gap : ∀ s : ℝ, 0 < s → (∀ z ∈ S, |stock (z-p)| ≤ s) →
+      (∀ z ∈ S, ∀ i j, node (z-p) i-node (z-p) j < (w k m M N d L i+w k m M N d L j)*s) →
+      ∀ y ∈ S, (m+k 0+k 1)*stock (y-p) = k 1*(node (y-p) 3-node (y-p) 0)+
+        k 0*(node (y-p) 4-node (y-p) 5) → |stock (y-p)| < s) : ∀ y ∈ S, y = p := by
   obtain ⟨x,hx,i,j,mx⟩ := maximum h p M N d L
   obtain ⟨y,hy,best⟩ := h.compact.exists_isMaxOn h.ne
     (show Continuous (fun y => |stock (y-p)|) by unfold stock; fun_prop).continuousOn
@@ -76,7 +81,7 @@ theorem Test.singleton (t : Test k m M N d L) (h : Area.Support k m E R S)
     simpa using q
   by_contra! pos
   have strict := fun z hz => t.strict h hp pos bound box (x := z) hz
-    (full_reserve t.full (fun i => (hp.1 i).le) (h.nn _ hz)) (safe_full t.pos t.growth t.cap _)
+    (fit z hz) guard
   have lt : ratio k m M N d L p x i j < s := by
     apply (div_lt_iff₀ (add_pos (t.wp i) (t.wp j))).mpr
     rw [mul_comm]
@@ -110,8 +115,16 @@ theorem Test.singleton (t : Test k m M N d L) (h : Area.Support k m E R S)
     exact e.hasDerivAt_eq_zero a
   have row := stock_row (k := k) (m := m) (E := E) (R := R) (totals y hy)
   rw [show velocity k m E R p = 0 from funext hp.2,sub_zero,zero] at row
-  exact (t.feedback_gap _ pos (strict y hy) (X := stock (y-p)) (by linarith only [row])).ne eq.symm
+  exact (gap s pos bound strict y hy (by linarith only [row])).ne eq.symm
 
+theorem Test.singleton (t : Test k m M N d L) (h : Area.Support k m E R S)
+    (hp : Growth.PositiveSteady k m E R p) : ∀ y ∈ S, y = p := by
+  apply t.singleton_of_gap h hp (fun _ hz => full_reserve t.full (fun i => (hp.1 i).le) (h.nn _ hz))
+    (safe_full t.pos t.growth t.cap _)
+  intro s pos _ strict y hy eq
+  exact t.feedback_gap _ pos (strict y hy) eq
+
+#print axioms Frame.singleton_of_gap
 #print axioms Test.singleton
 end
 end GlobalEnvZ.Width.Radii
