@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 0fd9fd45671c559ac7465a7e82cf3014d3d4a8a0/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 784e890aa67bdbb6ecaea080e0e6590f3e0215e8/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -8392,6 +8392,39 @@ Compactness gives the \gc{lean/NetLate.lean\#L11}{simultaneous estimate}. The co
 \end{proof}
 Setting $u=t$ shows that every contrast $Jc-(O+d)h$ must cross its own equilibrium level in both directions, with common times across $d$ for each sign.
 The \gc{308_net.md}{one-sided test} also permits sampling $h$ separately from a pooled trace used to infer $n$. It supplies no numerical margin or derivative accuracy.
+
+\begin{indextheorem}[Projected circulation and an exact stability criterion]
+Fix positive kinetics, growth and supplies. Let $\mathcal P$ be the compact nonnegative class with the prescribed totals,
+$f$ the full vector field and $g=n-mV$. Global asymptotic stability from all nonnegative starts, with uniform attraction on compact sets,
+is \gc{lean/NetExact.lean\#L10}{equivalent} to the following condition. For every $\epsilon>0$ there exists
+$\Phi_\epsilon\in C^2(\mathbb R^8,\mathbb R)$ with
+\[
+ g(x)^2\le D\Phi_\epsilon(x)f(x)+\epsilon\qquad(x\in\mathcal P).
+\]
+Moreover there are $L,\delta>0$ such that every nonconverging solution satisfies, for all sufficiently late $a$ and every integer $j\ge1$,
+\[
+ \int_{a}^{a+jL}(n-mV)\,dV=\int_a^{a+jL}g^2\,dt\ge j\delta .
+\]
+\end{indextheorem}
+\begin{proof}
+Since $V'=g$, the integrals agree. The \gc{lean/FlatRun.lean\#L216}{pooled sampling theorem} gives fixed $\eta,L>0$ and, in every sufficiently late block of length $L$,
+an offset $s\in[0,L]$ with $|V(a+s)-V(a)|>\eta$ on any nonconverging orbit.
+Cauchy--Schwarz gives \gc{lean/NetArea.lean\#L29}{$\delta=\eta^2/L$} as a lower bound per block.
+\gc{lean/NetCirculation.lean\#L18}{Summing} proves the \gc{lean/NetIntegral.lean\#L27}{circulation bound}.
+Failure of stability would yield a compact invariant set in $\mathcal P$ missing equilibrium.
+Along an orbit there, taking $\epsilon=\delta/(2L)$ forces $\Phi_\epsilon$ to increase by at least $j\delta/2$ over $j$ late blocks,
+\gc{lean/NetStorage.lean\#L10}{contradicting boundedness}. This \gc{lean/NetGlobal.lean\#L10}{implication} needs only differentiability.
+
+Conversely extend the field with a smooth cutoff preserving the forward flow $\phi_t$ on $\mathcal P$.
+For large $T$ take $\Phi_\epsilon(x)=-\int_0^T g(\phi_t x)^2\,dt$. This is $C^2$.
+\gc{lean/NetWindow.lean\#L23}{Translating the window} gives \gc{lean/NetWindowRate.lean\#L27}{$D\Phi_\epsilon f=g^2-g(\phi_T x)^2$}
+on $\mathcal P$, where the last squared speed tends uniformly to zero by compact-uniform attraction.
+\end{proof}
+In the $(V,n)$ plane close the observed path by vertical segments to the dilution line $n=mV$ and along that line.
+These additions contribute zero, so the integral gives signed area counted with multiplicity, clockwise positive.
+A hypothetical failure would thus accumulate area at a positive rate even in the projection to pooled OmpR-P and net delivery.
+The \gc{309_circulation.md}{criterion} allows $\Phi_\epsilon$ to depend on all species, with no uniform derivative bound as $\epsilon$ decreases.
+Constructing such functions for arbitrary kinetics remains open.
 
 The following uniform statement including zero growth uses a separate analytical argument.
 
