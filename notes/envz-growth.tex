@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 784e890aa67bdbb6ecaea080e0e6590f3e0215e8/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 3c37cdd2e4ba3672fabd2670af510a52fefe442f/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -8425,6 +8425,38 @@ These additions contribute zero, so the integral gives signed area counted with 
 A hypothetical failure would thus accumulate area at a positive rate even in the projection to pooled OmpR-P and net delivery.
 The \gc{309_circulation.md}{criterion} allows $\Phi_\epsilon$ to depend on all species, with no uniform derivative bound as $\epsilon$ decreases.
 Constructing such functions for arbitrary kinetics remains open.
+
+\begin{indextheorem}[Opposite fluxes at one phosphorylation level]
+In the same positive-growth setting, call a probability $\mu$ on $\mathcal P$
+\gc{lean/NetRegression.lean\#L11}{stationary} if $\int DF(x)f(x)\,d\mu(x)=0$ for every $F\in C^1(\mathbb R^8,\mathbb R)$.
+The preceding stability conclusion fails if and only if some stationary probability satisfies one of three equivalent conditions.
+\begin{enumerate}
+\item $\int g^2\,d\mu>0$.
+\item Its support contains $x_-,x_+$ with \gc{lean/NetOverlap.lean\#L28}{$V(x_-)=V(x_+)$ and $g(x_-)<0<g(x_+)$}.
+\item \gc{lean/NetError.lean\#L33}{$\inf_{b\in C(\mathbb R,\mathbb R)}\int(n-b(V))^2\,d\mu>0$}.
+\end{enumerate}
+\end{indextheorem}
+\begin{proof}
+For $\delta\ge0$, a stationary probability with $\int g^2\,d\mu=\delta$ exists
+\gc{lean/NetProbability.lean\#L15}{exactly when} each $C^1$ test $F$ has a point where $DFf+\delta\le g^2$.
+Necessity follows by integration and compactness. Conversely each member of the subspace $DFf+a(g^2-\delta)$
+has a \gc{lean/NetDual.lean\#L43}{zero}. For $a=0$ use equilibrium. Otherwise $g^2-\delta-D(-F/a)f$
+is nonnegative somewhere and nonpositive at equilibrium, and $\mathcal P$ is convex.
+Hahn--Banach separation from strictly positive functions and \gc{lean/VariationSeparate.lean\#L51}{Riesz representation}
+give a probability annihilating the subspace. The preceding stability test works with $C^1$ functions, so
+\gc{lean/NetFailure.lean\#L8}{failure gives such a $\delta>0$}. Conversely the stability inequality integrated with $\epsilon<\delta$ is impossible.
+
+Testing with a primitive of continuous $b$ composed with $V$ gives \gc{lean/NetRegression.lean\#L14}{$\int b(V)g\,d\mu=0$}. Hence
+\[
+ \int(n-b(V))^2\,d\mu=\int g^2\,d\mu+\int(mV-b(V))^2\,d\mu ,
+\]
+so \gc{lean/NetError.lean\#L11}{$b(v)=mv$ is optimal}.
+If $\int g^2\,d\mu>0$, choose $0<2a<\int |g|\,d\mu$. Project the compact parts of the support with $g\le-a$ and $g\ge a$ onto the $V$ axis.
+If disjoint, \gc{lean/NetFibre.lean\#L10}{Urysohn separation} gives a continuous $b$ valued in $[-1,1]$ taking values $-1$ and $1$ there, respectively.
+Then $|g|\le b(V)g+2a$ on the support, contradicting integration. Conversely either support point yields a positive second moment by continuity.
+\end{proof}
+Thus at failure a single pooled OmpR-P concentration would occur in the support with net delivery both above and below dilution demand.
+Two transient observations or finitely many moments cannot establish the required \gc{310_overlap.md}{stationary probability}.
 
 The following uniform statement including zero growth uses a separate analytical argument.
 
