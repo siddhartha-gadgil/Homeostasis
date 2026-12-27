@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 2d6d159ad24ea9682c1452c0e7a2915d2fc7e62d/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 90e79dff0dd7c4e322e16a8c4b5aac30db6dab35/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -157,8 +157,8 @@ Near a constructed profile with $25\%$ pooled phosphorylation,
 one growing equilibrium suffices without kinetic measurements.
 This test uses all eight concentrations up to common scaling
 (Theorem~\ref{thm:widecone}). For a family spanning all abundance ratios
-we can also vary both protein totals independently near their reference values
-while keeping kinetics fixed (Theorem~\ref{thm:doseuniform}).
+a single relative tolerance permits simultaneous changes in both protein totals,
+growth and all eleven rates (Theorem~\ref{thm:jointdose}).
 
 \textbf{Without a phosphorylation measurement.}
 Theorem~\ref{thm:singlerate} needs only $64kI\le m$.
@@ -10375,6 +10375,47 @@ One can \gc{lean/NetDoseGlobal.lean\#L44}{choose kinetics once} at any such base
 perturb synthesis $mE,mI$. The common stability tolerance remains unquantified.
 The $10\%$ cutoff concerns sensitivity alone. Neither unchanged phosphorylation nor
 a common settling time follows from the \gc{353_fixed_kinetics.md}{dosage result}.
+
+\begin{theorem}[One relative tolerance for fourteen inputs]\label{thm:jointdose}
+For every reference in Theorem~\ref{thm:doseuniform}, multiply the eleven rates and $m,E,I$
+independently by factors in $[1/\kappa,\kappa]$, $\kappa\ge1$.
+One \gc{lean/NetJointRateGlobal.lean\#L18}{$\kappa_0>1$} works throughout the family. For $\kappa\le\kappa_0$ the new equilibrium is globally asymptotically stable,
+uniformly attracting compact sets of nonnegative starts at fixed parameters.
+Separately, for $\tau=\kappa^{14}-1\le10^{-3}$ each equilibrium concentration
+changes by at most \gc{lean/NetJointRateSensitivity.lean\#L37}{$510\tau$} in relative terms.
+\end{theorem}
+\begin{proof}
+Keep $a,r,y$ from the new equilibrium and recompute the other species using the old rates and growth in the balances
+\[
+\begin{gathered}
+ \tilde h=\frac{kay}{N+O+m},\quad J\tilde c=my+(O+m)\tilde h,\quad
+ br\tilde p=(U+J+m)\tilde c,\\ F\tilde t=(J+m)\tilde c+m\tilde p,\quad
+ C\tilde z=(D+F+m)\tilde t .
+\end{gathered}
+\]
+Products and quotients multiply comparison factors and positive sums take their maximum.
+Thus the five factors are at most $\kappa^{2},\kappa^{4},\ldots,\kappa^{10}$.
+Writing $u=(A+m)a$, $w=B\tilde z$, $v=m\tilde h$, the remaining balance
+$w=u+v$ holds \gc{lean/NetJointRateRatio.lean\#L13}{within factor $1+\tau$}.
+Since the reference has $a_*=h_*$ and $y\le1.1I$, we have
+\gc{lean/NetJointRateReserve.lean\#L11}{$\tilde h\le5a$}, hence $|w-v-u|\le6\tau u$.
+Multiplying the five trial levels and $y$ by
+\gc{lean/NetJointRateReserve.lean\#L34}{$u/(w-v)$}, within factor $1+12\tau$ of one,
+\gc{lean/NetJointRateProject.lean\#L14}{restores all balances}.
+The corrected levels are within factor $1+14\tau$ of the new ones and the corrected totals
+within \gc{lean/NetJointRateSum.lean\#L22}{relative error $16\tau$} of the original totals.
+Theorem~\ref{thm:doseuniform} gives $480\tau$ for the corrected levels, hence
+\gc{lean/NetJointRateSum.lean\#L31}{$510\tau$ after undoing the correction}.
+The same normalization gives distance at most $18100\cdot17\tau$,
+so $\kappa_0$ sufficiently close to one works uniformly.
+\end{proof}
+
+One can \gc{lean/NetJointRateTest.lean\#L61}{avoid equilibrium measurements}.
+From actual inputs take $L=(3J-O)/(200m)\ge1$, $s=I/(800L)$ and $p_+=E/s-12\ge10$.
+Reconstruct the reference rates using actual $m,A,D,U,N,O$. Since $3J=O+200mL$,
+only \gc{lean/NetJointRateTest.lean\#L13}{$B,C,F,b,k$} need agree within factor $\kappa_0$.
+The \gc{354_joint_rates.md}{common tolerance} covers simultaneous uncertainty in binding,
+catalysis and protein supply even at extreme abundance ratios. Its numerical value remains unknown.
 
 \begin{theorem}[Independent variation of both association rates]
 For $m>0$ use $1/m$ as the time unit, dividing all kinetic constants including $b,k$ by $m$.
