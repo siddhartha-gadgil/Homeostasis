@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 0b510c30ab242c162f3c10268caab454ec8ddbe6/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 484e5980f07d1028d83000c79d93596dab617c6f/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -6327,7 +6327,9 @@ The \gc{280_gain.md}{test} deteriorates at slow growth and does not establish ph
 \begin{theorem}[Openness throughout an EnvZ titration]
 For positive kinetics, growth and OmpR supply, global asymptotic stability at every $E>0$ is an open
 property of these thirteen parameters. One absolute perturbation radius works for every $E>0$ throughout
-any compact family having this property, in particular any compact positive family with $A=B=C=D=F=N=O$.
+any compact family having this property. Moreover, for a compact family of positive reference kinetics
+with $A=B=C=D=F=N=O$ and fixed $m_0,I_0>0$, one radius for independent changes of all eleven rates
+works simultaneously for every $m\ge m_0$, $0<I\le I_0$ and $E>0$.
 \end{theorem}
 \begin{proof}
 Write $t=E/(1+E)$ in fixed concentration units. For $0<t<1$ use Theorem~\ref{thm:jointopen}.
@@ -6339,10 +6341,17 @@ Continuity thus covers both ends without requiring endpoint equilibria. The tube
 \gc{lean/AreaSeries.lean\#L119}{Area.open\_series}. Applying it again to parameter addition gives
 \gc{lean/AreaSeries.lean\#L150}{Area.series\_radius}, hence \gc{lean/AreaSeries.lean\#L167}{Area.center\_series}
 by Theorem~\ref{thm:center}.
+
+Now set $u=1/m$ and compactify again on $[0,1/m_0]\times[0,I_0]$ in $(u,I)$.
+Since $r_*+y_*\le I$, the \gc{lean/AreaSpan.lean\#L9}{gain test}
+$(A+J)\max(b,k)Iu^2<1$ covers neighbourhoods of both added edges $u=0$ and $I=0$.
+Elsewhere use full-dose openness. The tube lemma and compactness of the reference kinetics give
+\gc{lean/AreaSpan.lean\#L57}{Area.uniform\_span}.
 \end{proof}
 Thus small changes in the common experimental conditions can preserve attraction along the entire
 \gc{281_series.md}{dose curve}, even though the optimal dose may move. No numerical tolerance or
-uniform relaxation time follows, and the radius need not persist as growth tends to zero.
+uniform relaxation time follows. The \gc{282_span.md}{radius} may depend on $m_0,I_0$ and the reference
+kinetics. The result applies to constant conditions in each experiment and gives no guarantee for varying growth.
 
 \Needspace{12\baselineskip}
 \begin{corollary}[When slow delivery matters]\label{cor:delivery}
