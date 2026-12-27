@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 81fd1ec3d3f4f0a11ddf49e040a1aca46681c43f/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo cb81b9a2272d7c85d9090c587d55231ef39fd40a/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -2965,66 +2965,76 @@ No counterexample to global convergence is known from these tests.
 
 \page{Can the circuit keep moving at constant output?}
 \label{sec:output}
-Measuring free output alone leaves the distribution of protein among complexes unknown. The mass balances nevertheless limit how much internal variation can
-coexist with a nearly constant output.
+An assay may pool free OmpR-P with OmpR-P in the removal complex. Although these readouts differ
+in concentration, either can reveal persistent motion at positive growth without resolving the other.
 
-\begin{theorem}[Finite detection from free OmpR-P]
-Fix positive kinetics, dilution and supply totals. For every nonnegative start the full trajectory converges
-to the unique equilibrium $x_*$ if and only if $\dot y\to0$. Moreover there exist a finite set of offsets
-$T\subset[0,\infty)$ and $\epsilon>0$, common to all starts, such that for each trajectory and every sufficiently late $s$,
+\begin{theorem}[Finite detection from free or total OmpR-P]
+Fix positive kinetics, dilution and supply totals. Choose $o=y$ or $o=y+h$.
+From any nonnegative start, convergence of the full trajectory to $x_*$, existence of a limit for $o$
+and $\dot o\to0$ are equivalent. For each readout there exist a finite set of offsets $T\subset[0,\infty)$
+and $\epsilon>0$, common to all starts, such that for every trajectory and every sufficiently late $s$,
 \[
  x(\tau)\longrightarrow x_*\quad(\tau\to\infty)
- \quad\Longleftrightarrow\quad |y(s+u)-y(s)|\le\epsilon\quad(u\in T).
+ \quad\Longleftrightarrow\quad |o(s+u)-o(s)|\le\epsilon\quad(u\in T).
 \]
 \end{theorem}
 \begin{proof}
-On a compact invariant set of constant output put $Z=a+z$, $W=Z+t$, $L=ky$, $Q=N+O+m$ and $S=m(E+y)>0$. Eliminating the transfer flux with $\dot y=0$ gives
+On a compact invariant set where $o$ is constant, put $X=a$ for free output and $X=a+h$ for total output.
+Write $Z=X+z$, $W=Z+t$, $Q=N+O+m$ and $S=m(E+o)>0$. Eliminating the transfer flux gives
 \[
-\begin{aligned}
- \dot a&=BZ+(N+O)h-(A+B+L+m)a,& \dot h&=La-Qh,\\
- \dot Z&=Ca+DW+Oh+S-(C+D+m)Z,& \dot W&=FZ+Oh+S-(F+m)W .
-\end{aligned}
+ \dot Z=CX+DW+Oh+S-(C+D+m)Z,\qquad \dot W=FZ+Oh+S-(F+m)W .
 \]
-For $\sigma=\pm1$ write $\bar v=\max(\sigma v)$. At the separate maxima,
-$\bar h\le\rho\bar a$ and $\bar a\le\alpha\bar Z$, with $\rho=L/Q$ and $\alpha=B/(A+B+m+m\rho)$.
-Eliminating $\bar W$ gives the \gc{lean/FlatBox.lean\#L27}{bound}
+For $\sigma=\pm1$ write $\bar v=\max(\sigma v)$. We need $\bar h\le\rho\bar X$ and $\bar X\le\alpha\bar Z$.
+For free output, $\dot h=kyX-Qh$ and $\dot X=BZ+(N+O)h-(A+B+ky+m)X$.
+At the \gc{lean/FlatBounds.lean\#L18}{separate extrema} these give $\rho=ky/Q$, $\alpha=B/(A+B+m+m\rho)$.
+For total output,
+\[
+ \dot h=k(o-h)(X-h)-Qh,\qquad \dot X=BZ+Ah-(A+B+m)X .
+\]
+Put $L=k(o-\min h)$. At maximum $h$ use $k(o-h)\le L$ and $X-h\ge0$.
+At minimum $h$ the coefficient equals $L$. Hence \gc{lean/TotalBounds.lean\#L12}{both signs}
+allow $\rho=L/(Q+L)<1$ and $\alpha=B/(A+B+m-A\rho)$.
+
+Eliminating $\bar W$ gives the same bound for \gc{lean/FlatBox.lean\#L27}{free} and \gc{lean/TotalBox.lean\#L37}{total} output,
 \[
  [(F+m)(C+D+m)-DF-((F+m)C+(F+m+D)O\rho)\alpha]\bar Z\le(F+m+D)\sigma S.
 \]
 For $\sigma=-1$ the right side is negative and $\bar Z\le0$, so the bracket is positive.
-Adding the \gc{lean/FlatBounds.lean\#L18}{two estimates} forces zero range for $Z$, hence for $a,h,W$.
-The output equation fixes $c$ and conservation fixes the remaining species. Thus \gc{lean/FlatOutput.lean\#L7}{constant output} on the limit set forces convergence.
+Adding the inequalities forces zero range for $Z$, hence for $X,h,W$.
+The output balance fixes $c$ and conservation fixes the remaining species for
+\gc{lean/FlatOutput.lean\#L7}{$y$} or \gc{lean/TotalOutput.lean\#L7}{$y+h$} constant.
 
-If $\dot y\to0$, every complete orbit in the limit set has constant output, hence
-\gc{lean/FlatLimit.lean\#L48}{converges to equilibrium}. Its constant output must equal $y_*$.
-Thus the whole limit set has constant output. Continuity gives the \gc{lean/FlatLimit.lean\#L73}{converse}.
+Thus an \gc{lean/FlatLimit.lean\#L68}{output limit} forces convergence since $o$ is constant on the limit set.
+If only $\dot o\to0$, every complete orbit there has constant output, hence converges to equilibrium.
+Its constant output must equal the equilibrium reading, so $o$ is constant throughout the set.
+Continuity gives the \gc{lean/FlatLimit.lean\#L93}{converse}.
 
 All paths eventually enter the box $[0,E+I+2]^8$ by relaxation of the totals. Around each converging start
-in the box, nearby starts also enter a local attracting ball. At any other start some later free output
+in the box, nearby starts also enter a local attracting ball. At any other start some later reading
 differs from its initial value, with a positive margin persisting nearby by continuous dependence.
-A \gc{lean/FlatRun.lean\#L117}{finite subcover} gives common offsets and tolerance. Apply this to late translates. Convergence makes all these differences small, proving
-\gc{lean/FlatRun.lean\#L163}{Flat.late\_samples}.
+A \gc{lean/FlatRun.lean\#L119}{finite subcover} gives common offsets and tolerance. Apply this to late translates. Convergence makes all these differences small, proving
+\gc{lean/FlatRun.lean\#L208}{Flat.late\_samples} and \gc{lean/FlatRun.lean\#L216}{Flat.total\_late\_samples}.
 \end{proof}
 
 \begin{corollary}[Regular sampling with bounded readout errors]
 Under the same assumptions there exist $L,e,h>0$ such that for each trajectory and every sufficiently late $s$,
 any step $0<\delta\le h$ works. For integers $n\ge0$ with $n\delta\le L$, let $v_n$ satisfy
-$|v_n-y(s+n\delta)|\le e/4$. Then the trajectory converges to $x_*$ exactly when $|v_n-v_0|\le e$
+$|v_n-o(s+n\delta)|\le e/4$. Then the trajectory converges to $x_*$ exactly when $|v_n-v_0|\le e$
 for all these indices. The required starting time may depend on the trajectory but is independent of the grid and errors.
 \end{corollary}
 \begin{proof}
-Take $[0,L]$ containing $T$ and bound $|\dot y|$ by $C\ge1$ on the eventual box. For
+Take $[0,L]$ containing $T$ and bound $|\dot o|$ by $C\ge1$ on the eventual box. For
 $h=\epsilon/(2C)$, rounding each offset down to the preceding \gc{lean/FlatGrid.lean\#L11}{grid point}
 changes its output by at most $\epsilon/2$. With $e=\epsilon/4$, nonconvergence therefore forces a true
 sampled difference exceeding $2e$, whereas convergence eventually puts all differences below $e/2$.
-Readout errors change each difference by at most $e/2$. See \gc{lean/FlatGrid.lean\#L69}{Flat.noisy\_grid}.
+Readout errors change each difference by at most $e/2$. See \gc{lean/FlatGrid.lean\#L121}{Flat.noisy\_grid} and \gc{lean/FlatGrid.lean\#L131}{Flat.total\_noisy\_grid}.
 \end{proof}
-The \gc{286_detection.md}{detector} concerns errors in measuring free OmpR-P with unchanged dynamics.
-It gives no numerical sampling schedule, tolerance or waiting time. Early quiet observations, total phosphorylation
-measurements and fluctuations in the reaction rates fall outside this guarantee.
+The \gc{286_detection.md}{free} and \gc{287_total.md}{total} detectors may require different schedules,
+tolerances and waiting times. None is estimated. The error allowance concerns readout alone and gives no
+guarantee for early observations or fluctuations in the dynamics.
 
 \textbf{Quantitative comparison.} The separate analytical \gc{31_output.md}{variance estimate}
-also covers zero growth and controls the size of sustained internal fluctuations.
+covers zero growth as well but uses free OmpR-P only.
 
 \Needspace{6\baselineskip}
 \begin{theorem}[Output variance controls internal variation]
@@ -8789,8 +8799,9 @@ nonempty intersection by compactness, invariant by uniqueness of complete trajec
 in the set. This proves \gc{lean/AreaMinimal.lean\#L102}{Area.last\_obstruction}. Every forward limit set
 there is nonempty and invariant, so minimality gives \gc{lean/AreaMinimal.lean\#L65}{recurrence}.
 \end{proof}
-On this minimal set, \gc{lean/FlatSignal.lean\#L8}{Flat.recurring\_signal} gives two fixed levels $l<h$
-and a length $T>0$. Every complete trajectory there visits both $y<l$ and $y>h$ in every interval of length $T$.
+On this minimal set, for each of \gc{lean/FlatSignal.lean\#L41}{$o=y$} and
+\gc{lean/FlatSignal.lean\#L50}{$o=y+h$}, there are two fixed levels $l<h$
+and a length $T>0$. Every complete trajectory there visits both $o<l$ and $o>h$ in every interval of length $T$.
 Indeed constant output would force stationarity. Choose two neighbourhoods with separated outputs.
 Minimality gives visits from every point, and finite-time continuity and compactness give a common time bound.
 
