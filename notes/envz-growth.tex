@@ -9856,9 +9856,9 @@ Use $uXG/25\le0.006(X^2+G^2)$ and $BX(Y-X)\le0.0525Y^2$.
 Of the initial $G^2$ loss of at least $9/25$, allocate $0.23$ and $0.01$ to the two
 \gc{lean/NetWidth.lean\#L21}{remaining cross terms}, using $|(K-B)/25-\alpha A|\le\alpha/10$ and $B/25\le0.0084$.
 In the first case use $P\dot P/n\le-(g/n)PQ-qV_0P-P^2$ and
-$(1-3q)V_0P\le(V_0^2+P^2)/2$. In the second $g/n\ge15/8$, so use the third estimate and
+$(1-3q)V_0P\le(V_0^2+P^2)/2$. In the \gc{lean/NetNormal.lean\#L33}{second case} $g/n\ge15/8$, so use the third estimate and
 $(1-3q)V_0Q-V_0Z\le V_0^2/2+Q^2+Z^2$.
-\gc{lean/NetPanel.lean\#L32}{Completing squares} in $X,M,Z$ leaves a nonpositive multiple of $Y^2$, checking $g/n=0,3$ and interpolating in the \gc{lean/NetNormal.lean\#L33}{first case}.
+\gc{lean/NetPanel.lean\#L32}{Completing squares} in $X,M,Z$ leaves a nonpositive multiple of $Y^2$, checking $g/n=0,3$ and interpolating in the \gc{lean/NetNormal.lean\#L16}{first case}.
 
 For $nu\ge8$ we have $g\le2$. Take
 $2\mathcal L=V^2+1400X^2+500(Y^2+Z^2)/n+2nP^2+wG^2$ with $w=\min(150,O/u)$, $j=wu$.
