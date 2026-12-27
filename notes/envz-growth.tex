@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo ba419cf6dd65a3da82aad89b30195cea17d658d4/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo fa0f7cc43e0ee8e4354a3990819c7e82a41b4712/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -2902,37 +2902,39 @@ both transfer exits to approach zero. The \gc{362_free_acceptor.md}{reserve} is 
 on the invariant set and gives no bound on how quickly trapped complexes turn over.
 
 \begin{theorem}[Slow catalytic transfer across regulator dosages]
-Fix $k_1,\ldots,k_5,k_{10},k_{11}>0$ and $\ell,M>0$.
-There is \gc{lean/NetSlowCoreAllPools.lean\#L16}{one $\delta>0$} such that
-$\ell\le k_6E\le M$, $k_9E\le M$ and $k_8<\delta$ suffice for the preceding
-global stability conclusion for all $k_7,I,m>0$, also at $m=0$ for $I>Y$ on the prescribed class excluding $P_0$.
+Fix the preceding seven-rate box and $M>0$. With $\ell=\min(1,k_6E)$ there is
+\gc{lean/NetSlowCorePoolBox.lean\#L46}{one $\delta>0$} such that
+$k_9E\le M$ and $k_8<\delta\ell$ give global asymptotic stability at all positive rates and totals
+meeting these conditions, for all $m>0$ and at $m=0$ for $I>Y$ on the prescribed class excluding $P_0$.
+Attraction is uniform on compact sets of admissible starts at fixed parameters.
 \end{theorem}
 \begin{proof}
-Write $h_0=m+k_8$, $Z=E-p-c$. At a minimum of $E-c+r$ on a compact invariant core,
-\[
- 2k_6pr=(2k_7+h_0)c+k_{11}h+m(I-r)\ge h_0 c .
-\]
-Hence for any fixed $D_0>0$ and sufficiently small $h_0$,
-\gc{lean/NetSlowCoreFloor.lean\#L37}{$E-c+r\ge D_0h_0E$}.
-Otherwise $c>E/2$ and $p,r<D_0h_0E$, impossible when $4MD_0^2h_0\le1$.
-Using $k_8c\le k_8E$ in the sensor estimate gives
-\gc{lean/NetSlowCorePool.lean\#L15}{$Z\le C_0h_0E$} with fixed $C_0$.
-Choosing $D_0=C_0+2q_0/\ell$ thus gives $k_6(p+r)\ge2q_0h_0$.
+Put $\omega=\ell/(k_6E)$, $h_0=m+k_8$, $Z=E-p-c$.
+At a minimum of $p+r+\omega Z$ on a compact invariant core, differentiation gives
+\gc{lean/NetSlowCoreFloor.lean\#L19}{$2k_6pr\ge\omega h_0 c$} if $p\le c$, since $I-r\ge c$.
+Thus for $2Dh_0\le1$ and $4\ell D^2h_0\le1$,
+\gc{lean/NetSlowCoreFloor.lean\#L47}{$p+r+\omega Z\ge D h_0 E\omega$}.
+Otherwise $\omega(E-c)\le p+r+\omega Z$ forces $c>E/2$,
+while $p,r<D h_0 E\omega$ contradict the derivative bound.
+The sensor estimate gives \gc{lean/NetSlowCorePool.lean\#L15}{$Z\le C_0h_0E$} for $Mh_0\le1$.
+Taking $D=(C_0+2q_0)/\ell$ gives \gc{lean/NetSlowCorePool.lean\#L46}{$k_6(p+r)\ge2q_0h_0$}.
 
-In the \gc{lean/NetSlowCoreWindow.lean\#L16}{refined projection} take $\lambda=T_0h_0$,
+In the \gc{lean/NetSlowCoreWindow.lean\#L24}{refined projection} take $\lambda=T_0h_0$,
 $s=\lambda/2$, $q=q_0h_0$. Choose $T_0$ large enough for fixed sensor damping
-$Q\ge q$ using $k_9a\le MC_0h_0$, then $q_0$ large enough for the pooled cost $qD/2$.
+$Q\ge q$ using $k_9a\le MC_0h_0$, then $q_0$ large enough for the pooled cost $qD_{\rm pair}/2$
+with $D_{\rm pair}$ the earlier pair norm.
 Averaging the two product expansions gives complex damping
 $k_6(p_1+r_1+p_2+r_2)/2\ge2q$. At most half is lost to forcing as above,
-so the \gc{lean/NetSlowCoreAnyLow.lean\#L16}{projection applies} for $h_0\le\varepsilon$.
-For $m\ge\varepsilon/2$, $k_9a+m\ge\varepsilon/2$ and $my_*\le k_8E$,
+so the \gc{lean/NetSlowCoreAnyLow.lean\#L16}{projection applies} for $h_0\le\varepsilon\ell$.
+For $m\ge\varepsilon\ell/2$, $k_9a+m\ge\varepsilon\ell/2$ and $my_*\le k_8E$,
 so the \gc{lean/NetSlowCoreAnyHigh.lean\#L15}{five-coordinate estimate} applies
-after further reducing $\delta\le\varepsilon/2$.
+for sufficiently small $k_8/\ell$. The \gc{lean/NetSlowCoreAllPools.lean\#L15}{resulting cutoff}
+has a positive minimum by \gc{lean/NetSlowCorePoolBox.lean\#L16}{continuity} on the normalized box.
 \end{proof}
-At fixed sensor dosage and binding rates one may thus vary OmpR dosage even when free OmpR
-becomes limiting. The \gc{363_all_pools.md}{combined reactant bound} imposes both limits
-on $k_6E$, whereas the preceding excess condition permits unbounded transfer association.
-Neither a specified output nor a uniform settling time follows.
+Transfer association can be arbitrarily fast. At slow binding, the
+\gc{363_all_pools.md}{catalytic cutoff} decreases in proportion to $k_6E$.
+The preceding excess test can still allow $k_6E\to0$ at fixed $k_8$ when OmpR is abundant.
+Neither test specifies output or settling time.
 
 \page{All protein totals near equal rates}
 \label{sec:equal}
