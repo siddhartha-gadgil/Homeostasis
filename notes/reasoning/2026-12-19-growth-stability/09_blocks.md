@@ -91,5 +91,22 @@ The generated `EnvZVerified.lean` imports the modules, enumerates all
 admissible tuples in Lean and applies [the local stability proof](lean/Conclude.lean.in).
 Its targets are `balanced_hurwitz`, `balanced_growing_local` and
 `balanced_closed_local`. Only successful compilation of that final module and
-its axiom check establish the full theorem. The first full run is in
-progress. The complete signs currently rely on the external certificate.
+its axiom check establish the full theorem.
+
+## Completed verification
+
+On 27 December 2026 the Lean 4.36.0 run completed all 196 modules and
+compiled the combined proof at
+[12dff31](https://github.com/siddhartha-gadgil/Homeostasis/tree/12dff3144b3e4264bde866b721880ecf12ac4a0b).
+The build key was `78a4d4b8b4a1e13db825`. All three axiom reports listed
+only `propext`, `Classical.choice` and `Quot.sound`. The external
+coefficient enumeration is unnecessary for this proof. To reproduce the
+completed check use that revision and the command above with
+`--max-gib 38` (the final run used three workers).
+
+For arbitrary positive reaction rates and nonnegative growth, the
+six-dimensional block at every positive equilibrium is Hurwitz.
+Positive growth gives local exponential decay in the full state space.
+At zero growth both conserved totals must agree with the equilibrium.
+These estimates control small perturbations. They leave open whether
+every admissible trajectory converges for arbitrary positive rates.

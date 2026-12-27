@@ -38,6 +38,6 @@ respectively. This small sample gives no evidence of faster kernel checks.
 The expected benefit is access to additional theorems.
 
 The [block verifier](reasoning/2026-12-19-growth-stability/computations/verify_blocks.py)
-keys its cache on toolchain, manifest and library sources. Keep a running
-4.36 checkout unchanged through assembly. All 196 blocks need independent
-checking to establish the aggregate result on 4.37.
+keys its cache on toolchain, manifest and library sources. The [4.36 verification](reasoning/2026-12-19-growth-stability/09_blocks.md)
+passed all 196 blocks and the assembled theorem before the local checkout
+changed. The 4.37 replay uses an independent cache.
