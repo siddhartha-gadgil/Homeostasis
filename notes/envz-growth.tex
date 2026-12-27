@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 3d9cf278252a7098ebb5b61703c5ce1ee3fd760e/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo ca78b34c250bec21e1f055da10347b217b89b368/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -8834,8 +8834,7 @@ $x_{i+1}=\phi_1(x_i)$ and sequences $v_i\in\mathbb R^8$, $\tau_i\in\mathbb R$ fo
  v_i\cdot f(x_i)=0,\qquad v_{i+1}=D\phi_1(x_i)v_i+\tau_i f(x_{i+1}),\qquad
  \|v_i\|_\infty,|\tau_i|\le1 .
 \]
-Here $v_i\ne0$ for some $i$, $f$ is the full velocity and $\phi_1$ the time-one map at fixed growth.
-On the same set a possibly different orbit $\xi_{i+1}=\phi_1(\xi_i)$ carries covectors
+Here $v_i\ne0$ for some $i$, $f$ is the full velocity and $\phi_1$ the time-one map at fixed growth. On the same set a possibly different orbit $\xi_{i+1}=\phi_1(\xi_i)$ carries covectors
 $z_i\in(\mathbb R^8)^*$ with $z_0\ne0$, $\|z_i\|\le1$ and
 \[
  z_i f(\xi_i)=0,\qquad z_i=z_{i+1}D\phi_1(\xi_i)\qquad(i\in\mathbb Z).
@@ -8856,8 +8855,7 @@ Recenter unit approximate null vectors at a maximizing index. Compactness in the
 \gc{lean/VariationNormal.lean\#L48}{time and state derivatives} gives the transverse equations.
 If every $v_i$ vanished, nonzero velocity would force every $\tau_i$ to vanish, contradicting normalization. See \gc{lean/VariationLast.lean\#L8}{Variation.last\_normal}.
 
-For the cyclic linearization $T$ choose a block vector $w$ with $\|w\|_\infty=\|w_j\|=1$
-and small maximum residual. Sum \gc{lean/VariationWeight.lean\#L31}{geometric weights}
+For the cyclic linearization $T$ choose a block vector $w$ with $\|w\|_\infty=\|w_j\|=1$ and small maximum residual. Sum \gc{lean/VariationWeight.lean\#L31}{geometric weights}
 of ratio $0<r<1$ in both directions from $j$, counting the centre once. The weights $d_i$ satisfy
 $d_j\ge1$, $\sum d_i\le2/(1-r)$ and $|d_{i+1}-d_i|\le(r^{-1}-1)d_{i+1}$.
 Only one adjacent block of norm at most one enters each row, so
@@ -8876,14 +8874,28 @@ $\mathcal C D\phi_1=e^{-M}\mathcal C$. Since $\mathcal C f=0$ along these orbits
 $\mathcal C v_{i+1}=e^{-M}\mathcal C v_i$. Boundedness in the past forces
 \gc{lean/VariationRestriction.lean\#L63}{$\mathcal C v_i=0$}. The time-one derivative is invertible by
 the \gc{lean/VariationMass.lean\#L35}{reverse flow}, hence maps $\ker\mathcal C$ onto itself.
-If $z_0$ annihilated this kernel, so would all future covectors. Then $z_i=e^{-M}z_{i+1}$ for $i\ge0$,
-and boundedness in the future would force $z_0=0$. This proves the
+If $z_0$ annihilated this kernel, so would all future covectors. Then $z_i=e^{-M}z_{i+1}$ for $i\ge0$, and boundedness in the future would force $z_0=0$. This proves the
 \gc{lean/VariationRestriction.lean\#L25}{nonzero restriction} in \gc{lean/VariationClass.lean\#L9}{Variation.last\_class}.
 \end{proof}
-Both \gc{291_class.md}{sampled conditions} therefore concern redistribution among chemical forms at fixed
-EnvZ and OmpR abundance. The adjoint detects at least one such perturbation while ignoring timing shifts.
-It need not coincide with an experimental readout. Both decay arguments require positive growth.
-The continuous-time and matrix measure conclusions below use a separate analytical argument.
+\begin{corollary}[Continuous adjoint at a last positive-growth failure]
+Under the same hypothesis, a whole orbit $\xi$ in the minimal set carries a bounded row covector $z$ satisfying
+\[
+ \dot\xi=f(\xi),\quad \dot z=-zDf(\xi),\quad zf(\xi)=0,\quad
+ z|_{\ker\mathcal C}\ne0\qquad\text{at every real time}.
+\]
+\end{corollary}
+\begin{proof}
+Put $P(t)=D\phi_t(\xi_0)$ and $z(t)=z_0P(t)^{-1}$. The flow law gives
+\gc{lean/VariationSamples.lean\#L10}{agreement at integers}. Compactness over the minimal set and a unit
+time interval gives \gc{lean/VariationSamples.lean\#L38}{boundedness between samples}. Differentiate \gc{lean/VariationTime.lean\#L40}{$z(t)P(t)=z_0$} using
+\gc{lean/VariationForward.lean\#L29}{$\dot P=Df(\xi)P$} to obtain the
+\gc{lean/VariationBack.lean\#L10}{adjoint equation}. Transport of the velocity gives orthogonality.
+For the detected redistribution $w$, \gc{lean/VariationAllTime.lean\#L10}{$P(t)w\in\ker\mathcal C$}
+by totals relaxation and invertibility in both time directions, while $z(t)P(t)w=z_0w\ne0$. See \gc{lean/VariationEntire.lean\#L8}{Variation.last\_entire}.
+\end{proof}
+Thus the \gc{292_continuous.md}{verified adjoint} detects redistribution among chemical forms at fixed
+abundances even between samples, ignoring timing shifts. It need not be an experimental readout.
+The next argument for every minimal set at fixed supplies, including the matrix measure, remains analytical.
 
 \begin{theorem}[Transverse and adjoint conditions at the last failure]
 Fix arbitrary positive rates and totals. If global convergence fails for some $m\ge0$, it fails at a largest value $m_*$.
