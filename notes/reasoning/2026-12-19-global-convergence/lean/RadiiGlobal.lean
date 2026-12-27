@@ -2,11 +2,11 @@ import RadiiCore
 namespace GlobalEnvZ.Width.Radii
 open Nine LeanTheory.CRN.Design LeanTheory.CRN.Design.Phase Set Filter Topology
 noncomputable section
-variable {k : Nine.Rates} {m E R M d : ℝ} {x p : Species} {S : Set Species}
+variable {k : Nine.Rates} {m E R M d L : ℝ} {x p : Species} {S : Set Species}
 
 variable {N : ℝ}
 
-theorem Test.global (t : Test k m M N d) (he : 0 < E) (hr : 0 < R) :
+theorem Test.global (t : Test k m M N d L) (he : 0 < E) (hr : 0 < R) :
     Robust.good (k,m,E,R) := by
   have v : Robust.valid (k,m,E,R) := ⟨t.pos,t.growth,he,hr⟩
   obtain ⟨p,hp,_⟩ := Growth.unique_equilibrium t.pos t.growth he hr
@@ -21,9 +21,9 @@ def firstRate (k : Nine.Rates) (m : ℝ) :=
 def secondRate (k : Nine.Rates) (m : ℝ) :=
   max (k 10) (firstRate k m-m)
 
-theorem criterion (hk : ∀ i, 0 < k i) (hm : 0 < m)
-    (h : 2*(k 0*secondRate k m+k 1*firstRate k m) ≤ m^2) :
-    Test k m (firstRate k m/m) (secondRate k m/m) (k 4/(k 4+k 7+m)) := by
+theorem frame (hk : ∀ i, 0 < k i) (hm : 0 < m)
+    : Frame k m (firstRate k m/m) (secondRate k m/m) (k 4/(k 4+k 7+m))
+      (max (firstRate k m/m+k 4/(k 4+k 7+m)) (secondRate k m/m)) := by
   have f := hk 4
   have j := hk 7
   have o := hk 10
@@ -42,8 +42,8 @@ theorem criterion (hk : ∀ i, 0 < k i) (hm : 0 < m)
   have e : t*(k 4+k 7+m) = k 4 := div_mul_cancel₀ _ (by positivity)
   have ep : m*(P/m) = P := by field_simp
   have eq : m*(Q/m) = Q := by field_simp
-  refine ⟨hk,hm,div_pos p hm,(div_pos f (by positivity)).le,
-    (div_le_one (by positivity)).mpr (by linarith),?_,?_,?_,div_pos q hm,?_,?_⟩
+  refine ⟨hk,hm,div_pos p hm,by positivity,le_trans (le_add_of_nonneg_right (by positivity)) (le_max_left _ _),
+    (div_le_one (by positivity)).mpr (by linarith),?_,?_,?_,div_pos q hm,?_⟩
   · change k 4*(1-t) ≤ m*(P/m+t)
     linarith only [a,e,ep]
   · change k 7*(max (P/m+t) (Q/m)-P/m) ≤ m*(P/m)
@@ -63,6 +63,16 @@ theorem criterion (hk : ∀ i, 0 < k i) (hm : 0 < m)
   · apply le_of_mul_le_mul_left _ hm
     change m*(P/m) ≤ m*(Q/m+1)
     linarith only [ep,eq,pm]
+
+theorem criterion (hk : ∀ i, 0 < k i) (hm : 0 < m)
+    (h : 2*(k 0*secondRate k m+k 1*firstRate k m) ≤ m^2) :
+    Test k m (firstRate k m/m) (secondRate k m/m) (k 4/(k 4+k 7+m))
+      (max (firstRate k m/m+k 4/(k 4+k 7+m)) (secondRate k m/m)) := by
+  refine ⟨frame hk hm,le_rfl,?_⟩
+  let P := firstRate k m
+  let Q := secondRate k m
+  have ep : m*(P/m) = P := by field_simp
+  have eq : m*(Q/m) = Q := by field_simp
   apply le_of_mul_le_mul_left _ hm
   change m*(2*(k 0*(Q/m)+k 1*(P/m))) ≤ m*m
   change 2*(k 0*Q+k 1*P) ≤ m^2 at h

@@ -97,7 +97,7 @@ if [[ $mode == --slow || $mode == --center ]]; then
   blocks=".lake/growth-blocks/$(PYTHONPATH="$blocksrc" python3 -B -c 'import verify_blocks as v; print(v.build_key())')"
   export LEAN_PATH="$out:$blocks:$path"
   python3 -B "$src/../computations/emit_area.py" "$out"
-  for module in AreaData AreaOperators AreaGenerated AreaBody AreaWedge AreaFlow AreaSystem AreaPeak AreaTangent AreaTube AreaInward AreaScore AreaSpeed AreaUniform AreaContact AreaOrbit AreaBasin AreaGlobal RobustLocal RobustLimit AreaMargin AreaChain AreaEnvelope AreaSupply AreaNormalized AreaSlow AreaAll DoseShape AreaDose AreaPhysical AreaCut AreaGain AreaAbundance Diameter WidthPeak WidthDrift WidthLift WidthCore WidthGlobal ExchangePeak ExchangeBounds ExchangeLift ExchangeCore ExchangeGlobal RadiiFaces RadiiGap RadiiLift RadiiCore RadiiGlobal RadiiComparison; do
+  for module in AreaData AreaOperators AreaGenerated AreaBody AreaWedge AreaFlow AreaSystem AreaPeak AreaTangent AreaTube AreaInward AreaScore AreaSpeed AreaUniform AreaContact AreaOrbit AreaBasin AreaGlobal RobustLocal RobustLimit AreaMargin AreaChain AreaEnvelope AreaSupply AreaNormalized AreaSlow AreaAll DoseShape AreaDose AreaPhysical AreaCut AreaGain AreaAbundance Diameter WidthPeak WidthDrift WidthLift WidthCore WidthGlobal ExchangePeak ExchangeBounds ExchangeLift ExchangeCore ExchangeGlobal RadiiFaces RadiiGap RadiiLift RadiiCore RadiiGlobal RadiiComparison RadiiShift RadiiAugment RadiiCancel RadiiSupply RadiiExcess; do
     dir="$src"
     case "$module" in AreaOperators|AreaGenerated) dir="$out" ;; esac
     lean -j2 -DwarningAsError=true -R "$dir" -o "$out/$module.olean" "$dir/$module.lean" | tee "$out/$module.log"
@@ -105,7 +105,7 @@ if [[ $mode == --slow || $mode == --center ]]; then
   for name in Bound.singleton Bound.all_totals exchange equal_binding release separation; do
     grep -Fxq "'GlobalEnvZ.Exchange.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out"/*.log
   done
-  for name in Test.singleton Test.global dilution weighted geometric Radii.Test.face Radii.Test.no_pair Radii.Test.feedback_gap Radii.Test.rows Radii.stock_row Radii.Test.singleton Radii.Test.global Radii.criterion Radii.all_totals Radii.bottleneck Radii.separation; do
+  for name in Test.singleton Test.global dilution weighted geometric Radii.Shift.singleton Radii.Shift.global Radii.adjusted Radii.cancellation Radii.fast_removal Radii.bottleneck Radii.separation Radii.Test.singleton Radii.abundance_frame Radii.excess Radii.thirty_five Radii.Frame.face Radii.Frame.no_pair Radii.Test.feedback_gap Radii.Test.global Radii.criterion Radii.all_totals Radii.Frame.rows Radii.stock_row Radii.Shift.gap Radii.free Radii.donor Radii.reserve; do
     grep -Fxq "'GlobalEnvZ.Width.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out"/*.log
   done
   grep -Fxq "'GlobalEnvZ.Robust.compact_radius' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out/RobustLimit.log"

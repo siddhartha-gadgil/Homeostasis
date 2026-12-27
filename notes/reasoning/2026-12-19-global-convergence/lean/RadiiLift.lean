@@ -2,18 +2,18 @@ import RadiiGap
 namespace GlobalEnvZ.Width.Radii
 open Nine LeanTheory.CRN.Design LeanTheory.CRN.Design.Phase Set Filter Topology
 noncomputable section
-variable {k : Nine.Rates} {m E R M N d : ℝ} {x p : Species} {S : Set Species}
+variable {k : Nine.Rates} {m E R M N d L : ℝ} {x p : Species} {S : Set Species}
 
 def node (z : Species) : Six := fun i => coord 1 z i.castSucc
 def stock (z : Species) := z 0+z 7
 
-def Test.rates (h : Test k m M N d) (hx : 0 ≤ x) (hp : 0 ≤ p) : Rates :=
+def Frame.rates (h : Frame k m M N d L) (hx : 0 ≤ x) (hp : 0 ≤ p) : Rates :=
   ⟨k 4,k 5*p 4,k 5*x 3,k 6,k 7,k 8*x 0,k 9,k 8*p 6,k 10,
     (h.pos 4).le,mul_nonneg (h.pos 5).le (hp 4),mul_nonneg (h.pos 5).le (hx 3),
     (h.pos 6).le,(h.pos 7).le,mul_nonneg (h.pos 8).le (hx 0),(h.pos 9).le,
     mul_nonneg (h.pos 8).le (hp 6),(h.pos 10).le⟩
 
-theorem Test.rows (h : Test k m M N d) (hx : 0 ≤ x) (hp : 0 ≤ p)
+theorem Frame.rows (h : Frame k m M N d L) (hx : 0 ≤ x) (hp : 0 ≤ p)
     (tx : envzCons x = envzCons p) (i : Fin 6) :
     node (velocity k m E R x - velocity k m E R p) i =
       flow k (h.rates hx hp) (node (x-p)) (stock (x-p)) i -
@@ -54,7 +54,7 @@ theorem equal (tx : envzCons x = envzCons p) (hs : stock (x-p) = 0)
   rw [ea,eb]
   exact mx a b
 
-#print axioms Test.rows
+#print axioms Frame.rows
 #print axioms stock_row
 end
 end GlobalEnvZ.Width.Radii

@@ -2,24 +2,28 @@ import WidthGlobal
 namespace GlobalEnvZ.Width.Radii
 open Nine LeanTheory.CRN.Design LeanTheory.CRN.Design.Phase Set Filter Topology
 noncomputable section
-variable {k : Nine.Rates} {m E R M N d : ℝ} {x p : Species} {S : Set Species}
+variable {k : Nine.Rates} {m E R M N d L : ℝ} {x p : Species} {S : Set Species}
 
 abbrev Six := Fin 6 → ℝ
 
-structure Test (k : Nine.Rates) (m M N d : ℝ) : Prop where
+structure Frame (k : Nine.Rates) (m M N d L : ℝ) : Prop where
   pos : ∀ i, 0 < k i
   growth : 0 < m
   base : 0 < M
-  lo : 0 ≤ d
+  lo : 0 < M+d
+  link : M ≤ L
   hi : d ≤ 1
   kinase : k 4*(1-d) ≤ m*(M+d)
-  transfer : k 7*(max (M+d) N-M) ≤ m*M
+  transfer : k 7*(L-M) ≤ m*M
   removal : k 10 ≤ m*N
   second : 0 < N
   range : M ≤ N+1
+
+structure Test (k : Nine.Rates) (m M N d L : ℝ) : Prop extends Frame k m M N d L where
+  full : max (M+d) N ≤ L
   feedback : 2*(k 0*N+k 1*M) ≤ m
 
-def w (M N d : ℝ) : Six := ![M+1,M+d,max (M+d) N,M,N+1,N]
+def w (M N d L : ℝ) : Six := ![M+1,M+d,L,M,N+1,N]
 
 def flow (k : Nine.Rates) (r : Rates) (u : Six) (X : ℝ) : Six :=
   ![k 2*(u 3-u 0-X)+k 3*(u 1-u 0),
@@ -29,17 +33,20 @@ def flow (k : Nine.Rates) (r : Rates) (u : Six) (X : ℝ) : Six :=
     r.l*(u 3-u 4)+r.n*(u 5-u 4)+r.h*(u 5+X-u 4),
     k 10*(u 4-u 5)]
 
-theorem Test.wp (h : Test k m M N d) (i) : 0 < w M N d i := by
+theorem Frame.wp (h : Frame k m M N d L) (i) : 0 < w M N d L i := by
   have := h.base
   have := h.second
   have := h.lo
-  fin_cases i <;> simp [w] <;> first | positivity | exact Or.inr h.second
+  have := h.base.trans_le h.link
+  fin_cases i <;> simp [w] <;> first | assumption | positivity
 
-theorem Test.face (h : Test k m M N d) (r : Rates) (u : Six) {X s c : ℝ}
+def Fit (r : Rates) (M N d L : ℝ) := r.g*(M+d-L)+r.v*(N-L) ≤ 0
+
+theorem Frame.face (h : Frame k m M N d L) (r : Rates) (fit : Fit r M N d L) (u : Six) {X s c : ℝ}
     (ps : 0 < s) (lx : -s ≤ X) (ux : X ≤ s)
-    (box : ∀ i, u i ≤ c+w M N d i*s) :
-    (∀ i, u i = c+w M N d i*s → flow k r u X i ≤ m*w M N d i*s) ∧
-    (∀ i, u i = c+w M N d i*s → ∃ j, u j = c+w M N d j*s ∧ flow k r u X j < m*w M N d j*s) := by
+    (box : ∀ i, u i ≤ c+w M N d L i*s) :
+    (∀ i, u i = c+w M N d L i*s → flow k r u X i ≤ m*w M N d L i*s) ∧
+    (∀ i, u i = c+w M N d L i*s → ∃ j, u j = c+w M N d L j*s ∧ flow k r u X j < m*w M N d L j*s) := by
   obtain ⟨_,g,v,a,_,l,b,y,_⟩ := r.positive
   have z := box 0
   have t := box 1
@@ -48,25 +55,24 @@ theorem Test.face (h : Test k m M N d) (r : Rates) (u : Six) {X s c : ℝ}
   have f := box 4
   have o := box 5
   simp [w] at z t p q f o
-  have ds := mul_nonneg h.lo ps.le
   have us := mul_le_mul_of_nonneg_right h.hi ps.le
   have ms := mul_pos (mul_pos h.growth h.base) ps
   have ns := mul_pos (mul_pos h.growth h.second) ps
   have mn := mul_le_mul_of_nonneg_right h.range ps.le
-  have s1 := mul_le_mul_of_nonneg_right (le_max_left (M+d) N) ps.le
-  have s2 := mul_le_mul_of_nonneg_right (le_max_right (M+d) N) ps.le
-  have s3 := mul_pos h.growth (lt_of_lt_of_le (mul_pos h.second ps) s2)
+  have s1 := mul_le_mul_of_nonneg_right h.link ps.le
+  have s3 := mul_pos (mul_pos h.growth (h.base.trans_le h.link)) ps
   have first (e : u 0 = c+(M+1)*s) : flow k r u X 0 < m*(M+1)*s := by
     simp [flow]
     exact lt_of_le_of_lt (add_nonpos
       (mul_nonpos_of_nonneg_of_nonpos (h.pos 2).le (by linarith))
       (mul_nonpos_of_nonneg_of_nonpos (h.pos 3).le (by linarith))) (by linarith [mul_pos h.growth ps])
-  have third (e : u 2 = c+max (M+d) N*s) : flow k r u X 2 < m*max (M+d) N*s := by
+  have third (e : u 2 = c+L*s) : flow k r u X 2 < m*L*s := by
     simp [flow]
-    exact lt_of_le_of_lt (add_nonpos (add_nonpos
-      (mul_nonpos_of_nonneg_of_nonpos g (by linarith))
-      (mul_nonpos_of_nonneg_of_nonpos v (by linarith)))
-      (mul_nonpos_of_nonneg_of_nonpos a (by linarith))) (by linarith)
+    unfold Fit at fit
+    have a1 := mul_le_mul_of_nonneg_left (show u 1-u 2 ≤ (M+d-L)*s by linarith only [t,e]) g
+    have a2 := mul_le_mul_of_nonneg_left (show u 5-u 2 ≤ (N-L)*s by linarith only [o,e]) v
+    have a3 := mul_nonpos_of_nonneg_of_nonpos a (show u 3-u 2 ≤ 0 by linarith only [q,e,s1])
+    linarith only [a1,a2,a3,mul_le_mul_of_nonneg_right fit ps.le,s3]
   have fifth (e : u 4 = c+(N+1)*s) : flow k r u X 4 < m*(N+1)*s := by
     simp [flow]
     exact lt_of_le_of_lt (add_nonpos (add_nonpos
@@ -84,7 +90,7 @@ theorem Test.face (h : Test k m M N d) (r : Rates) (u : Six) {X s c : ℝ}
     linarith only [mul_lt_mul_of_pos_left (lt_of_le_of_ne z ne) (h.pos 4),
       congrArg (fun x => k 4*x) e,a]
   have fourth (e : u 3 = c+M*s) : flow k r u X 3 ≤ m*M*s ∧
-      (flow k r u X 3 < m*M*s ∨ u 2 = c+max (M+d) N*s) := by
+      (flow k r u X 3 < m*M*s ∨ u 2 = c+L*s) := by
     simp [flow]
     have a := mul_le_mul_of_nonneg_right h.transfer ps.le
     constructor
@@ -125,6 +131,6 @@ theorem Test.face (h : Test k m M N d) (r : Rates) (u : Six) {X s c : ℝ}
     · exact ⟨5,e,a⟩
     exact ⟨4,a,fifth a⟩
 
-#print axioms Test.face
+#print axioms Frame.face
 end
 end GlobalEnvZ.Width.Radii

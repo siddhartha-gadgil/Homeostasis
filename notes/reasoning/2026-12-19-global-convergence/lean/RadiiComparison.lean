@@ -3,7 +3,7 @@ import ExchangeGlobal
 namespace GlobalEnvZ.Width.Radii
 open Nine LeanTheory.CRN.Design LeanTheory.CRN.Design.Phase Set Filter Topology
 noncomputable section
-variable {k : Nine.Rates} {m E R M d : ℝ} {x p : Species} {S : Set Species}
+variable {k : Nine.Rates} {m E R M d L : ℝ} {x p : Species} {S : Set Species}
 
 theorem bottleneck (hk : ∀ i, 0 < k i) (hm : 0 < m)
     (h : 2*(k 0+k 1)*max (k 10) (min (k 4) (k 7)) ≤ m^2)
