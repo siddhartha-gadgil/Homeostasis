@@ -15,7 +15,40 @@ theorem removal_form (d : Projection) : d.Form (fun z => (z (H-A))^2) := by
   · simp only [d.cut_apply _ (show envzCons (H-A) = 0 by simp)]
   simp [mul_pow]
 
-def admissible (k : Nine.Rates) (m : ℝ) := fast k m ∨ slow k m
+def admissible (k : Nine.Rates) (m : ℝ) :=
+  1 < k 0/k 10 + (k 0+m)/k 7 + (k 3+k 4+m)/k 2
+
+theorem fast_iff (hk : ∀ i, 0 < k i) :
+    fast k m ↔ 1 < k 0/k 10 + (k 0+m)/k 7 := by
+  unfold fast
+  have h := hk 10
+  have jh := hk 7
+  field_simp
+  constructor <;> intro h' <;> linarith only [h']
+
+theorem extends_cases (hk : ∀ i, 0 < k i) (hm : 0 < m)
+    (f : fast k m ∨ slow k m) : admissible k m := by
+  unfold admissible
+  rcases f with h|h
+  · exact ((fast_iff hk).mp h).trans (lt_add_of_pos_right _
+      (div_pos (add_pos (add_pos (hk 3) (hk 4)) hm) (hk 2)))
+  have b := (lt_div_iff₀ (hk 2)).mpr h
+  linarith only [b,div_pos (add_pos (hk 0) hm) (hk 7)]
+
+theorem admissible_mono (hk : ∀ i, 0 < k i) {M : ℝ} (le : m ≤ M)
+    (f : admissible k m) : admissible k M :=
+  lt_of_lt_of_le f (add_le_add (add_le_add le_rfl (div_le_div_of_nonneg_right
+    (add_le_add le_rfl le) (hk 7).le)) (div_le_div_of_nonneg_right
+    (add_le_add le_rfl le) (hk 2).le))
+
+theorem separation (a : k 0 = 1) (o : k 10 = 4) (t : k 7 = 4)
+    (c : k 2 = 6) (d : k 3 = 1) (f : k 4 = 1) :
+    admissible k (1/2) ∧ ¬fast k (1/2) ∧ ¬slow k (1/2) := by
+  norm_num [admissible,fast,slow,a,o,t,c,d,f]
+
+#print axioms extends_cases
+#print axioms admissible_mono
+#print axioms separation
 
 theorem increasing_form (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 < R)
     (h : invariant k m E R S) (q : Model k E R (region m E R)) (f : admissible k m) :
@@ -27,13 +60,19 @@ theorem increasing_form (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 
     refine ⟨energy c,fun d => energy_form d c,fun u hu ne rm => ?_⟩
     have v := increase hk hm he hr h q hu ne rm cp hc th e b
     exact ⟨pow_pos v.1 2,v.2⟩
-  have le : k 0/k 10 ≤ 1 := by
-    rw [div_le_one (hk 10)]
-    by_contra! high
-    exact a ((mul_nonpos_of_nonneg_of_nonpos (hk 7).le (sub_nonpos.mpr high.le)).trans_lt
-      (mul_pos (add_pos (hk 0) hm) (hk 10)))
-  refine ⟨massSq (k 0/k 10),fun d => mass_form d _,fun u hu ne rm => ?_⟩
-  have v := slow_increase hk hm he hr h q hu ne rm le (f.resolve_left a)
+  have le := le_of_not_gt (mt (fast_iff hk).mpr a)
+  unfold admissible at f
+  have b : max 0 (1-k 0/k 10-(k 3+k 4+m)/k 2) < (k 0+m)/k 7 :=
+    max_lt (div_pos (add_pos (hk 0) hm) (hk 7)) (by linarith only [f])
+  obtain ⟨c,lo,hi⟩ := exists_between b
+  obtain ⟨cp,cl⟩ := max_lt_iff.mp lo
+  have al : k 0/k 10+c ≤ 1 := by linarith only [le,hi]
+  have margin := (lt_div_iff₀ (hk 7)).mp hi
+  rw [mul_comm] at margin
+  have bound : (1-(k 0/k 10+c))*k 2 < k 3+k 4+m :=
+    (lt_div_iff₀ (hk 2)).mp (by linarith only [cl])
+  refine ⟨massSq (k 0/k 10) c,fun d => mass_form d _ _,fun u hu ne rm => ?_⟩
+  have v := slow_increase hk hm he hr h q hu ne rm c cp.le al margin bound
   exact ⟨pow_pos v.1 2,v.2⟩
 
 theorem removal_positive (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 < R)

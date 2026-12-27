@@ -10,27 +10,27 @@ open MeasureTheory
 namespace Binding
 namespace Removal
 
-def massSq (a : ℝ) (z : Covector Species) := mass a z ^ 2
+def massSq (a c : ℝ) (z : Covector Species) := mass a c z ^ 2
 
-theorem mass_cont (a : ℝ) : Continuous (mass a) := by unfold mass; fun_prop
+theorem mass_cont (a c : ℝ) : Continuous (mass a c) := by unfold mass; fun_prop
 
-theorem mass_form (d : Projection) (a : ℝ) : d.Form (massSq a) := by
-  refine ⟨(mass_cont a).pow 2,?_,?_⟩
+theorem mass_form (d : Projection) (a c : ℝ) : d.Form (massSq a c) := by
+  refine ⟨(mass_cont a c).pow 2,?_,?_⟩
   · intro z
     unfold massSq mass
     rw [d.cut_apply _ (show envzCons p = 0 by simp [p]),
       d.cut_apply _ (show envzCons l = 0 by simp [l]),
       d.cut_apply _ (show envzCons r = 0 by simp [r]),
       d.cut_apply _ (show envzCons g = 0 by simp [g]),
-      d.cut_apply _ (show envzCons j = 0 by simp [j])]
+      d.cut_apply _ (show envzCons (tilt c) = 0 by simp [tilt,j,p])]
   intro b z
-  have eq : mass a (b • z) = |b| * mass a z := by simp [mass,abs_mul]; ring
+  have eq : mass a c (b • z) = |b| * mass a c z := by simp [mass,abs_mul]; ring
   rw [massSq,massSq,eq,mul_pow,sq_abs]
 
-theorem mass_touch (a : ℝ) (z : Covector Species) : z (normal a z) = mass a z := by
+theorem mass_touch (a c : ℝ) (z : Covector Species) : z (normal a c z) = mass a c z := by
   simp [normal,mass,mul_assoc,signed]
 
-theorem mass_below {a : ℝ} (al : a ≤ 1) (z w : Covector Species) : w (normal a z) ≤ mass a w := by
+theorem mass_below {a c : ℝ} (al : a+c ≤ 1) (z w : Covector Species) : w (normal a c z) ≤ mass a c w := by
   simp only [normal,mass,map_add,map_smul,smul_eq_mul,mul_assoc]
   exact add_le_add (add_le_add (add_le_add (add_le_add
     (mul_le_mul_of_nonneg_left (upper _ _) (by linarith)) (upper _ _))
@@ -40,9 +40,10 @@ theorem slow_increase (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 < 
     (h : invariant k m E R S) (q : Model k E R (region m E R)) {u : Bundle}
     (hu : u.1 ∈ S) (ne : sensitive u.2)
     (rm : ∀ t, (q.liftFlow t u).2 (H-A) = 0)
-    (al : k 0/k 10 ≤ 1) (bound : slow k m) :
-    0 < mass (k 0/k 10) u.2 ∧
-    massSq (k 0/k 10) u.2 < massSq (k 0/k 10) (q.liftFlow 1 u).2 := by
+    (c : ℝ) (cp : 0 ≤ c) (al : k 0/k 10+c ≤ 1) (margin : k 7*c < k 0+m)
+    (bound : (1-(k 0/k 10+c))*k 2 < k 3+k 4+m) :
+    0 < mass (k 0/k 10) c u.2 ∧
+    massSq (k 0/k 10) c u.2 < massSq (k 0/k 10) c (q.liftFlow 1 u).2 := by
   let a := k 0/k 10
   have ap : 0 < a := div_pos (hk _) (hk _)
   have e : a*k 10 = k 0 := div_mul_cancel₀ _ (hk _).ne'
@@ -65,25 +66,25 @@ theorem slow_increase (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 < 
     rw [b,← mul_assoc,mul_comm (k 10),e]
   have dep' := zero _ dep
   have z := total_pos hk (rm 0) (link 0) (by rwa [q.lift_zero]) 0
-  have small := (size ap al (slow_rows (rm 0) hk a e (link 0) (dep' 0)).1).2
-  let f := fun t => mass a (q.liftFlow t u).2
+  have small := (size ap cp al (slow_rows (rm 0) hk a e (link 0) (dep' 0)).1).2.2
+  let f := fun t => mass a c (q.liftFlow t u).2
   have z0 : 0 < f 0 := by unfold f; linarith only [z,small]
-  have cont : Continuous f := (mass_cont a).comp
+  have cont : Continuous f := (mass_cont a c).comp
     (q.lift_joint.comp (f := fun t => (t,u)) (continuous_id.prodMk continuous_const)).snd
   have step : f 0 < f 1 := by
     apply grows cont _ z0
     intro t ht
     have pos := positive hk hm he hr h.1 _ (q.physical hm h hu t).1
-    have v := slow_balance hk hm (u := q.liftFlow t u) pos (rm t) (link t) a ap al e (dep' t) bound ht
-    have b := face_rise (mass a) (normal a (y t 0).2) (mass_touch _ _) (mass_below al _)
+    have v := slow_balance hk hm (u := q.liftFlow t u) pos (rm t) (link t) a c ap cp al e (dep' t) margin bound ht
+    have b := face_rise (mass a c) (normal a c (y t 0).2) (mass_touch _ _ _) (mass_below al _)
       (d t) (by rw [eq]; exact v)
     rw [eq] at b
     filter_upwards [b] with s hs
     unfold f
     rw [add_comm t,q.lift_add]
     exact hs
-  have pos : 0 < mass a u.2 := by simpa [f] using z0
-  have lt : mass a u.2 < mass a (q.liftFlow 1 u).2 := by simpa [f] using step
+  have pos : 0 < mass a c u.2 := by simpa [f] using z0
+  have lt : mass a c u.2 < mass a c (q.liftFlow 1 u).2 := by simpa [f] using step
   exact ⟨pos,pow_lt_pow_left₀ lt pos.le (by norm_num)⟩
 
 #print axioms slow_increase
