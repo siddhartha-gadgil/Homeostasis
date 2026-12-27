@@ -19,8 +19,8 @@ theorem any_low (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) (hm : 0 ≤ m)
     (hf : (k 9+k 10)*f=1) (hd : k 0*d=1+k 8*ceiling k*f)
     (hg : k 2*g=1+k 1*d) (hb : k 4*b=1+k 3*g)
     (cost : (b+g+d+f)*(b+g) ≤ b*C)
-    (pD : 0 < D) (small : 2*D*h ≤ 1) (sq : 4*(k 5*E)*D*D*h ≤ 1)
-    (reserve : 2*q ≤ k 5*E*(D-C)) (supply : k 8*E*h ≤ 1)
+    (pl : 0 < lo) (l : lo ≤ k 5*E) (pD : 0 < D) (small : 2*D*h ≤ 1) (sq : 4*lo*D*D*h ≤ 1)
+    (reserve : 2*q ≤ lo*(D-C)) (supply : k 8*E*h ≤ 1)
     (pT : 0 < T) (pq : 0 < q) (tb : T*h ≤ b) (qQ : q*h ≤ Q)
     (safe : 2*Q*(b+g+d+f) ≤ 1) (j1 : 4*(b+g) ≤ Q*T) (j2 : 8 ≤ q)
     (o : 4*T*k 10 ≤ q*b) (feed : 2*(2*(b+g+d)+f)*(k 8*E)*C ≤ Q*T) :
@@ -39,7 +39,7 @@ theorem any_low (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) (hm : 0 ≤ m)
   have out := capped hk he hm ml jl hs hw (fun _ hx => flux hk hm hs hx)
   rw [show headroom k 1 = ceiling k by unfold headroom; ring] at out
   have mob (x) (hx : x ∈ S) := mobile_upper hk hm he hs hx eh pb pg pd pf hf hd hg hb cost out
-  have free (x) (hx : x ∈ S) := free_floor hk hm he hs hx eh pD small sq reserve (mob x hx)
+  have free (x) (hx : x ∈ S) := free_floor hk hm he hs hx eh pl l pD small sq reserve (mob x hx)
   have pt := mul_pos pT ph
   have pw := half_pos pt
   refine SlowCore.collapse hk he hr hm hs

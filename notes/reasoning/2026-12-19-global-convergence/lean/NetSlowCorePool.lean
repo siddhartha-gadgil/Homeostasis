@@ -45,14 +45,22 @@ theorem mobile_upper (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
 
 theorem free_floor (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
     (hs : Core k m E R S) (hx : x ∈ S) (eh : h = m+k 7)
-    (pD : 0 < D) (small : 2*D*h ≤ 1) (sq : 4*(k 5*E)*D*D*h ≤ 1)
-    (reserve : 2*q ≤ k 5*E*(D-C)) (bound : mobile x ≤ C*h*E) :
+    (pl : 0 < lo) (l : lo ≤ k 5*E) (pD : 0 < D) (small : 2*D*h ≤ 1) (sq : 4*lo*D*D*h ≤ 1)
+    (reserve : 2*q ≤ lo*(D-C)) (bound : mobile x ≤ C*h*E) :
     2*(q*h) ≤ k 5*(x 3+x 4) := by
   have ph : 0 < h := eh.symm ▸ add_pos_of_nonneg_of_pos hm (hk 7)
   have a : x 0+x 1+x 2+x 3+x 5+x 7 = E := congrFun (hs.totals x hx) 0
-  have z : (D-C)*h*E ≤ x 3+x 4 := by
+  let u := lo/(k 5*E)
+  have p := mul_pos (hk 5) he
+  have pu : 0 < u := div_pos pl p
+  have one : u ≤ 1 := (div_le_one p).mpr l
+  have eu : k 5*E*u = lo := mul_div_cancel₀ _ p.ne'
+  have low := floor_size hk hm he hs hx eh pu one pD small (by rwa [eu])
+  have z : (D-C)*h*E*u ≤ x 3+x 4 := by
     unfold mobile at bound
-    linarith only [a,bound,floor_size hk hm he hs hx eh pD small sq]
+    unfold score at low
+    linarith only [congrArg (fun r => r*u) a,mul_le_mul_of_nonneg_right bound pu.le,low]
+  rw [← eu] at reserve
   linarith only [mul_le_mul_of_nonneg_left z (hk 5).le,mul_le_mul_of_nonneg_right reserve ph.le]
 
 #print axioms mobile_upper

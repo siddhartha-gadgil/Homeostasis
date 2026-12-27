@@ -12,10 +12,18 @@ open Critical AllCapture
 open Critical.Cut
 variable {b g d f w q t H C D Q T h lo hi : ℝ}
 
-theorem range_low (hk : ∀ i, 0 < k i) (plo : 0 < lo) (phi : 0 < hi) :
-    ∃ ε : ℝ, 0 < ε ∧ ∀ j : Nine.Rates, (∀ i, 0 < j i) → seven j = seven k →
+def lowSize (k : Nine.Rates) (hi : ℝ) :=
+  let f := 1/(k 9+k 10)
+  let d := (1+k 8*ceiling k*f)/k 0
+  let g := (1+k 1*d)/k 2
+  let b := (1+k 3*g)/k 4
+  windowSize hi (k 10) b g d f
+
+theorem range_low (hk : ∀ i, 0 < k i) (phi : 0 < hi) :
+    let ε := lowSize k hi
+    0 < ε ∧ ∀ j : Nine.Rates, (∀ i, 0 < j i) → seven j = seven k →
       ∀ E R m : ℝ, 0 < E → 0 < R → 0 ≤ m → (m = 0 → Growth.Y j < R) →
-        lo ≤ j 5*E → j 5*E ≤ hi → j 8*E ≤ hi → m+j 7 ≤ ε → ClassGlobal j m E R := by
+        j 8*E ≤ hi → m+j 7 ≤ ε*min 1 (j 5*E) → ClassGlobal j m E R := by
   let f := 1/(k 9+k 10)
   let d := (1+k 8*ceiling k*f)/k 0
   let g := (1+k 1*d)/k 2
@@ -36,8 +44,8 @@ theorem range_low (hk : ∀ i, 0 < k i) (plo : 0 < lo) (phi : 0 < hi) :
   have pd : 0 < d := by unfold d; positivity
   have pg : 0 < g := by unfold g; positivity
   have pb : 0 < b := by unfold b; positivity
-  obtain ⟨ε,pe,run⟩ := window plo phi h10 pb pg pd pf
-  refine ⟨ε,pe,?_⟩
+  obtain ⟨pe,run⟩ := window phi h10 pb pg pd pf
+  refine ⟨pe,?_⟩
   intro j hj eq
   have e0 : j 0 = k 0 := congrFun eq 0
   have e1 : j 1 = k 1 := congrFun eq 1
