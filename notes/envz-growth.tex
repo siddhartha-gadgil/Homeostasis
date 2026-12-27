@@ -27,7 +27,8 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 8fba7357d28e1f89a16f11473cac4873f1b915d3/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -907,7 +908,7 @@ The higher terms are $(320a_1^2+128a_2)m^4+896a_1m^5+896m^6$.
 \lean{EnvZGrowthThird}{53}{Jacobian.unshifted_third},
 \lean{EnvZGrowthThird}{125}{Jacobian.translation_third},
 \lean{EnvZGrowthThird}{156}{Jacobian.third_positive}.
-\record{growth-stability}{06_third_minor.md}{Coefficient comparison}.}
+\localrecord{06_third_minor.md}{Coefficient comparison}.}
 
 \begin{proposition}[A single sign test at equilibrium]
 At a positive equilibrium and any $m\ge0$, $\Delta_5>0$ implies
@@ -946,7 +947,7 @@ The degree-six Routh--Hurwitz criterion gives the conclusion.
 \lean{EnvZGrowthFourth}{88}{Jacobian.coefficient_gap},
 \lean{EnvZGrowthFourth}{18}{Jacobian.fourth_of_fifth},
 \lean{EnvZGrowthFourth}{122}{Jacobian.of_fifth}.
-\record{growth-stability}{07_fourth_minor.md}{Determinant identities}.}
+\localrecord{07_fourth_minor.md}{Determinant identities}.}
 
 This argument avoids a separate expansion of $\Delta_4$ for local
 stability. The Lean proof at arbitrary positive states establishes
@@ -1010,12 +1011,12 @@ so the preceding proposition applies.
 \lean{EnvZGrowthCorners}{101}{Jacobian.cornerTests},
 \lean{EnvZGrowthCorners}{121}{Jacobian.of_corners}.}
 
-The \record{growth-stability}{computations/corners.py}{four exact expansions}
+The \localrecord{computations/corners.py}{four exact expansions}
 have only positive nonzero coefficients. Each lower endpoint $x=\ell$
 test has $12\,147\,857$ terms and each $x=h$ test has $12\,159\,205$.
 Each contains a term independent of $m$, ensuring strictness at zero
-growth. These counts describe the \record{growth-stability}{08_corners.md}{fixed certificate}.
-The earlier \record{growth-stability}{computations/certify.py}{adaptive certificate} gives
+growth. These counts describe the \localrecord{08_corners.md}{fixed certificate}.
+The earlier \localrecord{computations/certify.py}{adaptive certificate} gives
 an alternative check. The Lean proof verifies the signs independently of both external computations
 and includes the Routh--Hurwitz implication.
 \proofs{\lean{EnvZGrowthResolvent}{100}{Jacobian.sextic},
@@ -1049,18 +1050,18 @@ reduced Hurwitz property. Applying the nonlinear estimate below completes Theore
 \lean{EnvZGrowthSlice}{24}{Jacobian.coeff_of_removal},
 \lean{EnvZGrowthSlice}{67}{Jacobian.removal_degrees},
 \lean{EnvZGrowthSlice}{86}{Jacobian.corners_after_linear}.
-\record{growth-stability}{lean/Prefix.lean\#L13}{Initial block},
+\localrecord{lean/Prefix.lean\#L13}{Initial block},
 linear blocks
-\record{growth-stability}{lean/LinearL.lean\#L9}{$L$},
-\record{growth-stability}{lean/LinearM.lean\#L9}{$M$},
-\record{growth-stability}{lean/LinearN.lean\#L9}{$N$},
-\record{growth-stability}{lean/LinearO.lean\#L9}{$O$}.
-\record{growth-stability}{computations/verify_blocks.py\#L104}{Assembly},
-\record{growth-stability}{lean/Conclude.lean.in\#L4}{balanced\_hurwitz},
-\record{growth-stability}{lean/Conclude.lean.in\#L32}{balanced\_growing\_local},
-\record{growth-stability}{lean/Conclude.lean.in\#L41}{balanced\_closed\_local}.}
+\localrecord{lean/LinearL.lean\#L9}{$L$},
+\localrecord{lean/LinearM.lean\#L9}{$M$},
+\localrecord{lean/LinearN.lean\#L9}{$N$},
+\localrecord{lean/LinearO.lean\#L9}{$O$}.
+\localrecord{computations/verify_blocks.py\#L104}{Assembly},
+\localrecord{lean/Conclude.lean.in\#L4}{balanced\_hurwitz},
+\localrecord{lean/Conclude.lean.in\#L32}{balanced\_growing\_local},
+\localrecord{lean/Conclude.lean.in\#L41}{balanced\_closed\_local}.}
 
-\textbf{Reproduction.} The separate \record{growth-stability}{computations/verify_blocks.py}{driver}
+\textbf{Reproduction.} The separate \localrecord{computations/verify_blocks.py}{driver}
 builds the block modules and generates \texttt{EnvZVerified.lean} using the linked theorem template.
 The \href{https://github.com/siddhartha-gadgil/Homeostasis/blob/5cea88e22eb052a01b0f5f96d91f326858fe39ef/notes/reasoning/2026-12-19-growth-stability/09_blocks.md}{completed run}
 at revision \texttt{12dff31} used Lean 4.36.0. The assembled module passed and all three axiom
@@ -4173,28 +4174,79 @@ equilibrium suppose that some $q\in[1-J/O,2]$ satisfies
  \delta=\frac{qF}{D+F-J}.
  \end{gathered}
 \]
-Then the global convergence and exponential norm conclusions of Theorem~\ref{thm:rateorder} hold. In particular, $U\ge f$
-suffices at all abundances, association constants and growth rates. Take $q=1$ for $g\le J$, $q=g/J$ for $J\le g\le2J$
-and $q=2$ above $2J$.
+Then the global stability, uniform attraction on compact admissible sets and prescribed-total
+norm estimate of Theorem~\ref{thm:rateorder} hold. In particular, $U\ge f$ suffices at all
+abundances, association constants and growth rates, with the usual closed boundary convention.
 \end{theorem}
-
-The \gc{135_nucleotide_weights.md}{proof} uses the interval $-qX+\delta t\le c\le w$ on the five base directions of
-Theorem~\ref{thm:freecapture}. At its lower endpoint the $z$ and $t$ directions give the two inequalities respectively.
-For the other directions the norm assigns different weights to free and ATP-bound EnvZ. For a unit sensor pool
-$a+z+t=1$ with phosphate acquisition followed by immediate return to $z$, these weights satisfy
+\begin{proof}
+Use the \gc{135_nucleotide_weights.md}{weighted ball} with the transfer splitting of
+Theorem~\ref{thm:freecapture}. Put $\gamma=qJ/(B-4K/3)$ and $\sigma=C\gamma/(D+F-K)$.
+On the five base directions retain cost $W$ and use $-qX+\delta t\le c\le w$.
+At the lower endpoint the slack derivative before dilution is
 \[
- (\tau z+s t)'=A\tau-Ft,\qquad
- \tau=\frac{CF}{AC+(D+F)(A+B)},\quad s=\frac{A+B+C}{C}\tau .
+ [qU+(q-1)(g-qJ)]X-\delta Cz+\delta(qJ-U-g)t .
 \]
-This identity offsets the varying phosphate flux in the derivative of the norm.
+The two tests give nonnegativity on the $z$ and $t$ rays respectively. On the tilted ray
+the derivative is at least $\delta[C(1-\sigma)-qJ\sigma]\ge0$ since $qJ\le K/2$,
+$\gamma\le3/11$ and $D+F-K\ge3K/2$.
 
-The gain $g+J-g/q-Jq$ in the first inequality is maximal at $\sqrt{g/J}$ if this
-lies in the interval and at the nearer endpoint otherwise. In the preceding example $J=1/2$ and $f=2/11$. For
-$q=1/2$ and $g\le1/4$ the test becomes $U+1/4-g\ge2/11$. Thus $bI\le3/44$ guarantees convergence for every $U>0$ and
-$m\ge0$ since $r_*\le I$. On the rapid side the optimal choice at $g=(\sqrt{1/2}+\sqrt{2/11})^2$ gives a gain of
-$2/11$. This $q=1+2/\sqrt{11}$ also satisfies $q-1>\delta$, so both inequalities persist for every larger $g$. For small $U$
-there is a gap between these sufficient ranges. At $g=J$ the largest gain is zero. Failure of the test there gives
-no evidence of oscillations.
+For a unit sensor pool $u=(a,z,t)$ with phosphate acquisition followed by immediate return
+to $z$, direct substitution gives
+\[
+ Z(u)=\tau z+s t,\quad Z'=\lambda-Ft,\qquad
+ \tau=\frac{CF}{AC+(D+F)(A+B)},\quad s=\frac{A+B+C}{C}\tau,\quad \lambda=A\tau .
+\]
+Here $0<\tau<s<1$ and $\lambda\le Fd\le J$. Put $\rho=1+\lambda/O$.
+For simplex points $u,v$ with $u_t\le d$, give $(u,-1,1)$, $(-v,0,1)$ and $(u-v,-1,1)$
+in the coordinates of Theorem~\ref{thm:slowdissociation} costs $1-Z(u)$, $\rho$ and
+$\rho+Z(u)$ respectively, each with $0\le c\le1$. Give $e_c$ cost $\rho$.
+Take both signs and the closed convex hull after division by cost.
+
+The identity for $Z'$ offsets the varying phosphate flux. For instance, on the first
+simplex the Euler correction fits because
+$|Jc-Fu_t|+\rho cO\le O+Jc+\lambda-Fu_t$, using $Fu_t\le J\le O/2$.
+For the paired simplex the remaining cost test is
+\[
+ \rho\big(cO-q(O+Fu_t-Fv_t)\big)_+\le \rho Jc+Fv_t .
+\]
+Indeed $qO\ge O-J$ and $\rho(O-J)\le O$, so dropping $Fu_t$ gives the bound by
+$c\le1$ and $0\le Fv_t\le O$. Lean checks all lifts, the other generators and both
+binding projections. The secant and compact maximum arguments now apply as before.
+For $U\ge f$ take $q=1$ for $g\le J$, $q=g/J$ for $J\le g\le2J$ and $q=2$ above $2J$.
+\end{proof}
+\proofs{\gc{lean/NucleotideRates.lean\#L47}{all capture speeds}, \gc{lean/NucleotideCone.lean\#L15}{cone},
+\gc{lean/NucleotideBody.lean\#L166}{weighted ball}, \gc{lean/NucleotidePotential.lean\#L58}{increment},
+\gc{lean/NucleotidePotential.lean\#L66}{pair}, \gc{lean/NucleotidePotential.lean\#L86}{top},
+\gc{lean/NucleotideStep.lean\#L57}{simplex step}, \gc{lean/NucleotidePair.lean\#L9}{paired step},
+\gc{lean/NucleotideProject.lean\#L34}{binding}, \gc{lean/NucleotideBase.lean\#L76}{base\_safe},
+\gc{lean/NucleotideGlobal.lean\#L51}{Nucleotide.rate\_order}, \gc{lean/NucleotideGlobal.lean\#L76}{decay},
+\gc{lean/NucleotideGlobal.lean\#L89}{all\_capture}.}
+
+\begin{corollary}[Capture tests using totals]
+Under the same first-order hypotheses it suffices that each positive $g$ in $[b(I-E-Y),bI]$
+admit a suitable $q$. For $N=O=C=F=1$, $A=2$, $B=10$, $D=5$ and $J=1/2$ any one of
+\[
+ U\ge2/11,\qquad bI\le3/44+U,\qquad b(I-E-Y)+8U/3\ge212/165
+\]
+suffices at every growth rate with the closed convention.
+\end{corollary}
+\begin{proof}
+In the positive regime the equilibrium exists and $I-E-Y\le r_*\le I$. Here $f=2/11$.
+If $U<f$, the slow test gives $g\le3/44+U<1/4$ and $q=1/2$ works.
+The rapid test gives $g+8U/3\ge212/165$, hence $g>4/5$ and $q=8/5$ works.
+\end{proof}
+\proofs{\gc{lean/NucleotideExamples.lean\#L10}{totals}, \gc{lean/NucleotideExamples.lean\#L41}{slow},
+\gc{lean/NucleotideExamples.lean\#L45}{fast}, \gc{lean/NucleotideExamples.lean\#L49}{sample\_global}.}
+
+The gain $g+J-g/q-Jq$ in the first test is at most $(\sqrt g-\sqrt J)^2$ by the arithmetic
+and geometric mean inequality. In this example $q=1+2/\sqrt{11}$ works for every
+$g\ge(\sqrt{1/2}+\sqrt{2/11})^2$ even as $U$ tends to zero. At the cutoff the gain equals
+$2/11$ and $q-1>\delta$ ensures the second inequality. At the opposite extreme $bI\le3/44$
+allows capture to be rare even when nearly every closed transfer complex delivers phosphate.
+At $g=J$ the largest gain is zero. The resulting gap for small $U$ limits this test and gives
+no evidence of oscillations. The next subsection treats that gap separately.
+\proofs{\gc{lean/NucleotideSharp.lean\#L9}{gain\_bound}, \gc{lean/NucleotideSharp.lean\#L18}{rapid},
+\gc{lean/check_chemical.sh}{replay script}.}
 
 \Needspace{17\baselineskip}
 \subsection*{Every capture speed at every growth rate}
