@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo df6c9d7e9aef85e83bd4ef4b57d40d7ba4999341/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 81fd1ec3d3f4f0a11ddf49e040a1aca46681c43f/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -3005,8 +3005,23 @@ differs from its initial value, with a positive margin persisting nearby by cont
 A \gc{lean/FlatRun.lean\#L117}{finite subcover} gives common offsets and tolerance. Apply this to late translates. Convergence makes all these differences small, proving
 \gc{lean/FlatRun.lean\#L163}{Flat.late\_samples}.
 \end{proof}
-The \gc{286_detection.md}{detector} supplies no numerical offsets, noise tolerance or common starting time.
-Early quiet readings and measurements of total phosphorylated OmpR cannot be used in this test.
+
+\begin{corollary}[Regular sampling with bounded readout errors]
+Under the same assumptions there exist $L,e,h>0$ such that for each trajectory and every sufficiently late $s$,
+any step $0<\delta\le h$ works. For integers $n\ge0$ with $n\delta\le L$, let $v_n$ satisfy
+$|v_n-y(s+n\delta)|\le e/4$. Then the trajectory converges to $x_*$ exactly when $|v_n-v_0|\le e$
+for all these indices. The required starting time may depend on the trajectory but is independent of the grid and errors.
+\end{corollary}
+\begin{proof}
+Take $[0,L]$ containing $T$ and bound $|\dot y|$ by $C\ge1$ on the eventual box. For
+$h=\epsilon/(2C)$, rounding each offset down to the preceding \gc{lean/FlatGrid.lean\#L11}{grid point}
+changes its output by at most $\epsilon/2$. With $e=\epsilon/4$, nonconvergence therefore forces a true
+sampled difference exceeding $2e$, whereas convergence eventually puts all differences below $e/2$.
+Readout errors change each difference by at most $e/2$. See \gc{lean/FlatGrid.lean\#L69}{Flat.noisy\_grid}.
+\end{proof}
+The \gc{286_detection.md}{detector} concerns errors in measuring free OmpR-P with unchanged dynamics.
+It gives no numerical sampling schedule, tolerance or waiting time. Early quiet observations, total phosphorylation
+measurements and fluctuations in the reaction rates fall outside this guarantee.
 
 \textbf{Quantitative comparison.} The separate analytical \gc{31_output.md}{variance estimate}
 also covers zero growth and controls the size of sustained internal fluctuations.
