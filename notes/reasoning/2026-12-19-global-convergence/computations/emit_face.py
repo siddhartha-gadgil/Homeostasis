@@ -146,6 +146,8 @@ def emit(name, box=None):
 
     ns = "GlobalEnvZ.Priced.Face."+name.title()
     lines = ["import FaceData", f"namespace {ns}", "open Moving"]
+    if name in ("band1", "band3"):
+        lines += ["noncomputable section", "set_option maxRecDepth 8192", "set_option maxHeartbeats 8000000"]
     for label, values in [("start", start), ("finish", finish)]:
         lines += [f"def {label} : ℕ → Row"]
         lines += [f"  | {i} => !{v}" for i, v in enumerate(values)]
@@ -179,6 +181,8 @@ def emit(name, box=None):
     lines += ["theorem complete (j : ℕ) (hj : j < 7) : Valid frame (rule j).1 (rule j).2 := by",
               "  intro i hi", f"  change i < {len(start)} at hi", "  interval_cases i"]
     lines += [f"  · exact row{i} j hj" for i in range(len(start))]
+    if name in ("band1", "band3"):
+        lines += ["end"]
     lines += ["#print axioms complete", f"end {ns}", ""]
     return "\n".join(lines)
 

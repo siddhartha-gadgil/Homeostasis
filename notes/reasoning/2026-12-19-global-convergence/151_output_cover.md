@@ -77,3 +77,11 @@ divide the deviations by that maximum. Compactness on bounded
 time intervals gives a bounded whole-line solution of the limiting
 linearization with unit size at zero. The same estimate rules it out.
 Zero growth was already included in [142](142_closed_transfer.md).
+
+## Formalization update
+
+[279](279_center.md) completes the Lean proof at equality for positive
+rates and growth and the positive closed branch above threshold. It
+also formalizes the perturbation result over compact positive families.
+The final passage here to a common radius over unrestricted scales
+is stronger.

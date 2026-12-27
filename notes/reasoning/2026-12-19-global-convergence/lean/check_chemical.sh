@@ -2,7 +2,7 @@
 # Stability certificates for 132 through 135. Run after lake build LeanTheory.
 set -euo pipefail
 mode=${1:-}
-if [[ $mode == --slow ]]; then set -- --tiles; fi
+if [[ $mode == --slow || $mode == --center ]]; then set -- --tiles; fi
 src=$(cd "$(dirname "$0")" && pwd)
 cd "$src/../../../.."
 out=$(mktemp -d)
@@ -77,7 +77,9 @@ if [[ ${1:-} == --face || ${1:-} == --tiles ]]; then
 fi
 
 if [[ ${1:-} == --tiles ]]; then
-  python3 -B "$src/../computations/emit_prisms.py" "$out" --tiles
+  options=(--tiles)
+  if [[ $mode == --center ]]; then options=(); fi
+  python3 -B "$src/../computations/emit_prisms.py" "$out" "${options[@]}"
   for module in FacePrism FaceUnion FaceExtend FaceDose FaceTile{1..7} FaceBand2 FaceTiles FaceWindow FaceAxis FaceAxisRegion FaceShift FaceGrowth FaceGap; do
     dir="$src"
     case "$module" in FaceTile[1-7]|FaceBand2) dir="$out" ;; esac
@@ -89,18 +91,29 @@ if [[ ${1:-} == --tiles ]]; then
 fi
 
 # Combine the two growth regimes. Requires the local proof from verify_blocks.py.
-if [[ $mode == --slow ]]; then
+if [[ $mode == --slow || $mode == --center ]]; then
   blocksrc="$src/../../2026-12-19-growth-stability/computations"
   blocks=".lake/growth-blocks/$(PYTHONPATH="$blocksrc" python3 -B -c 'import verify_blocks as v; print(v.build_key())')"
   export LEAN_PATH="$out:$blocks:$path"
   python3 -B "$src/../computations/emit_area.py" "$out"
-  for module in AreaData AreaOperators AreaGenerated AreaBody AreaWedge AreaFlow AreaSystem AreaPeak AreaTangent AreaTube AreaInward AreaScore AreaSpeed AreaUniform AreaContact AreaOrbit AreaBasin AreaGlobal RobustLocal RobustLimit AreaMargin AreaChain AreaEnvelope AreaSupply AreaNormalized AreaSlow AreaAll DoseShape AreaDose; do
+  for module in AreaData AreaOperators AreaGenerated AreaBody AreaWedge AreaFlow AreaSystem AreaPeak AreaTangent AreaTube AreaInward AreaScore AreaSpeed AreaUniform AreaContact AreaOrbit AreaBasin AreaGlobal RobustLocal RobustLimit AreaMargin AreaChain AreaEnvelope AreaSupply AreaNormalized AreaSlow AreaAll DoseShape AreaDose AreaPhysical AreaCut AreaGain AreaAbundance; do
     dir="$src"
     case "$module" in AreaOperators|AreaGenerated) dir="$out" ;; esac
     lean -j2 -DwarningAsError=true -R "$dir" -o "$out/$module.olean" "$dir/$module.lean" | tee "$out/$module.log"
   done
   grep -Fxq "'GlobalEnvZ.Robust.compact_radius' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out/RobustLimit.log"
-  for name in no_peak Chain.exclude Chain.envelope Support.slow_peak slow_global all_growth slow_delivery Across.titration; do
+  for name in no_peak Chain.exclude Chain.envelope Support.slow_peak slow_global all_growth slow_delivery Across.titration physical Support.gain gain_global abundant high_dose; do
     grep -Fxq "'GlobalEnvZ.Area.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out"/*.log
+  done
+fi
+
+if [[ $mode == --center ]]; then
+  for module in FaceBand1 FaceBand3 FaceBands FaceGlobal AreaCenter; do
+    dir="$src"
+    case "$module" in FaceBand[13]) dir="$out" ;; esac
+    lean -j2 -DwarningAsError=true -R "$dir" -o "$out/$module.olean" "$dir/$module.lean" | tee "$out/$module.log"
+  done
+  for name in Priced.Face.{Band1.complete,Band3.complete,fiftieth,effective_exit} Area.{center,center_global,center_radius}; do
+    grep -Fxq "'GlobalEnvZ.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out"/*.log
   done
 fi
