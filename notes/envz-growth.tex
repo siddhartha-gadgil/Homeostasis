@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 8bdf2a326cb45bf048990097db3efeac04635fb7/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo b02a23fb94f7cb01a16df3f9d38785b72ceff99a/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -8922,8 +8922,7 @@ stability directly or find one such $G$ whose displayed directional derivative n
 pairs on the prescribed class. The \gc{293_extrema.md}{criterion} supplies no such function in general.
 The candidate point can depend on $G$ and only the derivative along the dynamics must vanish.
 
-\begin{theorem}[One probability measure for all redistribution tests]
-Under the preceding positive-growth failure hypothesis, let $T$ be the minimal set supplied by the scalar test.
+\begin{theorem}[One probability measure for all redistribution tests] Under the preceding positive-growth failure hypothesis, let $T$ be the minimal set supplied by the scalar test.
 Put $V=\ker\mathcal C$ and choose any linear projection $\Pi$ onto $V$. There is a probability measure $\mu$
 on the \gc{lean/VariationSphere.lean\#L38}{compact set} of pairs with $x\in T$, $\|z\|=1$, $z\Pi=z$ and $zf(x)=0$
 whose support projects onto all of $T$ and such that simultaneously for every $C^1$ scalar $w$ on concentration space and every $v\in V$,
@@ -8932,14 +8931,12 @@ whose support projects onto all of $T$ and such that simultaneously for every $C
 \]
 \end{theorem}
 \begin{proof}
-Apply the scalar test to any finite linear combination of $G(x,z)=w(x)z(v)^2$.
-Its derivative along the joint dynamics is the corresponding combination of the displayed integrands.
+Apply the scalar test to any finite linear combination of $G(x,z)=w(x)z(v)^2$. Its derivative along the joint dynamics is the corresponding combination of the displayed integrands.
 Since \gc{lean/VariationSphere.lean\#L57}{$Df(x)V\subset V$}, replacing a detecting covector by
 $z\Pi/\|z\Pi\|$ divides this derivative by $\|z\Pi\|^2$. Enlarge the \gc{lean/VariationAverage.lean\#L37}{test space} to
 continuous $g$ on the compact set for which a continuous potential vanishing when $z\Pi=0$ over $T$
 has time derivative $\|z\Pi\|^2 g(x,z\Pi/\|z\Pi\|)$ along the lifted flow at detecting pairs with $zf(x)=0$.
-The same maximum argument gives a zero for each such $g$. Hahn--Banach separation from the open cone
-of strictly positive functions gives a positive functional annihilating this
+The same maximum argument gives a zero for each such $g$. Hahn--Banach separation from the open cone of strictly positive functions gives a positive functional annihilating this
 \gc{lean/VariationTemporal.lean\#L44}{larger space}. Normalize its value on one and apply
 \gc{lean/VariationSeparate.lean\#L51}{Riesz--Markov--Kakutani}. This includes
 \gc{lean/VariationQuadratic.lean\#L59}{Projection.quadratic} and the
@@ -8947,27 +8944,25 @@ of strictly positive functions gives a positive functional annihilating this
 
 For continuous $w$ take the potential $\int_0^t w(x_s)\|z_s\Pi\|^2\,ds$ along the lifted flow.
 Its \gc{lean/VariationWindow.lean\#L27}{time derivative} is the difference of endpoint values.
-The linearized flow preserves $V$ in both directions, so $z_t\Pi$ depends only on $z\Pi$ and
-remains nonzero whenever $z\Pi\ne0$. Normalizing therefore gives
+The linearized flow preserves $V$ in both directions, so $z_t\Pi$ depends only on $z\Pi$ and remains nonzero whenever $z\Pi\ne0$. Normalizing therefore gives
 \gc{lean/VariationCarry.lean\#L66}{$\int w(x_t)\|z_t\Pi\|^2\,d\mu=\int w(x)\,d\mu$}.
 Choose $w$ equal to distance from the compact projection of the support. The left integrand is continuous,
 nonnegative and hence zero throughout the support. Its weight is positive, so this projection is invariant
-and \gc{lean/VariationSupport.lean\#L16}{minimality gives equality} with $T$.
-See \gc{lean/VariationFull.lean\#L10}{Variation.last\_full}.
+and \gc{lean/VariationSupport.lean\#L16}{minimality gives equality} with $T$. See \gc{lean/VariationFull.lean\#L10}{Variation.last\_full}.
 \end{proof}
 
-\begin{corollary}[Strictness at one state or on transfer binding alone]
-In coordinates $(a,z,t,h,c,r)$ with totals restored, write $d_b=e_c-e_r$ and $d_k=e_h-e_a$.
+\begin{corollary}[Strictness at one state or for a single association reaction] In coordinates $(a,z,t,h,c,r)$ with totals restored, write $d_b=e_c-e_r$ and $d_k=e_h-e_a$.
 Every probability satisfying the rank-one identities obeys
 \gc{lean/VariationReach.lean\#L83}{Binding.visible},
-$\int (z(d_b)^2+z(d_k)^2)\,d\mu>0$. At the last positive-growth failure, the
+$\int (z(d_b)^2+z(d_k)^2)\,d\mu>0$. At the last positive-growth failure $M$, the
 \gc{lean/VariationTransferTest.lean\#L12}{probability constructed above} satisfies
 $\int z(d_b)^2\,d\mu>0$, and some bounded entire adjoint detects $d_b$ at some time.
+If $J(O-A)<(A+M)O$, the same measure satisfies $\int z(d_k)^2\,d\mu>0$ and the same adjoint detects $d_k$, possibly at a different time.
 To prove stability at $m>0$, for each $M\ge m$ either establish stability directly or choose a projection
 for each candidate equilibrium-free minimal set at the fixed supplies. Cover either
 \gc{lean/VariationRigidity.lean\#L35}{all eligible directions at one state} or
-\gc{lean/VariationTransferTest.lean\#L40}{all pairs with $z(d_b)\ne0$}
-across that set. Each covered pair needs a test derivative positive there and nonnegative on the entire
+\gc{lean/VariationTransferTest.lean\#L87}{all pairs with $z(d_b)\ne0$} across that set. Under the displayed comparison one may instead
+\gc{lean/VariationTransferTest.lean\#L58}{cover all pairs with $z(d_k)\ne0$}. Each covered pair needs a test derivative positive there and nonnegative on the entire
 set of eligible pairs. The test may depend on the pair.
 \end{corollary}
 \begin{proof}
@@ -8976,15 +8971,12 @@ $u\in V$, subtract the constant-weight identities for $u$ and $v+u$ to obtain $\
 Thus \gc{lean/VariationVisible.lean\#L21}{$u$ is invisible} by continuity. If both binding directions
 were invisible, the invisible space would therefore be invariant under the first-order reaction operator
 $L_0$, since \gc{lean/VariationBinding.lean\#L25}{$Df-L_0$} adds only dilution and binding terms.
-The \gc{lean/VariationReach.lean\#L22}{two binding columns} then give invisibility of $e_z-e_r$
-and $A(e_z-e_a)-Oe_r$. Apply $L_0$ to both and use $L_0e_r=0$ to obtain invisibility of
+The \gc{lean/VariationReach.lean\#L22}{two binding columns} then give invisibility of $e_z-e_r$ and $A(e_z-e_a)-Oe_r$. Apply $L_0$ to both and use $L_0e_r=0$ to obtain invisibility of
 $L_0e_a=A(e_z-e_a)$. This forces $e_r,e_z,e_a,e_h,e_c$ invisible, then $L_0e_z$ gives $e_t$,
-contradicting normalization. This proves the \gc{296_binding.md}{joint inequality} and suffices for
-the \gc{lean/VariationInputTest.lean\#L14}{two-input criterion}.
+contradicting normalization. This proves the \gc{296_binding.md}{joint inequality} and suffices for the \gc{lean/VariationInputTest.lean\#L14}{two-input criterion}.
 
 For transfer alone suppose $z(d_b)$ vanishes along a lifted orbit at growth $M>0$. Write $z_i=z(e_i)$,
-$\mathcal D=M-d/dt$ and $P=B(z_a-z_z)$, $Q=C(z_z-z_t)$, $W=CFz_t/D$.
-Differentiating twice in succession gives $J(z_z-z_r)=0$ and $ka\,z(d_k)=Q-P$.
+$\mathcal D=M-d/dt$ and $P=B(z_a-z_z)$, $Q=C(z_z-z_t)$, $W=CFz_t/D$. Differentiating twice in succession gives $J(z_z-z_r)=0$ and $ka\,z(d_k)=Q-P$.
 Eliminating this binding term using $a>0$ gives the \gc{lean/VariationTransfer.lean\#L43}{exact system}
 \[
  \mathcal DP=-AP+B(1+y/a)(Q-P),\quad
@@ -9000,13 +8992,30 @@ degree-two homogeneous function of $z|_V$. If the transfer integral vanished, ap
 at each time would give permanent invisibility at every support point by continuity. Strict increase of $G$
 there \gc{lean/VariationChannel.lean\#L14}{contradicts preservation of its integral}.
 
+For removal suppose $z_h=z_a$ throughout. Differentiating gives $Oz_r=A(z_z-z_a)$. Set $\eta=\min(1,O/A)$, $\theta=1-\eta A/O$, $\alpha=br$, $\beta=bp$ and
+$X=(P,L,R,G,S)=(z_z-z_a,z_t-z_z,-z_t,z_c-z_r,z_a-z_c+\eta z_r)$. Then $z_z-z_c=S+\theta P$ and the \gc{lean/VariationRelease.lean\#L35}{adjoint equations} give
+\[
+\begin{aligned}
+\mathcal DP&=-(A+B)P+CL,& \mathcal DL&=BP-(C+D)L+FR,\\
+\mathcal DR&=DL-FR+\alpha G,& \mathcal DG&=J(S+\theta P)-(U+\alpha+\beta)G,\\
+\mathcal DS&=(A-J\theta)P-JS+(U+\eta\beta)G .
+\end{aligned}
+\]
+The entries sum to $(\eta-1)z_r$, so \gc{lean/VariationSigned.lean\#L27}{$H=\|X\|_1\ge2|P|$}.
+Pair the rows with the fixed current signs. Each nonnegative transition cancels or loses mass, leaving
+\gc{lean/VariationColumns.lean\#L27}{$\operatorname{sgn}(X)\cdot\mathcal DX\le2(J\theta-A)_+|P|<MH$}
+since $J\theta<A+M$ and $H>0$ whenever $z|_V\ne0$. Thus the touching signed sum increases to the right.
+The same \gc{lean/VariationRemoval.lean\#L50}{unit-time argument} for $H^2$ proves
+\gc{lean/VariationBoth.lean\#L29}{adjoint detection} and \gc{lean/VariationBoth.lean\#L18}{strict integral positivity}.
+
 At the last failure every nonnegative test derivative vanishes throughout the support. By
 \gc{295_support.md}{projection}, some direction at each state
 \gc{lean/VariationRigidity.lean\#L12}{annihilates all such derivatives simultaneously}.
-Some support pair detects transfer binding. Either covering thus gives a contradiction.
+Some support pair detects the chosen binding direction. Each covering thus gives a contradiction.
 \end{proof}
 Thus a hypothetical failure must register in the adjoint through \gc{297_transfer.md}{association of EnvZ-P with free OmpR}.
-This gives neither a response size nor the analogous conclusion for removal alone. Finding the tests for arbitrary kinetics remains open.
+For \gc{298_removal.md}{ADP-bound EnvZ binding free OmpR-P}, one can check the comparison at $m$.
+It holds for every positive growth if ADP release satisfies $A\ge JO/(J+O)$. Neither a cellular rate ordering nor a response size follows. Finding the tests for arbitrary kinetics remains open.
 Polarization of the \gc{294_measure.md}{rank-one identities} recovers cross terms. The next analytical result
 treats every minimal set and normalizes a Euclidean matrix measure to unit trace, which may require rescaling.
 
