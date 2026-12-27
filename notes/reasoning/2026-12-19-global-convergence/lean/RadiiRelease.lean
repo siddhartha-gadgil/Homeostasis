@@ -5,18 +5,17 @@ noncomputable section
 variable {k : Nine.Rates} {m E R M d : ℝ} {x p : Species} {S : Set Species}
 variable {N L g : ℝ}
 
-theorem Frame.feedback (t : Frame k m M N d L) (he : 0 < E) (hr : 0 < R)
-    (full : max (M+d) N ≤ L) (cap : k 10 ≤ m*N)
+theorem Frame.feedback_at (t : Frame k m M N d L) (he : 0 < E) (hr : 0 < R)
+    (full : max (M+d) N ≤ L) (hp : Growth.PositiveSteady k m E R p) (guard : Safe k m N (k 8*p 6))
     (hg : 1 ≤ g) (gain : k 8*E*(M+N-g) ≤ (k 9+k 10+m)*g)
     (cost : k 1*(M+inlet k m M d-1)+k 0*(g-1) ≤ m) :
     Robust.good (k,m,E,R) := by
-  obtain ⟨p,hp,_⟩ := Growth.unique_equilibrium t.pos t.growth he hr
   apply Robust.good_of_isolated (show Robust.valid (k,m,E,R) from ⟨t.pos,t.growth,he,hr⟩)
   intro S hc x hx y hy
   have h := Area.of_core hc ⟨x,hx⟩
   suffices eq : ∀ z ∈ S, z = p from (eq x hx).trans (eq y hy).symm
   apply t.singleton_of_gap h hp (fun _ hz => full_reserve full (fun i => (hp.1 i).le) (h.nn _ hz))
-    (safe_full t.pos t.growth cap _)
+    guard
   intro s ps bound strict z hz eq
   have a := t.pos 0
   have b := t.pos 1
@@ -40,6 +39,16 @@ theorem Frame.feedback (t : Frame k m M N d L) (he : 0 < E) (hr : 0 < R)
   constructor <;> apply lt_of_mul_lt_mul_left _ j.le
   · linarith only [eq,cost',mul_le_mul_of_nonneg_left lo a.le,mul_lt_mul_of_pos_left r b]
   linarith only [eq,cost',mul_le_mul_of_nonneg_left hi a.le,mul_lt_mul_of_pos_left f b]
+
+theorem Frame.feedback (t : Frame k m M N d L) (he : 0 < E) (hr : 0 < R)
+    (full : max (M+d) N ≤ L) (cap : k 10 ≤ m*N)
+    (hg : 1 ≤ g) (gain : k 8*E*(M+N-g) ≤ (k 9+k 10+m)*g)
+    (cost : k 1*(M+inlet k m M d-1)+k 0*(g-1) ≤ m) :
+    Robust.good (k,m,E,R) := by
+  obtain ⟨p,hp,_⟩ := Growth.unique_equilibrium t.pos t.growth he hr
+  exact t.feedback_at he hr full hp (safe_full t.pos t.growth cap _) hg gain cost
+
+#print axioms Frame.feedback_at
 
 theorem release (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 < R)
     (gain : k 8*E*(firstRate k m+secondRate k m-m) ≤ m*(k 9+k 10+m))

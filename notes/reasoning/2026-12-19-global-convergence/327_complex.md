@@ -43,3 +43,15 @@ Lean proofs in GlobalEnvZ.Width.Radii are Frame.complex_bound in
 [RadiiComplex](lean/RadiiComplex.lean), Frame.feedback and release in
 [RadiiRelease](lean/RadiiRelease.lean), and capture and free_release in
 [RadiiCapture](lean/RadiiCapture.lean).
+
+## Unrestricted removal catalysis
+
+With the same capture bound 2C≤m one can replace 2O≤m by
+2kHE≤m², where H here denotes the serial rate GJ/(G+J+m)
+in 326. Indeed my* < HE by serial_flux, so ky* < m/2 and
+Oh* < ka*y* < m(a*+h*)/2. By the guard of 326 we may reduce
+w₅ to 1/2 + min(1,m/(2O)) while retaining the strict pair
+inequalities. The separate complex peak proof is unchanged.
+This permits unlimited R even for very fast catalysis, since the
+amount available for binding is limited by phosphate supply.
+See Frame.feedback_at, capture_at and capture_association.
