@@ -124,3 +124,23 @@ $J(u-1)-h\le0$. At $u=1$ the upper bound on x gives
 $u'\le(g-1)h+gd/2-g<0$. The box supplies starting directions.
 The certificate also includes directions away from that face
 to handle H, other output coefficients and dilution.
+
+## Lean coverage
+
+[DeliveryGlobal](lean/DeliveryGlobal.lean) proves both sufficient tests,
+the decay bound and the additional range $1\le J\le 2$ of 141.
+The tests also give a sufficient inequality independent of equilibrium
+capture. If $J>2$ and $(J-2)(I-1)\le 1$, then $g\ge I$ is covered by
+the second test and $g<I$ implies $(g-1)(J-1)\le I$ by the same
+inequality. For example, at $J=3$ all $0<I\le2$ work independently
+of binding rates, growth and protein abundances in the positive regime.
+This only uses the fixed sets of directions. It does not require the
+moving directions of 141.
+
+Run `bash lean/check_chemical.sh --affine` from this directory. The
+[generator](computations/emit_delivery.py) reconstructs signed weights
+for all five fixed sets, including the two middle intervals of 141.
+Lean checks the integer identities and the [step operators](lean/DeliveryField.lean),
+the [change of coordinates](lean/DeliveryPull.lean), the
+[middle and rapid regimes](lean/DeliveryHigh.lean), and the
+[output bound and decay loss](lean/DeliveryBound.lean).

@@ -30,17 +30,18 @@ for name in Order.all_capture Order.free_slack bounds geometry Test.cone potenti
   grep -Fxq "'GlobalEnvZ.Nucleotide.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out"/*.log
 done
 
-# Recover the sparse signed coefficients from notes 138 and 139. Only the generated
+# Recover the sparse signed coefficients from notes 138 through 141. Only the generated
 # Lean proofs are trusted. Keep the working directory on the pinned toolchain.
 if [[ ${1:-} == --affine ]]; then
   python3 -B "$src/../computations/emit_capture.py" "$out"
   python3 -B "$src/../computations/emit_equal.py" "$out"
-  for module in AffineHull AffineTerms AffineCheck AffineCapture AffineOperators CaptureColumns CaptureFamily0 CaptureFamily1 CaptureFamily2 AffineMiddle AffineGlobal AnyWitness EqualTarget EqualWeak EqualStrong EqualOperators EqualGlobal; do
+  python3 -B "$src/../computations/emit_delivery.py" "$out"
+  for module in AffineHull AffineTerms AffineCheck AffineCapture AffineOperators CaptureColumns CaptureFamily0 CaptureFamily1 CaptureFamily2 AffineMiddle AffineGlobal AnyWitness EqualTarget EqualWeak EqualStrong EqualOperators EqualGlobal DeliveryRule DeliveryCase{0..4} DeliveryField DeliverySlow DeliveryPull DeliveryHigh DeliveryBound DeliveryGlobal; do
     dir="$src"
-    if [[ "$module" == Capture* || "$module" == EqualWeak || "$module" == EqualStrong ]]; then dir="$out"; fi
+    if [[ "$module" == Capture* || "$module" == EqualWeak || "$module" == EqualStrong || "$module" == DeliveryCase* ]]; then dir="$out"; fi
     lean -j2 -DwarningAsError=true -R "$dir" -o "$out/$module.olean" "$dir/$module.lean" | tee "$out/$module.log"
   done
-  for name in Family0.complete Family1.complete Family2.complete covers all_speeds Equal.Weak.cert Equal.Strong.cert Equal.supports Equal.totals Equal.all_speeds; do
+  for name in Family0.complete Family1.complete Family2.complete covers all_speeds Equal.Weak.cert Equal.Strong.cert Equal.supports Equal.totals Equal.all_speeds Delivery.Case{0..4}.complete Delivery.global Delivery.all_capture; do
     grep -Fxq "'GlobalEnvZ.Priced.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out"/*.log
   done
 fi
