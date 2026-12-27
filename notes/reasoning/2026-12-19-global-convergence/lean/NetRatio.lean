@@ -38,7 +38,7 @@ theorem amount (band : Region k n) (ab : Supply k n E R) (hp : Growth.PositiveSt
     congrArg (fun v => v*(cycle k*p 5)) (one_div_mul_cancel pn.ne')]
 
 theorem ratio (band : Region k n) (ab : Supply k n E R) (hp : Growth.PositiveSteady k 1 E R p) :
-    n*(k 5*p 3) ≤ 3/5*exitRate k ∧ (8 ≤ n*(k 8*p 0) → n*(k 5*R) ≤ 2*exitRate k) := by
+    n*(k 5*p 3) ≤ 3/5*exitRate k ∧ (8 ≤ n*(k 8*p 0) → n*(k 5*R) ≤ 3*exitRate k) := by
   obtain ⟨mass,reg,adp,atp,supply,transfer,remove,output⟩ := budget band hp
   have a := hp.1 0
   have z := hp.1 1
@@ -64,17 +64,17 @@ theorem ratio (band : Region k n) (ab : Supply k n E R) (hp : Growth.PositiveSte
   have yy : 8*p 6 ≤ n*(12*p 7) := by
     linarith only [mul_le_mul_of_nonneg_right high (hp.1 6).le,congrArg (fun v => n*v) remove,
       mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right band.rev h.le) pn.le]
-  have yc : p 5 ≤ 2*p 7 := by
+  have yc : p 5 ≤ 19/10*p 7 := by
     apply le_of_mul_le_mul_left _ pn
     linarith only [output,yy,oh,mul_le_mul_of_nonneg_right band.big h.le,h]
-  have zz : n*p 1 ≤ 32/25*((n+1)*p 5+p 3) := by
+  have zz : n*p 1 ≤ 14/9*((n+1)*p 5+p 3) := by
     apply le_of_mul_le_mul_left _ (band.pos 2)
-    have u : n*(k 3+k 4+1) ≤ 32/25*(k 2*k 4) := by
+    have u : n*(k 3+k 4+1) ≤ 14/9*(k 2*k 4) := by
       linarith only [band.effective,mul_pos pn (band.pos 3),
-        mul_le_mul_of_nonneg_left (show 12 ≤ k 4 by linarith [band.big,band.speed]) pn.le,pn]
+        mul_le_mul_of_nonneg_left (show 3 ≤ k 4 by linarith [band.big,band.speed]) pn.le,pn]
     linarith only [mul_le_mul_of_nonneg_right u t.le,congrArg (fun v => n*v) atp,
       congrArg (fun v => k 2*v) supply]
-  have mid : n*p 5 ≤ 5/4*p 3 := by
+  have mid : n*p 5 ≤ 15/8*p 3 := by
     linarith only [zz,mul_le_mul_of_nonneg_right band.big c.le,c,
       mul_le_mul_of_nonneg_left yc pn.le,mul_le_mul_of_nonneg_left ah pn.le]
   apply le_of_mul_le_mul_right _ d

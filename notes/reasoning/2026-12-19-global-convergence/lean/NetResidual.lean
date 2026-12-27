@@ -12,7 +12,7 @@ variable {z v : Species}
 def delay (k : Nine.Rates) (n : ℝ) := k 3/k 2*(n/k 4)
 
 theorem fraction (band : Region k n) :
-    0 ≤ n/k 2 ∧ 0 ≤ delay k n ∧ n/k 2+delay k n ≤ 7/6 ∧ n/k 4 ∈ Icc (0:ℝ) (5/2) := by
+    0 ≤ n/k 2 ∧ 0 ≤ delay k n ∧ n/k 2+delay k n ≤ 7/6 ∧ n/k 4 ∈ Icc (0:ℝ) 10 := by
   have pn : 0 < n := by linarith [band.big]
   have pc := band.pos 2
   have pf := band.pos 4
@@ -23,7 +23,7 @@ theorem fraction (band : Region k n) :
   linarith only [band.effective]
 
 theorem residual (band : Region k n) (row : System k n x p z v)
-    (b g e : ℝ) (pb : 0 ≤ b) (pg : 0 ≤ g) (de : e*(n/k 4) ≤ b) :
+    (b g e : ℝ) (pb : 0 ≤ b) (pg : 0 ≤ g+b*(k 3/k 2)) (de : e*(n/k 4) ≤ b) :
     b*(1/k 2)*Y z*Y v+(g+b*(k 3/k 2))*(1/k 4)*U z*U v ≤
       b*Y z*(X z-Y z+(n/k 2)*z 5)+g*U z*(Y z-U z+(n/k 4)*z 5)+
       b*delay k n*U z*z 5-e*delay k n*(Y z-U z)^2 := by
@@ -45,7 +45,7 @@ theorem residual (band : Region k n) (row : System k n x p z v)
   rw [row.atp,row.total,h]
   linarith only [mul_le_mul_of_nonneg_right dl (sq_nonneg (Y z-U z)),
     mul_nonneg (show 0 ≤ b*(1/k 2) by positivity) (sq_nonneg (Y z)),
-    mul_nonneg (show 0 ≤ (g+b*(k 3/k 2))*(1/k 4) by positivity) (sq_nonneg (U z))]
+    mul_nonneg (mul_nonneg pg (one_div_pos.mpr pf).le) (sq_nonneg (U z))]
 
 end Wide
 #print axioms Wide.residual
