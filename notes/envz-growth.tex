@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo a1459441408461407c2bf67c0246dd6636ed5a12/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 85052fd25304c411dc17895962e90e19b697ef6b/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -11866,6 +11866,41 @@ Here $x=9/35$, $1.99<\alpha<2$ and $d_m(1-2KT)<9.1=N+0.4K<d_m=10$.
 In the scaled test $E\le S\le I/35$ forces $S=1$. Even with the actual free pool, $m(y_*+E)=9.8>N+(2.4-\alpha)K$,
 so \gc{lean/ResidenceRapid.lean\#L37}{every allowance} with $G\ge\alpha$, $G+L\le2.4$ fails the exit comparison.
 The preceding combined residence test, $\nu\le N+2K$ and $16h_*\le a_*$ also fail.
+
+\begin{theorem}[Either catalytic step can limit phosphate delivery]
+Keep the preceding equilibrium and abundance hypotheses with $x\in[0.24,0.30]$. Write $H=kxI$, $K=N+O$.
+Choose $M=F$ or $M=J$. Without restricting $\alpha$, either comparison gives the same global asymptotic stability conclusion.
+\[
+ M\le N,\quad H\le A,\quad M+H\le2A
+ \qquad\text{or}\qquad M\le K,\quad M+2H\le A .
+\]
+\end{theorem}
+\begin{proof}
+More generally take $M>0$ with $MT\ge1$, true for both catalytic rates. Put $e(s)=(s-N)_+/K$.
+It suffices that $P\le1$ and $P+MS+e(M)\le2.1$, using $P,S$ of Theorem~\ref{thm:cycletime}.
+Indeed $A(P+MS)=M+H(O+M)/K$ is at most $2A$ or $A$ respectively, with exit penalties zero or at most one.
+The potential exists since $y_*\ge E$ for $\alpha\le1$ and $P_*\le1\le\alpha$ otherwise.
+With $w=\lambda W_*$ we have $\lambda T+w\le1$, hence $\lambda\le M(1-w)$.
+Convexity gives $e(\lambda)\le(\lambda/M)e(M)$, so
+$z_1\le P+\lambda S+e(\lambda)\le1+1.1\lambda/M\le2.1-1.1w$.
+Retain the denominator in the transfer bound of Theorem~\ref{thm:abundance35} to obtain
+\[
+ 4v/(m+u+v)\le4w/(2+w)\le0.3+1.1w\le2.4-z_1 .
+\]
+The middle inequality follows from $11w^2-15w+6>0$. The preceding scaled gain argument applies.
+\end{proof}
+\proofs{\gc{lean/ResidenceFraction.lean\#L9}{fraction bound}, \gc{lean/ResidenceFraction.lean\#L19}{interpolation},
+\gc{lean/ResidenceIndependent.lean\#L15}{general test}, \gc{lean/ResidenceOrderingFree.lean\#L22}{bottleneck},
+\gc{lean/ResidenceOrderingFree.lean\#L70}{three rates}.}
+Each phosphate delivered requires both EnvZ autophosphorylation and catalytic transfer to OmpR.
+Thus \gc{307_bottleneck.md}{either rate} can bound throughput. The second test allows arbitrarily small $N$ at fixed $K$.
+Neither test requires transfer binding or dissociation, sensor occupancy or a dilution cutoff, though these affect the equilibrium fraction.
+
+At $m=E=1$, $I=35$, $x=9/35$, an \gc{lean/ResidenceFreeExample.lean\#L17}{exact model example} has $A=F=N=10$, $H<10$, $\alpha>500$ and $16h_*>a_*$.
+It fails the turnover and removal tests and \gc{lean/ResidenceFreeExample.lean\#L38}{every admissible time comparison} of Theorem~\ref{thm:cycletime}.
+With the same totals, growth, fraction and $A=F=N=10$, a \gc{lean/ResidenceOdds.lean\#L14}{family} varying other rates has
+$H=85.5/(9-u)\le10$ and $\alpha u>0.4$ for $0<u<0.01$, so \gc{lean/ResidenceOdds.lean\#L44}{competition is unbounded}.
+These constructions give no estimate of cellular kinetics.
 
 \begin{corollary}[A test independent of ADP capture]
 Under the abundance and phosphorylation hypotheses of Theorem~\ref{thm:cycletime}, it suffices that for some $G\ge0$,
