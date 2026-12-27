@@ -5,7 +5,7 @@ noncomputable section
 variable {m E R s : ℝ} {k : Nine.Rates} {S : Set Species} {x p : Species}
 
 namespace Wide
-open MeasureTheory Both
+open MeasureTheory
 variable {n : ℝ}
 variable {z v : Species}
 

@@ -1,18 +1,19 @@
-import NetEliminate
+import NetReserve
+import NetPivots
 namespace GlobalEnvZ.Crossing.Net
 open Nine Area LeanTheory.CRN.Design LeanTheory.CRN.Design.Phase Set Filter Topology
 noncomputable section
 variable {m E R s : ℝ} {k : Nine.Rates} {S : Set Species} {x p : Species}
 
 namespace Wide
-open MeasureTheory Both
+open MeasureTheory
 variable {n : ℝ}
 
 structure Band (k : Nine.Rates) (n : ℝ) : Prop where
   pos : ∀ i, 0 < k i
   big : 30 ≤ n
-  a : k 0 = 1/10
-  b : k 1 = 21/100
+  a : k 0 ≤ 1/10
+  b : k 1 ≤ 21/100
   cl : n ≤ k 2
   cu : k 2 ≤ n+3
   d : k 3 ≤ 1
@@ -20,8 +21,9 @@ structure Band (k : Nine.Rates) (n : ℝ) : Prop where
   fu : k 4 ≤ n+1
   i : k 6 ≤ 1
   j : k 7 = n
-  rev : k 9 = 1
-  cat : k 10 = 10
+  rev : k 9+k 10 ≤ 11
+  floor : 8 ≤ k 10
+  cat : k 10 ≤ 10
 
 variable {μ : Measure (pool E R)} [IsProbabilityMeasure μ]
 

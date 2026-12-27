@@ -5,20 +5,35 @@ noncomputable section
 variable {m E R s : ℝ} {k : Nine.Rates} {S : Set Species} {x p : Species}
 
 namespace Wide
-open MeasureTheory Both
+open MeasureTheory
 variable {n : ℝ}
 variable {z v : Species}
+
+theorem exposed (band : Band k n) {w j t s : ℝ}
+    (aid : Aid k w j t) (ls : -1 ≤ s) (us : s ≤ 1) (P C X H : ℝ) :
+    s*P*C-k 10*P*X+(k 10-j)*P*H ≤ 7/8*P^2+1/2*C^2+200*X^2+t*H^2 := by
+  obtain ⟨_,_,nj,uj,e⟩ := aid
+  have c := (mixed ls us P C X).1
+  have h : (k 10-j)*P*H ≤ 1/4*P^2+t*H^2 := by
+    rcases e with ⟨rfl,rfl⟩|⟨_,rfl⟩
+    · linarith only [sq_nonneg P]
+    apply pair_bound (by norm_num)
+    linarith only [pow_le_pow_left₀ (sub_nonneg.mpr uj) (by linarith [band.cat] : k 10-j ≤ 10) 2]
+  have x := pair_bound (s := -(k 10)) (t := 200) (by norm_num : (0:ℝ) < 1/8)
+    (by linarith only [pow_le_pow_left₀ (band.pos 10).le band.cat 2]) P X
+  linarith only [x,h,c]
 
 theorem spare (band : Band k n) (row : System k n x p z v) (ns : 0 ≤ k 8*x 6)
     (pd : 0 ≤ k 5*p 3) (ud : k 5*p 3 ≤ 3/5)
     (lg : 0 ≤ k 5*x 4) (ug : k 5*x 4 ≤ 2)
-    {w t : ℝ} (nw : 0 ≤ w) (safe : Safe (w*(k 8*p 0)) t)
-    (q : 0 ≤ light w (w*(k 8*p 0)) t (X z) (Y z) (U z) (z 0)) :
+    {w t : ℝ} (safe : Aid k w (w*(k 8*p 0)) t) :
     work (pick 5) 1 1400 (500*(1/n)) (500*(1/n)) w (2*n) z v ≤ 0 := by
   obtain ⟨d,g⟩ := residual band row
   have pn : 0 < n := by linarith [band.big]
-  have h := allowance (s := 130*(1-2*(k 5*p 3))) (by linarith) (by linarith) safe
-    (V z) (n*z 5/130) (X z) (z 0)
+  have h := exposed band safe (s := 1-2*(k 5*p 3)) (by linarith) (by linarith)
+    (V z) (n*z 5) (X z) (z 0)
+  have q := margin band safe (X z) (Y z) (z 0)
+  have xy := lateral band (X z) (Y z)
   have pair (r T : ℝ) (l : -50/3*n ≤ r) (u : r ≤ 50/3*n) :
       r*T*z 5 ≤ 3/4*(n*z 5)^2+95*T^2 := by
     linarith only [sq_nonneg (r*z 5-190*T),sq_nonneg (n*z 5),
@@ -29,12 +44,12 @@ theorem spare (band : Band k n) (row : System k n x p z v) (ns : 0 ≤ k 8*x 6)
     (by linarith [band.big,mul_nonneg pn.le lg])
   have nn : 0 ≤ n*(k 5*x 4+k 5*p 3+k 6+1)*(z 5)^2 :=
     mul_nonneg (mul_nonneg pn.le (by linarith [band.pos 6])) (sq_nonneg _)
-  unfold light at q
   unfold work
   change _+2*n*(z 5*v 5)+_+_+_+_+_ ≤ 0
   rw [row.pool,row.sensor,row.adp,row.complex]
-  linarith only [q,h,yh,uh,d,g,nn,mul_nonneg (mul_nonneg nw ns) (sq_nonneg (z 0)),
-    sq_nonneg (U z),sq_nonneg (Y z)]
+  linarith only [q,h,yh,uh,d,g,nn,xy,mul_nonneg (mul_nonneg safe.1 ns) (sq_nonneg (z 0)),
+    sq_nonneg (U z),sq_nonneg (Y z),sq_nonneg (5*Y z-25/2*X z),
+    sq_nonneg (5*Y z-125/16*U z)]
 
 end Wide
 #print axioms Wide.spare

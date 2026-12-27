@@ -5,7 +5,7 @@ noncomputable section
 variable {m E R s : ℝ} {k : Nine.Rates} {S : Set Species} {x p : Species}
 
 namespace Wide
-open MeasureTheory Both
+open MeasureTheory
 variable {n : ℝ}
 
 def Covers (k : Nine.Rates) (E R : ℝ) (p : Species) :=
@@ -24,11 +24,11 @@ theorem zone (band : Band k n) (ab : n*E ≤ R) (hp : Growth.PositiveSteady k 1 
     have r : x 4+x 5+x 6+x 7 = R := congrFun hx.2 1
     linarith only [r,nn 5,nn 6,nn 7]
   rcases le_total 8 (n*(k 8*p 0)) with u|u
-  · obtain ⟨w,t,nw,safe,f⟩ := petite pu
+  · obtain ⟨w,t,safe⟩ := petite band pu
     refine ⟨pick 5,1,1400,500*(1/n),500*(1/n),w,2*n,one_pos,?_⟩
     intro x hx _
     exact spare band (raw band hp hx) (mul_nonneg (band.pos 8).le (hx.1 6))
-      pd.le ud (mul_nonneg (band.pos 5).le (hx.1 4)) ((cap x hx).trans (l u)) nw safe (f ..)
+      pd.le ud (mul_nonneg (band.pos 5).le (hx.1 4)) ((cap x hx).trans (l u)) safe
   rcases le_total (k 5*R) (3*n) with g|g
   · refine ⟨pick 5,(1/n)^2,8,2*(1/n),3/2*(1/n),1/25,3*(1/n),by positivity,?_⟩
     intro x hx _
@@ -36,7 +36,7 @@ theorem zone (band : Band k n) (ab : n*E ≤ R) (hp : Growth.PositiveSteady k 1 
       pd.le ud (mul_nonneg (one_div_pos.mpr pn).le (mul_nonneg (band.pos 5).le (hx.1 4)))
     rw [div_mul_eq_mul_div,div_le_iff₀ pn,one_mul]
     exact (cap x hx).trans g
-  refine ⟨total+pick 5,(1/n)^2,14,3*(1/n),3*(1/n),1/25,3*(1/n),by positivity,?_⟩
+  refine ⟨total+pick 5,(1/n)^2,11,3*(1/n),3*(1/n),1/25,3*(1/n),by positivity,?_⟩
   intro x hx r
   apply normal band (raw band hp hx) pu.le u (mul_nonneg (band.pos 8).le (hx.1 6))
     pd.le ud
