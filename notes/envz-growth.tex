@@ -9866,13 +9866,13 @@ For $nu\ge8$ we have $ng/L\le2$. Take
 \[
  2\mathcal L=V^2+1400X^2+500Y^2/C+500Z^2/F+(2n^2/L)P^2+wG^2
 \]
-with $w=\min(150,O/u)$, $j=wu$.
-Put $\tau=0$ if $j=O$ and $100$ otherwise. Since $|1-2nq/L|\le1$, the mixed terms in $V$ cost at most $7V^2/8+(nP)^2/2+200X^2+\tau G^2$ by squares.
-Put $d=wK+j$ and $\ell=w(K-B)+j-1400A$. Since $w=150$ if $j<O$, we have
-$8\le d\le1660$ and $-132\le\ell\le d$. Thus $\ell^2\le2200d$.
+with $w=\min(150,O/u)$, $j_0=wu$.
+Put $\tau=0$ if $j_0=O$ and $100$ otherwise. Since $|1-2nq/L|\le1$, the mixed terms in $V$ cost at most $7V^2/8+(nP)^2/2+200X^2+\tau G^2$ by squares.
+Put $\rho=wK+j_0$ and $\ell=w(K-B)+j_0-1400A$. Since $w=150$ if $j_0<O$, we have
+$8\le\rho\le1660$ and $-132\le\ell\le\rho$. Thus $\ell^2\le2200\rho$.
 Using $BYG\le G^2/3+Y^2/30$ and $w/3\le w-\tau$ gives the \gc{lean/NetPetite.lean\#L23}{bound}
 \[
- \ell XG+wBYG\le550X^2+5Y^2+(w(K+1+A)+j-\tau)G^2.
+ \ell XG+wBYG\le550X^2+5Y^2+(w(K+1+A)+j_0-\tau)G^2.
 \]
 Now $500dYP+(500f-2n^2g/L)ZP\le1.5(nP)^2+95(Y^2+Z^2)$ since both coefficients have magnitude at most $50n/3$.
 Again using $BX(Y-X)\le0.0525Y^2$ gives by \gc{lean/NetSpare.lean\#L26}{completing squares}
