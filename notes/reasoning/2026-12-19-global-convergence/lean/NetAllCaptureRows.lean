@@ -38,7 +38,7 @@ theorem splitflow (k : Nine.Rates) (m E R : ℝ) (x p : Species) :
 set_option maxHeartbeats 1800000 in
 theorem majorize {a y r u : ℝ} (hk : ∀ i, 0 < k i)
     (pa : 0 ≤ a) (py : 0 ≤ y) (pr : 0 ≤ r) (pu : 0 ≤ u)
-    (pb : 0 < b) (pg : 0 < g) (pd : 0 < d) (pf : 0 < f) (pl : 0 < l) (z : Species) :
+    (pb : 0 < b) (pg : 0 < g) (pd : 0 < d) (pf : 0 < f) (pl : 0 ≤ l) (z : Species) :
     face b g d f l z (flow k m a y r u z) ≤
       sum b g d f l (major k m a y r u (fun i => |z i|)) := by
   have h0 := hk 0

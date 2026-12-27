@@ -31,13 +31,13 @@ def sum (b g d f l : ℝ) (x : Species) :=
 def normW (b g d f l : ℝ) (x : Species) := sum b g d f l (fun i => |x i|)
 def face (b g d f l : ℝ) (x v : Species) := sum b g d f l (fun i => sg (x i)*v i)
 
-theorem below (pb : 0 < b) (pg : 0 < g) (pd : 0 < d) (pf : 0 < f) (pl : 0 < l)
+theorem below (pb : 0 < b) (pg : 0 < g) (pd : 0 < d) (pf : 0 < f) (pl : 0 ≤ l)
     (x v : Species) : face b g d f l x v ≤ normW b g d f l v := by
   unfold face normW sum
   gcongr <;> apply under
 
 theorem maximum (hs : Core k m E R S) (hx : x ∈ S) (p : Species)
-    (pb : 0 < b) (pg : 0 < g) (pd : 0 < d) (pf : 0 < f) (pl : 0 < l) :
+    (pb : 0 < b) (pg : 0 < g) (pd : 0 < d) (pf : 0 < f) (pl : 0 ≤ l) :
     ∃ z ∈ S, normW b g d f l (x-p) ≤ normW b g d f l (z-p) ∧
       face b g d f l (z-p) (velocity k m E R z) = 0 := by
   have cont : Continuous (fun z => normW b g d f l (z-p)) := by unfold normW sum; fun_prop

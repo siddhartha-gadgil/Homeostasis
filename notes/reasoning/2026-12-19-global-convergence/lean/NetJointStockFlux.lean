@@ -33,10 +33,11 @@ theorem flux (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hs : Core k m E R S) (hx : x 
   linarith only [eq,mul_nonneg hm (hn 5),mul_nonneg (hk 6).le (hn 5),
     mul_le_mul_of_nonneg_left (mul_le_mul p3 p4 (hn 4) ((hn 3).trans p3)) (hk 5).le]
 
-theorem regulate (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hs : Core k m E R S) (hx : x ∈ S)
+theorem regulate {P : ℝ} (_hk : ∀ i, 0 < k i) (hm : 0 ≤ m)
+    (bound : ∀ z ∈ S, k 7*z 5 ≤ P) (hs : Core k m E R S) (hx : x ∈ S)
     (pf : 0 < f) (hf : k 9*f = k 10/2) :
     ∃ z ∈ S, (1+f)*x 6 ≤ (1+f)*z 6+z 7 ∧
-      f*(k 8*z 0)*z 6 + k 10/2*z 7 ≤ (1+f)*(k 5*E*R) := by
+      f*(k 8*z 0)*z 6 + k 10/2*z 7 ≤ (1+f)*P := by
   obtain ⟨z,hz,mx⟩ := hs.compact.exists_isMaxOn ⟨x,hx⟩
     (show Continuous (fun z : Species => (1+f)*z 6+z 7) by fun_prop).continuousOn
   obtain ⟨w,hw,cl,dw⟩ := hs.lift z hz
@@ -53,7 +54,7 @@ theorem regulate (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hs : Core k m E R S) (hx 
   simp [velocity,envz_field] at eq
   have hn := hs.nonneg z hz
   linarith only [eq,congrArg (fun a => a*z 7) hf,
-    mul_le_mul_of_nonneg_left (flux hk hm hs hz) (add_pos zero_lt_one pf).le,
+    mul_le_mul_of_nonneg_left (bound z hz) (add_pos zero_lt_one pf).le,
     mul_nonneg hm (hn 7),mul_nonneg (mul_nonneg (add_pos zero_lt_one pf).le hm) (hn 6)]
 
 #print axioms flux

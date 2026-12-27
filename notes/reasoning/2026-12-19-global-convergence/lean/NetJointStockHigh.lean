@@ -89,8 +89,8 @@ theorem high {q : ℝ} (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 <
       (mul_pos (add_pos (add_pos h1 h2) zero_lt_one) pm).le]
   obtain ⟨p,hp⟩ := Growth.equilibrium_exists hk hm he hr
   apply AllCapture.test hk hm he hr pb pg pd pf pl hd hg hb hf hl hp
-    (output hk hm pf pq one cap hp bound) gap one tr
-  exact fun _ hs _ hx => JointStock.supply hk hm one cap hs hx
+    (output hk hm (P := k 5*E*R) (fun _ hs _ hx => flux hk hm.le hs hx) pf pq one cap hp bound) gap one tr
+  exact fun _ hs _ hx => JointStock.supply hk hm one cap hs (fun _ hz => flux hk hm.le hs hz) hx
 
 #print axioms positive
 #print axioms high

@@ -23,7 +23,7 @@ theorem test {q : ℝ} (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 <
   intro S hs _
   have tp := Critical.equilibrium_totals hm _ hp.2
   have eq (x : Species) (hx : x ∈ S) : x = p := by
-    obtain ⟨z,hz,le,dz⟩ := maximum hs hx p pb pg pd pf pl
+    obtain ⟨z,hz,le,dz⟩ := maximum hs hx p pb pg pd pf pl.le
     have hn := hs.nonneg z hz
     have tx := hs.totals z hz
     have a : z 4+z 5+z 6+z 7 = R := congrFun tx 1
@@ -37,7 +37,7 @@ theorem test {q : ℝ} (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 <
     obtain ⟨h3,h4⟩ := pools tx tp
     have az := strict hk hm.le pb pg pd pf pl hd hg hb hf hl (hn 4) (hp.1 3).le
       small lg one tr (rem S hs z hz) _ (fun i => abs_nonneg _) h3 h4
-      (v.le.trans (majorize hk (hn 0) (hp.1 6).le (hn 4) (hp.1 3).le pb pg pd pf pl _))
+      (v.le.trans (majorize hk (hn 0) (hp.1 6).le (hn 4) (hp.1 3).le pb pg pd pf pl.le _))
     have zp : z = p := by
       ext i
       exact sub_eq_zero.mp (abs_eq_zero.mp (congrFun az i))
