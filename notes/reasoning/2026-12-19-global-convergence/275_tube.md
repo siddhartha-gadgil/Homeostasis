@@ -1,7 +1,7 @@
 # A direct route from area decay to exclusion of a basin boundary
 
-This is a proof plan for the last step of [147](147_block_area.md).
-It would replace the invariant measure on the transverse bundle
+This gives a direct exclusion lemma for [147](147_block_area.md).
+It replaces the invariant measure on the transverse bundle
 of [36](36_transverse.md) in the positive growth case.
 
 ## Verified ingredients
@@ -28,7 +28,7 @@ that at contact
 where $a>0$ and $V$ admits a positive Euler step preserving the
 body and is homogeneous. This test tolerates a nonlinear error.
 
-## Remaining application to the chemical flow
+## Verified application to the chemical flow
 
 Use the six picked coordinates on a fixed-total class. Let $F$
 be the reduced velocity at the reference point $x$, $A$ its
@@ -55,11 +55,33 @@ The first two terms are the verified exterior action including
 dilution. The last two have gauge $O(r^2)$, enough for the local
 test. Only the reference orbit needs the peak bound.
 
-To apply the exclusion lemma one still needs to formalize this
-estimate and construct a nonempty compact core in the closure of
-the basin, disjoint from equilibria, assuming failure. A candidate
-is the omega set of a boundary trajectory on the fixed-total class.
-Use local attraction, connectedness of that class and continuity
-of the flow for the boundary argument. Finally lift convergence
-on the class to arbitrary initial totals using uniform attraction
-and the complete-trajectory reduction.
+[AreaScore](lean/AreaScore.lean) proves positivity on nonzero
+displacements with both totals fixed. [AreaSpeed](lean/AreaSpeed.lean)
+and [AreaUniform](lean/AreaUniform.lean) implement the error bound
+by continuity. Write the full displacement as $\delta v$ for a unit
+vector $v$ with zero totals. At contact $\delta$ is the radius divided
+by the score of the direction. Divide the two measured quantities
+and the velocity difference by $\delta$, held fixed during this
+local step. The divided difference uses the exact secant matrix
+and extends continuously to $\delta=0$. The adjusted speed is
+$1+\delta Q$ with $Q$ continuous near zero. The divided error
+vanishes at zero, so compactness of the product of the core and
+the unit directions gives one radius for every contact.
+
+[AreaContact](lean/AreaContact.lean) proves
+`GlobalEnvZ.Area.basin_core`. For the seven unit rates,
+$0\le J\le1/20$, $b,I\ge0$, $k,m>0$, under any of the tests in
+[147](147_block_area.md) including the sharper supply test, any
+compact set of complete trajectories on the prescribed totals
+meeting the closure of the physical basin contains an equilibrium.
+The basin here is defined on the fixed-total class.
+Run `lean/check_area.sh` after `lake build LeanTheory`.
+
+## Next step
+
+It remains to construct such a core without equilibria assuming
+failure. A candidate is the omega set of a boundary trajectory on
+the fixed-total class. Use local attraction, connectedness of that
+class and continuity of the flow for the boundary argument.
+Finally lift convergence on the class to arbitrary initial totals
+using uniform attraction and the complete-trajectory reduction.
