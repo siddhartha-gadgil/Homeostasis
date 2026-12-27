@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 94dfb065432b8d4974d63770db9028fdabbb11db/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo ab33833f4b134ac31cbf45b7002eeecc1e8216bd/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -1987,14 +1987,51 @@ At a maximum $\dot S=0$. Since $wa\le S\le w_+(E-p)$, throughout the core
 Hence $k_6p+k_9a<\Lambda(I)$ and the \gc{lean/NetWeakCaptureTest.lean\#L17}{cut projection}
 applies directly with $H=I$ since $y\le I$.
 \end{proof}
-Abundant EnvZ can accumulate as free EnvZ-P, leaving little ADP-bound sensor for removal.
-At zero growth the permitted dosage grows as $1/k_6$ without restrictions on other kinetic ratios.
-At positive growth the additional bound limits absolute sensor synthesis $mE$.
-The analytical Theorem~\ref{thm:slowtransfer} gives convergence with broader uniformity in growth
-and kinetics when binding is weak. Here Lean certifies global asymptotic stability with an
-\gc{357_weak_capture.md}{explicit cutoff} and no smallness requirement on $k_6I$.
-The cutoff depends on $I$ and the other rates, whereas Corollary~\ref{cor:lowdose}
-gives uniformity over five rates within a profile family.
+
+\begin{theorem}[Weak transfer association at every growth rate]
+Keep $\rho$ and $\Lambda=\Lambda(I)$ above. In fixed units define new weights and constants
+\[
+\begin{aligned}
+ d&=2/k_1,\quad g=(1+k_2d)/k_3,\quad \tau=(1+k_4g)/k_5,\quad V=\tau+g,\quad w=V+d,\\
+ f&=[1+(2k_{10}+k_{11})w+k_{10}]/k_{11},\quad L=w+f+1,\quad \ell=V+L+1,\\
+ q&=\min\{1,k_8,k_9 k_2 I\rho/[(k_2+k_3+1)(k_1+1+k_9I)]\},\\
+ H&=(1+k_{10}/k_{11})Ik_9(2f+1),\qquad T=\min\{\rho,q/(\ell+H)\}.
+\end{aligned}
+\]
+The same \gc{lean/NetAllCaptureGlobal.lean\#L65}{global asymptotic stability conclusion}
+holds for every $m\ge0$ with the preceding closed convention if
+\[
+ k_6E<\sigma=\min\{\Lambda,T/(1+k_9I/\Lambda)\}.
+\]
+This \gc{lean/NetAllCaptureGlobal.lean\#L18}{positive cutoff} is
+\gc{lean/NetAllCaptureGlobal.lean\#L26}{independent of $k_6$}, $E$ and $m$.
+\end{theorem}
+\begin{proof}
+For $k_9E<\Lambda$ the cut projection applies directly. Otherwise $I/E\le k_9I/\Lambda$
+gives \gc{lean/NetAllCaptureScale.lean\#L14}{$k_6(I+E)<T$}.
+The previous theorem handles $mE<I\rho$. In the remaining case $m>0$ and
+\gc{lean/NetAllCaptureSupply.lean\#L30}{$k_9a+m\ge q$} on every compact invariant core.
+Indeed for $m\le1$ successive minima give $(k_2+k_3+1)\min z\ge mE$
+and $(k_1+1+k_9I)\min a\ge k_2\min z$.
+Since $k_{11}h_*\le k_8c_*\le k_6EI$ and $(k_9a_*+m)y_*=k_8c_*+k_{10}h_*$,
+$Hk_6E<q$ implies \gc{lean/NetAllCaptureOutput.lean\#L16}{$k_9y_*(2f+1)\le1$}.
+
+Maximize the sum of absolute deviations in $(a,z,t,c,y,h)$ weighted by $(w,V,\tau,\ell,L,f)$.
+\gc{lean/NetAllCapture.lean\#L39}{Fixing signs at the maximum} gives a linear function with zero derivative there.
+Write $M$ for the unweighted sum, which bounds $|\Delta p|,|\Delta r|$ by conservation.
+Using \gc{lean/NetAllCaptureRows.lean\#L32}{$\Delta(ay)=y_*\Delta a+a\Delta y$ and $\Delta(pr)=r\Delta p+p_*\Delta r$},
+transfer binding costs at most $\ell k_6(I+E)M$. The remaining
+\gc{lean/NetAllCaptureColumns.lean\#L16}{column bounds} are
+$-2+k_9y_*(2f+1),-1,-1,-k_8,-(k_9a+m),-1$, all at most $-q$.
+Thus $0\le[\ell k_6(I+E)-q]M$ forces $M=0$ and
+\gc{lean/NetAllCaptureTest.lean\#L14}{every core collapses}.
+\end{proof}
+The smaller cutoff removes the synthesis bound $mE<I\rho$.
+Even abundant EnvZ can qualify if association per free acceptor, bounded by $k_6E$, is slow enough.
+The analytical Theorem~\ref{thm:slowtransfer} gives broader kinetic uniformity for convergence when
+$k_6(E+I)k_8/(k_7+k_8)$ is small. Here Lean certifies stability without requiring small $k_6I$.
+The \gc{358_all_growth_capture.md}{explicit cutoff} can be conservative and depends on $I$ and the other
+rates, whereas Corollary~\ref{cor:lowdose} gives uniformity over five rates within a closed profile family.
 
 \subsection*{Fast capture even when free acceptor is scarce}
 Near the closed threshold almost all OmpR can carry phosphate.
