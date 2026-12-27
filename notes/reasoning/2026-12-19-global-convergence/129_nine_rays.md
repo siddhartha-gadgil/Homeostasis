@@ -208,3 +208,31 @@ If a is nonzero, both $r=-h-c$ and $p=-a-z-t-h-c$ have
 opposite sign to c, contradicting
 $b r^{\rm abs}p+b p_*r=(I+J)c$. If a vanishes every coordinate
 does. This completes the proof.
+
+## Lean verification of the rate and step inequalities
+
+After building LeanTheory, run [check_nine.sh](lean/check_nine.sh).
+[Order.test](lean/NineRates.lean) derives (2) from (1).
+[Capture](lean/NineCapture.lean) bounds the equilibrium coefficient
+directly from the eight velocities. It uses only positivity, nonnegative
+growth, $J\le A$ and $CF\le BO$.
+
+[Test.cone](lean/NineCone.lean) gives a uniform Euler step on the whole
+lifted base cone. For example $Z=z+\gamma h$ satisfies
+$Z'\ge -(B+C+J)Z$ by (2) and the lower lift inequality. Thus
+$\epsilon(B+C+J)\le1$ suffices for that coordinate even near its zero set.
+
+[Test.trap](lean/NineCorner.lean) works throughout the trapezoid,
+including every intermediate lift $0\le c\le1$. Use lift zero on
+$e_z$ and lift $c$ on $e_w$. The remaining complex coordinate becomes
+$c[1-\epsilon(I+J+j)]$. Its upper bound follows from
+$I+J+j-l=I-O+J(1-c)\ge0$. For the top edge put $M=\max(C,dL)$.
+Then
+\[
+ Cz+dLa\le M(1-t)\le d(D+F-K)+(C+dL)(d-t).
+\]
+Consequently $\epsilon(C+dL+D+F)\le1$ protects the upper edge
+even when the starting point is strictly below it.
+
+These modules verify the scalar estimates. The assembly into a common
+norm and the dynamical conclusion for this family still need a Lean proof.
