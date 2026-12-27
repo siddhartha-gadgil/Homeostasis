@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 0a82f7a34bc82912b6f395a53c5a655b3e400280/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 6558b2615dcf584423fc4c47d1ee6c1cffd76665/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -9799,50 +9799,59 @@ The origin forces $\beta,\gamma\ge0$, yet summing its form on $(0,1,1,2,0)$ and 
 Thus the \gc{314_donor.md}{donor test} covers \gc{lean/NetFastOutside.lean\#L31}{unbounded transfer association} in this constructed family.
 ATP capture, autophosphorylation and total EnvZ change together with $b$, so the example cannot isolate an experimental effect of varying $b$ alone.
 
-\begin{corollary}[Varying transfer association alone]
+\begin{theorem}[Independent variation of both association rates]
 Fix $m=1$, $E=3.2$, $I=500$ and
 \[
- (A,B,C,D,F,b,U,J,k,N,O)=(0.1,0.21,133,1,131,b,1,130,2,1,10).
+ (A,B,C,D,F,b,U,J,k,N,O)=(0.1,0.21,133,1,131,b,1,130,k,1,10).
 \]
-For \gc{lean/NetAllTransfer.lean\#L43}{every $b>0$} the equilibrium is globally asymptotically stable, with uniform attraction on compact sets of nonnegative starts at each fixed $b$.
-For \gc{lean/NetThreshold.lean\#L33}{$b\ge10$}, also $0.24\le(y_*+h_*)/I\le0.28$ and $h_*\ge19a_*$.
-\end{corollary}
+For \gc{lean/NetIndependent.lean\#L14}{every $b,k>0$} the equilibrium is globally asymptotically stable, with uniform attraction on compact sets of nonnegative starts at each fixed pair.
+For \gc{lean/NetIndependent.lean\#L44}{$b\ge10$} we also have
+\[
+ 0.24\le(y_*+h_*)/I\le0.28,\qquad 9.5ka_*\le h_*\le(35/3)ka_* .
+\]
+\end{theorem}
 \begin{proof}
-Omitting stars, the \gc{lean/NetFixed.lean\#L24}{equilibrium balances} give $z=t=c+p/131$, $1.1a+h=0.21z$, $bpr=132c$, $ay=6h$ and $y+h=130c-10h$.
-Thus $3c\le E$ gives $r\ge340$ and $p\le132c/(340b)$. For $b\ge10$,
-$E\le3.21(c+p/131)+p$ gives $c\ge0.98$. Using $h\le0.21E$ yields
-\gc{lean/NetFixed.lean\#L38}{$120\le y+h\le140$}, hence $y\ge114$ and $h\ge19a$.
+Put $u=ka_*$ and $q=bp_*$. Omitting stars, the \gc{lean/NetAssociation.lean\#L22}{equilibrium balances} give
+$z=t=c+p/131$, $1.1a+h=0.21z$, $qr=132c$, $uy=12h$ and $y=130c-11h$.
+Thus $3c\le E$, $r\ge340$ and $q\le1$. For $b\ge3/5$ use $p\le132c/204$ and
+$E\le3.21(c+p/131)+p$ to obtain $99\le y+h\le140$ and $300\le130/q\le700$.
+For $b\ge10$ replace $204$ by $3400$ to get $120\le y+h\le140$ and $114\le y\le140$, proving the concentration bounds.
+If $u\ge1/20$, then $130c\le251h\le251\cdot0.21(c+p/131)$, so $bpr=132c$ gives \gc{lean/NetAssociation.lean\#L37}{$500b\le2$}.
 
-For $b\ge3/5$ the same balances give \gc{lean/NetMid.lean\#L9}{$99\le y+h\le140$, $300\le\lambda\le700$ and $80\le\nu\le900$}.
-Take $B_y=160$, which satisfies the reserve bound, and weights $(180000,440,460)$.
-Freeze the explicit $b$ in the donor form at $3/5$. We \gc{lean/NetPivots.lean\#L21}{complete squares}
-in order $H,X,Q,Z$, requiring positive pivots and a nonnegative remaining coefficient of $Y^2$.
-These tests pass at the
-\gc{lean/NetFixedBox.lean\#L16}{eight corners} of the $(\lambda,\nu,y)$ box with $0\le y\le160$.
-\gc{lean/NetFixedBox.lean\#L24}{Affine interpolation} and the \gc{lean/NetFixedBox.lean\#L36}{nonnegative correction}
-$340\lambda(b-3/5)Q^2$ at $r=340$ prove \gc{lean/NetThreshold.lean\#L10}{stability in this range}.
-
-For $0<b\le3/5$, use $\mathcal L=(W^2+200P^2+16H^2+18000X^2+90Y^2+75Z^2)/2$.
-On stationary support $g=br\le300$ and $y\le160$.
-The balances \gc{lean/NetSlowRow.lean\#L11}{bound} $|130-200bp_*|\le130$ and $|32a_*-10|\le10$.
-Thus the mixed terms involving $W$ in $\dot{\mathcal L}$ are at most
-\gc{lean/NetSlow.lean\#L33}{$130|WP|+10|WH|\le13W^2/16+8450P^2+80H^2$}.
-Substituting the sensor and binding rows gives
+Write $V=-W=\Delta(y+h)$, $G=\Delta a$, $P=\Delta c$, $g=br$ and $s=ky$. The reserve with $B_y=160$ gives $340\le r\le500$ on stationary support.
+The \gc{lean/NetKinetics.lean\#L20}{deviation equations} are
 \[
 \begin{aligned}
- -\dot{\mathcal L}-3W^2/16\ge{}&
- (112+32y)H^2+23580X^2+(17950+200g)P^2+9900Z^2+12150Y^2\\
- &-(1800+32y)XH-15750XY-11700YP-(9750-200g)ZP-9915ZY .
+ \dot X&=0.21Y-1.21X-0.1G,&\dot Y&=133X-135Y+Z+130P,\\
+ \dot Z&=131Y-132Z+130P,&\dot V&=130P-10X+10G-V,\\
+ \dot G&=0.21Y+(10.79+u)X-(12.1+u+s)G-uV,&\dot P&=-g(Z+P)-q(V+P)-132P .
 \end{aligned}
 \]
-With $P$ in place of $Q$, the same tests pass at the \gc{lean/NetSlow.lean\#L14}{four corners} of $[0,300]\times[0,160]$ in $(g,y)$.
-\gc{lean/NetSlow.lean\#L21}{Interpolation} gives \gc{lean/NetSlowRow.lean\#L27}{$-\dot{\mathcal L}\ge3W^2/16$},
-so stationary polarization \gc{lean/NetAllTransfer.lean\#L11}{finishes the proof}.
+Use $2\mathcal L=V^2+\alpha X^2+\beta Y^2+\gamma Z^2+wG^2+\lambda L^2$.
+Set $j=wu$ and take the \gc{lean/NetBothStorage.lean\#L16}{first applicable row}.
+\[
+\begin{array}{c|c|rrr|ccc|l}
+ &L&\alpha&\beta&\gamma&w&\lambda&\tau&\text{ranges}\\ \hline
+ u\ge1/20&P&1000&4&4&10/u&200&0&w\in[0,200],\ g\in[0,2]\\
+ b\le3/5&P&18000&90&75&100&200&100&j\in[0,5],\ g\in[0,300]\\
+ \text{otherwise}&Z+P&180000&440&460&300&130/q&100&\lambda\in[300,700],\ j\in[0,15]
+\end{array}
+\]
+For $(\xi,M)=(130-200q,P)$ in the first two rows and $(-130,Z)$ in the last, the mixed terms involving $V$ satisfy
+\[
+ \xi VM-10VX+(10-j)VG\le7V^2/8+8450M^2+200X^2+\tau G^2
+\]
+by \gc{lean/NetAllowance.lean\#L18}{completing squares} with respective $V^2$ coefficients $1/2,1/8,1/4$.
+Drop the losses $wsG^2$ and, in the \gc{lean/NetDissipation.lean\#L14}{first two rows}, $200qP^2$.
+In the \gc{lean/NetDissipation.lean\#L28}{last row} use $g\ge204$ in $\lambda gL^2$.
+The resulting lower bound for $-\dot{\mathcal L}-V^2/8$ is affine in the two displayed parameters.
+\gc{lean/NetEliminate.lean\#L20}{Eliminate} $G,X,L,Z$ in order. The four pivots are positive and the remaining $Y^2$ coefficient nonnegative at the four corners of
+\gc{lean/NetCorners.lean\#L18}{row one}, \gc{lean/NetCorners.lean\#L36}{row two} and \gc{lean/NetCorners.lean\#L54}{row three}.
+Interpolation and stationary polarization finish the proof.
 \end{proof}
-In this \gc{316_all_transfer.md}{single-rate perturbation} both supplies and all other kinetics stay fixed.
-Stability persists even as association weakens, without assuming stimulated phosphorylation.
-The split at $3/5$ serves the proof and $10$ suffices for the \gc{315_fixed_transfer.md}{concentration predictions}.
-Neither value identifies a bifurcation. The model example gives no uniform relaxation time across $b$ or calibration to a strain.
+With both supplies and all other kinetics fixed, the \gc{317_both_associations.md}{model} permits arbitrarily small or large $h_*/a_*$ as $k$ varies at $b\ge10$.
+Supply of ADP-bound EnvZ limits removal, so the partition of that sensor pool can change dramatically while total phosphorylation stays in a narrow band.
+The illustrative constants give neither a strain calibration nor a uniform relaxation time over association rates.
 
 \Needspace{15\baselineskip}
 \subsection*{How high can total phosphorylation rise?}
