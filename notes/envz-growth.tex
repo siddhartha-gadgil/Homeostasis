@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 1c89a4e87aa5d7f0d23e9ac14fe31496217298fc/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 8399958b10ac5420f81d6a04f27c7b99478c7af2/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -8879,14 +8879,30 @@ Only its transverse part need stay bounded. The \gc{292_continuous.md}{adjoint} 
 \begin{corollary}[Area test on concentrations]
 Let $F(x,w)$ be continuous, zero at $w=0$ and unchanged by adding multiples of $f(x)$ to $w$. Over each such set suppose $F$ differentiable at every transverse pair ($\mathcal Cw=0$, $f(x)\wedge w\ne0$).
 Then at one such pair \gc{lean/VariationAreaTest.lean\#L15}{$DF(x,w)[f(x),Df(x)w]=0$}.
+Moreover, on the \gc{lean/VariationSection.lean\#L16}{compact section}
+$x\in S,\ \mathcal Cw=0,\ w\cdot f(x)=0,\ \|w\|_\infty=1$ over each such set $S$, one probability $\nu$ satisfies
+\[
+ \int DF(x,w)[f(x),Df(x)w]\,d\nu=0,\qquad F(x,w)=P(x,f(x)\wedge w),
+\]
+\gc{lean/VariationMoments.lean\#L40}{simultaneously} for every $C^1$ function $P$ homogeneous of degree two in the area coordinates.
 \end{corollary}
 \begin{proof}
 \gc{lean/VariationPeak.lean\#L24}{Maximize $F^2$} on the closure of the bounded representatives paired with their states.
 The bound survives every time shift by velocity transport and continuity, even if representatives were chosen discontinuously.
 At a positive maximum differentiate in time. If the maximum is zero use the original variation.
+For the integral assertion \gc{lean/VariationSection.lean\#L53}{project $w$ orthogonally} off $f(x)$, then divide by the remaining sup norm.
+Velocity transport and homogeneity divide the derivative by the \gc{lean/VariationScale.lean\#L13}{square of that norm}.
+Every linear combination of test derivatives thus has a zero on the section. Separating their span from the strictly positive cone
+and applying Riesz representation gives \gc{lean/VariationAreaMeasure.lean\#L44}{a common probability}.
 \end{proof}
 Hence to \gc{lean/VariationAreaTest.lean\#L47}{prove stability at $m>0$}, for each $M\ge m$ establish stability directly or
 exclude such a pair on each candidate equilibrium-free minimal set using a suitable $F$, possibly indefinite.
+Alternatively \gc{lean/VariationMoments.lean\#L60}{cover the section} by choosing at each pair a derivative from the integral tests
+that is positive there and nonnegative throughout the section. Each must vanish on the support, so a cover is impossible at failure.
+
+The \gc{302_area_measure.md}{identities} include concentration-weighted products of two minors. For example, $f_y w_h-f_h w_y$
+compares changes in free and bound OmpR-P under redistribution independently of timing. This probability on perturbations is separate
+from the adjoint measure below. Neither a time average nor full support over $S$ is asserted for $\nu$.
 
 \begin{theorem}[Scalar test at the original protein supplies]
 Fix positive kinetics, $E,I>0$ and $m>0$. If global asymptotic stability fails, there is a largest failing growth $M\ge m$ at these same supplies. A minimal set on its basin boundary carries the preceding
