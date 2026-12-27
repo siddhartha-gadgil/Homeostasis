@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 824bc7924c722cb99e4f560fde67977c423f68d1/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 9f2c5292150866e351765d59ef60878dad581ff2/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -3330,18 +3330,19 @@ Neither preceding test applies at any weight. They require respectively
 $m\ge O+(\lambda-1)(A+B)$ and $m\ge O/(1-t)$.
 This constructed example predicts convergence without implying that growth preserves the output level.
 
-\begin{theorem}[Five reaction coordinates]
-For positive kinetics, totals and dilution the positive equilibrium is
-\gc{lean/RadiiFiveGlobal.lean\#L7}{globally asymptotically stable} from every nonnegative start,
-with uniform attraction on compact sets at fixed parameters, if
+\begin{theorem}[ATP capture and the ADP exchange ratio]
+For positive kinetics, totals and dilution put
 \[
- C\frac{A+B}{m+A+B}+O\le m .
+ \alpha=\frac{A+B}{m+A+B},\qquad q=\frac{O}{N+O+ky_*},\qquad
+ T_{\rm r}=qky_*,\qquad \Phi=\frac{CF}{D+F+m}.
 \]
-In particular \gc{lean/RadiiFiveGlobal.lean\#L79}{$C+O\le m$} suffices independently of the other nine rates.
+If \gc{lean/RadiiBlendSupply.lean\#L21}{$\alpha(C+T_{\rm r})\le m$}, the positive equilibrium is globally asymptotically stable
+from every nonnegative start, with uniform attraction on compact sets at fixed parameters.
+In particular, \gc{lean/RadiiBlendSupply.lean\#L67}{$C(1+A/B)\le m$} suffices regardless of the other eight rates.
 \end{theorem}
 \begin{proof}
-Omit node 5 and maximize the diameter $s$ of nodes $1,2,3,4,6$ over the compact invariant set.
-Write $\xi=\Delta h=u_5-u_6$ and $V=u_4-u_6$. Then
+Keep nodes $1,2,3,4,6$ and replace node 5 by $v=u_6+q\xi$ with $\xi=\Delta h=u_5-u_6$.
+Maximize the new diameter $s$ over the compact invariant set. Writing $V=u_4-u_6$ gives
 \[
  \dot X=B(u_4-u_1)+A\xi-(m+A+B)X,\qquad
  \dot\xi=ka(V-\xi)+ky_*(X-\xi)-(N+O+m)\xi .
@@ -3349,35 +3350,42 @@ Write $\xi=\Delta h=u_5-u_6$ and $V=u_4-u_6$. Then
 For either sign let $x_0,h_0$ be the corresponding signed maxima of $X,\xi$.
 If $h_0\ge s$ and $h_0>0$, the first equation gives $x_0<h_0$ at the $X$ extremum.
 At the $\xi$ extremum the signed derivative is then negative, a contradiction.
-Thus \gc{lean/RadiiFive.lean\#L7}{$|\xi|\le s$}, strictly for $s>0$, and $|X|\le t=(A+B)s/(m+A+B)$.
+Thus for $s>0$ we have \gc{lean/RadiiFive.lean\#L7}{$|\xi|<s$, $|X|<\alpha s$}.
 
-At a positive diameter maximum the top drift before dilution and common translation is nonpositive at nodes $2,3,4$,
-at most $Ct$ at node 1 and strictly below $Os$ at node 6 since $H_6=O\xi$.
-The same bounds hold for the negative of a bottom drift. The nodes are distinct, so their
-\gc{lean/RadiiFiveGap.lean\#L9}{drift difference} is strictly below $Ct+Os\le ms$, contradicting stationarity.
-Hence $s=0$, giving $X=\xi=0$ and equality of all six coordinates.
+Before translation and dilution the \gc{lean/RadiiBlendGlobal.lean\#L7}{new drift} is
+$O\xi+q(\dot\xi+m\xi)=qka(u_4-u_5)+T_{\rm r}X$.
+At a top $v$, $\xi\ge0$ and $u_4\le v\le u_5$, giving drift strictly below $T_{\rm r}\alpha s$.
+At a top $u_6$, $\xi\le0$, so its drift is nonpositive. Only node 1 can also contribute positively,
+strictly below $C\alpha s$. Reflecting for the bottom, the \gc{lean/RadiiBlend.lean\#L10}{drift difference}
+of distinct maximizing nodes is strictly below $(C+T_{\rm r})\alpha s\le ms$, contradicting stationarity.
+Hence $s=0$, giving $X=\xi=0$ and equality of all six original coordinates.
+
+In fact
+\[
+ T_{\rm r}<\min\{O,kHE/m,(A+m)\Phi/B\}.
+\]
+The \gc{lean/RadiiBlendBounds.lean\#L7}{first two bounds} follow from $q<1$ and the serial flux estimate $my_*<HE$ below.
+For the third, the \gc{lean/RadiiBlendSupply.lean\#L30}{removal balance} gives
+$T_{\rm r}(a_*+h_*)=(O+qm)h_*\le(O+m)h_*<\Phi z_*$ by dilution of the remaining phosphate pools.
+Use \gc{lean/RadiiBlendSupply.lean\#L38}{$Bz_*\le(A+m)(a_*+h_*)$}.
+Finally $\Phi\le C$ gives \gc{lean/RadiiBlendSupply.lean\#L59}{$\alpha(C+(A+m)\Phi/B)\le C(1+A/B)$}.
 \end{proof}
-The \gc{328_five.md}{sum test} allows either ATP capture or catalytic removal to exceed $m/2$ if the other is sufficiently slow.
-Slow ADP exchange can even permit $C>m$. These comparisons give no estimate of reaction speeds in cells.
+The \gc{329_turnover.md}{effective turnover coefficient} exceeds catalytic flux per unit of ADP-bound stock by
+$qmh_* /(a_*+h_*)$. If $B\ge A$, $2C\le m$ suffices even for arbitrarily fast removal.
+Alternatively \gc{lean/RadiiBlendBounds.lean\#L27}{$\alpha(C+O)\le m$} includes both
+\gc{lean/RadiiFiveGlobal.lean\#L7}{$\alpha C+O\le m$} and \gc{lean/RadiiFiveGlobal.lean\#L79}{$C+O\le m$}.
+The \gc{lean/RadiiBlendBounds.lean\#L20}{serial bound} also gives stability for $2C\le m$ and $2kHE\le m^2$.
+These tests concern competition between growth and nucleotide capture, without a cellular rate calibration.
 
-\begin{corollary}[Alternatives independent of ADP release]
-The same stability holds if \gc{lean/RadiiCapture.lean\#L52}{$P+Q\le m$ and $2BP\le m^2$},
-or if \gc{lean/RadiiCapture.lean\#L33}{$2C\le m$ and $2kHE\le m^2$}.
+\begin{corollary}[An alternative independent of ADP release]
+The same stability holds if \gc{lean/RadiiCapture.lean\#L52}{$P+Q\le m$ and $2BP\le m^2$}.
 \end{corollary}
 \begin{proof}
-Return to the six weighted nodes with $s$ as in the serial catalysis proof.
-For $kE(M+L-1)\le N+O+m$, \gc{lean/RadiiComplex.lean\#L8}{$|\xi|\le s$} since at a larger absolute maximum
-the signed derivative is negative by $|V|\le(M+L)s$, $|X|\le s$ and $0\le a\le E$.
-Strict pair separation then excludes a positive stock peak if
-\gc{lean/RadiiRelease.lean\#L43}{$B(M+Z-1)\le m$}.
-For the first alternative both bounds follow from the \gc{lean/RadiiRelease.lean\#L53}{original radii} since $M+L\le1$ and $Z\le M+1$.
-
-For the second take $M=L=W=1/2$, $\delta=0$. Then $G\le C\le m/2$ and $Z=(3C+D)/(2(C+D+m))\le1/2$.
-The serial flux bound below gives $my_*<HE$, so $Oh_*<ka_*y_*<m(a_*+h_*)/2$.
-The removal estimate below permits \gc{lean/RadiiCapture.lean\#L7}{$w_5=1/2+\min\{1,m/(2O)\}$}
-with the same \gc{lean/RadiiRelease.lean\#L8}{peak argument}.
+Return to the original six weighted nodes with $s$ as in the serial catalysis proof.
+Since $|V|\le(M+L)s\le s$, the same signed maxima give \gc{lean/RadiiComplex.lean\#L8}{$|\xi|\le s$}.
+Strict pair separation excludes a positive stock peak since
+\gc{lean/RadiiRelease.lean\#L43}{$B(M+Z-1)\le2BM\le m$}.
 \end{proof}
-Here \gc{327_complex.md}{phosphate supply} limits substrate available for removal even at arbitrarily large $I$ and $O$.
 
 \begin{theorem}[Cancellation of the removal flux]
 With the preceding notation and positive rates, totals and dilution, the same global stability and compact attraction hold
@@ -3402,7 +3410,7 @@ Removal speed still enters $P$, but $A(A+B)$ replaces $AQ$. For example,
 \gc{lean/RadiiCancel.lean\#L48}{$O\ge2m$, $A=m/2$, $4B(O+m/2)\le m^2$ and $\min(G,J)\le O$}
 give $P\le O$ and satisfy this test while $2AQ\ge2m^2$ excludes the preceding one.
 
-At equilibrium the autophosphorylation flux per free EnvZ is $\Phi=CF/(D+F+m)$.
+At equilibrium the autophosphorylation flux per free EnvZ is $\Phi$.
 Per free plus ATP-bound EnvZ it is $G$. Limiting this input can bound removal turnover even when the catalytic capacity of the phosphatase is unknown.
 
 \begin{theorem}[Five upstream rates at arbitrary totals]
