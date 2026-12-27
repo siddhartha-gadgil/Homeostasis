@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 9f2c5292150866e351765d59ef60878dad581ff2/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 08bf3a787e474ae14a8d64ff882fa7dee661b069/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -3336,29 +3336,41 @@ For positive kinetics, totals and dilution put
  \alpha=\frac{A+B}{m+A+B},\qquad q=\frac{O}{N+O+ky_*},\qquad
  T_{\rm r}=qky_*,\qquad \Phi=\frac{CF}{D+F+m}.
 \]
-If \gc{lean/RadiiBlendSupply.lean\#L21}{$\alpha(C+T_{\rm r})\le m$}, the positive equilibrium is globally asymptotically stable
+Choose $0<\theta\le1$ with $F\le\theta[D+F+C(1-\theta)]$.
+Require $A\le D+F$ unless \gc{lean/RadiiBlendSupply.lean\#L21}{$\theta=1$}.
+If \gc{lean/RadiiProductive.lean\#L9}{$\alpha(\theta C+T_{\rm r})\le m$}, the positive equilibrium is globally asymptotically stable
 from every nonnegative start, with uniform attraction on compact sets at fixed parameters.
 In particular, \gc{lean/RadiiBlendSupply.lean\#L67}{$C(1+A/B)\le m$} suffices regardless of the other eight rates.
 \end{theorem}
 \begin{proof}
-Keep nodes $1,2,3,4,6$ and replace node 5 by $v=u_6+q\xi$ with $\xi=\Delta h=u_5-u_6$.
-Maximize the new diameter $s$ over the compact invariant set. Writing $V=u_4-u_6$ gives
+Write $t=u_1-u_2$, $\xi=u_5-u_6=\Delta h$ and $V=u_4-u_6$.
+Replace nodes 1 and 5 by $w=u_2+\theta t$ and $v=u_6+q\xi$, then maximize the new diameter $s$ over the compact invariant set.
+We have
 \[
  \dot X=B(u_4-u_1)+A\xi-(m+A+B)X,\qquad
  \dot\xi=ka(V-\xi)+ky_*(X-\xi)-(N+O+m)\xi .
 \]
-For either sign let $x_0,h_0$ be the corresponding signed maxima of $X,\xi$.
-If $h_0\ge s$ and $h_0>0$, the first equation gives $x_0<h_0$ at the $X$ extremum.
-At the $\xi$ extremum the signed derivative is then negative, a contradiction.
+For either common sign apply it to all deviations and let $x_0,h_0$ be the maxima of $X,\xi$.
+At the $X$ peak, if $t\ge0$ or $\theta=1$, then $u_4-u_1\le u_4-w\le s$, giving
+$(m+A+B)x_0\le Bs+Ah_0$. Otherwise $Z_0=CX-Bt$ is at least $Cx_0$ there and satisfies
+\[
+ \dot Z_0=C[(D+F-A)X+A\xi]-(D+F+m)Z_0 .
+\]
+At its maximum, $D+F\ge A$ therefore gives \gc{lean/RadiiContrast.lean\#L7}{$(m+A)x_0\le Ah_0$}.
+Either bound gives $x_0<h_0$ if $h_0\ge s$ and $h_0>0$, contradicting stationarity at the $\xi$ peak.
 Thus for $s>0$ we have \gc{lean/RadiiFive.lean\#L7}{$|\xi|<s$, $|X|<\alpha s$}.
 
-Before translation and dilution the \gc{lean/RadiiBlendGlobal.lean\#L7}{new drift} is
-$O\xi+q(\dot\xi+m\xi)=qka(u_4-u_5)+T_{\rm r}X$.
-At a top $v$, $\xi\ge0$ and $u_4\le v\le u_5$, giving drift strictly below $T_{\rm r}\alpha s$.
-At a top $u_6$, $\xi\le0$, so its drift is nonpositive. Only node 1 can also contribute positively,
-strictly below $C\alpha s$. Reflecting for the bottom, the \gc{lean/RadiiBlend.lean\#L10}{drift difference}
-of distinct maximizing nodes is strictly below $(C+T_{\rm r})\alpha s\le ms$, contradicting stationarity.
-Hence $s=0$, giving $X=\xi=0$ and equality of all six original coordinates.
+Before translation and dilution the \gc{lean/RadiiBlendGlobal.lean\#L7}{two new drifts} are
+\[
+ \theta C(u_4-w-X)+[F-\theta(D+F+C(1-\theta))]t,\qquad
+ qka(u_4-u_5)+T_{\rm r}X .
+\]
+At a top $w$ we have $t\ge0$, and at a top $v$ we have $\xi\ge0$, $u_4\le v\le u_5$.
+Thus their upper drifts are strictly below $\theta C\alpha s$ and $T_{\rm r}\alpha s$ respectively.
+At a top $u_2$ or $u_6$ the corresponding drift $Ft$ or $O\xi$ is nonpositive, as are the other top drifts.
+Reflecting for the bottom, the \gc{lean/RadiiBlend.lean\#L10}{drift difference} of distinct maximizing nodes is
+strictly below $(\theta C+T_{\rm r})\alpha s\le ms$, contradicting stationarity.
+Hence $s=0$, giving $X=\xi=0$ and equality of all six original coordinates since $\theta>0$.
 
 In fact
 \[
@@ -3376,6 +3388,20 @@ Alternatively \gc{lean/RadiiBlendBounds.lean\#L27}{$\alpha(C+O)\le m$} includes 
 \gc{lean/RadiiFiveGlobal.lean\#L7}{$\alpha C+O\le m$} and \gc{lean/RadiiFiveGlobal.lean\#L79}{$C+O\le m$}.
 The \gc{lean/RadiiBlendBounds.lean\#L20}{serial bound} also gives stability for $2C\le m$ and $2kHE\le m^2$.
 These tests concern competition between growth and nucleotide capture, without a cellular rate calibration.
+
+\begin{corollary}[Productive ATP capture or catalytic rates]
+If $A\le D+F$, either
+\gc{lean/RadiiProductive.lean\#L30}{$CF(1+A/B)/(D+F)\le m$} or
+\gc{lean/RadiiProductive.lean\#L49}{$\alpha(F+O)\le m$} suffices.
+\end{corollary}
+\begin{proof}
+Take $\theta=F/(D+F)$ and use \gc{lean/RadiiProductive.lean\#L20}{$T_{\rm r}<(A+m)\Phi/B$}
+with $\Phi\le\theta C$. For the second test take $\theta=\min(1,F/C)$ and use $T_{\rm r}<O$.
+\end{proof}
+Both tests assume ADP release is no faster than the combined chemical exits from ATP-bound EnvZ.
+Without dilution, phosphorylation precedes ATP release with probability $F/(D+F)$.
+Thus the \gc{330_productive.md}{first test} allows rapid ATP capture when release is also fast, with all six downstream rates unrestricted.
+The second permits any capture rate, in particular when $F+O\le m$.
 
 \begin{corollary}[An alternative independent of ADP release]
 The same stability holds if \gc{lean/RadiiCapture.lean\#L52}{$P+Q\le m$ and $2BP\le m^2$}.
