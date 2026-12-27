@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 464a2a6049ed1485a99d78073d883fba55003e69/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo c6431992ce81a211dee37106953ebc2eb58c8c2b/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -12621,6 +12621,55 @@ For $n\ge26$ an \gc{lean/ResidenceLoadFamily.lean\#L17}{exact family} with $m=E=
 $A=700$, $N=1$, $O=20$ and $k=220/(n-0.01)$ passes with $h=10a$ and $\alpha>n$.
 Here \gc{lean/ResidenceLoadOutside.lean\#L9}{$KT<1$} excludes every $M\le K$ in Theorem~\ref{thm:releaseflux},
 and the \gc{196_removal.md}{earlier removal test} fails. Other rates also vary with $n$.
+
+\begin{theorem}[Absolute sizes of both regulator pools]
+For positive kinetics, $m\ge0$ and $E>0$, take a positive equilibrium on the prescribed totals.
+Omit stars and put $P=y+h$, $Q=I-P=r+c$, $K=N+O$, $\nu=1/T$ as in Theorem~\ref{thm:cycletime}.
+Global asymptotic stability with uniform attraction on compact sets of admissible starts follows if
+\[
+ \min(P,Q)\ge13E,\qquad CF\le B(D+F),\qquad J\le2N+O .
+\]
+More generally take $G\ge0$ with \gc{lean/ResidenceTwinPools.lean\#L9}{$\min(P,Q)\ge(9+4G)E$}
+or $\min(y,r)\ge4(2+G)E$. Either \gc{lean/ResidenceTwinRates.lean\#L57}{comparison} suffices with any upper bound $Y\ge y$, such as $Y=P$.
+\[
+ \alpha\le G,\quad \nu\le N+GK
+ \qquad\text{or}\qquad
+ \frac{\nu+kY(O+\nu)/K}{A}+\frac{(\nu-N)_+}{K}\le G .
+\]
+With the free pool bounds and $\alpha\le G$, one may replace $\nu\le N+GK$ by
+\gc{lean/ResidenceTwinPools.lean\#L36}{$m(y+E)\le[N+(G-\alpha)K]E$}.
+\end{theorem}
+\begin{proof}
+The \gc{lean/ResidenceTwinPools.lean\#L20}{first assertion} uses $G=1$, $\nu\le J$. Since $h,c\le E$, it suffices to work with the free pools.
+The potential exists as before since $\alpha E\le y$ when $\alpha\le G$, and otherwise the second comparison gives $kyO/K\le A\alpha$.
+Its \gc{lean/ResidenceTwinRates.lean\#L9}{coefficients satisfy $\ell_a+\chi\le G$}.
+Indeed $\nu\ell_a\le\alpha(\nu-\lambda)$ and $\nu\chi\le G\lambda$ in the first case.
+In the second use $A\ell_a=\lambda+ky(O+\lambda)/K$ and $\lambda\le\nu$.
+For the growth alternative use $\ell_a\le\alpha$ and $\lambda E\le m(y+E)$.
+
+Put $W=(1+G)E$, $H=W+E$, $M=4H$. In Theorem~\ref{thm:abundance35} use
+$\rho=(y+E)/I$ for the free pool widths $W+\rho E,H$, but $j=(y+E)/(y+E+r)$
+for the transfer share since $vr=\lambda p\le m(y+E)$.
+Take endpoint coefficients $1/y,1/M,1.415/M$. Since $y/j\ge17M/9$, $Mj/y\le0.53$, giving
+\[
+ M\mathcal G\le MW/(2y)+0.53(E/2+H)+1.5H+E/2+1.415(W+\rho E).
+\]
+For $y\le2r$ use $\rho\le0.72$ and $M/y\le1$, otherwise $\rho\le1$ and $M/y\le1/2$.
+Both give \gc{lean/ResidenceTwinGain.lean\#L9}{$1.012\mathcal G<1$} since $W\ge E$,
+so the \gc{lean/ResidenceTwin.lean\#L9}{endpoint argument} applies.
+\end{proof}
+The $13E$ test counts bound regulator and requires neither association constant.
+It compares productive ATP capture with ADP capture and limits transfer catalysis relative to removal-complex exit.
+At $I=26E$ it allows only $50\%$ phosphorylation, at $I=100E$ the range is $13$--$87\%$.
+Unlike the \gc{195_tent_decay.md}{relaxation-time estimate}, this test gives no explicit settling time.
+
+For $m=E=1$ and any $P,Q\ge13$, set all six sensor concentrations to $1/6$, $y=P-1/6$, $r=Q-1/6$.
+The \gc{lean/ResidenceTwinFamily.lean\#L17}{balances and comparisons hold} with rates in reaction order
+\[
+ (12P+4,12P+6,12P+4,1,12P+2,(12P+2)/r,1,12P,(12P+1)/y,6P,6P).
+\]
+Thus \gc{lean/ResidenceTwinFamily.lean\#L50}{every fraction $0<f<1$} occurs for $I\ge\max(13/f,13/(1-f))$
+by taking $P=fI$. Rates vary across this \gc{336_two_pools.md}{synthetic family}, without joint experimental calibration.
 
 \begin{corollary}[A test independent of ADP capture]
 Under the abundance and phosphorylation hypotheses of Theorem~\ref{thm:cycletime}, it suffices that for some $G\ge0$,
