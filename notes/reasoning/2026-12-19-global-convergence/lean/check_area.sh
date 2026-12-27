@@ -32,10 +32,11 @@ if [[ ${1:-} == --global ]]; then
     exit 1
   fi
   export LEAN_PATH="$out:$blocks:$path"
-  for module in SuccessRates SuccessCorner SuccessCost SuccessCone SuccessBody SuccessGauge SuccessLift SuccessMix SuccessStep SuccessProject ChemicalRates ChemicalCost ChemicalCone ChemicalStep ChemicalPair ChemicalBase NineKernel NineEquilibrium NineClosed NineOrder ChemicalGlobal AreaGlobal; do
+  for module in SuccessRates SuccessCorner SuccessCost SuccessCone SuccessBody SuccessGauge SuccessLift SuccessMix SuccessStep SuccessProject ChemicalRates ChemicalCost ChemicalCone ChemicalStep ChemicalPair ChemicalBase NineKernel NineEquilibrium NineClosed NineOrder ChemicalGlobal AreaGlobal RobustLocal RobustLimit; do
     echo "$module"
     lean -j2 -DwarningAsError=true -R "$src" -o "$out/$module.olean" "$src/$module.lean" | tee "$out/$module.log"
   done
+  grep -Fxq "'GlobalEnvZ.Robust.compact_radius' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out/RobustLimit.log"
   for name in local_trap area_global peak_global peak_exists_unique; do
     grep -Fxq "'GlobalEnvZ.Area.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out/AreaGlobal.log"
   done

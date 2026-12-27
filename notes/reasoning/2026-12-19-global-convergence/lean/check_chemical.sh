@@ -94,11 +94,12 @@ if [[ $mode == --slow ]]; then
   blocks=".lake/growth-blocks/$(PYTHONPATH="$blocksrc" python3 -B -c 'import verify_blocks as v; print(v.build_key())')"
   export LEAN_PATH="$out:$blocks:$path"
   python3 -B "$src/../computations/emit_area.py" "$out"
-  for module in AreaData AreaOperators AreaGenerated AreaBody AreaWedge AreaFlow AreaSystem AreaPeak AreaTangent AreaTube AreaInward AreaScore AreaSpeed AreaUniform AreaContact AreaOrbit AreaBasin AreaGlobal AreaMargin AreaChain AreaEnvelope AreaSupply AreaNormalized AreaSlow AreaAll DoseShape AreaDose; do
+  for module in AreaData AreaOperators AreaGenerated AreaBody AreaWedge AreaFlow AreaSystem AreaPeak AreaTangent AreaTube AreaInward AreaScore AreaSpeed AreaUniform AreaContact AreaOrbit AreaBasin AreaGlobal RobustLocal RobustLimit AreaMargin AreaChain AreaEnvelope AreaSupply AreaNormalized AreaSlow AreaAll DoseShape AreaDose; do
     dir="$src"
     case "$module" in AreaOperators|AreaGenerated) dir="$out" ;; esac
     lean -j2 -DwarningAsError=true -R "$dir" -o "$out/$module.olean" "$dir/$module.lean" | tee "$out/$module.log"
   done
+  grep -Fxq "'GlobalEnvZ.Robust.compact_radius' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out/RobustLimit.log"
   for name in no_peak Chain.exclude Chain.envelope Support.slow_peak slow_global all_growth slow_delivery Across.titration; do
     grep -Fxq "'GlobalEnvZ.Area.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out"/*.log
   done
