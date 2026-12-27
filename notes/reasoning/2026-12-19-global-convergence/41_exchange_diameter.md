@@ -72,3 +72,7 @@ In fact $Z\le0$, $T=u_6-u_2+g$, $W=u_5-u_6$.
 Reflection covers all remaining orientations. This proves the result
 including equality. The non-strict pair bounds give the stated
 exponential rate on fixed classes for strict (1).
+
+The global stability statement and a stronger joint estimate are
+formalized in [284](284_exchange.md). The separate exponential rate
+in the last paragraph remains analytical here.
