@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo cf5d883c02ddfeef17d407caf6cf4851ca2d27fc/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo aaaf547e99ead2b70667113d5170e3824b9f4f25/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -9801,38 +9801,38 @@ ATP capture, autophosphorylation and total EnvZ change together with $b$, so the
 
 \begin{theorem}[Independent variation of both association rates]
 For $m>0$ use $1/m$ as the time unit, dividing all kinetic constants including $b,k$ by $m$.
-In these units assume positive rates and totals with $J=n\ge30$ and $I\ge nE$. Require
+In these units assume positive rates and totals with $J=n\ge30$, $I\ge nE$, $D,U\le1$ and
 \[
- (A,B,N,O)=(0.1,0.21,1,10),\qquad
- 0\le C-n\le3,\quad 0\le F-n\le1,\quad D,U\le1.
+ A\le0.1,\quad B\le0.21,\quad K=N+O\le11,\quad 8\le O\le10,\quad
+ 0\le C-n\le3,\quad 0\le F-n\le1.
 \]
 For \gc{lean/NetPhysical.lean\#L12}{every $b,k>0$} the equilibrium is globally asymptotically stable, with uniform attraction on compact sets of nonnegative starts at fixed parameters.
-If also $32\le n\le32.5$, $35\le I/E\le35.2$ and $bE\ge20$, then
+If also $32\le n\le32.5$, $35\le I/E\le35.2$, $B\ge0.2$ and $bE\ge20$, then
 \gc{lean/NetPhysical.lean\#L22}{for every $k>0$}
 \[
- 0.24\le(y_*+h_*)/I\le0.30,\qquad (2/3)kEa_*\le h_*\le0.9kEa_* .
+ 0.24\le(y_*+h_*)/I\le0.30,\qquad (2/3)kEa_*\le h_*\le(6/5)kEa_* .
 \]
 \end{theorem}
 \begin{proof}
 Omitting stars, the \gc{lean/NetBudget.lean\#L22}{equilibrium balances} give
 \[
  \begin{gathered}Cz=(D+F+1)t,\quad Ft=(n+1)c+p,\quad bpr=(U+n+1)c,\\
- 1.1a+h=0.21z,\quad uy=12h,\quad y+11h=nc,\end{gathered}
+ (A+1)a+h=Bz,\quad uy=(K+1)h,\quad y+(O+1)h=nc,\end{gathered}
 \]
 where $u=ka_*$ and $q=bp_*$. Thus $t\ge c$, $z\ge0.9t$, $E\ge2.9c$ and $q\le3/5$ since $r\ge I-(n+1)c\ge5I/8$.
 If $nu\ge8$, then $y\le1.5nh$, hence $c\le2h\le0.42z$.
 Using $nz\le1.1[(n+1)c+p]$ gives $(n+2)c\le p$ and \gc{lean/NetRatio.lean\#L11}{$bI\le2$}.
-On stationary support the \gc{lean/NetRegime.lean\#L28}{inventory bound} gives $r\ge5I/8$ since $nT\ge2.8$.
+On stationary support the \gc{lean/NetRegime.lean\#L30}{inventory bound} gives $r\ge5I/8$ since $nT\ge2.8$.
 
 Write $V=-W=\Delta(y+h)$, $G=\Delta a$, $P=\Delta c$, $Q=Z+P$, $g=br$ and $s=ky$ at the current state.
 The \gc{lean/NetRaw.lean\#L20}{deviation equations} are
-\[
+{\small\[
 \begin{aligned}
- \dot X&=0.21Y-1.21X-0.1G,&\dot Y&=C(X-Y)+D(Z-Y)+nP-Y,\\
- \dot Z&=F(Y-Z)+nP-Z,&\dot V&=nP-10X+10G-V,\\
- \dot G&=0.21Y+(10.79+u)X-(12.1+u+s)G-uV,&\dot P&=-gQ-q(V+P)-(U+n+1)P .
+ \dot X&=B(Y-X)-X-AG,&\dot Y&=C(X-Y)+D(Z-Y)+nP-Y,\\
+ \dot Z&=F(Y-Z)+nP-Z,&\dot V&=nP-OX+OG-V,\\
+ \dot G&=BY+(K-B+u)X-(K+1+A+u+s)G-uV,&\dot P&=-gQ-q(V+P)-(U+n+1)P .
 \end{aligned}
-\]
+\]}
 Put $V_0=V/n$. Completing squares using the bounds on $C-n,D,F-n$ gives
 \gc{lean/NetResidual.lean\#L17}{the first two estimates} below and, when $g/n\ge15/8$, \gc{lean/NetDrive.lean\#L21}{the third}.
 \[
@@ -9846,41 +9846,45 @@ Indeed the excess numerator in the last estimate is bounded by
 $(F-n)Q(Y-Z)+(q+U)QZ-(1+q+U)Q^2\le Y^2/2+Z^2$.
 
 For $nu\le8$ take $2\mathcal L=V_0^2+\alpha X^2+(\beta Y^2+\gamma Z^2+3M^2)/n+G^2/25$.
-Use $(\alpha,\beta,\gamma,M)=(8,2,1.5,P)$ if $bI\le3n$ and $(14,3,3,Q)$ otherwise.
+Use $(\alpha,\beta,\gamma,M)=(8,2,1.5,P)$ if $bI\le3n$ and $(11,3,3,Q)$ otherwise.
 The \gc{lean/NetRemainder.lean\#L15}{$V_0,X,G$ contribution} to $\dot{\mathcal L}+V_0^2/8$ is at most
 \[
- V_0P-V_0^2/2+(0.25-1.21\alpha)X^2-0.364G^2
- +(0.4316-0.1\alpha)XG+0.0084YG+0.21\alpha XY
+ V_0P-V_0^2/2+(1/4+\alpha^2/90-\alpha)X^2+(0.0525\alpha+0.002)Y^2 .
 \]
-by allocating $V_0^2/8,V_0^2/4$ to the $X,G$ cross terms and dropping the $s$ loss.
+Indeed allocate $V_0^2/8,V_0^2/4$ to the $X,G$ cross terms, whose coefficients have magnitude at most $1/3$.
+Use $uXG/25\le0.006(X^2+G^2)$ and $BX(Y-X)\le0.0525Y^2$.
+Of the initial $G^2$ loss of at least $9/25$, allocate $0.23$ and $0.01$ to the two
+\gc{lean/NetWidth.lean\#L21}{remaining cross terms}, using $|(K-B)/25-\alpha A|\le\alpha/10$ and $B/25\le0.0084$.
 In the first case use $P\dot P/n\le-(g/n)PQ-qV_0P-P^2$ and
 $(1-3q)V_0P\le(V_0^2+P^2)/2$. In the second $g/n\ge15/8$, so use the third estimate and
 $(1-3q)V_0Q-V_0Z\le V_0^2/2+Q^2+Z^2$.
-\gc{lean/NetPanel.lean\#L21}{Completing squares} in $G,X,M,Z$ leaves a nonpositive multiple of $Y^2$, checking $g/n=0,3$ and interpolating in the \gc{lean/NetNormal.lean\#L33}{first case}.
+\gc{lean/NetPanel.lean\#L32}{Completing squares} in $X,M,Z$ leaves a nonpositive multiple of $Y^2$, checking $g/n=0,3$ and interpolating in the \gc{lean/NetNormal.lean\#L33}{first case}.
 
 For $nu\ge8$ we have $g\le2$. Take
-$2\mathcal L=V^2+1400X^2+500(Y^2+Z^2)/n+2nP^2+wG^2$ with $w=\min(200,10/u)$, $j=wu$.
-Put $\tau=0$ if $j=10$ and $100$ otherwise. The mixed terms in $V$ cost at most $7V^2/8+(nP)^2/2+200X^2+\tau G^2$ by squares.
-Using $500YP+(500-2ng)ZP\le1.5(nP)^2+95(Y^2+Z^2)$ gives
+$2\mathcal L=V^2+1400X^2+500(Y^2+Z^2)/n+2nP^2+wG^2$ with $w=\min(150,O/u)$, $j=wu$.
+Put $\tau=0$ if $j=O$ and $100$ otherwise. The mixed terms in $V$ cost at most $7V^2/8+(nP)^2/2+200X^2+\tau G^2$ by squares.
+Put $d=wK+j$ and $\ell=w(K-B)+j-1400A$. Since $w=150$ if $j<O$, we have
+$8\le d\le1660$ and $-132\le\ell\le d$. Thus $\ell^2\le2200d$.
+Using $BYG\le G^2/3+Y^2/30$ and $w/3\le w-\tau$ gives the \gc{lean/NetPetite.lean\#L23}{bound}
 \[
-\begin{aligned}
- -\dot{\mathcal L}-V^2/8\ge{}&(12.1w+j-\tau)G^2+1469X^2+395(Z^2+Y^2)\\
- &-(10.79w+j-140)XG-0.21wYG-794XY-500ZY .
-\end{aligned}
+ \ell XG+wBYG\le550X^2+5Y^2+(w(K+1+A)+j-\tau)G^2.
 \]
-\gc{lean/NetSpare.lean\#L12}{Nonnegativity} follows by squares at
-\gc{lean/NetPetite.lean\#L16}{$(w,j,\tau)=(0,10,0),(200,10,0),(200,0,100),(200,10,100)$}
-and interpolating on the two segments. Either way stationarity forces zero mean square $V$, so
+Now $500YP+(500-2ng)ZP\le1.5(nP)^2+95(Y^2+Z^2)$ since both coefficients have magnitude at most $50n/3$.
+Again using $BX(Y-X)\le0.0525Y^2$ gives by \gc{lean/NetSpare.lean\#L26}{completing squares}
+\[
+ -\dot{\mathcal L}-V^2/8\ge625X^2+395Z^2+316.5Y^2-500XY-500ZY\ge0 .
+\]
+Either way stationarity forces zero mean square $V$, so
 \gc{lean/NetWhole.lean\#L11}{stationary polarization} gives stability.
 
-For the \gc{lean/NetCells.lean\#L12}{35-fold prediction}, $z\ge13t/14$ and $1.1(a+h)\ge0.21z$ give the upper bound via $y+h\le nc$.
+For the \gc{lean/NetCells.lean\#L12}{35-fold prediction}, $z\ge13t/14$ and $1.1(a+h)\ge0.2z$ give the upper bound via $y+h\le nc$.
 Thus $r\ge23E$ and $460p\le34.5c$. Substitute $32(t-c)\le c+p$, $32z\le35t$ and $h\le a+h\le0.21z$ in
-$E=a+h+z+t+p+c$ and $y+h=nc-10h$ for the lower bound. Now $8E\le y\le10.8E$ and $uy=12h$ give the ratio.
+$E=a+h+z+t+p+c$ and $y+h\ge nc-10h$ for the lower bound. Now $8E\le y\le10.8E$ and $9h\le uy\le12h$ give the ratio.
 \end{proof}
-At $(E,I,n,C,F,D,U)=(3.2,500,130,133,131,1,1)$ and \gc{lean/NetIndependent.lean\#L44}{$b\ge10$}
+At $(A,B,N,O)=(0.1,0.21,1,10)$, $(E,I,n,C,F,D,U)=(3.2,500,130,133,131,1,1)$ and \gc{lean/NetIndependent.lean\#L44}{$b\ge10$}
 the corresponding bounds are $0.24\le(y_*+h_*)/I\le0.28$ and $9.5ka_*\le h_*\le(35/3)ka_*$.
 In both examples removal-complex occupancy relative to free ADP-bound EnvZ can vary without bound while total phosphorylation stays in a narrow range.
-The \gc{318_turnover_band.md}{turnover comparison} allows faster delivery relative to dilution as OmpR excess increases.
+The \gc{318_turnover_band.md}{turnover comparison} allows every rate to vary within inequalities. Greater OmpR excess permits faster delivery relative to dilution.
 The separate abundance and phosphorylation measurements do not establish these constructed kinetic assumptions or a common relaxation time.
 
 \Needspace{15\baselineskip}
