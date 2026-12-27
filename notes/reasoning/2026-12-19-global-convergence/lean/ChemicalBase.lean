@@ -29,6 +29,11 @@ def Config.shape (q : Config k) : Success.Shape where
   ρ := 1+(k 6+q.v)/k 7
   delta := div_pos (q.pos 4) (add_pos (q.pos 3) (q.pos 2))
   rho := le_add_of_nonneg_right (div_pos (add_pos_of_pos_of_nonneg (q.pos 6) q.vp) (q.pos 7)).le
+  b := 1
+  l := 1
+  low := le_rfl
+  high := le_rfl
+  small := q.test.small
   α := k 2*k 4/(k 1*(k 3+k 4))
   β := k 10/K k
   θ := k 3/(k 3+k 4)

@@ -15,7 +15,7 @@ theorem corrected {a z t w c q j b : ℝ} (ht : Trap p.d w a z t c)
   have hy : p.costOf y ≤ 1 := by
     apply gauge_le_one_of_mem
     apply p.atom
-    exact Or.inl ⟨by unfold base; simp [y,vec]; constructor <;> norm_num,by simp [W,y,vec]⟩
+    exact Or.inl ⟨by unfold base; simp [y,vec]; constructor <;> norm_num; exact zero_le_one.trans (p.low.trans p.high),by simp [W,y,vec]⟩
   have hu : p.costOf u ≤ 1 := by
     apply gauge_le_one_of_mem
     apply p.atom

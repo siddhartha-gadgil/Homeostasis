@@ -80,6 +80,28 @@ theorem difference (k : Rates) (m E R : ℝ) (ht : envzCons y = envzCons x) :
   ext i
   fin_cases i <;> simp [pick,velocity,envz_field,base,vec,update,K,hp,hy] <;> ring!
 
+/-- Either exact factorization of the bilinear transfer term is admissible.
+With reverse true the free regulator coefficient is frozen at equilibrium. -/
+def oriented (reverse : Bool) (k : Rates) (x y : Species) : X →L[ℝ] X :=
+  frozen k (k 8*x 6) (k 5*(if reverse then x else y) 4)
+    (k 5*(if reverse then y else x) 3) (k 8*y 0)
+
+theorem oriented_difference (reverse : Bool) (k : Rates) (m E R : ℝ)
+    (ht : envzCons y = envzCons x) :
+    pick (velocity k m E R y - velocity k m E R x) =
+      oriented reverse k x y (pick (y-x)) - m • pick (y-x) := by
+  cases reverse
+  · exact difference k m E R ht
+  have h0 := congrFun ht 0
+  simp [envzCons] at h0
+  have hp : y 3 = x 0+x 1+x 2+x 3+x 5+x 7-y 0-y 1-y 2-y 5-y 7 := by linarith
+  have h1 := congrFun ht 1
+  simp [envzCons] at h1
+  have hy : y 6 = x 4+x 5+x 6+x 7-y 4-y 5-y 7 := by linarith
+  rw [oriented,frozen_apply]
+  ext i
+  fin_cases i <;> simp [pick,velocity,envz_field,base,vec,update,K,hp,hy] <;> ring!
+
 #print axioms secant_step
 #print axioms difference
 end

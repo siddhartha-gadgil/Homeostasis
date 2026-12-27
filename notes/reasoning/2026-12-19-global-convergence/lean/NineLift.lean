@@ -7,7 +7,7 @@ def vec (a z t h w c : ℝ) : X := ![a,z,t,h,w,c]
 namespace Shape
 variable (p : Shape) {a z t h w c : ℝ}
 
-theorem cost_base (hx : Cone p.g p.s a z t h w c) :
+theorem cost_base (hx : LiftedCone p.b p.l p.g p.s a z t h w c) :
     p.costOf (vec a z t h w c) ≤ (1+p.α)*a+z+p.θ*t+(1+p.α+p.β)*h+w :=
   p.base_cost (x := vec a z t h w c) hx
 
@@ -37,21 +37,27 @@ theorem cost_trap (hx : Trap p.d w a z t c) :
   rw [he,p.scale,abs_of_pos hw]
   exact mul_le_of_le_one_right hw.le (gauge_le_one_of_mem (p.atom hv))
 
-theorem bind_output (hx : Cone p.g p.s a z t h w c) :
+theorem bind_output (hx : LiftedCone p.b p.l p.g p.s a z t h w c) :
     p.costOf (vec (a+h+w) z t (-w) w c) ≤
       (1+p.α)*a+z+p.θ*t+(1+p.α+p.β)*h+w := by
   obtain ⟨ha,hz,ht,hh,hw,hl,hu⟩ := hx
   have hg := mul_nonneg p.gp.le hh
   have hs := mul_nonneg p.sp.le hh
+  have hlp := zero_le_one.trans p.low
+  have hbp := hlp.trans p.high
+  have hm := mul_nonneg hbp hg
+  have hn := mul_nonneg hlp hs
+  have hu₁ := mul_nonneg hbp (add_nonneg (add_nonneg ha hh) hz)
+  have hu₂ := mul_nonneg hlp ht
   let x := vec (a+h) (z+p.g*h) (t+p.s*h) 0 0 (min c 0)
   let y := vec 0 (p.g*h) (p.s*h) 0 0 0
   let u := vec w 0 0 (-w) w (max c 0)
-  have hx' : Cone p.g p.s (a+h) (z+p.g*h) (t+p.s*h) 0 0 (min c 0) := by
+  have hx' : LiftedCone p.b p.l p.g p.s (a+h) (z+p.g*h) (t+p.s*h) 0 0 (min c 0) := by
     refine ⟨add_nonneg ha hh,by simpa,by simpa,le_rfl,le_rfl,?_,min_le_right _ _⟩
     rcases le_total c 0 with h'|h'
     · rw [min_eq_left h']; linarith
     · rw [min_eq_right h']; linarith
-  have hy : Cone p.g p.s 0 (p.g*h) (p.s*h) 0 0 0 :=
+  have hy : LiftedCone p.b p.l p.g p.s 0 (p.g*h) (p.s*h) 0 0 0 :=
     ⟨le_rfl,by simpa,by simpa,le_rfl,le_rfl,by linarith,le_rfl⟩
   have hu' : Trap p.d w w 0 0 (max c 0) :=
     ⟨hw,le_rfl,le_rfl,by ring,mul_nonneg p.dp.le hw,le_max_right _ _,max_le hu hw⟩

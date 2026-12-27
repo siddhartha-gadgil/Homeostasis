@@ -17,6 +17,11 @@ structure Shape where
   d : ℝ
   g : ℝ
   s : ℝ
+  b : ℝ
+  l : ℝ
+  low : 1 ≤ l
+  high : l ≤ b
+  small : g+s < 1
   ap : 0 < α
   bp : 0 < β
   tp : 0 < θ
@@ -30,7 +35,7 @@ variable (p : Shape)
 
 def W (x : X) := (1+p.α)*x 0+x 1+p.θ*x 2+(1+p.α+p.β)*x 3+x 4
 
-def base (x : X) := Cone p.g p.s (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)
+def base (x : X) := LiftedCone p.b p.l p.g p.s (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)
 def top (x : X) := x 3 = -1 ∧ x 4 = 1 ∧ Trap p.d 1 (x 0) (x 1) (x 2) (x 5)
 def atoms := {x | (p.base x ∧ p.W x ≤ 1) ∨ p.top x}
 def ball := closedConvexHull ℝ (p.atoms ∪ -p.atoms)
@@ -54,8 +59,11 @@ theorem bounded : Bornology.IsBounded p.atoms := by
   have hp : 0 < b := by unfold b; positivity
   have hg := p.gp
   have hs := p.sp
-  refine isBounded_iff_forall_norm_le.mpr ⟨5+b+p.g+p.s,fun x hx => ?_⟩
-  apply (pi_norm_le_iff_of_nonneg (by positivity : 0 ≤ 5+b+p.g+p.s)).mpr
+  have hl := zero_lt_one.trans_le p.low
+  have hB := hl.trans_le p.high
+  have hb0 := mul_nonneg hl.le hp.le
+  refine isBounded_iff_forall_norm_le.mpr ⟨5+b+p.g+p.s+p.b+p.l*b,fun x hx => ?_⟩
+  apply (pi_norm_le_iff_of_nonneg (by positivity : 0 ≤ 5+b+p.g+p.s+p.b+p.l*b)).mpr
   intro i
   rw [Real.norm_eq_abs]
   rcases hx with ⟨hc,hw⟩|⟨hh,hw,ha,hz,ht',hm,_,hl,hr⟩
@@ -68,6 +76,9 @@ theorem bounded : Bornology.IsBounded p.atoms := by
     have h₂ := mul_le_of_le_one_right hs.le hh
     have h₃ := mul_nonneg hg.le hc.h0
     have h₄ := mul_nonneg hs.le hc.h0
+    have hb' := mul_le_of_le_one_right hB.le
+      (show x 0+x 1+x 3 ≤ 1 by linarith [hc.w0])
+    have hl' := mul_le_mul_of_nonneg_left (show x 2 ≤ b by linarith) hl.le
     obtain ⟨_,_,_,_,_,_,_⟩ := hc
     fin_cases i <;> norm_num <;> apply abs_le.mpr <;> constructor <;> linarith
   · fin_cases i <;> norm_num <;> apply abs_le.mpr <;> constructor <;> linarith
@@ -84,6 +95,8 @@ theorem neighborhood : p.ball ∈ 𝓝 (0 : X) := by
   have hb := p.bp
   have hg := p.gp
   have hs := p.sp
+  have hl := zero_lt_one.trans_le p.low
+  have hB := hl.trans_le p.high
   have hr : 0 < r := by unfold r; positivity
   let z : X := ![r,r,r,r,r,0]
   have hw : p.W z < 1 := by
@@ -99,7 +112,7 @@ theorem neighborhood : p.ball ∈ 𝓝 (0 : X) := by
       aux (fun x => x 1+p.g*x 3) (by fun_prop) (by simp [z]; positivity),
       aux (fun x => x 2+p.s*x 3) (by fun_prop) (by simp [z]; positivity),
       aux (fun x => x 3) (by fun_prop) hr,aux (fun x => x 4) (by fun_prop) hr,
-      aux (fun x => x 0+x 1+x 2+x 3+x 5) (by fun_prop) (by simp [z]; positivity),
+      aux (fun x => p.b*(x 0+x 1+x 3)+p.l*x 2+x 5) (by fun_prop) (by simp [z]; positivity),
       aux (fun x => x 4-x 5) (by fun_prop) (by simpa [z]),hw']
       with x a b c d e f g w
     exact Or.inl ⟨⟨a.le,b.le,c.le,d.le,e.le,f.le,(sub_pos.mp g).le⟩,w.le⟩

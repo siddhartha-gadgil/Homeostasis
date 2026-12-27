@@ -14,7 +14,7 @@ theorem frozen_drift (hk : Witness k) (G H M : ℝ) (x : X) :
 
 private theorem scalar {a z t h c r A B C D F O U J G H : ℝ}
     (hA : 0 < A) (hb : 0 < B) (hc : 0 < C) (hd : 0 < D) (hf : 0 < F)
-    (ho : 0 < O) (hu : 0 < U) (hj : 0 < J) (hg : 0 ≤ G) (hh : 0 < H)
+    (ho : 0 < O) (hu : 0 < U) (hj : 0 < J) (hg : 0 ≤ G) (hh : 0 ≤ H)
     (hy : -h-c-r = 0) (hz : B*z = A*a) (ht : (D+F)*t = C*z)
     (he : J*c = F*t) (hw : O*h = J*c)
     (eq : G*(-a-z-t-h-c)+H*r = (U+J)*c) :
@@ -26,7 +26,7 @@ private theorem scalar {a z t h c r A B C D F O U J G H : ℝ}
       have hc' := pos_of_mul_pos_right (he.symm ▸ mul_pos hf ht' : 0 < J*c) hj.le
       have hf' := pos_of_mul_pos_right (hw.symm ▸ mul_pos hj hc' : 0 < O*h) ho.le
       linarith only [eq,mul_nonpos_of_nonneg_of_nonpos hg (show -a-z-t-h-c ≤ 0 by linarith),
-        mul_neg_of_pos_of_neg hh (show r < 0 by linarith),mul_pos (add_pos hu hj) hc']
+        mul_nonpos_of_nonneg_of_nonpos hh (show r ≤ 0 by linarith),mul_pos (add_pos hu hj) hc']
     · exact hp.symm
     · have hz' := neg_of_mul_neg_right (hz.symm ▸ mul_neg_of_pos_of_neg hA hp : B*z < 0) hb.le
       have ht' := neg_of_mul_neg_right
@@ -34,7 +34,7 @@ private theorem scalar {a z t h c r A B C D F O U J G H : ℝ}
       have hc' := neg_of_mul_neg_right (he.symm ▸ mul_neg_of_pos_of_neg hf ht' : J*c < 0) hj.le
       have hf' := neg_of_mul_neg_right (hw.symm ▸ mul_neg_of_pos_of_neg hj hc' : O*h < 0) ho.le
       linarith only [eq,mul_nonneg hg (show 0 ≤ -a-z-t-h-c by linarith),
-        mul_pos hh (show 0 < r by linarith),mul_neg_of_pos_of_neg (add_pos hu hj) hc']
+        mul_nonneg hh (show 0 ≤ r by linarith),mul_neg_of_pos_of_neg (add_pos hu hj) hc']
   rw [ha,mul_zero] at hz
   have h₁ := (mul_eq_zero.mp hz).resolve_left hb.ne'
   rw [h₁,mul_zero] at ht
@@ -45,7 +45,7 @@ private theorem scalar {a z t h c r A B C D F O U J G H : ℝ}
   have h₃ := (mul_eq_zero.mp hw).resolve_left ho.ne'
   exact ⟨ha,h₁,h₂,h₃,h₄,by linarith⟩
 
-theorem injective (hk : Witness k) {G H M : ℝ} (hg : 0 ≤ G) (hh : 0 < H) (hm : 0 < M) :
+theorem injective (hk : Witness k) {G H M : ℝ} (hg : 0 ≤ G) (hh : 0 ≤ H) (hm : 0 < M) :
     Function.Injective (frozen k (Lmax k) G H M) := by
   intro x y he
   have hz := sub_eq_zero.mpr he
