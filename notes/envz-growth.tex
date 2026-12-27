@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo fa0f7cc43e0ee8e4354a3990819c7e82a41b4712/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 6ee0511cf834ea67049bc39a449bb78596f2cbef/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -2935,6 +2935,41 @@ Transfer association can be arbitrarily fast. At slow binding, the
 \gc{363_all_pools.md}{catalytic cutoff} decreases in proportion to $k_6E$.
 The preceding excess test can still allow $k_6E\to0$ at fixed $k_8$ when OmpR is abundant.
 Neither test specifies output or settling time.
+
+\begin{theorem}[A planar obstruction at slow transfer]
+Fix $k_1,\ldots,k_5,k_{10},k_{11}>0$ and $0<l\le M$. There are
+\gc{lean/NetSlowCorePlaneFailure.lean\#L15}{$\delta,K>0$} such that if
+$l\le k_9E\le M$, $k_8<\delta$ and global asymptotic stability fails
+under the preceding conventions, some nonsingleton compact invariant core embeds
+in the plane by $(u,c)=(y+h,c)$. On this core, with $X=(a,z,t,h)$,
+\[
+ \|\Delta X\|_1\le Kk_8(|\Delta u|+|\Delta c|).
+\]
+\end{theorem}
+\begin{proof}
+In the preceding two growth ranges one may
+\gc{lean/NetSlowCoreAllPools.lean\#L24}{replace $\ell$ by $\min(1,\max(m,k_6E))$} since
+in the low range $m<\ell$ forces $k_6E>m$.
+Thus along failures as $k_8\to0$, $m+k_6E=O(k_8)$.
+For every fixed $L>0$, the \gc{lean/NetSlowCorePlaneBounds.lean\#L33}{exit and reserve tests}
+then force $k_7+k_8<L$ and $k_6I<L+k_6(E+H)$ with $H$ the first output ceiling.
+Since $k_6H\le(k_9H/l)k_6E$, we obtain
+\gc{lean/NetSlowCorePlaneLimit.lean\#L16}{$m+k_7+k_8+2k_6(E+I)\to0$}.
+
+On a nonsingleton core supplied by failure maximize
+$D_X^2-\lambda^2[(\Delta u)^2+(\Delta c)^2]$ with the same sensor norm and
+$\lambda=T_0(m+k_8)$. At a positive maximum the signed support $F$ of $D_X$
+satisfies $\partial F\le-QD_X$ as before. For sufficiently small $k_8$,
+\gc{lean/NetSlowCorePlaneForces.lean\#L16}{both} $\lambda|\partial\Delta u|$ and
+$\lambda|\partial\Delta c|$ are at most $QD_X/4$, since the
+\gc{lean/NetSlowCorePlaneRows.lean\#L15}{complex term} costs at most
+$[k_7+k_8+2k_6(E+I)]D_X$. The supported derivative is strictly negative,
+so the \gc{lean/NetSlowCorePlane.lean\#L42}{maximum is nonpositive}.
+Now $\lambda=O(k_8)$ gives the bound, and conservation gives a
+\gc{lean/NetSlowCorePlaneGraph.lean\#L55}{continuous inverse} on the image.
+\end{proof}
+Pooled OmpR-P and transfer complex occupancy would distinguish all states of this core.
+The \gc{364_planar_failure.md}{projection} neither describes arbitrary transients nor excludes a cycle.
 
 \page{All protein totals near equal rates}
 \label{sec:equal}
