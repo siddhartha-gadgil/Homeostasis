@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo ab33833f4b134ac31cbf45b7002eeecc1e8216bd/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo fa5ba0b5ad9c68e2f107d078dfc72eaa1d5cf248/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -1973,7 +1973,7 @@ hold with the same admissible starts whenever
  \max\{k_6 E,mE/I\}<\rho,\qquad
  \rho=\frac{\Lambda(I)}{1+k_9 w_+(2V+\ell)I/w}.
 \]
-This \gc{lean/NetWeakCaptureGlobal.lean\#L41}{positive cutoff} is
+This \gc{lean/NetWeakCaptureGlobal.lean\#L81}{positive cutoff} is
 \gc{lean/NetWeakCaptureUniform.lean\#L17}{independent of $k_6,E,m$}.
 \end{theorem}
 \begin{proof}
@@ -1998,7 +1998,7 @@ Keep $\rho$ and $\Lambda=\Lambda(I)$ above. In fixed units define new weights an
  H&=(1+k_{10}/k_{11})Ik_9(2f+1),\qquad T=\min\{\rho,q/(\ell+H)\}.
 \end{aligned}
 \]
-The same \gc{lean/NetAllCaptureGlobal.lean\#L65}{global asymptotic stability conclusion}
+The same \gc{lean/NetAllCaptureGlobal.lean\#L71}{global asymptotic stability conclusion}
 holds for every $m\ge0$ with the preceding closed convention if
 \[
  k_6E<\sigma=\min\{\Lambda,T/(1+k_9I/\Lambda)\}.
@@ -2008,7 +2008,7 @@ This \gc{lean/NetAllCaptureGlobal.lean\#L18}{positive cutoff} is
 \end{theorem}
 \begin{proof}
 For $k_9E<\Lambda$ the cut projection applies directly. Otherwise $I/E\le k_9I/\Lambda$
-gives \gc{lean/NetAllCaptureScale.lean\#L14}{$k_6(I+E)<T$}.
+gives \gc{lean/NetAllCaptureScale.lean\#L74}{$k_6(I+E)<T$}.
 The previous theorem handles $mE<I\rho$. In the remaining case $m>0$ and
 \gc{lean/NetAllCaptureSupply.lean\#L30}{$k_9a+m\ge q$} on every compact invariant core.
 Indeed for $m\le1$ successive minima give $(k_2+k_3+1)\min z\ge mE$
@@ -2032,6 +2032,25 @@ The analytical Theorem~\ref{thm:slowtransfer} gives broader kinetic uniformity f
 $k_6(E+I)k_8/(k_7+k_8)$ is small. Here Lean certifies stability without requiring small $k_6I$.
 The \gc{358_all_growth_capture.md}{explicit cutoff} can be conservative and depends on $I$ and the other
 rates, whereas Corollary~\ref{cor:lowdose} gives uniformity over five rates within a closed profile family.
+
+\begin{corollary}[Joint variation of both binding rates and both totals]
+Fix $M>0$ and let the nine first-order rates vary independently in $[u,v]\subset(0,\infty)$.
+There is \gc{lean/NetAllCaptureBox.lean\#L14}{one $\sigma_0>0$} such that $k_9I\le M$ and
+$k_6E<\sigma_0$ give the preceding stability conclusion for all positive associations and totals
+and every $m\ge0$, with the same closed convention.
+\end{corollary}
+\begin{proof}
+Use $R=M/k_9\ge I$ in the \gc{lean/NetAllCaptureGlobal.lean\#L29}{cutoff formula}.
+Split at $mE=R\rho(R)$. Both free pools are bounded by $R$ in the
+\gc{lean/NetWeakCaptureGlobal.lean\#L41}{low supply estimate}, and replacing $I$ by $R$ bounds
+the \gc{lean/NetAllCaptureScale.lean\#L14}{high supply costs} from above.
+Since only $k_9R$ enters, one can \gc{lean/NetAllCaptureNormalize.lean\#L40}{evaluate the formula}
+at $k_6=k_9=1$, $R=M$ without changing the actual threshold $Y$.
+The \gc{lean/NetAllCaptureRange.lean\#L15}{continuous positive cutoff} has a positive minimum on the box.
+\end{proof}
+Here $k_9I$ bounds removal binding per ADP-bound EnvZ. Its ceiling need not be small,
+though the \gc{359_rate_ranges.md}{transfer cutoff} depends on it and may be very small.
+Neither abundance ratio nor association constant requires a separate bound.
 
 \subsection*{Fast capture even when free acceptor is scarce}
 Near the closed threshold almost all OmpR can carry phosphate.
