@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 77293e6c9154b984dd1cbad07b278faf8329ef40/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 29371a8030a44f96dc2355c20f20b62546dd8d4f/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5430,6 +5430,66 @@ Once the transfer complex forms, increasing $J$ shortens its residence time $1/(
 $J/(U+J+m)$ of delivering phosphate. Encounters can still be rare. The following test compares $J$ with the common rate
 of seven other steps while allowing the encounter rate $g=br_*$ to vary independently.
 
+\begin{theorem}[Rapid delivery with fixed norm generators]\label{thm:fixeddelivery}
+Set $A=B=C=D=F=N=O=1$, $J\ge1$. At a positive equilibrium write $g=br_*$ and $L=ky_*$.
+Any one of
+\[
+ J\le2,\qquad U\ge(g-1)(J-1),\qquad U\le g
+\]
+gives global asymptotic stability and uniform attraction on compact admissible sets.
+On prescribed totals some norm of the error decays at least as fast as
+$\exp[-(m-2(L-1)_+)\tau]$. The exponent coefficient is strictly positive when $m>0$.
+For $1\le J\le2$ or $(J-2)(U-1)\le1$ the result holds for all $b,k,E,I>0$
+and $m\ge0$, requiring $I>Y$ at zero growth with the usual exclusion of $P_0$.
+\end{theorem}
+
+For example $J=3$ allows every $0<U\le2$ without measuring free OmpR. For $1\le J\le2$
+even the dissociation rate is unrestricted. Thus stability can persist both when nearly
+all encounters deliver phosphate and when most dissociate, with quite different fluxes.
+
+\begin{proof}
+The \gc{140_rapid_delivery.md}{first argument} treats $J\ge1$ and $U\ge(g-1)(J-1)$. For $g>1$
+change $c$ to $c/g$ keeping $w=c+r$ fixed. This replaces $(g,J,U)$ by $(1,gJ,U-(g-1)(J-1))$ with a nonnegative
+last entry. The binding replacement for the regulator becomes a convex combination of that replacement and setting $c$ to
+zero. For $J\ge2$, $g\ge1$ and $U\le g$ an alternative construction starts at $g=1$, $J=2$ and $U=0,1$.
+Two additional maps allow increases of $g$ alone or of $g$ and $U$ together. Increasing $J$ further uses the map
+transferring the deviation in $c$ to $z$ at fixed $r$. The \gc{computations/verify_rapid_delivery.py}{exact checks}
+cover \gc{computations/slow_capture.json}{227},
+\gc{computations/moderate_capture.json}{226} and
+\gc{computations/rapid_delivery.json}{241} opposite pairs of
+generators for $0\le g\le1/2$, $1/2\le g\le1$ and the alternative construction respectively.
+
+Write $P$ for the capture generator and $D_c$ for dissociation of $c$.
+For $1\le J\le2$ the remaining case has $g\ge1$ and $U\le(g-1)(J-1)\le g-1$. The extra generators
+can therefore be taken to be $P$ and $(P+D_c)/2$. For $J\le2$ the equilibrium bound also gives $ky_*\le1$.
+The \gc{computations/verify_delivery_middle.py}{rational checks} on $[1,3/2]$ and $[3/2,2]$ use
+\gc{computations/delivery_lower.json}{222} and
+\gc{computations/delivery_upper.json}{235} opposite pairs,
+with 1335 and 1400 distinct nonzero images respectively.
+
+The balances $(2+m)t_*=(1+m)a_*+mh_*$, $(1+m)h_*\le Jc_*$,
+$(J+m)c_*\le t_*$ and $La_*=(2+m)h_*$ give
+\[
+ (2+2m+m^2)h_*+(2+m)mc_*\le(1+m)a_* .
+\]
+Dropping the second term gives $L\le1+m/(2+2m+m^2)$.
+For $J\le2$ we have $h_*\le(2+m)c_*$, giving $L\le1$.
+For $L>1$ cap the coefficient at one in the drift and absorb the excess using the
+nonexpanding generator $(e_h-e_a)e_a^\top-2\,\mathrm{Id}$. The gauge estimate
+therefore loses at most $2(L-1)_+<m$ for $m>0$, and nothing at zero growth.
+The compact maximum and closed kernel arguments apply as before.
+Finally if $U>g$ and $(J-2)(U-1)\le1$, then
+$(g-1)(J-1)\le(U-1)(J-1)\le U$. This removes $g$ from the test.
+\end{proof}
+Lean checks the signed integer identities for all five fixed families using
+\gc{computations/emit_delivery.py}{generated representations}.
+\proofs{\gc{lean/DeliveryField.lean\#L36}{operators}, \gc{lean/DeliverySlow.lean\#L65}{slow capture},
+\gc{lean/DeliveryPull.lean\#L54}{change of coordinates}, \gc{lean/DeliveryHigh.lean\#L37}{middle},
+\gc{lean/DeliveryHigh.lean\#L49}{rapid}, \gc{lean/DeliveryBound.lean\#L34}{capture bound},
+\gc{lean/DeliveryBound.lean\#L51}{loss}, \gc{lean/DeliveryGlobal.lean\#L37}{secant drift},
+\gc{lean/DeliveryGlobal.lean\#L58}{Delivery.global}, \gc{lean/DeliveryGlobal.lean\#L92}{independent},
+\gc{lean/DeliveryGlobal.lean\#L98}{Delivery.all\_capture}, \gc{lean/check_chemical.sh}{\texttt{check\_chemical.sh --affine}}.}
+
 \begin{theorem}[No upper bound on catalytic transfer]\label{thm:fastdelivery}
 Normalize time by $F=1$. There is an $\epsilon>0$ such that
 \[
@@ -5447,22 +5507,14 @@ per complex can approach zero if $U$ is large. Convergence holds throughout this
 arbitrarily scarce free OmpR. The tolerance around seven equal rates is qualitative. The test requires no information about protein abundance,
 association rates or growth.
 
-\textbf{At the seven equal reference rates.}
-The \gc{140_rapid_delivery.md}{first argument} treats $J\ge1$ and $U\ge(g-1)(J-1)$. For $g>1$
-change $c$ to $c/g$ keeping $w=c+r$ fixed. This replaces $(g,J,U)$ by $(1,gJ,U-(g-1)(J-1))$ with a nonnegative
-last entry. The binding replacement for the regulator becomes a convex combination of that replacement and setting $c$ to
-zero. For $J\ge2$, $g\ge1$ and $U\le g$ an alternative construction starts at $g=1$, $J=2$ and $U=0,1$.
-Two additional maps allow increases of $g$ alone or of $g$ and $U$ together. Increasing $J$ further uses the map
-transferring the deviation in $c$ to $z$ at fixed $r$. The \gc{computations/verify_rapid_delivery.py}{exact checks}
-cover \gc{computations/slow_capture.json}{227},
-\gc{computations/moderate_capture.json}{226} and
-\gc{computations/rapid_delivery.json}{241} opposite pairs of
-generators for $0\le g\le1/2$, $1/2\le g\le1$ and the alternative construction respectively.
+The extension beyond Theorem~\ref{thm:fixeddelivery} uses separate computer-assisted
+and analytical arguments. The moving directions and the neighbourhood argument below
+are outside the preceding Lean certificate.
 
 \textbf{A norm that varies with transfer time.}
 For $J\ge2$, $g>1$ and $U\le(g-1)(J-1)$ the
 \gc{141_moving_capture.md}{second argument} starts at the
-given $J$ with $g=1$, $U=0$. Set $s=1/J$. Write $P$ for the capture generator and $D_c$ for dissociation of $c$.
+given $J$ with $g=1$, $U=0$. Set $s=1/J$.
 The remaining terms are a nonnegative combination of $P$ and $sP+(1-s)D_c$ since $U/(J-1)\le g-1$.
 The \gc{computations/moving_capture.json}{norm ball} uses 390 fixed pairs and four pairs depending on $s$.
 On the face $W=1$, put $d=a-t$ and $x=z+2(a+h)$. The four added directions have $x=0$, $d=1/5$,
@@ -5470,19 +5522,6 @@ $a\in\{0,2/5\}$, $h\in\{0,1/5\}$ and $c=sd$. Hence $Jc=d$ stays fixed even as $J
 The \gc{computations/verify_moving_capture.py}{exact checks} verify 2126 fixed images and ten tests on the moving directions.
 Six tests use a common set of weights for the two endpoint representations at $s=0,1/2$. Affinity then gives the same
 representation for every intermediate $s$.
-
-For $1\le J\le2$ the remaining case has $g\ge1$ and $U\le(g-1)(J-1)\le g-1$. The extra generators
-can therefore be taken to be $P$ and $(P+D_c)/2$. For $J\le2$ the equilibrium bound also gives $ky_*\le1$.
-The \gc{computations/verify_delivery_middle.py}{rational checks} on $[1,3/2]$ and $[3/2,2]$ use
-\gc{computations/delivery_lower.json}{222} and
-\gc{computations/delivery_upper.json}{235} opposite pairs,
-with 1335 and 1400 distinct nonzero images respectively.
-
-The balances give $L=ky_*\le1+m/(2+2m+m^2)$. For $L>1$
-cap the coefficient at one in the drift and absorb the excess
-using the additional nonexpanding generator
-$(e_h-e_a)e_a^\top-2\,\mathrm{Id}$. This gives the decay rate
-in the theorem.
 
 \textbf{Persistence at nearby rates.}
 For a hypothetical sequence of failures tending to the seven
