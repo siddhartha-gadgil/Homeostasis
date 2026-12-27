@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 3c37cdd2e4ba3672fabd2670af510a52fefe442f/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo a4ff5f28807cab19ef615832f742c98fb8be4c51/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -9671,6 +9671,41 @@ $M_0\le108.044$ and $M_1\le0.004022$, so $Y_b=110$ suffices.
 The diagonal coefficients exceed $55$ and $98$, and the mixed coefficient has magnitude below $114$. Hence the test passes even though the transfer complex holds most sensor
 and almost half the regulator. At fixed flux the ATP release rate and both complex dissociation rates can vary independently
 if the corresponding forward rates are adjusted to preserve the equilibrium. This is a model example with no fit to cell data.
+
+\begin{theorem}[Removal covariance at positive growth]
+For positive rates, totals and $m>0$, choose nonnegative coefficients $(t_0,j_0,r_0,l_0,w,g_0)$ with $w\le1$ satisfying
+\[
+\begin{gathered}
+ (F+m)t_0\ge F,\quad (F+m)j_0\ge J,\quad L=C+D+m-Dt_0>0,\\
+ Lr_0\ge C,\quad Ll_0\ge Dj_0+J,\quad w(A+B+m-Br_0)\ge A,\quad Ag_0\ge wBl_0 .
+\end{gathered}
+\]
+Put $T=t_0[r_0(we+g_0d)+l_0d]+j_0d$. The equilibrium is
+\gc{lean/NetQuadratic.lean\#L15}{globally asymptotically stable} from all nonnegative starts, with uniform attraction on compact sets, if for every $d,e\ge0$ with $d+e>0$,
+\[
+ \frac{JI}{4p_*}T^2+\frac{OI}{(4-2w)a_*}(g_0d+we/2)^2
+ < J(1+r_*/c_*)d^2+O(1+y_*/h_*)e^2 .
+\]
+\end{theorem}
+\begin{proof}
+At failure take the \gc{lean/NetFailure.lean\#L8}{stationary probability} with positive mean square pooled speed.
+Keep $P,H,W,d,e$ from Theorem~\ref{thm:fluxform} and let $X,Y,Z$ denote deviations of $a+h,a+h+z,a+h+z+t$.
+Test the \gc{lean/NetChainNorm.lean\#L11}{three squared deviations} and use Cauchy--Schwarz to get successively
+\[
+ \|Z\|\le t_0\|Y\|+j_0d,\qquad \|Y\|\le r_0\|X\|+l_0d,\qquad
+ \|X\|^2\le w[XH]+g_0d\|X\|.
+\]
+Thus $\|X\|\le we+g_0d$, giving \gc{lean/NetBounds.lean\#L13}{$\|Z\|\le T$ and $\|X-wH/2\|\le g_0d+we/2$}.
+In the \gc{lean/NetBinding.lean\#L19}{same binding identity}, $\Delta p=-Z-P$ and $\Delta a=X-H$.
+Completing squares gives $rP\Delta p\le IZ^2/4$ and
+\gc{lean/NetCost.lean\#L11}{$(4-2w)yH\Delta a\le I(X-wH/2)^2$}.
+The \gc{lean/NetCost.lean\#L28}{averaged bound} forces $d=e=\|W\|=0$, contradicting positive mean square of $JP-OH+mW$.
+\end{proof}
+The \gc{311_shifted_binding.md}{shift} retains how ADP-bound sensor fluctuates with the removal complex under dilution.
+For $m=1$, $E=13.21$, $I=500$, a \gc{lean/NetExample.lean\#L25}{constructed equilibrium}
+$(a,z,t,p,r,c,y,h)=(0.01,1,1,10,368.8,1,130,0.2)$ has $26.04\%$ pooled phosphorylation and $h_*/a_*=20$.
+The \gc{lean/NetExample.lean\#L19}{coefficients} $(1,1,1,1,0.1,0.22)$ work, while even $Y_b=y_*$ gives
+$Y_b/(8a_*)>1+y_*/h_*$, ruling out the preceding test on the removal axis. These are model values without joint experimental calibration.
 
 \Needspace{15\baselineskip}
 \subsection*{How high can total phosphorylation rise?}
