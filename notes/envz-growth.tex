@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 8d80116f704f653f2fc559af64f3412cd2556dfe/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 523976de7a3a43548bb809342e11757540f70658/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -3289,7 +3289,7 @@ For positive rates, totals and dilution $m$, write $J=k_8$ and set
 \[
  P=\max\{FJ/(F+J+m),JO/(J+m)\},\qquad Q=\max\{O,P-m\}.
 \]
-If \gc{lean/RadiiGlobal.lean\#L71}{$2(AQ+BP)\le m^2$}, the positive equilibrium is globally asymptotically stable
+If \gc{lean/RadiiGlobal.lean\#L81}{$2(AQ+BP)\le m^2$}, the positive equilibrium is globally asymptotically stable
 from every nonnegative start, with uniform attraction on compact sets at fixed parameters.
 In particular, \gc{lean/RadiiComparison.lean\#L8}{$2(A+B)\max\{O,\min(F,J)\}\le m^2$} suffices.
 \end{theorem}
@@ -3306,7 +3306,7 @@ $J(w_3-M)\le mM$ and $O\le mL$.
 
 On a compact invariant set let $s$ be the maximum of $|X|$ and all $(u_i-u_j)/(w_i+w_j)$.
 If a pair attains $s>0$, put $c_0=u_j+w_js$. Then $|u_l-c_0|\le w_ls$ for each $l$.
-At an upper endpoint the \gc{lean/RadiiFaces.lean\#L38}{drift} satisfies $H_l\le mw_ls$.
+At an upper endpoint the \gc{lean/RadiiFaces.lean\#L45}{drift} satisfies $H_l\le mw_ls$.
 Indeed rows $1,3,5$ have nonpositive drift since their input coordinates, including $u_4-X$ and $u_6+X$,
 lie below or at the corresponding upper endpoints. Rows $2,4,6$ have drifts
 $F(u_1-u_2),J(u_3-u_4),O(u_5-u_6)$, so equality requires the preceding row at its upper endpoint.
@@ -3316,7 +3316,7 @@ At $|X|=s>0$, stationarity and strictness of all pair bounds now imply
 \[
  (m+A+B)s<[B(2M+1)+A(2L+1)]s\le(m+A+B)s .
 \]
-Hence $s=0$, giving \gc{lean/RadiiCore.lean\#L46}{only the equilibrium} and stability as above.
+Hence $s=0$, giving \gc{lean/RadiiCore.lean\#L60}{only the equilibrium} and stability as above.
 The simpler bound follows since $P,Q\le\max\{O,\min(F,J)\}$.
 \end{proof}
 Autophosphorylation and transfer act in series, so either can limit delivery. With slow ADP exchange
@@ -3325,6 +3325,62 @@ For \gc{lean/RadiiComparison.lean\#L32}{$O=10m$, $A+B\le m/20$ and $\min(F,J)\le
 Neither preceding test applies at any weight. They require respectively
 $m\ge O+(\lambda-1)(A+B)$ and $m\ge O/(1-t)$.
 This constructed example predicts convergence without implying that growth preserves the output level.
+
+\begin{theorem}[Cancellation of the removal flux]
+With the preceding notation and positive rates, totals and dilution, the same global stability and compact attraction hold
+\gc{lean/RadiiCancel.lean\#L41}{at all totals} if
+\[
+ P\le O+m,\qquad 2[A(A+B)+BP]\le m^2 .
+\]
+\end{theorem}
+\begin{proof}
+Keep $M=P/m$ and $L=Q/m=O/m$. Put $t=O/A$ and add a seventh node $v=u_6-tX$ of radius $w_7=t-L>0$ since $A<m$.
+The removal flux cancels in its \gc{lean/RadiiAugment.lean\#L11}{drift}
+$H_7=tB(u_1-u_4)+(A+B)(u_6-v)$.
+Maximize the normalized pair differences over all seven nodes. The pair $6,7$ controls $|X|$ since $w_6+w_7=t$.
+At a positive maximum $s$ the first six nodes have strict pair bounds by the preceding proof.
+If one is at the top and $v$ at the bottom, then $u_6-v>(t-2L)s$ and $u_1-u_4>-(2M+1)s$.
+The kinetic inequality reads $(m+2(A+B))L\le t(m+A-2BM)$, giving
+\gc{lean/RadiiShift.lean\#L19}{$H_7>-mw_7s$}. The top drift is at most its radius times $ms$.
+This contradicts stationarity. Reflection excludes the reverse ordering, proving
+\gc{lean/RadiiAugment.lean\#L50}{zero diameter}.
+\end{proof}
+Removal speed still enters $P$, but $A(A+B)$ replaces $AQ$. For example,
+\gc{lean/RadiiCancel.lean\#L47}{$O\ge2m$, $A=m/2$, $4B(O+m/2)\le m^2$ and $\min(F,J)\le O$}
+give $P\le O$ and satisfy this test while $2AQ\ge2m^2$ excludes the preceding one.
+
+\begin{theorem}[Free regulator reserve]
+For $M\ge f\ge F/m$ the same \gc{lean/RadiiExcess.lean\#L36}{global stability} holds if
+\[
+ 2[A(A+B)+BmM]\le m^2,\quad 2[A(f-1)+Bf]\le m,\quad
+ fE(O/m-M)\le(M-f)(I-fE).
+\]
+\end{theorem}
+\begin{proof}
+If $L=O/m\ge M$, retain the seventh node and use radii
+$(M+1,M+\delta,M,M,L+1,L)$ with $\delta=(f-M)/(1+f)$.
+Then $F(1-\delta)\le m(M+\delta)$.
+The balance of $p+c+y+h$ gives \gc{lean/RadiiSupply.lean\#L9}{$r_*\ge I-fE$}.
+At a maximum of $p+c$ on the invariant set, $m(p+c)=F\, [\mathrm{EnvZ\!-\!ATP}]-Jc\le fm(E-p-c)$,
+so \gc{lean/RadiiSupply.lean\#L26}{$(1+f)p\le fE$} throughout.
+Thus the upper drift at node 3 is bounded by
+\gc{lean/RadiiSupply.lean\#L41}{$b[r_*\delta+p(L-M)]s\le0$} by the abundance inequality.
+The other endpoint bounds still hold, so cancellation applies.
+If $O/m\le M$, then $P\le Mm$. For $P\le O+m$ use the cancellation theorem.
+Otherwise $P\le F\le fm$ and $Q=P-m\le(f-1)m$, so the second inequality gives the original six-node test.
+\end{proof}
+\begin{corollary}[Four rates at 35-fold OmpR excess]
+For $I\ge35E$ it suffices that
+\gc{lean/RadiiExcess.lean\#L75}{$A\le0.1m$, $B\le0.21m$, $F\le1.8m$ and $O\le10m$}.
+\end{corollary}
+\begin{proof}
+Take $f=9/5$, $M=20/9$. Both kinetic inequalities follow by substitution and
+$fE(O/m-M)\le14E\le(19/45)(166/5)E\le(M-f)(I-fE)$.
+\end{proof}
+Slow autophosphorylation limits both free EnvZ-P and depletion of free OmpR.
+This \gc{324_cancellation.md}{abundance test} leaves seven rates unrestricted, including ATP capture and transfer catalysis.
+It complements the serial supply test at lower kinase speeds and needs no occupancy or output measurement.
+The four kinetic bounds lack joint experimental calibration and imply no particular phosphorylation fraction.
 
 \page{When both protein pools are large}
 \label{sec:pools}
