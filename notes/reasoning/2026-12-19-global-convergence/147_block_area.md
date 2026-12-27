@@ -165,8 +165,9 @@ row images of eight operators in Lean. Run
 `lean/check_area.sh` after `lake build LeanTheory`. The replay uses
 [exact reconstruction](computations/emit_area.py) from saved
 supports and does not require the floating-point search.
-The extension to larger $J$ and the argument excluding invariant
-basin boundaries remain informal here.
+The [direct tube argument](275_tube.md) completes the Lean proof of
+global stability for $0<J\le1/20$. The extension above $1/20$
+remains informal here.
 
 [Support.sharp](lean/AreaPeak.lean) also proves the refined third
 test with $bER/(I+J+m)$ by maximizing the transfer complex.

@@ -90,6 +90,22 @@ class. Finally, a complete trajectory accumulates in backward time
 at some point in that class. Starting sufficiently far in the past
 near this point forces the trajectory into any stable neighbourhood
 before time zero. This proves `global_attractor` under local
-stability and the return condition. The next step is to supply these
-hypotheses from the local exponential estimate and steady-state
-uniqueness.
+stability and the return condition.
+
+## Global theorem
+
+[AreaGlobal](lean/AreaGlobal.lean) supplies both hypotheses.
+Local exponential stability follows from the 196 checked Hurwitz
+blocks. Every nonnegative equilibrium on this class is positive
+for positive growth, hence is the unique positive steady state.
+The complete-trajectory reduction gives convergence from every
+nonnegative initial state, uniform attraction on compact sets and
+Lyapunov stability. The theorem `peak_exists_unique` applies for
+positive $b,I,J,k,m,E,R$ with $J\le1/20$ at the seven unit
+rates under any of the peak tests, including the sharper supply test.
+
+From the repository root run
+`python3 notes/reasoning/2026-12-19-growth-stability/computations/verify_blocks.py --jobs 1`
+after building LeanTheory. Then run
+`notes/reasoning/2026-12-19-global-convergence/lean/check_area.sh --global`.
+The first step reuses checked blocks when available.
