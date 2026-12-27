@@ -43,3 +43,13 @@ Two fresh pdfLaTeX passes gave **285 pages**, up five from a91e099, with **404 n
 - **Section 46, lines 11913–12000.** Present the simple stimulated comparison as a corollary of EnvZScaledPools.high_pool with (G,L) = (2,0.4). Retain its interpretation without transfer or occupancy measurements. Keep the joint delivery time and dilution bound and the example at 11955–11965 that defeats every earlier scaled allowance. Group the examples sharing m = E = 1, I = 35 and x = 9/35 in one table with their Lean links and the tests each rules out.
 
 These edits should save a few paragraphs. Section 46 still spans 122 pages, so reorganizing that section remains the best way to shorten the path to the biological conclusions.
+
+## 2026-12-27 follow-up at 66c5436
+
+Two fresh pdfLaTeX passes gave **288 pages** and the source has **409 numbered statements**. All three additional pages fall in Section 46 (pp. 142–266).
+
+1. **Fix a symbol collision first.** At 9835, d = n/C. Rename d = wK+j at 9871–9872 locally. The bound on 500dYP at 9877 needs n/C, as in NetSpare.lean line 48.
+2. **Keep the broad stability proofs.** Independent variation (9802–9886) allows arbitrary b, k and U under growth, supply and kinetic inequalities. The earlier association theorem (3494) includes zero growth. The occupancy theorem (18439) admits arbitrary positive kinetics within the measured band and occupancy cutoff. Conversely, the new turnover corollary permits unbounded h*/a* within the band. Readers would benefit from a short comparison of these choices. The earlier high-competition partition proof (18316–18432) remains the clearest candidate for condensation.
+3. **Separate shared steps from alternative certificates.** NetWhole.lean uses the stationary obstruction, reserve and zero-variance argument. The intervening matrix tests have independent value. Their common example family (9775–9800) has B = 0.211, outside the new bound of 0.21 at unit growth, and separates the tests. Keep the witnesses. State the stationary contradiction once, then cross-reference it. The narrower turnover corollary already takes the short route via the supply inequality. Its output and occupancy estimates add biological predictions beyond stability.
+
+I found no newly redundant long proof. Most of the added length comes from proving coverage of distinct kinetic regimes and identifying which measurements can distinguish them.
