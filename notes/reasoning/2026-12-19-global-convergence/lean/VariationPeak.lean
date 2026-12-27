@@ -21,10 +21,11 @@ theorem tangentFlow_cont (t : ℝ) : Continuous (q.tangentFlow t) := by
   exact (q.move_regular.continuous.comp c).prodMk
     ((q.push_regular.continuous.comp c).clm_apply continuous_snd)
 
-theorem peak (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 < R)
+theorem peak_on (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 < R)
     (h : invariant k m E R S) (no : ∀ x ∈ S, velocity k m E R x ≠ 0)
     {x v : ℤ → Species} {τ : ℤ → ℝ} (a : q.NormalChain S x v τ)
-    {F : Pair → ℝ} (hf : AreaTest k m E R F) :
+    {F : Pair → ℝ} (hf : Continuous F ∧ (∀ x, F (x,0) = 0) ∧
+      ∀ x ∈ S, ∀ v (c : ℝ), F (x,v - c • velocity k m E R x) = F (x,v)) :
     ∃ u : Pair, u.1 ∈ S ∧ envzCons u.2 = 0 ∧ (∀ c : ℝ, u.2 ≠ c • velocity k m E R u.1) ∧
       ∀ t : ℝ, F (q.tangentFlow t u)^2 ≤ F u^2 := by
   have hx := (a.2 0).1
@@ -51,7 +52,7 @@ theorem peak (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 < R)
     (closure_minimal sub compact.isClosed)).exists_isMaxOn
       ⟨r 0,subset_closure (mem_range_self _)⟩ (hf.1.pow 2).continuousOn
   have bound (s : ℝ) : F (y s,w s)^2 ≤ F u^2 := by
-    rw [← hf.2.2 _ _ (c s)]
+    rw [← hf.2.2 _ (mem s) _ (c s)]
     exact mx (subset_closure (mem_range_self s))
   by_cases zero : F u = 0
   · refine ⟨(x 0,v 0),hx,hv,?_,fun t => ?_⟩
@@ -67,7 +68,7 @@ theorem peak (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 < R)
     exact q.preserve hk hm he hr h no hx hv s
   refine ⟨u,(closure_minimal sub compact.isClosed hu).1,totals hu,?_,fun t => ?_⟩
   · intro d e
-    have z := hf.2.2 u.1 u.2 d
+    have z := hf.2.2 u.1 (closure_minimal sub compact.isClosed hu).1 u.2 d
     rw [← e,sub_self,hf.2.1] at z
     exact zero z.symm
   have all : closure (range r) ⊆ {p : Pair | F (q.tangentFlow t p)^2 ≤ F u^2} := by
@@ -75,10 +76,19 @@ theorem peak (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 < R)
     rintro _ ⟨s,rfl⟩
     change F (q.move t (y s),q.push t (y s) (w s - c s • f (y s)))^2 ≤ _
     unfold f
-    rw [map_sub,map_smul,q.push_velocity hm h (mem s),hf.2.2]
+    rw [map_sub,map_smul,q.push_velocity hm h (mem s),hf.2.2 _ (q.physical hm h (mem s) t).1]
     simpa only [y,w,q.move_add,q.push_add,ContinuousLinearMap.comp_apply] using bound (t+s)
   exact all hu
 
+theorem peak (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 < R)
+    (h : invariant k m E R S) (no : ∀ x ∈ S, velocity k m E R x ≠ 0)
+    {x v : ℤ → Species} {τ : ℤ → ℝ} (a : q.NormalChain S x v τ)
+    {F : Pair → ℝ} (hf : AreaTest k m E R F) :
+    ∃ u : Pair, u.1 ∈ S ∧ envzCons u.2 = 0 ∧ (∀ c : ℝ, u.2 ≠ c • velocity k m E R u.1) ∧
+      ∀ t : ℝ, F (q.tangentFlow t u)^2 ≤ F u^2 := by
+  exact q.peak_on hk hm he hr h no a ⟨hf.1,hf.2.1,fun x _ => hf.2.2 x⟩
+
+#print axioms peak_on
 #print axioms peak
 end Model
 end
