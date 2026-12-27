@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 0674a618603483e0f8ca9b70131ddf5842fc1920/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 89fa8985de5725c9bc025c681cc50748948080a8/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -8323,44 +8323,55 @@ supremum and period $L^2$ norms. Integrate from the infinite
 past with the exponential estimate above and use the triangle
 inequality in either norm.
 
-Apply this inverse to the negative residual plus the quadratic
-remainder for the correction. The resulting map contracts a
-small fixed supremum ball. The correction tends uniformly to zero.
-Its $L^2$ norm also tends to zero since the remainder costs at
-most a constant times the product of the two norms. Differentiating
-the equations gives convergence in every fixed smooth norm,
-using uniform derivative bounds on the original curves.
-Dividing $\ell$ by the corrected $ay$, bounded away from zero,
-now gives the claimed rates $k_n$. The variance gap persists.
-The local response and converse follow from
-Theorem~\ref{thm:entrainment}. See the
-\gc{168_single_input.md}{single-input proof}.
+Apply this inverse to the negative residual plus the quadratic remainder for the correction. The resulting map contracts a
+small fixed supremum ball. The correction tends uniformly to zero. Its $L^2$ norm also tends to zero since the remainder costs at
+most a constant times the product of the two norms. Differentiating the equations gives convergence in every fixed smooth norm, using uniform derivative bounds on the original curves.
+Dividing $\ell$ by the corrected $ay$, bounded away from zero, now gives the claimed rates $k_n$. The variance gap persists. The local response and converse follow from
+Theorem~\ref{thm:entrainment}. See the \gc{168_single_input.md}{single-input proof}.
 
 \Needspace{14\baselineskip}
 \subsection*{Repeated crossings in the absence of forcing}
-A varying concentration can stay on one side of its equilibrium
-value. For the complex that removes phosphate from OmpR, even
-this weaker observation would imply convergence in the autonomous
-model. The amount $h$ counts OmpR-P bound to ADP-bound EnvZ,
+A varying concentration can stay on one side of its equilibrium value. For the complex that removes phosphate from OmpR, even
+this weaker observation would imply convergence in the autonomous model. The amount $h$ counts OmpR-P bound to ADP-bound EnvZ,
 a pool distinct from both the free and total phosphorylated pools.
 
+\begin{indextheorem}[Joint excursions and delayed sampling]
+Fix positive rates, supplies and growth. There are finitely many nonnegative offsets and $d,\epsilon>0$ common to all nonnegative starts.
+At every sufficiently late base time, if the solution fails to converge, then for one offset both $h$ and its formation flux
+$\ell=kay$ exceed their equilibrium values by more than $2\epsilon$ throughout the next $d$ time units from that offset.
+At another offset both fall below by more than $2\epsilon$ for as long. At each offset report either deviation, allowing any delay in $[0,d]$ and absolute error at most $\epsilon/2$.
+Then convergence is equivalent to all reports being $\le\epsilon$, and also to all being $\ge-\epsilon$.
+\end{indextheorem}
+\begin{proof}
+The compact limit set of a nonconverging solution has the prescribed totals and avoids equilibrium by local attraction.
+Suppose $H=\Delta h\ge0$ there, with $\Delta$ denoting differences from equilibrium taken with either common sign. Put
+$q=F/(D+F)$ and $V=\Delta(y+h)$, $X=V+\Delta c$, $T=X+\Delta p$, $Z=T+q\Delta t$, $W=Z-(qC/B)\Delta(a+h)$.
+At a positive common maximum the \gc{lean/CrossRows.lean\#L60}{five rows} give strictly negative derivative by dilution,
+since differences from neighbours and forcing by $H$ contribute nonpositively. Thus \gc{lean/CrossOrder.lean\#L32}{all five are nonpositive}.
+If $V=0$ anywhere, its derivative there forces $X=H=0$, then successive rows give $T=Z=W=0$ since $r=r_*>0$, implying \gc{lean/CrossContact.lean\#L8}{equilibrium}.
+
+Set $u=B(D+F+m)$, $v=BD$, $s=u+m(D+F+m)+C(F+m)$ and $\lambda ky_*=s(A+m)-uA>0$.
+At a maximum of $\Delta[s(a+h)+uz+vt-u(y+h)+\lambda h]$, \gc{lean/CrossBalance.lean\#L40}{substitution} gives
+$0=umV-KH+\lambda ka(V-H)$, with $Kh_*=um(E+y_*+h_*)$. Hence $V=0$, a \gc{lean/CrossSides.lean\#L8}{contradiction}.
+At both extrema $\ell=(N+O+m)h$, giving \gc{lean/CrossJoint.lean\#L16}{joint crossings}.
+Continuous dependence and local attraction give a \gc{lean/CrossSamples.lean\#L48}{finite subcover} of an absorbing box by
+converging starts and starts with strict excursions. Bounded speed and uniform continuity give
+\gc{lean/CrossDwell.lean\#L11}{positive duration}. Halve the common \gc{lean/CrossDetector.lean\#L15}{margin} to obtain
+the \gc{lean/CrossDetector.lean\#L47}{sampling test}, since both deviations eventually lie within $\epsilon/2$ under convergence.
+\end{proof}
+The \gc{304_joint.md}{Lean result} permits switching between complex abundance and formation flux in their fixed model units.
+Errors affect observations only. The tolerance, delay and trajectory-dependent waiting time are unspecified.
+The following uniform statement including zero growth uses a separate analytical argument.
+
 \begin{indexcorollary}[Crossing the removal complex level]\label{cor:crossings}
-Fix compact positive ranges of all kinetic rates and both totals
-and a compact nonnegative growth range. There exist $\eta,T>0$
-such that on any nonconverging autonomous trajectory, every
-sufficiently late interval of length $T$ contains times with
-$h\ge h_*+\eta$ and $h\le h_*-\eta$. The same holds for $kay$
-relative to $ka_*y_*$ and, at zero growth, for $y$ relative to
-$Y$. The times may differ among observables.
+Fix compact positive ranges of all kinetic rates and both totals and a compact nonnegative growth range. There exist $\eta,T>0$
+such that on any nonconverging autonomous trajectory, every sufficiently late interval of length $T$ contains times with $h\ge h_*+\eta$ and $h\le h_*-\eta$. The same holds for $kay$
+relative to $ka_*y_*$ and, at zero growth, for $y$ relative to $Y$. The times may differ among observables.
 \end{indexcorollary}
-Thus $\limsup h\le h_*$ or $\liminf h\ge h_*$ suffices for
-convergence even without assuming a limit for $h$. The argument
-provides no numerical window length or detection threshold.
+Thus $\limsup h\le h_*$ or $\liminf h\ge h_*$ suffices for convergence even without assuming a limit for $h$. The argument provides no numerical window length or detection threshold.
 
 \textbf{Proof.} Consider a compact interior invariant set away
-from equilibria. Suppose $H=h-h_*\ge0$ throughout. By
-Theorem~\ref{thm:single}, $v=y+h-y_*-h_*\le0$.
-With $Q=(m\,\mathrm{Id}-M)^{-1}$, take invariant averages
+from equilibria. Suppose $H=h-h_*\ge0$ throughout. By Theorem~\ref{thm:single}, $v=y+h-y_*-h_*\le0$. With $Q=(m\,\mathrm{Id}-M)^{-1}$, take invariant averages
 $[\,\cdot\,]$. The sensor balances and $J[c]=O[h]+m[y+h]$ give
 \[
  \begin{aligned}
@@ -8368,28 +8379,15 @@ $[\,\cdot\,]$. The sensor balances and $J[c]=O[h]+m[y+h]$ give
  a_*&=(OQ_{az}-mQ_{aa})h_*+mQ_{az}(E+y_*+h_*).
  \end{aligned}
 \]
-Consequently $[a]\le(a_*/h_*)[h]$. Since $y-y_*=v-H\le-H$,
-we have $[ay]<y_*[a]$ unless $H$ vanishes on the support.
-This contradicts the binding balance $[ay]=(a_*y_*/h_*)[h]$.
-If $H$ vanishes there, exponential decay for equal $h$ forces
-equilibrium by comparison from the past. For $H\le0$ reverse
-the inequalities. A one-sided flux forces one-sided $H$ by its
-scalar equation. At zero growth the identities yield
-$[a(y-Y)]=0$. A one-sided free output would therefore be constant
-on the support, excluded by Section~\ref{sec:anyspecies}.
+Consequently $[a]\le(a_*/h_*)[h]$. Since $y-y_*=v-H\le-H$, we have $[ay]<y_*[a]$ unless $H$ vanishes on the support. This contradicts the binding balance $[ay]=(a_*y_*/h_*)[h]$.
+If $H$ vanishes there, exponential decay for equal $h$ forces equilibrium by comparison from the past. For $H\le0$ reverse the inequalities. A one-sided flux forces one-sided $H$ by its
+scalar equation. At zero growth the identities yield $[a(y-Y)]=0$. A one-sided free output would therefore be constant on the support, excluded by Section~\ref{sec:anyspecies}.
 
-For uniformity, otherwise choose arbitrarily late intervals of
-length $2n$ missing one side by margin $1/n$, passing to a
-fixed observable and side. For each $n$ translate to the centres
-and take a limit segment in the omega set. Next pass to limiting
-parameters and an entire limiting trajectory. The threshold
-argument, common local basin and boundary barrier in the
-\gc{35_gap.md}{fluctuation proof} keep these omega sets uniformly
-away from the limiting equilibria. The closure of the limiting
-trajectory is therefore compact, invariant and interior by
-Section~\ref{sec:boundary}. Continuity of the positive equilibrium
-gives the forbidden one-sided inequality there. See the
-\gc{169_crossings.md}{crossing proof}.
+For uniformity, otherwise choose arbitrarily late intervals of length $2n$ missing one side by margin $1/n$, passing to a
+fixed observable and side. For each $n$ translate to the centres and take a limit segment in the omega set. Next pass to limiting
+parameters and an entire limiting trajectory. The threshold argument, common local basin and boundary barrier in the \gc{35_gap.md}{fluctuation proof} keep these omega sets uniformly
+away from the limiting equilibria. The closure of the limiting trajectory is therefore compact, invariant and interior by
+Section~\ref{sec:boundary}. Continuity of the positive equilibrium gives the forbidden one-sided inequality there. See the \gc{169_crossings.md}{crossing proof}.
 
 \Needspace{16\baselineskip}
 \subsection*{A negative index from varying OmpR-P binding alone}
