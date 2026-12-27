@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 89fa8985de5725c9bc025c681cc50748948080a8/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo db9932f84346fc3bb9de2fe9ef2c13fcb9a90840/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -11634,27 +11634,19 @@ Consequently both alternatives give
 This is the only bound on the transfer share required in the
 finite-interval feedback argument of Theorem~\ref{thm:feedback}.
 
-Choose $\rho$ as below with $y_*+E\le\rho I$. For the pool
-bounds use width $(1+z_1)E$, giving
-$U_s=(1+z_1+\rho)E$ and $V_s=(2+z_1)E$. For the integral
-bounds instead take
+Choose $\rho$ as below with $y_*+E\le\rho I$. For the pool bounds use width $(1+z_1)E$, giving $U_s=(1+z_1+\rho)E$ and $V_s=(2+z_1)E$. For the integral bounds instead take
 \[
  D_h=\max\{0,h_*/E-1/2\}\in[0,1/2],\qquad
  B_s=(1+z_1-2z_1D_h)E .
 \]
-At $D_h=0$ the usual centering applies. Otherwise center
-$L$ on $[z_1-1,z_1]$ and $M$ on $[z_1-1,z_1+1]$.
-Their coefficients on $h$ lie in the respective intervals
-since $\ell_h=\ell_a+(O+\lambda)/K$. On $a$ at most $\chi$
-extra is needed, and on $z,t,p,c$ at most $z_1$ extra.
-Thus the argument of Theorem~\ref{thm:residence} requires
+At $D_h=0$ the usual centering applies. Otherwise center $L$ on $[z_1-1,z_1]$ and $M$ on $[z_1-1,z_1+1]$. Their coefficients on $h$ lie in the respective intervals
+since $\ell_h=\ell_a+(O+\lambda)/K$. On $a$ at most $\chi$ extra is needed, and on $z,t,p,c$ at most $z_1$ extra. Thus the argument of Theorem~\ref{thm:residence} requires
 only width
 \[
  E+2z_1(E-a_*-h_*)+2\chi a_*
  \le E+2z_1(E-h_*)=B_s .
 \]
-Use these $j,B_s,U_s,V_s$ in the expression for $\mathcal G$
-of Theorem~\ref{thm:scalargain}.
+Use these $j,B_s,U_s,V_s$ in the expression for $\mathcal G$ of Theorem~\ref{thm:scalargain}.
 
 The following decimals denote exact rational numbers.
 \[
@@ -11665,15 +11657,9 @@ The following decimals denote exact rational numbers.
  {[0.22,0.30]}&0.33&7.20&0.139&0.0426&0.1455&0.021
 \end{array}
 \]
-In each row put $A_0=a_0+t_0D_h$, $P_0'=n_0+t_0D_h$.
-The endpoints of the interval give $y_*+E\le\rho I$,
-$y_*\ge(Y-D_h)E$ and $b_0r_*\ge E$, using
-$h_*\le(1/2+D_h)E$ and $c_*\le E$.
-Since $a_0Y\ge1$ and $t_0(Y-1/2)\ge a_0$,
-$A_0(Y-D_h)\ge1$. Also $A_0\le5b_0$ and
-$A_0^2+b_0^2\le(P_0')^2$ by $a_0+t_0/2\le5b_0$,
-$n_0\ge a_0$ and $a_0^2+b_0^2\le n_0^2$.
-Thus $(w_y,w_r,w_2)=(A_0,b_0,P_0')/E$ are valid weights.
+In each row put $A_0=a_0+t_0D_h$, $P_0'=n_0+t_0D_h$. The endpoints of the interval give $y_*+E\le\rho I$, $y_*\ge(Y-D_h)E$ and $b_0r_*\ge E$, using
+$h_*\le(1/2+D_h)E$ and $c_*\le E$. Since $a_0Y\ge1$ and $t_0(Y-1/2)\ge a_0$, $A_0(Y-D_h)\ge1$. Also $A_0\le5b_0$ and $A_0^2+b_0^2\le(P_0')^2$ by $a_0+t_0/2\le5b_0$,
+$n_0\ge a_0$ and $a_0^2+b_0^2\le n_0^2$. Thus $(w_y,w_r,w_2)=(A_0,b_0,P_0')/E$ are valid weights.
 
 Writing $e_1=2-z_1$, we obtain
 \[
@@ -11682,18 +11668,13 @@ Writing $e_1=2-z_1$, we obtain
  &\le 1.5a_0+6.5b_0+(3+\rho)n_0<1/1.012 .
 \end{aligned}
 \]
-Indeed subtracting $\mathcal G$ from the first upper bound
-gives
+Indeed subtracting $\mathcal G$ from the first upper bound gives
 \[
  A_0[D_h(1-e_1)-5e_1/8+e_1^2/4]
  +b_0(1.5e_1+z_1D_h)+P_0'e_1\ge0
 \]
-by $P_0'\ge A_0$, $b_0\ge A_0/5$ and $D_h\le1/2$.
-The next inequality uses $t_0(4.5+\rho)\le a_0$, and the last
-is direct substitution. With $\kappa=1.012$ the finite-interval
-endpoint estimate follows as in Theorem~\ref{thm:sensorendpoint}.
-The limiting-path and excursion argument of
-Theorem~\ref{thm:sector} gives the conclusion.
+by $P_0'\ge A_0$, $b_0\ge A_0/5$ and $D_h\le1/2$. The next inequality uses $t_0(4.5+\rho)\le a_0$, and the last is direct substitution. With $\kappa=1.012$ the finite-interval
+endpoint estimate follows as in Theorem~\ref{thm:sensorendpoint}. The limiting-path and excursion argument of Theorem~\ref{thm:sector} gives the conclusion.
 \end{proof}
 \proofs{\lean{EnvZFeedbackInputs}{124}{feedback_share},
 \lean{EnvZSmallGain}{34}{endpoint_share},
@@ -11706,23 +11687,14 @@ Theorem~\ref{thm:sector} gives the conclusion.
 \lean{EnvZShareBudget}{104}{budget},
 \lean{EnvZWeightedNorm}{60}{width_norms},
 \lean{EnvZShareGlobal}{86}{alternatives}.}
-See the \gc{203_share.md}{transfer estimate} and
-\gc{204_allocation.md}{turnover comparison}.
+See the \gc{203_share.md}{transfer estimate} and \gc{204_allocation.md}{turnover comparison}.
 
-The competition condition permits a probability up to $2/3$
-of phosphorylation before first ADP capture in the closed
-competition assay. At zero growth $d_m\le N$ is automatic.
-At positive growth this comparison uses the dissociation rate
-$N$ alone. A short lifetime due to rapid catalytic exit cannot
-establish it. The alternative $\nu\le3N+2O$ allows slow
-dissociation when catalytic exit is fast enough relative to
-the ideal phosphate delivery rate $\nu$. Its kinetic tests
-contain no growth rate. The equilibrium fraction must still
-be checked at each growth rate. The reported ratio near $35$ \cite{CI} and the
-phosphorylation fractions \cite{BWS} motivate the ranges, but
-come from separate experiments and establish neither kinetic
-condition. Both rates and fraction must describe the same
-environment.
+The competition condition permits a probability up to $2/3$ of phosphorylation before first ADP capture in the closed competition assay. At zero growth $d_m\le N$ is automatic.
+At positive growth this comparison uses the dissociation rate $N$ alone. A short lifetime due to rapid catalytic exit cannot
+establish it. The alternative $\nu\le3N+2O$ allows slow dissociation when catalytic exit is fast enough relative to the ideal phosphate delivery rate $\nu$. Its kinetic tests
+contain no growth rate. The equilibrium fraction must still be checked at each growth rate. The reported ratio near $35$ \cite{CI} and the
+phosphorylation fractions \cite{BWS} motivate the ranges, but come from separate experiments and establish neither kinetic
+condition. Both rates and fraction must describe the same environment.
 
 \begin{corollary}[Only one percent free ADP-bound sensor]
 Take $E=m=1$, $I=35$ and
@@ -11730,9 +11702,7 @@ Take $E=m=1$, $I=35$ and
  (A,B,C,D,F,b,U,J,k,N,O)=
  (360,42,84,1,82,820/279,1,80,74900/641,10,100/59).
 \]
-Theorem~\ref{thm:abundance35} applies with $a_*=E/100$
-and $6Oh_*<my_*$. The explicit tests in
-Theorems~\ref{thm:measured}, \ref{thm:stock},
+Theorem~\ref{thm:abundance35} applies with $a_*=E/100$ and $6Oh_*<my_*$. The explicit tests in Theorems~\ref{thm:measured}, \ref{thm:stock},
 \ref{thm:residence} and~\ref{thm:cycle} all fail.
 \end{corollary}
 \begin{proof}
@@ -11740,18 +11710,13 @@ The equilibrium in $(a,z,t,p,r,c,y,h)$ order is
 \[
  (1,10,10,10,2790,10,641,59)/100 .
 \]
-Thus $x=1/5$, $\alpha=164/83$, $d_m=8$ and $Oh_*=1$.
-Tests (i),(ii) fail by $\alpha>6/5$. Since $\nu>20$ and
-$k>116$, (iii) fails, and the first term in (iv) exceeds
-$1.8$. In the occupancy test $\sigma>1/2$, $d=8$ and
-$V_0>1.8$, so $E+V_0Z>11I/150$. The return width requires
-a speed greater than $42$, whereas the free sensor comparison
+Thus $x=1/5$, $\alpha=164/83$, $d_m=8$ and $Oh_*=1$. Tests (i),(ii) fail by $\alpha>6/5$. Since $\nu>20$ and $k>116$, (iii) fails, and the first term in (iv) exceeds
+$1.8$. In the occupancy test $\sigma>1/2$, $d=8$ and $V_0>1.8$, so $E+V_0Z>11I/150$. The return width requires a speed greater than $42$, whereas the free sensor comparison
 requires speed at most $B=42$.
 \end{proof}
 \proofs{\lean{EnvZShareGlobal}{143}{trace_balances},
 \lean{EnvZShareGlobal}{160}{trace_separation}.}
-These rates separate sufficient conditions. They provide no
-estimate of sensor occupancy or flux in living cells.
+These rates separate sufficient conditions. They provide no estimate of sensor occupancy or flux in living cells.
 
 \begin{corollary}[Slow dissociation with rapid catalytic exit]
 Take $E=m=1$, $I=35$ and
@@ -11759,40 +11724,26 @@ Take $E=m=1$, $I=35$ and
  (A,B,C,D,F,b,U,J,k,N,O)=
  (51/4,57,114,1,112,1120/279,1,110,55/34,1,20).
 \]
-The turnover alternative of Theorem~\ref{thm:abundance35}
-applies even though $d_m=8N$. The explicit tests of
-Theorems~\ref{thm:measured}, \ref{thm:stock},
+The turnover alternative of Theorem~\ref{thm:abundance35} applies even though $d_m=8N$. The explicit tests of Theorems~\ref{thm:measured}, \ref{thm:stock},
 \ref{thm:residence} and~\ref{thm:cycle} fail.
 \end{corollary}
 \begin{proof}
-Substitution gives $(a,z,t,p,r,c,y,h)=(4,1,1,1,279,1,68,2)/10$.
-Hence $x=1/5$, $\alpha=224/113$, $d_m=8$, and
-$37<\nu<38<43=N+2K$. Tests (i) and (ii) fail by
-$\alpha>6/5$, (iii) by $\nu/A>6/5$, and (iv) by
-$(8+7k\cdot28/21)/A>1.8$. In the occupancy test
-$\sigma>1/2$ and $V_0>1.8$, giving $E+V_0Z>11I/150$.
-The return width requires $v\ge33$, so the free and ATP
-inequalities would imply $33/80\le T-1\le24/114$.
+Substitution gives $(a,z,t,p,r,c,y,h)=(4,1,1,1,279,1,68,2)/10$. Hence $x=1/5$, $\alpha=224/113$, $d_m=8$, and $37<\nu<38<43=N+2K$. Tests (i) and (ii) fail by
+$\alpha>6/5$, (iii) by $\nu/A>6/5$, and (iv) by $(8+7k\cdot28/21)/A>1.8$. In the occupancy test $\sigma>1/2$ and $V_0>1.8$, giving $E+V_0Z>11I/150$.
+The return width requires $v\ge33$, so the free and ATP inequalities would imply $33/80\le T-1\le24/114$.
 \end{proof}
 \proofs{\lean{EnvZShareGlobal}{185}{slow_balances},
 \lean{EnvZShareGlobal}{202}{slow_separation}.}
-This example separates the two kinetic comparisons. The
-rates are illustrative and do not estimate cellular lifetimes.
+This example separates the two kinetic comparisons. The rates are illustrative and do not estimate cellular lifetimes.
 
 \subsection*{Residence times at unrestricted nucleotide competition}
-The odds $\alpha$ can be large if free EnvZ rarely captures
-ADP. The time spent waiting for OmpR then matters in comparing
-the two branches. At a fixed free concentration $r$, transfer
-succeeds with probability $J/(J+U)$ per encounter in the
-undiluted reaction model. Each attempt requires mean waiting
-time $1/(br)$ before binding. Thus the expected total waiting
-time is $(J+U)/(Jbr)$, in addition to the ideal delivery time
-$1/\nu$ of Theorem~\ref{thm:measured}.
+The odds $\alpha$ can be large if free EnvZ rarely captures ADP. The time spent waiting for OmpR then matters in comparing
+the two branches. At a fixed free concentration $r$, transfer succeeds with probability $J/(J+U)$ per encounter in the
+undiluted reaction model. Each attempt requires mean waiting time $1/(br)$ before binding. Thus the expected total waiting
+time is $(J+U)/(Jbr)$, in addition to the ideal delivery time $1/\nu$ of Theorem~\ref{thm:measured}.
 
 \begin{theorem}[A residence time comparison]\label{thm:cycletime}
-Assume positive rates and totals, $m\ge0$, $I\ge35E$ and a
-positive equilibrium on these totals with $x=(y_*+h_*)/I$
-in $[1/5,3/10]$. Define
+Assume positive rates and totals, $m\ge0$, $I\ge35E$ and a positive equilibrium on these totals with $x=(y_*+h_*)/I$ in $[1/5,3/10]$. Define
 \[
 \begin{aligned}
  K&=N+O,\quad H=kxI,\quad T=\frac{C+D+F}{CF}+\frac1J,\quad
@@ -11806,31 +11757,20 @@ Suppose $\theta,G\ge0$ with $1\le2/\alpha+\theta$ satisfy
  \big[d_m\le N\quad\text{or}\quad 1\le N(T+W_l)+KG\big],
  \qquad \theta(S+PW_h)+PT+G\le2T .
 \]
-Then the equilibrium is globally asymptotically stable with
-uniform attraction on compact sets of admissible starts as in
-Theorem~\ref{thm:abundance35}.
+Then the equilibrium is globally asymptotically stable with uniform attraction on compact sets of admissible starts as in Theorem~\ref{thm:abundance35}.
 \end{theorem}
 \begin{proof}
-Let $W_*=W(r_*)$ and use $H_*=ky_*$ in place of $H$ to
-define $P_*,S_*$. Then $P_*\le P$, $S_*\le S$ and
-$W_l\le W_*\le W_h$ by $0\le c_*\le E$. In particular
-$P_*\le2$. If $\alpha\le2$, the potential exists since
-$y_*\ge6E$. Otherwise $P_*\le\alpha$ gives the required
-sign $ky_*O/K\le A\alpha$ directly.
+Let $W_*=W(r_*)$ and use $H_*=ky_*$ in place of $H$ to define $P_*,S_*$. Then $P_*\le P$, $S_*\le S$ and $W_l\le W_*\le W_h$ by $0\le c_*\le E$. In particular
+$P_*\le2$. If $\alpha\le2$, the potential exists since $y_*\ge6E$. Otherwise $P_*\le\alpha$ gives the required sign $ky_*O/K\le A\alpha$ directly.
 
-Put $\beta_0=1/\alpha$. Substitution in the transfer, free
-sensor and ADP equations for the potential gives successively
+Put $\beta_0=1/\alpha$. Substitution in the transfer, free sensor and ADP equations for the potential gives successively
 \[
  1+\ell_p-\lambda/J=\lambda W_*,\qquad
  \lambda(T+W_*)+\beta_0\ell_a=1,\qquad
  \ell_a=P_*+\lambda S_* .
 \]
-We have $\chi=\max\{0,(\lambda-N)/K\}\le\lambda G$.
-Indeed $\lambda\le d_m$ handles the first exit test. In the
-second multiply by $\lambda$ and use $\lambda(T+W_l)\le1$.
-Writing $D_0=T+W_*+\beta_0S_*$ gives
-$\ell_a D_0=P_*(T+W_*)+S_*$ and $\lambda D_0=1-\beta_0P_*$.
-Thus
+We have $\chi=\max\{0,(\lambda-N)/K\}\le\lambda G$. Indeed $\lambda\le d_m$ handles the first exit test. In the second multiply by $\lambda$ and use $\lambda(T+W_l)\le1$.
+Writing $D_0=T+W_*+\beta_0S_*$ gives $\ell_a D_0=P_*(T+W_*)+S_*$ and $\lambda D_0=1-\beta_0P_*$. Thus
 \[
 \begin{aligned}
  D_0(\ell_a+\chi+2\lambda W_*-2)
@@ -11838,9 +11778,7 @@ Thus
  &\le \theta(S+PW_h)+PT+G-2T\le0 .
 \end{aligned}
 \]
-This proves $z_1+2w\le2$ for $z_1=\ell_a+\chi$ and
-$w=1+\ell_p-\lambda/J$. The transfer and width estimates in
-Theorem~\ref{thm:abundance35} now apply unchanged.
+This proves $z_1+2w\le2$ for $z_1=\ell_a+\chi$ and $w=1+\ell_p-\lambda/J$. The transfer and width estimates in Theorem~\ref{thm:abundance35} now apply unchanged.
 \end{proof}
 \proofs{\lean{EnvZCycleBalance}{25}{accounting},
 \lean{EnvZCycleBalance}{53}{time_bound},
@@ -11849,9 +11787,52 @@ Theorem~\ref{thm:abundance35} now apply unchanged.
 \lean{EnvZCycleGlobal}{34}{cycle_global},
 \gc{205_cycle.md}{residence time argument}.}
 
+\begin{theorem}[ADP release and removal without a transfer test]
+Under the equilibrium and abundance hypotheses of Theorem~\ref{thm:cycletime}, including $I\ge35E$ and $1/5\le x\le3/10$, its stability conclusion holds if
+\[
+ \alpha\le1,\qquad A\le O+2N .
+\]
+One may relax the latter to $AK\le(O+2N)(K+k(xI-E))$. More generally set $S_l=(K+k(xI-E))/(AK)$ and $c_0=(2K+N)/\alpha-K$. It suffices that
+\[
+ \alpha\le2,\qquad 1\le(2K+N)T+NW_l+c_0S_l .
+\]
+\end{theorem}
+\begin{proof}
+For $\alpha\le1$, $c_0\ge K+N=O+2N$, so either ordering gives $c_0S_l\ge1$. In the general case $c_0\ge0$ and $T=1/\nu$, recovering the earlier turnover test.
+The potential exists since $y_*\ge6E$. Increase $W_l,S_l$ to $W_*,S_*$, multiply the comparison by $\lambda$ and use
+$\lambda(T+W_*)+\beta_0\ell_a=1$ and $\lambda S_*=\ell_a-P_*$. This gives
+\[
+ \lambda-N\le 2K\lambda T+K(2\beta_0-1)\ell_a-c_0P_* .
+\]
+Since $2\beta_0\ge1$, we get $\chi\le2\lambda T+(2\beta_0-1)\ell_a$, hence $\ell_a+\chi+2\lambda W_*\le2$.
+The transfer and gain bounds of Theorem~\ref{thm:abundance35} finish the proof.
+\end{proof}
+\proofs{\gc{lean/ResidenceCredit.lean\#L9}{credit}, \gc{lean/ResidenceRates.lean\#L17}{combined},
+\gc{lean/ResidenceOrdering.lean\#L31}{ordering}, \gc{lean/ResidenceOrdering.lean\#L44}{simple}.}
+The \gc{305_residence.md}{simple test} compares productive ATP capture with ADP binding ($C\le B$ suffices) and ADP release with chemical exits from the removal complex.
+It requires no transfer kinetics, removal association rate or separate sensor occupancies. The relaxed test uses $k$ and the free output bound $y_*\ge xI-E$.
+The abundance and phosphorylation data come from separate experiments. Neither establishes these kinetic assumptions or the fraction at other growth rates.
+
+For two exact examples take $m=E=1$, $I=35$, $x=9/35$, species ordered as $(a,z,t,p,r,c,y,h)$ and rates as $(A,B,C,D,F,b,U,J,k,N,O)$.
+The \gc{lean/ResidenceExample.lean\#L13}{first equilibrium} and rates are
+\[
+\begin{gathered}
+ (0.7,0.01,0.01,0.02,25.99,0.01,8.75,0.25),\\
+ (21,1565,1405,1,1403,\tfrac{14.02}{25.99\cdot0.02},1,1400,\tfrac{5.5}{0.7\cdot8.75},1,20).
+\end{gathered}
+\]
+Here $\alpha<1$ and $A=K$ despite a quarter of EnvZ being removal-bound. For $0<u<0.01$ take instead
+\[
+\begin{gathered}
+ (u,0.01-u,0.01,0.01,25.99,0.01,8.04,0.96),\\
+ (10/u,\tfrac{10.96+u}{0.01-u},\tfrac{10}{0.01-u},1,998,\tfrac{998}{25.99},1,996,\tfrac{6.72}{8.04u},5,1).
+\end{gathered}
+\]
+Direct \gc{lean/ResidenceFamily.lean\#L14}{substitution} gives equilibrium and the \gc{lean/ResidenceFamily.lean\#L32}{relaxed test} holds even though $A>O+2N$ and
+\gc{lean/ResidenceExample.lean\#L35}{$h_*/a_*=0.96/u$ is unbounded}. Both examples \gc{lean/ResidenceFamily.lean\#L41}{violate} $d_m\le N$, $\nu\le N+2K$ and $16h_*\le a_*$.
+
 \begin{corollary}[A test independent of ADP capture]
-Under the abundance and phosphorylation hypotheses of
-Theorem~\ref{thm:cycletime}, it suffices that for some $G\ge0$,
+Under the abundance and phosphorylation hypotheses of Theorem~\ref{thm:cycletime}, it suffices that for some $G\ge0$,
 \[
  1\le N(T+W_l)+KG,\qquad S+PW_h+PT+G\le2T .
 \]
@@ -11860,12 +11841,9 @@ Theorem~\ref{thm:cycletime}, it suffices that for some $G\ge0$,
 Take $\theta=1$ and the second exit comparison.
 \end{proof}
 \proofs{\lean{EnvZCycleGlobal}{122}{capture_independent}.}
-Here $S$ allows for reversible sequestration of ADP-bound sensor
-at the total phosphorylated concentration, and $P$ is dimensionless.
-Both comparisons omit $B$ and $m$ but retain ADP release $A$.
-The equilibrium fraction still needs checking at the specified
-rates. In the general test taking $\theta=G=0$ requires $P\le2$
-in addition to $\alpha\le2$ and an exit comparison.
+Here $S$ allows for reversible sequestration of ADP-bound sensor at the total phosphorylated concentration, and $P$ is dimensionless.
+Both comparisons omit $B$ and $m$ but retain ADP release $A$. The equilibrium fraction still needs checking at the specified
+rates. In the general test taking $\theta=G=0$ requires $P\le2$ in addition to $\alpha\le2$ and an exit comparison.
 
 \begin{theorem}[A fixed-total family with arbitrarily slow ADP capture]
 \label{thm:fixedcapture}
