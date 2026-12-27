@@ -8,7 +8,8 @@ noncomputable section
 
 variable {k : Fin 11 → ℝ} {E R : ℝ} {x : Species}
 
-theorem closed_attractor (hk : Witness k) (safe : hk.SafeAt x) (he : 0 < E)
+theorem closed_oriented (hk : Witness k) {reverse : Bool}
+    (safe : ∀ y, 0 ≤ y → Flow.Safe hk.ball (oriented reverse k x y)) (he : 0 < E)
     (hx : Growth.PositiveSteady k 0 E R x) (tx : envzCons x = ![E,R]) :
     Critical.Attractor k 0 E R x := by
   intro S hS hw z hz
@@ -24,17 +25,21 @@ theorem closed_attractor (hk : Witness k) (safe : hk.SafeAt x) (he : 0 < E)
   have hl : k 8*x 6 = Lmax k := by
     have h : x 6 = Growth.Y k := (closed_balances k E R x hk.pos hx).1
     rw [h,setpoint hk,mul_div_cancel₀ _ (hk.pos 8).ne']
-  let T := secant k x p
+  let T := oriented reverse k x p
   have hs : Flow.Safe hk.ball T := safe p (hS.nonneg p hp)
   have hi : Function.Injective T := by
-    unfold T secant
+    unfold T oriented
     rw [hl]
-    exact injective hk (mul_nonneg (hk.pos 5).le (hS.nonneg p hp 4))
-      (mul_pos (hk.pos 5) (hx.1 3)) (mul_pos (hk.pos 8) ha)
+    have hn : 0 ≤ x := fun i => (hx.1 i).le
+    apply injective hk _ _ (mul_pos (hk.pos 8) ha)
+    · apply mul_nonneg (hk.pos 5).le
+      split <;> first | exact hn 4 | exact hS.nonneg p hp 4
+    · apply mul_nonneg (hk.pos 5).le
+      split <;> first | exact hn 3 | exact hS.nonneg p hp 3
   let f := fun t => pick (y t-x)
   have hf : HasDerivAt f (T (f 0)) 0 := by
     have hvel : velocity k 0 E R x = 0 := funext hx.2
-    have h := difference k 0 E R ((hS.totals p hp).trans tx.symm)
+    have h := oriented_difference reverse k 0 E R ((hS.totals p hp).trans tx.symm)
     rw [hvel,sub_zero,zero_smul,sub_zero] at h
     change pick (velocity k 0 E R p) = T (pick (p-x)) at h
     change HasDerivAt f (T (pick (y 0-x))) 0
@@ -55,6 +60,11 @@ theorem closed_attractor (hk : Witness k) (safe : hk.SafeAt x) (he : 0 < E)
   · rw [map_sub,hS.totals _ hz,tx,sub_self]
   · exact (gauge_eq_zero hk.body.absorbs (hk.body.compact.isVonNBounded ℝ)).mp
       (le_antisymm ((hmax hz).trans hp'.le) (gauge_nonneg _))
+
+theorem closed_attractor (hk : Witness k) (safe : hk.SafeAt x) (he : 0 < E)
+    (hx : Growth.PositiveSteady k 0 E R x) (tx : envzCons x = ![E,R]) :
+    Critical.Attractor k 0 E R x :=
+  closed_oriented hk (reverse := false) safe he hx tx
 
 theorem closed_global (hk : Certificate k) (he : 0 < E) (hr : Growth.Y k < R) :
     ∃ x : Species, Growth.PositiveSteady k 0 E R x ∧ envzCons x = ![E,R] ∧

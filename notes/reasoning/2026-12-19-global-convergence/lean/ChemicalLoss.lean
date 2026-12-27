@@ -23,7 +23,7 @@ theorem decay_with_loss (h : Order k) (hm : 0 ≤ m)
     Real.exp ((m-loss k x)*b) * gauge q.shape.ball (pick (y b-x)) ≤
       Real.exp ((m-loss k x)*a) * gauge q.shape.ball (pick (y a-x)) := by
   let q := h.compensated hx
-  exact q.witness.decay_shift (u := loss k x)
+  exact q.witness.decay_shift (reverse := false) (u := loss k x)
     (q.shift_safe hm hx (r := deficit k x) (le_max_right _ _) rfl) hx hab hd hn ht
 
 theorem stable_with_loss (h : Order k) (he : 0 < E) (hr : 0 < R)
@@ -32,7 +32,7 @@ theorem stable_with_loss (h : Order k) (he : 0 < E) (hr : 0 < R)
   have hm : 0 < m := lt_of_le_of_lt
     (mul_nonneg (le_max_right _ _) (zero_le_one.trans (amp_ge h.pos))) hl
   let q := h.compensated hx
-  have hat := attractor_shift q.witness
+  have hat := attractor_shift q.witness (reverse := false)
     (q.shift_safe hm.le hx (r := deficit k x) (le_max_right _ _) rfl) hl hx tx
   have hs : m = 0 → Growth.Y k < R := fun ht => (hm.ne' ht).elim
   have hu := Critical.uniform h.pos hm.le he hr hs x hat

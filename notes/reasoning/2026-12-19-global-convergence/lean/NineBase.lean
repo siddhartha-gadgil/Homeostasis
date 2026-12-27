@@ -17,6 +17,11 @@ structure Config (k : Rates) where
 variable {k : Rates}
 
 def Config.shape (q : Config k) : Shape where
+  b := 1
+  l := 1
+  low := le_rfl
+  high := le_rfl
+  small := q.test.small
   α := k 2*k 4/(k 1*(k 3+k 4))
   β := k 10/K k
   θ := k 3/(k 3+k 4)

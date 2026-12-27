@@ -4,14 +4,16 @@ namespace GlobalEnvZ.Nine
 noncomputable section
 
 /-- The five base coefficients and two bounds on the complex coordinate. -/
-structure Cone (g s a z t h w c : ℝ) : Prop where
+structure LiftedCone (b l g s a z t h w c : ℝ) : Prop where
   a0 : 0 ≤ a
   z0 : 0 ≤ z+g*h
   t0 : 0 ≤ t+s*h
   h0 : 0 ≤ h
   w0 : 0 ≤ w
-  lower : 0 ≤ a+z+t+h+c
+  lower : 0 ≤ b*(a+z+h)+l*t+c
   upper : c ≤ w
+
+abbrev Cone := LiftedCone 1 1
 
 private theorem advance {x v b e : ℝ} (hx : 0 ≤ x) (he : 0 ≤ e) (hb : e*b ≤ 1)
     (hv : -b*x ≤ v) : 0 ≤ x+e*v := by
@@ -46,7 +48,7 @@ theorem Test.cone (q : Test A B C D F U J K O d g s)
   · exact advance ph he hh (by linarith only [pl])
   · apply advance pw he hw
     linarith only [mul_nonneg ho ph,mul_le_mul_of_nonneg_left pr hj]
-  · have hv : -U*(a+z+t+h+c) ≤ -F*t-U*c := by
+  · have hv : -U*(1*(a+z+h)+1*t+c) ≤ -F*t-U*c := by
       linarith only [mul_nonneg hU pa,mul_nonneg hU pz,mul_nonneg (sub_nonneg.mpr q.uf) pt,
         mul_nonneg hU (mul_nonneg (sub_nonneg.mpr q.small.le) ph),
         mul_nonneg hf (mul_nonneg q.sp.le ph)]

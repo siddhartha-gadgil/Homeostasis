@@ -30,9 +30,16 @@ theorem transfer {a z t h w c u : ℝ}
     (hx : vec a z t h w c ∈ p.atoms) (hl : -a-z-t-h ≤ u) (hr : u ≤ w) :
     vec a z t h w u ∈ p.atoms := by
   rcases hx with ⟨hb,hw⟩|⟨he,hf,ht⟩
-  · change Cone p.g p.s a z t h w c at hb
+  · change LiftedCone p.b p.l p.g p.s a z t h w c at hb
+    have hp : 0 ≤ a+z+t+h := by
+      linarith only [hb.a0,hb.z0,hb.t0,mul_nonneg (sub_nonneg.mpr p.small.le) hb.h0]
+    have hz : 0 ≤ a+z+h := by
+      linarith only [hb.a0,hb.z0,mul_nonneg (sub_nonneg.mpr p.small.le) hb.h0,
+        mul_nonneg p.sp.le hb.h0]
+    have hu : 0 ≤ p.b*(a+z+h)+p.l*t+u := by
+      linarith only [hl,mul_le_mul_of_nonneg_right p.low hp,mul_le_mul_of_nonneg_right p.high hz]
     left
-    exact ⟨⟨hb.a0,hb.z0,hb.t0,hb.h0,hb.w0,show 0 ≤ a+z+t+h+u by linarith,hr⟩,hw⟩
+    exact ⟨⟨hb.a0,hb.z0,hb.t0,hb.h0,hb.w0,hu,hr⟩,hw⟩
   · change h = -1 at he
     change w = 1 at hf
     change Trap p.d 1 a z t c at ht
@@ -47,8 +54,8 @@ theorem project (j : Fin 3) (x : X) (hx : x ∈ p.ball) : projection j x ∈ p.b
     ⟨y 0,y 1,y 2,y 3,y 4,y 5,by ext i; fin_cases i <;> rfl⟩
   have he : -a-z-t-h ≤ w := by
     rcases hy with ⟨hb,_⟩|⟨he,hf,ht⟩
-    · change Cone p.g p.s a z t h w c at hb
-      linarith [hb.lower,hb.upper]
+    · change LiftedCone p.b p.l p.g p.s a z t h w c at hb
+      linarith only [hb.a0,hb.z0,hb.t0,hb.w0,mul_nonneg (sub_nonneg.mpr p.small.le) hb.h0]
     · change h = -1 at he
       change w = 1 at hf
       change Trap p.d 1 a z t c at ht

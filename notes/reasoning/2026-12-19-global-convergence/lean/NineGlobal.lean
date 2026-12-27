@@ -8,9 +8,9 @@ noncomputable section
 
 variable {k : Fin 11 → ℝ} {m E R : ℝ} {x : Species}
 
-theorem Witness.decay_shift (hk : Witness k) {u : ℝ}
+theorem Witness.decay_shift (hk : Witness k) {reverse : Bool} {u : ℝ}
     (safe : ∀ y, 0 ≤ y → Flow.Safe hk.ball
-      (secant k x y - u • ContinuousLinearMap.id ℝ X : X →L[ℝ] X))
+      (oriented reverse k x y - u • ContinuousLinearMap.id ℝ X : X →L[ℝ] X))
     (hx : Growth.PositiveSteady k m E R x) {y : ℝ → Species} {a b : ℝ} (hab : a ≤ b)
     (hd : ∀ t ∈ Icc a b, HasDerivAt y (velocity k m E R (y t)) t)
     (hn : ∀ t ∈ Icc a b, 0 ≤ y t) (ht : ∀ t ∈ Icc a b, envzCons (y t) = envzCons x) :
@@ -18,10 +18,10 @@ theorem Witness.decay_shift (hk : Witness k) {u : ℝ}
   let f := fun t => Real.exp ((m-u)*t) • pick (y t-x)
   have hf (t) (h : t ∈ Icc a b) : ∃ v : X → X, Flow.Safe hk.ball v ∧
       (∀ (c : ℝ) z, v (c • z) = c • v z) ∧ HasDerivAt f (v (f t)) t := by
-    let v := secant k x (y t) - u • ContinuousLinearMap.id ℝ X
+    let v := oriented reverse k x (y t) - u • ContinuousLinearMap.id ℝ X
     have hv := safe (y t) (hn t h)
     have hh : ∀ (c : ℝ) z, v (c • z) = c • v z := fun c z => map_smul v c z
-    have he := difference k m E R (ht t h)
+    have he := oriented_difference reverse k m E R (ht t h)
     refine ⟨v,hv,hh,?_⟩
     have hz : velocity k m E R x = 0 := funext hx.2
     rw [hz,sub_zero] at he
@@ -53,7 +53,7 @@ theorem Witness.decay (hk : Witness k) (safe : hk.SafeAt x)
     (hd : ∀ t ∈ Icc a b, HasDerivAt y (velocity k m E R (y t)) t)
     (hn : ∀ t ∈ Icc a b, 0 ≤ y t) (ht : ∀ t ∈ Icc a b, envzCons (y t) = envzCons x) :
     Real.exp (m*b) * gauge hk.ball (pick (y b-x)) ≤ Real.exp (m*a) * gauge hk.ball (pick (y a-x)) := by
-  have h := hk.decay_shift (u := 0) (x := x) (by simpa [Witness.SafeAt] using safe) hx hab hd hn ht
+  have h := hk.decay_shift (reverse := false) (u := 0) (x := x) (by simpa [Witness.SafeAt,oriented,secant] using safe) hx hab hd hn ht
   simpa using h
 
 theorem decay (hk : Certificate k) (hm : 0 ≤ m)
@@ -73,9 +73,9 @@ theorem pick_eq (ht : envzCons x = 0) (hp : pick x = 0) : x = 0 := by
   ext i
   fin_cases i <;> simp <;> linarith
 
-theorem attractor_shift (hk : Witness k) {u : ℝ}
+theorem attractor_shift (hk : Witness k) {reverse : Bool} {u : ℝ}
     (safe : ∀ y, 0 ≤ y → Flow.Safe hk.ball
-      (secant k x y - u • ContinuousLinearMap.id ℝ X : X →L[ℝ] X)) (hm : u < m)
+      (oriented reverse k x y - u • ContinuousLinearMap.id ℝ X : X →L[ℝ] X)) (hm : u < m)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E,R]) :
     Critical.Attractor k m E R x := by
   intro S hS _ z hz
@@ -105,7 +105,7 @@ theorem attractor_shift (hk : Witness k) {u : ℝ}
 theorem attractor (hk : Witness k) (safe : hk.SafeAt x) (hm : 0 < m)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E,R]) :
     Critical.Attractor k m E R x := by
-  exact attractor_shift hk (x := x) (u := 0) (by simpa [Witness.SafeAt] using safe) hm hx tx
+  exact attractor_shift hk (reverse := false) (x := x) (u := 0) (by simpa [Witness.SafeAt,oriented,secant] using safe) hm hx tx
 
 #print axioms attractor
 
