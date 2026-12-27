@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 08bf3a787e474ae14a8d64ff882fa7dee661b069/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 173f1ba9964ebc47eb1ba435face8860e23980eb/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -3340,7 +3340,7 @@ Choose $0<\theta\le1$ with $F\le\theta[D+F+C(1-\theta)]$.
 Require $A\le D+F$ unless \gc{lean/RadiiBlendSupply.lean\#L21}{$\theta=1$}.
 If \gc{lean/RadiiProductive.lean\#L9}{$\alpha(\theta C+T_{\rm r})\le m$}, the positive equilibrium is globally asymptotically stable
 from every nonnegative start, with uniform attraction on compact sets at fixed parameters.
-In particular, \gc{lean/RadiiBlendSupply.lean\#L67}{$C(1+A/B)\le m$} suffices regardless of the other eight rates.
+In particular, \gc{lean/RadiiBlendSupply.lean\#L72}{$C(1+A/B)\le m$} suffices regardless of the other eight rates.
 \end{theorem}
 \begin{proof}
 Write $t=u_1-u_2$, $\xi=u_5-u_6=\Delta h$ and $V=u_4-u_6$.
@@ -3360,7 +3360,7 @@ At its maximum, $D+F\ge A$ therefore gives \gc{lean/RadiiContrast.lean\#L7}{$(m+
 Either bound gives $x_0<h_0$ if $h_0\ge s$ and $h_0>0$, contradicting stationarity at the $\xi$ peak.
 Thus for $s>0$ we have \gc{lean/RadiiFive.lean\#L7}{$|\xi|<s$, $|X|<\alpha s$}.
 
-Before translation and dilution the \gc{lean/RadiiBlendGlobal.lean\#L7}{two new drifts} are
+Before translation and dilution the \gc{lean/RadiiBlendGlobal.lean\#L112}{two new drifts} are
 \[
  \theta C(u_4-w-X)+[F-\theta(D+F+C(1-\theta))]t,\qquad
  qka(u_4-u_5)+T_{\rm r}X .
@@ -3379,8 +3379,8 @@ In fact
 The \gc{lean/RadiiBlendBounds.lean\#L7}{first two bounds} follow from $q<1$ and the serial flux estimate $my_*<HE$ below.
 For the third, the \gc{lean/RadiiBlendSupply.lean\#L30}{removal balance} gives
 $T_{\rm r}(a_*+h_*)=(O+qm)h_*\le(O+m)h_*<\Phi z_*$ by dilution of the remaining phosphate pools.
-Use \gc{lean/RadiiBlendSupply.lean\#L38}{$Bz_*\le(A+m)(a_*+h_*)$}.
-Finally $\Phi\le C$ gives \gc{lean/RadiiBlendSupply.lean\#L59}{$\alpha(C+(A+m)\Phi/B)\le C(1+A/B)$}.
+Use \gc{lean/RadiiBlendSupply.lean\#L53}{$Bz_*\le(A+m)(a_*+h_*)$}.
+Finally $\Phi\le C$ gives \gc{lean/RadiiBlendSupply.lean\#L64}{$\alpha(C+(A+m)\Phi/B)\le C(1+A/B)$}.
 \end{proof}
 The \gc{329_turnover.md}{effective turnover coefficient} exceeds catalytic flux per unit of ADP-bound stock by
 $qmh_* /(a_*+h_*)$. If $B\ge A$, $2C\le m$ suffices even for arbitrarily fast removal.
@@ -3402,6 +3402,43 @@ Both tests assume ADP release is no faster than the combined chemical exits from
 Without dilution, phosphorylation precedes ATP release with probability $F/(D+F)$.
 Thus the \gc{330_productive.md}{first test} allows rapid ATP capture when release is also fast, with all six downstream rates unrestricted.
 The second permits any capture rate, in particular when $F+O\le m$.
+
+\begin{theorem}[Productive capture for either exit ordering]
+For positive rates, totals and dilution, the same \gc{lean/RadiiFastRatio.lean\#L25}{global asymptotic stability}
+and compact attraction hold if
+\[
+ \left(1+\frac AB+\frac{2D}{D+F}\right)\frac{CF}{D+F}\le m .
+\]
+\end{theorem}
+\begin{proof}
+It remains to treat $A\ge d=D+F$. Keep the preceding diameter with $\theta=F/d$ and set
+$P_0=A+B+2(1-\theta)B$. Then $P_0\Phi\le P_0\theta C\le Bm$.
+Since \gc{lean/RadiiBlendSupply.lean\#L38}{$mh_*<\Phi z_*$} and $Bz_*=(A+m)a_*+mh_*$, we obtain the \gc{lean/RadiiFastGlobal.lean\#L37}{occupancy bound} and rate comparison
+\[
+ (2(1-\theta)B-m)h_*<(m+A+B)a_*,\qquad
+ P_0(\theta C+T_{\rm r})\le m(m+A+B),
+\]
+the second by $BT_{\rm r}<(A+m)\Phi$.
+
+For either common sign put $L_0=\max(s,h_0)$ and $W_0=\max(-t)$.
+The contrast satisfies $\dot Z_0=CA\xi-B(A-d)t-(m+A)Z_0$,
+so at its maximum $Z_0\le CL_0+BW_0$. At the peak of $-t$,
+$(B+C+d+m)W_0=C(u_2-u_4)+Z_0\le2CL_0+BW_0$,
+giving \gc{lean/RadiiFastATP.lean\#L7}{$W_0\le2L_0$}.
+Thus $(m+A+B)x_0\le Bs+Ah_0+2(1-\theta)BL_0$.
+If $h_0\ge s$ and $h_0>0$, the $\xi$ equation gives
+$(N+O+m)h_0\le ky_*(x_0-h_0)$, hence $a_*h_0\le h_*(x_0-h_0)$,
+contradicting the first displayed bound. Therefore for $s>0$,
+\gc{lean/RadiiFastPeak.lean\#L8}{$|X|<P_0s/(m+A+B)$}.
+The same \gc{lean/RadiiBlendGlobal.lean\#L7}{drift comparison} with the second bound
+\gc{lean/RadiiFastGlobal.lean\#L53}{excludes positive diameter}.
+\end{proof}
+The additional term is twice the probability of ATP release before phosphorylation without dilution.
+All six downstream rates remain unrestricted. In the \gc{lean/RadiiFastFamily.lean\#L7}{model family}
+$m=F=1$, $C=n$, $D=4n-1$, $A=B=5n$ for $n\ge2$, ATP capture grows without bound
+while productive capture stays at $1/4$. Here $A>D+F$, $\alpha C>1$ and
+$4G+2\Phi(1+A/B)>1$, outside both the ordered test and the earlier
+\gc{158_phosphate_supply.md}{supply bound}. This \gc{331_unordered.md}{comparison} does not estimate cellular rates.
 
 \begin{corollary}[An alternative independent of ADP release]
 The same stability holds if \gc{lean/RadiiCapture.lean\#L52}{$P+Q\le m$ and $2BP\le m^2$}.
