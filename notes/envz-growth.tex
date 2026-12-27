@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 8fba7357d28e1f89a16f11473cac4873f1b915d3/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo ba1e3f8bad609491eb59774bec44072594ded2dc/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -4254,21 +4254,20 @@ Changing $b$ affects how often free EnvZ-P binds OmpR. Changing $U$ affects how 
 phosphate before dissociating. The next theorem allows both constants to vary independently while ADP binding is about ten
 times as fast as ATP binding and catalytic transfer about half as fast as phosphate removal.
 
-\begin{theorem}[All growth rates near unequal first-order rates]\label{thm:closedcapture}
-There is an $\epsilon>0$ such that
-\[
- \left\|F^{-1}(A,B,C,D,J,N,O)-(2,10,1,5,1/2,1,1)\right\|_\infty
- \le\epsilon
-\]
-implies global convergence for every $U,b,k,E,I>0$ and $m\ge0$, with the closed convention of Section~\ref{sec:boundary}.
-At the centre of this neighbourhood and $m>0$ the exponential
-estimate of Theorem~\ref{thm:rateorder} holds on prescribed totals.
+\begin{theorem}[All capture speeds at fixed unequal rates]\label{thm:allcapture}
+In time units with $F=1$, set $(A,B,C,D,J,N,O)=(2,10,1,5,1/2,1,1)$.
+For every $b,U,k,E,I>0$ and $m\ge0$ there is a globally asymptotically stable positive
+equilibrium provided $I>Y=1/(15k)$ when $m=0$. Attraction is uniform on compact admissible
+sets at fixed parameters. At positive growth every nonnegative start is admissible.
+At zero growth fix both totals and exclude $P_0$ from attraction. On the prescribed totals
+the norm estimate of Theorem~\ref{thm:rateorder} holds, including nonincrease when $m=0$.
+For $m=0$ and $I\le Y$, Theorem~\ref{thm:criticalestimate} applies instead.
 \end{theorem}
 
-In particular, for the rates used to illustrate Theorem~\ref{thm:totaloutput} we can vary both protein abundances,
-growth and $k$ without first checking how much OmpR remains free. At positive growth the whole sensor titration curve of
-Section~\ref{sec:cost}, including its optimum, describes eventual
-free output. Neither the size of the rate neighbourhood nor the applicability of these rate ratios to cells is established.
+This covers the entire sensor titration curve of Section~\ref{sec:cost}, including its optimum,
+at every positive growth rate. Both abundances and the three rates $b,U,k$ can vary independently
+between experiments. No free OmpR measurement is needed. These fixed first-order ratios remain
+model assumptions. The result concerns relaxation under constant conditions within each experiment.
 
 \textbf{Why fixing the equilibrium coefficient matters.}
 The \gc{136_capture_gap.md}{switching obstruction} occurs even at fixed $1/3\le g\le7/10$ and $U=1/1000$. Allowing
@@ -4277,13 +4276,53 @@ in the transfer flux, can give a periodic product with a multiplier above one
 (\gc{computations/verify_capture_gap.py}{polynomial checks}). This precludes a common nonexpanding norm for those switches.
 At the central rates in units $F=1$, the closed positive equilibrium fixes $L=1/15$ throughout, whatever the value of $k$.
 
-The \gc{137_fixed_capture.md}{proof} covers $1/15\le g\le13/10$ with a norm whose ball has
-\gc{computations/capture137.json}{171 opposite pairs} of
-generators. The \gc{computations/verify_capture_middle.py}{integer and rational checks} verify 712 distinct nonzero images
-under three replacements and the two endpoint Euler steps. Affinity in $g$ gives the entire interval. The face argument
-then gives convergence at the closed centre. Theorem~\ref{thm:capturefamily}
-covers both tails. For nearby rates one checks the underlying inequalities directly with $q=0.501$ and $q=1.6$ respectively,
-since some hypotheses of that theorem hold with equality at the centre.
+\begin{proof}
+Theorem~\ref{thm:capturefamily} covers $g\le1/15$ and $g\ge13/10$.
+For every growth rate the equilibrium has $0<L=ky_*\le1/15$. Put $s=1-15L$.
+On each of the three intervals $[4,21]/60$, $[21,48]/60$, $[48,78]/60$ for $g$,
+the \gc{138_affine_costs.md}{construction} uses the \gc{computations/capture137.json}{171 pairs}
+of the closed proof plus $e_r,e_c$. Give each sign of $v_i$ cost $1+s d_i$, with
+\gc{computations/capture_affine.json}{slopes} satisfying $|d_i|\le1/2$. Take the convex
+hull of both signs of $v_i/(1+s d_i)$. The equilibrium fixes $s$ along each trajectory.
+
+In coordinates $(a,z,t,h,w,c)$ with $w=r+c$, separate the undiluted secant drift into
+the base drift at $g,L$ with $U$ set to zero and three updates. These set $c$ to $w$,
+set $c$ to zero, or perform the output binding projection, at rates $bp^{\mathrm{abs}}$,
+$U$ and $ka^{\mathrm{abs}}$, respectively. For each endpoint of $g$, apply an Euler step
+of size $1/40$ for the base drift. For the image of $v_i$ at $s=j$, let $C_{jl}$ be the
+cost of its representation in signed generators evaluated at $s=l$, for $j,l\in\{0,1\}$.
+Linearity in $s$ of the interpolation between endpoint maps gives the exact image at cost
+\[
+ (1-s)^2 C_{00}+s(1-s)(C_{01}+C_{10})+s^2 C_{11}\le1+s d_i .
+\]
+Lean verifies the three Bernstein coefficient bounds, the replacements and the signed coordinate
+identities for all $3\cdot173\cdot(2\cdot2+3)=3633$ representations. Explicit decompositions
+of the six coordinate axes prove spanning. The \gc{computations/emit_capture.py}{generator}
+supplies witnesses. The kernel checks them independently of the linear solves.
+Interpolation in $g$ and convexity now give a nonexpanding small step for the undiluted drift.
+Dilution gives the stated gauge estimate. The compact maximum argument at positive growth and
+the supporting functional argument above the closed threshold give the stability conclusions.
+\end{proof}
+\proofs{\gc{lean/AffineTerms.lean\#L36}{spanning}, \gc{lean/AffineCheck.lean\#L13}{interpolation},
+\gc{lean/AffineCheck.lean\#L49}{check}, \gc{lean/AffineCapture.lean\#L33}{preservation},
+\gc{lean/AffineOperators.lean\#L26}{operators}, \gc{lean/AffineOperators.lean\#L52}{base step},
+\gc{lean/AffineMiddle.lean\#L21}{secant drift}, \gc{lean/AffineMiddle.lean\#L53}{coverage},
+\gc{lean/AffineGlobal.lean\#L10}{stability}, \gc{lean/AffineGlobal.lean\#L40}{decay},
+\gc{lean/AffineGlobal.lean\#L50}{Priced.all\_speeds}, \gc{lean/check_chemical.sh}{\texttt{check\_chemical.sh --affine}}.}
+
+\begin{theorem}[Extension to nearby unequal rates]\label{thm:closedcapture}
+There is an $\epsilon>0$ such that
+\[
+ \left\|F^{-1}(A,B,C,D,J,N,O)-(2,10,1,5,1/2,1,1)\right\|_\infty\le\epsilon
+\]
+implies global convergence for every $U,b,k,E,I>0$ and $m\ge0$, with the closed convention of Section~\ref{sec:boundary}.
+\end{theorem}
+The following extension is analytical. The Lean result above covers the exact centre.
+The neighbourhood size is unknown. The \gc{137_fixed_capture.md}{slow growth argument}
+uses the original 171 pairs and \gc{computations/verify_capture_middle.py}{712 image checks}.
+For nearby rates the outer ranges follow by checking the underlying inequalities directly
+with $q=0.501$ and $q=1.6$, since some hypotheses of Theorem~\ref{thm:capturefamily}
+hold with equality at the centre.
 
 \textbf{Uniformity at slow growth.}
 Suppose convergence fails along a sequence tending to the closed centre. Scale $E=1$. Using both expansions of
@@ -4296,23 +4335,7 @@ ball. Both the finite-rate generator and this projected generator have trivial k
 an interval would give a nonzero kernel vector by averaging
 in a face, a contradiction in either case. This proves the result for sufficiently slow growth.
 
-\textbf{A different norm for each equilibrium coefficient.}
-For positive growth in units $F=1$ at the central rates, $L=ky_*$ lies in $[0,1/15]$. Write $s=1-15L$. The
-\gc{138_affine_costs.md}{proof} divides the middle range of
-$g$ at $0.35$ and $0.8$. In each interval add the coordinate directions $e_r,e_c$ to the previous 171 pairs and give
-each generator a cost $1+s d_i$. The costs depend on the equilibrium and remain fixed along a trajectory. The
-\gc{computations/capture_affine.json}{slopes} satisfy
-$|d_i|\le1/2$. For an Euler image of generator $i$ at $s=j$, let $C_{jl}$ be the cost of its representation
-in signed generators evaluated at $s=l$, for $j,l\in\{0,1\}$. Interpolating the two representations with weights $1-s,s$
-gives the exact image because the map is affine in $s$. The cost is
-\[
- (1-s)^2 C_{00}+s(1-s)(C_{01}+C_{10})+s^2 C_{11}
- \le 1+s d_i .
-\]
-The \gc{computations/verify_capture_affine.py}{rational checker} verifies the three Bernstein coefficient bounds and the
-replacement tests using 3633 representations. Thus before dilution the norm cannot increase. Dilution gives the stated
-exponential estimate.
-
+\textbf{Growth bounded away from zero.}
 The norms are uniformly equivalent. Near the centre take $s=1-L/L_0$ with the current $L_0=kY$. Perturbing the first-order
 rates by $\eta$ changes the bounded drift by $\OO(\eta)$ and leaves the unbounded binding and dissociation steps
 nonexpanding. Above the positive growth cutoff supplied by the slow growth proof, dilution absorbs this error for small
