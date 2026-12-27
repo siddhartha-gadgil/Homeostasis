@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 967a86549398ae8a8d75419b4a3e97346ec12f3b/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 1fbf75d2cf79409c3a6ae9b257fc25e46240b303/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5856,6 +5856,36 @@ $3(J-1/20)_+$ to the logarithmic growth rate.
 Dilution acts on both variations, so areas decay exponentially at rate at least $2m-3(J-1/20)_+$. This estimate concerns
 areas on a fixed class and gives no pairwise distance bound.
 
+\begin{theorem}[Verified contraction of oriented area]
+At the seven unit rates take $0\le J\le1/20$, $m,k>0$ and $b,U\ge0$. Along any nonnegative trajectory
+with $ky\le2$ on $[r,s]$, two fixed-total variations $\xi,\eta$ satisfy, in the certified area norm,
+\[
+ \|(\xi\wedge\eta)(s)\|\le e^{-2m(s-r)}\|(\xi\wedge\eta)(r)\|.
+\]
+On a nonempty compact nonnegative set with prescribed totals, assume every point admits a two-sided curve
+in the set tangent to the field there. Then $ky\le2$ throughout the set if
+$kI\le2$, $kE\le6/7$ or $kP\le2/17$ with $P$ as in Theorem~\ref{thm:slowarea}.
+For a whole trajectory there, one variation may be the velocity.
+\end{theorem}
+\begin{proof}
+At a maximum of the transfer complex concentration, tangency gives $(U+J+m)c=bpr\le bEI$.
+Together with $c\le\min(E,I)$ this bounds $mE+Jc$ by $P$ on the whole set.
+At the separate maxima $H_1,\ldots,H_4$ of the four cumulative concentrations above, tangency gives
+\[
+ 2H_1\le M(H_2-H_1),\quad 2H_2\le H_1+H_3,\quad
+ 2H_3\le H_2+H_4+P,\quad H_4\le H_3+P.
+\]
+Thus $H_3\le H_2+2P$, $H_2\le H_1+2P$ and $H_1\le MP$, giving the peak estimate as before.
+See \gc{lean/AreaPeak.lean\#L143}{Area.Support.bound}. Lean checks 2,440 row images for eight operators
+in \gc{lean/AreaSystem.lean\#L39}{Area.contraction}. Differentiating along the flow gives the velocity
+as a variation. Use \gc{lean/AreaTangent.lean\#L55}{Area.Support.transverse} for the tests independent of $b,U$,
+or combine \gc{lean/AreaPeak.lean\#L184}{Area.Support.sharp} with \gc{lean/AreaTangent.lean\#L44}{Area.transverse}
+for the full supply test.
+\end{proof}
+
+Slow association or rapid dissociation can limit complex occupancy even when both proteins are abundant.
+The extension above $J=1/20$ and the topological deduction of global convergence remain analytical here.
+
 The \gc{36_transverse.md}{basin boundary argument} in Section~\ref{sec:area} explains why this implies global convergence. A failure would give a compact invariant set
 away from equilibrium supporting a transverse direction with nonnegative average growth. Pairing that direction with the
 flow would contradict strict area decay since the speed stays bounded above and away from zero. At zero growth use Theorem~\ref{thm:anytransfer} directly.
@@ -5992,19 +6022,16 @@ $g$ and $J$. Hence the deviation norm is nonincreasing before
 dilution. Positive growth gives strict decay.
 
 \begin{theorem}[Verified exit test for slow delivery]
-At the seven equal unit rates let all remaining rates and totals be positive, $m\ge0$ and $0<J\le1$.
-Given a positive equilibrium, suppose $L\le7/8$ or $J\le3/100$. Then
+At the seven equal unit rates let all remaining rates and totals be positive, $m\ge0$ and $0<J\le1$. Given a positive equilibrium, suppose $L\le7/8$ or $J\le3/100$. Then
 \[
  (1-50J)_+(1/50-g)\le U
 \]
 suffices for global asymptotic stability with the closed exception and the prescribed-total norm bound
-of Theorem~\ref{thm:rateorder}. In particular, $J\le3/100$ and $J+U\ge1/50$ suffice for all
-abundances and association rates, requiring $I>1/k$ at zero growth.
+of Theorem~\ref{thm:rateorder}. In particular, $J\le3/100$ and $J+U\ge1/50$ suffice for all abundances and association rates, requiring $I>1/k$ at zero growth.
 \end{theorem}
 \begin{proof}
 For $L\le7/8$, Lean joins the \gc{lean/FaceWindow.lean\#L13}{seven regions} to the quarter-rate cover.
-Below $J=1/50$ use $\lambda=50J$ in the transfer coordinate change for $g\le1$.
-Then $\widetilde U=U+(1-50J)(g-1/50+v)\ge0$. Strong capture covers $g>1$.
+Below $J=1/50$ use $\lambda=50J$ in the transfer coordinate change for $g\le1$. Then $\widetilde U=U+(1-50J)(g-1/50+v)\ge0$. Strong capture covers $g>1$.
 For larger $L$ use the slow high-output test. This gives \gc{lean/FaceWindow.lean\#L21}{Face.slow\_window}.
 Since the required bound is at most $(1/50-J)_+$, \gc{lean/FaceWindow.lean\#L33}{Face.slow\_exit} follows.
 The unrestricted small-$J$ peak argument in Theorem~\ref{thm:verylow} remains separate from this verification.
@@ -6040,14 +6067,12 @@ This proves \gc{lean/FaceShift.lean\#L65}{Face.slow\_growth\_exit}.
 
 For $J>3/100$, the quarter-rate test leaves $J,g<1/4$. At $m\ge1/54$ the
 \gc{lean/FaceGrowth.lean\#L10}{equilibrium bound} derived below gives $L\le7/8$,
-so the verified output test applies since $50J>1$. This yields \gc{lean/FaceGrowth.lean\#L41}{Face.growth\_global}
-and \gc{lean/FaceGrowth.lean\#L65}{Face.one\_fiftieth}.
+so the verified output test applies since $50J>1$. This yields \gc{lean/FaceGrowth.lean\#L41}{Face.growth\_global} and \gc{lean/FaceGrowth.lean\#L65}{Face.one\_fiftieth}.
 \end{proof}
 
 Dilution removes both partners in the complex without delivering phosphate. It can therefore shorten the
 complex lifetime enough for stability while reducing the signal. The numerical cutoff compares model rates
-and has no cellular calibration here. The analytical $1/54$ bound without the exit inequality in
-Theorem~\ref{thm:outloss} also uses the separate peak argument.
+and has no cellular calibration here. The analytical $1/54$ bound without the exit inequality in Theorem~\ref{thm:outloss} also uses the separate peak argument.
 
 \textbf{Reduction to the last three intervals.}
 At any failure, the output test requires $L>7/8$. The near-set-point result therefore excludes $J\le3/100$. Theorem~\ref{thm:quarter} requires $J,g<1/4$ and
@@ -6064,51 +6089,33 @@ In summary, a failure would require
  3/100<J<1/4,\qquad 0<m<1/54,\qquad
  g<1/4,\qquad U<(1-4J)(1/4-g),\qquad L>7/8 .
 \]
-If $\max(J,g)\le1/16$, then $L>9/10$ is necessary as well.
-These inequalities localize the final step of the proof.
+If $\max(J,g)\le1/16$, then $L>9/10$ is necessary as well. These inequalities localize the final step of the proof.
 
 \page{Global convergence with unrestricted phosphotransfer}
 \label{sec:seven}
-The protein totals set the supply of reactants. The association
-constants affect encounter rates, while two competing exits
-determine how much phosphate a transfer complex delivers.
-We can now vary all of these independently, without comparing
-their time scales to growth.
+The protein totals set the supply of reactants. The association constants affect encounter rates, while two competing exits
+determine how much phosphate a transfer complex delivers. We can now vary all of these independently, without comparing their time scales to growth.
 
 \begin{theorem}[Global convergence near seven equal rates]\label{thm:seven}
 There is an $\epsilon>0$ such that
 \[
  \max_{q\in\{A,B,C,D,N,O\}} |q/F-1|\le\epsilon
 \]
-suffices for global convergence for every $b,U,J,k,E,I>0$
-and $m\ge0$.
-At $m>0$ every nonnegative initial mixture converges to the
-unique positive equilibrium with the prescribed totals.
-At $m=0$ fix the conserved totals. For $I\le Y$ all mixtures
-converge to $P_0$ with $p=E$, $y=I$ and every other species
-absent. For $I>Y$ all mixtures except the stationary start
+suffices for global convergence for every $b,U,J,k,E,I>0$ and $m\ge0$. At $m>0$ every nonnegative initial mixture converges to the
+unique positive equilibrium with the prescribed totals. At $m=0$ fix the conserved totals. For $I\le Y$ all mixtures
+converge to $P_0$ with $p=E$, $y=I$ and every other species absent. For $I>Y$ all mixtures except the stationary start
 $P_0$ converge to the positive equilibrium.
 \end{theorem}
 
-Here $A,B,C,D$ describe nucleotide exchange, $F$ describes
-autophosphorylation and $N,O$ describe dissociation and
-catalysis in the OmpR-P removal complex. The assumption places
-no restriction on any of the three rates of the transfer
-reaction $p+r\rightleftharpoons c\to z+y$. At a fixed positive
-growth rate the free output therefore approaches the
-abundance-response curve of Section~\ref{sec:cost} even if
-most complexes dissociate without delivering phosphate.
-The theorem gives no uniform relaxation time.
+Here $A,B,C,D$ describe nucleotide exchange, $F$ describes autophosphorylation and $N,O$ describe dissociation and
+catalysis in the OmpR-P removal complex. The assumption places no restriction on any of the three rates of the transfer
+reaction $p+r\rightleftharpoons c\to z+y$. At a fixed positive growth rate the free output therefore approaches the
+abundance-response curve of Section~\ref{sec:cost} even if most complexes dissociate without delivering phosphate. The theorem gives no uniform relaxation time.
 
 \textbf{Completing the proof at equality.}
-Normalize $F=1$. At zero growth use
-Theorem~\ref{thm:anytransfer}. At positive growth and the
-seven equal rates, the preceding reduction leaves only the
-intervals in which the predicted output is close to the
-closed set point. Put $j=\max(J,g)$ and $q=\min(J,g)$,
-interchanging $J,g$ as above when necessary.
-For $3/100\le j\le1/4$ use the 29 slopes of
-Theorem~\ref{thm:outputrows} and three lists of fixed forms.
+Normalize $F=1$. At zero growth use Theorem~\ref{thm:anytransfer}. At positive growth and the seven equal rates, the preceding reduction leaves only the
+intervals in which the predicted output is close to the closed set point. Put $j=\max(J,g)$ and $q=\min(J,g)$, interchanging $J,g$ as above when necessary.
+For $3/100\le j\le1/4$ use the 29 slopes of Theorem~\ref{thm:outputrows} and three lists of fixed forms.
 
 \begin{center}
 \small
@@ -6126,50 +6133,32 @@ $[1/8,1/4]$ & $[7/8,1]$ &
 \end{tabular}
 \end{center}
 
-The \gc{computations/verify_output_rows.py}{rational checks}
-use $q=0,j$ at the endpoints in $j,L$. The fixed forms and
-the moving forms $W-(1-L)d$ jointly give nonexpansion
-before dilution, as in the previous dual construction.
-Thus on the prescribed totals the norm decays at least as
-fast as $e^{-m\tau}$ in these intervals. A complete trajectory
-in the omega set has those totals, so applying the estimate
-from arbitrarily far in the past forces it to equal the
-equilibrium.
+The \gc{computations/verify_output_rows.py}{rational checks} use $q=0,j$ at the endpoints in $j,L$. The fixed forms and
+the moving forms $W-(1-L)d$ jointly give nonexpansion before dilution, as in the previous dual construction. Thus on the prescribed totals the norm decays at least as
+fast as $e^{-m\tau}$ in these intervals. A complete trajectory in the omega set has those totals, so applying the estimate
+from arbitrarily far in the past forces it to equal the equilibrium.
 
 \textbf{Why one neighbourhood works.}
-The \gc{151_output_cover.md}{proof} argues by contradiction.
-Scale $E=F=1$ along a sequence of failures with the seven
-rates approaching equality. The bounded region following
-Theorem~\ref{thm:fastcomplex} gives a convergent subsequence,
-allowing $U=0$ in the limit. Theorem~\ref{thm:anytransfer}
-excludes limiting $m=0$. Theorems~\ref{thm:quarter}
-and~\ref{thm:verylow} force $1/50<J<1/4$ at the limit.
-The lower exclusion uses the area contraction and basin
-boundary argument of Theorem~\ref{thm:slowarea}.
+The \gc{151_output_cover.md}{proof} argues by contradiction. Scale $E=F=1$ along a sequence of failures with the seven
+rates approaching equality. The bounded region following Theorem~\ref{thm:fastcomplex} gives a convergent subsequence,
+allowing $U=0$ in the limit. Theorem~\ref{thm:anytransfer} excludes limiting $m=0$. Theorems~\ref{thm:quarter} and~\ref{thm:verylow} force $1/50<J<1/4$ at the limit.
+The lower exclusion uses the area contraction and basin boundary argument of Theorem~\ref{thm:slowarea}.
 
-At positive limiting growth the two sources force any limiting
-equilibrium to be interior. Throughout the remaining range the
-norm proofs allow $U=0$ and give strict decay for the limiting
-equation and its linearization. Compactness of translated
-trajectories therefore forces the offending omega sets to
-shrink to the equilibrium. Divide each deviation by its
-positive maximum on the set and translate a maximizer to
-time zero. A subsequence would give a bounded solution of
-the limiting linearized equation on the whole time axis,
-nonzero at time zero. This contradicts strict exponential
-decay applied from the past.
+At positive limiting growth the two sources force any limiting equilibrium to be interior. Throughout the remaining range the
+norm proofs allow $U=0$ and give strict decay for the limiting equation and its linearization. Compactness of translated
+trajectories therefore forces the offending omega sets to shrink to the equilibrium. Divide each deviation by its positive maximum on the set and translate a maximizer to
+time zero. A subsequence would give a bounded solution of the limiting linearized equation on the whole time axis,
+nonzero at time zero. This contradicts strict exponential decay applied from the past.
 
 \Needspace{12\baselineskip}
 \begin{corollary}[When slow delivery matters]\label{cor:delivery}
-Under Theorem~\ref{thm:seven}, write $y_*,h_*$ for the eventual
-free and bound OmpR-P concentrations at $m>0$. Then
+Under Theorem~\ref{thm:seven}, write $y_*,h_*$ for the eventual free and bound OmpR-P concentrations at $m>0$. Then
 \[
  m(y_*+h_*)\le
  \min\left\{J\min\left(E,I,\frac{bEI}{U+J+m}\right),
              \frac{FCE}{D+F+m}\right\}.
 \]
-Fix $I>Y$ and all parameters except $J,m$. The two orders
-of taking the slow-delivery and slow-growth limits give
+Fix $I>Y$ and all parameters except $J,m$. The two orders of taking the slow-delivery and slow-growth limits give
 \[
  \lim_{J\downarrow0}\lim_{m\downarrow0} y_*(m,J)=Y,
  \qquad
@@ -6180,97 +6169,73 @@ Indeed, the balances \eqref{balances} give
 $m(y_*+h_*)=Jc_*-Oh_*\le Jc_*\le Ft_*$.
 Each complex uses one molecule of each protein,
 $(U+J+m)c_*=bp_*r_*$ and $(D+F+m)t_*=Cz_*$.
-This proves the bound, which holds at equilibrium for arbitrary
-rates. At fixed $J>0$, Section~\ref{sec:threshold} gives the
-closed limit $Y$, independent of $J$. At fixed $m>0$ the bound
-forces even the total phosphorylated pool to vanish as $J$ decreases.
+This proves the bound, which holds at equilibrium for arbitrary rates. At fixed $J>0$, Section~\ref{sec:threshold} gives the
+closed limit $Y$, independent of $J$. At fixed $m>0$ the bound forces even the total phosphorylated pool to vanish as $J$ decreases.
 
-The distinction persists when almost every encounter succeeds.
-For example, at zero growth a complex delivers phosphate with
-probability $J/(U+J)$, arbitrarily close to one if $U/J$ is small.
-At positive growth, slow delivery limits the flux available to
+The distinction persists when almost every encounter succeeds. For example, at zero growth a complex delivers phosphate with
+probability $J/(U+J)$, arbitrarily close to one if $U/J$ is small. At positive growth, slow delivery limits the flux available to
 replace diluted OmpR-P even if dissociation is negligible.
 
 \Needspace{15\baselineskip}
 \subsection*{When growth and phosphate delivery slow together}
-If one delivery takes a substantial part of a generation, a
-small absolute dilution rate need not preserve the closed output.
-Here we fix the dissociation rate $U>0$, so delivery becomes
-rare per encounter. No comparison among the other fixed rates
-is required. Use physical time $s$ and let
+If one delivery takes a substantial part of a generation, a small absolute dilution rate need not preserve the closed output.
+Here we fix the dissociation rate $U>0$, so delivery becomes rare per encounter. No comparison among the other fixed rates is required. Use physical time $s$ and let
 \[
  J=\epsilon,\qquad m=\lambda\epsilon,\qquad
  \tau=\epsilon s,\qquad K=U/b,\qquad \lambda>0 .
 \]
-For $0\le u\le I$, let $c_0(u)$ be the concentration of transfer
-complex in binding equilibrium when the entire sensor pool
-is either free EnvZ-P or in this complex and $I-u$ regulator
-is available for binding. Thus
+For $0\le u\le I$, let $c_0(u)$ be the concentration of transfer complex in binding equilibrium when the entire sensor pool
+is either free EnvZ-P or in this complex and $I-u$ regulator is available for binding. Thus
 \[
  (E-c_0)(I-u-c_0)=Kc_0,\qquad
  0\le c_0\le\min(E,I-u).
 \]
-The left side decreases with $c_0$ and the right side increases.
-Implicit differentiation gives $-1\le c_0'(u)\le0$.
+The left side decreases with $c_0$ and the right side increases. Implicit differentiation gives $-1\le c_0'(u)\le0$.
 
 \begin{theorem}[Competition between dilution and delivery]\label{thm:delivery}
-Fix all other rates and totals at arbitrary positive values.
-From fixed initial data on these totals, both $y+h$ and $y$
-at time $s=\tau/\epsilon$ converge as $\epsilon\downarrow0$
-to the solution of
+Fix all other rates and totals at arbitrary positive values. From fixed initial data on these totals, both $y+h$ and $y$
+at time $s=\tau/\epsilon$ converge as $\epsilon\downarrow0$ to the solution of
 \[
  \frac{du}{d\tau}=f(u)=c_0(u)(1-u/Y)-\lambda u(1+E/Y).
 \]
-Use as $u(0)$ the limiting $y+h$ from the same initial data
-with $J=m=0$. Convergence is uniform on every $\tau\ge\tau_0>0$.
+Use as $u(0)$ the limiting $y+h$ from the same initial data with $J=m=0$. Convergence is uniform on every $\tau\ge\tau_0>0$.
 If initially $a=z=t=h=0$, use $u(0)=y(0)$. Then the error is
 $\OO(\epsilon)$ uniformly on $\tau\ge0$, for any feasible initial $c$.
 
-For sufficiently small $\epsilon>0$ the eventual free output
-from every nonnegative mixture is $u_*+\OO(\epsilon)$, where
+For sufficiently small $\epsilon>0$ the eventual free output from every nonnegative mixture is $u_*+\OO(\epsilon)$, where
 $u_*$ is the unique solution of
 \[
  \frac{\lambda u_*}{Y-u_*}=\frac{c_0(u_*)}{E+Y},
  \qquad 0<u_*<\min(I,Y).
 \]
 \end{theorem}
-Thus the loss relative to the closed output stays positive as
-growth tends to zero at fixed $\lambda$. The term $\lambda u$
-accounts for direct dilution of phosphorylated regulator.
-Replenishing free EnvZ also feeds the ADP-bound pool that
+Thus the loss relative to the closed output stays positive as growth tends to zero at fixed $\lambda$. The term $\lambda u$
+accounts for direct dilution of phosphorylated regulator. Replenishing free EnvZ also feeds the ADP-bound pool that
 removes phosphate, accounting for the extra $\lambda uE/Y$.
 
 \textbf{Fast relaxation.} In the \gc{163_delivery.md}{reduction}
-write $P=y+h$ and $X=(a,z,t,h)^\top$. Let $L(y)$ describe
-the linear transitions among these four forms at fixed $y$,
-including $a\to h$ at rate $ky$, $h\to a$ at rate $N+O$
-and loss from $t$ at rate $F$. In physical time
+write $P=y+h$ and $X=(a,z,t,h)^\top$. Let $L(y)$ describe the linear transitions among these four forms at fixed $y$,
+including $a\to h$ at rate $ky$, $h\to a$ at rate $N+O$ and loss from $t$ at rate $F$. In physical time
 \[
  X'=(L(y)-m\,\mathrm{Id})X+\epsilon(c+\lambda E)e_z,
  \qquad P'=\epsilon(c-\lambda P)-Oh .
 \]
 The homogeneous evolution decays exponentially uniformly for
 $0\le y\le I$. Indeed, weight each coordinate by the mean time
-to loss starting in that state at $y=I$. These times are finite
-since all states have paths to loss. The weighted column sums
+to loss starting in that state at $y=I$. These times are finite since all states have paths to loss. The weighted column sums
 of $L(I)$ are $-1$. The weight of $h$ exceeds that of $a$ by
 $1/(N+O)$, so lowering $y$ can only decrease the sums.
-Positivity gives the estimate in weighted absolute sum.
-Hence $X,P'=\OO(\epsilon+e^{-\gamma s})$ for some $\gamma>0$,
+Positivity gives the estimate in weighted absolute sum. Hence $X,P'=\OO(\epsilon+e^{-\gamma s})$ for some $\gamma>0$,
 proving in particular that the initial projection exists.
 
 Write $Z=\mathbf1^\top X$. The equation
 \[
  c'=b(E-Z-c)(I-P-c)-(U+\epsilon+m)c
 \]
-gives $c-c_0(P)=\OO(\epsilon+e^{-\gamma s})$.
-Indeed, setting $Z=\epsilon=m=0$ at fixed $P$ gives slope
-at most $-U$ in $c$. The perturbation and the speed of the
-moving root have the stated bound. Reduce $\gamma$ as needed.
-For $\xi(u)=-L(u)^{-1}e_z(c_0(u)+\lambda E)$, subtract
+gives $c-c_0(P)=\OO(\epsilon+e^{-\gamma s})$. Indeed, setting $Z=\epsilon=m=0$ at fixed $P$ gives slope at most $-U$ in $c$. The perturbation and the speed of the
+moving root have the stated bound. Reduce $\gamma$ as needed. For $\xi(u)=-L(u)^{-1}e_z(c_0(u)+\lambda E)$, subtract
 $\epsilon\xi(P)$ from $X$. Since $y=P-h$ and $\xi'$ is bounded,
-the remaining forcing is $\OO(\epsilon^2+\epsilon e^{-\gamma s})$.
-Consequently
+the remaining forcing is $\OO(\epsilon^2+\epsilon e^{-\gamma s})$. Consequently
 \[
  X=\epsilon\xi(P)+\OO(\epsilon^2+e^{-\gamma s}).
 \]
@@ -6281,75 +6246,55 @@ $\OO(\epsilon e^{-\gamma s})$.
 $A\alpha\xi_a=c_0+\lambda E$ and
 $O\xi_h=(c_0+\lambda E)u/Y$. Thus
 $P'=\epsilon f(P)+\OO(\epsilon^2+e^{-\gamma s})$
-with the same improvement for $X(0)=0$.
-On bounded slow intervals the improved error integrates to
+with the same improvement for $X(0)=0$. On bounded slow intervals the improved error integrates to
 $\OO(\epsilon)$, so Gronwall's inequality applies.
-For general starts first match to the zero-parameter solution
-at a large fixed physical time $T$ by continuous dependence.
-On $[T,L_0/\epsilon]$ the integrated error is
+For general starts first match to the zero-parameter solution at a large fixed physical time $T$ by continuous dependence. On $[T,L_0/\epsilon]$ the integrated error is
 $\OO_{L_0}(\epsilon+e^{-\gamma T})$. Send $\epsilon$ to zero
 and then $T$ to infinity.
 
-On $[0,\min(I,Y)]$, $f'\le-\lambda(1+E/Y)$ and the endpoint
-signs point inward. Above $Y$ the drift is negative.
+On $[0,\min(I,Y)]$, $f'\le-\lambda(1+E/Y)$ and the endpoint signs point inward. Above $Y$ the drift is negative.
 This proves uniqueness of $u_*$ and lets us choose $L_0$ with
 $u(L_0)$ strictly inside the contracting interval. Thereafter
-the inward signs persist and the error is bounded by its
-value at $L_0$ plus $\OO(\epsilon)$. The estimate on $h$
-transfers the conclusion to $y$. Theorem~\ref{thm:slowtransfer}
-gives global convergence for small $\epsilon$.
-Taking the long-time limit from $X(0)=0$ gives the stated
+the inward signs persist and the error is bounded by its value at $L_0$ plus $\OO(\epsilon)$. The estimate on $h$
+transfers the conclusion to $y$. Theorem~\ref{thm:slowtransfer} gives global convergence for small $\epsilon$. Taking the long-time limit from $X(0)=0$ gives the stated
 equilibrium accuracy.
 
 \Needspace{13\baselineskip}
 \begin{corollary}[Optimal sensor dose at fixed growth-to-delivery ratio]\label{cor:dose}
-The maximum limiting free output $v$ over sensor totals and
-the unique maximizing dose satisfy
+The maximum limiting free output $v$ over sensor totals and the unique maximizing dose satisfy
 \[
  \frac{\lambda v}{Y-v}=
  \frac{I-v}{I-v+(\sqrt Y+\sqrt K)^2},
  \qquad
  E_{\rm opt}=\sqrt{KY}+\frac{(I-v)\sqrt Y}{\sqrt Y+\sqrt K}.
 \]
-The maximizing doses at positive $\epsilon$ converge to $E_{\rm opt}$.
-At $I=Y$, subsequently letting $\lambda\downarrow0$ gives
+The maximizing doses at positive $\epsilon$ converge to $E_{\rm opt}$. At $I=Y$, subsequently letting $\lambda\downarrow0$ gives
 $Y-v\sim\sqrt{\lambda Y}(\sqrt Y+\sqrt K)$.
 \end{corollary}
-At fixed $u$, write $E=c+Kc/(I-u-c)$. Maximizing $c/(E+Y)$
-amounts to minimizing $Y/c+K/(I-u-c)$, with unique minimizer
+At fixed $u$, write $E=c+Kc/(I-u-c)$. Maximizing $c/(E+Y)$ amounts to minimizing $Y/c+K/(I-u-c)$, with unique minimizer
 $c=(I-u)\sqrt Y/(\sqrt Y+\sqrt K)$. The resulting upper
-envelope decreases strictly in $u$ and crosses the increasing
-left side once. Substitution gives the dose and the iterated
-threshold asymptotic.
+envelope decreases strictly in $u$ and crosses the increasing left side once. Substitution gives the dose and the iterated threshold asymptotic.
 
-The proof with $X(0)=0$, $y(0)=0$ is uniform on compact positive
-dose intervals. Escape to zero is excluded by
+The proof with $X(0)=0$, $y(0)=0$ is uniform on compact positive dose intervals. Escape to zero is excluded by
 $\lambda y_*\le c_*\le E$. For large doses,
 \[
  a_*\ge\epsilon\lambda E
  [(m\,\mathrm{Id}-L(y_*))^{-1}]_{az}.
 \]
-The entry is bounded below by a positive constant on the compact
-output and growth ranges, by the path from $z$ to $a$.
+The entry is bounded below by a positive constant on the compact output and growth ranges, by the path from $z$ to $a$.
 Thus $ka_*y_*=(N+O+m)h_*$ and $Oh_*\le\epsilon I$ imply
 $y_*=\OO(1/E)$. The optimizers therefore stay in a compact
 positive interval and converge by uniqueness.
 
-The first term in the optimal dose depends only on the closed
-set point and the binding dissociation constant. The second
-depends on the remaining regulator pool. At fixed $I,Y,K$,
-increasing the growth-to-delivery ratio lowers $v$ and raises
-the optimal dose. This prediction concerns eventual free output.
-The calculation does not optimize the response time.
+The first term in the optimal dose depends only on the closed set point and the binding dissociation constant. The second
+depends on the remaining regulator pool. At fixed $I,Y,K$, increasing the growth-to-delivery ratio lowers $v$ and raises
+the optimal dose. This prediction concerns eventual free output. The calculation does not optimize the response time.
 
 \Needspace{14\baselineskip}
 \subsection*{Shared changes in growth and transfer}
-A changing environment may affect both growth and the transfer
-of phosphate. If two populations start with different amounts
-of phosphate on EnvZ and OmpR, will that difference persist
-under a common history of rates? The scalar approximation above
-used constant rates. The full reaction equations give an answer
-even for changes faster than relaxation of the transfer complex.
+A changing environment may affect both growth and the transfer of phosphate. If two populations start with different amounts
+of phosphate on EnvZ and OmpR, will that difference persist under a common history of rates? The scalar approximation above
+used constant rates. The full reaction equations give an answer even for changes faster than relaxation of the transfer complex.
 
 \begin{theorem}[Synchronization under a common input]\label{thm:shared}
 Fix arbitrary positive target totals and rate constants except
@@ -6357,20 +6302,13 @@ Fix arbitrary positive target totals and rate constants except
  m(s)=\epsilon\lambda(s),\qquad J(s)=\epsilon j(s),
  \qquad b(s),\qquad U(s).
 \]
-Let $\lambda,j,b,U$ be continuous functions taking values in
-fixed compact positive intervals. Synthesis supplies free EnvZ
-at rate $m(s)E$ and free OmpR at rate $m(s)I$.
-For all sufficiently small $\epsilon>0$, any two nonnegative
-solutions driven by the same four functions approach one
-another in all eight concentrations. If the inputs have common
-period $T$, there is a unique positive $T$-periodic response
-attracting every start. The smallness bound is independent of
-the waveforms, their relative phases and $T$.
+Let $\lambda,j,b,U$ be continuous functions taking values in fixed compact positive intervals. Synthesis supplies free EnvZ at rate $m(s)E$ and free OmpR at rate $m(s)I$.
+For all sufficiently small $\epsilon>0$, any two nonnegative solutions driven by the same four functions approach one
+another in all eight concentrations. If the inputs have common period $T$, there is a unique positive $T$-periodic response
+attracting every start. The smallness bound is independent of the waveforms, their relative phases and $T$.
 \end{theorem}
-Growth and catalytic delivery must both be slow in magnitude.
-Their ratio may vary, as may the rate of capture and the chance
-of dissociation before transfer. Agreement under a common input
-allows a continuing time-dependent response. The assumption
+Growth and catalytic delivery must both be slow in magnitude. Their ratio may vary, as may the rate of capture and the chance
+of dissociation before transfer. Agreement under a common input allows a continuing time-dependent response. The assumption
 that synthesis tracks growth immediately excludes a separate
 delay in protein production. No particular osmotic treatment
 is identified with these four changes.
