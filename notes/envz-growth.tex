@@ -25,9 +25,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo ab872c735b76d7621e9d55a7e6941e63700db4a5/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo ab872c735b76d7621e9d55a7e6941e63700db4a5/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -40,7 +40,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \begin{abstract}
 Two exact positive equilibrium vectors of the eight-species EnvZ--OmpR
 model, one closed and one growing, identify all eleven shared rate
-constants up to the growth time scale. Lean verifies global well-posedness.
+constants up to the growth time scale. Lean verifies global well-posedness and
+local exponential stability of every positive equilibrium for all positive rates.
+The local result holds in the full space at positive growth and on fixed totals at zero growth.
 At positive growth, at least $35$-fold OmpR excess and
 $24$--$30\%$ equilibrium phosphorylation, global asymptotic stability
 follows if the removal complex is at most $1/16$ as abundant as
@@ -214,8 +216,9 @@ each target and does not identify the mechanism of the experimental response.
 
 \smallskip
 {\small\color{ink}\textbf{Evidence.} Teal theorem names link to the Lean source
-for the equilibrium results. Sections~\ref{sec:local}--\ref{sec:rareadp} distinguish the separate
-computer-assisted stability proofs, Lean lemmas and open questions.}
+for the equilibrium results. Theorem~\ref{thm:alllocal} covers small disturbances at every
+positive equilibrium without assumptions on relative reaction speeds. The all-rate local proof
+includes a separate Lean kernel check of the polynomial signs. Global results require further arguments.}
 
 \subsection*{Reading the convergence results against measurements}
 At fixed inputs, global convergence makes the final output independent of initial
@@ -376,9 +379,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo ab872c735b76d7621e9d55a7e6941e63700db4a5/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo ab872c735b76d7621e9d55a7e6941e63700db4a5/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -707,16 +710,17 @@ displaced protein totals, whereas in a closed system changing the totals moves
 the equilibrium itself.
 
 \Needspace{6\baselineskip}
-\begin{theorem}[Local exponential stability]
-For $m>0$ the unique positive equilibrium is locally
-exponentially stable in the full space. For $m=0$ every positive equilibrium
-has this property within its fixed-total class.
+\begin{theorem}[Local exponential stability]\label{thm:alllocal}
+Fix all eleven reaction rates positive and $m\ge0$. At every strictly positive equilibrium
+the Jacobian restricted to the six directions preserving both totals is Hurwitz.
+For $m>0$ the unique positive equilibrium is locally exponentially stable in the full space.
+For $m=0$ every positive equilibrium is locally exponentially stable within its fixed-total class.
 \end{theorem}
-Lean verifies the analytic steps from the Jacobian reduction
-through nonlinear decay. Only four fixed polynomial coefficient
-checks for the fifth Hurwitz minor remain external. This separates
-the large integer computations from the argument that covers all
-positive reaction rates, including arbitrarily different time scales.
+Thus a sufficiently small redistribution of phosphate relaxes even when binding, transfer
+and nucleotide exchange occur on widely separated time scales. At positive growth the perturbation
+may also change protein abundance. The permitted size and decay rate depend on the parameters
+and equilibrium. This gives no uniform relaxation time near the closed threshold or estimate
+of recovery from a large perturbation.
 
 For this section only, abbreviate the Jacobian coefficients at equilibrium by
 \[
@@ -1010,13 +1014,12 @@ The \record{growth-stability}{computations/corners.py}{four exact expansions}
 have only positive nonzero coefficients. Each lower endpoint $x=\ell$
 test has $12\,147\,857$ terms and each $x=h$ test has $12\,159\,205$.
 Each contains a term independent of $m$, ensuring strictness at zero
-growth. These are the external checks for the
-\record{growth-stability}{08_corners.md}{fixed certificate}.
-The earlier \record{growth-stability}{computations/certify.py}{adaptive
-certificate} gives an alternative check. Lean verifies the
-Routh--Hurwitz implication used above.
+growth. These counts describe the \record{growth-stability}{08_corners.md}{fixed certificate}.
+The earlier \record{growth-stability}{computations/certify.py}{adaptive certificate} gives
+an alternative check. The Lean proof verifies the signs independently of both external computations
+and includes the Routh--Hurwitz implication.
 \proofs{\lean{EnvZGrowthResolvent}{100}{Jacobian.sextic},
-\href{\repo ab872c735b76d7621e9d55a7e6941e63700db4a5/LeanTheory/Certificates/RouthHurwitz6.lean\#L204}{\texttt{isHurwitz\_of\_charpoly6}},
+\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Certificates/RouthHurwitz6.lean\#L204}{\texttt{isHurwitz\_of\_charpoly6}},
 \lean{EnvZGrowthResolvent}{114}{Jacobian.of_four_minors},
 \lean{EnvZGrowthMinors}{153}{Jacobian.of_three_minors},
 \lean{EnvZGrowthThird}{199}{Jacobian.of_two_minors}.}
@@ -1032,13 +1035,14 @@ After cancelling the removal terms in the upper endpoints,
 Lean bounds $\ell+n+u$ and $\ell+n+o$ by five. Grouping by
 $s=\ell+n$ leaves $\sum_{s=0}^5(s+1)(6-s)^2=196$ candidate blocks.
 
-The kernel has checked five blocks for all four corner choices.
-The initial $6^9$ slots cover terms independent of the four removal
-variables. Four more checks cover combined degree one. A positive
-evaluation at $m=0$ and unit rates supplies strictness once all
-coefficients are known to be nonnegative. At the linked revision
-the checks of the remaining 191 blocks are underway. The complete
-sign tests still rely on the external expansions.
+Lean checked all 196 blocks for all four corner choices. The initial $6^9$ slots cover terms
+independent of the four removal variables. Four blocks cover combined degree one.
+For the remaining 191 tuples the kernel checks the packed coefficients after degree extraction.
+The generated assembly enumerates the bounded exponents in Lean, so coverage of the corner tests
+is itself proved. A positive evaluation at $m=0$ and unit rates supplies a positive term independent
+of $m$ in each polynomial. With nonnegative coefficients this gives strict positivity even at zero growth.
+Substituting the actual thirteen positive Jacobian coefficients and nonnegative $m$ gives the
+reduced Hurwitz property. Applying the nonlinear estimate below completes Theorem~\ref{thm:alllocal}.
 \proofs{\lean{EnvZGrowthForm}{124}{Jacobian.corners_of_form},
 \lean{EnvZGrowthForm}{185}{Jacobian.corner_injective},
 \lean{EnvZGrowthForm}{162}{Jacobian.corner_witness},
@@ -1051,7 +1055,18 @@ linear blocks
 \record{growth-stability}{lean/LinearM.lean\#L9}{$M$},
 \record{growth-stability}{lean/LinearN.lean\#L9}{$N$},
 \record{growth-stability}{lean/LinearO.lean\#L9}{$O$}.
-\record{growth-stability}{09_blocks.md}{Coverage and reproduction}.}
+\record{growth-stability}{computations/verify_blocks.py\#L104}{Assembly},
+\record{growth-stability}{lean/Conclude.lean.in\#L4}{balanced\_hurwitz},
+\record{growth-stability}{lean/Conclude.lean.in\#L32}{balanced\_growing\_local},
+\record{growth-stability}{lean/Conclude.lean.in\#L41}{balanced\_closed\_local}.}
+
+\textbf{Reproduction.} The separate \record{growth-stability}{computations/verify_blocks.py}{driver}
+builds the block modules and generates \texttt{EnvZVerified.lean} using the linked theorem template.
+The \href{https://github.com/siddhartha-gadgil/Homeostasis/blob/5cea88e22eb052a01b0f5f96d91f326858fe39ef/notes/reasoning/2026-12-19-growth-stability/09_blocks.md}{completed run}
+at revision \texttt{12dff31} used Lean 4.36.0. The assembled module passed and all three axiom
+reports list only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The check can take hours and tens of GiB per worker. It runs separately from the routine library
+build. A replay with Lean 4.37 is a separate verification.
 
 \begin{proposition}[Nonlinear consequence of the reduced Hurwitz test]
 At a steady state $x_*$ with $K_m$ Hurwitz, there are $\rho,c,C_0>0$
@@ -10318,7 +10333,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo ab872c735b76d7621e9d55a7e6941e63700db4a5/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10865,7 +10880,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo ab872c735b76d7621e9d55a7e6941e63700db4a5/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -19204,7 +19219,7 @@ simultaneously at all rational times along almost every trajectory, hence at all
 $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$, also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo ab872c735b76d7621e9d55a7e6941e63700db4a5/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -19524,7 +19539,7 @@ six entries and small enough that $KX>J_0$. All limiting paths inherit this cons
 any point of a limiting path, nonnegativity and two-sided existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo ab872c735b76d7621e9d55a7e6941e63700db4a5/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -19558,8 +19573,8 @@ signal by the resulting skew identities. Thus projecting the derivatives onto th
 there. Apply the frequency estimate with residual penalty from the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo ab872c735b76d7621e9d55a7e6941e63700db4a5/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo ab872c735b76d7621e9d55a7e6941e63700db4a5/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -19742,7 +19757,7 @@ If one positive equilibrium had larger $a$, it would have larger $z,t,c,h$. The 
 $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo ab872c735b76d7621e9d55a7e6941e63700db4a5/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
@@ -19792,7 +19807,9 @@ OmpR-P capture and growth rates. Its proof combines a planar exclusion of cycles
 and a frequency estimate at strong capture. The cutoff depends on compact ranges of the other rates and totals and remains
 qualitative.
 
-Theorem~\ref{thm:initial} settles global existence and uniqueness for all nonnegative initial data. The central remaining question
+Theorem~\ref{thm:initial} settles global existence and uniqueness for all nonnegative initial data.
+Theorem~\ref{thm:alllocal} rules out local loss of stability at any positive equilibrium throughout
+the positive rate region. The central remaining question
 is whether convergence holds for all positive kinetics, totals and growth rates, subject to
 the closed boundary convention. The switching obstructions concern auxiliary systems and give no counterexample in the autonomous
 model. Lean verifies the compact-flow exclusion in Theorem~\ref{thm:compactexclusion} and the conditional convergence
