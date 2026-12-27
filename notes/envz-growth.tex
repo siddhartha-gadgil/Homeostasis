@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo a4ff5f28807cab19ef615832f742c98fb8be4c51/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 568dd824308bcb953ffe345c0417c01a37db7bd3/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -9681,10 +9681,10 @@ For positive rates, totals and $m>0$, choose nonnegative coefficients $(t_0,j_0,
 \end{gathered}
 \]
 Put $T=t_0[r_0(we+g_0d)+l_0d]+j_0d$. The equilibrium is
-\gc{lean/NetQuadratic.lean\#L15}{globally asymptotically stable} from all nonnegative starts, with uniform attraction on compact sets, if for every $d,e\ge0$ with $d+e>0$,
+\gc{lean/NetStill.lean\#L47}{globally asymptotically stable} from all nonnegative starts, with uniform attraction on compact sets, if for every $d,e\ge0$ with $d+e>0$,
 \[
  \frac{JI}{4p_*}T^2+\frac{OI}{(4-2w)a_*}(g_0d+we/2)^2
- < J(1+r_*/c_*)d^2+O(1+y_*/h_*)e^2 .
+ \le J(1+r_*/c_*)d^2+O(1+y_*/h_*)e^2 .
 \]
 \end{theorem}
 \begin{proof}
@@ -9699,13 +9699,40 @@ Thus $\|X\|\le we+g_0d$, giving \gc{lean/NetBounds.lean\#L13}{$\|Z\|\le T$ and $
 In the \gc{lean/NetBinding.lean\#L19}{same binding identity}, $\Delta p=-Z-P$ and $\Delta a=X-H$.
 Completing squares gives $rP\Delta p\le IZ^2/4$ and
 \gc{lean/NetCost.lean\#L11}{$(4-2w)yH\Delta a\le I(X-wH/2)^2$}.
-The \gc{lean/NetCost.lean\#L28}{averaged bound} forces $d=e=\|W\|=0$, contradicting positive mean square of $JP-OH+mW$.
+Even with equality allowed, the \gc{lean/NetCost.lean\#L28}{averaged bound} gives $m\|W\|^2\le0$.
+Polarizing the stationary square identities gives $[(\dot W)^2+W\ddot W]=0$.
+Since $W=-\Delta(y+h)$, Cauchy--Schwarz now \gc{lean/NetStill.lean\#L17}{forces zero mean square pooled speed}, a contradiction.
 \end{proof}
 The \gc{311_shifted_binding.md}{shift} retains how ADP-bound sensor fluctuates with the removal complex under dilution.
 For $m=1$, $E=13.21$, $I=500$, a \gc{lean/NetExample.lean\#L25}{constructed equilibrium}
 $(a,z,t,p,r,c,y,h)=(0.01,1,1,10,368.8,1,130,0.2)$ has $26.04\%$ pooled phosphorylation and $h_*/a_*=20$.
 The \gc{lean/NetExample.lean\#L19}{coefficients} $(1,1,1,1,0.1,0.22)$ work, while even $Y_b=y_*$ gives
 $Y_b/(8a_*)>1+y_*/h_*$, ruling out the preceding test on the removal axis. These are model values without joint experimental calibration.
+
+\begin{theorem}[Three vertices for the shared regulator pool]
+At positive growth, with the same notation, put $\lambda=J/(bp_*)$, $\nu=O/(ka_*)$.
+The same stability conclusion follows if for common real $\alpha,\beta,\gamma$ the following form in $(X,Y,Z,P,H)$
+is positive semidefinite at $(r,y)=(0,0),(I,0),(0,I)$.
+\[
+\begin{aligned}
+ &J(1+r_*/c_*)P^2+O(1+y_*/h_*)H^2+\lambda brP(Z+P)-\nu kyH(X-H)\\
+ &\quad-\alpha X[B(Y-X)+A(H-X)-mX]\\
+ &\quad-\beta Y[C(X-Y)+D(Z-Y)+JP-mY]-\gamma Z[F(Y-Z)+JP-mZ].
+\end{aligned}
+\]
+\end{theorem}
+\begin{proof}
+Free OmpR and OmpR-P draw on one supply, so $r+y\le I$. Affine dependence on $(r,y)$ extends the three bounds to
+\gc{lean/NetTriangle.lean\#L26}{the whole triangle}. By the binding and sensor equations the form plus $mW^2$ equals
+$-\tfrac12\partial_\tau(W^2+\lambda P^2+\nu H^2+\alpha X^2+\beta Y^2+\gamma Z^2)$.
+Stationarity again forces $\|W\|=0$, giving the \gc{lean/NetJoint.lean\#L11}{same contradiction} without any sign requirement on the differentiated expression.
+\end{proof}
+In the preceding example change $p_*$ from $10$ to $0.28$, $E$ to $3.49$, and set $C=135.48$, $F=133.48$, $b=134.2/103.264$, keeping
+\gc{lean/NetShared.lean\#L46}{the pooled fraction and $h_*/a_*$ fixed}.
+Completing \gc{lean/NetPivots.lean\#L33}{squares} with weights $(450000,420,274)$ certifies the
+\gc{lean/NetShared.lean\#L17}{three vertices}, while the impossible corner $(I,I)$ fails with these weights.
+Since $j_0\ge0.98$, even the nonstrict preceding test \gc{lean/NetShared.lean\#L25}{fails for every admissible choice} at $(d,e)=(1,0)$.
+This \gc{312_shared_pool.md}{model comparison} illustrates the benefit of respecting sequestration without assigning these rates to cells.
 
 \Needspace{15\baselineskip}
 \subsection*{How high can total phosphorylation rise?}
