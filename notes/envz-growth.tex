@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 1377eb6d9000a803fb06fb0e468048f14fce2fcb/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 799e97258f46fb8e302ccf1526af21208bec4505/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -424,7 +424,7 @@ Substitution yields an exact expression for the regulator requirement,
  \end{aligned}
 \]
 \Needspace{8\baselineskip}
-\begin{theorem}[Minimum requirement and optimal sensor abundance]
+\begin{theorem}[Minimum requirement and optimal sensor abundance]\label{thm:sensordose}
 At fixed positive dilution and totals there is a unique positive
 equilibrium. For each $I>0$ exactly one $E$ maximizes free output.
 Each smaller positive output occurs at exactly two sensor abundances.
@@ -5990,6 +5990,36 @@ $g=0,J$. Convexity covers the intervening parameters, including
 the time-dependent dissociation coefficient after interchanging
 $g$ and $J$. Hence the deviation norm is nonincreasing before
 dilution. Positive growth gives strict decay.
+
+\begin{theorem}[Verified exit test for slow delivery]
+At the seven equal unit rates let all remaining rates and totals be positive, $m\ge0$ and $0<J\le1$.
+Given a positive equilibrium, suppose $L\le7/8$ or $J\le3/100$. Then
+\[
+ (1-50J)_+(1/50-g)\le U
+\]
+suffices for global asymptotic stability with the closed exception and the prescribed-total norm bound
+of Theorem~\ref{thm:rateorder}. In particular, $J\le3/100$ and $J+U\ge1/50$ suffice for all
+abundances and association rates, requiring $I>1/k$ at zero growth.
+\end{theorem}
+\begin{proof}
+For $L\le7/8$, Lean joins the \gc{lean/FaceWindow.lean\#L13}{seven regions} to the quarter-rate cover.
+Below $J=1/50$ use $\lambda=50J$ in the transfer coordinate change for $g\le1$.
+Then $\widetilde U=U+(1-50J)(g-1/50+v)\ge0$. Strong capture covers $g>1$.
+For larger $L$ use the slow high-output test. This gives \gc{lean/FaceWindow.lean\#L21}{Face.slow\_window}.
+Since the required bound is at most $(1/50-J)_+$, \gc{lean/FaceWindow.lean\#L33}{Face.slow\_exit} follows.
+The unrestricted small-$J$ peak argument in Theorem~\ref{thm:verylow} remains separate from this verification.
+\end{proof}
+
+\begin{corollary}[EnvZ doses giving an attracting output]
+At the same seven unit rates let $m>0$ and fix a positive free OmpR-P target $y$ with $D(y)>0$
+in the notation of Theorem~\ref{thm:sensordose}. Suppose $J+U\ge1/4$ or both $J\le3/100$ and $ky\ge3/4$.
+Exactly one EnvZ total gives this long-time output at $I=I_{\min}(y)$, exactly two above it and none below.
+\end{corollary}
+Indeed, the \gc{lean/FaceQuarter.lean\#L35}{quarter-rate cover} or the high-output test
+\gc{lean/FaceDose.lean\#L14}{guarantees attraction} at every equilibrium realizing the target.
+Apply the \gc{lean/FaceDose.lean\#L47}{minimum} and \gc{lean/FaceDose.lean\#L38}{two-dose} formulas.
+The two doses describe different sensor abundances. Each system has just one attracting equilibrium,
+so a free output measurement alone can leave the EnvZ abundance ambiguous even after equilibration.
 
 \textbf{Reduction to the last three intervals.}
 At any failure, the output test requires $L>7/8$. The near-set-point result therefore excludes $J\le3/100$. Theorem~\ref{thm:quarter} requires $J,g<1/4$ and
