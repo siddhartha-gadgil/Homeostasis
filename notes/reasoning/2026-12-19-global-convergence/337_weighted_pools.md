@@ -83,3 +83,45 @@ the family and there is no claim of uniform relaxation as v vanishes.
 - [weighted_ratios and weighted_rates](lean/ResidenceWeightedRates.lean), [weighted_thirteen and weighted_release](lean/ResidenceWeightedRelease.lean)
 - [weighted_balances](lean/ResidenceWeightedFamily.lean), [weighted_family](lean/ResidenceWeightedOutside.lean)
 - [weighted_gap and weighted_unbounded](lean/ResidenceWeightedGap.lean)
+
+## Separation from slow consecutive capture
+
+At fixed P,Q and v=100Pu approaching zero the preceding family has
+Bk approaching zero. Thus [210](210_capture.md) also eventually
+applies. The following change of rates removes that overlap.
+
+**Theorem.** For every fixed P,Q≥13 and every L>0 there are positive
+rates at m=E=1 giving these pools and global asymptotic stability with
+
+    α>L,    ν/K>L,    Bk>L,    K≤1/(1+L).
+
+Hence all tests of 336 and the small product condition of 210 can
+fail simultaneously. This is an existence theorem. It does not assert
+stability for every choice of rates meeting those four bounds.
+
+Start with any equilibrium satisfying the opening test with B≤K.
+For 0<s≤1 set a′=sa, z′=z+(1−s)a, t₀=z/z′. Keep the remaining
+concentrations and change only
+
+    A′=(A+m(1−s))/s,    B′=t₀ B,    C′=t₀ C,    k′=k/s.
+
+Then A′a′+ma′=Aa+ma, and Bz, Cz and kay are unchanged.
+All steady balances hold. The first comparison is
+2q−B−m≤AW/(W+H). Its new left side is at most t₀ times
+the old one. Its new right side is at least the old one since
+(A+m(1−s))W/(sW+H)≥AW/(W+H). Also B′≤K. Thus the
+transformed equilibrium is globally stable. Competition α is
+unchanged and ν′≥t₀ν by the delivery formula.
+
+In the preceding family take v=1/(1+L) and u=v/(100P).
+Since a≤z, t₀≥1/2. This leaves ν′/K≥P/(2v)>L and
+α≥1/(20u)>L, while B′k′≥Bk/(2s) can be arbitrarily large.
+Both A′ and k′ can diverge. Choosing L=P excludes the two-pool
+tests as well as B′k′(5R+E)≤1.
+
+Lean proofs are [shift_steady](lean/ResidenceWeightedShift.lean),
+[shift_factors and shift_release](lean/ResidenceWeightedScale.lean),
+[shift_global and shift_fast](lean/ResidenceWeightedShiftGlobal.lean),
+[shift_witness](lean/ResidenceWeightedSimultaneous.lean),
+[simultaneous](lean/ResidenceWeightedLimit.lean) and
+[separation](lean/ResidenceWeightedSeparation.lean).
