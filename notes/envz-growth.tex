@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo a3815600f7bb3ff5b21b746bfe69533ad4f0fc1b/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 7d5bcef3e492314259ea6828a0bd9ffb040a1a18/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -10032,7 +10032,7 @@ $J(1+r_*/c_*)P^2+\lambda brP(Z+P)$ by
  [J+\lambda(U+m+br)]Q^2-\lambda FYQ-[J+\lambda(U-F)]ZQ-\frac{J^2}{2m}Z^2 .
 \]
 Positive semidefiniteness of this modified form for common weights at just $(I-B_y,0)$ and $(I-B_y,B_y)$
-suffices for \gc{lean/NetDonorGlobal.lean\#L11}{global asymptotic stability} with the same uniformity.
+suffices for \gc{lean/NetDonorGlobal.lean\#L41}{global asymptotic stability} with the same uniformity.
 \end{theorem}
 \begin{proof}
 Since $I-r=y+h+c$ and $T-T_0=1/J$, the inventory gives
@@ -10047,6 +10047,39 @@ Thus \gc{lean/NetDonor.lean\#L31}{interpolation in $y$} at minimum $r$ suffices 
 \end{proof}
 The \gc{313_inventory.md}{capacity bound} restricts sustained phosphorylation, allowing transient excess.
 When free OmpR remains available, association removes free EnvZ-P faster as $b$ increases. Tracking the donor directly retains this damping.
+
+\begin{theorem}[Repeated binding at fixed equilibrium]
+Put $M=U+J+m$, $d=1/(bI)$, $e=(1+Ud)/J$, $S=T_0+d+e$ and $G=(bI+U)/[J(bI+M)]$.
+On stationary support \gc{lean/NetBindingReserve.lean\#L9}{$mS(I-r)\le(1+mG)E$}.
+Thus $mSB_y\ge(1+mG)E$ suffices for the reserve in both the
+\gc{lean/NetBindingGlobal.lean\#L35}{triangle} and \gc{lean/NetBindingGlobal.lean\#L25}{donor} tests.
+
+Changing only $(b,U)$ to $(ub,U+(u-1)M)$ for $u\ge1$ preserves every equilibrium.
+For global asymptotic stability throughout this family it suffices to check the reserve inequality
+and both donor vertices at $1/u=1,0$ with common $B_y$ and weights, using limiting coefficients at zero.
+\end{theorem}
+\begin{proof}
+For $L=S(y+h)+T_0(p+c)+t/C+dc$ the balances give
+$\dot L=E-a-h-(1-r/I)p-SOh-mL$.
+The preceding barrier argument gives \gc{lean/NetBindingTime.lean\#L30}{$mL\le E$}
+and, since $\dot c\le bI(E-c)-Mc$, \gc{lean/NetBindingCap.lean\#L28}{$ec\le GE$}.
+Now $S(I-r)\le L+ec$. This \gc{lean/NetBindingReserve.lean\#L27}{strictly improves} the bound since $S>T$, $G<1/J$.
+
+The change preserves \gc{lean/NetBindingScale.lean\#L16}{$bpr=Mc$} and divides $\lambda$ by $u$.
+The \gc{lean/NetBindingLimit.lean\#L12}{reserve coefficients} become
+$T+(M-m/u)/(bIJ)$ and $[1-(J+m)/(u(bI+M))]/J$.
+They and the donor form are affine in $1/u$, with $(\lambda,\lambda b,\lambda U)$ tending to $(0,\lambda b,\lambda M)$
+in original parameters. Thus \gc{lean/NetBindingRay.lean\#L31}{endpoint interpolation} suffices.
+\end{proof}
+The extra time $d+Ud/J$ accounts for initial binding and retries after dissociation.
+At $m=1$, $E=6.2$, $I=21.1$, take rates in reaction order
+$(0.1,0.21,11.2,1,9.2,0.16,1,5.2,0.6,1,1)$.
+The \gc{lean/NetBindingExample.lean\#L18}{fixed state} $(0.1,1,1,3,15,1,5,0.1)$ passes throughout
+with $B_y=9.3$ and weights $(1000,20,15)$.
+At $u=1$ the old reserve requires $B_y>18.48$, making the low donor form
+\gc{lean/NetBindingExample.lean\#L34}{negative for all weights} at $(X,Y,Z,Q,H)=(0,1,0,33/13,0)$.
+Thus identical steady concentrations can mask arbitrarily fast binding and dissociation.
+This \gc{341_retries.md}{constructed family} gives no uniform settling time or transient reserve.
 
 \textbf{A common family of examples.}
 Take $m=1$, $I=500$, $E=3.21+v$ and $0<v\le0.30$ with
