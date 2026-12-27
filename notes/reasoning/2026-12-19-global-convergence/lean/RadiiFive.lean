@@ -10,7 +10,8 @@ theorem stock_peak (hk : ∀ i, 0 < k i) (hm : 0 < m)
     (box : ∀ z ∈ S, ∀ j ∈ ({0,5} : Set (Fin 6)), a*(node (z-p) 3-node (z-p) j) ≤ s)
     (y : Species) (hy : y ∈ S) :
     a*stock (y-p) ≤ s ∧ a*(y 7-p 7) ≤ s ∧ (0 < s → a*(y 7-p 7) < s) ∧
-    (m+k 0+k 1)*(a*stock (y-p)) ≤ (k 0+k 1)*s := by
+    (m+k 0+k 1)*(a*stock (y-p)) ≤ (k 0+k 1)*s ∧
+    (0 < s → (m+k 0+k 1)*(a*stock (y-p)) < (k 0+k 1)*s) := by
   obtain ⟨x,hx,mx,dx⟩ := h.peak (fun z => a*stock z) (by unfold stock; fun_prop)
     (fun _ _ hd => ((hasDerivAt_pi.mp hd 0).add (hasDerivAt_pi.mp hd 7)).const_mul a)
   obtain ⟨z,hz,mz,dz⟩ := h.peak (fun z => a*z 7) (by fun_prop)
@@ -59,10 +60,13 @@ theorem stock_peak (hk : ∀ i, 0 < k i) (hm : 0 < m)
   have hh : H ≤ s := le_of_not_gt (fun gt => strict gt.le (ns.trans_lt gt))
   have b := mul_le_mul_of_nonneg_left hh (hk 0).le
   have l := add_pos (add_pos hm (hk 0)) (hk 1)
-  refine ⟨(top y hy).trans ?_,(high y hy).trans hh,fun ps => (high y hy).trans_lt (lt_of_not_ge (fun ge => strict ge (ps.trans_le ge))),?_⟩
+  refine ⟨(top y hy).trans ?_,(high y hy).trans hh,fun ps => (high y hy).trans_lt (lt_of_not_ge (fun ge => strict ge (ps.trans_le ge))),?_,?_⟩
   · apply le_of_mul_le_mul_left _ l
     linarith only [ex,b,mul_nonneg hm.le ns]
-  linarith only [ex,b,mul_le_mul_of_nonneg_left (top y hy) l.le]
+  · linarith only [ex,b,mul_le_mul_of_nonneg_left (top y hy) l.le]
+  intro ps
+  have lt : H < s := lt_of_not_ge (fun ge => strict ge (ps.trans_le ge))
+  linarith only [ex,mul_lt_mul_of_pos_left lt (hk 0),mul_le_mul_of_nonneg_left (top y hy) l.le]
 
 #print axioms stock_peak
 end

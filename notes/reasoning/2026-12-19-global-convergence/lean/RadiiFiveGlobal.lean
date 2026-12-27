@@ -55,7 +55,7 @@ theorem five_global (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 < R)
   have xs : |stock (x-p)| ≤ t := by
     rw [abs_le]
     constructor <;> apply le_of_mul_le_mul_left _ cp <;>
-      linarith only [te,(upper x hx).2.2.2,(lower x hx).2.2.2]
+      linarith only [te,(upper x hx).2.2.2.1,(lower x hx).2.2.2.1]
   have hs : |node (x-p) 4-node (x-p) 5| < s := by
     rw [show node (x-p) 4-node (x-p) 5 = x 7-p 7 by simp [node,coord],abs_lt]
     constructor <;> linarith only [(upper x hx).2.2.1 ps,(lower x hx).2.2.1 ps]
