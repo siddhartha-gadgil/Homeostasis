@@ -178,7 +178,7 @@ theorem exists_global {f : E → E} {U K Ω : Set E} (hU : IsOpen U) (hf : ContD
     simp only [CharP.cast_eq_zero, zero_mul, neg_zero, Icc_self, mem_singleton_iff] at ht
     subst ht; constructor <;> linarith
   have step : ∀ n (α : {α // P n α}), ∃ β : {β // P (n + 1) β},
-      ∀ t ∈ Icc (-(n * h)) (n * h), β.1 t = α.1 t := by
+      ∀ t ∈ Icc (-(n * h)) (n * h), β.val t = α.val t := by
     rintro n ⟨α, hα0, hα⟩
     have hnh : (0 : ℝ) ≤ n * h := by positivity
     have hb : α (n * h) ∈ K := hΩK (hinv _ _ α (by linarith) hnh (hα0 ▸ hx₀) hα _ ⟨by linarith,
@@ -203,7 +203,7 @@ theorem exists_global {f : E → E} {U K Ω : Set E} (hU : IsOpen U) (hf : ContD
   have hseq : ∀ n, seq (n + 1) = next n (seq n) := fun n => rfl
   have hmono : ∀ n m : ℕ, n ≤ m → (n : ℝ) * h ≤ m * h := fun n m hnm =>
     mul_le_mul_of_nonneg_right (by exact_mod_cast hnm) hh0.le
-  have hagree : ∀ n m : ℕ, n ≤ m → ∀ t ∈ Icc (-(n * h)) (n * h), (seq m).1 t = (seq n).1 t := by
+  have hagree : ∀ n m : ℕ, n ≤ m → ∀ t ∈ Icc (-(n * h)) (n * h), (seq m).val t = (seq n).val t := by
     intro n m hnm
     induction m, hnm using Nat.le_induction with
     | base => intro t _; rfl
@@ -217,18 +217,18 @@ theorem exists_global {f : E → E} {U K Ω : Set E} (hU : IsOpen U) (hf : ContD
     have h1 : |t| / h ≤ ⌈|t| / h⌉₊ := Nat.le_ceil _
     have h2 : |t| ≤ ⌈|t| / h⌉₊ * h := by rwa [div_le_iff₀ hh0] at h1
     simp only [N]; push_cast; nlinarith
-  let γ : ℝ → E := fun t => (seq (N t)).1 t
-  have hγeq : ∀ n : ℕ, ∀ s ∈ Icc (-(n * h)) (n * h), γ s = (seq n).1 s := by
+  let γ : ℝ → E := fun t => (seq (N t)).val t
+  have hγeq : ∀ n : ℕ, ∀ s ∈ Icc (-(n * h)) (n * h), γ s = (seq n).val s := by
     intro n s hs
     rcases le_total (N s) n with hle | hle
     · have hs' := abs_lt.mp (hN s)
       exact (hagree (N s) n hle s ⟨by linarith, by linarith⟩).symm
     · exact hagree n (N s) hle s hs
-  refine ⟨γ, (seq (N 0)).2.1, fun t => ?_⟩
+  refine ⟨γ, (seq (N 0)).property.1, fun t => ?_⟩
   have ht := abs_lt.mp (hN t)
   have hmem : t ∈ Icc (-(N t * h)) (N t * h) := ⟨ht.1.le, ht.2.le⟩
   rw [hγeq (N t) t hmem]
-  refine ((seq (N t)).2.2 t hmem).congr_of_eventuallyEq ?_
+  refine ((seq (N t)).property.2 t hmem).congr_of_eventuallyEq ?_
   filter_upwards [Ioo_mem_nhds ht.1 ht.2] with s hs
   exact hγeq (N t) s ⟨hs.1.le, hs.2.le⟩
 

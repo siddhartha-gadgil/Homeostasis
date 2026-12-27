@@ -85,7 +85,7 @@ theorem isRateMatrix_generatorMatrix {κ : R → ℝ} (hκ : ∀ r, 0 ≤ κ r) 
     rw [← Finset.mul_sum, Finset.sum_sub_distrib]
     by_cases hp : N.propensity κ r x = 0
     · rw [hp, zero_mul]
-    · have hS' : N.jump r x ∈ S := hS x x.2 _ ⟨r, hp, rfl⟩
+    · have hS' : N.jump r x ∈ S := hS x x.property _ ⟨r, hp, rfl⟩
       rw [N.sum_ite_jump hS', Fintype.sum_ite_eq, sub_self, mul_zero]
 
 /-- The generator matrix acts on test functions as the CME generator. -/
@@ -98,7 +98,7 @@ theorem generatorMatrix_mulVec {κ : R → ℝ} {S : Finset (ι → ℕ)}
   intro r _
   by_cases hp : N.propensity κ r x = 0
   · simp [hp]
-  · have hS' : N.jump r x ∈ S := hS x x.2 _ ⟨r, hp, rfl⟩
+  · have hS' : N.jump r x ∈ S := hS x x.property _ ⟨r, hp, rfl⟩
     have h1 : ∑ y : S, (if N.jump r x = (y : ι → ℕ) then N.propensity κ r x else 0) * g y =
         N.propensity κ r x * g (N.jump r x) := by
       rw [Fintype.sum_eq_single ⟨N.jump r x, hS'⟩]
@@ -170,7 +170,7 @@ theorem reflTransGen_cmeChain {κ : R → ℝ} (hκ : ∀ r, 0 ≤ κ r) {S : Fi
     (hS : N.IsClosedSet κ (S : Set (ι → ℕ))) (x : S) {y : ι → ℕ} (h : N.Reachable κ x y) :
     ∃ hy : y ∈ S, Relation.ReflTransGen (fun a b => 0 < N.cmeChain κ S a b) x ⟨y, hy⟩ := by
   induction h with
-  | refl => exact ⟨x.2, Relation.ReflTransGen.refl⟩
+  | refl => exact ⟨x.property, Relation.ReflTransGen.refl⟩
   | tail _ hbc ih =>
     obtain ⟨hb, hpath⟩ := ih
     have hc : _ ∈ S := hS _ hb _ hbc
@@ -198,7 +198,7 @@ theorem tendsto_outMass_cme {κ : R → ℝ} (hκ : ∀ r, 0 ≤ κ r) {S A : Fi
     · have : N.jump r i ∈ A := hA _ hi _ ⟨r, hp, rfl⟩
       rw [ite_eq_right (fun (he : N.jump r i = (j : ι → ℕ)) => hj (he ▸ this)), mul_zero]
   · intro x
-    obtain ⟨a, haA, hxa⟩ := hreach x x.2
+    obtain ⟨a, haA, hxa⟩ := hreach x x.property
     obtain ⟨ha, hpath⟩ := N.reflTransGen_cmeChain hκ hS x hxa
     exact ⟨⟨a, ha⟩, by simpa using haA, hpath⟩
 
@@ -219,7 +219,7 @@ theorem isGenStationaryFor_of_vecMul_eq_zero {κ : R → ℝ} {S : Finset (ι �
       rw [← Finset.univ_eq_attach]
       apply Finset.sum_congr rfl
       intro x _
-      simp [x.2]
+      simp [x.property]
     rw [this, dotProduct_mulVec, hπ, zero_dotProduct]
   have h : HasSum (fun x => (if h : x ∈ S then π ⟨x, h⟩ else 0) * N.generator κ g x)
       (∑ x ∈ S, (if h : x ∈ S then π ⟨x, h⟩ else 0) * N.generator κ g x) :=

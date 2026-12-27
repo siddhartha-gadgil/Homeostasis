@@ -174,7 +174,7 @@ theorem feedback_share (k : Fin 11 → ℝ) (m E R J₀ : ℝ) (x : Fin 8 → �
   let V : C(Y, ℝ) := ⟨fun z => inputP x (y z),by unfold inputP; fun_prop⟩
   have h₁ : U = (1 / x 6) • (W + L + A) := by
     ext1 z
-    simp only [U,ContinuousMap.smul_apply,smul_eq_mul,ContinuousMap.add_apply,hL,hA,W,
+    simp only [U,smul_apply,smul_eq_mul,add_apply,hL,hA,W,
       ContinuousMap.coe_mk,Potential.W,inputH,errorH]
     have := (hx.1 0).ne'
     field_simp
@@ -187,7 +187,7 @@ theorem feedback_share (k : Fin 11 → ℝ) (m E R J₀ : ℝ) (x : Fin 8 → �
       rw [hM]
       simp only [W,ContinuousMap.coe_mk,Potential.W,Potential.M]
       linarith
-    simp only [V,ContinuousMap.smul_apply,smul_eq_mul,ContinuousMap.add_apply,hh,hP,
+    simp only [V,smul_apply,smul_eq_mul,add_apply,hh,hP,
       ContinuousMap.coe_mk,inputP,errorP]
     have := (hx.1 3).ne'
     field_simp

@@ -62,9 +62,9 @@ theorem trivial_cut (hE : 0 < E) (hy : ∀ i, 0 < y i) (ht : envzCons y = ![E, R
     funext i
     fin_cases i <;> rfl
   have hpos : 0 < mass (pool y) s := Finset.sum_pos (fun i _ => hp i)
-    (Finset.nonempty_iff_ne_empty.mpr hs)
+    (Finset.ne_empty_iff_nonempty.mp hs)
   have hc : 0 < mass (pool y) sᶜ := Finset.sum_pos (fun i _ => hp i)
-    (Finset.nonempty_iff_ne_empty.mpr (by simpa using hu))
+    (Finset.ne_empty_iff_nonempty.mp (by simpa using hu))
   rw [complement ht] at hc
   exact ((mul_pos hpos hc).not_ge (h.trans he.le)).elim
 

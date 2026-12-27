@@ -29,7 +29,7 @@ theorem upper_barrier (f d : ℝ → ℝ) (a b M : ℝ) (hab : a ≤ b)
   have hsc : IsCompact S := by
     have hi := (isClosed_Iic (a := max M (f a))).preimage
       (continuousOn_iff_continuous_domRestrict.mp hc)
-    convert hi.isCompact.image (continuous_subtype_val (p := fun t => t ∈ Icc a b)) using 1
+    convert hi.isCompact.image (continuous_subtypeVal (p := fun t => t ∈ Icc a b)) using 1
     ext t
     simp [S, and_comm]
   obtain ⟨t,ht,hmax⟩ := hsc.exists_isMaxOn ⟨a,left_mem_Icc.mpr hab,le_max_right _ _⟩

@@ -153,7 +153,7 @@ theorem birch {xs x0 : ι → ℝ} (hxs : IsPos xs) (hx0 : IsPos x0)
       ∀ u ∈ S, ∑ i, u i * (Real.log (x i) - Real.log (xs i)) = 0 := by
   set W := dotAnnihilator S
   let f : W → ℝ := fun μ => birchObjective xs x0 μ
-  have hf : Continuous f := (continuous_birchObjective xs x0).comp continuous_subtype_val
+  have hf : Continuous f := (continuous_birchObjective xs x0).comp continuous_subtypeVal
   have hlim : Tendsto f (cocompact W) atTop := by
     set m := (1 + ∑ i, 2 / x0 i)⁻¹
     have hm0 : 0 < m := inv_pos.mpr (add_pos_of_pos_of_nonneg one_pos
@@ -185,7 +185,7 @@ theorem birch {xs x0 : ι → ℝ} (hxs : IsPos xs) (hx0 : IsPos x0)
       funext t
       simp [φ, Finset.sum_apply]
     have hmin : IsLocalMin φ 0 := Filter.Eventually.of_forall fun t => by
-      have hmem : μ + t • w ∈ W := W.add_mem μW.2 (W.smul_mem t hw)
+      have hmem : μ + t • w ∈ W := W.add_mem μW.property (W.smul_mem t hw)
       have := hμ ⟨_, hmem⟩
       simpa [f, φ, birchObjective, mul_comm] using this
     exact hmin.hasDerivAt_eq_zero hd
@@ -197,7 +197,7 @@ theorem birch {xs x0 : ι → ℝ} (hxs : IsPos xs) (hx0 : IsPos x0)
     have hlog : ∀ i, Real.log (xs i * Real.exp (μ i)) - Real.log (xs i) = μ i := fun i => by
       rw [Real.log_mul (hxs i).ne' (Real.exp_pos _).ne', Real.log_exp]; ring
     simp only [hlog]
-    exact μW.2 u hu
+    exact μW.property u hu
 
 /-! ### Mass-action consequences -/
 

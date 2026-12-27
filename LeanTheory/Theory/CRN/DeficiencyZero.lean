@@ -82,9 +82,6 @@ theorem exists_coordinates {ι : Type*} [Fintype ι] (S : Submodule ℝ (ι → 
     change b.repr (p (b j')) j = (1 : Matrix (Fin (finrank ℝ S)) (Fin (finrank ℝ S)) ℝ) j j'
     rw [Submodule.projectionOnto_apply_left hT (b j'), b.repr_self, Finsupp.single_apply,
       Matrix.one_apply]
-    by_cases h : j = j'
-    · subst h; simp
-    · simp [h, Ne.symm h]
   · rw [hCv, hBv]
     have hp : p u = ⟨u, hu⟩ := Submodule.projectionOnto_apply_left hT ⟨u, hu⟩
     rw [hp, b.sum_repr]
@@ -209,7 +206,7 @@ theorem monomial_eq_mul_exp {x x' : ι → ℝ} (hx : IsPos x) (hx' : IsPos x') 
     field_simp [(hx' i).ne']
   rw [Real.exp_sum, monomial, monomial, ← Finset.prod_mul_distrib]
   refine Finset.prod_congr rfl fun i _ => ?_
-  rw [Real.exp_nat_mul]
+  rw [Real.exp_natCast_mul]
   conv_lhs => rw [hxe i]
   rw [mul_pow]
 

@@ -90,7 +90,8 @@ theorem hasFDerivAt_massActionField (k : R → ℝ) (x : ι → ℝ) :
     simp [massActionField, rate, smul_eq_mul]
   convert h using 1
   ext v i
-  simp only [LinearMap.coe_toContinuousLinearMap', toLin'_apply, mulVec, dotProduct,
+  simp only [LinearMap.coe_toContinuousLinearMap', toLin'_apply', mulVecLin_apply, mulVec,
+    dotProduct,
     massActionJacobian, of_apply, FunLike.coe_sum, Finset.sum_apply,
     ContinuousLinearMap.smulRight_apply, FunLike.coe_smul, Pi.smul_apply,
     ContinuousLinearMap.proj_apply, smul_eq_mul, Finset.sum_mul,

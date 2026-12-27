@@ -76,7 +76,7 @@ theorem from_endpoints (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : State)
     hS.totals hS.nonneg (barrier hS hbar) (lift hS) B (-E)
     (range _ (Filters.stationary_core hx tx) bx x rfl) (range S hS (barrier hS hbar))
   let _ : CompactSpace S := isCompact_iff_compactSpace.mp hS.compact
-  let u : C(S, State) := ⟨Subtype.val,continuous_subtype_val⟩
+  let u : C(S, State) := ⟨Subtype.val,continuous_subtypeVal⟩
   obtain ⟨Q,hQ,H⟩ := Hend u
     (fun z => hS.totals _ z.property) (fun z => hS.nonneg _ z.property)
     (fun z => (pool _ z.property).2)

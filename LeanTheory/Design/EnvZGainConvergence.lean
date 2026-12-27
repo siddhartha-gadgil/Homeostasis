@@ -105,7 +105,7 @@ theorem gain_tail (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ)
   obtain ⟨t₀,ht₀⟩ := eventually_atTop.mp (he.and (eventually_ge_atTop 1))
   have htime := (ht₀ t₀ le_rfl).2
   let _ : CompactSpace S := isCompact_iff_compactSpace.mp hS
-  let u : C(S, Fin 8 → ℝ) := ⟨Subtype.val,continuous_subtype_val⟩
+  let u : C(S, Fin 8 → ℝ) := ⟨Subtype.val,continuous_subtypeVal⟩
   obtain ⟨C,H⟩ := small_gain k m E R ρ x hk hm hE hR hx tx l hρ hρ₀ hρ₁ u
     (fun z => z.property.1.2) a b N ha hb hn hN (1.011+r) B U V (by linarith)
     (by unfold U; positivity) (by unfold V; positivity) hB (fun z => z.property.2) hgain

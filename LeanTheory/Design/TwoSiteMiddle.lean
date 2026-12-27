@@ -144,6 +144,25 @@ theorem TwoTotals.ratio_data {Et Ft St : ℝ} (hne : Et ≠ Ft) {y : Fin 9 → �
   have : 0 < (y 0 * r) * ((2 * Et - Ft) * r + (Et - 2 * Ft)) ^ 2 := mul_pos (mul_pos ha hr) hG2
   nlinarith
 
+/-- The quartic changes sign across the gap between the feasible ranges of E/F. -/
+private theorem twoQ_gap_signs {Et Ft St : ℝ} (hE : 0 < Et) (h1 : Et < Ft) (h2 : Ft < 2 * Et)
+    (hSt : 0 < St) :
+    twoQ Et Ft St (Et / Ft) < 0 ∧ 0 < twoQ Et Ft St ((2 * Ft - Et) / (2 * Et - Ft)) := by
+  have hFt := hE.trans h1
+  have hne : 0 < (Et - Ft) ^ 2 := sq_pos_of_ne_zero (sub_ne_zero.mpr h1.ne)
+  constructor
+  · have key := twoQ_at_ratio (Et := Et) (St := St) hFt
+    have : 0 < 4 * Et * St * (Et - Ft) ^ 2 * (Et + Ft) := by positivity
+    by_contra! h
+    have : 0 ≤ twoQ Et Ft St (Et / Ft) * Ft ^ 3 := by positivity
+    linarith
+  · have key := twoQ_at_rho1 (St := St) h2
+    have hq : 0 < Et ^ 2 - Et * Ft + Ft ^ 2 := by nlinarith [sq_nonneg (Et - Ft)]
+    have : 0 < 36 * (Et - Ft) ^ 2 * (Et + Ft) * (Et ^ 2 - Et * Ft + Ft ^ 2) := by positivity
+    by_contra! h
+    have := mul_nonpos_of_nonpos_of_nonneg h (show 0 ≤ (2 * Et - Ft) ^ 4 by positivity)
+    linarith
+
 set_option maxHeartbeats 4000000 in
 -- a long case analysis on the positions of the four roots
 /-- **The middle steady state is unstable** (`E_tot < F_tot < 2E_tot`): for three steady states
@@ -176,28 +195,7 @@ theorem two_totals_middle_unstable {Et Ft St : ℝ} (hE : 0 < Et) (h1 : Et < Ft)
     have : 1 < ρ1 := by rw [hρ1, one_lt_div hd]; linarith
     linarith
   have hcont : Continuous fun r => twoQ Et Ft St r := by unfold twoQ; fun_prop
-  have qρ0 : twoQ Et Ft St ρ0 < 0 := by
-    have key := twoQ_at_ratio (Et := Et) (St := St) hFt
-    have hne : 0 < (Et - Ft) ^ 2 := by
-      have : Et - Ft ≠ 0 := by intro h; linarith
-      positivity
-    have : 0 < 4 * Et * St * (Et - Ft) ^ 2 * (Et + Ft) := by positivity
-    by_contra h
-    push Not at h
-    have : 0 ≤ twoQ Et Ft St ρ0 * Ft ^ 3 := by positivity
-    linarith
-  have qρ1 : 0 < twoQ Et Ft St ρ1 := by
-    have key := twoQ_at_rho1 (St := St) h2
-    have hne : 0 < (Et - Ft) ^ 2 := by
-      have : Et - Ft ≠ 0 := by intro h; linarith
-      positivity
-    have hq : 0 < Et ^ 2 - Et * Ft + Ft ^ 2 := by nlinarith [sq_nonneg (Et - Ft)]
-    have : 0 < 36 * (Et - Ft) ^ 2 * (Et + Ft) * (Et ^ 2 - Et * Ft + Ft ^ 2) := by positivity
-    by_contra h
-    push Not at h
-    have : twoQ Et Ft St ρ1 * (2 * Et - Ft) ^ 4 ≤ 0 :=
-      mul_nonpos_of_nonpos_of_nonneg h (by positivity)
-    linarith
+  obtain ⟨qρ0, qρ1⟩ := twoQ_gap_signs hE h1 h2 hSt
   obtain ⟨r0, ⟨r0a, r0b⟩, q0⟩ := intermediate_value_Icc hρ01.le hcont.continuousOn ⟨qρ0.le, qρ1.le⟩
   change twoQ Et Ft St r0 = 0 at q0
   have r0gt : ρ0 < r0 := lt_of_le_of_ne r0a (by rintro rfl; linarith)

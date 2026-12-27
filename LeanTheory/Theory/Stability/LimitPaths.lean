@@ -101,7 +101,7 @@ differential equation has no globally defined backwards flow. -/
 def translate (f : C(ℝ, X)) : C(ℝ × limits f, limits f) :=
   ⟨fun z => ⟨shift z.1 z.2.val, shift_mem f z.2 z.1⟩,
     (continuous_shift.comp
-      (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk _⟩
+      (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))).subtype_mk _⟩
 
 /-- Translation by zero fixes a path. -/
 theorem translate_zero (f : C(ℝ, X)) (g : limits f) : translate f (0, g) = g := by
@@ -174,7 +174,7 @@ theorem forward {n : ℕ} (F : (Fin n → ℝ) → Fin n → ℝ) (hc : Continuo
   obtain ⟨hcomp, hne⟩ := compact_limits f K hk (fun t => hy _ (hτ t)) L hl'
   let : MetricSpace (limits f) := TopologicalSpace.metrizableSpaceMetric _
   let u : C(limits f, Fin n → ℝ) :=
-    ⟨fun z => z.val 0, (continuous_eval_const _).comp continuous_subtype_val⟩
+    ⟨fun z => z.val 0, (continuous_eval_const _).comp continuous_subtypeVal⟩
   refine ⟨limits f, inferInstance, isCompact_iff_compactSpace.mp hcomp, hne.to_subtype,
     translate f, u, translate_zero f, translate_add f, ?_, ?_⟩
   · intro z

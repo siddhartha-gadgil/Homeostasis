@@ -74,7 +74,7 @@ theorem slice_eval (k : ℕ) (e : Ex) (n : ℕ) :
     · subst i
       by_cases hn : n = 1
       · simp [slice,eval,hn]
-      simp [slice,eval,hn,coeff_C_mul,coeff_X,Ne.symm hn]
+      simp [slice,eval,hn,coeff_C_mul,coeff_X]
     · by_cases hn : n = 0 <;> simp [slice,eval,h,hn,coeff_C]
   | cst z =>
     rw [eval, ← map_intCast (C : R →+* R[X]), coeff_C]
@@ -203,7 +203,7 @@ theorem three_degrees (e : Ex) (i j k : ℕ) (d : ℕ →₀ ℕ) (hd : d ∈ e.
   | var a =>
     rw [eval,MvPolynomial.support_X,mem_singleton] at hd
     subst d
-    simp only [box,Finsupp.single_apply,le_refl]
+    simp only [box,Finsupp.single_apply,eq_comm,le_refl]
   | cst z =>
     rw [eval,← map_intCast (MvPolynomial.C : ℤ →+* MvPolynomial ℕ ℤ),
       MvPolynomial.support_C] at hd
@@ -227,7 +227,7 @@ theorem three_degrees (e : Ex) (i j k : ℕ) (d : ℕ →₀ ℕ) (hd : d ∈ e.
   | mul a b ha hb =>
     rw [eval] at hd
     obtain ⟨u,hu,v,hv,rfl⟩ := mem_add.mp (MvPolynomial.support_mul _ _ hd)
-    simp only [box,Finsupp.add_apply]
+    simp only [box,add_apply]
     have h₁ := ha u hu
     have h₂ := hb v hv
     omega

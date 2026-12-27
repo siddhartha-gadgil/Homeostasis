@@ -106,7 +106,7 @@ theorem finrank_edgeSpanOn_le {α : Type*} [Fintype α] (f : C → α) (rep : α
       (univ.filter P).card := by
   classical
   let T := {c : C // P c ∧ c ≠ rep (f c)}
-  let g : T → (C → ℝ) := fun c => Pi.single c.1 1 - Pi.single (rep (f c.1)) 1
+  let g : T → (C → ℝ) := fun c => Pi.single c.val 1 - Pi.single (rep (f c.val)) 1
   have hgen : ∀ c, P c → (Pi.single c 1 - Pi.single (rep (f c)) 1 : C → ℝ) ∈
       Submodule.span ℝ (Set.range g) := by
     intro c hc
@@ -272,7 +272,7 @@ theorem hasACR_of_deficiency_one' [Finite C] {k : R → ℝ} (hk : ∀ r, 0 < k 
     apply le_antisymm
     · rw [edgeSpanOn, Submodule.span_le]
       rintro _ ⟨r, rfl⟩
-      exact Submodule.subset_span ⟨r.1, rfl⟩
+      exact Submodule.subset_span ⟨r.val, rfl⟩
     · rw [Submodule.span_le]
       rintro _ ⟨r, rfl⟩
       exact Submodule.subset_span ⟨⟨r, trivial⟩, rfl⟩
@@ -281,7 +281,7 @@ theorem hasACR_of_deficiency_one' [Finite C] {k : R → ℝ} (hk : ∀ r, 0 < k 
     intro v hv
     rw [Submodule.mem_bot]
     have hempty : (Set.range fun r : {r : R // ¬ True} => N.edgeVector r) = ∅ := by
-      rw [Set.range_eq_empty_iff]; exact ⟨fun r => r.2 trivial⟩
+      rw [Set.range_eq_empty_iff]; exact ⟨fun r => r.property trivial⟩
     rw [hempty, Submodule.span_empty, Submodule.map_bot, Submodule.mem_bot] at hv
     exact hv
   refine N.hasACR_of_partDeficiency (fun _ => True) hk (by rw [hbot, inf_bot_eq]) ?_ hy hy'

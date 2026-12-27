@@ -207,11 +207,11 @@ theorem envelope_bound (e : Ex) (d : ℕ →₀ ℕ) :
     rw [coeff_C,coeff_C]
     split <;> simp
   | add a b ha hb =>
-    simp only [eval,AddMonoidAlgebra.coeff_add,Finsupp.coe_add,Pi.add_apply,envelope]
+    simp only [eval,AddMonoidAlgebra.coeff_add,FunLike.coe_add,Pi.add_apply,envelope]
     exact (abs_add_le _ _).trans (add_le_add (ha d) (hb d))
   | sub a b ha hb =>
-    simp only [eval,AddMonoidAlgebra.coeff_sub,Finsupp.coe_sub,Pi.sub_apply,envelope,
-      AddMonoidAlgebra.coeff_add,Finsupp.coe_add,Pi.add_apply]
+    simp only [eval,AddMonoidAlgebra.coeff_sub,FunLike.coe_sub,Pi.sub_apply,envelope,
+      AddMonoidAlgebra.coeff_add,FunLike.coe_add,Pi.add_apply]
     exact (abs_sub _ _).trans (add_le_add (ha d) (hb d))
   | mul a b ha hb =>
     rw [eval,envelope,coeff_mul,coeff_mul]

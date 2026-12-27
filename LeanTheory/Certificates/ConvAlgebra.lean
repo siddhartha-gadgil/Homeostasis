@@ -65,10 +65,10 @@ theorem conv_delta0_right (y : Ell1Z) : conv 1 y delta0 = y := by
 /-- Convolution commutes with scalars in the first argument. -/
 theorem conv_smul_left (c : ℝ) (x y : Ell1Z) : conv 1 (c • x) y = c • conv 1 x y := by
   ext k
-  rw [lp.coeFn_smul, Pi.smul_apply, conv_one_apply, conv_one_apply, smul_eq_mul,
+  rw [FunLike.coe_smul, Pi.smul_apply, conv_one_apply, conv_one_apply, smul_eq_mul,
     ← tsum_mul_left]
   congr 1; funext j
-  rw [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul]; ring
+  rw [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]; ring
 
 /-- Convolution commutes with scalars in the second argument. -/
 theorem conv_smul_right (c : ℝ) (x y : Ell1Z) : conv 1 x (c • y) = c • conv 1 x y := by
@@ -355,12 +355,12 @@ theorem exp_even {x : Ell1Z} (hx : ∀ k, x (-k) = x k) (k : ℤ) :
 
 /-- Coordinates of the even part. -/
 theorem evenPart_apply (x : Ell1Z) (k : ℤ) : evenPart x k = (x k + x (-k)) / 2 := by
-  rw [evenPart, lp.coeFn_smul, lp.coeFn_add, Pi.smul_apply, Pi.add_apply, refl_apply,
+  rw [evenPart, FunLike.coe_smul, FunLike.coe_add, Pi.smul_apply, Pi.add_apply, refl_apply,
     smul_eq_mul]; ring
 
 /-- Coordinates of the odd part. -/
 theorem oddPart_apply (x : Ell1Z) (k : ℤ) : oddPart x k = (x k - x (-k)) / 2 := by
-  rw [oddPart, lp.coeFn_smul, lp.coeFn_sub, Pi.smul_apply, Pi.sub_apply, refl_apply,
+  rw [oddPart, FunLike.coe_smul, FunLike.coe_sub, Pi.smul_apply, Pi.sub_apply, refl_apply,
     smul_eq_mul]; ring
 
 /-- `x = evenPart x + oddPart x`. -/
@@ -406,7 +406,7 @@ theorem oddPart_of_even {x : Ell1Z} (hx : ∀ k, x (-k) = x k) : oddPart x = 0 :
 /-- A sequence with zero odd part is even. -/
 theorem even_of_oddPart_eq_zero {x : Ell1Z} (hx : oddPart x = 0) (k : ℤ) : x (-k) = x k := by
   have := congrArg (fun z : Ell1Z => z k) hx
-  simp only [oddPart_apply, lp.coeFn_zero, Pi.zero_apply] at this
+  simp only [oddPart_apply, FunLike.coe_zero, Pi.zero_apply] at this
   linarith
 
 /-- The odd part of an odd part. -/

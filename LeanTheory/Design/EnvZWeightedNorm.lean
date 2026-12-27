@@ -28,8 +28,8 @@ theorem weighted_center (d : Fin 6 → C(Y, ℝ)) (f : C(Y, ℝ)) (w c : Fin 6 �
   let m := (a + b) / 2
   have h₀ : f = ∑ i, (c i - m) • d i := by
     ext1 z
-    rw [hf,ContinuousMap.sum_apply]
-    simp only [ContinuousMap.smul_apply,smul_eq_mul,sub_mul,Finset.sum_sub_distrib,
+    rw [hf,_root_.sum_apply]
+    simp only [smul_apply,smul_eq_mul,sub_mul,Finset.sum_sub_distrib,
       ← Finset.mul_sum,hs,mul_zero,sub_zero]
   rw [h₀,size,map_sum]
   apply (norm_sum_le _ _).trans

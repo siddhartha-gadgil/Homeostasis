@@ -161,7 +161,7 @@ theorem exists_kernel_supported (k : R → ℝ) (q : N.LinkageClass) :
     hnsurj (LinearMap.injective_iff_surjective.mp hi)
   have hker : LinearMap.ker A ≠ ⊥ := fun h => hninj (LinearMap.ker_eq_bot.mp h)
   obtain ⟨u, hu, hne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hker
-  refine ⟨(u : C → ℝ), ?_, ?_, fun c hc => u.2 c hc⟩
+  refine ⟨(u : C → ℝ), ?_, ?_, fun c hc => u.property c hc⟩
   · have := congrArg Subtype.val (LinearMap.mem_ker.mp hu)
     simpa [A, LinearMap.restrict_apply] using this
   · intro h
@@ -294,7 +294,7 @@ omit [Finite C] [Fintype R] [DecidableEq C] in
 theorem monomial_exp (y : ι → ℕ) (α : ι → ℝ) :
     monomial y (fun i => Real.exp (α i)) = Real.exp (∑ i, (y i : ℝ) * α i) := by
   rw [monomial, Real.exp_sum]
-  exact Finset.prod_congr rfl fun i _ => (Real.exp_nat_mul (α i) (y i)).symm
+  exact Finset.prod_congr rfl fun i _ => (Real.exp_natCast_mul (y i) (α i)).symm
 
 /-- **Horn's theorem**: a weakly reversible network of deficiency zero with positive rate
 constants has a positive complex-balanced state. -/

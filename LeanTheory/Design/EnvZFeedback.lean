@@ -56,7 +56,7 @@ theorem reflection (γ : C(ℝ, Y)) (l h : ℝ) (hlh : l ≤ h)
     (fun z => D * (P z - Q z)) (by fun_prop) (by fun_prop) (by
       intro t ht
       convert ((he t ht).pow 2).const_mul (-2) using 1
-      simp only [P,Q,ContinuousMap.add_apply,ContinuousMap.smul_apply,smul_eq_mul]
+      simp only [P,Q,add_apply,smul_apply,smul_eq_mul]
       ring)
   rw [integral_const_mul,integral_sub (hi _ hc) (hi _ hq)] at hp
   have hs : D * (size ν ((2 : ℝ) • W + G) ^ 2 - size ν G ^ 2) ≤ 2 * ‖W (γ l)‖ ^ 2 := by

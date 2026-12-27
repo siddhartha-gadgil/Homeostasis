@@ -29,8 +29,8 @@ theorem centered (d : Fin 6 → C(Y, ℝ)) (f : C(Y, ℝ)) (w c : Fin 6 → ℝ)
   let m := (a + b) / 2
   have h₀ : f = ∑ i, (c i - m) • d i := by
     ext1 z
-    rw [hf,ContinuousMap.sum_apply]
-    simp only [ContinuousMap.smul_apply,smul_eq_mul,sub_mul,Finset.sum_sub_distrib,
+    rw [hf,_root_.sum_apply]
+    simp only [smul_apply,smul_eq_mul,sub_mul,Finset.sum_sub_distrib,
       ← Finset.mul_sum,hs,mul_zero,sub_zero]
   rw [h₀,size,map_sum]
   apply (norm_sum_le _ _).trans
@@ -101,7 +101,7 @@ theorem potential_norms {q : Chain} {O : ℝ} (l : Potential q O) (ho : 0 ≤ O)
   · have h := bound (M-L) ![0,0,1,0,0,1] 0 1 (by intro i; fin_cases i <;> norm_num)
       (by
         intro z
-        rw [ContinuousMap.sub_apply,hM,hL]
+        rw [sub_apply,hM,hL]
         simp [deviations,index,Fin.sum_univ_succ,Potential.M]
         ring)
     simpa using h
@@ -121,7 +121,7 @@ theorem error_norm (d e : C(Y, ℝ)) (w T C : ℝ) (hw : 0 < w) (hc : 0 ≤ C)
     apply integral_mono (hi _) (hi _)
     intro z
     dsimp only
-    rw [ContinuousMap.smul_apply,smul_eq_mul,← sq_abs (e z),← sq_abs (_ * _),abs_mul,
+    rw [smul_apply,smul_eq_mul,← sq_abs (e z),← sq_abs (_ * _),abs_mul,
       abs_of_nonneg (div_nonneg hc hw.le)]
     apply pow_le_pow_left₀ (abs_nonneg _)
     rw [div_mul_eq_mul_div,mul_div_assoc]

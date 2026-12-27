@@ -156,7 +156,7 @@ theorem all_clusters_steady (p : Rates) (r E₀ K₀ X₀ : ℝ)
   have ha₁ := (ha a le_rfl).2
   let _ : CompactSpace S := isCompact_iff_compactSpace.mp hs
   let _ : Nonempty S := ⟨⟨y a,(ha a le_rfl).1⟩⟩
-  let u : C(S, Fin 8 → ℝ) := ⟨Subtype.val,continuous_subtype_val⟩
+  let u : C(S, Fin 8 → ℝ) := ⟨Subtype.val,continuous_subtypeVal⟩
   have hnn (z : S) (i : Fin 8) : 0 ≤ u z i := z.property.1.1.1.1.1 i
   have hsrc (z : S) : J ≤ k 1 * u z 1 + (k 9 + k 10) * poolX (u z) := by
     have hx : J < (k 9 + k 10) * poolX (u z) := (hsub z.property.2).2

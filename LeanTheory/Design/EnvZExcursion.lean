@@ -95,7 +95,7 @@ theorem gain_core_width (k : Fin 11 → ℝ) (m E R ρ : ℝ) (x : Fin 8 → ℝ
   have hp := past_return _ cv S hS x ha' g hcl hdg
   have hxS : x ∈ S := hS.isClosed.mem_of_tendsto hf (Eventually.of_forall hcl)
   let _ : CompactSpace S := isCompact_iff_compactSpace.mp hS
-  let u : C(S, Fin 8 → ℝ) := ⟨Subtype.val,continuous_subtype_val⟩
+  let u : C(S, Fin 8 → ℝ) := ⟨Subtype.val,continuous_subtypeVal⟩
   let γ : C(ℝ, S) := ⟨fun t => ⟨g t,hcl t⟩,g.continuous.subtype_mk _⟩
   let z : S := ⟨x,hxS⟩
   have hf' : Tendsto γ atTop (𝓝 z) := tendsto_subtype_rng.mpr hf

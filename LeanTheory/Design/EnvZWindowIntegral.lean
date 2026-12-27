@@ -55,7 +55,7 @@ theorem window_bound (C D F g v U J O r : ℝ)
   rw [← mul_assoc, mul_div_cancel₀ _ hm.ne'] at he'
   simp only [a,b,d,e,x,t,w,c,u,map_add,map_sub,map_smul] at he'
   have hp := pairing_integral ν x (x - (u - (θ : ℂ) • x))
-  simp only [ContinuousMap.sub_apply, ContinuousMap.smul_apply] at hp
+  simp only [sub_apply, smul_apply] at hp
   rw [← hp, show 2 * (ε / 2) = ε by ring]
   simp only [square_integral, map_add, map_sub, map_smul, ← sub_add, inner_add_right,
     inner_smul_right, inner_self_eq_norm_sq_to_K, Complex.add_re, Complex.mul_re,

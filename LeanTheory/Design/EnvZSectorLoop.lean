@@ -54,7 +54,7 @@ theorem endpoint (k : Fin 11 → ℝ) (m E R : ℝ) (x : Fin 8 → ℝ)
     (add_pos_of_pos_of_nonneg (hk 10) l.nonneg) (add_pos (hk 9) (hk 10)))) (hx.1 0)
   have h₁ : 0 ≤ v := div_nonneg (mul_nonneg l.nonneg (hx.1 3).le) (hx.1 4).le
   have hI (z) : I z = y z 0 / x 0 * (W z + L z) := by
-    simp only [I,W,L,A,ContinuousMap.add_apply,ContinuousMap.coe_mk,Potential.W,errorH]
+    simp only [I,W,L,A,add_apply,ContinuousMap.coe_mk,Potential.W,errorH]
     have := (hx.1 0).ne'
     field_simp
     ring
@@ -100,7 +100,7 @@ theorem endpoint (k : Fin 11 → ℝ) (m E R : ℝ) (x : Fin 8 → ℝ)
     apply hh.congr_deriv
     change -(m+u+v) * (W (γ r) + (u/(m+u+v) * (L (γ r) + A (γ r)) +
       v/(m+u+v) * (M (γ r) + P (γ r)))) = _
-    simp only [I,ContinuousMap.add_apply]
+    simp only [I,add_apply]
     field_simp
     ring)
   have hU := root _ D j _ _ _ w δ B E T q hw' hδ hD ht hq (norm_nonneg _) (norm_nonneg _)
@@ -110,7 +110,7 @@ theorem endpoint (k : Fin 11 → ℝ) (m E R : ℝ) (x : Fin 8 → ℝ)
     let Z : C(Y, ℝ) := ⟨fun z => inputP x (y z),by unfold inputP; fun_prop⟩
     have hX : X = (1 / x 6) • I := by
       ext1 z
-      rw [ContinuousMap.smul_apply,smul_eq_mul,hI]
+      rw [smul_apply,smul_eq_mul,hI]
       simp only [X,W,L,inputH,ContinuousMap.coe_mk,Potential.W]
       ring
     have hZ : Z = (1 / x 4) • (I + (M-L) + -A + P) := by
@@ -121,7 +121,7 @@ theorem endpoint (k : Fin 11 → ℝ) (m E R : ℝ) (x : Fin 8 → ℝ)
         simp only [W,M,ContinuousMap.coe_mk,Potential.W,Potential.M]
         linarith
       rw [show I + (M-L) + -A + P = W + M + P by unfold I; abel]
-      simp only [Z,ContinuousMap.smul_apply,smul_eq_mul,ContinuousMap.add_apply,hh,P,
+      simp only [Z,smul_apply,smul_eq_mul,add_apply,hh,P,
         ContinuousMap.coe_mk,inputP,errorP]
       have := (hx.1 3).ne'
       field_simp
