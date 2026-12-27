@@ -6,7 +6,7 @@ noncomputable section
 
 variable {k : Fin 11 → ℝ} {E R : ℝ}
 
-theorem setpoint (hk : Config k) : Growth.Y k = Lmax k/k 8 := by
+theorem setpoint (hk : Certificate k) : Growth.Y k = Lmax k/k 8 := by
   have h8 := hk.pos 8
   have h1 := hk.pos 1
   have h3 := hk.pos 3
@@ -15,7 +15,7 @@ theorem setpoint (hk : Config k) : Growth.Y k = Lmax k/k 8 := by
   unfold Growth.Y envzACRValue Lmax cap K
   field_simp
 
-theorem threshold_pos (hk : Config k) : 0 < Growth.Y k := by
+theorem threshold_pos (hk : Certificate k) : 0 < Growth.Y k := by
   have hp := hk.pos
   unfold Growth.Y envzACRValue
   exact div_pos (mul_pos (mul_pos (mul_pos (hp 0) (hp 2)) (hp 4)) (add_pos (hp 9) (hp 10)))
@@ -38,7 +38,7 @@ private theorem root {w v u E R : ℝ} (hw : 0 < w) (hu : 0 < u)
   exact ⟨a,E-w*a,R-v*a,ha',hp,pos_of_mul_pos_right (hm.symm ▸ mul_pos hu ha') hp.le,
     by ring,by ring,hm⟩
 
-theorem closed_exists (hk : Config k) (he : 0 < E) (hr : Growth.Y k < R) :
+theorem closed_exists (hk : Certificate k) (he : 0 < E) (hr : Growth.Y k < R) :
     ∃ x : Species, Growth.PositiveSteady k 0 E R x ∧ envzCons x = ![E,R] := by
   have hp0 := hk.pos 0
   let b := k 0/k 1

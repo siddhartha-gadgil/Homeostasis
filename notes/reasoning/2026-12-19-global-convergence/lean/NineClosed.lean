@@ -8,13 +8,13 @@ noncomputable section
 
 variable {k : Fin 11 → ℝ} {E R : ℝ} {x : Species}
 
-theorem closed_attractor (hk : Config k) (he : 0 < E)
+theorem closed_attractor (hk : Certificate k) (he : 0 < E)
     (hx : Growth.PositiveSteady k 0 E R x) (tx : envzCons x = ![E,R]) :
     Critical.Attractor k 0 E R x := by
   intro S hS hw z hz
-  let d := fun w : Species => gauge hk.shape.ball (pick (w-x))
+  let d := fun w : Species => gauge hk.ball (pick (w-x))
   have hc : Continuous d := by
-    apply (continuous_gauge hk.shape.cv hk.shape.neighborhood).comp (f := fun w : Species => pick (w-x))
+    apply (continuous_gauge hk.body.cv hk.body.neighborhood).comp (f := fun w : Species => pick (w-x))
     apply continuous_pi
     intro i
     fin_cases i <;> simp [pick,vec] <;> fun_prop
@@ -25,7 +25,7 @@ theorem closed_attractor (hk : Config k) (he : 0 < E)
     have h : x 6 = Growth.Y k := (closed_balances k E R x hk.pos hx).1
     rw [h,setpoint hk,mul_div_cancel₀ _ (hk.pos 8).ne']
   let T := secant k x p
-  have hs : Flow.Safe hk.shape.ball T := secant_step hk le_rfl hx (hS.nonneg p hp)
+  have hs : Flow.Safe hk.ball T := secant_step hk le_rfl hx (hS.nonneg p hp)
   have hi : Function.Injective T := by
     unfold T secant
     rw [hl]
@@ -42,21 +42,21 @@ theorem closed_attractor (hk : Config k) (he : 0 < E)
     have hg' := hd 0
     rw [h0] at hg'
     exact pick_deriv hg' x
-  have hb : ∀ t, gauge hk.shape.ball (f t) ≤ gauge hk.shape.ball (f 0) := by
+  have hb : ∀ t, gauge hk.ball (f t) ≤ gauge hk.ball (f 0) := by
     intro t
     change d (y t) ≤ d (y 0)
     rw [h0]
     exact hmax (hy t)
   have hp' : d p = 0 := by
     rw [← h0]
-    exact (congrArg (gauge hk.shape.ball) (Flow.rigidity hk.shape.body T hs hi f hf hb)).trans gauge_zero
+    exact (congrArg (gauge hk.ball) (Flow.rigidity hk.body T hs hi f hf hb)).trans gauge_zero
   apply sub_eq_zero.mp
   apply pick_eq
   · rw [map_sub,hS.totals _ hz,tx,sub_self]
-  · exact (gauge_eq_zero hk.shape.body.absorbs (hk.shape.compact.isVonNBounded ℝ)).mp
+  · exact (gauge_eq_zero hk.body.absorbs (hk.body.compact.isVonNBounded ℝ)).mp
       (le_antisymm ((hmax hz).trans hp'.le) (gauge_nonneg _))
 
-theorem closed_global (hk : Config k) (he : 0 < E) (hr : Growth.Y k < R) :
+theorem closed_global (hk : Certificate k) (he : 0 < E) (hr : Growth.Y k < R) :
     ∃ x : Species, Growth.PositiveSteady k 0 E R x ∧ envzCons x = ![E,R] ∧
       (∀ y : ℝ → Species, Sensor.admissible 0 E R (y 0) →
         (∀ t, 0 ≤ t → HasDerivAt y (velocity k 0 E R (y t)) t) →

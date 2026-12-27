@@ -1,5 +1,27 @@
 # Global convergence of the Fig. 2D EnvZ–OmpR system
 
+## Lean verification on 27 December 2026
+
+The unrestricted convergence problem remains open. Four sufficient
+rate regimes have complete Lean proofs here, with arbitrary positive
+totals and association rates. The theorems distinguish positive growth
+from the closed system, where the threshold and stationary boundary
+exception matter.
+
+| Rate regime | Lean entry point |
+| --- | --- |
+| [Paired rates](58_polytope.md) and [independent intervals](60_box.md) | [PhysicalRates](lean/PhysicalRates.lean) |
+| [Nine-ray construction](129_nine_rays.md) | [Nine.rate_order](lean/NineOrder.lean) |
+| [Slow complex dissociation](130_transfer_success.md) | [Success.rate_order](lean/SuccessOrder.lean) |
+
+The last regime permits [transfer success arbitrarily close to one](lean/SuccessExamples.lean)
+by varying nucleotide kinetics along with dissociation. It leaves the
+question of vanishing dissociation at fixed remaining rates open.
+
+After `lake build LeanTheory`, run `bash lean/check_box.sh --both` and
+`bash lean/check_nine.sh --success` from this directory. Both rebuild
+the standalone modules and check the axiom reports.
+
 **Status on 21 December 2026.** The [uniform theorem](151_output_cover.md)
 covers every transfer rate, growth rate and positive pair of protein
 totals in one neighbourhood of seven equal reference rates. The
