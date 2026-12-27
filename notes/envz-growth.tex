@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 1f56a9db9f64d3485cbb2997acca220e6d421bcb/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 785b803155b2478627a94e84df159a24217023c5/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5579,8 +5579,17 @@ can have any mean residence time $1/(J+U)$ and any probability $J/(J+U)$ of deli
 alone does not establish the required kinetic ratios. The proof gives neither a numerical growth threshold nor a uniform time
 to equilibration.
 
-\textbf{The remaining closed case.}
-Take $A=B=C=D=F=N=O=1$ and $m=0$. At a positive equilibrium $ky_*=1$. Theorems~\ref{thm:fastdelivery} and~\ref{thm:equalcapture}
+\begin{theorem}[Closed transfer at equal reference rates]
+Let $A=B=C=D=F=N=O=1$, $m=0$, $b,U,J,k,E>0$ and $I>1/k$.
+The positive equilibrium with $y_*=1/k$ is Lyapunov stable on the totals class and attracts every
+start there except the fully phosphorylated boundary state $P_0$, uniformly on compact sets excluding $P_0$.
+\end{theorem}
+
+Thus even a long-lived complex with a small chance of delivering phosphate is compatible with recovery
+of the same free OmpR-P level. The bound-complex contribution to total phosphorylation can still vary.
+
+\begin{proof}
+At a positive equilibrium $ky_*=1$. Theorems~\ref{thm:fastdelivery} and~\ref{thm:equalcapture}
 cover $J\ge1$ and the case $0<J\le1$ with $g=br_*\ge1$ respectively. The \gc{142_closed_transfer.md}{proof} covers the
 remaining square in $(J,g)$ using norms of the form $\max_i|\ell_i x|$ on the deviations $x$. The
 \gc{computations/verify_closed_transfer.py}{rational checker}
@@ -5606,7 +5615,19 @@ Each list spans the dual space. Composing any row with the two binding replaceme
 Euler step of length $1/100$ for the remaining drift gives a row in the symmetric convex hull of the list. For the
 Euler step it suffices to check the four corners by affinity. Thus each map is nonexpanding in the corresponding norm.
 
-The face and kernel argument of Theorem~\ref{thm:slowgrowth} then applies for each $J>0$, including in the limit $U=0$.
+Lean checks all $1102\times7=7714$ images including repetitions and zeros.
+The \gc{lean/DualBody.lean\#L10}{polar body} contains a neighbourhood of zero by compactness of the row hull,
+and is bounded by testing both signs of small coordinate vectors. Duality transfers the
+\gc{lean/DualStep.lean\#L39}{transposed steps} to this body. Interpolating the
+\gc{lean/DualBox.lean\#L17}{corners} covers the \gc{lean/DualGlobal.lean\#L11}{square}.
+The \gc{lean/DualClosed.lean\#L29}{closed stability argument} then gives
+\gc{lean/DualGlobal.lean\#L47}{Dual.closed\_transfer}.
+\end{proof}
+
+\textbf{Extension to nearby rates.}
+The extension in Theorem~\ref{thm:anytransfer} to nearby rates and slow positive growth uses a separate analytical
+argument. The face and kernel argument of Theorem~\ref{thm:slowgrowth} applies for each $J>0$, including
+the limit $U=0$ outside the formal closed stability theorem.
 For a hypothetical sequence of failures approaching equal reference rates and zero growth, the corollary to
 Theorem~\ref{thm:fastcomplex} keeps $J/F$ bounded above and away from zero. Thus the same compactness and linearization
 argument gives a single neighbourhood for all transfer rates.
