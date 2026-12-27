@@ -8,6 +8,7 @@ cd "$src/../../../.."
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 lake build --try-cache TauCeti.Analysis.Normed.Module.Convex
+if [[ $mode == --center ]]; then lake build --try-cache TauCeti.Dynamics.Flow.Variational; fi
 path=$(lake env printenv LEAN_PATH)
 export LEAN_PATH="$out:$path"
 modules="ConvexFlow NineRates NineCapture NineCorner NineCone NineBody NineGauge NineLift NineStep NineProject NineBase"
@@ -114,12 +115,12 @@ if [[ $mode == --slow || $mode == --center ]]; then
 fi
 
 if [[ $mode == --center ]]; then
-  for module in FaceBand1 FaceBand3 FaceBands FaceGlobal AreaCenter AreaSeries AreaSpan AreaCutoff AreaMinimal AreaVisits FlatBox FlatBounds FlatOutput TotalBox TotalBounds TotalOutput FlatLimit FlatSignal FlatRun FlatGrid AreaReturn AreaTransient; do
+  for module in FaceBand1 FaceBand3 FaceBands FaceGlobal AreaCenter AreaSeries AreaSpan AreaCutoff AreaMinimal AreaVisits FlatBox FlatBounds FlatOutput TotalBox TotalBounds TotalOutput FlatLimit FlatSignal FlatRun FlatGrid AreaReturn AreaTransient VariationFlow VariationInterior VariationBox VariationCycle VariationApprox VariationGain VariationUniform VariationMatrix VariationSingular VariationLimit VariationChain VariationNormal VariationLast; do
     dir="$src"
     case "$module" in FaceBand[13]) dir="$out" ;; esac
     lean -j2 -DwarningAsError=true -R "$dir" -o "$out/$module.olean" "$dir/$module.lean" | tee "$out/$module.log"
   done
-  for name in Priced.Face.{Band1.complete,Band3.complete,fiftieth,effective_exit} Area.{center,center_global,center_radius,open_series,series_radius,center_series,uniform_span,lower_cutoff,width_above,exchange_above,last_failure,boundary_core,recurrent,last_obstruction,uniform_visits,sampled_recurrence,long_transients} Flat.{constant,output_limit,slow_output,recurring_signal,samples,late_samples,regular_grid,noisy_grid,total_output_limit,total_slow_output,total_recurring_signal,total_late_samples,total_regular_grid,total_noisy_grid} Total.constant; do
+  for name in Priced.Face.{Band1.complete,Band3.complete,fiftieth,effective_exit} Area.{center,center_global,center_radius,open_series,series_radius,center_series,uniform_span,lower_cutoff,width_above,exchange_above,last_failure,boundary_core,recurrent,last_obstruction,uniform_visits,sampled_recurrence,long_transients} Flat.{constant,output_limit,slow_output,recurring_signal,samples,late_samples,regular_grid,noisy_grid,total_output_limit,total_slow_output,total_recurring_signal,total_late_samples,total_regular_grid,total_noisy_grid} Total.constant Variation.{positive,Model.linearized,Model.no_period,Model.smooth_residual,Model.no_root,Model.approximate,Model.unstable_closing,small_gain,compact_approx,Model.uniform_matrix,Model.nearly_singular,exact_chain,Model.bounded_chain,Model.normal,last_normal}; do
     grep -Fxq "'GlobalEnvZ.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out"/*.log
   done
 fi
