@@ -6,6 +6,26 @@ variable {k : Nine.Rates} {m E R M N d L : ℝ} {x p : Species} {S : Set Species
 
 abbrev Six := Fin 6 → ℝ
 
+def delivery (k : Nine.Rates) (m : ℝ) := k 2*k 4/(k 2+k 3+k 4+m)
+
+theorem delivery_pos (hk : ∀ i, 0 < k i) (hm : 0 < m) : 0 < delivery k m := by
+  have := hk 2
+  have := hk 3
+  have := hk 4
+  unfold delivery
+  positivity
+
+theorem delivery_le (hk : ∀ i, 0 < k i) (hm : 0 < m) : delivery k m ≤ min (k 2) (k 4) := by
+  have c := hk 2
+  have g := hk 3
+  have f := hk 4
+  unfold delivery
+  rw [div_le_iff₀ (by positivity)]
+  rcases min_choice (k 2) (k 4) with e|e <;> rw [e] <;> nlinarith
+
+def inlet (k : Nine.Rates) (m M d : ℝ) :=
+  (k 2*(M+1)+k 3*(M+d))/(k 2+k 3+m)
+
 structure Frame (k : Nine.Rates) (m M N d L : ℝ) : Prop where
   pos : ∀ i, 0 < k i
   growth : 0 < m
@@ -13,7 +33,7 @@ structure Frame (k : Nine.Rates) (m M N d L : ℝ) : Prop where
   lo : 0 < M+d
   link : M ≤ L
   hi : d ≤ 1
-  kinase : k 4*(1-d) ≤ m*(M+d)
+  kinase : delivery k m*(1-d) ≤ m*(M+d)
   transfer : k 7*(L-M) ≤ m*M
   removal : k 10 ≤ m*N
   second : 0 < N
@@ -23,7 +43,31 @@ structure Test (k : Nine.Rates) (m M N d L : ℝ) : Prop extends Frame k m M N d
   full : max (M+d) N ≤ L
   feedback : 2*(k 0*N+k 1*M) ≤ m
 
-def w (M N d L : ℝ) : Six := ![M+1,M+d,L,M,N+1,N]
+theorem Frame.inlet_bound (h : Frame k m M N d L) :
+    0 < inlet k m M d ∧ inlet k m M d ≤ M+1 ∧
+    k 2*(M+1-inlet k m M d)+k 3*(M+d-inlet k m M d) = m*inlet k m M d ∧
+    k 4*(inlet k m M d-(M+d)) ≤ m*(M+d) := by
+  have c := h.pos 2
+  have g := h.pos 3
+  have f := h.pos 4
+  have hm := h.growth
+  have p := h.base
+  have l := h.lo
+  let Z := inlet k m M d
+  have e : Z*(k 2+k 3+m) = k 2*(M+1)+k 3*(M+d) := div_mul_cancel₀ _ (by positivity)
+  refine ⟨by unfold inlet; positivity,?_,?_,?_⟩
+  · unfold inlet
+    rw [div_le_iff₀ (by positivity)]
+    linarith only [mul_le_mul_of_nonneg_left h.hi g.le,mul_pos hm p,hm]
+  · change k 2*(M+1-Z)+k 3*(M+d-Z) = m*Z
+    linarith only [e]
+  have q := h.kinase
+  rw [delivery,div_mul_eq_mul_div,div_le_iff₀ (by positivity)] at q
+  change k 4*(Z-(M+d)) ≤ _
+  apply le_of_mul_le_mul_right _ (show 0 < k 2+k 3+m by positivity)
+  linarith only [q,congrArg (fun z => k 4*z) e]
+
+def w (k : Nine.Rates) (m M N d L : ℝ) : Six := ![inlet k m M d,M+d,L,M,N+1,N]
 
 def flow (k : Nine.Rates) (r : Rates) (u : Six) (X : ℝ) : Six :=
   ![k 2*(u 3-u 0-X)+k 3*(u 1-u 0),
@@ -33,7 +77,8 @@ def flow (k : Nine.Rates) (r : Rates) (u : Six) (X : ℝ) : Six :=
     r.l*(u 3-u 4)+r.n*(u 5-u 4)+r.h*(u 5+X-u 4),
     k 10*(u 4-u 5)]
 
-theorem Frame.wp (h : Frame k m M N d L) (i) : 0 < w M N d L i := by
+theorem Frame.wp (h : Frame k m M N d L) (i) : 0 < w k m M N d L i := by
+  have := h.inlet_bound.1
   have := h.base
   have := h.second
   have := h.lo
@@ -44,9 +89,9 @@ def Fit (r : Rates) (M N d L : ℝ) := r.g*(M+d-L)+r.v*(N-L) ≤ 0
 
 theorem Frame.face (h : Frame k m M N d L) (r : Rates) (fit : Fit r M N d L) (u : Six) {X s c : ℝ}
     (ps : 0 < s) (lx : -s ≤ X) (ux : X ≤ s)
-    (box : ∀ i, u i ≤ c+w M N d L i*s) :
-    (∀ i, u i = c+w M N d L i*s → flow k r u X i ≤ m*w M N d L i*s) ∧
-    (∀ i, u i = c+w M N d L i*s → ∃ j, u j = c+w M N d L j*s ∧ flow k r u X j < m*w M N d L j*s) := by
+    (box : ∀ i, u i ≤ c+w k m M N d L i*s) :
+    (∀ i, u i = c+w k m M N d L i*s → flow k r u X i ≤ m*w k m M N d L i*s) ∧
+    (∀ i, u i = c+w k m M N d L i*s → ∃ j, u j = c+w k m M N d L j*s ∧ flow k r u X j < m*w k m M N d L j*s) := by
   obtain ⟨_,g,v,a,_,l,b,y,_⟩ := r.positive
   have z := box 0
   have t := box 1
@@ -61,11 +106,20 @@ theorem Frame.face (h : Frame k m M N d L) (r : Rates) (fit : Fit r M N d L) (u 
   have mn := mul_le_mul_of_nonneg_right h.range ps.le
   have s1 := mul_le_mul_of_nonneg_right h.link ps.le
   have s3 := mul_pos (mul_pos h.growth (h.base.trans_le h.link)) ps
-  have first (e : u 0 = c+(M+1)*s) : flow k r u X 0 < m*(M+1)*s := by
+  let Z := inlet k m M d
+  have first (e : u 0 = c+Z*s) : flow k r u X 0 ≤ m*Z*s ∧
+      (flow k r u X 0 < m*Z*s ∨ u 3 = c+M*s) := by
     simp [flow]
-    exact lt_of_le_of_lt (add_nonpos
-      (mul_nonpos_of_nonneg_of_nonpos (h.pos 2).le (by linarith))
-      (mul_nonpos_of_nonneg_of_nonpos (h.pos 3).le (by linarith))) (by linarith [mul_pos h.growth ps])
+    have a := congrArg (fun r => r*s) h.inlet_bound.2.2.1
+    change (k 2*(M+1-Z)+k 3*(M+d-Z))*s = m*Z*s at a
+    have b := mul_le_mul_of_nonneg_left (show u 1-u 0 ≤ (M+d-Z)*s by linarith only [t,e]) (h.pos 3).le
+    constructor
+    · linarith only [a,b,mul_le_mul_of_nonneg_left
+        (show u 3-u 0-X ≤ (M+1-Z)*s by linarith only [q,e,lx]) (h.pos 2).le]
+    apply or_iff_not_imp_right.mpr
+    intro ne
+    linarith only [a,b,mul_lt_mul_of_pos_left
+      (show u 3-u 0-X < (M+1-Z)*s by linarith only [lt_of_le_of_ne q ne,e,lx]) (h.pos 2)]
   have third (e : u 2 = c+L*s) : flow k r u X 2 < m*L*s := by
     simp [flow]
     unfold Fit at fit
@@ -80,9 +134,11 @@ theorem Frame.face (h : Frame k m M N d L) (r : Rates) (fit : Fit r M N d L) (u 
       (mul_nonpos_of_nonneg_of_nonpos b (by linarith)))
       (mul_nonpos_of_nonneg_of_nonpos y (by linarith))) (by linarith [mul_pos h.growth ps])
   have second (e : u 1 = c+(M+d)*s) : flow k r u X 1 ≤ m*(M+d)*s ∧
-      (flow k r u X 1 < m*(M+d)*s ∨ u 0 = c+(M+1)*s) := by
+      (flow k r u X 1 < m*(M+d)*s ∨ u 0 = c+Z*s) := by
     simp [flow]
-    have a := mul_le_mul_of_nonneg_right h.kinase ps.le
+    have a := mul_le_mul_of_nonneg_right h.inlet_bound.2.2.2 ps.le
+    change u 0 ≤ c+Z*s at z
+    change k 4*(Z-(M+d))*s ≤ m*(M+d)*s at a
     constructor
     · linarith only [mul_le_mul_of_nonneg_left z (h.pos 4).le,congrArg (fun x => k 4*x) e,a]
     apply or_iff_not_imp_right.mpr
@@ -107,10 +163,17 @@ theorem Frame.face (h : Frame k m M N d L) (r : Rates) (fit : Fit r M N d L) (u 
     apply or_iff_not_imp_right.mpr
     intro ne
     linarith only [mul_lt_mul_of_pos_left (lt_of_le_of_ne f ne) (h.pos 10),congrArg (fun x => k 10*x) e,a]
+  have chain (e : u 0 = c+Z*s) :
+      ∃ j, u j = c+w k m M N d L j*s ∧ flow k r u X j < m*w k m M N d L j*s := by
+    rcases (first e).2 with a|a
+    · exact ⟨0,e,a⟩
+    rcases (fourth a).2 with b|b
+    · exact ⟨3,a,b⟩
+    exact ⟨2,b,third b⟩
   constructor
   · intro i e
     fin_cases i
-    · exact (first e).le
+    · exact (first e).1
     · exact (second e).1
     · exact (third e).le
     · exact (fourth e).1
@@ -118,10 +181,10 @@ theorem Frame.face (h : Frame k m M N d L) (r : Rates) (fit : Fit r M N d L) (u 
     · exact (sixth e).1
   intro i e
   fin_cases i
-  · exact ⟨0,e,first e⟩
+  · exact chain e
   · rcases (second e).2 with a|a
     · exact ⟨1,e,a⟩
-    exact ⟨0,a,first a⟩
+    exact chain a
   · exact ⟨2,e,third e⟩
   · rcases (fourth e).2 with a|a
     · exact ⟨3,e,a⟩
@@ -131,6 +194,8 @@ theorem Frame.face (h : Frame k m M N d L) (r : Rates) (fit : Fit r M N d L) (u 
     · exact ⟨5,e,a⟩
     exact ⟨4,a,fifth a⟩
 
+#print axioms delivery_le
+#print axioms Frame.inlet_bound
 #print axioms Frame.face
 end
 end GlobalEnvZ.Width.Radii

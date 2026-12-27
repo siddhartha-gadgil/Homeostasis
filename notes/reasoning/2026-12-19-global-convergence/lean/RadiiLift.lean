@@ -8,8 +8,8 @@ def node (z : Species) : Six := fun i => coord 1 z i.castSucc
 def stock (z : Species) := z 0+z 7
 
 def Frame.rates (h : Frame k m M N d L) (hx : 0 ≤ x) (hp : 0 ≤ p) : Rates :=
-  ⟨k 4,k 5*p 4,k 5*x 3,k 6,k 7,k 8*x 0,k 9,k 8*p 6,k 10,
-    (h.pos 4).le,mul_nonneg (h.pos 5).le (hp 4),mul_nonneg (h.pos 5).le (hx 3),
+  ⟨k 4,k 5*x 4,k 5*p 3,k 6,k 7,k 8*x 0,k 9,k 8*p 6,k 10,
+    (h.pos 4).le,mul_nonneg (h.pos 5).le (hx 4),mul_nonneg (h.pos 5).le (hp 3),
     (h.pos 6).le,(h.pos 7).le,mul_nonneg (h.pos 8).le (hx 0),(h.pos 9).le,
     mul_nonneg (h.pos 8).le (hp 6),(h.pos 10).le⟩
 

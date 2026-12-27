@@ -4,23 +4,23 @@ open Nine LeanTheory.CRN.Design LeanTheory.CRN.Design.Phase Set Filter Topology
 noncomputable section
 variable {k : Nine.Rates} {m E R M N d L : ℝ} {x p : Species} {S : Set Species}
 
-def ratio (M N d L : ℝ) (p x : Species) (i j : Fin 6) :=
-  (node (x-p) i-node (x-p) j)/(w M N d L i+w M N d L j)
+def ratio (k : Nine.Rates) (m M N d L : ℝ) (p x : Species) (i j : Fin 6) :=
+  (node (x-p) i-node (x-p) j)/(w k m M N d L i+w k m M N d L j)
 
 theorem maximum (h : Area.Support k m E R S) (p : Species) (M N d L : ℝ) :
-    ∃ x ∈ S, ∃ i j, ∀ y ∈ S, ∀ a b, ratio M N d L p y a b ≤ ratio M N d L p x i j := by
-  let f (q : Fin 6 × Fin 6) (y : Species) := ratio M N d L p y q.1 q.2
+    ∃ x ∈ S, ∃ i j, ∀ y ∈ S, ∀ a b, ratio k m M N d L p y a b ≤ ratio k m M N d L p x i j := by
+  let f (q : Fin 6 × Fin 6) (y : Species) := ratio k m M N d L p y q.1 q.2
   have c (q : Fin 6 × Fin 6) : Continuous (f q) := by unfold f ratio node coord; fun_prop
   choose y hy best using fun q => h.compact.exists_isMaxOn h.ne (c q).continuousOn
   obtain ⟨q,hq⟩ := Finite.exists_max (fun q => f q (y q))
   exact ⟨y q,hy q,q.1,q.2,fun z hz a b => (best (a,b) hz).trans (hq (a,b))⟩
 
 def Reserve (M N d L : ℝ) (p x : Species) :=
-  p 4*(M+d-L)+x 3*(N-L) ≤ 0
+  x 4*(M+d-L)+p 3*(N-L) ≤ 0
 
 theorem full_reserve (f : max (M+d) N ≤ L) (hp : 0 ≤ p) (hx : 0 ≤ x) : Reserve M N d L p x :=
-  add_nonpos (mul_nonpos_of_nonneg_of_nonpos (hp 4) (sub_nonpos.mpr (max_le_iff.mp f).1))
-    (mul_nonpos_of_nonneg_of_nonpos (hx 3) (sub_nonpos.mpr (max_le_iff.mp f).2))
+  add_nonpos (mul_nonpos_of_nonneg_of_nonpos (hx 4) (sub_nonpos.mpr (max_le_iff.mp f).1))
+    (mul_nonpos_of_nonneg_of_nonpos (hp 3) (sub_nonpos.mpr (max_le_iff.mp f).2))
 
 theorem Frame.fit (a : Frame k m M N d L) (hx : 0 ≤ x) (hp : 0 ≤ p)
     (f : Reserve M N d L p x) : Fit (a.rates hx hp) M N d L := by
@@ -32,12 +32,12 @@ theorem Frame.fit (a : Frame k m M N d L) (hx : 0 ≤ x) (hp : 0 ≤ p)
 theorem Frame.strict (t : Frame k m M N d L) (h : Area.Support k m E R S)
     (hp : Growth.PositiveSteady k m E R p) {s : ℝ} (ps : 0 < s)
     (bound : ∀ y ∈ S, |stock (y-p)| ≤ s)
-    (mx : ∀ y ∈ S, ∀ i j, ratio M N d L p y i j ≤ s) (hx : x ∈ S) (fit : Reserve M N d L p x) :
-    ∀ i j, node (x-p) i-node (x-p) j < (w M N d L i+w M N d L j)*s := by
+    (mx : ∀ y ∈ S, ∀ i j, ratio k m M N d L p y i j ≤ s) (hx : x ∈ S) (fit : Reserve M N d L p x) :
+    ∀ i j, node (x-p) i-node (x-p) j < (w k m M N d L i+w k m M N d L j)*s := by
   have xp : 0 ≤ p := fun i => (hp.1 i).le
   have tx := (h.totals _ hx).trans (Critical.equilibrium_totals t.growth p hp.2).symm
   have box (y) (hy : y ∈ S) (i j) :
-      node (y-p) i-node (y-p) j ≤ (w M N d L i+w M N d L j)*s := by
+      node (y-p) i-node (y-p) j ≤ (w k m M N d L i+w k m M N d L j)*s := by
     rw [mul_comm]
     exact (div_le_iff₀ (add_pos (t.wp i) (t.wp j))).mp (mx y hy i j)
   obtain ⟨l,u⟩ := abs_le.mp (bound x hx)
@@ -62,9 +62,9 @@ theorem Test.singleton (t : Test k m M N d L) (h : Area.Support k m E R S)
   obtain ⟨x,hx,i,j,mx⟩ := maximum h p M N d L
   obtain ⟨y,hy,best⟩ := h.compact.exists_isMaxOn h.ne
     (show Continuous (fun y => |stock (y-p)|) by unfold stock; fun_prop).continuousOn
-  let s := max (ratio M N d L p x i j) |stock (y-p)|
+  let s := max (ratio k m M N d L p x i j) |stock (y-p)|
   have bound (z) (hz : z ∈ S) : |stock (z-p)| ≤ s := (best hz).trans (le_max_right _ _)
-  have box (z) (hz : z ∈ S) (a b) : ratio M N d L p z a b ≤ s :=
+  have box (z) (hz : z ∈ S) (a b) : ratio k m M N d L p z a b ≤ s :=
     (mx z hz a b).trans (le_max_left _ _)
   have totals (z) (hz : z ∈ S) := (h.totals _ hz).trans (Critical.equilibrium_totals t.growth p hp.2).symm
   suffices ns : s ≤ 0 by
@@ -76,7 +76,7 @@ theorem Test.singleton (t : Test k m M N d L) (h : Area.Support k m E R S)
   by_contra! pos
   have strict := fun z hz => t.strict h hp pos bound box (x := z) hz
     (full_reserve t.full (fun i => (hp.1 i).le) (h.nn _ hz))
-  have lt : ratio M N d L p x i j < s := by
+  have lt : ratio k m M N d L p x i j < s := by
     apply (div_lt_iff₀ (add_pos (t.wp i) (t.wp j))).mpr
     rw [mul_comm]
     exact strict x hx i j

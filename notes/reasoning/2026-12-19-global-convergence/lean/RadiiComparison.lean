@@ -6,18 +6,19 @@ noncomputable section
 variable {k : Nine.Rates} {m E R M d L : ℝ} {x p : Species} {S : Set Species}
 
 theorem bottleneck (hk : ∀ i, 0 < k i) (hm : 0 < m)
-    (h : 2*(k 0+k 1)*max (k 10) (min (k 4) (k 7)) ≤ m^2)
+    (h : 2*(k 0+k 1)*max (k 10) (min (delivery k m) (k 7)) ≤ m^2)
     (he : 0 < E) (hr : 0 < R) : Robust.good (k,m,E,R) := by
-  let L := max (k 10) (min (k 4) (k 7))
-  have f := hk 4
+  let L := max (k 10) (min (delivery k m) (k 7))
+  have f := delivery_pos hk hm
   have j := hk 7
   have o := hk 10
   have a : firstRate k m ≤ L := by
+    unfold firstRate serial
     apply max_le
     · apply le_trans _ (le_max_right _ _)
       apply le_min
       · rw [div_le_iff₀ (by positivity)]
-        linarith only [sq_nonneg (k 4),mul_pos f hm]
+        linarith only [sq_nonneg (delivery k m),mul_pos f hm]
       rw [div_le_iff₀ (by positivity)]
       linarith only [sq_nonneg (k 7),mul_pos j hm]
     apply le_trans _ (le_max_left _ _)
@@ -31,10 +32,10 @@ theorem bottleneck (hk : ∀ i, 0 < k i) (hm : 0 < m)
 
 theorem separation (hk : ∀ i, 0 < k i) (hm : 0 < m)
     (adp : 20*(k 0+k 1) ≤ m) (o : k 10 = 10*m)
-    (slow : k 4 ≤ 10*m ∨ k 7 ≤ 10*m) (he : 0 < E) (hr : 0 < R) :
+    (slow : delivery k m ≤ 10*m ∨ k 7 ≤ 10*m) (he : 0 < E) (hr : 0 < R) :
     Robust.good (k,m,E,R) ∧ (∀ t, ¬ Width.Test k m t) ∧ (∀ t, ¬ Exchange.Bound k m t) := by
   refine ⟨bottleneck hk hm ?_ he hr,?_,?_⟩
-  · rw [max_eq_left (o ▸ min_le_iff.mpr slow : min (k 4) (k 7) ≤ k 10),o]
+  · rw [max_eq_left (o ▸ min_le_iff.mpr slow : min (delivery k m) (k 7) ≤ k 10),o]
     linarith only [mul_le_mul_of_nonneg_right adp hm.le]
   · intro t h
     have p := le_trans (add_le_add le_rfl (le_max_left _ _)) h.last

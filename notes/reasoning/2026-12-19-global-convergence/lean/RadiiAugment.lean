@@ -50,14 +50,14 @@ theorem distance_peak (h : Area.Support k m E R S) (hx : x ∈ S) (i : Fin 6)
 theorem Shift.singleton (a : Shift k m M N d L t) (h : Area.Support k m E R S)
     (hp : Growth.PositiveSteady k m E R p) (fit : ∀ z ∈ S, Reserve M N d L p z) : ∀ y ∈ S, y = p := by
   obtain ⟨x,hx,i,j,mx⟩ := maximum h p M N d L
-  let W (l) := w M N d L l+(t-N)
+  let W (l) := w k m M N d L l+(t-N)
   have pw (l) : 0 < W l := add_pos (a.wp l) (sub_pos.mpr a.room)
   let f (l) (z : Species) := |distance t (z-p) l|/W l
   have c (l) : Continuous (f l) := by unfold f distance delta node stock coord; fun_prop
   choose y hy best using fun l => h.compact.exists_isMaxOn h.ne (c l).continuousOn
   obtain ⟨l,hl⟩ := Finite.exists_max (fun i => f i (y i))
-  let s := max (ratio M N d L p x i j) (f l (y l))
-  have box (z) (hz : z ∈ S) (u v) : ratio M N d L p z u v ≤ s :=
+  let s := max (ratio k m M N d L p x i j) (f l (y l))
+  have box (z) (hz : z ∈ S) (u v) : ratio k m M N d L p z u v ≤ s :=
     (mx z hz u v).trans (le_max_left _ _)
   have bound (z) (hz : z ∈ S) (u) : |distance t (z-p) u| ≤ W u*s := by
     rw [mul_comm]
@@ -78,7 +78,7 @@ theorem Shift.singleton (a : Shift k m M N d L t) (h : Area.Support k m E R S)
     simpa using q
   by_contra! pos
   have strict := fun z hz => a.strict h hp pos abs box (x := z) hz (fit z hz)
-  have lt : ratio M N d L p x i j < s := by
+  have lt : ratio k m M N d L p x i j < s := by
     apply (div_lt_iff₀ (add_pos (a.wp i) (a.wp j))).mpr
     rw [mul_comm]
     exact strict x hx i j

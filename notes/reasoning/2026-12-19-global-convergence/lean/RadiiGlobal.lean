@@ -15,36 +15,38 @@ theorem Test.global (t : Test k m M N d L) (he : 0 < E) (hr : 0 < R) :
   have eq := t.singleton (Area.of_core h ⟨x,hx⟩) hp
   exact (eq x hx).trans (eq y hy).symm
 
+def serial (k : Nine.Rates) (m : ℝ) := delivery k m*k 7/(delivery k m+k 7+m)
+
 def firstRate (k : Nine.Rates) (m : ℝ) :=
-  max (k 4*k 7/(k 4+k 7+m)) (k 7*k 10/(k 7+m))
+  max (serial k m) (k 7*k 10/(k 7+m))
 
 def secondRate (k : Nine.Rates) (m : ℝ) :=
   max (k 10) (firstRate k m-m)
 
 theorem frame (hk : ∀ i, 0 < k i) (hm : 0 < m)
-    : Frame k m (firstRate k m/m) (secondRate k m/m) (k 4/(k 4+k 7+m))
-      (max (firstRate k m/m+k 4/(k 4+k 7+m)) (secondRate k m/m)) := by
-  have f := hk 4
+    : Frame k m (firstRate k m/m) (secondRate k m/m) ((delivery k m)/((delivery k m)+k 7+m))
+      (max (firstRate k m/m+(delivery k m)/((delivery k m)+k 7+m)) (secondRate k m/m)) := by
+  have f := delivery_pos hk hm
   have j := hk 7
   have o := hk 10
   let P := firstRate k m
   let Q := secondRate k m
-  let t := k 4/(k 4+k 7+m)
+  let t := (delivery k m)/((delivery k m)+k 7+m)
   have po : k 10 ≤ Q := le_max_left _ _
   have pm : P-m ≤ Q := le_max_right _ _
-  have p : 0 < P := lt_of_lt_of_le (by positivity : 0 < k 4*k 7/(k 4+k 7+m)) (le_max_left _ _)
+  have p : 0 < P := lt_of_lt_of_le (by positivity : 0 < (delivery k m)*k 7/((delivery k m)+k 7+m)) (le_max_left _ _)
   have q := o.trans_le po
   have a : k 7*t ≤ P := by
     unfold t
     rw [← mul_div_assoc,mul_comm (k 7)]
     exact le_max_left _ _
   have b : k 7*k 10 ≤ P*(k 7+m) := (div_le_iff₀ (by positivity)).mp (le_max_right _ _)
-  have e : t*(k 4+k 7+m) = k 4 := div_mul_cancel₀ _ (by positivity)
+  have e : t*((delivery k m)+k 7+m) = (delivery k m) := div_mul_cancel₀ _ (by positivity)
   have ep : m*(P/m) = P := by field_simp
   have eq : m*(Q/m) = Q := by field_simp
   refine ⟨hk,hm,div_pos p hm,by positivity,le_trans (le_add_of_nonneg_right (by positivity)) (le_max_left _ _),
     (div_le_one (by positivity)).mpr (by linarith),?_,?_,?_,div_pos q hm,?_⟩
-  · change k 4*(1-t) ≤ m*(P/m+t)
+  · change (delivery k m)*(1-t) ≤ m*(P/m+t)
     linarith only [a,e,ep]
   · change k 7*(max (P/m+t) (Q/m)-P/m) ≤ m*(P/m)
     rw [ep]
@@ -66,8 +68,8 @@ theorem frame (hk : ∀ i, 0 < k i) (hm : 0 < m)
 
 theorem criterion (hk : ∀ i, 0 < k i) (hm : 0 < m)
     (h : 2*(k 0*secondRate k m+k 1*firstRate k m) ≤ m^2) :
-    Test k m (firstRate k m/m) (secondRate k m/m) (k 4/(k 4+k 7+m))
-      (max (firstRate k m/m+k 4/(k 4+k 7+m)) (secondRate k m/m)) := by
+    Test k m (firstRate k m/m) (secondRate k m/m) ((delivery k m)/((delivery k m)+k 7+m))
+      (max (firstRate k m/m+(delivery k m)/((delivery k m)+k 7+m)) (secondRate k m/m)) := by
   refine ⟨frame hk hm,le_rfl,?_⟩
   let P := firstRate k m
   let Q := secondRate k m

@@ -7,13 +7,13 @@ variable {k : Nine.Rates} {m E R M d : ℝ} {x p : Species} {S : Set Species}
 variable {f : ℝ}
 
 theorem abundance_frame (hk : ∀ i, 0 < k i) (hm : 0 < m)
-    (hf : k 4 ≤ f*m) (le : f ≤ M) (fast : M ≤ k 10/m)
+    (hf : (delivery k m) ≤ f*m) (le : f ≤ M) (fast : M ≤ k 10/m)
     (margin : 2*(k 0*(k 0+k 1)+k 1*(M*m)) ≤ m^2) :
     Shift k m M (k 10/m) ((f-M)/(1+f)) M (k 10/k 0) := by
   have a := hk 0
   have b := hk 1
   have o := hk 10
-  have pf : 0 < f := pos_of_mul_pos_left ((hk 4).trans_le hf) hm.le
+  have pf : 0 < f := pos_of_mul_pos_left ((delivery_pos hk hm).trans_le hf) hm.le
   have pm := pf.trans_le le
   let d := (f-M)/(1+f)
   have e : d*(1+f) = f-M := div_mul_cancel₀ _ (by positivity)
@@ -22,7 +22,7 @@ theorem abundance_frame (hk : ∀ i, 0 < k i) (hm : 0 < m)
     div_mul_cancel₀ _ a.ne',?_,?_⟩
   · change 0 < M+d
     linarith only [mul_nonpos_of_nonpos_of_nonneg u pf.le,e,pf]
-  · change k 4*(1-d) ≤ m*(M+d)
+  · change (delivery k m)*(1-d) ≤ m*(M+d)
     linarith only [mul_le_mul_of_nonneg_right hf (show 0 ≤ 1-d by linarith),
       congrArg (fun z => z*m) e]
   · rw [sub_self,mul_zero]; positivity
@@ -34,20 +34,21 @@ theorem abundance_frame (hk : ∀ i, 0 < k i) (hm : 0 < m)
   linarith only [margin]
 
 theorem excess (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 < R)
-    (hf : k 4 ≤ f*m) (le : f ≤ M)
+    (hf : (delivery k m) ≤ f*m) (le : f ≤ M)
     (margin : 2*(k 0*(k 0+k 1)+k 1*(M*m)) ≤ m^2)
     (fallback : 2*(k 0*(f-1)+k 1*f) ≤ m)
     (supply : f*E*(k 10/m-M) ≤ (M-f)*(R-f*E)) :
     Robust.good (k,m,E,R) := by
   have j := hk 7
   have o := hk 10
-  have pf := hk 4
+  have pf := delivery_pos hk hm
   have p : firstRate k m ≤ max (f*m) (k 10) := by
+    unfold firstRate serial
     apply max_le
     · apply le_trans _ (le_max_left _ _)
       apply le_trans _ hf
       rw [div_le_iff₀ (by positivity)]
-      linarith only [sq_nonneg (k 4),mul_pos pf hm]
+      linarith only [sq_nonneg (delivery k m),mul_pos pf hm]
     apply le_trans _ (le_max_right _ _)
     rw [div_le_iff₀ (by positivity)]
     linarith only [mul_pos j hm,mul_pos o hm]
@@ -72,9 +73,9 @@ theorem excess (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E) (hr : 0 < R)
   linarith only [mul_le_mul_of_nonneg_right fallback hm.le,
     mul_le_mul_of_nonneg_left g (hk 0).le,mul_le_mul_of_nonneg_left g (hk 1).le]
 
-theorem thirty_five (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E)
+theorem effective_excess (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E)
     (ab : 35*E ≤ R) (a : k 0 ≤ m/10) (b : k 1 ≤ 21/100*m)
-    (f : k 4 ≤ 9/5*m) (o : k 10 ≤ 10*m) : Robust.good (k,m,E,R) := by
+    (f : (delivery k m) ≤ 9/5*m) (o : k 10 ≤ 10*m) : Robust.good (k,m,E,R) := by
   apply excess (M := 20/9) hk hm he (lt_of_lt_of_le (by positivity) ab) f (by norm_num)
   · have l := mul_le_mul a (add_le_add a b) (add_pos (hk 0) (hk 1)).le (by positivity)
     linarith only [l,mul_le_mul_of_nonneg_right b hm.le,sq_pos_of_pos hm]
@@ -83,6 +84,13 @@ theorem thirty_five (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E)
 
 #print axioms abundance_frame
 #print axioms excess
+#print axioms effective_excess
+
+theorem thirty_five (hk : ∀ i, 0 < k i) (hm : 0 < m) (he : 0 < E)
+    (ab : 35*E ≤ R) (a : k 0 ≤ m/10) (b : k 1 ≤ 21/100*m)
+    (f : min (k 2) (k 4) ≤ 9/5*m) (o : k 10 ≤ 10*m) : Robust.good (k,m,E,R) :=
+  effective_excess hk hm he ab a b ((delivery_le hk hm).trans f) o
+
 #print axioms thirty_five
 end
 end GlobalEnvZ.Width.Radii
