@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 3db93085c4f66175ce326a5b33ba97cbd0902ebb/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo e6e173ff3fdc97e8b75bfb94e420bc365cc2b449/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -10368,6 +10368,36 @@ The \gc{lean/NetClosedProfileEnergy.lean\#L55}{compact core criterion} applies w
 \end{proof}
 In this family free OmpR-P therefore approaches its undiluted robust set point in the closed system.
 A common neighborhood gives no \gc{355_closed_profile.md}{common relaxation rate} as growth vanishes.
+
+\begin{corollary}[Unbounded sensor dosage under slow transfer association]
+For fixed positive kinetics put
+\[
+ \zeta=A/B,\quad \tau=C\zeta/(D+F),\quad \chi=F\tau/J,\quad
+ \eta=J\chi/O,\quad K_p=(U+J)\chi/b,\quad Y=(N+O)\eta/k .
+\]
+There is a \gc{lean/NetLowSensorKinetic.lean\#L51}{universal $\varepsilon>0$} such that if
+$\|(\zeta,\tau,\chi,\eta)-(2,5,3,1)\|_\infty\le\varepsilon$ and $K_p\ge40Y$,
+the preceding closed stability conclusion holds with $y_*=Y$ whenever
+$0<E\le\varepsilon K_p/4$ and $|I/Y-4|\le\varepsilon$.
+\end{corollary}
+\begin{proof}
+Take $\varepsilon\le1/200$. For $0\le s\le\varepsilon Y$ set $r=I-Y-(\chi+\eta)s$.
+Then $0<r\le4Y$, so $[(1+\zeta+\tau+\chi+\eta)s-E]r+K_ps$
+has a \gc{lean/NetLowSensorRoot.lean\#L12}{positive root} there.
+At that root $(s,\zeta s,\tau s,K_ps/r,r,\chi s,Y,\eta s)$
+\gc{lean/NetLowSensor.lean\#L20}{satisfies the balances}.
+With $w=s/Y$, $L=1/(200w)\ge1$ and $p_+=K_p/r\ge10$, the
+\gc{lean/NetLowSensorShape.lean\#L15}{reference profile} is
+$(1,\zeta,\tau,10,200(I/Y-1-\eta w)-\chi,\chi,200(1+\eta w)-\eta,\eta)$.
+Its \gc{lean/NetLowSensorShape.lean\#L24}{distance from the center} is at most $601\varepsilon$,
+so choose $\varepsilon$ smaller than the preceding radius divided by $602$.
+\end{proof}
+Theorem~\ref{thm:uniformsensor} already covers arbitrarily scarce EnvZ.
+Here the upper dosage grows as $1/b$ when transfer association slows with other rates fixed.
+The same tolerance works for \gc{lean/NetLowSensorGlobal.lean\#L11}{arbitrary positive $A,D,U,N,O$}
+when the six displayed quantities are prescribed and the remaining rates reconstructed.
+Within each fixed circuit, free OmpR-P approaches $Y$ throughout the
+\gc{356_low_sensor.md}{dosage range}, without a numerical cutoff or uniform settling time.
 
 \begin{theorem}[Independent dosage changes at fixed kinetics]\label{thm:doseuniform}
 There is one \gc{lean/NetDoseGlobal.lean\#L11}{$e_0>0$} for all preceding reference equilibria
