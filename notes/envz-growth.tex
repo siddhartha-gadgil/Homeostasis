@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 568dd824308bcb953ffe345c0417c01a37db7bd3/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo b3c64729a73c587723bd2e448ed61b857eb98d30/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -9709,7 +9709,7 @@ $(a,z,t,p,r,c,y,h)=(0.01,1,1,10,368.8,1,130,0.2)$ has $26.04\%$ pooled phosphory
 The \gc{lean/NetExample.lean\#L19}{coefficients} $(1,1,1,1,0.1,0.22)$ work, while even $Y_b=y_*$ gives
 $Y_b/(8a_*)>1+y_*/h_*$, ruling out the preceding test on the removal axis. These are model values without joint experimental calibration.
 
-\begin{theorem}[Three vertices for the shared regulator pool]
+\begin{theorem}[Shared regulator pool and delivery capacity]
 At positive growth, with the same notation, put $\lambda=J/(bp_*)$, $\nu=O/(ka_*)$.
 The same stability conclusion follows if for common real $\alpha,\beta,\gamma$ the following form in $(X,Y,Z,P,H)$
 is positive semidefinite at $(r,y)=(0,0),(I,0),(0,I)$.
@@ -9720,10 +9720,24 @@ is positive semidefinite at $(r,y)=(0,0),(I,0),(0,I)$.
  &\quad-\beta Y[C(X-Y)+D(Z-Y)+JP-mY]-\gamma Z[F(Y-Z)+JP-mZ].
 \end{aligned}
 \]
+Put $T_0=(D+F)/(CF)+1/F$ and $T=T_0+1/J$. On the support of any stationary probability, $mT(y+h)\le E$.
+Thus if $0<B_y<I$ and $mTB_y\ge E$, one may \gc{lean/NetTrapezoid.lean\#L35}{replace the last vertex}
+by the two points $(0,B_y)$ and $(I-B_y,B_y)$.
 \end{theorem}
 \begin{proof}
-Free OmpR and OmpR-P draw on one supply, so $r+y\le I$. Affine dependence on $(r,y)$ extends the three bounds to
-\gc{lean/NetTriangle.lean\#L26}{the whole triangle}. By the binding and sensor equations the form plus $mW^2$ equals
+Weight each pool by the processing time already invested. The nonlinear binding terms cancel in
+\[
+ L=T(y+h)+T_0(p+c)+t/C,\qquad
+ \dot L=E-(a+h)-p-TOh-mL .
+\]
+Indeed the \gc{lean/NetCapacity.lean\#L14}{coefficients} of $z,t,c$ before substitution of the sensor total are all one.
+Test stationarity with a primitive of $\min(E/m-s,0)$ evaluated at $L$.
+Its time derivative is nonnegative and strictly positive above $E/m$, giving
+\gc{lean/NetBarrier.lean\#L11}{$mL\le E$} and hence the \gc{lean/NetCapacity.lean\#L26}{capacity bound} on the support.
+
+Since $r+y\le I$, affine dependence on $(r,y)$ extends the vertex inequalities to
+\gc{lean/NetTriangle.lean\#L26}{the whole triangle} or its \gc{lean/NetTrapezoid.lean\#L11}{truncation} at $y=B_y$.
+By the binding and sensor equations the form plus $mW^2$ equals
 $-\tfrac12\partial_\tau(W^2+\lambda P^2+\nu H^2+\alpha X^2+\beta Y^2+\gamma Z^2)$.
 Stationarity again forces $\|W\|=0$, giving the \gc{lean/NetJoint.lean\#L11}{same contradiction} without any sign requirement on the differentiated expression.
 \end{proof}
@@ -9732,7 +9746,15 @@ In the preceding example change $p_*$ from $10$ to $0.28$, $E$ to $3.49$, and se
 Completing \gc{lean/NetPivots.lean\#L33}{squares} with weights $(450000,420,274)$ certifies the
 \gc{lean/NetShared.lean\#L17}{three vertices}, while the impossible corner $(I,I)$ fails with these weights.
 Since $j_0\ge0.98$, even the nonstrict preceding test \gc{lean/NetShared.lean\#L25}{fails for every admissible choice} at $(d,e)=(1,0)$.
-This \gc{312_shared_pool.md}{model comparison} illustrates the benefit of respecting sequestration without assigning these rates to cells.
+
+The \gc{313_inventory.md}{capacity bound} limits sustained phosphorylation when scarce EnvZ must complete slow serial steps.
+Initial mixtures can transiently exceed it. In the \gc{312_shared_pool.md}{preceding example}, now set
+$p_*=0.26$, $E=3.47$, $C=135.46$, $F=133.46$ and $b=134.2/95.888$.
+The \gc{lean/NetLimited.lean\#L30}{truncated test} works at $B_y=160$ with weights $(310000,420,301)$,
+while the \gc{lean/NetLimited.lean\#L18}{full triangle fails for every triple}.
+Indeed the origin forces nonnegative weights by the coordinate axes. Add $0.037$ times the form at $(500,0)$
+on $(0.148,1,4.714,-1.575,0.541)$ to the form at $(0,500)$ on $(0.169,1,0.97,0.956,0.091)$.
+The constant and all three weight coefficients are negative. Both examples are model constructions without cellular calibration.
 
 \Needspace{15\baselineskip}
 \subsection*{How high can total phosphorylation rise?}
