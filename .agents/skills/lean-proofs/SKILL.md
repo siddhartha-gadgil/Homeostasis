@@ -1,6 +1,6 @@
 ---
 name: lean-proofs
-description: Write and repair Lean 4 proofs efficiently in a LeanTheory-based formalization. Use whenever writing or editing Lean code, choosing tactics, proving concrete numerical/finite facts, or building certificate checkers; covers grind/fun_induction automation, the certificate tactics kernel_fact/bool_cert/eval_cert for concrete checks, and building large proofs as explicit proof terms (the SubsetSum pattern). No decide of any kind.
+description: Write and repair Lean 4 proofs in LeanTheory, reusing results from Tau Ceti (TauCeti) and Mathlib. Use whenever writing or editing Lean code, choosing tactics, proving concrete numerical/finite facts, or building certificate checkers; covers grind/fun_induction automation, the certificate tactics kernel_fact/bool_cert/eval_cert for concrete checks, and building large proofs as explicit proof terms (the SubsetSum pattern). No decide of any kind.
 ---
 
 # Lean proofs in LeanTheory
@@ -9,7 +9,17 @@ Toolchain: see `lean-toolchain` and `lakefile.toml` (Lean is pinned with the Tau
 
 **New libraries and the task executables.** New modules go in the `LeanTheory` library and are imported by the root module `LeanTheory.lean`; the executables `theory_loop` and `theory_server` then see them. When you add a new `[[lean_lib]]` to `lakefile.toml`, also add its root module to both `theory_loop.lean` and `theory_server.lean`, in two places each: as an `import` at the top of the file, so that `lake build` builds the library before the executable, and in the `importModules` list of `main`, so that tasks run in an environment containing it. Then rebuild both executables (`lake build theory_loop theory_server`).
 
-**Using TauCeti.** The project depends on [TauCeti](https://github.com/TauCetiProject/TauCeti), a large AI-built library downstream of Mathlib; search it (`rg` in `.lake/packages/TauCeti/TauCeti`) as well as Mathlib before proving something that may already exist. To use a result, import its specific module from a LeanTheory module with `public import TauCeti.<path>` (a plain `import` hides the declarations from modules importing yours). Never `import TauCeti`: its root module is intentionally empty. Only the imported modules and their dependencies are built, and the task executables see them through `LeanTheory` with no change. The first build should come from TauCeti's published cache: use `lake build --try-cache`, or run `lake cache get --package=TauCeti --repo=TauCetiProject/TauCeti` first, and stop if Lake starts compiling TauCeti from source. The axiom audit covers LeanTheory's own declarations; TauCeti's are checked by its own continuous integration with the same standard-axioms rule.
+## Reuse Tau Ceti results
+
+Before developing an auxiliary theorem, search the pinned [Tau Ceti](https://github.com/TauCetiProject/TauCeti) and Mathlib sources. Search by concepts and by Lean identifiers. For example, for convergence of bounded trajectories run
+
+```sh
+rg -n 'mapClusterPt_atTop|omegaLimit|Lyapunov' .lake/packages/TauCeti/TauCeti/{Topology,Dynamics,Analysis/ODE}
+```
+
+Read the precise hypotheses and use a matching result directly. Prove the application-specific hypotheses or a small adapter when needed. For example, `TauCeti.Topology.OmegaLimit` handles curves continuous on a half-line with compact range bounds. `TauCeti.Dynamics.Flow.Lyapunov` uses a two-sided flow, so verify that stronger assumption before applying it.
+
+Import the specific module. Use `public import TauCeti.Topology.OmegaLimit` when downstream modules need its API. The root `TauCeti` module is empty. Use `lake build --try-cache TauCeti.Topology.OmegaLimit` for a targeted build. If Lake starts compiling TauCeti from source, stop and fetch the published cache with `lake cache get --package=TauCeti --repo=TauCetiProject/TauCeti`. See `notes/reasoning/2026-12-19-global-convergence/lean/OmegaLimit.lean` for a checked application. Check candidate declarations with `#check` and verify the resulting theorem with `#print axioms` and the project audit.
 
 ## 1. Prefer automation that gives short, clean proofs
 

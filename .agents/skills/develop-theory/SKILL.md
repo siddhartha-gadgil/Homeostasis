@@ -56,7 +56,7 @@ allowed when every downstream result remains explicitly conditional and unverifi
 
 In both `work on ...` and `keep working`, prefer launching sub-agents when at least two substantial
 tasks can proceed independently. Useful assignments include primary-source review, counterexample
-search, Mathlib/API reconnaissance, numerical exploration, proof attempts and an independent
+search, Tau Ceti and Mathlib API searches, numerical exploration, proof attempts and an independent
 kernel/specification audit. Give each sub-agent a precise item ID, inputs, output format and
 non-overlapping scope; tell it which specialized skill to use when relevant. Independent proof
 attempts and explorations suit sub-agents well: give each its own `try-to-prove` or

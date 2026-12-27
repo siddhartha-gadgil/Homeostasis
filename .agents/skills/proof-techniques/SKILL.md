@@ -23,8 +23,7 @@ Each technique lives in `techniques/<area>/<name>/` with three files:
 4. Turn each selected technique into concrete strategy fragments: named steps, the lemma each step
    needs, and where the hypotheses are used.
 
-In a Lean formalization, also search the pinned Mathlib with `rg` for the matching API before
-planning the proof by hand: `Finset.card` lemmas for counting, induction principles for descent,
+In a Lean formalization, search both `.lake/packages/TauCeti/TauCeti` and `.lake/packages/mathlib/Mathlib` with `rg`. Reuse theorems that match the hypotheses. Useful search terms include `Finset.card` lemmas for counting, induction principles for descent,
 `IsCompact` and `Filter.Tendsto` for compactness and limits, and the lifting lemmas of quotients
 and products for universal properties. Follow `lean-proofs` when writing the code.
 
