@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 97f10b55cb572a48e9417aeda239d408a7cb2942/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 3d9cf278252a7098ebb5b61703c5ce1ee3fd760e/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -8840,6 +8840,8 @@ $z_i\in(\mathbb R^8)^*$ with $z_0\ne0$, $\|z_i\|\le1$ and
 \[
  z_i f(\xi_i)=0,\qquad z_i=z_{i+1}D\phi_1(\xi_i)\qquad(i\in\mathbb Z).
 \]
+Writing $\mathcal C$ for the two protein totals map, $\mathcal C v_i=0$ for all $i$ and
+$z_0 w\ne0$ for some $w\in\ker\mathcal C$.
 \end{theorem}
 \begin{proof}
 Use a \gc{lean/VariationFlow.lean\#L31}{smooth extension} near the physical region with growth frozen.
@@ -8868,12 +8870,20 @@ Take $r$ close to one, then the residual small. Since $\|dw\|_1\ge1$,
 \gc{lean/VariationCochain.lean\#L43}{recentered limit}, the time column gives orthogonality.
 Testing the state columns on the velocity \gc{lean/VariationTransport.lean\#L48}{eliminates the phase multiplier},
 giving the \gc{lean/VariationAdjoint.lean\#L15}{nonzero adjoint}. See \gc{lean/VariationPair.lean\#L9}{Variation.last\_pair}.
+
+Differentiating the \gc{lean/VariationMass.lean\#L48}{totals relaxation law} gives
+$\mathcal C D\phi_1=e^{-M}\mathcal C$. Since $\mathcal C f=0$ along these orbits,
+$\mathcal C v_{i+1}=e^{-M}\mathcal C v_i$. Boundedness in the past forces
+\gc{lean/VariationRestriction.lean\#L63}{$\mathcal C v_i=0$}. The time-one derivative is invertible by
+the \gc{lean/VariationMass.lean\#L35}{reverse flow}, hence maps $\ker\mathcal C$ onto itself.
+If $z_0$ annihilated this kernel, so would all future covectors. Then $z_i=e^{-M}z_{i+1}$ for $i\ge0$,
+and boundedness in the future would force $z_0=0$. This proves the
+\gc{lean/VariationRestriction.lean\#L25}{nonzero restriction} in \gc{lean/VariationClass.lean\#L9}{Variation.last\_class}.
 \end{proof}
-The \gc{290_adjoint.md}{sampled adjoint} describes a bounded linear readout of small concentration changes
-whose value is preserved under linearized propagation and which ignores shifts in timing.
-It need not be an experimentally measured output. These verified covectors act on all eight concentrations
-at fixed positive growth. The following continuous-time and matrix measure conclusions on the six-dimensional
-totals class use a separate analytical argument.
+Both \gc{291_class.md}{sampled conditions} therefore concern redistribution among chemical forms at fixed
+EnvZ and OmpR abundance. The adjoint detects at least one such perturbation while ignoring timing shifts.
+It need not coincide with an experimental readout. Both decay arguments require positive growth.
+The continuous-time and matrix measure conclusions below use a separate analytical argument.
 
 \begin{theorem}[Transverse and adjoint conditions at the last failure]
 Fix arbitrary positive rates and totals. If global convergence fails for some $m\ge0$, it fails at a largest value $m_*$.
