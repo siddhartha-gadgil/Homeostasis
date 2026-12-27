@@ -9815,7 +9815,9 @@ $E\le3.21(c+p/131)+p$ gives $c\ge0.98$. Using $h\le0.21E$ yields
 
 For $b\ge3/5$ the same balances give \gc{lean/NetMid.lean\#L9}{$99\le y+h\le140$, $300\le\lambda\le700$ and $80\le\nu\le900$}.
 Take $B_y=160$, which satisfies the reserve bound, and weights $(180000,440,460)$.
-Freeze the explicit $b$ in the donor form at $3/5$. The five pivots pass at the
+Freeze the explicit $b$ in the donor form at $3/5$. We \gc{lean/NetPivots.lean\#L21}{complete squares}
+in order $H,X,Q,Z$, requiring positive pivots and a nonnegative remaining coefficient of $Y^2$.
+These tests pass at the
 \gc{lean/NetFixedBox.lean\#L16}{eight corners} of the $(\lambda,\nu,y)$ box with $0\le y\le160$.
 \gc{lean/NetFixedBox.lean\#L24}{Affine interpolation} and the \gc{lean/NetFixedBox.lean\#L36}{nonnegative correction}
 $340\lambda(b-3/5)Q^2$ at $r=340$ prove \gc{lean/NetThreshold.lean\#L10}{stability in this range}.
@@ -9833,7 +9835,7 @@ Substituting the sensor and binding rows gives
  &-(1800+32y)XH-15750XY-11700YP-(9750-200g)ZP-9915ZY .
 \end{aligned}
 \]
-The same pivots pass at the \gc{lean/NetSlow.lean\#L14}{four corners} of $[0,300]\times[0,160]$ in $(g,y)$.
+With $P$ in place of $Q$, the same tests pass at the \gc{lean/NetSlow.lean\#L14}{four corners} of $[0,300]\times[0,160]$ in $(g,y)$.
 \gc{lean/NetSlow.lean\#L21}{Interpolation} gives \gc{lean/NetSlowRow.lean\#L27}{$-\dot{\mathcal L}\ge3W^2/16$},
 so stationary polarization \gc{lean/NetAllTransfer.lean\#L11}{finishes the proof}.
 \end{proof}
