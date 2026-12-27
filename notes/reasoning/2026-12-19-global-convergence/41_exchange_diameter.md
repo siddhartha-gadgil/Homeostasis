@@ -36,7 +36,7 @@ part of the difference equations, rows 3 through 6 remain regular
 $u_7=b_0u_8+gu_9$. The other rows are
 \[
  H_2=FT,\qquad H_8=(B+C)Z-DT+AV,\qquad
- H_9=eZ-(b_0 D/g)T+AV+(O/g)W .
+ H_9=eZ+(b_0 D/g)T+AV+(O/g)W .
 \]
 In particular
 $H_8-H_9=(CZ-DT-OW)/g$.

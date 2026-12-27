@@ -32,7 +32,7 @@ $S=(B-C)_++(O-B+C)_+$, giving (1).
 
 ## Proof
 
-[Lean checks](lean/Diameter.lean) verify the three scalar maximum inequalities, including ties. The remaining argument is analytical.
+[Lean checks](lean/Diameter.lean) verify the three scalar maximum inequalities, including ties. The [dynamical argument](283_width.md) is now formalized through global stability, including equality. The separate exponential rate at the end remains analytical here.
 
 On a compact omega set take differences from the positive equilibrium
 on the same class. The [reaction coordinates](07_reaction_coordinates.md)
