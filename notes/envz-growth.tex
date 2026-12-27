@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 9d0b43b0f9f7f8769651ab5121b37b655b463a8d/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo a2649874eaf503f5f9c39803098bc633cf2cfb05/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -44,6 +44,8 @@ model, one closed and one growing, identify all eleven shared rate
 constants up to the growth time scale. Lean verifies global well-posedness and
 local exponential stability of every positive equilibrium for all positive rates.
 The local result holds in the full space at positive growth and on fixed totals at zero growth.
+For an open set of eight-species concentration ratios, a single growing
+equilibrium certifies global asymptotic stability for every compatible positive rate vector.
 At positive growth, at least $35$-fold OmpR excess and
 $24$--$30\%$ equilibrium phosphorylation, global asymptotic stability
 follows if the removal complex is at most $1/16$ as abundant as
@@ -151,9 +153,10 @@ $6.25\%$ as abundant as uncomplexed ADP-bound EnvZ
 and growing equilibria identify all rates relative to dilution
 (Theorem~\ref{thm:pairedrates}). Two growing states can certify
 stability without a closed reference (Theorem~\ref{thm:growingpair}).
-For an open set of concentration ratios, one growing equilibrium and
-a bound on either removal catalysis or the sum of three release rates suffice
-(Theorems~\ref{thm:profilecone} and~\ref{thm:widecone}).
+Near a constructed profile with $25\%$ pooled phosphorylation,
+one growing equilibrium suffices without kinetic measurements.
+This test uses all eight concentrations up to common scaling
+(Theorem~\ref{thm:widecone}).
 
 \textbf{Without a phosphorylation measurement.}
 Theorem~\ref{thm:singlerate} needs only $64kI\le m$.
@@ -10176,48 +10179,62 @@ The \gc{343_profile.md}{constructed center} has $I/E=800/22$, $25\%$ pooled phos
 Those summaries alone cannot certify this test. It uses all eight concentrations,
 with no numerical tolerance or joint experimental calibration of the profile and $O/m$.
 
-\begin{theorem}[Nearby profiles with unrestricted removal]\label{thm:widecone}
-One \gc{lean/NetCoupledCone.lean\#L67}{open neighborhood} in Theorem~\ref{thm:profilecone}
-works at every common concentration scale under either $O\le80m$ or $D+U+N\le12m$.
-Thus the second condition allows arbitrary $O/m$ and $A/m$.
+\begin{theorem}[Global stability from a steady profile alone]\label{thm:widecone}
+There is an \gc{lean/NetCubeGlobal.lean\#L56}{$\varepsilon>0$} such that for any positive kinetics,
+$m>0$ and positive totals, a positive equilibrium proportional to a vector within $\varepsilon$
+in supremum norm of $(1,2,5,10,597,3,199,1)$ is globally asymptotically stable.
+At each fixed parameter choice attraction is uniform on compact sets of nonnegative starts.
 \end{theorem}
 \begin{proof}
-Only $O>80m$ remains. Put $V=\Delta(y+h)=-W$, $\xi=(Y,Z,P,H,V)^\top$ and
-$\mathcal L=[OX^2/(A+m)+\xi^\top M\xi]/2$ with symmetric $M$.
-At the center interpolate its entries between the \gc{lean/NetCoupled.lean\#L28}{rational lists}
-in \gc{lean/NetCoupled.lean\#L34}{matrix order} at $\ell=A/(A+m)$.
-The \gc{lean/NetCoupledFlow.lean\#L17}{velocity identities} give
-$\dot X/(A+m)=(G/z)(Y-X)+\ell H-X$, where here $G=a+(1-\ell)h$.
-For $M$ affine in $\ell$, $-\dot{\mathcal L}-mV^2/10^5$ is separately affine in $\ell$ and $(r',y')$
-and linear in $(m,O,D,U,N)$. Use the \gc{lean/NetCoupledRegion.lean\#L35}{five generators}
-$(1,80,0,0,0)$, its three variants with one trailing zero replaced by $12$, and $(0,1,0,0,0)$,
-with coefficients $m-(D+U+N)/12,D/12,U/12,N/12,O-80m$.
-
-At the last generator and $(r',y')=(0,I)$ the velocity map with normalized first row has
-\gc{lean/NetCoupledEdge.lean\#L43}{right} and \gc{lean/NetCoupledEdge.lean\#L56}{left} null vectors
+Theorem~\ref{thm:profilecone} covers $O\le80m$. Otherwise use its $\ell,d$ and put
+$i=U/(J+U+m)$, $n=N/(O+N+m)$, $S=\operatorname{diag}(1-d,1,1-i,1-n,1)$.
+For $v=(X,Y,Z,P,H,V)^\top$, $V=\Delta(y+h)=-W$, put $G=a+(1-\ell)h$.
+The \gc{lean/NetCubeMotion.lean\#L19}{steady balances} give
 \[
- n=(x,x+z,x+z+t,c,h,-r-c),\qquad
- u=\tfrac{x}{h}(h,G,0,ar/I,ay/I,a(r+c)/I-G),\qquad x=a+h .
+ \mathcal Bv=\operatorname{diag}(O/(A+m),S)\dot v=
+ \begin{pmatrix}
+ O[(G/z)(Y-X)+\ell H-X]\\
+ (F+m)[(t/z)(X-Y)+d(Z-Y)]+(1-d)(JP-mY)\\
+ F(Y-Z)+JP-mZ\\
+ (J+m)[c(-r'(Z+P)-p(V+P))/(pr)-P]\\
+ (O+m)[h(y'(X-H)+a(V-H))/(ay)-H]\\
+ JP-OH-mV
+ \end{pmatrix}.
 \]
-Keep the leading four rows and columns of $M$ as a principal block and
-\gc{lean/NetCoupledFit.lean\#L36}{fit the last column and row} so $\operatorname{diag}(1,M)n=u$.
-Since $r+c>0$, this is continuous, affine in $\ell$ and
-\gc{lean/NetCoupledFit.lean\#L48}{recovers the central lists}.
-The corner form is invariant along $n$, so we may \gc{lean/NetCoupledShift.lean\#L43}{add $V^2$}
-at this corner alone, as each line meets $V=0$.
+Here $Jc=Oh+m(y+h)$ and $Ft=Jc+m(p+c)$. For $Q=\operatorname{diag}(1,Q_5)$
+with $S Q_5$ symmetric, the storage with matrix $\operatorname{diag}(O/(A+m),S Q_5)$
+has \gc{lean/NetCubeRow.lean\#L16}{derivative $(Qv)^\top\mathcal Bv$} using the half-quadratic convention.
 
-At the center the \gc{lean/NetCoupledGap.lean\#L19}{thirty square decompositions}
-give a margin of $10^{-11}$ on the Euclidean unit sphere for these augmented and ordinary forms.
-The \gc{lean/NetCoupledTube.lean\#L14}{tube lemma} on this compact sphere gives
-\gc{lean/NetCoupledAround.lean\#L98}{one neighborhood} for all tests.
-\gc{lean/NetCoupledEndpoints.lean\#L26}{Interpolation} and
-\gc{lean/NetCoupledScale.lean\#L15}{rescaling the current free pools with the profile}
-give $-\dot{\mathcal L}\ge mV^2/10^5$. The same \gc{lean/NetCoupledCone.lean\#L25}{stationary contradiction} follows.
+At the formal corner $(m,O,r',y')=(0,1,0,I)$ write $x=a+h$. The
+\gc{lean/NetCubeShift.lean\#L20}{right and left null vectors} are respectively
+\[
+ \xi=(x,x+z,x+z+t,c,h,-r-c),\qquad
+ \eta=\tfrac{x}{h}(h,G,dG,ar/I,ay/I,a(r+c)/I-G).
+\]
+Start $Q_5$ with the \gc{lean/NetCube.lean\#L14}{symmetric four-coordinate array} on $(Y,Z,P,H)$,
+multiplying only off-diagonal entries of each column by the corresponding entry of $S$.
+Fit the \gc{lean/NetCube.lean\#L27}{last column and row} by $Q\xi=\eta$ and symmetry of $S Q_5$,
+dividing by $-r-c$ to solve for the column and finally its diagonal.
+At this corner $-(Qv)^\top\mathcal Bv$ is invariant along $\xi$.
+We may \gc{lean/NetCubeShift.lean\#L47}{add $V^2$} for testing, since each such line meets $V=0$.
+
+The entries of $Q$ are \gc{lean/NetCubeAffine.lean\#L17}{separately affine} in $(\ell,d,i,n)$.
+Its $X$ row is fixed and its \gc{lean/NetCubeAffine.lean\#L62}{$Y$ row independent of $d$}.
+Thus $-(Qv)^\top\mathcal Bv-mV^2/10^8$ is also \gc{lean/NetCubeLines.lean\#L37}{separately affine}.
+Check the 16 cube vertices, three regulator vertices and generators $(m,O)=(1,80),(0,1)$.
+At the center all \gc{lean/NetCubeGap0.lean\#L14}{96 square decompositions}, augmented where indicated,
+give a margin of $10^{-11}$ on the Euclidean unit sphere.
+\gc{lean/NetCubeCont.lean\#L29}{Continuity} and the tube lemma give
+\gc{lean/NetCubeAround.lean\#L59}{one neighborhood} for these tests.
+\gc{lean/NetCubeRegion.lean\#L47}{Interpolation} and
+\gc{lean/NetCubeMotion.lean\#L47}{rescaling the current free regulator levels with the profile}
+give the claimed inequality. \gc{lean/NetCubeGlobal.lean\#L14}{Stationary averaging}
+forces zero mean square $V$, the same contradiction as before.
 \end{proof}
-At the center, $3J=200m+O$ and $5F=213m+O$.
-Transfer and autophosphorylation can thus compensate arbitrarily fast removal at $25\%$ pooled phosphorylation.
-The \gc{347_open_coupling.md}{margin} gives no numerical profile tolerance.
-The release bound is a model assumption, and varying $O$ alone generally changes the profile.
+All five rates $A,D,U,N,O$ can now vary independently, with six compensating changes
+as above. Thus even when the removal flux greatly exceeds dilution, the full profile can
+certify stability. The \gc{348_profile_only.md}{quadratic margin} gives neither a numerical
+profile tolerance nor a common settling time. The result leaves other concentration ratios open.
 
 \begin{theorem}[Independent variation of both association rates]
 For $m>0$ use $1/m$ as the time unit, dividing all kinetic constants including $b,k$ by $m$.
