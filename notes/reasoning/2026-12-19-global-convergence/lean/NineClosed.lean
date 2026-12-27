@@ -8,7 +8,7 @@ noncomputable section
 
 variable {k : Fin 11 → ℝ} {E R : ℝ} {x : Species}
 
-theorem closed_attractor (hk : Certificate k) (he : 0 < E)
+theorem closed_attractor (hk : Witness k) (safe : hk.SafeAt x) (he : 0 < E)
     (hx : Growth.PositiveSteady k 0 E R x) (tx : envzCons x = ![E,R]) :
     Critical.Attractor k 0 E R x := by
   intro S hS hw z hz
@@ -25,7 +25,7 @@ theorem closed_attractor (hk : Certificate k) (he : 0 < E)
     have h : x 6 = Growth.Y k := (closed_balances k E R x hk.pos hx).1
     rw [h,setpoint hk,mul_div_cancel₀ _ (hk.pos 8).ne']
   let T := secant k x p
-  have hs : Flow.Safe hk.ball T := secant_step hk le_rfl hx (hS.nonneg p hp)
+  have hs : Flow.Safe hk.ball T := safe p (hS.nonneg p hp)
   have hi : Function.Injective T := by
     unfold T secant
     rw [hl]
@@ -69,9 +69,9 @@ theorem closed_global (hk : Certificate k) (he : 0 < E) (hr : Growth.Y k < R) :
         envzCons (y 0) = ![E,R] → dist (y 0) x < r →
         (∀ t, 0 ≤ t → HasDerivAt y (velocity k 0 E R (y t)) t) →
         ∀ t, 0 ≤ t → dist (y t) x < ε) := by
-  have hR := (threshold_pos hk).trans hr
-  obtain ⟨x,hx,tx⟩ := closed_exists hk he hr
-  have hat := closed_attractor hk he hx tx
+  have hR := (threshold_pos hk.toWitness).trans hr
+  obtain ⟨x,hx,tx⟩ := closed_exists hk.toWitness he hr
+  have hat := closed_attractor hk.toWitness (fun _ => secant_step hk le_rfl hx) he hx tx
   have hu := Critical.uniform hk.pos le_rfl he hR (fun _ => hr) x hat
   refine ⟨x,hx,tx,?_,hu,?_⟩
   · intro y hy hd

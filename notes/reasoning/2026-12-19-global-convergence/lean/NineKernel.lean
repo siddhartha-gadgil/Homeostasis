@@ -4,7 +4,7 @@ namespace GlobalEnvZ.Nine
 noncomputable section
 variable {k : Rates}
 
-theorem frozen_drift (hk : Certificate k) (G H M : ℝ) (x : X) :
+theorem frozen_drift (hk : Witness k) (G H M : ℝ) (x : X) :
     hk.shape.W (frozen k (Lmax k) G H M x) = hk.shape.β*M*(-x 3-x 4) := by
   have he := hk.drift (Lmax k) x
   simp only [sub_self,mul_zero,zero_mul] at he
@@ -45,7 +45,7 @@ private theorem scalar {a z t h c r A B C D F O U J G H : ℝ}
   have h₃ := (mul_eq_zero.mp hw).resolve_left ho.ne'
   exact ⟨ha,h₁,h₂,h₃,h₄,by linarith⟩
 
-theorem injective (hk : Certificate k) {G H M : ℝ} (hg : 0 ≤ G) (hh : 0 < H) (hm : 0 < M) :
+theorem injective (hk : Witness k) {G H M : ℝ} (hg : 0 ≤ G) (hh : 0 < H) (hm : 0 < M) :
     Function.Injective (frozen k (Lmax k) G H M) := by
   intro x y he
   have hz := sub_eq_zero.mpr he

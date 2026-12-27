@@ -8,7 +8,7 @@ noncomputable section
 
 variable {k : Fin 11 → ℝ} {m E R : ℝ} {x : Species}
 
-theorem decay (hk : Certificate k) (hm : 0 ≤ m)
+theorem Witness.decay (hk : Witness k) (safe : hk.SafeAt x)
     (hx : Growth.PositiveSteady k m E R x) {y : ℝ → Species} {a b : ℝ} (hab : a ≤ b)
     (hd : ∀ t ∈ Icc a b, HasDerivAt y (velocity k m E R (y t)) t)
     (hn : ∀ t ∈ Icc a b, 0 ≤ y t) (ht : ∀ t ∈ Icc a b, envzCons (y t) = envzCons x) :
@@ -17,7 +17,7 @@ theorem decay (hk : Certificate k) (hm : 0 ≤ m)
   have hf (t) (h : t ∈ Icc a b) : ∃ v : X → X, Flow.Safe hk.ball v ∧
       (∀ (c : ℝ) z, v (c • z) = c • v z) ∧ HasDerivAt f (v (f t)) t := by
     let v := secant k x (y t)
-    have hv := secant_step hk hm hx (hn t h)
+    have hv := safe (y t) (hn t h)
     have hh : ∀ (c : ℝ) z, v (c • z) = c • v z := fun c z => map_smul v c z
     have he := difference k m E R (ht t h)
     refine ⟨v,hv,hh,?_⟩
@@ -40,6 +40,13 @@ theorem decay (hk : Certificate k) (hm : 0 ≤ m)
     exact ⟨v,hv,hh,hg.hasDerivWithinAt⟩)
   simpa only [f,gauge_smul_of_nonneg (Real.exp_pos _).le,smul_eq_mul] using hs
 
+theorem decay (hk : Certificate k) (hm : 0 ≤ m)
+    (hx : Growth.PositiveSteady k m E R x) {y : ℝ → Species} {a b : ℝ} (hab : a ≤ b)
+    (hd : ∀ t ∈ Icc a b, HasDerivAt y (velocity k m E R (y t)) t)
+    (hn : ∀ t ∈ Icc a b, 0 ≤ y t) (ht : ∀ t ∈ Icc a b, envzCons (y t) = envzCons x) :
+    Real.exp (m*b) * gauge hk.ball (pick (y b-x)) ≤ Real.exp (m*a) * gauge hk.ball (pick (y a-x)) :=
+  hk.toWitness.decay (fun _ => secant_step hk hm hx) hx hab hd hn ht
+
 theorem pick_eq (ht : envzCons x = 0) (hp : pick x = 0) : x = 0 := by
   have h0 := congrFun ht 0
   have h1 := congrFun ht 1
@@ -50,7 +57,7 @@ theorem pick_eq (ht : envzCons x = 0) (hp : pick x = 0) : x = 0 := by
   ext i
   fin_cases i <;> simp <;> linarith
 
-theorem attractor (hk : Certificate k) (hm : 0 < m)
+theorem attractor (hk : Witness k) (safe : hk.SafeAt x) (hm : 0 < m)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E,R]) :
     Critical.Attractor k m E R x := by
   intro S hS _ z hz
@@ -62,7 +69,7 @@ theorem attractor (hk : Certificate k) (hm : 0 < m)
     fin_cases i <;> simp [vec,pick] <;> fun_prop
   obtain ⟨p,hp,hmax⟩ := hS.compact.exists_isMaxOn ⟨z,hz⟩ hc.continuousOn
   obtain ⟨y,h0,hy,hd⟩ := hS.lift p hp
-  have h := decay hk hm.le hx (by norm_num : (-1:ℝ) ≤ 0) (fun t _ => hd t)
+  have h := hk.decay safe hx (by norm_num : (-1:ℝ) ≤ 0) (fun t _ => hd t)
     (fun t _ => hS.nonneg _ (hy t)) (fun t _ => (hS.totals _ (hy t)).trans tx.symm)
   rw [h0,mul_zero,Real.exp_zero,one_mul] at h
   have he : Real.exp (m*(-1)) < 1 := Real.exp_lt_one_iff.mpr (by linarith)
@@ -95,7 +102,7 @@ theorem nine_global (hk : Certificate k) (hm : 0 < m) (he : 0 < E) (hr : 0 < R) 
         ∀ t, 0 ≤ t → dist (y t) x < ε) := by
   obtain ⟨x,hx⟩ := Growth.equilibrium_exists hk.pos hm he hr
   have tx := Critical.equilibrium_totals hm x hx.2
-  have hat := attractor hk hm hx tx
+  have hat := attractor hk.toWitness (fun _ => secant_step hk hm.le hx) hm hx tx
   have hs : m = 0 → Growth.Y k < R := fun h => (hm.ne' h).elim
   have hu := Critical.uniform hk.pos hm.le he hr hs x hat
   have ha (z : Species) (hz : 0 ≤ z) : Sensor.admissible m E R z :=
