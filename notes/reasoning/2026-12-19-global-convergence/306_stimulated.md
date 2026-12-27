@@ -44,3 +44,12 @@ Lean files in lean/ are ResidenceMargin, ResidenceAllowance,
 ResidenceGrowth and ResidenceRapid. The last two contain stimulated,
 stimulated_exit, rapid_example and outside_scaled. All are in
 check_chemical.sh --center.
+
+**High occupancy check.** The first separation example still satisfies
+[225](225_sparse.md). For a second test, keep m,E,R,f,N as above and
+take O=19.98, h=0.55, a=0.41, z=0.01, y=8.45. The exact rates and
+steady balances are in [ResidenceCrowded](lean/ResidenceCrowded.lean).
+Now h>a+z, so the conditional fraction h/(a+h+z) exceeds one half,
+excluding 225. At the same time m(y+E)=9.45 still exceeds
+N+(2.4−α)K, and the joint test succeeds at c=2. The two examples are
+mathematical witnesses, with no claim about actual EnvZ occupancy.
