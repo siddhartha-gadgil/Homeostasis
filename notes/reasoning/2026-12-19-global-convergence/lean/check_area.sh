@@ -11,13 +11,13 @@ export LEAN_PATH="$out:$path"
 python3 -B "$src/../computations/emit_area.py" "$out"
 modules="ConvexFlow NineRates NineCapture NineCorner NineCone NineBody NineGauge NineLift NineStep NineProject NineBase NineSecant"
 modules+=" AffineHull AffineTerms AffineCheck AffineCapture DeliveryRule DeliveryField EqualRates"
-modules+=" AreaData AreaOperators AreaGenerated AreaBody AreaWedge AreaFlow AreaSystem AreaPeak AreaTangent"
+modules+=" AreaData AreaOperators AreaGenerated AreaBody AreaWedge AreaFlow AreaSystem AreaPeak AreaTangent AreaTube AreaInward"
 for module in $modules; do
   dir="$src"
   case "$module" in AreaOperators|AreaGenerated) dir="$out" ;; esac
   echo "$module"
   lean -j2 -DwarningAsError=true -R "$dir" -o "$out/$module.olean" "$dir/$module.lean" | tee "$out/$module.log"
 done
-for name in Cert.complete Cert.spans body contraction tangent velocity_variation transverse Support.shifted Support.output Support.supply Support.bound Support.sharp of_core Support.transverse; do
+for name in Cert.complete Cert.spans body contraction tangent velocity_variation transverse Support.shifted Support.output Support.supply Support.bound Support.sharp of_core Support.transverse exclude_basin inward tube_step; do
   grep -Fxq "'GlobalEnvZ.Area.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out"/*.log
 done
