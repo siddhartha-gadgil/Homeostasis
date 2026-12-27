@@ -9,7 +9,7 @@ prescribed totals, free unphosphorylated OmpR r satisfies
 
     m S (R−r) ≤ (1+m G) E,
     d=1/(bR),    e=(1+Id)/J,    S=T₀+d+e,
-    T₀=(C+D+F)/(CF)+1/F,    G=(bR+I)/[J(bR+I+J+m)].
+    T₀=(D+F)/(CF)+1/F,    G=(bR+I)/[J(bR+I+J+m)].
 
 Here S adds the shortest possible mean waiting time for binding and
 the cost of dissociations requiring another binding attempt, with
