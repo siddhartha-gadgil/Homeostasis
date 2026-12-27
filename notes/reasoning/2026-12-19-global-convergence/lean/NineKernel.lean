@@ -4,7 +4,7 @@ namespace GlobalEnvZ.Nine
 noncomputable section
 variable {k : Rates}
 
-theorem frozen_drift (hk : Config k) (G H M : ℝ) (x : X) :
+theorem frozen_drift (hk : Certificate k) (G H M : ℝ) (x : X) :
     hk.shape.W (frozen k (Lmax k) G H M x) = hk.shape.β*M*(-x 3-x 4) := by
   have he := hk.drift (Lmax k) x
   simp only [sub_self,mul_zero,zero_mul] at he
@@ -45,7 +45,7 @@ private theorem scalar {a z t h c r A B C D F O U J G H : ℝ}
   have h₃ := (mul_eq_zero.mp hw).resolve_left ho.ne'
   exact ⟨ha,h₁,h₂,h₃,h₄,by linarith⟩
 
-theorem injective (hk : Config k) {G H M : ℝ} (hg : 0 ≤ G) (hh : 0 < H) (hm : 0 < M) :
+theorem injective (hk : Certificate k) {G H M : ℝ} (hg : 0 ≤ G) (hh : 0 < H) (hm : 0 < M) :
     Function.Injective (frozen k (Lmax k) G H M) := by
   intro x y he
   have hz := sub_eq_zero.mpr he
@@ -53,7 +53,7 @@ theorem injective (hk : Config k) {G H M : ℝ} (hg : 0 ≤ G) (hh : 0 < H) (hm 
   apply sub_eq_zero.mp
   generalize x-y = w at *
   change frozen k (Lmax k) G H M w = 0 at hz
-  have hβ : 0 < hk.shape.β := div_pos (hk.pos 10) (add_pos (hk.pos 9) (hk.pos 10))
+  have hβ : 0 < hk.shape.β := hk.shape.bp
   have hd := frozen_drift hk G H M w
   rw [hz,show hk.shape.W 0 = 0 by simp [Shape.W]] at hd
   have hy := (mul_eq_zero.mp hd.symm).resolve_left (mul_pos hβ hm).ne'

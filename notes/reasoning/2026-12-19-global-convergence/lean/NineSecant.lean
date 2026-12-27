@@ -32,14 +32,31 @@ def frozen (k : Rates) (L G H M : ℝ) : X →L[ℝ] X :=
 def secant (k : Rates) (x y : Species) : X →L[ℝ] X :=
   frozen k (k 8*x 6) (k 5*y 4) (k 5*x 3) (k 8*y 0)
 
-theorem secant_step (q : Config k) (hm : 0 ≤ m) (hx : Growth.PositiveSteady k m E R x)
-    (hy : 0 ≤ y) : Flow.Safe q.shape.ball (secant k x y) := by
+/-- Inputs shared by different choices of the six-dimensional Lyapunov ball.
+The linear functional W is used for the kernel at zero growth. -/
+structure Certificate (k : Rates) where
+  pos : ∀ i, 0 < k i
+  ja : k 7 ≤ k 0
+  flux : k 2*k 4 ≤ k 1*k 10
+  shape : Shape
+  ball : Set X
+  body : Flow.Body ball
+  safe : ∀ j, Flow.Safe ball (fun x => projection j x - x)
+  base_safe : ∀ {L : ℝ}, 0 ≤ L → L ≤ Lmax k → Flow.Safe ball (base k L)
+  drift : ∀ L x, shape.W (base k L x) = shape.β*(L-Lmax k)*x 0
+
+def Config.cert (q : Config k) : Certificate k :=
+  ⟨q.pos,q.test.ja,q.test.flux,q.shape,q.shape.ball,q.shape.body,q.shape.safe,
+    q.base_safe,q.drift⟩
+
+theorem secant_step (q : Certificate k) (hm : 0 ≤ m) (hx : Growth.PositiveSteady k m E R x)
+    (hy : 0 ≤ y) : Flow.Safe q.ball (secant k x y) := by
   have h := q.base_safe (mul_pos (q.pos 8) (hx.1 6)).le
-    (capture q.pos hm hx q.test.ja q.test.flux)
-  have h₀ := (q.shape.safe 0).scale (mul_nonneg (q.pos 5).le (hy 4))
-  have h₁ := (q.shape.safe 1).scale (mul_pos (q.pos 5) (hx.1 3)).le
-  have h₂ := (q.shape.safe 2).scale (mul_nonneg (q.pos 8).le (hy 0))
-  exact Flow.Safe.add q.shape.cv (Flow.Safe.add q.shape.cv (Flow.Safe.add q.shape.cv h h₀) h₁) h₂
+    (capture q.pos hm hx q.ja q.flux)
+  have h₀ := (q.safe 0).scale (mul_nonneg (q.pos 5).le (hy 4))
+  have h₁ := (q.safe 1).scale (mul_pos (q.pos 5) (hx.1 3)).le
+  have h₂ := (q.safe 2).scale (mul_nonneg (q.pos 8).le (hy 0))
+  exact Flow.Safe.add q.body.cv (Flow.Safe.add q.body.cv (Flow.Safe.add q.body.cv h h₀) h₁) h₂
 
 theorem frozen_apply (k : Rates) (L G H M : ℝ) (x : X) :
     frozen k L G H M x = base k L x + G • (update 0 x-x) +

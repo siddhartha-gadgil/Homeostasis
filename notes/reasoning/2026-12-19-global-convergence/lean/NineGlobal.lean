@@ -1,6 +1,6 @@
 import NineSecant
 
-/-! # Global asymptotic stability for the nine-ray rate test at positive growth -/
+/-! # Global asymptotic stability from a common convex body at positive growth -/
 
 namespace GlobalEnvZ.Nine
 open LeanTheory.CRN.Design LeanTheory.CRN.Design.Phase Filter Set Topology
@@ -8,13 +8,13 @@ noncomputable section
 
 variable {k : Fin 11 → ℝ} {m E R : ℝ} {x : Species}
 
-theorem decay (hk : Config k) (hm : 0 ≤ m)
+theorem decay (hk : Certificate k) (hm : 0 ≤ m)
     (hx : Growth.PositiveSteady k m E R x) {y : ℝ → Species} {a b : ℝ} (hab : a ≤ b)
     (hd : ∀ t ∈ Icc a b, HasDerivAt y (velocity k m E R (y t)) t)
     (hn : ∀ t ∈ Icc a b, 0 ≤ y t) (ht : ∀ t ∈ Icc a b, envzCons (y t) = envzCons x) :
-    Real.exp (m*b) * gauge hk.shape.ball (pick (y b-x)) ≤ Real.exp (m*a) * gauge hk.shape.ball (pick (y a-x)) := by
+    Real.exp (m*b) * gauge hk.ball (pick (y b-x)) ≤ Real.exp (m*a) * gauge hk.ball (pick (y a-x)) := by
   let f := fun t => Real.exp (m*t) • pick (y t-x)
-  have hf (t) (h : t ∈ Icc a b) : ∃ v : X → X, Flow.Safe hk.shape.ball v ∧
+  have hf (t) (h : t ∈ Icc a b) : ∃ v : X → X, Flow.Safe hk.ball v ∧
       (∀ (c : ℝ) z, v (c • z) = c • v z) ∧ HasDerivAt f (v (f t)) t := by
     let v := secant k x (y t)
     have hv := secant_step hk hm hx (hn t h)
@@ -34,7 +34,7 @@ theorem decay (hk : Config k) (hm : 0 ≤ m)
     intro t h
     obtain ⟨_,_,_,hh⟩ := hf t h
     exact hh.continuousAt.continuousWithinAt
-  have hs := Flow.nonincrease hk.shape.body hab hc (by
+  have hs := Flow.nonincrease hk.body hab hc (by
     intro t h
     obtain ⟨v,hv,hh,hg⟩ := hf t (Ico_subset_Icc_self h)
     exact ⟨v,hv,hh,hg.hasDerivWithinAt⟩)
@@ -50,13 +50,13 @@ theorem pick_eq (ht : envzCons x = 0) (hp : pick x = 0) : x = 0 := by
   ext i
   fin_cases i <;> simp <;> linarith
 
-theorem attractor (hk : Config k) (hm : 0 < m)
+theorem attractor (hk : Certificate k) (hm : 0 < m)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E,R]) :
     Critical.Attractor k m E R x := by
   intro S hS _ z hz
-  let d := fun w : Species => gauge hk.shape.ball (pick (w-x))
+  let d := fun w : Species => gauge hk.ball (pick (w-x))
   have hc : Continuous d := by
-    apply (continuous_gauge hk.shape.cv hk.shape.neighborhood).comp (f := fun w : Species => pick (w-x))
+    apply (continuous_gauge hk.body.cv hk.body.neighborhood).comp (f := fun w : Species => pick (w-x))
     apply continuous_pi
     intro i
     fin_cases i <;> simp [vec,pick] <;> fun_prop
@@ -75,13 +75,13 @@ theorem attractor (hk : Config k) (hm : 0 < m)
   apply sub_eq_zero.mp
   apply pick_eq
   · rw [map_sub,hS.totals _ hz,tx,sub_self]
-  · exact (gauge_eq_zero hk.shape.body.absorbs (hk.shape.compact.isVonNBounded ℝ)).mp hz'
+  · exact (gauge_eq_zero hk.body.absorbs (hk.body.compact.isVonNBounded ℝ)).mp hz'
 
 #print axioms attractor
 
 /-- Global asymptotic stability for arbitrary starting totals.
 The attraction time is uniform on compact sets of initial states. -/
-theorem nine_global (hk : Config k) (hm : 0 < m) (he : 0 < E) (hr : 0 < R) :
+theorem nine_global (hk : Certificate k) (hm : 0 < m) (he : 0 < E) (hr : 0 < R) :
     ∃ x : Species, Growth.PositiveSteady k m E R x ∧ envzCons x = ![E,R] ∧
       (∀ y : ℝ → Species, 0 ≤ y 0 →
         (∀ t, 0 ≤ t → HasDerivAt y (velocity k m E R (y t)) t) →
