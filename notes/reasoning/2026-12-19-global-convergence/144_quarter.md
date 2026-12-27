@@ -75,3 +75,33 @@ Thus the limiting exponential estimate applies in every case,
 also to the equilibrium linearization. As in 141 this first
 shrinks the omega sets and then contradicts a normalized
 whole-line limit.
+
+## Lean proof at the equal reference rates
+
+[FaceQuarter](lean/FaceQuarter.lean) joins the three moving row
+families and the fixed column family. The result for positive rates
+covers all positive growth rates and zero growth above threshold
+on the admissible starts. The six-ratio neighbourhood and zero
+dissociation remain separate arguments.
+
+The proof uses the polar construction in [142](142_closed_transfer.md).
+In a moving family let $s$ run from zero to one as the output
+decreases from the upper to the lower endpoint of its interval.
+The vertices and the Euler operator are affine in $s$. The
+[generator](computations/emit_face.py) gives three lists of signed
+coefficients per image. Each has absolute sum at most one. Interpolate
+these lists using the weights $(1-s)^2,2s(1-s),s^2$. Both sides
+of the image identity are homogeneous cubics in $(1-s,s)$ after
+multiplication of the quadratic target by $(1-s)+s$.
+[FaceTest](lean/FaceTest.lean) checks the four coefficients and
+proves membership by convexity. [FaceStep](lean/FaceStep.lean)
+proves the transpose identity and the passage to the original field.
+The solver and its choice of supports are outside the trusted proof.
+
+[FaceReturn](lean/FaceReturn.lean) gives the scaling and the bound
+in terms of protein totals. In particular, by
+[FaceExit](lean/FaceExit.lean), $J+I\ge1/4$ suffices for arbitrary
+abundances in this domain. A short residence time suffices even
+when few complexes deliver phosphate. The number is a sufficient
+condition for the model, without an empirical calibration.
+Run `bash check_chemical.sh --face` from the Lean directory.

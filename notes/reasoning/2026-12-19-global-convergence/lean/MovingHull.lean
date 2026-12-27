@@ -39,7 +39,7 @@ theorem same {i : ℕ} (hi : p.matchCols i = true) (j : Fin 6) (h : j ≠ 5 ∨ 
   · simpa [e,h.resolve_left (not_not.mpr e)] using a
   simpa [e] using a
 
-theorem body (c : p.certified) (hn : p.fixed ≤ p.n) (hp : 0 < p.fixed)
+theorem body_of_fixed (fix : ∀ i, i < p.fixed → p.start i = p.finish i) (hn : p.fixed ≤ p.n) (hp : 0 < p.fixed)
     (ha : ∀ i : Fin 6, ∃ a w, p.base.axis i a w = true) : Body (p.ball s) := by
   have hf : (p.corners s).Finite := finite_range _
   refine ⟨convex_convexHull ℝ _,?_,(hf.union hf.neg).isCompact_convexHull ℝ⟩
@@ -48,11 +48,16 @@ theorem body (c : p.certified) (hn : p.fixed ≤ p.n) (hp : 0 < p.fixed)
     rintro _ ⟨⟨i,hi⟩,rfl⟩
     have hn' : i < p.n := lt_of_lt_of_le hi hn
     refine ⟨⟨i,hn'⟩,?_⟩
-    have e : p.start i = p.finish i := funext fun j => p.same (c i hn').1 j (.inr hi)
+    have e : p.start i = p.finish i := fix i hi
     change p.point s i = p.base.point 0 i
     simp [point,blend,Data.point,Data.cost,base,mix,← e,← add_smul]
   exact Filter.mem_of_superset h.neighborhood
     (convexHull_mono (union_subset_union sub (fun _ hx => sub hx)))
+
+theorem body (c : p.certified) (hn : p.fixed ≤ p.n) (hp : 0 < p.fixed)
+    (ha : ∀ i : Fin 6, ∃ a w, p.base.axis i a w = true) : Body (p.ball s) :=
+  p.body_of_fixed s (fun i hi => funext fun j =>
+    p.same (c i (hi.trans_le hn)).1 j (.inr hi)) hn hp ha
 
 def sum (w : Terms) := blend s (lift ((p.data false).total w)) (lift ((p.data true).total w))
 

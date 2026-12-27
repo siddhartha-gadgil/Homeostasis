@@ -32,7 +32,7 @@ done
 
 # Recover the sparse signed coefficients from notes 138 through 141. Only the generated
 # Lean proofs are trusted. Keep the working directory on the pinned toolchain.
-if [[ ${1:-} == --affine || ${1:-} == --dual ]]; then
+if [[ ${1:-} == --affine || ${1:-} == --dual || ${1:-} == --face ]]; then
   python3 -B "$src/../computations/emit_capture.py" "$out"
   python3 -B "$src/../computations/emit_equal.py" "$out"
   python3 -B "$src/../computations/emit_delivery.py" "$out"
@@ -48,14 +48,28 @@ if [[ ${1:-} == --affine || ${1:-} == --dual ]]; then
 fi
 
 # Note 142 uses polar bodies of rational row hulls.
-if [[ ${1:-} == --dual ]]; then
+if [[ ${1:-} == --dual || ${1:-} == --face ]]; then
   python3 -B "$src/../computations/emit_dual.py" "$out"
-  for module in DualRule DualBody DualStep DualBox DualClosed DualUpper DualSmall DualMiddle DualGlobal; do
+  for module in DualRule DualBody DualStep DualBox DualClosed DualUpper DualSmall DualMiddle DualGlobal DualOutput; do
     dir="$src"
     case "$module" in DualUpper|DualSmall|DualMiddle) dir="$out" ;; esac
     lean -j2 -DwarningAsError=true -R "$dir" -o "$out/$module.olean" "$dir/$module.lean" | tee "$out/$module.log"
   done
-  for name in body safe box closed_of_square Upper.complete Small.complete Middle.complete square closed_transfer; do
+  for name in body safe box closed_of_square Upper.complete Small.complete Middle.complete square closed_transfer closed_output; do
     grep -Fxq "'GlobalEnvZ.Priced.Dual.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out"/*.log
+  done
+fi
+
+# Output-dependent row hulls and the complementary fixed column hull.
+if [[ ${1:-} == --face ]]; then
+  python3 -B "$src/../computations/emit_face.py" "$out"
+  python3 -B "$src/../computations/emit_tile.py" "$out"
+  for module in FaceData FaceTest FaceStep FaceBox FaceScale FaceReturn FaceExit TileData TileStep TileBox FaceUpper FaceLower FaceFar FaceNear FaceProduct FaceProductBox FaceRegions FaceMerge FaceQuarter; do
+    dir="$src"
+    case "$module" in FaceUpper|FaceLower|FaceFar|FaceNear|FaceProduct) dir="$out" ;; esac
+    lean -j2 -DwarningAsError=true -R "$dir" -o "$out/$module.olean" "$dir/$module.lean" | tee "$out/$module.log"
+  done
+  for name in contains safe box Core.swap Core.supports_scaled totals one_rate tilePoint tileBox {Upper,Lower,Far,Near,Product}.complete product both slow_high quarter quarter_totals quarter_exit; do
+    grep -Fxq "'GlobalEnvZ.Priced.Face.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out"/*.log
   done
 fi

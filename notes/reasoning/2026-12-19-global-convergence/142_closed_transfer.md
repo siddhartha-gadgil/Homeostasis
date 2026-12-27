@@ -114,3 +114,9 @@ Run `bash check_chemical.sh --dual` from the Lean directory. The
 [generator](computations/emit_dual.py) reconstructs rational coefficients
 from the supports. The Lean kernel checks the images of all 1,102
 rows under seven maps, including repetitions and zero images.
+
+[Dual.closed_output](lean/DualOutput.lean) joins this theorem with
+`Critical.critical_relaxation`. For every positive regulator total
+the whole state converges and the output limit is $\min(R,1/k)$.
+Only above threshold does this exclude the initial state with all
+EnvZ and OmpR free and phosphorylated.

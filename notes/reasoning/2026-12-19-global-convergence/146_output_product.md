@@ -45,3 +45,9 @@ respectively. Include these from the start. For each auxiliary
 row with unequal c and r coefficients first subtract its
 multiple of $3c/5$ and divide by the remaining cost allowance.
 Only the final six-dimensional tests enter the proof.
+
+[Face.slow_high](lean/FaceMerge.lean) verifies the stability and
+prescribed-total estimate for positive rates, given the steady
+state and its totals. [FaceProductBox](lean/FaceProductBox.lean)
+uses a half step so the capture reset on fixed rows and the drift
+can be verified together. Run `bash check_chemical.sh --face`.

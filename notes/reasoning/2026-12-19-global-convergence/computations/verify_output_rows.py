@@ -3,10 +3,11 @@ import json
 from itertools import product
 from pathlib import Path
 
-from flint import fmpz_mat
 
-
-def check(name, box, face=None):
+def check(name, box, face=None, *, recover=None):
+    """Use Flint by default or pass each selected support to a proof generator."""
+    if recover is None:
+        from flint import fmpz_mat
     path = Path(__file__).with_name(f"output_rows_{name}.json")
     bounds, rows, supports = json.loads(path.read_text())
     assert bounds == box
@@ -18,7 +19,8 @@ def check(name, box, face=None):
         assert hi == unit
     step = 100*unit
     assert all(len(row) == 7 and row[-1] > 0 for row in rows)
-    assert fmpz_mat([row[:6] for row in rows]).rank() == 6
+    if recover is None:
+        assert fmpz_mat([row[:6] for row in rows]).rank() == 6
     signed = rows + [[-v for v in row[:6]] + [row[6]] for row in rows]
     weights = iter(supports)
     seen = set()
@@ -29,6 +31,9 @@ def check(name, box, face=None):
         seen.add((y, den))
         idx = next(weights)
         assert all(0 <= i < len(signed) for i in idx)
+        if recover is not None:
+            recover(rows, idx, y, den)
+            return
         basis = [signed[i] for i in idx]
         mat = fmpz_mat([row[:6] for row in basis])
         echelon, _, rank = mat.rref()
