@@ -25,9 +25,9 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
-\newcommand{\lean}[3]{\href{\repo 30c2b84ead4aaf9f69404782dd3c9f2e8461cf23/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\lean}[3]{\href{\repo a920e637d60a47e7afbb93d36bcd2d6fd5fc78da/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 30c2b84ead4aaf9f69404782dd3c9f2e8461cf23/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo a920e637d60a47e7afbb93d36bcd2d6fd5fc78da/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
 \newcommand{\go}[1]{\xrightarrow{#1}}
@@ -371,9 +371,9 @@ local existence on the box and uniqueness on overlaps continue
 the solution to every future time.
 \end{proof}
 \proofs{\lean{EnvZInitial}{28}{inward},
-\href{\repo 30c2b84ead4aaf9f69404782dd3c9f2e8461cf23/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\href{\repo a920e637d60a47e7afbb93d36bcd2d6fd5fc78da/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
 \lean{EnvZInitial}{41}{finite_totals},
-\href{\repo 30c2b84ead4aaf9f69404782dd3c9f2e8461cf23/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\href{\repo a920e637d60a47e7afbb93d36bcd2d6fd5fc78da/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
 \lean{EnvZInitial}{79}{initial_value}.}
 
 This covers preparations in which some species are absent,
@@ -1011,7 +1011,7 @@ The earlier \record{growth-stability}{computations/certify.py}{adaptive
 certificate} gives an alternative check. Lean verifies the
 Routh--Hurwitz implication used above.
 \proofs{\lean{EnvZGrowthResolvent}{100}{Jacobian.sextic},
-\href{\repo 30c2b84ead4aaf9f69404782dd3c9f2e8461cf23/LeanTheory/Certificates/RouthHurwitz6.lean\#L204}{\texttt{isHurwitz\_of\_charpoly6}},
+\href{\repo a920e637d60a47e7afbb93d36bcd2d6fd5fc78da/LeanTheory/Certificates/RouthHurwitz6.lean\#L204}{\texttt{isHurwitz\_of\_charpoly6}},
 \lean{EnvZGrowthResolvent}{114}{Jacobian.of_four_minors},
 \lean{EnvZGrowthMinors}{153}{Jacobian.of_three_minors},
 \lean{EnvZGrowthThird}{199}{Jacobian.of_two_minors}.}
@@ -3651,15 +3651,15 @@ $br^{\mathrm{abs}}p+bp_*r=(U+J)c$. The kernel is trivial, so the supporting
 functional argument above excludes a positive maximum. The closed result follows by compactness.
 \end{proof}
 \proofs{\gc{lean/NineRates.lean\#L50}{rate test}, \gc{lean/NineCapture.lean\#L34}{capture},
-\gc{lean/NineBody.lean\#L116}{ball}, \gc{lean/NineGauge.lean\#L58}{gauge},
-\gc{lean/NineLift.lean\#L40}{output binding}, \gc{lean/NineProject.lean\#L43}{projections},
-\gc{lean/NineCone.lean\#L23}{cone}, \gc{lean/NineCorner.lean\#L33}{trapezoid},
-\gc{lean/NineStep.lean\#L38}{corrected step}, \gc{lean/NineBase.lean\#L77}{base drift},
+\gc{lean/NineBody.lean\#L129}{ball}, \gc{lean/NineGauge.lean\#L58}{gauge},
+\gc{lean/NineLift.lean\#L40}{output binding}, \gc{lean/NineProject.lean\#L50}{projections},
+\gc{lean/NineCone.lean\#L25}{cone}, \gc{lean/NineCorner.lean\#L33}{trapezoid},
+\gc{lean/NineStep.lean\#L38}{corrected step}, \gc{lean/NineBase.lean\#L82}{base drift},
 \gc{lean/NineSecant.lean\#L71}{secant equation}, \gc{lean/NineGlobal.lean\#L59}{decay},
 \gc{lean/NineGlobal.lean\#L105}{attractor}, \gc{lean/NineGlobal.lean\#L114}{nine\_global},
 \gc{lean/NineEquilibrium.lean\#L9}{setpoint}, \gc{lean/NineEquilibrium.lean\#L41}{closed equilibrium},
 \gc{lean/NineKernel.lean\#L7}{frozen drift}, \gc{lean/NineKernel.lean\#L48}{injectivity},
-\gc{lean/NineClosed.lean\#L11}{closed attractor}, \gc{lean/NineClosed.lean\#L59}{closed\_global},
+\gc{lean/NineClosed.lean\#L64}{closed attractor}, \gc{lean/NineClosed.lean\#L69}{closed\_global},
 \gc{lean/NineOrder.lean\#L49}{Nine.rate\_order}, \lean{EnvZCritical}{358}{critical_relaxation}.}
 
 \Needspace{16\baselineskip}
@@ -3729,7 +3729,7 @@ Both certificates can be replayed with \gc{lean/check_nine.sh}{\texttt{check\_ni
 \proofs{\gc{lean/SuccessRates.lean\#L49}{rate bounds}, \gc{lean/SuccessBody.lean\#L141}{ball},
 \gc{lean/SuccessProject.lean\#L75}{projections}, \gc{lean/SuccessMix.lean\#L11}{mixtures},
 \gc{lean/SuccessCost.lean\#L77}{allocation}, \gc{lean/SuccessPair.lean\#L9}{paired step},
-\gc{lean/SuccessBase.lean\#L60}{base\_safe}, \gc{lean/SuccessOrder.lean\#L12}{certificate},
+\gc{lean/SuccessBase.lean\#L65}{base\_safe}, \gc{lean/SuccessOrder.lean\#L12}{certificate},
 \gc{lean/NineGlobal.lean\#L59}{decay}, \gc{lean/NineOrder.lean\#L12}{Certificate.global},
 \gc{lean/SuccessOrder.lean\#L28}{Success.rate\_order}.}
 
@@ -3800,7 +3800,7 @@ maximum arguments now apply with the ball chosen at this equilibrium.
 \end{proof}
 \proofs{\gc{lean/ChemicalRates.lean\#L12}{bounds}, \gc{lean/ChemicalCone.lean\#L11}{cone},
 \gc{lean/ChemicalCost.lean\#L25}{top lift}, \gc{lean/ChemicalStep.lean\#L34}{simplex step},
-\gc{lean/ChemicalPair.lean\#L9}{paired correction}, \gc{lean/ChemicalBase.lean\#L82}{base\_safe},
+\gc{lean/ChemicalPair.lean\#L9}{paired correction}, \gc{lean/ChemicalBase.lean\#L87}{base\_safe},
 \gc{lean/ChemicalGlobal.lean\#L14}{safeAt}, \gc{lean/ChemicalGlobal.lean\#L47}{global},
 \gc{lean/ChemicalGlobal.lean\#L99}{Chemical.rate\_order}, \gc{lean/ChemicalGlobal.lean\#L104}{decay}.}
 
@@ -3898,18 +3898,35 @@ In Theorem~\ref{thm:slowdissociation} replace $U\ge FK/D$ by
 \[
  J\le O/2,\qquad br_*\ge G:=\max\left\{O,2J+\frac{2CF}{D+F-J}\right\}
 \]
-at a positive equilibrium. The same convergence and exponential norm conclusions hold. In particular, $b(I-E-Y)\ge G$
-suffices for the binding condition at every growth rate.
+at a positive equilibrium. It is Lyapunov stable and attracts admissible starts uniformly on compact sets.
+On its prescribed totals the $e^{-m\tau}$ norm bound holds. In particular, $b(I-E-Y)\ge G$
+suffices for existence of such an equilibrium and these conclusions at every growth rate.
 \end{theorem}
 
-Indeed $y_*\le Y$ and $c_*+h_*\le E$, so the free pool $r_*=I-y_*-c_*-h_*$ is at least $I-Y-E$.
-The \gc{133_regulator_capture.md}{proof} uses $b\Delta(pr)=g\Delta p+bp\Delta r$ with $g=br_*$.
-In deviation coordinates put $X=a+z+t+h$ and $\delta=2F/(D+F-J)$. On the five base directions use
-$-2X+\delta t\le c\le w$. At the lower endpoint the undiluted drift satisfies
+\begin{proof}
+The totals condition implies $I>Y$. Since $y_*\le Y$ and $c_*+h_*\le E$, the positive equilibrium
+satisfies $r_*=I-y_*-c_*-h_*\ge I-Y-E$. For the general \gc{133_regulator_capture.md}{capture test},
+split $b\Delta(pr)=g\Delta p+bp^{\mathrm{abs}}\Delta r$ with $g=br_*$. In deviation coordinates
+put $X=a+z+t+h$. The base equation becomes $c'=-(U+J)c-g(X+c)$, since $\Delta p=-X-c$.
+Use the cone and trapezoid of Theorem~\ref{thm:rateorder} with $d=K/D$ as upper limit on
+the trapezoid's ATP coordinate, $\gamma=2J/(B-4K/3)$ and $\sigma=C\gamma/(D+F-K)$.
+The bounds $\gamma\le3\beta/11$ and $\sigma\le\gamma/3$ give $2(\gamma+\theta\sigma)\le\beta$.
+On the cone use $-2X+\delta t\le c\le w$ with $\delta=2F/(D+F-J)\in(0,1)$.
+At the lower endpoint $X'=Jc-Ft$ gives
 \[
  (c+2X-\delta t)'=(g-2J)(X-\delta t)+U(2X-\delta t)-\delta Cz .
 \]
-The $z$ direction requires $g\ge2J+C\delta$. The other part of the norm uses $U+g\ge O$, giving the two terms in $G$.
+This is nonnegative on the $z$ ray by $g\ge2J+C\delta$, on the tilted ray by $z,t<0<X$,
+and directly on the other rays. At $c=w$ we have $w'-c'=Oh+Uc+g(X+c)\ge0$.
+On the trapezoid $X=0$, so the earlier check uses $U+g\ge O$ in place of $U\ge O$.
+Adding the remaining binding updates gives the gauge estimate. For the closed positive case
+the kernel equation $g\Delta p+bp^{\mathrm{abs}}\Delta r=(U+J)c$ gives the same sign contradiction.
+\end{proof}
+\proofs{\gc{lean/NineSecant.lean\#L89}{oriented difference}, \gc{lean/RegulatorRates.lean\#L22}{rates},
+\gc{lean/RegulatorCone.lean\#L15}{cone}, \gc{lean/RegulatorBase.lean\#L77}{base\_safe},
+\gc{lean/RegulatorGlobal.lean\#L13}{safeAt}, \gc{lean/NineClosed.lean\#L11}{closed\_oriented},
+\gc{lean/RegulatorGlobal.lean\#L45}{Regulator.rate\_order}, \gc{lean/RegulatorGlobal.lean\#L70}{decay},
+\gc{lean/RegulatorTotals.lean\#L10}{existence}, \gc{lean/RegulatorTotals.lean\#L19}{totals}.}
 
 Take the same first-order rates as above, $b=E=1$, $I=35$ and $k=1/120$. Now $Y=8$ and $br_*\ge26$ exceeds $G=15/11$
 for every $U>0$ and $m\ge0$. At zero growth $y_*/I=8/35$. Since $p_*=1-20c_*$ and $h_*=c_*/2$, counting bound output
@@ -3919,25 +3936,39 @@ as well gives
 \]
 Thus near-certain phosphate transfer per encounter can coexist with moderate phosphorylation of the regulator pool. The
 abundance ratio is motivated by MC4100 \cite{CI}. Neither that ratio nor the phosphorylation fractions in
-Section~\ref{sec:threshold} establish the required kinetics.
+Section~\ref{sec:threshold} establish the required kinetics. The closed fraction is a balance calculation.
+At positive growth the stability proof does not require this fraction to stay in the same interval.
+\proofs{\gc{lean/RegulatorTotals.lean\#L39}{Regulator.sample\_growth}, \gc{lean/check_chemical.sh}{replay script}.}
 
 \Needspace{14\baselineskip}
 \begin{corollary}[A test independent of regulator abundance]
-Keep the first-order hypotheses of Theorem~\ref{thm:freecapture} and put $m_0=(J+O)/4$. If
+Keep the first-order hypotheses of Theorem~\ref{thm:freecapture}. For any $m_0\ge M$ set
 \[
- bE\ge V\left[1+T_{m_0}(m_0+G)+(1+J/O)G/J\right],
+ \Phi(m,g)=1+T_m(m+g)+(1+J/O)g/J.
 \]
-there is global convergence for all $I,k,U>0$ and $m\ge0$, with the usual closed boundary convention.
+If $bE\ge(V-U)_+\Phi(m_0,G)$, the positive equilibrium is globally asymptotically stable
+for every $I,k>0$ and $m\ge0$ with $I>Y$ required only at zero growth. At or below the
+closed threshold the boundary classification applies. In particular, $bE\ge V\Phi((J+O)/4,G)$
+suffices simultaneously for all $U>0$.
 \end{corollary}
-
-For $m\le m_0$, failure of both equilibrium tests implies $v=bp_*<V$ and $g=br_*<G$. But
+\begin{proof}
+For $m\le m_0$ put $v=bp_*$ and $g=br_*$. The balances give
 \[
- bc_*=\frac{gv}{U+J+m},\quad Ft_*=(J+m)c_*+mp_*,
+ bc_*=\frac{gv}{U+J+m},\quad Ft_*\le(g+m)p_*,
  \quad Oh_*\le Jc_*,\quad a_*+z_*+t_*\le T_m Ft_* .
 \]
-Summing gives $bE$ strictly below the stated bound. For larger $m$ apply Theorem~\ref{thm:chemicalcut}.
-At the first-order rates of the example, $bE\ge19$ suffices. Here $bE$ is the largest possible association rate per free
-OmpR if all sensor were phosphorylated and free. The test requires no estimate of that free fraction.
+Summing gives $bE\le v\Phi(m,g)$. If $g<G$, monotonicity of $\Phi$ implies $v\ge(V-U)_+$,
+so Theorem~\ref{thm:effectiveexit} applies. Otherwise use Theorem~\ref{thm:freecapture}.
+For larger $m$ apply Theorem~\ref{thm:chemicalcut}.
+\end{proof}
+\proofs{\gc{lean/RegulatorCombined.lean\#L13}{accounting}, \gc{lean/RegulatorCombined.lean\#L42}{monotonicity},
+\gc{lean/RegulatorCombined.lean\#L58}{combined}.}
+
+At the first-order rates of the example, $m_0=3/10$ gives $\Phi(m_0,G)=1741/25$.
+Hence \gc{lean/RegulatorCombined.lean\#L88}{\texttt{sample\_combined}} needs only $bE\ge17.41$
+for every $U,b,k,I>0$ and every growth rate, subject to the closed convention.
+Here $bE$ is the largest possible association rate per free OmpR if all sensor were phosphorylated
+and free. The test requires no estimate of that free fraction.
 
 \Needspace{19\baselineskip}
 \subsection*{Matching total phosphorylation at positive growth}
@@ -4080,59 +4111,42 @@ an interval would give a nonzero kernel vector by averaging
 in a face, a contradiction in either case. This proves the result for sufficiently slow growth.
 
 \textbf{A different norm for each equilibrium coefficient.}
-For positive growth in units $F=1$ at the central rates,
-$L=ky_*$ lies in $[0,1/15]$. Write $s=1-15L$. The
+For positive growth in units $F=1$ at the central rates, $L=ky_*$ lies in $[0,1/15]$. Write $s=1-15L$. The
 \gc{138_affine_costs.md}{proof} divides the middle range of
-$g$ at $0.35$ and $0.8$. In each interval add the coordinate
-directions $e_r,e_c$ to the previous 171 pairs and give
-each generator a cost $1+s d_i$. The costs depend on the
-equilibrium and remain fixed along a trajectory. The
+$g$ at $0.35$ and $0.8$. In each interval add the coordinate directions $e_r,e_c$ to the previous 171 pairs and give
+each generator a cost $1+s d_i$. The costs depend on the equilibrium and remain fixed along a trajectory. The
 \gc{computations/capture_affine.json}{slopes} satisfy
-$|d_i|\le1/2$. For an Euler image of generator $i$ at
-$s=j$, let $C_{jl}$ be the cost of its representation
-in signed generators evaluated at $s=l$, for $j,l\in\{0,1\}$.
-Interpolating the two representations with weights $1-s,s$
-gives the exact image because the map is affine in $s$.
-The cost is
+$|d_i|\le1/2$. For an Euler image of generator $i$ at $s=j$, let $C_{jl}$ be the cost of its representation
+in signed generators evaluated at $s=l$, for $j,l\in\{0,1\}$. Interpolating the two representations with weights $1-s,s$
+gives the exact image because the map is affine in $s$. The cost is
 \[
  (1-s)^2 C_{00}+s(1-s)(C_{01}+C_{10})+s^2 C_{11}
  \le 1+s d_i .
 \]
-The \gc{computations/verify_capture_affine.py}{rational checker}
-verifies the three Bernstein coefficient bounds and the
-replacement tests using 3633 representations. Thus before
-dilution the norm cannot increase. Dilution gives the stated
+The \gc{computations/verify_capture_affine.py}{rational checker} verifies the three Bernstein coefficient bounds and the
+replacement tests using 3633 representations. Thus before dilution the norm cannot increase. Dilution gives the stated
 exponential estimate.
 
-The norms are uniformly equivalent. Near the centre take
-$s=1-L/L_0$ with the current $L_0=kY$. Perturbing the first-order
-rates by $\eta$ changes the bounded drift by $\OO(\eta)$
-and leaves the unbounded binding and dissociation steps
-nonexpanding. Above the positive growth cutoff supplied by
-the slow growth proof, dilution absorbs this error for small
+The norms are uniformly equivalent. Near the centre take $s=1-L/L_0$ with the current $L_0=kY$. Perturbing the first-order
+rates by $\eta$ changes the bounded drift by $\OO(\eta)$ and leaves the unbounded binding and dissociation steps
+nonexpanding. Above the positive growth cutoff supplied by the slow growth proof, dilution absorbs this error for small
 enough $\eta$. Together the two arguments cover every $m$.
 
 \page{What changes when binding is fast?}
 \label{sec:qss}
 Fast association alone can drive most of a protein into a complex. Speeding
-dissociation as well can preserve an appreciable free fraction. These limits
-give different tests.
+dissociation as well can preserve an appreciable free fraction. These limits give different tests.
 
 \Needspace{6\baselineskip}
 \begin{theorem}[Dilution and unequal rates]
-Return to the original $k_j$. For any
-reference frequency $\omega>0$ put
-$d=\sum_{j\in\{1,3,4,5,7,8,10,11\}}|k_j/\omega-1|$.
-Each row guarantees convergence from every nonnegative start for all
-positive totals and association constants.
+Return to the original $k_j$. For any reference frequency $\omega>0$ put $d=\sum_{j\in\{1,3,4,5,7,8,10,11\}}|k_j/\omega-1|$.
+Each row guarantees convergence from every nonnegative start for all positive totals and association constants.
 \begin{center}
 \begin{tabular}{ccc}
 \toprule
 Maximum $d$ & Maximum $k_2/\omega$ & Minimum $m/\omega$\\
 \midrule
-$0.04$ & 2 & $0.50$\\
-$0.10$ & 3 & $0.60$\\
-$0.10$ & 10 & $0.75$\\
+$0.04$ & 2 & $0.50$\\ $0.10$ & 3 & $0.60$\\ $0.10$ & 10 & $0.75$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -10395,7 +10409,7 @@ Cauchy--Schwarz bounds their weighted contribution by
 $w_2\|\eta_a\|$. This proves the claim without differentiating
 either multiplicative error.
 \end{proof}
-\proofs{\href{\repo 30c2b84ead4aaf9f69404782dd3c9f2e8461cf23/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
+\proofs{\href{\repo a920e637d60a47e7afbb93d36bcd2d6fd5fc78da/LeanTheory/Theory/Stability/SharedInput.lean\#L119}{\texttt{SharedInput.feedback}},
 \lean{EnvZFeedback}{42}{reflection},
 \lean{EnvZFeedbackInputs}{37}{equilibrium_share},
 \lean{EnvZFeedbackInputs}{201}{physical_feedback}.}
@@ -10942,7 +10956,7 @@ by Gr\"onwall's inequality. Taking $\eta$ smaller than both the
 radius and $\varepsilon e^{-LT}$ proves stability.
 \end{proof}
 \proofs{\lean{EnvZUniform}{22}{common_box},
-\href{\repo 30c2b84ead4aaf9f69404782dd3c9f2e8461cf23/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
+\href{\repo a920e637d60a47e7afbb93d36bcd2d6fd5fc78da/LeanTheory/Theory/Stability/FamilyLimit.lean\#L24}{\texttt{family\_lift}},
 \lean{EnvZPoolCluster}{98}{pool_core},
 \lean{EnvZExcursion}{119}{gain_core},
 \lean{EnvZUniform}{81}{family_convergence},
@@ -19281,7 +19295,7 @@ simultaneously at all rational times along almost every trajectory, hence at all
 $X'=t'=p'=c'=u'=0$, and the totals give $z'=r'=0$.
 Differentiating $X'=Bz-Aa-mX$ gives $Aa'=0$. Since $A\ne0$, also $a'=h'=y'=0$, contradicting the absence of a steady state.
 \end{proof}
-\proofs{\href{\repo 30c2b84ead4aaf9f69404782dd3c9f2e8461cf23/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
+\proofs{\href{\repo a920e637d60a47e7afbb93d36bcd2d6fd5fc78da/LeanTheory/Theory/Stability/FlowMeasure.lean\#L82}{\texttt{invariant\_probability}},
 \lean{EnvZStationary}{55}{stationary_ae},
 \lean{EnvZStationary}{89}{strict_flow}.}
 
@@ -19601,7 +19615,7 @@ six entries and small enough that $KX>J_0$. All limiting paths inherit this cons
 any point of a limiting path, nonnegativity and two-sided existence give $a'=0$, contradicting $a'=j>0$.
 Theorem~\ref{thm:compactexclusion} applied to the translation flow now gives the required steady accumulation point.
 \end{proof}
-\proofs{\href{\repo 30c2b84ead4aaf9f69404782dd3c9f2e8461cf23/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
+\proofs{\href{\repo a920e637d60a47e7afbb93d36bcd2d6fd5fc78da/LeanTheory/Theory/Stability/LimitPaths.lean\#L147}{\texttt{LimitPaths.forward}},
 \lean{EnvZCluster}{36}{limit_flow},
 \lean{EnvZCluster}{65}{steady_cluster}.}
 
@@ -19635,8 +19649,8 @@ signal by the resulting skew identities. Thus projecting the derivatives onto th
 there. Apply the frequency estimate with residual penalty from the proof of Theorem~\ref{thm:rareperturb}. Projection can only
 reduce the residual norms. The quadratic form on the extended space splits over its three orthogonal summands, as claimed.
 \end{proof}
-\proofs{\href{\repo 30c2b84ead4aaf9f69404782dd3c9f2e8461cf23/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
-\href{\repo 30c2b84ead4aaf9f69404782dd3c9f2e8461cf23/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
+\proofs{\href{\repo a920e637d60a47e7afbb93d36bcd2d6fd5fc78da/LeanTheory/Theory/Stability/SkewCompression.lean\#L26}{\texttt{compress}},
+\href{\repo a920e637d60a47e7afbb93d36bcd2d6fd5fc78da/LeanTheory/Theory/Stability/SkewCompression.lean\#L125}{\texttt{corrected}},
 \lean{EnvZWindow}{34}{gram_margin},
 \lean{EnvZWindow}{82}{window_margin}.}
 
@@ -19819,7 +19833,7 @@ If one positive equilibrium had larger $a$, it would have larger $z,t,c,h$. The 
 $p$ and $r$, contradicting the last equality. Equal $a$ fixes
 all remaining concentrations. The trajectory therefore has just one cluster point in a compact set and converges to it.
 \end{proof}
-\proofs{\href{\repo 30c2b84ead4aaf9f69404782dd3c9f2e8461cf23/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
+\proofs{\href{\repo a920e637d60a47e7afbb93d36bcd2d6fd5fc78da/LeanTheory/Theory/Stability/LimitDecay.lean\#L87}{\texttt{through\_cluster}},
 \lean{EnvZTail}{22}{tail_cap},
 \lean{EnvZTail}{102}{all_clusters_steady},
 \lean{EnvZConvergence}{21}{interior_steady},
