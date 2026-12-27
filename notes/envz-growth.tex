@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo d77ece07f98043311bc392fdb53cc1f9d54888c3/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 16c0dd5d3e0d3d62ad15640c2e6181846ccca4db/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -8922,7 +8922,30 @@ stability directly or find one such $G$ whose displayed directional derivative n
 pairs on the prescribed class. The \gc{293_extrema.md}{criterion} supplies no such function in general.
 The candidate point can depend on $G$ and only the derivative along the dynamics must vanish.
 
-The next argument for every minimal set at fixed supplies, including the matrix measure, remains analytical.
+\begin{theorem}[One probability measure for all redistribution tests]
+Under the preceding positive-growth failure hypothesis, let $T$ be the minimal set supplied by the scalar test.
+Put $V=\ker\mathcal C$ and choose any linear projection $\Pi$ onto $V$. There is a probability measure $\mu$
+on the \gc{lean/VariationSphere.lean\#L38}{compact set} of pairs with $x\in T$, $\|z\|=1$, $z\Pi=z$ and $zf(x)=0$
+such that simultaneously for every $C^1$ scalar $w$ on concentration space and every $v\in V$,
+\[
+ \int\!\big(Dw(x)[f(x)]z(v)^2-2w(x)z(v)z(Df(x)v)\big)\,d\mu(x,z)=0 .
+\]
+\end{theorem}
+\begin{proof}
+Apply the scalar test to any finite linear combination of $G(x,z)=w(x)z(v)^2$.
+Its derivative along the joint dynamics is the corresponding combination of the displayed integrands.
+Since \gc{lean/VariationSphere.lean\#L57}{$Df(x)V\subset V$}, replacing a detecting covector by
+$z\Pi/\|z\Pi\|$ divides this derivative by $\|z\Pi\|^2$. Thus every function in the resulting
+\gc{lean/VariationAverage.lean\#L37}{linear space} has a zero. Hahn--Banach separation from the open cone
+of strictly positive functions gives a positive functional annihilating the space. Normalize its value on
+one and apply \gc{lean/VariationSeparate.lean\#L51}{Riesz--Markov--Kakutani}.
+See \gc{lean/VariationQuadratic.lean\#L59}{Projection.quadratic} and
+\gc{lean/VariationMeasure.lean\#L10}{Variation.last\_measure}.
+\end{proof}
+A hypothetical failure must therefore satisfy a common set of average constraints for all redistributions
+of the two protein pools. Polarization recovers cross terms. The \gc{294_measure.md}{verified rank-one identities}
+use the dual norm on concentration space. The next analytical result treats every minimal set and proves full
+support and unit trace for a Euclidean matrix measure, whose normalization may require rescaling.
 
 \begin{theorem}[Transverse and adjoint conditions at the last failure]
 Fix arbitrary positive rates and totals. If global convergence fails for some $m\ge0$, it fails at a largest value $m_*$.
