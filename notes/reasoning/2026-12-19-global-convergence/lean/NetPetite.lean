@@ -12,7 +12,7 @@ def Aid (k : Nine.Rates) (w j t : ℝ) :=
   0 ≤ w ∧ w ≤ 150 ∧ 0 ≤ j ∧ j ≤ k 10 ∧
   ((j = k 10 ∧ t = 0) ∨ (w = 150 ∧ t = 100))
 
-theorem petite (band : Band k n) {u : ℝ} (pu : 0 < u) :
+theorem petite (band : Region k n) {u : ℝ} (pu : 0 < u) :
     ∃ w t : ℝ, Aid k w (w*u) t := by
   rcases le_total (k 10/u) 150 with l|l
   · have e := div_mul_cancel₀ (k 10) pu.ne'
@@ -20,7 +20,7 @@ theorem petite (band : Band k n) {u : ℝ} (pu : 0 < u) :
       Or.inl ⟨e,rfl⟩⟩
   exact ⟨150,100,by norm_num,le_rfl,by positivity,(le_div_iff₀ pu).mp l,Or.inr ⟨rfl,rfl⟩⟩
 
-theorem margin (band : Band k n) {w j t : ℝ} (aid : Aid k w j t) (X Y H : ℝ) :
+theorem margin (band : Region k n) {w j t : ℝ} (aid : Aid k w j t) (X Y H : ℝ) :
     (w*(k 9+k 10-k 1)+j-1400*k 0)*X*H+w*k 1*Y*H ≤
       550*X^2+5*Y^2+(w*(k 9+k 10+1+k 0)+j-t)*H^2 := by
   obtain ⟨nw,uw,nj,uj,e⟩ := aid

@@ -17,7 +17,7 @@ structure System (k : Nine.Rates) (n : ℝ) (x p z v : Species) : Prop where
     (k 9+k 10+1+k 0+k 8*p 0+k 8*x 6)*z 0-k 8*p 0*V z
   complex : v 5 = -(k 5*x 4)*(U z+z 5)-k 5*p 3*(V z+z 5)-(k 6+n+1)*z 5
 
-theorem raw (band : Band k n) (hp : Growth.PositiveSteady k 1 E R p) (hx : x ∈ pool E R) :
+theorem raw (band : Region k n) (hp : Growth.PositiveSteady k 1 E R p) (hx : x ∈ pool E R) :
     System k n x p (x-p) (velocity k 1 E R x) := by
   let z := x-p
   let v := velocity k 1 E R x

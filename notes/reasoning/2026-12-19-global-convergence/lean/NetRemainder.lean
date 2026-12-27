@@ -12,7 +12,7 @@ variable {z v : Species}
 def top (a X Y : ℝ) :=
   (1/4+a^2/90-a)*X^2+(21/400*a+1/500)*Y^2
 
-theorem remainder (band : Band k n) (row : System k n x p z v)
+theorem remainder (band : Region k n) (row : System k n x p z v)
     (lu : 0 ≤ k 8*p 0) (uu : n*(k 8*p 0) ≤ 8) (ns : 0 ≤ k 8*x 6) (a : ℝ) (pa : 8 ≤ a) :
     let P := 1/n*V z
     (1/n)^2*(V z*V v)+1/25*(z 0*v 0)+a*(X z*X v)+1/8*P^2 ≤

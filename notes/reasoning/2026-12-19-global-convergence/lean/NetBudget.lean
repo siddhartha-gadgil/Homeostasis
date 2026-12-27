@@ -19,7 +19,7 @@ structure Bal (k : Nine.Rates) (n E R : ℝ) (p : Species) : Prop where
   output : p 6+(k 10+1)*p 7 = n*p 5
 
 set_option maxHeartbeats 800000 in
-theorem budget (band : Band k n) (hp : Growth.PositiveSteady k 1 E R p) : Bal k n E R p := by
+theorem budget (band : Region k n) (hp : Growth.PositiveSteady k 1 E R p) : Bal k n E R p := by
   have e := Critical.equilibrium_totals one_pos p hp.2
   have q (i) : velocity k 1 E R p i = 0 := hp.2 i
   have a := q 0

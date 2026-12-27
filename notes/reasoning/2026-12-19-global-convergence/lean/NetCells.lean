@@ -14,7 +14,7 @@ theorem cells (band : Band k n) (lb : 1/5 ≤ k 1) (lo : 32 ≤ n) (hi : n ≤ 6
     (assoc : 20 ≤ k 5*E) (hp : Growth.PositiveSteady k 1 E R p) :
     24/100*R ≤ V p ∧ V p ≤ 30/100*R ∧
     2/3*(k 8*E)*p 0 ≤ p 7 ∧ p 7 ≤ 6/5*(k 8*E)*p 0 := by
-  obtain ⟨mass,reg,adp,atp,supply,transfer,remove,output⟩ := budget band hp
+  obtain ⟨mass,reg,adp,atp,supply,transfer,remove,output⟩ := budget band.toRegion hp
   have a := hp.1 0
   have z := hp.1 1
   have t := hp.1 2

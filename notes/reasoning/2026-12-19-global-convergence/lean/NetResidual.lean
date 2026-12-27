@@ -9,32 +9,26 @@ open MeasureTheory
 variable {n : ℝ}
 variable {z v : Species}
 
-theorem filter_cost {a b : ℝ} (X Y : ℝ) (ha : 0 ≤ a) (hb : a ≤ b) :
-    a*Y*(X-Y) ≤ b/2*X^2 := by
-  linarith only [mul_nonneg ha (sq_nonneg (X-Y)),mul_nonneg ha (sq_nonneg Y),
-    mul_le_mul_of_nonneg_right hb (sq_nonneg X)]
-
-theorem residual (band : Band k n) (row : System k n x p z v) :
-    (1/n*Y z*Y v ≤ Y z*(X z-Y z+z 5)+(X z)^2/20+(U z)^2/60) ∧
-    (1/n*U z*U v ≤ U z*(Y z-U z+z 5)+(Y z)^2/60) := by
-  have pn : 0 < n := by linarith [band.big]
+theorem residual (band : Region k n) (row : System k n x p z v) :
+    (1/k 2*Y z*Y v ≤ Y z*(X z-Y z+(n/k 2)*z 5)+(U z)^2/24) ∧
+    (1/k 4*U z*U v ≤ U z*(Y z-U z+(n/k 4)*z 5)) := by
+  have pc := band.pos 2
+  have pf := band.pos 4
   constructor
-  · apply le_of_mul_le_mul_left _ pn
-    rw [row.atp]
-    have e : n*(1/n*Y z*(k 2*(X z-Y z)+k 3*(U z-Y z)+n*z 5-Y z)) =
-        Y z*(k 2*(X z-Y z)+k 3*(U z-Y z)+n*z 5-Y z) := by field_simp
-    rw [e]
-    linarith only [filter_cost (X z) (Y z) (sub_nonneg.mpr band.cl)
-      (show k 2-n ≤ 3 by linarith [band.cu]),filter_cost (U z) (Y z) (band.pos 3).le band.d,
-      mul_le_mul_of_nonneg_right band.big (sq_nonneg (X z)),
-      mul_le_mul_of_nonneg_right band.big (sq_nonneg (U z)),sq_nonneg (Y z)]
-  · apply le_of_mul_le_mul_left _ pn
-    rw [row.total]
-    rw [show n*(1/n*U z*(k 4*(Y z-U z)+n*z 5-U z)) =
-      U z*(k 4*(Y z-U z)+n*z 5-U z) by field_simp]
-    linarith only [filter_cost (Y z) (U z) (sub_nonneg.mpr band.fl)
-      (show k 4-n ≤ 1 by linarith [band.fu]),
-      mul_le_mul_of_nonneg_right band.big (sq_nonneg (Y z)),sq_nonneg (U z)]
+  · rw [row.atp,one_div,inv_mul_eq_div,div_mul_eq_mul_div,div_le_iff₀ pc]
+    have h : k 3*Y z*(U z-Y z) ≤ k 2*(U z)^2/24 := by
+      linarith only [mul_nonneg (band.pos 3).le (sq_nonneg (U z-2*Y z)),
+        mul_le_mul_of_nonneg_right band.release (sq_nonneg (U z))]
+    linarith only [h,sq_nonneg (Y z),
+      congrArg (fun s => s*(Y z*z 5)) (div_mul_cancel₀ n pc.ne')]
+  · rw [row.total,one_div,inv_mul_eq_div,div_mul_eq_mul_div,div_le_iff₀ pf]
+    linarith only [sq_nonneg (U z),congrArg (fun s => s*(U z*z 5)) (div_mul_cancel₀ n pf.ne')]
+
+theorem fraction (band : Region k n) :
+    n/k 2 ∈ Icc (0:ℝ) 1 ∧ n/k 4 ∈ Icc (0:ℝ) 1 := by
+  have pn : 0 < n := by linarith [band.big]
+  exact ⟨⟨(div_pos pn (band.pos 2)).le,(div_le_one (band.pos 2)).mpr band.cl⟩,
+    ⟨(div_pos pn (band.pos 4)).le,(div_le_one (band.pos 4)).mpr band.fl⟩⟩
 
 end Wide
 #print axioms Wide.residual

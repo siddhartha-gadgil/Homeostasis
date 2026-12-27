@@ -13,40 +13,27 @@ def work (L : Lin) (p a d g w c : ℝ) (z v : Species) :=
   p*(V z*V v)+c*(L z*L v)+w*(z 0*v 0)+p/8*(V z*V z)+
     a*(X z*X v)+d*(Y z*Y v)+g*(U z*U v)
 
-theorem moderate (band : Band k n) (row : System k n x p z v)
+
+theorem normal (band : Region k n) (row : System k n x p z v)
     (lu : 0 ≤ k 8*p 0) (uu : n*(k 8*p 0) ≤ 8) (ns : 0 ≤ k 8*x 6)
-    (pd : 0 ≤ k 5*p 3) (ud : k 5*p 3 ≤ 3/5)
-    (lg : 0 ≤ 1/n*(k 5*x 4)) (ug : 1/n*(k 5*x 4) ≤ 3) :
-    work (pick 5) ((1/n)^2) 8 (2*(1/n)) (3/2*(1/n)) (1/25) (3*(1/n)) z v ≤ 0 := by
+    (pd : 0 ≤ k 5*p 3) (ud : n*(k 5*p 3) ≤ 3/5*exitRate k)
+    (hr : 0 < R) (hx : x ∈ pool E R) (rx : 5/8*R ≤ x 4) :
+    work (pick 5) ((1/n)^2) 8 (2*(1/k 2)) (3/2*(1/k 4)) (1/25) (3*unitCost k R) z v ≤ 0 := by
   obtain ⟨d,g⟩ := residual band row
+  obtain ⟨pc,nu,hi,lo,la,ua⟩ := drive band hr hx rx pd ud
+  have pn : 0 < n := by linarith [band.big]
   have f := remainder band row lu uu ns 8 (by norm_num)
-  have h := capture band row pd
-  have q := panel lg ug (X z) (Y z) (U z) (z 5)
-  have l := (mixed (s := 1-3*(k 5*p 3)) (by linarith) (by linarith)
+  have h := capture band row pd pc.le
+  have q := panel (fraction band).1 (fraction band).2 nu hi lo (X z) (Y z) (U z) (z 5)
+  have l := (mixed (s := 1-3*(unitCost k R*(k 5*p 3)*n)) (by linarith) (by linarith)
     (1/n*V z) (z 5) (U z)).1
-  unfold medium at q
+  have e : n*(1/n) = 1 := by field_simp
+  unfold block at q
   unfold top at f
   unfold work
-  change _+3*(1/n)*(z 5*v 5)+_+_+_+_+_ ≤ 0
-  linarith only [q,l,d,g,f,h]
+  change _+3*unitCost k R*(z 5*v 5)+_+_+_+_+_ ≤ 0
+  linarith only [q,l,d,g,f,h,congrArg (fun t => t*(unitCost k R*(k 5*p 3)*V z*z 5)) e]
 
-theorem normal (band : Band k n) (row : System k n x p z v)
-    (lu : 0 ≤ k 8*p 0) (uu : n*(k 8*p 0) ≤ 8) (ns : 0 ≤ k 8*x 6)
-    (pd : 0 ≤ k 5*p 3) (ud : k 5*p 3 ≤ 3/5) (lg : 15/8 ≤ 1/n*(k 5*x 4)) :
-    work (total+pick 5) ((1/n)^2) 11 (3*(1/n)) (3*(1/n)) (1/25) (3*(1/n)) z v ≤ 0 := by
-  obtain ⟨d,g⟩ := residual band row
-  have f := remainder band row lu uu ns 11 (by norm_num)
-  have h := drive band row pd ud lg
-  have q := steep (X z) (Y z) (U z) (U z+z 5)
-  have l := (mixed (s := 1-3*(k 5*p 3)) (by linarith) (by linarith)
-    (1/n*V z) (U z+z 5) (U z)).2
-  unfold rapid at q
-  unfold top at f
-  unfold work
-  change _+3*(1/n)*((U z+z 5)*(U v+v 5))+_+_+_+_+_ ≤ 0
-  linarith only [q,l,d,g,f,h]
-
-#print axioms moderate
 end Wide
 #print axioms Wide.normal
 end
