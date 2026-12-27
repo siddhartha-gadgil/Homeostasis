@@ -80,3 +80,32 @@ a unique attracting equilibrium at each total. The target is free
 OmpR-P and growth is positive in this statement.
 
 Run `bash check_chemical.sh --tiles` from the Lean directory.
+
+## Counting dilution in the exit rate
+
+[Face.one_fiftieth](lean/FaceGrowth.lean) (namespace
+`GlobalEnvZ.Priced.Face`) proves global asymptotic stability at the
+equal centre for $m\ge1/50$, arbitrary positive association and
+transfer rates and arbitrary positive totals. More precisely
+`growth_global` needs $m\ge1/54$ and $m+I+J\ge1/50$.
+For $J\le3/100$, [slow_growth_exit](lean/FaceShift.lean) uses
+only the second condition and positive growth.
+
+The additional observation is that the first, fourth and fifth
+column hulls contain the pure complex axis at unit magnitude and
+all columns have complex coordinate of magnitude at most one.
+[FaceAxis](lean/FaceAxis.lean) checks these facts and proves
+nonexpansion of projection onto this axis. The generator of the
+projection step is minus the projection clearing the complex.
+This lets scalar loss contribute to the effective return coefficient
+after scaling the complex coordinate by $50J$.
+
+Indeed, the only case needing the new estimate has $J,g<1/50$
+and $L<3/4$. Scale to $J'=1/50$, $g'=50Jg$ and use an allowance
+$u=\max(0,(1-50J)(1/50-g)-I)$. The scaled return coefficient
+plus $u$ is nonnegative and $u<m$ since $g>0$ and $m+I+J\ge1/50$.
+The other coordinates absorb the same loss by the projection step.
+The remaining rate $m-u$ is strictly positive. Thus dilution, which
+removes both proteins in the complex, enters the stability test
+alongside the two chemical exits. This mathematical bound makes
+no claim about measured growth rates.
