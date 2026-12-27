@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo bcb1c7295720baaea64e8b60bee7f8a65fabed04/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 7ed5818275a8256213ee968f9ca0822ecbfa87e5/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -8956,19 +8956,36 @@ and \gc{lean/VariationSupport.lean\#L16}{minimality gives equality} with $T$.
 See \gc{lean/VariationFull.lean\#L10}{Variation.last\_full}.
 \end{proof}
 
-\begin{corollary}[Strictness at one concentration state]
-To \gc{lean/VariationRigidity.lean\#L35}{prove stability at $m>0$}, for each $M\ge m$ either establish
-stability directly or do the following for every candidate equilibrium-free minimal set at the fixed supplies.
-Choose $\Pi$ and one state there. For each eligible normalized direction above that state, find a test derivative
-as above, positive at that pair and nonnegative on the entire set of eligible pairs. The test may depend on the direction.
+\begin{corollary}[Strictness at one state or on binding directions]
+In coordinates $(a,z,t,h,c,r)$ with totals restored, write $d_b=e_c-e_r$ and $d_k=e_h-e_a$.
+Every probability satisfying the rank-one identities obeys
+\gc{lean/VariationReach.lean\#L83}{Binding.visible},
+$\int (z(d_b)^2+z(d_k)^2)\,d\mu>0$.
+To prove stability at $m>0$, for each $M\ge m$ either establish stability directly or choose a projection
+for each candidate equilibrium-free minimal set at the fixed supplies. Cover either
+\gc{lean/VariationRigidity.lean\#L35}{all eligible directions at one state} or
+\gc{lean/VariationInputTest.lean\#L14}{all pairs detecting at least one binding direction}
+across that set. Each covered pair needs a test derivative positive there and nonnegative on the entire
+set of eligible pairs. The test may depend on the pair.
 \end{corollary}
 \begin{proof}
-At the last failure, every continuous nonnegative test derivative has zero integral and vanishes throughout
-the support. Thus at each state in $T$ some single direction
-\gc{lean/VariationRigidity.lean\#L12}{annihilates all such derivatives simultaneously}, a contradiction.
+Call $v\in V$ invisible if $z(v)=0$ throughout the support. If also $z(Df(x)v)=z(u)$ there for fixed
+$u\in V$, subtract the constant-weight identities for $u$ and $v+u$ to obtain $\int z(u)^2\,d\mu=0$.
+Thus \gc{lean/VariationVisible.lean\#L21}{$u$ is invisible} by continuity. If both binding directions
+were invisible, the invisible space would therefore be invariant under the first-order reaction operator
+$L_0$, since \gc{lean/VariationBinding.lean\#L25}{$Df-L_0$} adds only dilution and binding terms.
+The \gc{lean/VariationReach.lean\#L22}{two binding columns} then give invisibility of $e_z-e_r$
+and $A(e_z-e_a)-Oe_r$. Apply $L_0$ to both and use $L_0e_r=0$ to obtain invisibility of
+$L_0e_a=A(e_z-e_a)$. This forces $e_r,e_z,e_a,e_h,e_c$ invisible, then $L_0e_z$ gives $e_t$,
+contradicting normalization. This proves the strict integral inequality.
+
+At the last failure every nonnegative test derivative vanishes throughout the support. By
+\gc{295_support.md}{projection}, some direction at each state
+\gc{lean/VariationRigidity.lean\#L12}{annihilates all such derivatives simultaneously}.
+By the strict inequality some support pair detects binding. Either covering thus gives a contradiction.
 \end{proof}
-The \gc{295_support.md}{support conclusion} covers every concentration state in the hypothetical recurrent
-regime without requiring every redistribution direction to occur. Finding the tests for arbitrary kinetics remains open.
+The \gc{296_binding.md}{joint constraint} on the transfer and removal associations gives no individual
+lower bound or estimate of experimental response size. Finding the tests for arbitrary kinetics remains open.
 Polarization of the \gc{294_measure.md}{rank-one identities} recovers cross terms. The next analytical result
 treats every minimal set and normalizes a Euclidean matrix measure to unit trace, which may require rescaling.
 
@@ -9012,14 +9029,9 @@ Push $e^{-\alpha|\tau|}zz^\top\,d\tau$ onto the adjoint base orbit and normalize
 $\alpha\sup_K\|P\|$. A weak limit as $\alpha\downarrow0$
 therefore gives the identity. Bounded propagation forward and backward on finite intervals makes the trace support invariant, hence equal to $K$ by minimality.
 
-The two binding reactions also enter this test. Put
-$d_b=e_c-e_r$ and $d_k=e_h-e_a$. The endpoint argument
-of Theorem~\ref{thm:entrainment} and compactness give
-\[
- \int_K d_b^\top\,dM\,d_b+\int_K d_k^\top\,dM\,d_k>0 .
-\]
-Indeed the integral over one time unit of the corresponding two squared adjoint components controls the initial squared norm uniformly on $K$. Thus both binding directions cannot
-simultaneously escape detection by this measure.
+The same binding argument applied to this matrix measure gives
+$\int_K d_b^\top\,dM\,d_b+\int_K d_k^\top\,dM\,d_k>0$
+by the constant-matrix identities and positivity.
 
 \Needspace{15\baselineskip}
 \subsection*{The least forcing needed to sustain a cycle}
