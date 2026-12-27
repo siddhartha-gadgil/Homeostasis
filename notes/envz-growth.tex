@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 7833613bf4e1ca2d612b66b3ba228da861438783/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo ddcc6a60162b3ca72555f3fa7371452b947558ff/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -9801,7 +9801,7 @@ ATP capture, autophosphorylation and total EnvZ change together with $b$, so the
 
 \begin{theorem}[Independent variation of both association rates]
 For $m>0$ use $1/m$ as the time unit, dividing all kinetic constants including $b,k$ by $m$.
-In these units assume positive rates and totals with $J=n\ge30$, $F\ge2n/5$, $n(D+F)/(CF)\le7/6$ and
+In these units assume positive rates and totals with $J=n\ge30$, $F\ge n/10$, $n(D+F)/(CF)\le7/6$ and
 \[
  A\le0.1,\quad B\le0.21,\quad K=N+O\le11,\quad 8\le O\le10 .
 \]
@@ -9819,9 +9819,9 @@ Omitting stars, the \gc{lean/NetBudget.lean\#L22}{equilibrium balances} give
 where $u=ka_*$ and $q=bp_*$. Put $L=n+U+1$. The first two balances imply $E\ge nTc$, so
 $(n+1)c\le3I/8$, $r\ge5I/8$ and \gc{lean/NetRatio.lean\#L13}{$nq\le3L/5$} by $qr=Lc$.
 The \gc{lean/NetRegime.lean\#L66}{inventory bound} also gives $r\ge5I/8$ on stationary support.
-If $nu\ge8$, then $y\le1.5nh$, hence $c\le2h\le0.42z$.
-As $F\ge12$, $n(D+F+1)/(CF)\le(7/6)(1+1/12)\le32/25$, so $nz\le(32/25)[(n+1)c+p]$.
-Thus $nc\le5p/4$ and \gc{lean/NetRatio.lean\#L40}{$nbI\le2L$}.
+If $nu\ge8$, then $y\le1.5nh$, hence $c\le1.9h\le0.399z$.
+As $F\ge3$, $n(D+F+1)/(CF)\le(7/6)(1+1/3)=14/9$, so $nz\le(14/9)[(n+1)c+p]$.
+Thus $nc\le15p/8$ and \gc{lean/NetRatio.lean\#L40}{$nbI\le3L$}.
 
 Write $V=-W=\Delta(y+h)$, $G=\Delta a$, $P=\Delta c$, $Q=Z+P$, $g=br$ and $s=ky$ at the current state.
 The \gc{lean/NetRaw.lean\#L20}{deviation equations} are
@@ -9832,15 +9832,17 @@ The \gc{lean/NetRaw.lean\#L20}{deviation equations} are
  \dot G&=BY+(K-B+u)X-(K+1+A+u+s)G-uV,&\dot P&=-gQ-q(V+P)-(U+n+1)P .
 \end{aligned}
 \]}
-Put $d=n/C$, $f=n/F$, $v=D/C$ and $\eta=vf$. Then $d+\eta\le7/6$ and $0<f\le5/2$.
-For $\beta,\gamma,e\ge0$ with $ef\le\beta$ the \gc{lean/NetResidual.lean\#L25}{combined upstream estimate} is
+Put $d=n/C$, $f=n/F$, $v=D/C$ and $\eta=vf$. Then $d+\eta\le7/6$ and $0<f\le10$.
+For $\beta\ge0$, $\gamma+\beta v\ge0$ and $ef\le\beta$ the \gc{lean/NetResidual.lean\#L25}{combined upstream estimate} is
 \[
  \beta Y\dot Y/C+(\gamma+\beta v)Z\dot Z/F
  \le \beta Y(X-Y+dP)+\gamma Z(Y-Z+fP)+\beta\eta ZP-e\eta(Y-Z)^2 .
 \]
 Indeed the exchange terms give $-\beta v(Y-Z)^2$ before using $e\eta\le\beta v$ and dropping dilution losses.
-For $nu\le8$ put $V_0=V/n$, $\lambda=1/(L+bI)$ and $\alpha=5$. Choose
-\gc{lean/NetNormal.lean\#L17}{$(\beta,\gamma,e)=(2,4/3,2)$} for $f\le1$ and $(1,11/(9f),1/f)$ otherwise. Take
+For $nu\le8$ put $V_0=V/n$, $\lambda=1/(L+bI)$, $i=\lambda L$, $j=\lambda g$ and $\alpha=5$. Choose
+\gc{lean/NetNormal.lean\#L17}{$(\beta,\gamma,e)=(2,4/3,2)$} for $f\le1$. Otherwise put $M=2-3i/2$ and take
+$(\beta,\gamma,e)=(3/2,(M-3\eta/2)/f,3/(2f))$. Although $\gamma$ can be negative,
+$(\gamma+\beta v)/F=M/n>0$ increases with $bI/L$. Use
 \[
  2\mathcal L=V_0^2+\alpha X^2+\beta Y^2/C+(\gamma+\beta v)Z^2/F+(10/3)\lambda P^2+G^2/25 .
 \]
@@ -9852,7 +9854,7 @@ Indeed allocate $V_0^2/8,V_0^2/4$ to the $X,G$ cross terms, whose coefficients h
 Use $uXG/25\le0.006(X^2+G^2)$ and $BX(Y-X)\le0.0525Y^2$.
 Of the initial $G^2$ loss of at least $9/25$, allocate $0.23$ and $0.01$ to the two
 \gc{lean/NetWidth.lean\#L21}{remaining cross terms}, using $|(K-B)/25-\alpha A|\le\alpha/10$ and $B/25\le0.0084$.
-Write $i=\lambda L$, $j=\lambda g$. Since $0\le\lambda nq\le3/5$,
+Since $0\le\lambda nq\le3/5$,
 $|1-(10/3)\lambda nq|\le1$. Bounding the mixed $V_0P$ term by $(V_0^2+P^2)/2$ gives
 \[
 \begin{aligned}
@@ -9863,13 +9865,13 @@ $|1-(10/3)\lambda nq|\le1$. Bounding the mixed $V_0P$ term by $(V_0^2+P^2)/2$ gi
 \]
 The \gc{lean/NetDrive.lean\#L21}{weight $\lambda$} keeps $(i,j)$ in the triangle with vertices
 $(1,0),(0,5/8),(0,1)$ because $5I/8\le r\le I$. Cross it with $d,\eta\ge0$, $d+\eta\le7/6$ and one segment per case.
-First vary $0\le\gamma f\le4/3$ with fixed weights, then $2/5\le e\le1$ with $\beta=1$, $\gamma=11e/9$, $\gamma f=11/9$.
-Completing squares in $X,P,Z$ at the \gc{lean/NetPanel.lean\#L31}{36 product vertices} leaves a nonnegative multiple of $Y^2$ at each.
-The form is affine in each factor separately, so \gc{lean/NetNormal.lean\#L31}{interpolation} suffices.
+The segment is $0\le\gamma f\le4/3$ with fixed weights for $f\le1$, and $1/10\le1/f\le1$ otherwise.
+Completing squares in $X,P,Z$ at the \gc{lean/NetPanel.lean\#L38}{36 product vertices} leaves a nonnegative multiple of $Y^2$ at each.
+The form is affine in each factor separately, so \gc{lean/NetNormal.lean\#L47}{interpolation} suffices.
 
-For $nu\ge8$ we have $ng/L\le2$. Take
+For $nu\ge8$ we have $ng/L\le3$. Use $(\beta,\gamma,e)=(300,20,30)$ and
 \[
- 2\mathcal L=V^2+1400X^2+300Y^2/C+(180+300v)Z^2/F+(10n^2/(3L))P^2+wG^2
+ 2\mathcal L=V^2+1400X^2+300Y^2/C+(20+300v)Z^2/F+(10n^2/(3L))P^2+wG^2
 \]
 with $w=\min(150,O/u)$, $j_0=wu$.
 Put $\tau=0$ if $j_0=O$ and $100$ otherwise. Since $|1-10nq/(3L)|\le1$, the mixed terms in $V$ cost at most $7V^2/8+(nP)^2/2+200X^2+\tau G^2$ by squares.
@@ -9879,12 +9881,18 @@ Using $BYG\le G^2/3+Y^2/30$ and $w/3\le w-\tau$ gives the \gc{lean/NetPetite.lea
 \[
  \ell XG+wBYG\le550X^2+5Y^2+(w(K+1+A)+j_0-\tau)G^2.
 \]
-The coefficients of $YP,ZP$ have magnitudes $300d\le35n/3$ and $|180f+300\eta-10n^2g/(3L)|\le27n$.
-Thus these terms cost at most $2.8(nP)^2+70Y^2+80Z^2$.
-Again using $BX(Y-X)\le0.0525Y^2$ gives by \gc{lean/NetSpare.lean\#L26}{completing squares}
+The $YP$ coefficient satisfies $300d\le35n/3$. The $ZP$ coefficient $B_0=20f+300\eta-10n^2g/(3L)$ lies between
+$-10n$ and $(20/3+10\eta)n$. Squaring at the endpoints gives
+\gc{lean/NetSpare.lean\#L26}{$B_0^2\le(46/5)(11+23\eta)n^2$} for $0\le\eta\le7/6$.
+Thus the two terms cost at most $2.8(nP)^2+70Y^2+(11+23\eta)Z^2$.
+Again using $BX(Y-X)\le0.0525Y^2$ gives
 \[
- -\dot{\mathcal L}-V^2/8\ge650X^2+100Z^2+151.5Y^2-300XY-180ZY\ge0 .
+\begin{aligned}
+ -\dot{\mathcal L}-V^2/8\ge{}&650X^2+(9+7\eta)Z^2+(151.5+30\eta)Y^2\\
+ &-300XY-(20+60\eta)ZY\ge0
+\end{aligned}
 \]
+by \gc{lean/NetSpare.lean\#L39}{completing squares} in $X,Z$ at $\eta=0,7/6$ and interpolating.
 Either way stationarity forces zero mean square $V$, so
 \gc{lean/NetWhole.lean\#L11}{stationary polarization} gives stability.
 \end{proof}
@@ -9894,17 +9902,19 @@ so the mean cumulative time waiting for capture is $(D+F)/(CF)$. The \gc{320_eff
 retains the competitors. The \gc{lean/NetRegime.lean\#L32}{separate bounds $C,F\ge n$, $6D\le C$} suffice for the capture test,
 but $C=2n$, $F=2D$, $D\ge n$ also work with unbounded $D/C$, as do $C=0.95n$, $D=0.05n$, $F=n$.
 
-\begin{corollary}[Slower autophosphorylation at 35-fold OmpR excess]
-Under the theorem's kinetic bounds, if $30\le n\le38$, $2n/5\le F\le n/2$ and $I\ge35E$,
-\gc{lean/NetPhysical.lean\#L64}{global asymptotic stability} holds without a separate supply test.
+\begin{corollary}[Abundance and slow autophosphorylation]
+Under the theorem's kinetic bounds, \gc{lean/NetPhysical.lean\#L64}{$I\ge(8/3)FE$} suffices for global asymptotic stability.
+In particular, if $I\ge35E$, it suffices that $F\le105/8$ or that
+\gc{lean/NetPhysical.lean\#L92}{$30\le n\le38$ and $n/10\le F\le n/2$}.
 \end{corollary}
 \begin{proof}
-Since $nT\ge1+n/F\ge3$, we have $(n+1)E\le39E\le3nTI/8$.
+Since $F\ge3$, $FT\ge1+F/n\ge1+1/n$, giving the supply inequality in the first case.
+In the second, $nT\ge1+n/F\ge3$, so $(n+1)E\le39E\le3nTI/8$.
 \end{proof}
-In isolation autophosphorylation takes at least twice as long on average as transfer catalysis.
-This \gc{321_slow_phosphorylation.md}{limit on phosphate delivery} preserves enough free OmpR for the stability test
-without measuring either association rate, transfer dissociation, phosphorylation fraction or removal occupancy.
-The following prediction for concentrations requires faster autophosphorylation.
+The \gc{322_binding_weights.md}{abundance test} compares autophosphorylation with dilution.
+A slower kinase can preserve a free OmpR reserve even at fast downstream transfer.
+Neither association rate, transfer dissociation, phosphorylation fraction nor removal occupancy needs to be measured.
+These bounds alone give no specific output fraction. The following prediction requires faster autophosphorylation.
 
 \begin{corollary}[A narrower turnover range]
 Under the same kinetic assumptions, replace the supply inequality by
