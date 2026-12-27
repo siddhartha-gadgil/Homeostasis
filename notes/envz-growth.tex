@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 79d8e89ef6682be2250750a9c78f330ec2a1c79d/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 0a82f7a34bc82912b6f395a53c5a655b3e400280/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -9804,23 +9804,43 @@ Fix $m=1$, $E=3.2$, $I=500$ and
 \[
  (A,B,C,D,F,b,U,J,k,N,O)=(0.1,0.21,133,1,131,b,1,130,2,1,10).
 \]
-For \gc{lean/NetThreshold.lean\#L10}{every $b\ge10$} the equilibrium is globally asymptotically stable with uniform attraction on compact sets of nonnegative starts.
-At equilibrium $0.24\le(y_*+h_*)/I\le0.28$ and $h_*\ge19a_*$.
+For \gc{lean/NetAllTransfer.lean\#L43}{every $b>0$} the equilibrium is globally asymptotically stable, with uniform attraction on compact sets of nonnegative starts at each fixed $b$.
+For \gc{lean/NetThreshold.lean\#L33}{$b\ge10$}, also $0.24\le(y_*+h_*)/I\le0.28$ and $h_*\ge19a_*$.
 \end{corollary}
 \begin{proof}
-Omit stars. The \gc{lean/NetFixed.lean\#L24}{balances} give $z=t=c+p/131$, $1.1a+h=0.21z$, $bpr=132c$, $ay=6h$ and $y+h=130c-10h$.
-Thus $3c\le E$ gives $r\ge340$ and $p\le132c/3400$. Since $E\le3.21(c+p/131)+p$, we have $c\ge0.98$.
-Using $h\le0.21E$ yields $120\le y+h\le140$, hence $y\ge114$ and $h\ge19a$. Substitution gives
-\gc{lean/NetFixed.lean\#L38}{$300\le\lambda=130r/(132c)\le500$ and $100\le\nu=5/a\le700$}.
-Take $B_y=160$, which satisfies the reserve bound, and weights $(400000,500,500)$.
-Freeze only the explicit $b$ in the donor form at 10. The five pivots pass at the
+Omitting stars, the \gc{lean/NetFixed.lean\#L24}{equilibrium balances} give $z=t=c+p/131$, $1.1a+h=0.21z$, $bpr=132c$, $ay=6h$ and $y+h=130c-10h$.
+Thus $3c\le E$ gives $r\ge340$ and $p\le132c/(340b)$. For $b\ge10$,
+$E\le3.21(c+p/131)+p$ gives $c\ge0.98$. Using $h\le0.21E$ yields
+\gc{lean/NetFixed.lean\#L38}{$120\le y+h\le140$}, hence $y\ge114$ and $h\ge19a$.
+
+For $b\ge3/5$ the same balances give \gc{lean/NetMid.lean\#L9}{$99\le y+h\le140$, $300\le\lambda\le700$ and $80\le\nu\le900$}.
+Take $B_y=160$, which satisfies the reserve bound, and weights $(180000,440,460)$.
+Freeze the explicit $b$ in the donor form at $3/5$. The five pivots pass at the
 \gc{lean/NetFixedBox.lean\#L16}{eight corners} of the $(\lambda,\nu,y)$ box with $0\le y\le160$.
 \gc{lean/NetFixedBox.lean\#L24}{Affine interpolation} and the \gc{lean/NetFixedBox.lean\#L36}{nonnegative correction}
-$340\lambda(b-10)Q^2$ at $r=340$ finish the proof.
+$340\lambda(b-3/5)Q^2$ at $r=340$ prove \gc{lean/NetThreshold.lean\#L10}{stability in this range}.
+
+For $0<b\le3/5$, use $\mathcal L=(W^2+200P^2+16H^2+18000X^2+90Y^2+75Z^2)/2$.
+On stationary support $g=br\le300$ and $y\le160$.
+The balances \gc{lean/NetSlowRow.lean\#L11}{bound} $|130-200bp_*|\le130$ and $|32a_*-10|\le10$.
+Thus the mixed terms involving $W$ in $\dot{\mathcal L}$ are at most
+\gc{lean/NetSlow.lean\#L33}{$130|WP|+10|WH|\le13W^2/16+8450P^2+80H^2$}.
+Substituting the sensor and binding rows gives
+\[
+\begin{aligned}
+ -\dot{\mathcal L}-3W^2/16\ge{}&
+ (112+32y)H^2+23580X^2+(17950+200g)P^2+9900Z^2+12150Y^2\\
+ &-(1800+32y)XH-15750XY-11700YP-(9750-200g)ZP-9915ZY .
+\end{aligned}
+\]
+The same pivots pass at the \gc{lean/NetSlow.lean\#L14}{four corners} of $[0,300]\times[0,160]$ in $(g,y)$.
+\gc{lean/NetSlow.lean\#L21}{Interpolation} gives \gc{lean/NetSlowRow.lean\#L27}{$-\dot{\mathcal L}\ge3W^2/16$},
+so stationary polarization \gc{lean/NetAllTransfer.lean\#L11}{finishes the proof}.
 \end{proof}
-Here the \gc{315_fixed_transfer.md}{single-rate perturbation} keeps both supplies and all other kinetics fixed.
-The phosphorylation and occupancy bounds are predictions requiring no separate assays to apply the test.
-The illustrative cutoff is sufficient and carries no claim of a bifurcation or strain calibration.
+In this \gc{316_all_transfer.md}{single-rate perturbation} both supplies and all other kinetics stay fixed.
+Stability persists even as association weakens, without assuming stimulated phosphorylation.
+The split at $3/5$ serves the proof and $10$ suffices for the \gc{315_fixed_transfer.md}{concentration predictions}.
+Neither value identifies a bifurcation. The model example gives no uniform relaxation time across $b$ or calibration to a strain.
 
 \Needspace{15\baselineskip}
 \subsection*{How high can total phosphorylation rise?}
