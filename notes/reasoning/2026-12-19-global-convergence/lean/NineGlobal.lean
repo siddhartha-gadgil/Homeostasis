@@ -8,15 +8,17 @@ noncomputable section
 
 variable {k : Fin 11 → ℝ} {m E R : ℝ} {x : Species}
 
-theorem Witness.decay (hk : Witness k) (safe : hk.SafeAt x)
+theorem Witness.decay_shift (hk : Witness k) {u : ℝ}
+    (safe : ∀ y, 0 ≤ y → Flow.Safe hk.ball
+      (secant k x y - u • ContinuousLinearMap.id ℝ X : X →L[ℝ] X))
     (hx : Growth.PositiveSteady k m E R x) {y : ℝ → Species} {a b : ℝ} (hab : a ≤ b)
     (hd : ∀ t ∈ Icc a b, HasDerivAt y (velocity k m E R (y t)) t)
     (hn : ∀ t ∈ Icc a b, 0 ≤ y t) (ht : ∀ t ∈ Icc a b, envzCons (y t) = envzCons x) :
-    Real.exp (m*b) * gauge hk.ball (pick (y b-x)) ≤ Real.exp (m*a) * gauge hk.ball (pick (y a-x)) := by
-  let f := fun t => Real.exp (m*t) • pick (y t-x)
+    Real.exp ((m-u)*b) * gauge hk.ball (pick (y b-x)) ≤ Real.exp ((m-u)*a) * gauge hk.ball (pick (y a-x)) := by
+  let f := fun t => Real.exp ((m-u)*t) • pick (y t-x)
   have hf (t) (h : t ∈ Icc a b) : ∃ v : X → X, Flow.Safe hk.ball v ∧
       (∀ (c : ℝ) z, v (c • z) = c • v z) ∧ HasDerivAt f (v (f t)) t := by
-    let v := secant k x (y t)
+    let v := secant k x (y t) - u • ContinuousLinearMap.id ℝ X
     have hv := safe (y t) (hn t h)
     have hh : ∀ (c : ℝ) z, v (c • z) = c • v z := fun c z => map_smul v c z
     have he := difference k m E R (ht t h)
@@ -25,10 +27,16 @@ theorem Witness.decay (hk : Witness k) (safe : hk.SafeAt x)
     rw [hz,sub_zero] at he
     have hp : HasDerivAt (fun s => pick (y s-x)) (pick (velocity k m E R (y t))) t := by
       exact pick_deriv (hd t h) x
-    have hd' : HasDerivAt (fun s => Real.exp (m*s)) (Real.exp (m*t)*m) t := by
-      simpa using ((hasDerivAt_id' t).const_mul m).exp
+    have hd' : HasDerivAt (fun s => Real.exp ((m-u)*s)) (Real.exp ((m-u)*t)*(m-u)) t := by
+      simpa using ((hasDerivAt_id' t).const_mul (m-u)).exp
+    have he' : pick (velocity k m E R (y t)) =
+        v (pick (y t-x)) - (m-u) • pick (y t-x) := by
+      rw [he,sub_smul]
+      simp only [v,_root_.sub_apply,_root_.smul_apply,
+        ContinuousLinearMap.id_apply]
+      abel
     have hprod := hd'.smul hp
-    rw [he,smul_sub,mul_smul,sub_add_cancel,← map_smul] at hprod
+    rw [he',smul_sub,mul_smul,sub_add_cancel,← map_smul] at hprod
     exact hprod
   have hc : ContinuousOn f (Icc a b) := by
     intro t h
@@ -39,6 +47,14 @@ theorem Witness.decay (hk : Witness k) (safe : hk.SafeAt x)
     obtain ⟨v,hv,hh,hg⟩ := hf t (Ico_subset_Icc_self h)
     exact ⟨v,hv,hh,hg.hasDerivWithinAt⟩)
   simpa only [f,gauge_smul_of_nonneg (Real.exp_pos _).le,smul_eq_mul] using hs
+
+theorem Witness.decay (hk : Witness k) (safe : hk.SafeAt x)
+    (hx : Growth.PositiveSteady k m E R x) {y : ℝ → Species} {a b : ℝ} (hab : a ≤ b)
+    (hd : ∀ t ∈ Icc a b, HasDerivAt y (velocity k m E R (y t)) t)
+    (hn : ∀ t ∈ Icc a b, 0 ≤ y t) (ht : ∀ t ∈ Icc a b, envzCons (y t) = envzCons x) :
+    Real.exp (m*b) * gauge hk.ball (pick (y b-x)) ≤ Real.exp (m*a) * gauge hk.ball (pick (y a-x)) := by
+  have h := hk.decay_shift (u := 0) (x := x) (by simpa [Witness.SafeAt] using safe) hx hab hd hn ht
+  simpa using h
 
 theorem decay (hk : Certificate k) (hm : 0 ≤ m)
     (hx : Growth.PositiveSteady k m E R x) {y : ℝ → Species} {a b : ℝ} (hab : a ≤ b)
@@ -57,7 +73,9 @@ theorem pick_eq (ht : envzCons x = 0) (hp : pick x = 0) : x = 0 := by
   ext i
   fin_cases i <;> simp <;> linarith
 
-theorem attractor (hk : Witness k) (safe : hk.SafeAt x) (hm : 0 < m)
+theorem attractor_shift (hk : Witness k) {u : ℝ}
+    (safe : ∀ y, 0 ≤ y → Flow.Safe hk.ball
+      (secant k x y - u • ContinuousLinearMap.id ℝ X : X →L[ℝ] X)) (hm : u < m)
     (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E,R]) :
     Critical.Attractor k m E R x := by
   intro S hS _ z hz
@@ -69,11 +87,11 @@ theorem attractor (hk : Witness k) (safe : hk.SafeAt x) (hm : 0 < m)
     fin_cases i <;> simp [vec,pick] <;> fun_prop
   obtain ⟨p,hp,hmax⟩ := hS.compact.exists_isMaxOn ⟨z,hz⟩ hc.continuousOn
   obtain ⟨y,h0,hy,hd⟩ := hS.lift p hp
-  have h := hk.decay safe hx (by norm_num : (-1:ℝ) ≤ 0) (fun t _ => hd t)
+  have h := hk.decay_shift safe hx (by norm_num : (-1:ℝ) ≤ 0) (fun t _ => hd t)
     (fun t _ => hS.nonneg _ (hy t)) (fun t _ => (hS.totals _ (hy t)).trans tx.symm)
   rw [h0,mul_zero,Real.exp_zero,one_mul] at h
-  have he : Real.exp (m*(-1)) < 1 := Real.exp_lt_one_iff.mpr (by linarith)
-  have hle : d p ≤ Real.exp (m*(-1)) * d p :=
+  have he : Real.exp ((m-u)*(-1)) < 1 := Real.exp_lt_one_iff.mpr (by linarith)
+  have hle : d p ≤ Real.exp ((m-u)*(-1)) * d p :=
     h.trans (mul_le_mul_of_nonneg_left (hmax (hy (-1))) (Real.exp_pos _).le)
   have hz' : d z = 0 := by
     refine le_antisymm ((hmax hz).trans ?_) (gauge_nonneg _)
@@ -83,6 +101,11 @@ theorem attractor (hk : Witness k) (safe : hk.SafeAt x) (hm : 0 < m)
   apply pick_eq
   · rw [map_sub,hS.totals _ hz,tx,sub_self]
   · exact (gauge_eq_zero hk.body.absorbs (hk.body.compact.isVonNBounded ℝ)).mp hz'
+
+theorem attractor (hk : Witness k) (safe : hk.SafeAt x) (hm : 0 < m)
+    (hx : Growth.PositiveSteady k m E R x) (tx : envzCons x = ![E,R]) :
+    Critical.Attractor k m E R x := by
+  exact attractor_shift hk (x := x) (u := 0) (by simpa [Witness.SafeAt] using safe) hm hx tx
 
 #print axioms attractor
 
