@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 0d5d117464874375963f1906253d3e8b5c6693cc/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo df6c9d7e9aef85e83bd4ef4b57d40d7ba4999341/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -2965,31 +2965,64 @@ No counterexample to global convergence is known from these tests.
 
 \page{Can the circuit keep moving at constant output?}
 \label{sec:output}
-Measuring free output alone leaves the distribution of protein among complexes
-unknown. The mass balances nevertheless limit how much internal variation can
+Measuring free output alone leaves the distribution of protein among complexes unknown. The mass balances nevertheless limit how much internal variation can
 coexist with a nearly constant output.
 
-Free OmpR-P is a single observable. In principle, sensor states might
-continue to oscillate while this observable settles. The following
-\gc{31_output.md}{variance estimate} rules this out for the model of
-Section~\ref{sec:model}. It also controls the size of any sustained fluctuations.
+\begin{theorem}[Finite detection from free OmpR-P]
+Fix positive kinetics, dilution and supply totals. For every nonnegative start the full trajectory converges
+to the unique equilibrium $x_*$ if and only if $\dot y\to0$. Moreover there exist a finite set of offsets
+$T\subset[0,\infty)$ and $\epsilon>0$, common to all starts, such that for each trajectory and every sufficiently late $s$,
+\[
+ x(\tau)\longrightarrow x_*\quad(\tau\to\infty)
+ \quad\Longleftrightarrow\quad |y(s+u)-y(s)|\le\epsilon\quad(u\in T).
+\]
+\end{theorem}
+\begin{proof}
+On a compact invariant set of constant output put $Z=a+z$, $W=Z+t$, $L=ky$, $Q=N+O+m$ and $S=m(E+y)>0$. Eliminating the transfer flux with $\dot y=0$ gives
+\[
+\begin{aligned}
+ \dot a&=BZ+(N+O)h-(A+B+L+m)a,& \dot h&=La-Qh,\\
+ \dot Z&=Ca+DW+Oh+S-(C+D+m)Z,& \dot W&=FZ+Oh+S-(F+m)W .
+\end{aligned}
+\]
+For $\sigma=\pm1$ write $\bar v=\max(\sigma v)$. At the separate maxima,
+$\bar h\le\rho\bar a$ and $\bar a\le\alpha\bar Z$, with $\rho=L/Q$ and $\alpha=B/(A+B+m+m\rho)$.
+Eliminating $\bar W$ gives the \gc{lean/FlatBox.lean\#L27}{bound}
+\[
+ [(F+m)(C+D+m)-DF-((F+m)C+(F+m+D)O\rho)\alpha]\bar Z\le(F+m+D)\sigma S.
+\]
+For $\sigma=-1$ the right side is negative and $\bar Z\le0$, so the bracket is positive.
+Adding the \gc{lean/FlatBounds.lean\#L18}{two estimates} forces zero range for $Z$, hence for $a,h,W$.
+The output equation fixes $c$ and conservation fixes the remaining species. Thus \gc{lean/FlatOutput.lean\#L7}{constant output} on the limit set forces convergence.
+
+If $\dot y\to0$, every complete orbit in the limit set has constant output, hence
+\gc{lean/FlatLimit.lean\#L48}{converges to equilibrium}. Its constant output must equal $y_*$.
+Thus the whole limit set has constant output. Continuity gives the \gc{lean/FlatLimit.lean\#L73}{converse}.
+
+All paths eventually enter the box $[0,E+I+2]^8$ by relaxation of the totals. Around each converging start
+in the box, nearby starts also enter a local attracting ball. At any other start some later free output
+differs from its initial value, with a positive margin persisting nearby by continuous dependence.
+A \gc{lean/FlatRun.lean\#L117}{finite subcover} gives common offsets and tolerance. Apply this to late translates. Convergence makes all these differences small, proving
+\gc{lean/FlatRun.lean\#L163}{Flat.late\_samples}.
+\end{proof}
+The \gc{286_detection.md}{detector} supplies no numerical offsets, noise tolerance or common starting time.
+Early quiet readings and measurements of total phosphorylated OmpR cannot be used in this test.
+
+\textbf{Quantitative comparison.} The separate analytical \gc{31_output.md}{variance estimate}
+also covers zero growth and controls the size of sustained internal fluctuations.
 
 \Needspace{6\baselineskip}
 \begin{theorem}[Output variance controls internal variation]
-Fix compact positive ranges for the eleven rates and
-both totals, and let $0\le m\le m_{\max}$. There is a common finite $K$
-such that every invariant probability measure on the nonnegative
-class with those totals satisfies
+Fix compact positive ranges for the eleven rates and both totals, and let $0\le m\le m_{\max}$. There is a common finite $K$
+such that every invariant probability measure on the nonnegative class with those totals satisfies
 \[
  \sigma^2:=\sum_{j=1}^8\operatorname{Var}(x_j)
                   \le K\operatorname{Var}(y).
 \]
 In particular, convergence of $y$ implies convergence of the trajectory.
 \end{theorem}
-Indeed, if $y$ has a limit, it is constant on the compact limit set.
-Time averaging there gives an invariant measure, necessarily a point
-mass at an equilibrium by the estimate. Visiting arbitrarily small
-neighbourhoods of an attracting equilibrium implies convergence.
+Indeed, if $y$ has a limit, it is constant on the compact limit set. Time averaging there gives an invariant measure, necessarily a point
+mass at an equilibrium by the estimate. Visiting arbitrarily small neighbourhoods of an attracting equilibrium implies convergence.
 The closed boundary cases follow from the
 \gc{04_execution_trace.md}{boundary analysis}.
 
@@ -3016,24 +3049,19 @@ $t\ge0$, with norm at most $1/d$. Elimination yields
                      +k_2s-\frac{k_2k_{11}L}{s+K_h}.
 \end{aligned}
 \]
-At $s=m+\mathrm i\omega$, $\omega>0$, $G$ has nonnegative real part
-and imaginary part at least $\omega$. The parenthesis has real part
-at least $k_1$ and nonnegative imaginary part. The last term also
-has nonnegative imaginary part. Hence
+At $s=m+\mathrm i\omega$, $\omega>0$, $G$ has nonnegative real part and imaginary part at least $\omega$. The parenthesis has real part
+at least $k_1$ and nonnegative imaginary part. The last term also has nonnegative imaginary part. Hence
 $\omega\operatorname{Im}\mathcal P\ge(k_1+k_2)\omega^2$
-by conjugation for both signs. The spectral theorem for unitary time
-shifts on the invariant support gives
+by conjugation for both signs. The spectral theorem for unitary time shifts on the invariant support gives
 $[\dot a\,\mathcal P(s)\delta a]\ge(k_1+k_2)\|\dot a\|^2$.
 The flow there is complete and its time derivatives are bounded.
 
 \page{Recovering the slow fluctuations}
 \label{sec:slowmodes}
-Slow redistribution between nucleotide states is hard to detect in a short
-output trace. To complete the variance estimate we use the fact that the sensor
+Slow redistribution between nucleotide states is hard to detect in a short output trace. To complete the variance estimate we use the fact that the sensor
 tied up in these states must come from elsewhere in the same pool.
 
-Let $b_y=\|\delta y\|+\|\dot y\|$. Constants $K$ below may increase
-within the specified parameter ranges. Boundedness of $a,\dot a$ gives
+Let $b_y=\|\delta y\|+\|\dot y\|$. Constants $K$ below may increase within the specified parameter ranges. Boundedness of $a,\dot a$ gives
 $\|e\|+\|\dot e\|\le K b_y$. Since $s/(s+K_h)$ is bounded, the right
 side of the scalar equation has norm at most $K b_y$. Thus
 $\|\dot a\|\le K b_y$. This leaves the slow component of $a$
@@ -3054,50 +3082,40 @@ Conservation on the support gives
  \delta r\simeq-g_r\delta a,\qquad
  g_p=1+g_z+g_t+g_c+g_h,\quad g_r=g_c+g_h .
 \]
-Multiply $\dot c=k_6pr-(k_7+k_8+m)c$ by $\delta a$ and average.
-Use $pr-[p][r]=r\,\delta p+[p]\delta r$ and
+Multiply $\dot c=k_6pr-(k_7+k_8+m)c$ by $\delta a$ and average. Use $pr-[p][r]=r\,\delta p+[p]\delta r$ and
 $[\delta a\,\dot c]=-[\dot a\,\delta c]$ to obtain
 \[
  (k_7+k_8+m)g_c\|\delta a\|^2+
  k_6[(g_p r+g_r[p])(\delta a)^2]
  \le K b_y(\|\delta a\|+b_y).
 \]
-If $[y]$ is bounded below by a positive constant, so is $g_c$.
-For small $[y]$ the mean balances for $h,y+h$ give
+If $[y]$ is bounded below by a positive constant, so is $g_c$. For small $[y]$ the mean balances for $h,y+h$ give
 $[c]+[h]\le K[y]$, hence $[r]\ge I/2$. Since $g_r\le K[y]$ and
 $\delta a$ is bounded,
 \[
  [r(\delta a)^2]\ge [r]\|\delta a\|^2-
  K([y]\|\delta a\|+b_y)\|\delta a\|.
 \]
-Taking the cutoff for $[y]$ sufficiently small and using $g_p\ge1$
-gives $\|\delta a\|\le K b_y$ in both cases. Thus $\sigma\le K b_y$.
+Taking the cutoff for $[y]$ sufficiently small and using $g_p\ge1$ gives $\|\delta a\|\le K b_y$ in both cases. Thus $\sigma\le K b_y$.
 
-Finally, the field has mean zero and uniformly bounded Jacobian.
-Subtracting its value at $[x]$ and centring gives
+Finally, the field has mean zero and uniformly bounded Jacobian. Subtracting its value at $[x]$ and centring gives
 $\|\dot x\|\le K\sigma$, so $\|\ddot y\|\le K\sigma$.
-Invariance gives $\|\dot y\|^2=-[\delta y\,\ddot y]\le
-K\|\delta y\|\sigma$. Substitution and Young's inequality prove the
-theorem. \hfill$\square$
+Invariance gives $\|\dot y\|^2=-[\delta y\,\ddot y]\le K\|\delta y\|\sigma$. Substitution and Young's inequality prove the theorem. \hfill$\square$
 
 \page{Two further tests for sustained motion}
 \label{sec:tests}
-Changes in free OmpR-P and in its EnvZ complex affect the same total
-phosphorylated pool. We examine the evolution of paired perturbations and the
+Changes in free OmpR-P and in its EnvZ complex affect the same total phosphorylated pool. We examine the evolution of paired perturbations and the
 response when the total is imposed externally. Each test has limitations.
 
 \Needspace{6\baselineskip}
 \begin{proposition}[Limitation of a fixed area norm]
 
-In the closed class let $f$ be the field in flux time, $J$ its
-restricted Jacobian and $J^{[2]}$ the operator taking $u\wedge v$
-to $Ju\wedge v+u\wedge Jv$. A possible way to exclude oscillations
-is to make every infinitesimal area shrink. Even the weak inequality
+In the closed class let $f$ be the field in flux time, $J$ its restricted Jacobian and $J^{[2]}$ the operator taking $u\wedge v$
+to $Ju\wedge v+u\wedge Jv$. A possible way to exclude oscillations is to make every infinitesimal area shrink. Even the weak inequality
 \[
  \ell(J^{[2]})+b^\top f\le0
 \]
-can fail for every fixed norm with logarithmic norm $\ell$ and every
-constant $b$. The second term allows the norm to be multiplied by
+can fail for every fixed norm with logarithmic norm $\ell$ and every constant $b$. The second term allows the norm to be multiplied by
 $\exp(b^\top x)$.
 \end{proposition}
 
@@ -3105,8 +3123,7 @@ Use Section~\ref{sec:complex} with equilibrium amounts
 $(0.1,0.01,0.1,0.1,100,0.01,100,100)$ and
 $(q,d,i,n)=(0.01,0.001,1,10)$. Put $B_0=1/200$, $v=31/20$,
 $u=400v/3$, $w=3u/2$, $\tau=(1-B_0)/(uv)$.
-Take $j=1,-\tau$ with probabilities $\tau/(1+\tau),1/(1+\tau)$.
-Set $Z=T=C=1$ and
+Take $j=1,-\tau$ with probabilities $\tau/(1+\tau),1/(1+\tau)$. Set $Z=T=C=1$ and
 \[
  A=1+ju,\quad P=1+jw,\quad B=B_0+jv,\quad
  H=1-j(u+w)/1000,\quad R=3-B-H .
@@ -3115,16 +3132,13 @@ Both states lie in the positive class. Since $[j]=0$ and $[j^2]=\tau$,
 $[AB]=[PR]=1$ and $[f]=0$. The
 \gc{computations/verify_area.py}{exact determinant test} gives
 $\det(-[J]^{[2]})<0<\det(\mathrm{Id}-[J]^{[2]})$.
-Thus the mean area operator has a positive eigenvalue, contradicting
-the averaged inequality by convexity of $\ell$.
-The \gc{30_area.md}{quadratic balance} $[A\dot A]=0$ excludes this
-law from invariant measures. Estimates along trajectories remain possible.
+Thus the mean area operator has a positive eigenvalue, contradicting the averaged inequality by convexity of $\ell$.
+The \gc{30_area.md}{quadratic balance} $[A\dot A]=0$ excludes this law from invariant measures. Estimates along trajectories remain possible.
 
 \Needspace{6\baselineskip}
 \begin{proposition}[Response to externally imposed output]
 
-Prescribe $u=y_*(B-1)+h_*(H-1)$ externally and recover $R,B,P$
-from this identity and the totals. The autonomous law is $\dot u=C-H$.
+Prescribe $u=y_*(B-1)+h_*(H-1)$ externally and recover $R,B,P$ from this identity and the totals. The autonomous law is $\dot u=C-H$.
 For equilibrium amounts $(0.1,0.1,10,0.1,0.1,0.1,10,0.1)$ and
 $(q,d,i,n)=(10,0.1,0.1,0.1)$, the
 \gc{computations/verify_port.py}{linear transfer} $G$ from $u$ to $H-C$
@@ -3134,8 +3148,7 @@ satisfies
  G(s)=111.1/s+\OO(s^{-2})\quad (s\to\infty).
 \]
 \end{proposition}
-A nonnegative impulse response would give $|G(\mathrm i)|\le G(0)$.
-Moreover, for every $\gamma\ge0$, small periodic inputs can make
+A nonnegative impulse response would give $|G(\mathrm i)|\le G(0)$. Moreover, for every $\gamma\ge0$, small periodic inputs can make
 $[(u+\gamma\dot u)(H-C)]$ negative. The
 \gc{32_port.md}{forced response calculation} uses frequency one for
 $\gamma=0$ and high frequency otherwise. These inputs need not obey
@@ -3143,11 +3156,9 @@ the autonomous law.
 
 \textbf{Allowing memory.} Replace $u+\gamma\dot u$ by a linear filter
 $Mu$ with $\operatorname{Re}M,\operatorname{Im}M\ge0$ at positive
-frequencies. This includes sums of terms $s\tau/(1+s\tau)$ with
-positive weights and time constants. On closing the loop the mean
+frequencies. This includes sums of terms $s\tau/(1+s\tau)$ with positive weights and time constants. On closing the loop the mean
 $[(Mu)(H-C)]$ is nonpositive, since $H-C=-\dot u$.
-To prove the reverse inequality for all small forced oscillations
-would require $\operatorname{Re}(M\overline G)\ge0$.
+To prove the reverse inequality for all small forced oscillations would require $\operatorname{Re}(M\overline G)\ge0$.
 
 With amounts $(0.01,0.1,1,0.1,1000,10^{-4},10,10^4)$ and
 $(q,d,i,n)=(1,0.001,1000,0.1)$ the
@@ -3156,8 +3167,7 @@ $(q,d,i,n)=(1,0.001,1000,0.1)$ the
  \operatorname{Re}G(2\mathrm i)<-0.002,\qquad
  \operatorname{Im}G(2\mathrm i)<-0.014 .
 \]
-Both signs persist on an interval, excluding every nonzero rational
-filter in this family. The autonomous convergence question remains open.
+Both signs persist on an interval, excluding every nonzero rational filter in this family. The autonomous convergence question remains open.
 \page{A dilution bound independent of abundance}
 \label{sec:diameter}
 Growth removes all forms at the same fractional rate. This permits a test that remains useful when concentrations are uncertain and bounds based on the largest possible association flux would be large.
@@ -8764,6 +8774,11 @@ nonempty intersection by compactness, invariant by uniqueness of complete trajec
 in the set. This proves \gc{lean/AreaMinimal.lean\#L102}{Area.last\_obstruction}. Every forward limit set
 there is nonempty and invariant, so minimality gives \gc{lean/AreaMinimal.lean\#L65}{recurrence}.
 \end{proof}
+On this minimal set, \gc{lean/FlatSignal.lean\#L8}{Flat.recurring\_signal} gives two fixed levels $l<h$
+and a length $T>0$. Every complete trajectory there visits both $y<l$ and $y>h$ in every interval of length $T$.
+Indeed constant output would force stationarity. Choose two neighbourhoods with separated outputs.
+Minimality gives visits from every point, and finite-time continuity and compactness give a common time bound.
+
 The maximizing supplies can differ from the original ones. Thus the \gc{285_last.md}{conditional result}
 locates a possible loss of reproducibility across an EnvZ titration without assuming a finite upper dose.
 It establishes neither an actual failure nor periodicity. The following transverse, adjoint and matrix measure conclusions at fixed supplies are separate analytical arguments.
