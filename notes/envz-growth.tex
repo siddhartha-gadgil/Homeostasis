@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo c5e063ed776e911bb97ee014e8fa57f061b320ae/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo f0e11909787659a0e273e1be2f5cd3d9ea8f0e1e/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -3350,6 +3350,31 @@ $-Lj^2/2+(212L\eta^2-kD_0/2)X$.
 Since $424<21^2$ and $X=j=0$ determines the state by conservation,
 the \gc{lean/NetSlowCoreAbsorb.lean\#L61}{strict test} applies.
 \end{proof}
+
+\begin{theorem}[Uniform stability at sustained throughput]\label{thm:throughputuniform}
+Fix $A,B,C,D,F,N,O>0$ and $0<q\le M$. Under the same growth and
+initial-state conventions, \gc{lean/NetSlowCoreThroughUniform.lean\#L38}{one $\delta>0$}
+gives global asymptotic stability for all positive $b,U,k,E,I$ whenever
+\[
+ kmE\le M,\qquad q\le kJc_*\le M,\qquad 0<J<\delta .
+\]
+\end{theorem}
+\begin{proof}
+Since $c_*\le E$, $mq\le JM$. Thus for small $J$ we have $m\le1$ and $2Cm\le BO$.
+Writing $j_*=Jc_*$, use $Cz_*\ge j_*$, $Bz_*=(A+m)a_*+mh_*$,
+$Oh_*\le j_*$ and $ka_*y_*\le j_*(1+N/O)$ to obtain
+\gc{lean/NetSlowCoreMeanStock.lean\#L19}{$Bj_*\le2(A+1)Ca_*$ and
+$ky_*\le2(A+1)C(1+N/O)/B$}.
+The weighted balance at equilibrium now bounds $kT_*$ uniformly.
+Since $kP_*\le M+JkT_*$ and $kY$ depends only on the seven rates,
+choose \gc{lean/NetSlowCoreStockScale.lean\#L35}{$H\ge\max(1,kT_*,kM_0)$}
+uniformly. With $l=\min\{q/(8H),Bq/[2(A+1)C]\}$, $j_*\le(ka_*+m)y_*$
+gives $ky_*\ge l$. For $JH\le\min(q/2,Ol)$ and $J<D_0/(21C_0)$,
+$\eta\le J$ gives \gc{lean/NetSlowCoreThrough.lean\#L20}{the preceding test}.
+\end{proof}
+The \gc{376_uniform_throughput.md}{scaled synthesis and throughput bounds}
+allow unbounded protein totals and long-lived complexes, but positive growth
+must slow with delivery since $mq\le JM$.
 
 \begin{corollary}[Unit equilibrium flux]
 At $m=0$ set all kinetic rates except $U,J$ to one.
@@ -21925,7 +21950,9 @@ cannot select a different final output. The same theorem allows the transfer com
 repeatedly before one encounter delivers phosphate. Theorem~\ref{thm:jointsmallflux} allows unequal sensor rates
 and arbitrarily long-lived transfer complexes when effective delivery and scaled flux capacity
 are sufficiently small. The cutoff imposes no independent ceiling on either protein total.
-Theorem~\ref{thm:transferstock} also permits sustained equilibrium flux through a growing pool of transfer complexes. Neither convergence nor a high delivery probability alone guarantees a large free output.
+Theorem~\ref{thm:throughputuniform} also covers sustained scaled equilibrium flux
+through a growing pool of transfer complexes when scaled sensor synthesis is bounded.
+In this regime dilution must slow with delivery. Neither convergence nor a high delivery probability alone guarantees a large free output.
 
 Changing inputs raise a separate question about memory. Theorem~\ref{thm:shared} gives agreement in all eight
 concentrations under shared changing growth and transfer kinetics when growth and delivery are sufficiently slow.
