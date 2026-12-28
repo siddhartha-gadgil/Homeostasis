@@ -55,3 +55,17 @@ the last and first contacts bracketing a prescribed outside interval.
 The lemma action_mono transfers a lower bound on that interval to the
 whole excursion. Neither this estimate nor absence of periodic orbits
 alone proves global convergence.
+
+## Update on regular points
+
+[Pass](lean/NetSlowCorePass.lean) now supplies the lower bound and the
+resulting contradiction for a regular point p. Assume speed bounded by
+M and a signed coordinate relative to p whose derivative is at least
+ρ > 0 within distance R, where squared speed is at least ρ².
+Set τ = R/(4M). After a visit within r < R/2 the next 2τ units of
+time stay within R. If 2r ≤ ρτ, the second half of this interval
+lies outside the open r-disk and costs at least ρ²τ. A visit after
+this interval forces ρ²τ ≤ Kr. Taking r sufficiently small excludes
+arbitrarily separated pairs of visits to every neighborhood of p.
+The application needs to identify projected stationary points and
+handle approach to the same stationary point in both time directions.
