@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 26c6f09cab3a985da0d06776a1bd2f63744cc63f/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 60c57bf4461baf123cc31ec1fe608ffc2e45a272/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -10479,6 +10479,55 @@ A varying concentration can stay on one side of its equilibrium value. For the c
 this weaker observation would imply convergence in the autonomous model. The amount $h$ counts OmpR-P bound to ADP-bound EnvZ,
 a pool distinct from both the free and total phosphorylated pools.
 
+\begin{indextheorem}[Crossings on invariant sets]\label{thm:corecross}
+For $m\ge0$ take a nonempty compact invariant set on the prescribed totals
+excluding the positive equilibrium. At $m=0$ require $I>Y$ and positive critical
+stock throughout. At one point $h$ and $\ell=kay$ are
+\gc{lean/NetSlowCoreBoundaryCore.lean\#L14}{both strictly above} their
+equilibrium values, and at another both are strictly below.
+At $m=0$, \gc{lean/NetSlowCoreBoundaryOutput.lean\#L9}{free OmpR-P}
+also takes values on both sides of $Y$, possibly at different times.
+\end{indextheorem}
+\begin{proof}
+Suppose $H=\Delta h\ge0$ there, with $\Delta$ denoting differences from equilibrium taken with either common sign. Put
+$q=F/(D+F)$ and $V=\Delta(y+h)$, $X=V+\Delta c$, $T=X+\Delta p$, $Z=T+q\Delta t$, $W=Z-(qC/B)\Delta(a+h)$.
+At a positive common maximum the \gc{lean/CrossRows.lean\#L60}{five rows}
+exclude contact even without dilution. In the $X$ equation the loss
+$-bp_*X$ is strictly negative and all other terms are nonpositive.
+This rules out equality successively for
+\gc{lean/NetSlowCoreBoundaryPeak.lean\#L7}{$V,Z,T,W$}. Thus all five are nonpositive.
+If $V=0$ anywhere, its derivative there forces $X=H=0$, then successive rows give $T=Z=W=0$ since $r=r_*>0$, implying \gc{lean/CrossContact.lean\#L8}{equilibrium}.
+
+Set $u=B(D+F+m)$, $v=BD$, $s=u+m(D+F+m)+C(F+m)$ and $\lambda ky_*=s(A+m)-uA>0$.
+At a maximum of $\Delta[s(a+h)+uz+vt-u(y+h)+\lambda h]$, \gc{lean/CrossBalance.lean\#L40}{substitution} gives
+$0=umV-KH+\lambda ka(V-H)$, with $Kh_*=um(E+y_*+h_*)$. For \gc{lean/CrossSides.lean\#L8}{$m>0$} this gives $V=0$.
+For \gc{lean/NetSlowCoreBoundaryJoint.lean\#L21}{$m=0$}, $K=0$ and $a>0$
+give $V=H$, hence again $V=0$. Both contradict exclusion of equilibrium.
+At both extrema $\ell=(N+O+m)h$, giving joint crossings.
+
+Now suppose $m=0$ and $y$ stays on one side of $Y$. Pass to a minimal
+compact invariant subset. Every trajectory there
+\gc{lean/NetSlowCoreBoundaryMinimal.lean\#L9}{returns arbitrarily late}
+to every neighbourhood of every point. The critical stock is monotone by
+its drift identity, hence constant by recurrence. Since $a>0$, this forces $y=Y$.
+Put $Z_1=a+z$, $W_1=Z_1+t$, $\alpha=qC/B$, $\beta=O/(N+O)$.
+The stock now reads
+\[
+ I-Y+\alpha a+(\alpha+\beta)h+qZ_1+(1-q)W_1 .
+\]
+Take separate maxima of the four readings $a,h,Z_1,W_1$.
+Substituting these maxima in the respective balances gives nonnegative
+right sides, since the off-diagonal coefficients are nonnegative.
+Their \gc{lean/NetSlowCoreBoundarySlack.lean\#L9}{weighted sum vanishes}
+with the displayed positive weights. Thus at a maximum of $Z_1$,
+the equality $(C+D)Z_1=Ca+DW_1+Oh$ forces all three other readings to
+attain their maxima too. Constant stock then
+\gc{lean/NetSlowCoreBoundaryFlat.lean\#L9}{makes all four constant},
+contradicting the excursions of $h$ on this subset.
+\end{proof}
+Thus in a closed preparation even one-sided free output excludes such
+persistent motion. This prediction does not require measurements of bound OmpR-P.
+
 \begin{indextheorem}[Joint excursions and delayed sampling]
 Fix positive rates, supplies and growth. There are finitely many nonnegative offsets and $d,\epsilon>0$ common to all nonnegative starts.
 At every sufficiently late base time, if the solution fails to converge, then for one offset both $h$ and its formation flux
@@ -10488,16 +10537,6 @@ Then convergence is equivalent to all reports being $\le\epsilon$, and also to a
 \end{indextheorem}
 \begin{proof}
 The compact limit set of a nonconverging solution has the prescribed totals and avoids equilibrium by local attraction.
-Suppose $H=\Delta h\ge0$ there, with $\Delta$ denoting differences from equilibrium taken with either common sign. Put
-$q=F/(D+F)$ and $V=\Delta(y+h)$, $X=V+\Delta c$, $T=X+\Delta p$, $Z=T+q\Delta t$, $W=Z-(qC/B)\Delta(a+h)$.
-At a positive common maximum the \gc{lean/CrossRows.lean\#L60}{five rows} give strictly negative derivative by dilution,
-since differences from neighbours and forcing by $H$ contribute nonpositively. Thus \gc{lean/CrossOrder.lean\#L32}{all five are nonpositive}.
-If $V=0$ anywhere, its derivative there forces $X=H=0$, then successive rows give $T=Z=W=0$ since $r=r_*>0$, implying \gc{lean/CrossContact.lean\#L8}{equilibrium}.
-
-Set $u=B(D+F+m)$, $v=BD$, $s=u+m(D+F+m)+C(F+m)$ and $\lambda ky_*=s(A+m)-uA>0$.
-At a maximum of $\Delta[s(a+h)+uz+vt-u(y+h)+\lambda h]$, \gc{lean/CrossBalance.lean\#L40}{substitution} gives
-$0=umV-KH+\lambda ka(V-H)$, with $Kh_*=um(E+y_*+h_*)$. Hence $V=0$, a \gc{lean/CrossSides.lean\#L8}{contradiction}.
-At both extrema $\ell=(N+O+m)h$, giving \gc{lean/CrossJoint.lean\#L16}{joint crossings}.
 Continuous dependence and local attraction give a \gc{lean/CrossSamples.lean\#L48}{finite subcover} of an absorbing box by
 converging starts and starts with strict excursions. Bounded speed and uniform continuity give
 \gc{lean/CrossDwell.lean\#L11}{positive duration}. Halve the common \gc{lean/CrossDetector.lean\#L15}{margin} to obtain
@@ -10602,7 +10641,8 @@ Then $|g|\le b(V)g+2a$ on the support, contradicting integration. Conversely eit
 Thus at failure a single pooled OmpR-P concentration would occur in the support with net delivery both above and below dilution demand.
 Two transient observations or finitely many moments cannot establish the required \gc{310_overlap.md}{stationary probability}.
 
-The following uniform statement including zero growth uses a separate analytical argument.
+The crossings on each invariant set are verified in Lean. The following
+common margin and window over parameter families still use analytical compactness.
 
 \begin{indexcorollary}[Crossing the removal complex level]\label{cor:crossings}
 Fix compact positive ranges of all kinetic rates and both totals and a compact nonnegative growth range. There exist $\eta,T>0$
@@ -10611,24 +10651,11 @@ relative to $ka_*y_*$ and, at zero growth, for $y$ relative to $Y$. The times ma
 \end{indexcorollary}
 Thus $\limsup h\le h_*$ or $\liminf h\ge h_*$ suffices for convergence even without assuming a limit for $h$. The argument provides no numerical window length or detection threshold.
 
-\textbf{Proof.} Consider a compact interior invariant set away
-from equilibria. Suppose $H=h-h_*\ge0$ throughout. By Theorem~\ref{thm:single}, $v=y+h-y_*-h_*\le0$. With $Q=(m\,\mathrm{Id}-M)^{-1}$, take invariant averages
-$[\,\cdot\,]$. The sensor balances and $J[c]=O[h]+m[y+h]$ give
-\[
- \begin{aligned}
- {}[a-a_*]&=Q_{az}(O[H]+m[v])-mQ_{aa}[H],\\
- a_*&=(OQ_{az}-mQ_{aa})h_*+mQ_{az}(E+y_*+h_*).
- \end{aligned}
-\]
-Consequently $[a]\le(a_*/h_*)[h]$. Since $y-y_*=v-H\le-H$, we have $[ay]<y_*[a]$ unless $H$ vanishes on the support. This contradicts the binding balance $[ay]=(a_*y_*/h_*)[h]$.
-If $H$ vanishes there, exponential decay for equal $h$ forces equilibrium by comparison from the past. For $H\le0$ reverse the inequalities. A one-sided flux forces one-sided $H$ by its
-scalar equation. At zero growth the identities yield $[a(y-Y)]=0$. A one-sided free output would therefore be constant on the support, excluded by Section~\ref{sec:anyspecies}.
-
-For uniformity, otherwise choose arbitrarily late intervals of length $2n$ missing one side by margin $1/n$, passing to a
+\textbf{Proof.} If uniformity fails, choose arbitrarily late intervals of length $2n$ missing one side by margin $1/n$, passing to a
 fixed observable and side. For each $n$ translate to the centres and take a limit segment in the omega set. Next pass to limiting
 parameters and an entire limiting trajectory. The threshold argument, common local basin and boundary barrier in the \gc{35_gap.md}{fluctuation proof} keep these omega sets uniformly
 away from the limiting equilibria. The closure of the limiting trajectory is therefore compact, invariant and interior by
-Section~\ref{sec:boundary}. Continuity of the positive equilibrium gives the forbidden one-sided inequality there. See the \gc{169_crossings.md}{crossing proof}.
+Section~\ref{sec:boundary}. Continuity of the positive equilibrium contradicts Theorem~\ref{thm:corecross} there. See the \gc{169_crossings.md}{crossing proof}.
 
 \Needspace{16\baselineskip}
 \subsection*{A negative index from varying OmpR-P binding alone}
