@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 725a7fe94d89ed652cdb7f413d2223ecafd66dd5/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 7226b6ecd8a866eff013bdb68f5f97a49df86922/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -140,7 +140,10 @@ two protein abundances and growth to vary independently. The
 rates of nucleotide exchange, autophosphorylation and the two
 routes out of the OmpR-P removal complex must be close to a common
 value. No rate comparison is needed for formation or breakdown of
-the transfer complex, or for binding of OmpR-P. For arbitrary
+the transfer complex, or for binding of OmpR-P.
+Theorem~\ref{thm:bindingfree} gives an explicit fourfold range of effective
+ATP binding when the other eight first-order rates coincide. Both associations,
+protein totals and growth remain free, subject to the closed threshold convention. For arbitrary
 positive rates global convergence over the entire range of
 growth rates and totals remains open.
 
@@ -5043,49 +5046,63 @@ These \gc{466_envelope.md}{maps} act on variations. They allow the active measur
 to change as either substrate becomes abundant while leaving the chemistry unchanged.
 Existence of suitable weights for general first-order rates remains open.
 
-\begin{theorem}[Enhanced ATP binding with unrestricted transfer association]
-Let $A=B=D=F=U=J=N=O=1$, $2\le C\le4$ and $kE\le2$.
-For every $b,I>0$ the positive equilibrium is
-\gc{lean/NetSlowCoreBoundaryHexGlobal.lean\#L19}{globally asymptotically stable}
+\begin{theorem}[Unrestricted associations over a fourfold ATP binding range]\label{thm:bindingfree}
+Let $A=B=D=F=U=J=N=O=1$ and $1\le C\le4$.
+For all $b,k,E,I>0$ the positive equilibrium is
+\gc{lean/NetSlowCoreBoundaryOrbitGlobal.lean\#L47}{globally asymptotically stable}
 from every nonnegative start at $m>0$. At $m=0$ require $I>C/k$,
-prescribe the totals and exclude the absorbing corner.
+prescribe the totals and exclude the absorbing corner. At fixed parameters attraction
+is uniform on compact sets of admissible starts.
 \end{theorem}
 \begin{proof}
-Use tangent coordinates $(X,p)$ with $X=(a,t,p-r-y-h,y,h)$, where $p-r-y-h=p+c$
-by conservation. For a pair of variations write $B_0$ for the ten minors within $X$
-and $L(w)$ for the five minors with first row $w$ and second row from $X$. Use
-the \gc{lean/NetSlowCoreBoundaryHexForms.lean\#L18}{integer forms} $q_1,q_2$ in
-\[
- Q_i=q_1(B_0)+q_2(L(w_i)),\qquad (w_0,w_1,w_2)=(p,r,p-r).
-\]
-These satisfy the \gc{lean/NetSlowCoreBoundaryHexWeights.lean\#L36}{area identities},
-and \gc{lean/NetSlowCoreBoundaryHexBounds.lean\#L57}{$Q_0>0$} since
-$x=(B_0,L(p))$ \gc{lean/NetSlowCoreBoundaryHexMinors.lean\#L68}{cannot vanish}
-on independent tangent pairs. Both transfer maps fix $X$, sending $(p,r)$ to
-\gc{lean/NetSlowCoreBoundaryHexReset.lean\#L39}{$(0,r-p)$} or
-\gc{lean/NetSlowCoreBoundaryHexReset.lean\#L46}{$(p-r,0)$}.
-Hence all three new values are bounded by the old $Q_2$, with convexity along
-each line since the minors vary affinely and the forms are positive definite.
+The preceding binding test permits \gc{lean/NetSlowCoreBoundaryTieAll.lean\#L22}{one exception}
+to strict decrease when that measurement ties another maximizer.
+Indeed on the compact transverse bundle of a hypothetical failure multiply all
+ordinary measurements by $1+\epsilon$, leaving the exceptional one unchanged.
+For sufficiently small $\epsilon>0$ ordinary maximizers still decrease.
+Otherwise \gc{lean/NetSlowCoreBoundaryTieCompact.lean\#L18}{compactness}
+and a fixed-index subsequence as $\epsilon\to0$ contradict strict decrease at
+a limiting maximizer. If the exception now maximizes, it previously won strictly
+since the maximum is positive. This \gc{lean/NetSlowCoreBoundaryTiePriority.lean\#L17}{priority rule}
+allows application of the finite maximum theorem after testing the binding maps.
 
-The stock estimate gives $ky\le C+(3/2+C/2)kE\le11$.
-At the eight vertices of $[2,4]\times[0,2]\times[0,11]$ for $(C,ka,ky)$,
-omit transfer association and dilution. For the resulting
-\gc{lean/NetSlowCoreBoundaryHexDerivative.lean\#L31}{derivatives},
-Lean verifies \gc{lean/NetSlowCoreBoundaryHexCorners.lean\#L18}{all 24 inequalities}
-using rational sums of squares, giving
+Use coordinates $(a,t,d,y,h,p)$ with $d=p-r-y-h=p+c$ on tangent vectors.
+For a pair let $x$ be their fifteen minors. Choose $p\mapsto p,0,d+y+h$
+for transfer, and independently send $(a,y,h)$ to one of
 \[
- -10Q_i'+\sum_j M_{ij}(Q_j-Q_i)\ge\|x\|^2,\qquad
- M=\begin{pmatrix}0&5&3\\1&0&1\\3&6&0\end{pmatrix}.
+ (a,y,h),\qquad (0,y-a,h+a),\qquad (a-y,0,h+y)
 \]
-For each maximizer the sum is nonpositive, giving strict decrease even at ties.
-\gc{lean/NetSlowCoreBoundaryHexCorners.lean\#L68}{Interpolation} and the transfer
-case of the preceding corollary finish the proof.
+for removal, keeping other coordinates fixed. Number the induced maps $T_i$
+on minors from zero with removal varying fastest. For $s=C-1$, $l=4-C$ set
+\[
+ Q_i=(T_i x)^\top(l^2D_0+2lsD_1+s^2D_2)(T_i x).
+\]
+The \gc{lean/NetSlowCoreBoundaryOrbitData.lean}{integer matrices} $D_j$
+\gc{lean/NetSlowCoreBoundaryOrbitForms.lean\#L33}{dominate the identity}.
+Thus $Q_0\ge9\|x\|^2>0$ on \gc{lean/NetSlowCoreBoundaryHexMinors.lean\#L68}{independent pairs}.
+These \gc{lean/NetSlowCoreBoundaryOrbitWeights.lean\#L37}{area measurements}
+are convex along binding lines since the minors vary affinely. Composition
+with any of the \gc{lean/NetSlowCoreBoundaryOrbitBinding.lean\#L23}{four binding maps}
+stays among the nine choices, so the maximum cannot increase.
+
+Let $Q_i'$ denote the \gc{lean/NetSlowCoreBoundaryOrbitRate.lean\#L37}{first-order derivative}
+at zero dilution. With the tabulated nonnegative multipliers $M_{ij}$ expand
+\[
+ 3\Bigl(-100Q_i'+\sum_j M_{ij}(Q_j-Q_i)\Bigr)
+\]
+in \gc{lean/NetSlowCoreBoundaryOrbitBlend.lean\#L38}{$l^3,l^2s,ls^2,s^3$} using $3=l+s$.
+The \gc{lean/NetSlowCoreBoundaryOrbitSign.lean\#L25}{36 exact square decompositions}
+bound every coefficient below by $\|x\|^2$ for $i\ne1$ and by zero for $i=1$.
+The sum is nonpositive at a maximizer and for $i=1$ equals $130(Q_0-Q_1)$.
+Thus \gc{lean/NetSlowCoreBoundaryOrbitGlobal.lean\#L18}{strict decrease} holds
+except possibly when $Q_1$ ties $Q_0$, as required.
 \end{proof}
-The \gc{467_transfer_free.md}{three measurements} remove both the $bE$ and
-regulator reserve conditions of the single metric. Transfer binding can be arbitrarily
-fast near the closed threshold or at low regulator dosage during growth. No output
-measurement is required. The bound $kE\le N+O$ compares maximal association per free
-OmpR-P with chemical exit from the removal complex. The eight fixed rates are illustrative.
+Effective ATP binding includes ATP concentration. Across this
+\gc{468_binding_free.md}{family} the productive ATP capture to ADP binding ratio
+$C/2$ runs from $1/2$ to $2$. Neither association speed, their ratio, regulator
+excess nor an output measurement enters the test. In particular the
+\gc{467_transfer_free.md}{earlier bound} $kE\le2$ is unnecessary.
+The eight equal first-order rates are a model assumption without joint experimental calibration.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
@@ -23887,7 +23904,8 @@ Theorem~\ref{thm:oneindex} reduces the unrestricted convergence question to one 
 the closed threshold, failure would force an unstable periodic response to arbitrarily weak modulation of OmpR-P binding to
 ADP-bound EnvZ. The test is conditional. Observing just the attracting response would leave the possibility of other responses unresolved.
 
-Lean verifies Theorem~\ref{thm:center} at equality. The size of the analytical neighbourhood in Theorem~\ref{thm:seven} is unknown. Theorem~\ref{thm:measured} gives a Lean-verified global asymptotic
+Lean verifies Theorem~\ref{thm:center} at equality and Theorem~\ref{thm:bindingfree}
+across the change in preference between productive ATP capture and ADP binding. The size of the analytical neighbourhood in Theorem~\ref{thm:seven} is unknown. Theorem~\ref{thm:measured} gives a Lean-verified global asymptotic
 stability test using matched measurements of abundance, equilibrium phosphorylation and kinetics. The cited measurements motivate
 the ranges but do not verify them together. Two turnover tests avoid an explicit growth bound and one also allows any ADP
 capture rate. A fourth test uses only growth, ADP release and OmpR-P removal kinetics. Each requires the equilibrium fraction at the
