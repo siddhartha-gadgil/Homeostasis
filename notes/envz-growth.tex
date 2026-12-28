@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 89f8bbf8c2472b7f0fba2f483751585a985b6fb5/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 22eb3ab9a25ff1a40e0854d8bd0472400d094e15/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -9602,8 +9602,50 @@ and at zero growth the preceding product estimate does so. This contradicts
 \gc{lean/NetSlowCoreAbundantInstant.lean\#L23}{excluding instantaneous transfer}.
 \end{proof}
 
-The remaining argument for Theorem~\ref{thm:finiteabundance}, including
-positive limiting $\ell$ and bounded $kE$, is analytical.
+\begin{theorem}[Arbitrary transfer kinetics under strong removal binding]
+Under the preceding bounds $P$, a common $L(P)>0$ gives $I>Y$ and the
+\gc{lean/NetSlowCoreAbundantDelayGlobal.lean\#L40}{same stability conclusion}
+for all $b,U,J>0$ if
+\[
+ I/E\ge L,\qquad kE>L,\qquad 3CF\le2(D+F)(C+D+F).
+\]
+\end{theorem}
+The ATP comparison holds if
+\gc{lean/NetSlowCoreAbundantDelayGlobal.lean\#L75}{$C\le F$ or $2D\ge F$}.
+Thus even a long transfer delay is allowed without comparing ADP release
+with removal catalysis or imposing a relative bound on removal dissociation.
+The cutoff remains existential.
+\begin{proof}
+Only $\ell>0$ remains in the pooled limit. Put $G=D+F$, $R=CF$,
+$T=Ft$ and $V=R(z+t+H)$. Reconstruct the
+\gc{lean/NetSlowCoreAbundantDelayFilter.lean\#L33}{delivery flux}
+$j=\lambda c/\tau$ for $\tau>0$ and $j=H/\ell$ otherwise. Then
+$H=\ell(1+\tau s)j$ and $T=(1+\ell s+\ell\tau s^2)j$.
+With $\mathcal M=s(s+C+G)+R$ the balances give
+\[
+ Z=ARa=sV+B(s+G)T,\quad sV=\mathcal M T-Rj,\quad
+ -Rd'=\mathcal M T+OV+R(Oa+md).
+\]
+The derivatives through $j'''$ and $T''$ are
+\gc{lean/NetSlowCoreAbundantDelayRead.lean\#L54}{continuous state readings}.
+\gc{lean/NetSlowCoreAbundantDelaySupply.lean\#L32}{Expanding} $Z(\mathcal M T+OV)$ and collecting total derivatives gives a
+\gc{420_delay_energy.md}{quadratic $S$} in $j,j',j'',T,T',V$ with
+\[
+ -\frac{d}{dt}\left(S+AR^2\int_0^d\phi(u)\,du\right)
+ =\sum_{i=0}^3 d_i(j^{(i)})^2+(T'')^2+OmV^2+AR^2(Oa^2+mad).
+\]
+Here $4\tau\le\ell$ and $(m+G)(m+C+G)\ge3R/2$ yield
+\gc{lean/NetSlowCoreAbundantDelayMargin.lean\#L28}{$d_0,d_1,d_2>0$ and $d_3\ge0$}.
+\gc{lean/NetSlowCoreAbundantDelayEnergy.lean\#L31}{Zero loss} forces all six readings and $a$ to vanish, hence zero storage.
+Storage may have either sign. The previous compactness argument excludes
+positive values using the past and
+\gc{lean/NetSlowCoreAbundantDelayDescent.lean\#L50}{negative values using the future}.
+Thus loss vanishes identically, and the balances
+\gc{lean/NetSlowCoreAbundantDelayExclude.lean\#L49}{exclude motion} as before.
+\end{proof}
+
+The following analytical argument for Theorem~\ref{thm:finiteabundance}
+also treats bounded $kE$ and rate comparisons outside the ATP test.
 
 \textbf{Retaining nucleotide delays.} Normalize $E=1$ as in the
 \gc{127_finite_abundance.md}{limiting argument}. The transfer
