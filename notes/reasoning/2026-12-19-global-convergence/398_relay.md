@@ -90,3 +90,14 @@ Together with the previous test, either F or J can be used in the
 last factor on the left. Thus at fixed positive growth the small
 sensor result holds uniformly even as J tends to infinity. The
 remaining issue for the full sensor axis is growth approaching zero.
+
+More precisely, in the fixed exchange window, [relay_failure](lean/NetSlowCoreAxisRelayFailure.lean)
+shows that any failure satisfies
+
+    m²(N+O) ≤ K E relayLimit(P),
+    relayLimit(P)=(M+P A₀)(M+P+P(1+P delayLimit(P))), M=P+4P².
+
+Indeed rapid growth already gives global stability above M. For the
+remaining positive growth rates use the last criterion with the
+window bounds. At zero growth the inequality is automatic. This is
+a necessary condition for failure, with no assertion of sharpness.
