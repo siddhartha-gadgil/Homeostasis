@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo ea1860d2826ab6050bb6505f45cae3bbda3254a7/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 90b6e82be248060ee24357259b8ef735501cbb35/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -9735,7 +9735,38 @@ Using $h'=y_0a+a_0y-h/\eta$ gives the
 $W=(\eta ah'-(1+\eta y_0)a^2/2-\eta^2(a')^2/2-Q)/(\eta a_0)$.
 \end{proof}
 
-\textbf{Retaining nucleotide delays.} The opposite sign remains analytical.
+\begin{proposition}[A two-sided test for phosphate delivery]
+The preceding normalized path is
+\gc{lean/NetSlowCoreAbundantFiniteTest.lean\#L34}{excluded} if continuous
+$V,\mathcal D$ on its closure satisfy
+\[
+ V'+\mathcal D\le(a+\eta a')y',\qquad
+ \mathcal D\ge0,\qquad \mathcal D=0\ \Longrightarrow\ j'=0 .
+\]
+Here $j$ is the delivery flux deviation, equal to $Ft$ for instantaneous transfer.
+\end{proposition}
+\begin{proof}
+Since $(W-V)'\ge\mathcal D$, complete
+\gc{lean/NetSlowCoreAbundantFiniteEnds.lean\#L29}{limits of time translates}
+at the two ends have constant $W-V$, respectively its infimum and supremum.
+Positive loss anywhere on either limit would force a fixed increase on a
+short interval of nearby translates by continuity and the mean value theorem.
+Thus \gc{lean/NetSlowCoreAbundantFiniteFlat.lean\#L36}{loss vanishes} on both.
+Constant delivery then fixes
+\gc{lean/NetSlowCoreAbundantFiniteRigid.lean\#L64}{$i,t,z,a$} successively
+by the stage equations. Conservation fixes $h$, and the positive absolute
+ADP-bound pool makes the binding equation determine $y$. The transfer rows
+and totals fix the remaining species. Hence both limits are
+\gc{lean/NetSlowCoreAbundantFiniteFixed.lean\#L51}{stationary and zero}.
+The two extrema coincide, so the
+\gc{lean/NetSlowCoreAbundantFiniteLimits.lean\#L54}{same argument} forces
+the original path to vanish, contradicting normalization.
+\end{proof}
+This test would detect even an excursion whose long-time averages agree
+with equilibrium. Establishing its differential inequality under the kinetic
+hypotheses remains open in Lean.
+
+\textbf{Retaining nucleotide delays.} The analytical proof uses a sign in the mean.
 As in the \gc{127_finite_abundance.md}{limiting argument}, counting ADP binding
 and dilution as exits from the two stages and $z,t$ gives a nonnegative
 response kernel $\mathcal L$ of integral one with $-(a+h)'=A(a-\mathcal L a)$.
