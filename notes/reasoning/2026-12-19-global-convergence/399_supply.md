@@ -73,3 +73,22 @@ For the rate-only criterion, [equilibrium balances](lean/NetSlowCoreAxisSupplyBa
 give (m+O)h*<Ft*=qz*, Bz*=(A+m)a*+mh* and K y* a*=Lh*.
 Consequently 2s h*<z* and 2Bs K y*<(A+m)L+m K y*. This proves
 the strict test even at equality in both rate conditions.
+
+## Explicit bounds at low growth
+
+Using y*≤min(R,FE/m) and max(s−1,0)≤s gives the
+[dosage criterion](lean/NetSlowCoreAxisSupplyDose.lean)
+
+    K(E+2(B/A) min(R,FE/m))(O+q₀) ≤ m(N+O+m).
+
+The unused positive term m K y* ensures strictness even at equality.
+As q₀≤F, a [simpler sufficient condition](lean/NetSlowCoreAxisSupplyLinear.lean)
+is
+
+    K(E+2(B/A)R)(O+F) ≤ m(N+O).
+
+Thus under proportional reduction of both totals, the range of
+possible failure shrinks at least linearly in the dosage scale. This
+needs no bound on ATP exchange, absolute ADP exchange speed or transfer
+kinetics. It does not control the limit of low EnvZ at fixed OmpR
+as sharply as the first criterion. Neither criterion covers zero growth.
