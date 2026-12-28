@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo d402341f788e0fa6f4407409e9e87bdd2dc8157b/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo c826d853cff9d8cb625398bafb3562416fe621af/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -59,6 +59,10 @@ global asymptotic stability at every positive growth rate, with
 both association and both transfer exit rates independently arbitrary. These results
 allow arbitrary starting totals at positive growth. At zero growth
 the conserved totals and an exceptional stationary mixture matter.
+For arbitrary fixed values of the seven rates, a planar excursion bound
+gives Lean-verified global asymptotic stability for sufficiently slow
+phosphate delivery, uniformly in OmpR abundance and transfer binding kinetics
+when the removal association rate times total EnvZ stays in a compact positive interval.
 For any positive kinetics and EnvZ total, Lean verifies global
 asymptotic stability at sufficiently slow growth with one cutoff
 for all positive OmpR totals up to and slightly above threshold.
@@ -259,8 +263,8 @@ kinetics. A ratio of regulator to sensor cannot locate that
 threshold.\\[5pt]
 Where does the phosphate supply slow down?
 & Slow acquisition by EnvZ and slow delivery to OmpR each
-give convergence regimes (Sections~\ref{sec:transfer}
-and~\ref{sec:uniformslow}).
+give convergence regimes (Theorem~\ref{thm:planarslow},
+Sections~\ref{sec:transfer} and~\ref{sec:uniformslow}).
 & Distinguish phosphorylation of the sensor from that of
 the regulator. The two steps can impose different limits
 on the time to a signal (Corollary~\ref{cor:risetime}).\\[5pt]
@@ -2940,8 +2944,9 @@ Neither test specifies output or settling time.
 Fix $k_1,\ldots,k_5,k_{10},k_{11}>0$ and $0<l\le M$. There are
 \gc{lean/NetSlowCorePlaneFailure.lean\#L41}{$\delta,K>0$} such that if
 $l\le k_9E\le M$, $k_8<\delta$ and global asymptotic stability fails
-under the preceding conventions, some nonsingleton compact invariant core embeds
-in the plane by $(u,c)=(y+h,c)$. On this core, with $X=(a,z,t,h)$,
+under the preceding conventions, some admissible compact invariant core is nonsingleton.
+\gc{lean/NetSlowCorePlaneFailure.lean\#L15}{Every such core} embeds
+in the plane by $(u,c)=(y+h,c)$. On each, with $X=(a,z,t,h)$,
 \[
  \|\Delta X\|_1\le Kk_8(|\Delta u|+|\Delta c|).
 \]
@@ -2956,7 +2961,7 @@ then force $k_7+k_8<L$ and $k_6I<L+k_6(E+H)$ with $H$ the first output ceiling.
 Since $k_6H\le(k_9H/l)k_6E$, we obtain
 \gc{lean/NetSlowCorePlaneLimit.lean\#L16}{$m+k_7+k_8+2k_6(E+I)\to0$}.
 
-On a nonsingleton core supplied by failure maximize
+On any admissible compact invariant core maximize
 $D_X^2-\lambda^2[(\Delta u)^2+(\Delta c)^2]$ with the same sensor norm and
 $\lambda=T_0(m+k_8)$. At a positive maximum the signed support $F$ of $D_X$
 satisfies $\partial F\le-QD_X$ as before. For sufficiently small $k_8$,
@@ -3051,10 +3056,8 @@ At positive growth periodicity forces the
 \gc{lean/NetSlowCoreCycleTotal.lean\#L24}{prescribed totals}, and at zero growth
 uniqueness prevents any encounter with $P_0$.
 \end{proof}
-The \gc{366_no_cycles.md}{exclusion} covers even oscillations hidden in bound complexes,
-uniformly in OmpR dosage and without comparing transfer catalysis to association.
-Damped transients remain possible. Nonperiodic complete dynamics and hence
-global stability in this wider range remain unresolved.
+The \gc{366_no_cycles.md}{exclusion} covers even oscillations hidden in bound complexes.
+To control injective trajectories we need a bound for approximate returns.
 
 \begin{theorem}[Quantitative Bendixson bound for excursions]
 In the compact-set criterion above take $S\ne\varnothing$ and assume also
@@ -3078,10 +3081,46 @@ Green's theorem gives nonpositive outward flux. Passing to the limit on the arc,
 its \gc{lean/NetSlowCoreFlux.lean\#L9}{outward flux} $d\int_a^b|\gamma'|^2\,dt$
 is therefore bounded by a constant times the chord length, at most $2r$.
 \end{proof}
-Thus \gc{367_excursions.md}{arbitrarily close returns} cannot bracket excursions
-with a fixed positive time above a fixed speed. Applying this to EnvZ--OmpR
-still requires cross bounds in the corrected chart and a lower bound on motion
-for excursions near a nonstationary accumulation point.
+
+\begin{theorem}[Slow delivery independently of transfer binding]\label{thm:planarslow}
+Fix $k_1,\ldots,k_5,k_{10},k_{11}>0$ and $0<l\le M$.
+There is a \gc{lean/NetSlowCoreConvergence.lean\#L9}{single $\delta>0$}
+such that for $l\le k_9E\le M$, $0<k_8<\delta$ and all remaining positive
+rates and totals, the positive equilibrium is globally asymptotically stable.
+For $m>0$ allow all nonnegative starts. For $m=0$ require $I>Y$ and
+the prescribed totals with $y<I$ or $p<E$ initially, excluding $P_0$.
+At fixed parameters attraction is uniform on compact sets of admissible
+starts, with Lyapunov stability relative to the prescribed class at zero growth.
+\end{theorem}
+\begin{proof}
+Assume failure and take the preceding cutoffs together. On each admissible core
+the two secant bounds applied in both orders at equal $v$ or equal $c$
+give the cross bounds for the \gc{367_excursions.md}{excursion estimate}.
+The inverse chart is Lipschitz by the sensor estimate, $D\le2(|\Delta v|+|\Delta c|)$ and
+conservation. Thus a zero of the projected velocity is
+\gc{lean/NetSlowCoreStationary.lean\#L12}{stationary} by taking difference
+quotients along a complete path through it. There is at most one such state.
+
+A nonconstant complete path would project to an injective curve.
+At any accumulation point in either time direction a nonzero velocity
+would give a signed coordinate speed $\ge\rho>0$ nearby.
+By bounded speed, after entering a sufficiently small disk of radius $r$
+at time $s$, the path stays in this neighbourhood for a fixed $2\tau>0$.
+If $2r<\rho\tau$, it lies outside the disk on $[s+\tau,s+2\tau]$.
+A visit after $s+2\tau$ would then \gc{lean/NetSlowCoreVisits.lean\#L10}{bracket an excursion}
+with \gc{lean/NetSlowCorePass.lean\#L43}{$\rho^2\tau\le Kr$}, impossible for arbitrarily small $r$.
+Thus both ends accumulate at the same zero. Visits from
+\gc{lean/NetSlowCoreEnds.lean\#L16}{opposite ends} now bracket any fixed short
+interval away from that zero with positive integrated squared speed, again impossible.
+This \gc{lean/NetSlowCoreLimit.lean\#L24}{excludes injective paths}.
+Hence \gc{lean/NetSlowCoreRigidity.lean\#L16}{every core reduces to the unique equilibrium},
+giving the stated stability by \lean{EnvZScarceSensor}{199}{class_global}.
+\end{proof}
+Even when capture of free OmpR and dissociation of the transfer complex
+both slow independently of delivery, initial phosphate allocation cannot
+select the final output. The cutoff is qualitative and gives no settling time.
+The analytical convergence test in Theorem~\ref{thm:slowtransfer} allows a
+wider range of removal kinetics.
 
 \page{All protein totals near equal rates}
 \label{sec:equal}
@@ -21640,7 +21679,8 @@ leading square-root term. It does not establish monotonicity at finite growth ra
 The amount of sensor that maximizes free OmpR-P is a dynamical prediction at every positive growth rate under
 Theorem~\ref{thm:seven}. Starting with different distributions of phosphate among the same proteins can change the transient, but
 cannot select a different final output. The same theorem allows the transfer complex to persist for a long time or to dissociate
-repeatedly before one encounter delivers phosphate. Neither convergence nor a high delivery probability alone guarantees a large free output.
+repeatedly before one encounter delivers phosphate. Theorem~\ref{thm:planarslow} allows unequal sensor rates when delivery is sufficiently slow
+and $k_9E$ stays between fixed positive bounds. Neither convergence nor a high delivery probability alone guarantees a large free output.
 
 Changing inputs raise a separate question about memory. Theorem~\ref{thm:shared} gives agreement in all eight
 concentrations under shared changing growth and transfer kinetics when growth and delivery are sufficiently slow.
