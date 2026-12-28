@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 3a5c9d1df3c0a19f7423a8150c3a6612f23b3c40/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 49ad3b3cb16ada2010478d1fb9a091a3952d95a7/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5970,8 +5970,8 @@ Put $Z=a+z+t+h$, $C_0=6+\rho$ and
 \]
 Since $4k\beta y\le A\rho/4$, differentiation gives
 \[
- \gc{lean/NetSlowCoreAxisDrainDrift.lean\#L22}{V'+dZ+2Oh\le mE+Jc},\qquad
- \gc{lean/NetSlowCoreAxisDrainDrift.lean\#L43}{W'+d(Z+c)+b_0pr/2\le m(E+2I)} .
+ \gc{lean/NetSlowCoreAxisDrainDrift.lean\#L41}{V'+dZ+2Oh\le mE+Jc},\qquad
+ \gc{lean/NetSlowCoreAxisDrainDrift.lean\#L49}{W'+d(Z+c)+b_0pr/2\le m(E+2I)} .
 \]
 Set $H_0=m(E+2I)/d$. For $E>2H_0$, at a
 \gc{lean/NetSlowCoreAxisDrainPeak.lean\#L28}{maximum of $W$} on a core,
@@ -5988,6 +5988,27 @@ in the centered comparison since $y_*/Y\le1/16$. It suffices that
 As $G_0(N+O)/k$ and $C_0$ are bounded in terms of $P$, reducing
 \gc{lean/NetSlowCoreAxisDrainUniform.lean\#L22}{$\epsilon(P)$} ensures this.
 \end{proof}
+
+\begin{corollary}[Scarce EnvZ and low free output]
+For the same $P$ there exists $\epsilon>0$ such that at $m>0$,
+$k\max(E,y_*)<\epsilon(N+O)$ gives
+\gc{lean/NetSlowCoreAxisFloorUniform.lean\#L22}{global asymptotic stability}
+for arbitrary OmpR totals.
+\end{corollary}
+\begin{proof}
+Write $L=N+O$. Along failures with $k\max(E,y_*)/L\to0$, the preceding theorem
+bounds $kI/L$ away from zero, hence $r_*\ge I-E-y_*\ge(I+E)/4$ eventually.
+Choose $d>0$ as above with $4d\le\eta$ by Theorem~\ref{thm:slowtransfer}.
+By Theorem~\ref{thm:centerdiss}, $mL\le C(P)kE$, so $2m\le d$ eventually.
+Since $16y_*\le Y$, the \gc{lean/NetSlowCoreAxisDrainDrift.lean\#L22}{first weighted inequality}
+gives $dZ_*\le mE+Jc_*$. The transfer balance gives $dp_*\le2Jc_*$, hence
+\gc{lean/NetSlowCoreAxisFloorFlux.lean\#L22}{$dE\le8Jc_*$}.
+But $Lh_*\le kEy_*$ and $Jc_*=(O+m)h_*+my_*$ imply
+\gc{lean/NetSlowCoreAxisFloorOutput.lean\#L21}{$dL\le8(O+m+C(P))ky_*$}, a contradiction.
+\end{proof}
+A large regulator pool may coexist with little free OmpR-P. The
+\gc{402_output_floor.md}{lower bound on output} applies only to hypothetical failures.
+At zero growth a positive equilibrium has $y_*=Y$, outside this small-output regime.
 
 \begin{theorem}[Two endpoint tests without a dosage ratio]\label{thm:relayend}
 Keep the preceding rate notation and $H$. Put
