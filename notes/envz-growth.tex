@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 027b6c9557417bcd50f65cc43950cc40670dd719/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo ad690892db734e18d96d4ae3f591f3475e33b82d/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -6278,17 +6278,18 @@ Now $k\beta Y\le P^5$, so absorbing the $wd$ term gives
 \end{proof}
 
 \begin{theorem}[A one-dimensional reduction for slow transfer]
-For the same $P$ there are $\delta,C_1>0$ depending only on $P$ such that at $m>0$,
+For the same $P$ there are $\delta,C_1,C_3>0$ depending only on $P$ such that at $m>0$,
 \[
-       \eta<\delta,\qquad U+J\ge C_1\eta
+       \eta<\delta,\qquad (U+J\ge C_1\eta\ \text{or}\ bE\ge C_3\eta)
 \]
-give \gc{lean/NetSlowCoreThinConeGlobal.lean\#L21}{global asymptotic stability}
+give \gc{lean/NetSlowCoreThinFreeGlobal.lean\#L23}{global asymptotic stability}
 from all nonnegative starts, with uniform attraction on compact sets at fixed parameters.
 When $\eta=J$, $b(r+p)\ge C_1\eta$ throughout every compact invariant core
-also suffices in place of the exit inequality.
+\gc{lean/NetSlowCoreThinConeGlobal.lean\#L21}{also suffices} in place of the parenthesized condition.
 \end{theorem}
 The \gc{393_cone_global.md}{chemical exit rate} may decrease linearly with effective delivery, even with arbitrarily fast nucleotide exchange.
-The alternative uses the free reactants, so protein totals alone cannot verify it.
+The \gc{394_free_global.md}{dosage test} allows long residence in the transfer complex
+without measuring either free reactant. Its constant may be large.
 \begin{proof}
 On putative failures as $\eta\to0$ we have $w=O_P(\eta)$.
 The \gc{392_linear_failure.md}{equilibrium balances} give $Z_*=O_P(wY)$, and $R=O(Y)$.
@@ -6314,9 +6315,19 @@ contradicting
 Hence the core is a \gc{lean/NetSlowCoreThinConeGraph.lean\#L23}{Lipschitz graph}
 over $u$ by conservation. At either endpoint $u'=0$, so every velocity vanishes.
 Uniqueness of equilibrium \gc{lean/NetSlowCoreThinConeCollapse.lean\#L23}{collapses the graph}.
+
+Finally, if only the dosage test holds among the two parameter comparisons,
+$C_3\ge C_1$ gives $\eta=J$. Set $h_0=m+J$, $q_0=1+C_1/2$.
+Since $m<C_0\eta$, choosing $C_3=64q_0^2(1+C_0)$ gives $bE\ge64q_0^2 h_0$.
+The cumulative peaks with input $mE+Jc\le h_0 E$ give
+\gc{lean/NetSlowCoreThinFreePeak.lean\#L45}{$Z=O_P(h_0 E)$}.
+For $\xi=64q_0^2h_0/(bE)$ the
+\gc{lean/NetSlowCorePool.lean\#L46}{minimum argument} for $(1-\xi)p+r-\xi c$
+then gives \gc{lean/NetSlowCoreThinFreeMin.lean\#L21}{$b(p+r)\ge2q_0h_0$},
+as required by the graph proof.
 \end{proof}
 The remaining analytical case of Theorem~\ref{thm:slowtransfer} therefore has
-positive growth with $m,k\beta a_*$ and $U+J$ all at most of order $\eta$.
+positive growth with $m,k\beta a_*,U+J,bE$ all at most of order $\eta$, while $bI$ can still be large.
 
 \Needspace{6\baselineskip}
 \begin{theorem}[Regulator reserve]
