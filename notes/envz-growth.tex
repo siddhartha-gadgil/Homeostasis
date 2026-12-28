@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 4235aa5864b4d9756e4b00a6e7a10d2cc9c3dd40/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 16dd325bb83227324f4840042146dacf4837fc23/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -6242,8 +6242,42 @@ $W$, positivity of $a$ forces $y=Y$. Since $\Delta W+\Delta y$ is a bounded line
 combination of these four deviations, \gc{lean/NetSlowCoreThinReconstruct.lean\#L31}{$R=O_P(dR)$},
 impossible for $R>0$ and small $d$. Transfer balance and conservation recover the remaining species.
 \end{proof}
-The remaining analytical case of Theorem~\ref{thm:slowtransfer} has
-$m\to0$ through positive values and $Q/Y\to0$ simultaneously.
+
+\begin{theorem}[Slow transfer relative to dilution and capture]
+For the same rate bounds $P$, there are $\delta,C_0>0$ depending only on $P$
+such that at $m>0$,
+\[
+ \eta<\delta,\qquad C_0\eta\le w:=m+k\beta a_*
+\]
+give \gc{lean/NetSlowCoreThinOffsetGlobal.lean\#L21}{global asymptotic stability}
+from every nonnegative start, uniformly on compact sets at fixed parameters.
+\end{theorem}
+Dilution and equilibrium capture weighted by the probability of catalytic removal
+among chemical exits can jointly meet this condition even when both rates vanish
+along a family. The \gc{391_offset_global.md}{explicit comparison factor} $C_0$ does not estimate adaptation times.
+\begin{proof}
+On a sequence of failures with $\eta\to0$, use $d,R$ as above, so $d\to0$.
+At either extremum of $W$, \gc{390_damped_recovery.md}{subtracting the equilibrium balance} gives
+\[
+ w\Delta W=k\beta a_*(\Delta W+\Delta y)+k\beta\Delta a(y-Y).
+\]
+Since $|\Delta W+\Delta y|=O_P(dR)$ and $0\le y\le2Y$, the
+\gc{lean/NetSlowCoreThinRecovery.lean\#L24}{same reconstruction} forces
+\gc{lean/NetSlowCoreThinNecessary.lean\#L21}{$wR<2k\beta Y|\Delta a|$}
+at one extremum if $R>0$.
+Subtract $\sigma\Delta(y+h)$ from each cumulative sensor deviation,
+where $\sigma=ka_* /(N+O+ka_*)$. This cancels the pooled output input
+in the complex row and leaves the common forcing
+\gc{lean/NetSlowCoreThinOffsetFlux.lean\#L20}{$\sigma(O\Delta h-J\Delta c)$},
+of magnitude at most $w|\Delta h|+\eta R$.
+Since differencing the first two shifted coordinates still gives $\Delta a$,
+the \gc{lean/NetSlowCoreThinOffsetPeak.lean\#L22}{peak inequalities} yield
+\gc{lean/NetSlowCoreThinOffsetBound.lean\#L23}{$|\Delta a|=O_P((\eta+wd)R)$}.
+Now $k\beta Y\le P^5$, so absorbing the $wd$ term gives
+\gc{lean/NetSlowCoreThinOffsetScale.lean\#L28}{$w<C_0\eta$}, a contradiction.
+\end{proof}
+Thus the remaining analytical case of Theorem~\ref{thm:slowtransfer} requires
+positive growth with both $m$ and $k\beta a_*$ at most of order $\eta$.
 
 \Needspace{6\baselineskip}
 \begin{theorem}[Regulator reserve]
