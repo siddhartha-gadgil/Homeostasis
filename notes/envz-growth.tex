@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 1e4f2e54d786847f7f0653cbd34847affd0218c9/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 1db9f0e85d5f248aff1dd5eaaa66d3363f44a1b3/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -9485,9 +9485,48 @@ different properties of a culture. The slow-growth tests in
 Sections~\ref{sec:slow} and~\ref{sec:unequal} can apply under
 different rate orderings.
 
-\textbf{Retaining nucleotide delays.} The
-\gc{127_finite_abundance.md}{proof} uses $E=1$ and the two
-transfer times of Section~\ref{sec:regulatorexcess}. The transfer
+\textbf{Compactness at rapid binding.}
+Suppose convergence fails along $I/E\to\infty$ and use the transfer times
+$\ell,\tau$ of Section~\ref{sec:regulatorexcess}. Write $j=Jc$, $e=(r/I-1)p$.
+The scarcity and slow-transfer theorems give $Y=O(E)$ and
+\gc{lean/NetSlowCoreAbundantReduction.lean\#L21}{$0<4\tau\le\ell=O(1)$}.
+The critical reading bounds $I-r=O(E)$ on admissible cores with equilibrium
+adjoined. Thus in the \gc{lean/NetSlowCoreAbundantLag.lean\#L42}{exact filter}
+\[
+ \ell[j+\tau(j'+mj)]=p+c+e
+\]
+both $e/E$ and $\Delta e/M$ vanish uniformly, where $\Delta$ denotes equilibrium
+displacement and $M>0$ its maximum absolute species value on the core.
+Abundant free acceptor also makes
+\gc{lean/NetSlowCoreAbundantDonor.lean\#L24}{$|\Delta p|+|\Delta c|=O(\ell M)$}
+when $m$ is bounded. Indeed $r,r_*\ge I/2$ and $p_*+c_*\le2\ell FE$,
+so one can absorb the $\Delta p$ term in $\Delta e$.
+
+Bound $A,B,C,D,F,N,O,m$ above by $P$, using the dilution test for $m$.
+The \gc{lean/NetSlowCoreAbundantBound.lean\#L29}{transfer peak estimate}
+bounds deviations in $bpr-Uc$ and $j$ by $2PM$. The product estimate then gives
+\gc{lean/NetSlowCoreAbundantProduct.lean\#L22}{$k|\Delta(ay)|\le5PM$}.
+Substitution bounds \gc{lean/NetSlowCoreAbundantVelocity.lean\#L22}{every velocity}
+by $10PM$, independently of $b,U,J,k$. Thus even rapid association cannot
+produce arbitrarily steep normalized excursions on a core. Extract
+\gc{lean/NetSlowCoreAbundantPath.lean\#L36}{complete paths} through a maximum,
+divide deviations by $M$ and pass to locally uniform limits.
+
+For $kE$ sufficiently large depending on the ranges and $0<\epsilon\le1$,
+put $x=\Delta a/M$, $v=\Delta y/M$, $d=x-v$. There is one
+\gc{lean/NetSlowCoreAbundantProjection.lean\#L21}{nondecreasing $1$-Lipschitz function}
+$\phi$ with $\phi(0)=0$ and $|x-\phi(d)|=|v-(\phi(d)-d)|\le\epsilon$ throughout.
+Indeed the product bound forbids simultaneous increases of $a,y$ by more than
+$\epsilon M$ once $\epsilon^2 k(a_*+y_*)>40P$.
+The \gc{lean/NetSlowCoreAbundantScale.lean\#L21}{steady sensor budget}
+ensures this since $E=O(a_*+h_*)$ and $(N+O+m)h_*=ka_*y_*$.
+Take the \gc{lean/NetSlowCoreAbundantEnvelope.lean\#L34}{upper envelope}
+of $a-(a-y-r_0)_+$ as functions of $r_0$, then center at equilibrium
+and rescale. These Lean estimates concern concentrations. The exclusion
+of nonconstant limiting paths below remains analytical.
+
+\textbf{Retaining nucleotide delays.} Normalize $E=1$ as in the
+\gc{127_finite_abundance.md}{limiting argument}. The transfer
 filter factors into exponential stages with mean times summing
 to $\ell$ and product $\ell\tau$. Together with $z,t$ these
 stages form a linear system receiving $Aa+m$. Counting both
@@ -9535,9 +9574,8 @@ the strict sign for every nonzero frequency. The perturbation
 argument of Theorem~\ref{thm:exchangeexcess} also gives the
 test for linearized modes.
 
-When $k$ diverges, free ADP-bound EnvZ and free OmpR-P cannot
-both remain abundant in the limit. Their normalized deviations
-become oppositely monotone functions of the deviation in $a-y$.
+When $k$ diverges, the graph estimate gives oppositely monotone
+limiting deviations as functions of the deviation in $a-y$.
 This gives the same integral sign for any positive multiplier
 length, including $\sigma$. Applying the frequency bound
 on expanding intervals with vanishing endpoint errors rules out
