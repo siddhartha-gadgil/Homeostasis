@@ -38,30 +38,30 @@ private theorem root {w v u E R : ℝ} (hw : 0 < w) (hu : 0 < u)
   exact ⟨a,E-w*a,R-v*a,ha',hp,pos_of_mul_pos_right (hm.symm ▸ mul_pos hu ha') hp.le,
     by ring,by ring,hm⟩
 
-theorem closed_exists (hk : Witness k) (he : 0 < E) (hr : Growth.Y k < R) :
+theorem closed_exists_pos (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : Growth.Y k < R) :
     ∃ x : Species, Growth.PositiveSteady k 0 E R x ∧ envzCons x = ![E,R] := by
-  have hp0 := hk.pos 0
+  have hp0 := hk 0
   let b := k 0/k 1
   let d := k 2*b/(k 3+k 4)
   let j := k 4*d/k 7
   let o := k 4*d/k 10
   let u := (k 6+k 7)*j/k 5
-  have hp2 := hk.pos 2
-  have hp4 := hk.pos 4
-  have hp9 := hk.pos 9
-  have hp1 := hk.pos 1
-  have hp3 := hk.pos 3
-  have hp5 := hk.pos 5
-  have hp6 := hk.pos 6
-  have hp7 := hk.pos 7
-  have hp8 := hk.pos 8
-  have hp10 := hk.pos 10
+  have hp2 := hk 2
+  have hp4 := hk 4
+  have hp9 := hk 9
+  have hp1 := hk 1
+  have hp3 := hk 3
+  have hp5 := hk 5
+  have hp6 := hk 6
+  have hp7 := hk 7
+  have hp8 := hk 8
+  have hp10 := hk 10
   have hb : 0 < b := by unfold b; positivity
   have hd : 0 < d := by unfold d; positivity
   have hj : 0 < j := by unfold j; positivity
   have ho : 0 < o := by unfold o; positivity
   have hu : 0 < u := by unfold u; positivity
-  have hl := threshold_pos hk
+  have hl := Growth.Y_pos hk
   obtain ⟨a,p,r,ha,hp',hr',hE,hR,hm⟩ := root
     (by positivity : 0 < 1+b+d+j+o) (v := j+o) hu he (sub_pos.mpr hr)
   let x : Species := ![a,b*a,d*a,p,r,j*a,Growth.Y k,o*a]
@@ -74,8 +74,7 @@ theorem closed_exists (hk : Witness k) (he : 0 < E) (hr : Growth.Y k < R) :
     unfold u
     field_simp
   have h₆ : k 8*a*Growth.Y k = (k 9+k 10)*(o*a) := by
-    rw [setpoint hk]
-    unfold o d b Lmax cap K
+    unfold o d b Growth.Y envzACRValue
     field_simp
   refine ⟨x,⟨?_,?_⟩,?_⟩
   · intro i
@@ -86,6 +85,11 @@ theorem closed_exists (hk : Witness k) (he : 0 < E) (hr : Growth.Y k < R) :
   · ext i
     fin_cases i <;> simp [envzCons,x] <;> linarith only [hE,hR]
 
+theorem closed_exists (hk : Witness k) (he : 0 < E) (hr : Growth.Y k < R) :
+    ∃ x : Species, Growth.PositiveSteady k 0 E R x ∧ envzCons x = ![E,R] :=
+  closed_exists_pos hk.pos he hr
+
+#print axioms closed_exists_pos
 #print axioms closed_exists
 end
 end GlobalEnvZ.Nine
