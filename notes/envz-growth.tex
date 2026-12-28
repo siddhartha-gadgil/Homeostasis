@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo e3972b20f9afc25a4e7ddfa47bde1dd00b14154e/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 203ab0852868d28b41b4ba06d042659323e30178/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -4792,10 +4792,35 @@ by $1/\rho$ and normalize. This gives both assertions since $DP[G]/\rho$ has bou
 For every $P$ the \gc{lean/NetSlowCoreBoundaryDual.lean\#L16}{maximum} of $\rho\,\sigma+DP[G]$ over these pairs
 is therefore nonnegative, contradicting the proposed test.
 \end{proof}
-The correction $P$ allows transient amplification of a protein redistribution. No uniform negative margin
-near equilibrium is required. Polynomial $P$ gives polynomial tests, but the
-\gc{458_moment_law.md}{argument} establishes neither a polynomial converse nor variance bounds for $\nu$.
-A certificate covering unrestricted kinetics remains open.
+
+\begin{corollary}[Weighted fluctuations and equality at a single level]
+On each compact physical parameter range as in Proposition~\ref{prop:variancegap} there is a
+\gc{lean/NetSlowCoreBoundaryMomentGap.lean\#L19}{common $\delta>0$} such that under failure,
+on any corresponding minimal boundary set $S$, every probability satisfying both preceding moment conditions obeys
+\[
+ \int \rho\,(x_i-q)^2\,d\nu\ge\delta\int\rho\,d\nu>0
+ \qquad(i=1,\ldots,8,\ q\in\mathbb R).
+\]
+Write $\mathcal B=\rho\sigma+DP[G]$. In the preceding convergence test it suffices, for one fixed species $i$
+and level $q$, to have \gc{lean/NetSlowCoreBoundaryZeroLevel.lean\#L54}{$\mathcal B\le0$ with equality only where $x_i=q$}.
+Alternatively, for some $\lambda\ge0$ it suffices that
+\gc{lean/NetSlowCoreBoundaryGapCriterion.lean\#L14}{$\mathcal B+\lambda\rho\,(x_i-q)^2<\lambda\delta\rho$}.
+\end{corollary}
+\begin{proof}
+Test with $P(x,v)=g(\phi_t(x))$ for a $C^1$ observable $g$, using a smooth flow extension along $S$.
+Since $D\phi_t(x)f(x)=f(\phi_t(x))$, differentiation under the integral on the compact section shows that
+\gc{lean/NetSlowCoreBoundaryBaseMean.lean\#L17}{$\int\rho\,g(\phi_t(x))\,d\nu$ is constant}.
+Every point of $S$ is recurrent. Integrate the \gc{lean/NetSlowCoreBoundaryEdgeSpread.lean\#L16}{finite sum bound}
+of Proposition~\ref{prop:variancegap} against $\rho\,d\nu$ and use this identity for each offset.
+Since $\int\mathcal B\,d\nu\ge0$, nonpositivity would force equality almost surely,
+\gc{lean/NetSlowCoreBoundaryZeroLevel.lean\#L13}{contradicting the gap} at the chosen level.
+Integrating the alternative inequality gives the same contradiction.
+\end{proof}
+Thus even without a numerical $\delta$, a certificate may allow equality at a fixed free OmpR-P
+concentration or a fixed level of any other species. The \gc{459_weighted_gap.md}{variance bound}
+concerns the normalized $\rho$-weighted concentration distribution, independently of assay noise.
+The \gc{458_moment_law.md}{argument} uses all $C^1$ tests. A converse for polynomial tests alone
+and a certificate covering unrestricted kinetics remain open.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
