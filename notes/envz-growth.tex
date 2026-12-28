@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 83db7f35c35b90750d30c9ade045c6d4efd0cd32/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo cae1e165e589879987e3e3118c46bfcf2f22e0b2/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -1488,16 +1488,9 @@ gives Lyapunov stability.
 \lean{EnvZCriticalGlobal}{231}{stable}.}
 
 \textbf{Uniform band on compact parameter ranges.}
-The \gc{184_critical_global.md}{Lean result} fixes the rates
-and $E$. Analytically one can choose the width uniformly on
-compact positive ranges of these parameters. The bounds in
-Theorem~\ref{thm:criticalestimate} can be chosen uniformly
-by taking the displayed choices over these compact ranges.
-The vector $v$ and weights $w$ vary continuously and stay
-strictly positive. The two compactness arguments on the unit
-sphere thus apply also on its product with the parameter set.
-This extends the band width without asserting uniform attraction
-as parameters vary.
+The \gc{184_critical_global.md}{fixed-rate proof} fixes $E$.
+Theorem~\ref{thm:movingband} below gives a common relative margin
+on compact positive ranges of rates and totals by a local projection argument.
 
 \subsection*{One growth cutoff down to arbitrarily little OmpR}
 If the OmpR total is below $Y$, even complete phosphorylation
@@ -10724,9 +10717,35 @@ At both stock extrema $k\beta a(Y-y)=m(E+I-W)\ge0$.
 For distinct extrema the left side would strictly increase and the right side could only decrease,
 \gc{lean/NetSlowCoreBoundaryIsolate.lean\#L31}{forcing equality of the states}.
 \end{proof}
-Thus small simultaneous shifts in kinetics, expression and dilution near saturation cannot sustain recurrent variation.
-The \gc{444_moving_threshold.md}{neighbourhood} is nonnumerical. The strictly subcritical limiting case
-and the full uniform sampling conclusion below still require analytical arguments.
+
+\begin{indextheorem}[Uniform relative band]\label{thm:movingband}
+On any compact set of positive kinetics and totals and nonnegative growth,
+one \gc{lean/NetSlowCoreBoundaryBand.lean\#L35}{dimensionless $\delta>0$} suffices for global asymptotic stability
+of the positive equilibrium whenever
+\[
+ m<\delta A,\qquad I<(1+\delta)Y .
+\]
+At positive growth all nonnegative starts qualify. At zero growth require $I>Y$, prescribed totals and exclusion of the absorbing corner.
+At each qualifying parameter attraction is uniform on compact sets of admissible starts.
+\end{indextheorem}
+\begin{proof}
+At a closed limit with $I<Y$, freeze the weighted absolute difference gauge of Theorem~\ref{thm:extendedglobal}.
+Its \gc{lean/NetSlowCoreBoundaryDamping.lean\#L9}{decay at the corner} dominates the stock of the absolute difference.
+Bound the derivative error by the gauge of the absolute perturbation in the difference of velocities.
+This avoids discontinuous sign choices at zero, so compactness of the fixed-total unit sphere preserves
+\gc{lean/NetSlowCoreBoundaryLoss.lean\#L9}{strict decrease} nearby.
+The same compact projection as in Lemma~\ref{lem:movingthreshold} traps invariant sets there.
+A positive \gc{lean/NetSlowCoreBoundaryDiameter.lean\#L25}{maximum diameter} would have to decrease, a contradiction.
+
+Together with \gc{444_moving_threshold.md}{threshold isolation}, this gives
+\gc{lean/NetSlowCoreBoundaryRegion.lean\#L27}{global stability locally in parameters}
+by the joint limit argument of Theorem~\ref{thm:criticalglobal}.
+On the compact remainder, if nonempty, $\max\{m/A,I/Y-1\}$ has a strictly positive minimum.
+\end{proof}
+Thus at sufficiently slow replacement relative to ADP release, failure would require a definite relative excess
+of OmpR over the moving set point. The \gc{445_uniform_band.md}{common margin} is existential.
+It gives neither a culture-specific cutoff nor a common settling time.
+The assembly of the uniform crossing statement below remains analytical.
 
 \begin{indexcorollary}[Crossing the removal complex level]\label{cor:crossings}
 Fix compact positive ranges of all kinetic rates and both totals and a compact nonnegative growth range. There exist $\eta,T>0$
@@ -10737,7 +10756,7 @@ Thus $\limsup h\le h_*$ or $\liminf h\ge h_*$ suffices for convergence even with
 
 \begin{proof}
 Take the closure of the union of the nonconverging trajectories' omega sets, retaining parameters and equilibria.
-Lemma~\ref{lem:movingthreshold} and the strictly subcritical argument in the \gc{35_gap.md}{fluctuation proof} ensure positive limiting equilibria.
+Theorem~\ref{thm:movingband} excludes closed limits at or below threshold, ensuring positive limiting equilibria as in the \gc{35_gap.md}{fluctuation proof}.
 Lemma~\ref{lem:movinggap} and the stock barrier then give the compact set required by Corollary~\ref{cor:completecross}.
 Apply the preceding transfer also to the closed slice for $y$ and choose the
 \gc{169_crossings.md}{window length} larger than all offsets.
