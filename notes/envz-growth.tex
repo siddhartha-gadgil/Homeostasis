@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 203ab0852868d28b41b4ba06d042659323e30178/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo f2366cd900769a27d662c3a7eac228e3c2f2f403/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -4821,6 +4821,56 @@ concentration or a fixed level of any other species. The \gc{459_weighted_gap.md
 concerns the normalized $\rho$-weighted concentration distribution, independently of assay noise.
 The \gc{458_moment_law.md}{argument} uses all $C^1$ tests. A converse for polynomial tests alone
 and a certificate covering unrestricted kinetics remain open.
+
+\begin{theorem}[Weighted area criterion]
+In the preceding setting let $W(x,v)$ be $C^1$, homogeneous of degree two in $v$ and unchanged by
+$v\mapsto v+\lambda f(x)$. Put $H=(f,Mv)$. For every moving state on the nonnegative prescribed class
+and every allowed transverse unit direction suppose
+\[
+ W>0,\qquad DW[H]\le0,\qquad DW[H]=0\ \Longrightarrow\ x_i=q
+\]
+for one fixed species and level. Then the positive equilibrium is
+\gc{lean/NetSlowCoreBoundaryAreaSafe.lean\#L36}{globally asymptotically stable}
+on the admissible domain, requiring $I>Y$ at zero growth.
+\end{theorem}
+\begin{proof}
+On the compact section above a candidate $S$, $W$ has positive minimum.
+A \gc{lean/NetSlowCoreBoundarySafeLog.lean\#L13}{regularized logarithm} gives a global $C^1$ test
+$P$ agreeing with $\tfrac12\log W$ nearby. Homogeneity and invariance along the velocity give
+\[
+ \gc{lean/NetSlowCoreBoundaryAreaFormula.lean\#L32}{\rho\sigma+DP[G]=\rho\,DW[H]/(2W)} .
+\]
+The preceding variance argument excludes failure, so Theorem~\ref{thm:openclosed} applies.
+On a compact parameter range the \gc{lean/NetSlowCoreBoundarySpeedFloor.lean\#L14}{compact set of candidate states}
+avoids rest points. Thus one may even \gc{lean/NetSlowCoreBoundaryAreaSafe.lean\#L20}{restrict the test}
+to $\rho\ge\epsilon$ for some common, unspecified $\epsilon>0$.
+\end{proof}
+
+\begin{proposition}[Instantaneous expansion at moderate phosphorylation]
+Let $m=0$, $b=100$, all ten other reaction rates one, $E=1401/10000$ and $I=126/25$.
+The positive equilibrium is globally asymptotically stable off the absorbing corner.
+Yet for every real $\lambda$ there is an \gc{lean/NetSlowCoreBoundaryInteriorTrial.lean\#L18}{interior moving state}
+and allowed direction with $\mathcal B_\lambda=\rho\sigma+\lambda f^\top Mf>0$.
+\end{proposition}
+\begin{proof}
+In order $(a,z,t,p,r,c,y,h)$ the
+\gc{lean/NetSlowCoreBoundaryTrial.lean\#L21}{equilibrium} is
+$(1/25,1/25,1/50,1/10000,4,1/50,1,1/50)$.
+The abundance ratio is about $36$, the phosphorylated fraction $17/84$ and the competition ratio $1/2$,
+so the \gc{176_competition.md}{competition test} establishes \gc{lean/NetSlowCoreBoundaryTrialStable.lean\#L18}{global stability}.
+
+For $\lambda\le1$, take $z=E$, $r=I$ and $v$ proportional to $(-1,-1,-1,1,-2,2,0,0)$.
+Then \gc{lean/NetSlowCoreBoundaryPulse.lean\#L28}{$\mathcal B_\lambda/E^2=(3bI-14)/2-19\lambda>0$}.
+For $\lambda\ge1$, take $r=I$, $p=E/1009$, $t=E-p$ and $v$ proportional to $(-1,0,0,0,0,0,-1,1)$.
+After normalization \gc{lean/NetSlowCoreBoundaryTrialSlope.lean\#L33}{$\sigma=-2$} and
+\gc{lean/NetSlowCoreBoundaryTrialSlope.lean\#L26}{$f^\top Mf>2\rho$}.
+Both directions preserve totals and are transverse. Move each state slightly toward equilibrium,
+project off the new velocity and renormalize. Strict positivity persists by continuity.
+\end{proof}
+The term $\lambda f^\top Mf$ corresponds to \gc{lean/NetSlowCoreBoundarySpeedSafe.lean\#L13}{adding $\tfrac\lambda2\log\rho$}
+to $P$ on the section. For $\lambda=1$, $\mathcal B_1/\rho$ is the instantaneous logarithmic growth of Euclidean area.
+This \gc{460_area_test.md}{constructed example} excludes every constant longitudinal coefficient alone
+for whole-class nonexpansion, even with abundant OmpR. State-dependent weights remain possible. The parameters illustrate a mathematical limitation and were not fitted to data.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
