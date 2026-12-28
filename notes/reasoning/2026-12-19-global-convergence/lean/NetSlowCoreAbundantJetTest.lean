@@ -62,19 +62,19 @@ theorem fixed_flux (c : Continuous X) (chain : Chain x X)
     exact eq 0 s pos
   rw [e,e,z,z,l]
 
-theorem exclude (h : System P L q v x) (pw : 1 ≤ P)
+theorem exclude_at {η : ℝ} (sign : firstSign η x) (h : System P L q v x) (pw : 1 ≤ P)
     (st : ∀ i, poolDrive q (reference v) 0 i = 0)
     (c : Continuous X) (chain : Chain x X)
     (link : ∀ t, exitFlux q (x t) = m*X (x t) 0+X (x t) 1)
     {p b : Vector} (pos : 0 < diagonal p b 1) (nn : ∀ i, 0 ≤ diagonal p b i)
     {K : ℝ} (pk : 0 < K)
     (prod : ∀ t, evaluate p (X (x t))*evaluate b (X (x t)) =
-      K*((x t 0+timeScale q v*deriv (fun s => x s 0) t)*deriv (fun s => x s 6) t)) :
+      K*((x t 0+η*deriv (fun s => x s 0) t)*deriv (fun s => x s 6) t)) :
     False := by
   have cv := (value_cont p b c).div_const K
   have cd : Continuous (fun z => diss p b (X z)/K) := by
     unfold diss evaluate; fun_prop
-  apply h.exclude pw (h.first_sign pw st) cv.continuousOn cd.continuousOn
+  apply h.exclude pw sign cv.continuousOn cd.continuousOn
     (fun z _ => div_nonneg (diss_bounds pos nn _).1 pk.le)
   · intro t
     refine ⟨_,(derivative p b chain t).div_const K,?_⟩
@@ -85,6 +85,17 @@ theorem exclude (h : System P L q v x) (pw : 1 ≤ P)
   apply fixed_path h pw st tr
   exact fixed_flux c chain link tr fun t => (diss_bounds pos nn _).2
     ((div_eq_zero_iff.mp (z t)).resolve_right pk.ne')
+
+theorem exclude (h : System P L q v x) (pw : 1 ≤ P)
+    (st : ∀ i, poolDrive q (reference v) 0 i = 0)
+    (c : Continuous X) (chain : Chain x X)
+    (link : ∀ t, exitFlux q (x t) = m*X (x t) 0+X (x t) 1)
+    {p b : Vector} (pos : 0 < diagonal p b 1) (nn : ∀ i, 0 ≤ diagonal p b i)
+    {K : ℝ} (pk : 0 < K)
+    (prod : ∀ t, evaluate p (X (x t))*evaluate b (X (x t)) =
+      K*((x t 0+timeScale q v*deriv (fun s => x s 0) t)*deriv (fun s => x s 6) t)) :
+    False :=
+  exclude_at (h.first_sign pw st) h pw st c chain link pos nn pk prod
 
 end PhaseJet
 #print axioms PhaseJet.exclude
