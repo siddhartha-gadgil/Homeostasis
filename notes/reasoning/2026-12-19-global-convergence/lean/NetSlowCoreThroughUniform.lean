@@ -35,11 +35,11 @@ theorem cap_seven (hk : ∀ i, 0 < k i) : capBound (seven k) M = capBound k M :=
   simp [seven,Cut.factor,Sensor.ratio,Critical.β]
 
 set_option maxHeartbeats 1600000 in
-theorem through_uniform (hk : ∀ i, 0 < k i) (pq : 0 < q) (pm : 0 < M) :
+theorem effective_through_uniform (hk : ∀ i, 0 < k i) (pq : 0 < q) (pm : 0 < M) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ j : Nine.Rates, (∀ i, 0 < j i) → seven j = seven k →
       ∀ E R m : ℝ, 0 < E → 0 < R → 0 ≤ m → (m = 0 → Growth.Y j < R) →
       ∀ v ∈ pool E R, velocity j m E R v = 0 → j 8*(m*E) ≤ M →
-      q ≤ j 8*(j 7*v 5) → j 8*(j 7*v 5) ≤ M → j 7 < δ → Cut.ClassGlobal j m E R := by
+      q ≤ j 8*(j 7*v 5) → j 8*(j 7*v 5) ≤ M → speed j E R < δ → Cut.ClassGlobal j m E R := by
   let B := max 1 (max (refCap k M) (capBound k M))
   have big : 1 ≤ B := le_max_left _ _
   have pb := zero_lt_one.trans_le big
@@ -76,6 +76,18 @@ theorem through_uniform (hk : ∀ i, 0 < k i) (pq : 0 < q) (pm : 0 < M) :
   rw [← band_seven j,eq,band_seven]
   exact s5
 
+theorem through_uniform (hk : ∀ i, 0 < k i) (pq : 0 < q) (pm : 0 < M) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ j : Nine.Rates, (∀ i, 0 < j i) → seven j = seven k →
+      ∀ E R m : ℝ, 0 < E → 0 < R → 0 ≤ m → (m = 0 → Growth.Y j < R) →
+      ∀ v ∈ pool E R, velocity j m E R v = 0 → j 8*(m*E) ≤ M →
+      q ≤ j 8*(j 7*v 5) → j 8*(j 7*v 5) ≤ M → j 7 < δ → Cut.ClassGlobal j m E R := by
+  obtain ⟨δ,p,run⟩ := effective_through_uniform hk pq pm
+  refine ⟨δ,p,?_⟩
+  intro j hj eq E R m he hr hm hy v hv steady syn low flow small
+  exact run j hj eq E R m he hr hm hy v hv steady syn low flow
+    (lt_of_le_of_lt (min_le_left _ _) small)
+
+#print axioms effective_through_uniform
 #print axioms through_uniform
 
 end

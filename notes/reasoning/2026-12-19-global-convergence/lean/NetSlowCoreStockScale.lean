@@ -35,8 +35,8 @@ set_option maxHeartbeats 1600000 in
 theorem scaled_stock (hk : ∀ i, 0 < k i) (hm : 0 ≤ m)
     (hv : v ∈ pool E R) (eq : velocity k m E R v = 0)
     (pj : 0 < k 7*v 5) (one : m ≤ 1) (slow : 2*k 2*m ≤ k 1*k 10)
-    (small : k 7 ≤ 1) (syn : k 8*(m*E) ≤ M) (flow : k 8*(k 7*v 5) ≤ M) :
-    k 8*stock v ≤ refCap k M ∧ k 8*stockCap k m E v ≤ capBound k M := by
+    (small : s ≤ 1) (syn : k 8*(m*E) ≤ M) (flow : k 8*(k 7*v 5) ≤ M) :
+    k 8*stock v ≤ refCap k M ∧ k 8*stockAt k m E s v ≤ capBound k M := by
   let f := 1/k 10
   let d := 1/k 0
   let g := (1+k 1*d)/k 2
@@ -76,12 +76,12 @@ theorem scaled_stock (hk : ∀ i, 0 < k i) (hm : 0 ≤ m)
   have stp : 0 ≤ stock v := by
     unfold stock mobile
     linarith only [p 0,p 1,p 2,p 7,p 6]
-  have j : k 8*(k 7*(v 5+stock v)) ≤ M+refCap k M := by
+  have j : k 8*(k 7*v 5+s*stock v) ≤ M+refCap k M := by
     linarith only [flow,st,mul_le_mul_of_nonneg_left small (mul_nonneg h8.le stp)]
   refine ⟨st,?_⟩
   have pfac := Cut.factor_pos hk
   have pa : 0 < b+g+d+f+f*Cut.factor k := by positivity
-  unfold stockCap capBound
+  unfold stockAt capBound
   dsimp only
   rw [← mul_div_assoc]
   apply div_le_div_of_nonneg_right _ (lt_min pb pf).le

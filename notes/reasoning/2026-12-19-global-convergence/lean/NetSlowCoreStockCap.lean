@@ -1,4 +1,4 @@
-import NetSlowCoreStock
+import NetSlowCoreStockSpeed
 namespace GlobalEnvZ.Crossing.Net.SlowCore
 open MeasureTheory Set Filter Topology
 noncomputable section
@@ -16,19 +16,22 @@ variable {c p r z y l a t : ℝ}
 
 variable {e h Y P U s : ℝ}
 
-def stockCap (k : Nine.Rates) (m E : ℝ) (v : Species) :=
+def stockAt (k : Nine.Rates) (m E s : ℝ) (v : Species) :=
   let f := 1/k 10
   let d := 1/k 0
   let g := (1+k 1*d)/k 2
   let b := (1+k 3*g)/k 4
   (f*Growth.Y k+(b+g+d+f+f*Cut.factor k)*
-    ((b+g)*m*E+(b+g+f)*(k 7*(v 5+stock v))))/min b f
+    ((b+g)*m*E+(b+g+f)*(k 7*v 5+s*stock v)))/min b f
+
+def stockCap (k : Nine.Rates) (m E : ℝ) (v : Species) := stockAt k m E (k 7) v
 
 set_option maxHeartbeats 1600000 in
 theorem stock_bound (hk : ∀ i, 0 < k i) (he : 0 < E) (hm : 0 ≤ m)
+    (hr : 0 < R) (sp : speed k E R ≤ s)
     (hv : v ∈ pool E R) (eq : velocity k m E R v = 0)
     (hs : Core k m E R S) (hw : m = 0 → ∀ z ∈ S, 0 < Critical.W k z)
-    (hu : u ∈ S) : stock u ≤ stockCap k m E v := by
+    (hu : u ∈ S) : stock u ≤ stockAt k m E s v := by
   let f := 1/k 10
   let d := 1/k 0
   let g := (1+k 1*d)/k 2
@@ -55,9 +58,9 @@ theorem stock_bound (hk : ∀ i, 0 < k i) (he : 0 < E) (hm : 0 ≤ m)
   obtain ⟨a,c⟩ := mobile_bounds pb pg pd pf n
   have nz : 0 ≤ loadX b g d f f z := add_nonneg
     ((mul_nonneg (add_pos (add_pos pb pg) pd).le (n 0)).trans a) (mul_nonneg pf.le (n 6))
-  have lim : mobile z ≤ (b+g)*m*E+(b+g+f)*(k 7*(v 5+stock v)) := by
+  have lim : mobile z ≤ (b+g)*m*E+(b+g+f)*(k 7*v 5+s*stock v) := by
     linarith only [eqz,mul_nonneg hm nz,mul_le_mul_of_nonneg_left
-      (mul_le_mul_of_nonneg_left (stock_peak hk hm hv eq hs hz) (hk 7).le)
+      (flux_peak hk hm he hr sp hv eq hs hz)
       (add_pos (add_pos pb pg) pf).le]
   have fac := Cut.factor_pos hk
   have lo : stock u*min b f ≤ loadX b g d f f u := by

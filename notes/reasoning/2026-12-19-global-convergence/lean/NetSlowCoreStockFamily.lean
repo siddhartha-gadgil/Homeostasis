@@ -45,7 +45,7 @@ theorem pair_eq {i j : ℝ} (pj : 0 < j) :
 
 theorem pair_cap {i j : ℝ} (pj : 0 < j) :
     stockCap (pairRates i j) 0 E (pairState i j) = 55+378*j := by
-  norm_num [stockCap,pairState,pairRates,stock,mobile,Growth.Y,envzACRValue,
+  norm_num [stockCap,stockAt,pairState,pairRates,stock,mobile,Growth.Y,envzACRValue,
     Cut.factor,Sensor.ratio,Critical.β,min_def]
   field_simp
   ring
