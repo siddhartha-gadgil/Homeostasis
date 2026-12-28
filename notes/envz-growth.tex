@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo af53215c311b3b4895fd862f6cd0dee783952eb7/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 3a5c9d1df3c0a19f7423a8150c3a6612f23b3c40/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -2376,7 +2376,7 @@ test including the equality case of the linear test.
 \proofs{\lean{EnvZCopySupply}{62}{supply_bound},
 \lean{EnvZCopySupply}{86}{gain_bound}.}
 
-\begin{theorem}[Linear dosage bound uniform in removal dissociation]
+\begin{theorem}[Linear dosage bound uniform in removal dissociation]\label{thm:centerdiss}
 With the preceding notation and $\beta=k_{11}/K$, put
 \[
  C_0=4+\frac{4k_3}{k_4+k_5+m},\qquad G_0=k_9\beta C_0(1+k_9Y/K).
@@ -5910,8 +5910,7 @@ from every nonnegative start, with uniform attraction on compact sets at fixed p
 This \gc{lean/NetSlowCoreAxisGlobal.lean\#L52}{verified regime} requires both low
 potential occupancy and OmpR scarcity relative to EnvZ. It concerns sensor excess,
 opposite to the abundance ordering in \cite{CI}. Depleting OmpR alone eventually
-meets both bounds, whereas reducing both proteins proportionally may not. The broader
-Theorem~\ref{thm:smallpool} remains analytical. See the \gc{397_regulator_axis.md}{detailed bounds}.
+meets both bounds, whereas reducing both proteins proportionally may not. The \gc{397_regulator_axis.md}{explicit bounds} will handle one case of the next theorem.
 \begin{proof}
 For $m>P+4P^2$ apply the \gc{lean/NetSlowCorePoolGlobal.lean\#L37}{dilution test}.
 Otherwise $Ft_*\le(2P+4P^2)(I+p_*)$, $z_*\le(P+T)t_*$ and $a_*\le Pz_*$,
@@ -5941,6 +5940,53 @@ At a peak of $|\Delta u|$, summing and using the delay bound gives
 \gc{lean/NetSlowCoreAxisPair.lean\#L27}{$mM+L\le L/4+(mM+5L/4)/2$}.
 Hence $M=0$, and the \gc{lean/NetSlowCoreAxisCore.lean\#L21}{remaining balances}
 force the equilibrium.
+\end{proof}
+
+\begin{theorem}[Scarce regulator at any sensor dosage]
+For the same rate bounds $P$ there exists $\epsilon(P)>0$ such that
+\[
+ kI<\epsilon(P)(N+O)
+\]
+implies $I<Y$ and \gc{lean/NetSlowCoreAxisRegulator.lean\#L21}{global asymptotic stability}
+of the positive equilibrium for every $m>0$ and every nonnegative start.
+Attraction is uniform on compact sets at fixed parameters.
+\end{theorem}
+Scarcity here is relative to the removal binding scale. OmpR may outnumber EnvZ,
+transfer kinetics are unrestricted and growth can be arbitrarily slow.
+At zero growth $I<Y$ places the system on the boundary branch.
+This \gc{401_regulator.md}{verified result} leaves only the scarce EnvZ side of
+Theorem~\ref{thm:smallpool} analytical. The cutoff has no physiological calibration.
+\begin{proof}
+The preceding test covers sufficiently small $I/E$. Otherwise $E+2I=O_P(I)$.
+Theorem~\ref{thm:slowtransfer} below handles sufficiently small $J$.
+Write $\rho=CF/[B(D+F)]$, $\tau=D/(D+F)$, $\beta=O/(N+O)$ and $b_0=bJ/(U+J)$.
+Choose $\epsilon$ small enough that $16I\le Y=A\rho/(k\beta)$ and a
+\gc{lean/NetSlowCoreAxisDrainWindow.lean\#L25}{common $d>0$} with
+$4d\le\min(A\rho,B\rho,F)$, $d\le O$ and $2d\le J$.
+Put $Z=a+z+t+h$, $C_0=6+\rho$ and
+\[
+ V=(1+\rho/2)(a+h)+z+(1+3\tau)t/4+4\beta h,\qquad
+ W=V+[2-J/(2(U+J))]c+2r.
+\]
+Since $4k\beta y\le A\rho/4$, differentiation gives
+\[
+ \gc{lean/NetSlowCoreAxisDrainDrift.lean\#L22}{V'+dZ+2Oh\le mE+Jc},\qquad
+ \gc{lean/NetSlowCoreAxisDrainDrift.lean\#L43}{W'+d(Z+c)+b_0pr/2\le m(E+2I)} .
+\]
+Set $H_0=m(E+2I)/d$. For $E>2H_0$, at a
+\gc{lean/NetSlowCoreAxisDrainPeak.lean\#L28}{maximum of $W$} on a core,
+$Z+c\le H_0$, $p\ge E/2$ and $b_0Er_0\le4dH_0$ there.
+Hence $a+2r\le C_0H_0+2r_0$ everywhere. If $b_0E\ge d$ this bounds $a$
+by $(C_0+8)H_0$. Otherwise the \gc{lean/NetSlowCoreAxisDrainFlux.lean\#L21}{peak of $c$}
+gives $Jc\le(C_0+8)dH_0$. Maximizing $V$ and using $a\le V\le C_0Z$ gives
+\gc{lean/NetSlowCoreAxisDrainCap.lean\#L24}{$a\le C_0(C_0+9)H_0$} in all cases,
+trivially also for $E\le2H_0$.
+
+With $G_0$ from Theorem~\ref{thm:centerdiss}, this factor of $m$ cancels
+in the centered comparison since $y_*/Y\le1/16$. It suffices that
+\gc{lean/NetSlowCoreAxisDrainGlobal.lean\#L21}{$2G_0 C_0(C_0+9)(E+2I)<d$}.
+As $G_0(N+O)/k$ and $C_0$ are bounded in terms of $P$, reducing
+\gc{lean/NetSlowCoreAxisDrainUniform.lean\#L22}{$\epsilon(P)$} ensures this.
 \end{proof}
 
 \begin{theorem}[Two endpoint tests without a dosage ratio]\label{thm:relayend}
