@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo b8f87b4b6e89ed1247fc8e7304c2bbefdebb7320/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo ea1860d2826ab6050bb6505f45cae3bbda3254a7/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -9693,24 +9693,53 @@ attaining the infimum gives the
 Differentiate $S$ using $aY_1=h+\eta h'$ to obtain the
 \gc{lean/NetSlowCoreAbundantFiniteEntropy.lean\#L29}{identity}.
 \end{proof}
-This bound need not be uniform across cultures. The square term is nonnegative.
-The remaining sign estimates are analytical, and at $\rho=0$ the absolute
-path is constant so the \gc{422_finite_motion.md}{normalized linear equations}
-are essential.
+This bound need not be uniform across cultures.
 
-\textbf{Retaining nucleotide delays.} Normalize $E=1$ as in the
-\gc{127_finite_abundance.md}{limiting argument}. The transfer
-filter factors into exponential stages with mean times summing
-to $\ell$ and product $\ell\tau$. Together with $z,t$ these
-stages form a linear system receiving $Aa+m$. Counting both
-ADP binding and dilution as exits gives a nonnegative response
-kernel $\mathcal L$ of integral one. Consequently
+\begin{proposition}[Sensor availability and changing output]
+Return to normalized deviations. For every amplitude $\rho\ge0$ the
+\gc{lean/NetSlowCoreAbundantFiniteSign.lean\#L41}{limiting path} admits
+a continuous storage $W$ on its compact closure with
+$(a+\eta a')y'\le W'$. Thus the time average of this product over
+an interval of length $L$ is at most $\operatorname{osc}(W)/L$.
+Free OmpR-P need not change monotonically.
+\end{proposition}
+\begin{proof}
+Factor transfer into \gc{lean/NetSlowCoreAbundantFiniteStages.lean\#L50}{two stages}
+with durations $u,v\ge0$, $u+v=\ell$, $uv=\ell\tau$, giving
 \[
- -(a+h)'=A(a-\mathcal L a),\qquad
- \big[(a+\eta a')y'\big]\le0,\qquad \eta=(N+O+m)^{-1}.
+ H=ui+vj,\qquad ui'=Ft-(1+mu)i,\qquad vj'=i-(1+mv)j .
 \]
-The inequality uses nonlinear binding as in
-Theorem~\ref{thm:exchangeexcess}. For the first two rows
+Divide $z,t,i,j$ by their positive steady gains $g_z,g_t,g_i,g_j$
+at unit input $a$, obtaining a vector $R$ with $a$ prepended.
+For $X=a_0+\rho R$ the \gc{lean/NetSlowCoreAbundantFiniteRouting.lean\#L44}{balances}
+take the form
+\[
+ c_i X_i'+\sum_j w_{ij}(X_i-X_j)=\mathbf1_{i=0}D_1,\quad
+ c=(0,g_z,g_t,ug_i,vg_j),\quad D_1=-\rho(a+h)' .
+\]
+Nonnegative weights have equal row and column sums at each vertex.
+A joint minimum \gc{lean/NetSlowCoreAbundantFinitePropagate.lean\#L29}{propagates}
+upstream to the strictly positive input, even for zero capacities.
+
+For $\rho>0$ sum $c_i F(X_i,X_i')$ to obtain $Q$, where
+$F(x,r)=x\log x-x+1+\eta^2r^2/(2x)$. Apply
+\gc{lean/NetSlowCoreAbundantFiniteConvex.lean\#L34}{convexity} along each edge
+to the balances and their derivatives. Differences of $F$ cancel by balance,
+so \gc{lean/NetSlowCoreAbundantFiniteNetwork.lean\#L26}{$Q'$ is bounded above}
+by the last two terms in $S'$ of the lemma. Thus
+\gc{lean/NetSlowCoreAbundantFinitePhase.lean\#L64}{$W=(S-Q-\eta a_0\rho y)/(\eta\rho^2)$}
+works. At $\rho=0$ instead put $Q=\sum c_i(R_i^2+\eta^2(R_i')^2)/2$.
+The same argument gives $Q'\le ad+\eta^2a'd'$ for $d=-(a+h)'$.
+Using $h'=y_0a+a_0y-h/\eta$ gives the
+\gc{lean/NetSlowCoreAbundantFiniteTangent.lean\#L38}{linear case} with
+$W=(\eta ah'-(1+\eta y_0)a^2/2-\eta^2(a')^2/2-Q)/(\eta a_0)$.
+\end{proof}
+
+\textbf{Retaining nucleotide delays.} The opposite sign remains analytical.
+As in the \gc{127_finite_abundance.md}{limiting argument}, counting ADP binding
+and dilution as exits from the two stages and $z,t$ gives a nonnegative
+response kernel $\mathcal L$ of integral one with $-(a+h)'=A(a-\mathcal L a)$.
+For the first two rows of Theorem~\ref{thm:finiteabundance}
 the opposite sign at every nonzero frequency follows from a polynomial of degree five in
 squared frequency. The
 \gc{computations/verify_finite_abundance.py}{exact checker}
