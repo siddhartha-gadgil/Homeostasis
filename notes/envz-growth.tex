@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo b8f62056d4555b6f6de45ddf82d1792572baa43f/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo c1ae47cebafe6ae3f9e34c636cb1630d2615f846/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -3829,73 +3829,80 @@ No counterexample to global convergence is known from these tests.
 
 \page{Can the circuit keep moving at constant output?}
 \label{sec:output}
-An assay may pool free OmpR-P with OmpR-P in the removal complex. Although these readouts differ
-in concentration, either can reveal persistent motion at positive growth without resolving the other.
+An assay may recover only a fraction $\alpha$ of OmpR-P bound in the removal complex.
+The model allows this fraction to be unknown. Each comparison must use the same recovery
+fraction for the baseline and subsequent readings, but requires no equilibrium calibration.
 
-\begin{theorem}[Finite detection from free or total OmpR-P]
-Fix positive kinetics, dilution and supply totals. Choose $o=y$ or $o=y+h$.
-From any nonnegative start, convergence of the full trajectory to $x_*$, existence of a limit for $o$
-and $\dot o\to0$ are equivalent. For each readout there exist a finite set of offsets $T\subset[0,\infty)$
-and $\epsilon>0$, common to all starts, such that for every trajectory and every sufficiently late $s$,
+\begin{theorem}[Partial recovery of bound OmpR-P]
+Fix a compact set of positive kinetics and totals and nonnegative growth.
+Allow all nonnegative starts for $m>0$. For $m=0$ require $I>Y$, prescribed totals and exclusion of the absorbing corner.
+For any fixed $\alpha\in[0,1]$, existence of a \gc{lean/NetSlowCoreBoundaryMixLimit.lean\#L24}{limit of $o_\alpha=y+\alpha h$}
+is equivalent to convergence of the full state to $x_*$. Moreover one
+\gc{lean/NetSlowCoreBoundaryMixTest.lean\#L28}{finite schedule} $T\subset[0,\infty)$ and one $\epsilon>0$
+work throughout the parameter set. At every sufficiently late base time $s$, simultaneously for every $\alpha\in[0,1]$,
 \[
  x(\tau)\longrightarrow x_*\quad(\tau\to\infty)
- \quad\Longleftrightarrow\quad |o(s+u)-o(s)|\le\epsilon\quad(u\in T).
+ \quad\Longleftrightarrow\quad |o_\alpha(s+u)-o_\alpha(s)|\le\epsilon\quad(u\in T).
 \]
 \end{theorem}
 \begin{proof}
-On a compact invariant set where $o$ is constant, put $X=a$ for free output and $X=a+h$ for total output.
-Write $Z=X+z$, $W=Z+t$, $Q=N+O+m$ and $S=m(E+o)>0$. Eliminating the transfer flux gives
+Consider a nonempty compact invariant subset of a fibre of the failure set $K$ constructed in Theorem~\ref{cor:crossings}.
+Suppose $o_\alpha=o$ is constant. For $\alpha=0$ this contradicts
+Theorem~\ref{thm:corecross} at zero growth or the
+\gc{lean/FlatOutput.lean\#L7}{free-output balance} at positive growth.
+For $\alpha>0$ put $X=a+\alpha h$, $Z=X+z$, $W=Z+t$ and $S=m(E+o)$.
+Write $+$ and $-$ for separate maxima and minima. Eliminating transfer using $\dot o_\alpha=0$ gives the
+\gc{lean/NetSlowCoreBoundaryMixPeak.lean\#L10}{peak bounds}
 \[
- \dot Z=CX+DW+Oh+S-(C+D+m)Z,\qquad \dot W=FZ+Oh+S-(F+m)W .
+\begin{aligned}
+(A+B+m)X^+&\le BZ^++[\alpha A-(1-\alpha)m]h^+,\\
+(C+D+m)Z^+&\le CX^++DW^++Oh^++S,\\
+(F+m)W^+&\le FZ^++Oh^++S .
+\end{aligned}
 \]
-For $\sigma=\pm1$ write $\bar v=\max(\sigma v)$. We need $\bar h\le\rho\bar X$ and $\bar X\le\alpha\bar Z$.
-For free output, $\dot h=kyX-Qh$ and $\dot X=BZ+(N+O)h-(A+B+ky+m)X$.
-At the \gc{lean/FlatBounds.lean\#L18}{separate extrema} these give $\rho=ky/Q$, $\alpha=B/(A+B+m+m\rho)$.
-For total output,
-\[
- \dot h=k(o-h)(X-h)-Qh,\qquad \dot X=BZ+Ah-(A+B+m)X .
-\]
-Put $L=k(o-\min h)$. At maximum $h$ use $k(o-h)\le L$ and $X-h\ge0$.
-At minimum $h$ the coefficient equals $L$. Hence \gc{lean/TotalBounds.lean\#L12}{both signs}
-allow $\rho=L/(Q+L)<1$ and $\alpha=B/(A+B+m-A\rho)$.
+For the \gc{lean/NetSlowCoreBoundaryMixFirst.lean\#L10}{first row}, both $a$ and $y$ at a maximum of $X$
+are at least their values at a maximum of $h$. Thus $kay\ge(N+O+m)h^+$ there,
+which works even for a negative bracket. The minimum bounds reverse all inequalities.
 
-Eliminating $\bar W$ gives the same bound for \gc{lean/FlatBox.lean\#L27}{free} and \gc{lean/TotalBox.lean\#L37}{total} output,
-\[
- [(F+m)(C+D+m)-DF-((F+m)C+(F+m+D)O\rho)\alpha]\bar Z\le(F+m+D)\sigma S.
-\]
-For $\sigma=-1$ the right side is negative and $\bar Z\le0$, so the bracket is positive.
-Adding the inequalities forces zero range for $Z$, hence for $X,h,W$.
-The output balance fixes $c$ and conservation fixes the remaining species for
-\gc{lean/FlatOutput.lean\#L7}{$y$} or \gc{lean/TotalOutput.lean\#L7}{$y+h$} constant.
+By Theorem~\ref{thm:corecross}, $h^+>h^-$. Combine the rows with
+$\Delta v=h^-v^+-h^+v^-$, cancelling the $h$ terms and leaving a nonpositive contribution from $S$.
+If $\Delta X>0$, the first and third rows give $\Delta Z>\Delta X$ and $\Delta W\le\Delta Z$,
+\gc{lean/NetSlowCoreBoundaryMix.lean\#L24}{contradicting the second}.
+Yet at the two extrema of $h$, $kay=(N+O+m)h$. Since $a>0$ and $y$ is strictly smaller at the maximum,
+cross multiplication \gc{lean/NetSlowCoreBoundaryMixRatio.lean\#L37}{forces $\Delta X>0$}.
 
-Thus an \gc{lean/FlatLimit.lean\#L68}{output limit} forces convergence since $o$ is constant on the limit set.
-If only $\dot o\to0$, every complete orbit there has constant output, hence converges to equilibrium.
-Its constant output must equal the equilibrium reading, so $o$ is constant throughout the set.
-Continuity gives the \gc{lean/FlatLimit.lean\#L93}{converse}.
-
-All paths eventually enter the box $[0,E+I+2]^8$ by relaxation of the totals. Around each converging start
-in the box, nearby starts also enter a local attracting ball. At any other start some later reading
-differs from its initial value, with a positive margin persisting nearby by continuous dependence.
-A \gc{lean/FlatRun.lean\#L119}{finite subcover} gives common offsets and tolerance. Apply this to late translates. Convergence makes all these differences small, proving
-\gc{lean/FlatRun.lean\#L208}{Flat.late\_samples} and \gc{lean/FlatRun.lean\#L216}{Flat.total\_late\_samples}.
+Thus \gc{lean/NetSlowCoreBoundaryMixVary.lean\#L10}{no such set has constant readout}.
+An output limit would give constancy on the omega set of a nonconverging trajectory.
+For sampling, take the product of the compact complete path family in Corollary~\ref{cor:completecross}
+with $[0,1]$. Each pair has some future change from baseline, since otherwise its omega set has constant readout.
+A \gc{lean/NetSlowCoreBoundaryDifference.lean\#L11}{finite subcover} supplies offsets and a common margin.
+If arbitrarily late windows missed all offsets, translations and a subsequence of the fractions would
+\gc{lean/NetSlowCoreBoundaryChange.lean\#L12}{give a missed complete path} at half the margin.
+\gc{lean/NetSlowCoreBoundaryMixTest.lean\#L11}{Convergence} makes changes uniformly small since $\alpha\le1$.
 \end{proof}
+The detecting offset may depend on the fraction, which may vary between windows.
+The \gc{448_partial_readout.md}{test} gives no numerical waiting time or assay precision.
+
+For fixed positive growth and rates the endpoint readings $o=y,y+h$ also satisfy
+\gc{lean/FlatLimit.lean\#L93}{$\dot o\to0$ exactly under convergence}.
+Indeed vanishing derivative makes $o$ constant on each complete limit path. Each such path then converges,
+so the omega set contains $x_*$ and local attraction applies. Continuity of the field gives the converse.
 
 \begin{corollary}[Regular sampling with bounded readout errors]
-Under the same assumptions there exist $L,e,h>0$ such that for each trajectory and every sufficiently late $s$,
+For either endpoint at fixed positive growth, kinetics and supply totals there exist $L,e,h>0$ such that for each trajectory and every sufficiently late $s$,
 any step $0<\delta\le h$ works. For integers $n\ge0$ with $n\delta\le L$, let $v_n$ satisfy
 $|v_n-o(s+n\delta)|\le e/4$. Then the trajectory converges to $x_*$ exactly when $|v_n-v_0|\le e$
 for all these indices. The required starting time may depend on the trajectory but is independent of the grid and errors.
 \end{corollary}
 \begin{proof}
-Take $[0,L]$ containing $T$ and bound $|\dot o|$ by $C\ge1$ on the eventual box. For
+Take $[0,L]$ containing $T$ and bound $|\dot o|$ by $C\ge1$ on the eventual box $[0,E+I+2]^8$. For
 $h=\epsilon/(2C)$, rounding each offset down to the preceding \gc{lean/FlatGrid.lean\#L11}{grid point}
 changes its output by at most $\epsilon/2$. With $e=\epsilon/4$, nonconvergence therefore forces a true
 sampled difference exceeding $2e$, whereas convergence eventually puts all differences below $e/2$.
 Readout errors change each difference by at most $e/2$. See \gc{lean/FlatGrid.lean\#L121}{Flat.noisy\_grid} and \gc{lean/FlatGrid.lean\#L131}{Flat.total\_noisy\_grid}.
 \end{proof}
-The \gc{286_detection.md}{free} and \gc{287_total.md}{total} detectors may require different schedules,
-tolerances and waiting times. None is estimated. The error allowance concerns readout alone and gives no
-guarantee for early observations or fluctuations in the dynamics.
+The error allowance for \gc{286_detection.md}{free} and \gc{287_total.md}{total} output concerns readout alone.
+It gives no guarantee for early observations or fluctuations in the dynamics.
 
 \textbf{Quantitative comparison.} The separate analytical \gc{31_output.md}{variance estimate}
 covers zero growth as well but uses free OmpR-P only.
