@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo e95ec9bbc1f9f4e6def08fcd7f05c4083880e4a5/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 855cecb595bd60f97810eeb3140f85cbb1f7654b/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -3176,7 +3176,7 @@ By Theorem~\ref{thm:planarslow}, $k_9E\to\infty$.
 In the five-coordinate estimate of Theorem~\ref{thm:slowfluxbound}
 take $q_1$ a sufficiently large fixed multiple of $J$ since $\eta\le J$.
 The minimum and output tests then apply once $k_9mE$ exceeds a fixed multiple of $J$.
-Thus \gc{lean/NetSlowCoreLinear.lean\#L103}{$k_9mE=O(J)$}.
+Thus \gc{lean/NetSlowCoreLinear.lean\#L128}{$k_9mE=O(J)$}.
 On a nonsingleton core the weighted sensor balance with input at most $P+mE$
 gives \gc{lean/NetSlowCoreScaled.lean\#L44}{$k_9(E-p-c)=O(J)$},
 while $k_9c\le k_9P/J\le M$ and $k_9u=O(1)$.
@@ -3208,7 +3208,7 @@ Along hypothetical failures with $\eta,k_9P\to0$, Theorems~\ref{thm:slowfluxboun
 and~\ref{thm:smallerpool} force $J=k_8\to0$ and $k_9P/J\to\infty$.
 On a nonsingleton core let $D$ be the $\ell^1$ diameter of $(X,y)$,
 $X=(a,z,t,h)$. With $s=\max(J,k_9P)$ the five-coordinate estimate gives
-\gc{lean/NetSlowCoreLinear.lean\#L45}{$k_9mE=O(s)$}, hence
+\gc{lean/NetSlowCoreLinear.lean\#L116}{$k_9mE=O(s)$}, hence
 \gc{lean/NetSlowCoreScaled.lean\#L14}{$k_9\|X\|_1=O(s)$} and $k_9y\le H$
 for fixed $H$. At a peak of $|\Delta c|$, forcing is at most
 $k_6(r_1+p_2)D$ and damping at least $k_6(r_1+p_2)$.
@@ -3356,30 +3356,47 @@ Since $424<21^2$ and $X=j=0$ determines the state by conservation,
 the \gc{lean/NetSlowCoreAbsorb.lean\#L61}{strict test} applies.
 \end{proof}
 
-\begin{theorem}[Uniform stability at sustained throughput]\label{thm:throughputuniform}
-Fix $A,B,C,D,F,N,O>0$ and $0<q\le M$. Under the same growth and
-initial-state conventions, \gc{lean/NetSlowCoreThroughUniform.lean\#L38}{one $\delta>0$}
+\begin{theorem}[Uniform stability at bounded throughput]\label{thm:throughputuniform}
+Fix $A,B,C,D,F,N,O>0$ and $M>0$. Under the same growth and initial-state
+conventions, \gc{lean/NetSlowCoreFlowWindow.lean\#L20}{one $\delta>0$}
 gives global asymptotic stability for all positive $b,U,J,k,E,I$ whenever
+the equilibrium satisfies
 \[
- kmE\le M,\qquad q\le kJc_*\le M,\qquad 0<\eta<\delta .
+ kmE\le M,\qquad 0<kJc_*\le M,\qquad 0<\eta<\delta .
 \]
 \end{theorem}
 \begin{proof}
-Since \gc{lean/NetSlowCoreStockSpeed.lean\#L61}{$Jc_*\le\eta E$}, $mq\le\eta M$. Thus for small $\eta$ we have $m\le1$ and $2Cm\le BO$.
-Writing $j_*=Jc_*$, use $Cz_*\ge j_*$, $Bz_*=(A+m)a_*+mh_*$,
-$Oh_*\le j_*$ and $ka_*y_*\le j_*(1+N/O)$ to obtain
+Write $j_*=Jc_*$ and suppose failures persist as $\eta\to0$.
+For $m>\min(1,BO/(2C))$, $kE$ is bounded, contradicting
+Theorem~\ref{thm:smallerpool}. Otherwise $Cz_*\ge j_*$,
+$Bz_*=(A+m)a_*+mh_*$, $Oh_*\le j_*$ and $ka_*y_*\le j_*(1+N/O)$ give
 \gc{lean/NetSlowCoreMeanStock.lean\#L19}{$Bj_*\le2(A+1)Ca_*$ and
 $ky_*\le2(A+1)C(1+N/O)/B$}.
 The weighted balance at equilibrium now bounds $kT_*$ uniformly.
 Take $\sigma=\eta$. Since $kP_*\le M+\eta kT_*$ and $kY$ depends only on the seven rates,
 choose \gc{lean/NetSlowCoreStockScale.lean\#L35}{$H\ge\max(1,kT_*,kM_0)$}
-uniformly. With $l=\min\{q/(8H),Bq/[2(A+1)C]\}$, $j_*\le(ka_*+m)y_*$
-gives $ky_*\ge l$. For $\eta H\le\min(q/2,Ol)$ and $\eta<D_0/(21C_0)$,
+uniformly.
+
+If \gc{lean/NetSlowCoreThroughUniform.lean\#L38}{$kj_*\ge q>0$} along a subsequence,
+take $l=\min\{q/(8H),Bq/[2(A+1)C]\}$. Then $j_*\le(ka_*+m)y_*$
+gives $ky_*\ge l$. For $\eta H\le\min(q/2,Ol)$ and $\eta<D_0/(21C_0)$
 we obtain \gc{lean/NetSlowCoreThrough.lean\#L20}{the preceding test}.
+
+Thus $s_0=\max(\eta,kj_*)\to0$. On every core $kJc\le kP_*\le(1+H)s_0$.
+Using this actual flux bound in the five-coordinate estimate forces
+\gc{lean/NetSlowCoreLinear.lean\#L57}{$kmE=O(s_0)$} under failure.
+The original capacity satisfies
+\gc{lean/NetSlowCoreStockCompare.lean\#L19}{$P\le4(j_*+mE)+2\eta T_*$}.
+Indeed if $\min(E,I)\le2(c_*+T_*)$, use $P\le\eta\min(E,I)$ and $\eta\le J$.
+Otherwise $p_*\ge E/2$ and $r_*\ge I/2$, so use
+$bp_*r_*=(U+J+m)c_*$. Thus \gc{lean/NetSlowCoreTinyFlow.lean\#L35}{$kP\to0$},
+contradicting Theorem~\ref{thm:jointsmallflux}.
 \end{proof}
-The \gc{376_uniform_throughput.md}{scaled synthesis and throughput bounds}
-allow unbounded protein totals and long-lived complexes, but positive growth
-must slow with effective delivery since $mq\le\eta M$.
+The \gc{377_bounded_throughput.md}{same cutoff} covers arbitrarily small
+positive flux, excluding the zero-flux boundary equilibrium. Only in the
+\gc{376_uniform_throughput.md}{sustained case} $kJc_*\ge q>0$ does
+\gc{lean/NetSlowCoreStockSpeed.lean\#L61}{$Jc_*\le\eta E$} force
+$mq\le\eta M$ and hence slow growth.
 
 \begin{corollary}[Unit equilibrium flux]
 At $m=0$ set all kinetic rates except $U,J$ to one.
@@ -3407,7 +3424,7 @@ on the class excluding $P_0$.
 \end{corollary}
 Indeed \gc{lean/NetSlowCoreWeakPair.lean\#L42}{$Jc_*=1$} and
 \gc{lean/NetSlowCoreWeakPair.lean\#L47}{$\eta\le(8+2/J)s^2+2s$},
-so Theorem~\ref{thm:throughputuniform} applies with $q=M=1$.
+so Theorem~\ref{thm:throughputuniform} applies with $M=1$.
 At fixed $U,J$ large free reactant pools compensate for weak binding.
 Both families require diverging totals and supply no physiological calibration.
 
@@ -21971,9 +21988,9 @@ cannot select a different final output. The same theorem allows the transfer com
 repeatedly before one encounter delivers phosphate. Theorem~\ref{thm:jointsmallflux} allows unequal sensor rates
 and arbitrarily long-lived transfer complexes when effective delivery and scaled flux capacity
 are sufficiently small. The cutoff imposes no independent ceiling on either protein total.
-Theorem~\ref{thm:throughputuniform} also covers sustained scaled equilibrium flux
-with bounded scaled sensor synthesis. Weak binding can limit effective delivery even with arbitrarily rapid catalysis.
-Dilution must slow with effective delivery in this regime. Neither convergence nor a high delivery probability alone guarantees a large free output.
+Theorem~\ref{thm:throughputuniform} requires only upper bounds on scaled sensor synthesis and positive scaled equilibrium flux
+when effective delivery is sufficiently slow. Weak binding can limit effective delivery even with arbitrarily rapid catalysis.
+Dilution must also slow if scaled throughput stays bounded away from zero. Neither convergence nor a high delivery probability alone guarantees a large free output.
 
 Changing inputs raise a separate question about memory. Theorem~\ref{thm:shared} gives agreement in all eight
 concentrations under shared changing growth and transfer kinetics when growth and delivery are sufficiently slow.
