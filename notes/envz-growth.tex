@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 0a9c068692aaff21f99c83788b8c928bca0702ee/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo dbd079bd04e44d5a1b3f8eafad3ccb1f8b5dc2a9/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5024,6 +5024,51 @@ exit from the removal complex. An excess above the closed set point of four
 to five sensor pools permits arbitrary $b$. This \gc{465_wide.md}{unequal-rate family}
 needs no phosphorylation measurement or growth ceiling even when the productive
 ATP capture ratio $C/2$ exceeds $6/5$. The eight fixed rates are illustrative.
+
+\begin{theorem}[Finite maximum of area measurements]
+In the weighted area criterion use a finite nonempty family of nonnegative $C^1$
+measurements $W_i$ with the same homogeneity and shift invariance. It suffices that
+$\max_i W_i>0$ and $D_i=DW_i[(f,Mv)]<0$ for \emph{every} maximizing index,
+including ties. One may \gc{lean/NetSlowCoreBoundaryEnvelopeSafe.lean\#L21}{restrict these checks}
+to the transverse sections over candidate minimal boundary sets.
+\end{theorem}
+\begin{proof}
+On such a compact section some integer $n>0$ gives
+\gc{lean/NetSlowCoreBoundaryEnvelopePower.lean\#L29}{$\sum_i W_i^nD_i<0$} throughout.
+Otherwise take a convergent subsequence of counterexamples as $n\to\infty$.
+Divide by $W_j^n$ for a maximizer $j$ at the limit. Terms strictly below the limiting
+maximum \gc{lean/NetSlowCoreBoundaryEnvelopeRatio.lean\#L16}{vanish}, the others are eventually
+negative and the $j$ term tends to a strictly negative value. Thus the regularized
+logarithm of $\sum_i W_i^{n+1}$ divided by $2(n+1)$ gives the
+\gc{lean/NetSlowCoreBoundaryEnvelopeLog.lean\#L30}{dual defect}
+$\rho\sum_i W_i^n D_i/(2\sum_i W_i^{n+1})<0$, excluding failure.
+\end{proof}
+
+\begin{corollary}[Eliminating association rates]
+Take $W_i=Q_i(f,v)$ with the same conditions on smoothness, sign, shifts and scaling
+of $v$, and \gc{lean/NetSlowCoreBoundaryEnvelopePull.lean\#L17}{joint degree four}.
+For each binding reaction vector $d$ and each of its substrates $j$, put
+$T w=w+w_jd$. On every pair require $\max_i Q_i$ to be nonincreasing under
+$(T,T)$ and each $Q_i$ convex along the line to that image.
+For every independent $u,v\in V$ require a positive maximum and
+$DQ_i(u,v)[(Lu,Lv)]<0$ for every maximizer, where $L$ contains only the
+first-order chemical reactions. Then global asymptotic stability holds for
+\gc{lean/NetSlowCoreBoundaryEnvelopeAll.lean\#L17}{all positive totals and association rates}
+at every dilution, with $I>Y$, prescribed totals and the absorbing corner excluded at $m=0$.
+\end{corollary}
+\begin{proof}
+Convexity bounds the \gc{lean/NetSlowCoreBoundaryEnvelopeReset.lean\#L39}{initial slope}
+of each active measurement by its nonpositive endpoint change. The
+\gc{lean/NetSlowCoreBoundaryEnvelopeSplit.lean\#L22}{binding terms} in the Jacobian
+are nonnegative multiples of $T-\mathrm{Id}$ for $j=p,r$ in transfer and $j=a,y$
+in removal. Dilution adds $-4mQ_i$. Thus the maximum theorem applies.
+With only the transfer maps, retain removal in $L$ and test the
+\gc{lean/NetSlowCoreBoundaryEnvelopeGlobal.lean\#L40}{four corners} of
+$[0,kE]\times[0,k(Y+\chi E)]$ for $(ka,ky)$ by affinity and the stock bound.
+\end{proof}
+These \gc{466_envelope.md}{maps} act on variations. They allow the active measurement
+to change as either substrate becomes abundant while leaving the chemistry unchanged.
+Existence of suitable weights for general first-order rates remains open.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
