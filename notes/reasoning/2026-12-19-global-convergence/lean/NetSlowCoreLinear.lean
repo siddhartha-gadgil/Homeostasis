@@ -42,10 +42,10 @@ theorem linear_high (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) (hm : 0 ≤ 
     exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left (min_le_left _ _) (by positivity)) gap
   exact fun _ hs _ hx => JointStock.supply hk pm one cap hs (fl _ hs) hx
 
-theorem linear_rate (hk : ∀ i, 0 < k i) (pm : 0 < M) :
+theorem linear_scale (hk : ∀ i, 0 < k i) (pm : 0 < M) :
     ∃ δ B : ℝ, 0 < δ ∧ 0 < B ∧ ∀ j : Nine.Rates, (∀ i, 0 < j i) → seven j = seven k →
-      ∀ E R m : ℝ, 0 < E → 0 < R → 0 ≤ m → j 8*capacity j E R ≤ M*j 7 →
-      j 7 < δ → ¬ Cut.ClassGlobal j m E R → j 8*(m*E) ≤ B*j 7 := by
+      ∀ E R m : ℝ, 0 < E → 0 < R → 0 ≤ m → ∀ s : ℝ, j 7 ≤ s → j 8*capacity j E R ≤ M*s →
+      s < δ → ¬ Cut.ClassGlobal j m E R → j 8*(m*E) ≤ B*s := by
   let d := 2/k 0
   let g := (1+k 1*d)/k 2
   let b := (1+k 3*g)/k 4
@@ -71,7 +71,8 @@ theorem linear_rate (hk : ∀ i, 0 < k i) (pm : 0 < M) :
   have pv : 0 < V := by unfold V; positivity
   have pq : 0 < Q := by unfold Q; positivity
   refine ⟨1/Q,B,by positivity,by unfold B; positivity,?_⟩
-  intro j hj eq E R m he hr hm cap small fail
+  intro j hj eq E R m he hr hm s js cap small fail
+  have ps := (hj 7).trans_le js
   have e0 : j 0 = k 0 := congrFun eq 0
   have e1 : j 1 = k 1 := congrFun eq 1
   have e2 : j 2 = k 2 := congrFun eq 2
@@ -82,7 +83,7 @@ theorem linear_rate (hk : ∀ i, 0 < k i) (pm : 0 < M) :
   have el : JointStock.loss j = JointStock.loss k := by unfold JointStock.loss; rw [e9,e10]
   by_contra! bad
   apply fail
-  refine linear_high hj he hr hm pb pg pd pf ?_ ?_ ?_ ?_ (mul_pos pq (hj 7)) ?_ ?_ ?_ ?_
+  refine linear_high hj he hr hm pb pg pd pf ?_ ?_ ?_ ?_ (mul_pos pq ps) ?_ ?_ ?_ ?_
   · rw [e0]; unfold d; field_simp
   · rw [e2,e1]; unfold g; field_simp
   · rw [e4,e3]; unfold b; field_simp
@@ -90,14 +91,23 @@ theorem linear_rate (hk : ∀ i, 0 < k i) (pm : 0 < M) :
   · rw [mul_comm]; exact ((lt_div_iff₀ pq).mp small).le
   · rw [e0,e1,e2,el]
     have e : B*k 1 = (k 1+k 2+1)*((k 0+1)*Q+JointStock.loss k*M) := div_mul_cancel₀ _ h1.ne'
-    linarith only [mul_lt_mul_of_pos_left bad h1,congrArg (fun x => x*j 7) e,
+    linarith only [mul_lt_mul_of_pos_left bad h1,congrArg (fun x => x*s) e,
       mul_le_mul_of_nonneg_left cap (mul_pos (add_pos (add_pos h1 h2) zero_lt_one) pl).le]
   · rw [e9,e10]
     have w : W*M ≤ Q := le_add_of_nonneg_right (by positivity)
-    exact (mul_le_mul_of_nonneg_left cap pw.le).trans (by rw [← mul_assoc]; exact mul_le_mul_of_nonneg_right w (hj 7).le)
+    exact (mul_le_mul_of_nonneg_left cap pw.le).trans (by rw [← mul_assoc]; exact mul_le_mul_of_nonneg_right w ps.le)
   have v : V < Q*min b f := (div_lt_iff₀ (lt_min pb pf)).mp (lt_add_of_pos_left _ (mul_pos pw pm))
   change V*j 7 < _
-  linarith only [mul_lt_mul_of_pos_right v (hj 7)]
+  linarith only [mul_lt_mul_of_pos_right v ps,mul_le_mul_of_nonneg_left js pv.le]
+
+theorem linear_rate (hk : ∀ i, 0 < k i) (pm : 0 < M) :
+    ∃ δ B : ℝ, 0 < δ ∧ 0 < B ∧ ∀ j : Nine.Rates, (∀ i, 0 < j i) → seven j = seven k →
+      ∀ E R m : ℝ, 0 < E → 0 < R → 0 ≤ m → j 8*capacity j E R ≤ M*j 7 →
+      j 7 < δ → ¬ Cut.ClassGlobal j m E R → j 8*(m*E) ≤ B*j 7 := by
+  obtain ⟨δ,B,pδ,pB,run⟩ := linear_scale hk pm
+  exact ⟨δ,B,pδ,pB,fun j hj eq E R m he hr hm => run j hj eq E R m he hr hm (j 7) le_rfl⟩
+
+#print axioms linear_scale
 
 #print axioms linear_rate
 end

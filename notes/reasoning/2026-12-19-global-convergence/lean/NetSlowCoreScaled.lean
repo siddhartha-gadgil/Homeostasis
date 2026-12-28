@@ -11,14 +11,14 @@ variable {u v w : Species} {D G Z T : ℝ}
 open AllCapture
 variable {M B H A Q q f L C : ℝ}
 
-theorem scaled_mass (hk : ∀ i, 0 < k i) (hm : 0 ≤ m)
+theorem scaled_mass {s : ℝ} (ps : 0 < s) (hk : ∀ i, 0 < k i) (hm : 0 ≤ m)
     (hs : Core k m E R S) (hx : u ∈ S)
     (pb : 0 < b) (pg : 0 < g) (pd : 0 < d) (pf : 0 < f)
     (hf : (k 9+k 10)*f=1) (hd : k 0*d=1+k 8*ceiling k*f)
     (hg : k 2*g=1+k 1*d) (hb : k 4*b=1+k 3*g)
     (out : ∀ z ∈ S, z 6 ≤ ceiling k)
-    (syn : k 8*(m*E) ≤ B*k 7) (cap : k 8*capacity k E R ≤ M*k 7)
-    (cost : (b+g+d+f)*(b+g)*(B+M) ≤ b*A) : k 8*mobile u ≤ A*k 7 := by
+    (syn : k 8*(m*E) ≤ B*s) (cap : k 8*capacity k E R ≤ M*s)
+    (cost : (b+g+d+f)*(b+g)*(B+M) ≤ b*A) : k 8*mobile u ≤ A*s := by
   obtain ⟨z,hz,le,eq⟩ := maximum hs hx b g d f 0
   have e := balance (H := ceiling k) (u := 0) (x := z) (E := E) (R := R) (m := m)
     (by simpa using hf) (by simpa using hd) hg hb
@@ -38,7 +38,7 @@ theorem scaled_mass (hk : ∀ i, 0 < k i) (hm : 0 ≤ m)
   have L := add_pos (add_pos (add_pos pb pg) pd) pf
   have h := lower.trans (le.trans (r.trans (mul_le_mul_of_nonneg_left bound L.le)))
   apply le_of_mul_le_mul_left _ pb
-  linarith only [mul_le_mul_of_nonneg_left h (hk 8).le,mul_le_mul_of_nonneg_right cost (hk 7).le,
+  linarith only [mul_le_mul_of_nonneg_left h (hk 8).le,mul_le_mul_of_nonneg_right cost ps.le,
     mul_le_mul_of_nonneg_left (add_le_add syn cap) (mul_pos L (add_pos pb pg)).le]
 
 theorem scaled_state (hk : ∀ i, 0 < k i) (he : 0 < E) (hm : 0 ≤ m)
@@ -53,7 +53,7 @@ theorem scaled_state (hk : ∀ i, 0 < k i) (he : 0 < E) (hm : 0 ≤ m)
   have out := capped hk he hm (syn.trans small) (cap.trans small) hs hw (fun _ hx => flux hk hm hs hx)
   rw [show headroom k 1 = ceiling k by unfold headroom; ring] at out
   intro z hz
-  have mob := scaled_mass hk hm hs hz pb pg pd pf hf hd hg hb out syn cap cost
+  have mob := scaled_mass (hk 7) hk hm hs hz pb pg pd pf hf hd hg hb out syn cap cost
   have c : k 8*z 5 ≤ C := by
     apply le_of_mul_le_mul_right _ (hk 7)
     linarith only [cap,mul_le_mul_of_nonneg_left (flux hk hm hs hz) (hk 8).le]
