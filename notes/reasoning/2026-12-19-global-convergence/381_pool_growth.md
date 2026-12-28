@@ -35,3 +35,15 @@ ADP and removal rates, even at zero growth. See
 [sensor_mid and sensor_peak](lean/NetSlowCoreSensorPeak.lean).
 Substitution forces M=0 under the stated test. The nodes and the sensor
 bounds then determine all eight coordinates, so the core is a singleton.
+
+## Transfer estimate for the bounded-growth case
+
+For the next step in [123](123_uniform_slow.md) we can reduce M to
+the larger of ‖X‖ and ‖U‖. At an absolute maximum of P=Δc,
+
+    (I+J+m+b(r+p*))P = −brX − bp*U.
+
+Here r is the current free regulator, p* the equilibrium phosphorylated
+sensor. Since r+p* ≤ R+E, this gives ‖P‖ ≤ M and J‖P‖ ≤ ηM where
+η=min(J,b(E+R)J/(I+J)). See [pool_transfer](lean/NetSlowCorePoolTransfer.lean).
+This argument does not require a positive lower bound on growth.
