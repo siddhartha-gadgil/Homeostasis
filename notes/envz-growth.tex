@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo f2366cd900769a27d662c3a7eac228e3c2f2f403/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 9bb160c58e5492eaf51598cf89266770d243a588/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -4846,11 +4846,17 @@ avoids rest points. Thus one may even \gc{lean/NetSlowCoreBoundaryAreaSafe.lean\
 to $\rho\ge\epsilon$ for some common, unspecified $\epsilon>0$.
 \end{proof}
 
-\begin{proposition}[Instantaneous expansion at moderate phosphorylation]
+\begin{proposition}[Expansion at matched speeds near a stable equilibrium]
 Let $m=0$, $b=100$, all ten other reaction rates one, $E=1401/10000$ and $I=126/25$.
-The positive equilibrium is globally asymptotically stable off the absorbing corner.
-Yet for every real $\lambda$ there is an \gc{lean/NetSlowCoreBoundaryInteriorTrial.lean\#L18}{interior moving state}
-and allowed direction with $\mathcal B_\lambda=\rho\sigma+\lambda f^\top Mf>0$.
+The positive equilibrium $x_*$ is globally asymptotically stable off the absorbing corner.
+Fix $P\in C^1$ with $P(x_*,v)$ independent of $v$.
+In every neighbourhood of $x_*$, for every sufficiently small $s>0$ and every function
+$\lambda:\mathbb R\to\mathbb R$, there are a \gc{lean/NetSlowCoreBoundaryRayFailure.lean\#L20}{positive state}
+on the class with $\rho=s^2$ and an allowed unit direction such that
+\[
+ \sigma+\lambda(\rho)\frac{f^\top Mf}{\rho}+\frac{DP[G]}{\rho}>5 .
+\]
+For \gc{lean/NetSlowCoreBoundaryScalarLimit.lean\#L20}{concentration corrections} $P=P(x)$ the last term is $DP(x)[f]$.
 \end{proposition}
 \begin{proof}
 In order $(a,z,t,p,r,c,y,h)$ the
@@ -4859,18 +4865,30 @@ $(1/25,1/25,1/50,1/10000,4,1/50,1,1/50)$.
 The abundance ratio is about $36$, the phosphorylated fraction $17/84$ and the competition ratio $1/2$,
 so the \gc{176_competition.md}{competition test} establishes \gc{lean/NetSlowCoreBoundaryTrialStable.lean\#L18}{global stability}.
 
-For $\lambda\le1$, take $z=E$, $r=I$ and $v$ proportional to $(-1,-1,-1,1,-2,2,0,0)$.
-Then \gc{lean/NetSlowCoreBoundaryPulse.lean\#L28}{$\mathcal B_\lambda/E^2=(3bI-14)/2-19\lambda>0$}.
-For $\lambda\ge1$, take $r=I$, $p=E/1009$, $t=E-p$ and $v$ proportional to $(-1,0,0,0,0,0,-1,1)$.
-After normalization \gc{lean/NetSlowCoreBoundaryTrialSlope.lean\#L33}{$\sigma=-2$} and
-\gc{lean/NetSlowCoreBoundaryTrialSlope.lean\#L26}{$f^\top Mf>2\rho$}.
-Both directions preserve totals and are transverse. Move each state slightly toward equilibrium,
-project off the new velocity and renormalize. Strict positivity persists by continuity.
+Use two \gc{lean/NetSlowCoreBoundaryRays.lean\#L60}{rays} with displacements $d$ and directions $w$ as follows.
+\[
+\begin{array}{c|c}
+ d & w\\ \hline
+ (-1,1,0,0,0,0,0,0)&(-1,-1,0,1,-1,1,0,0)\\
+ (0,-1,-1,0,-2,0,0,2)&(0,-1,1,0,0,0,0,0)
+\end{array}
+\]
+Both columns preserve totals. The binding products are affine on either ray, so with $u=M(x_*)d$,
+$f(x_*+td)=tu$ exactly and $u^\top w=0$. Choose $t=s/\|u\|_2$ and $v=w/\|w\|_2$.
+At $x_*$, $L=u^\top Mu/(u^\top u)$ and $\sigma$ satisfy
+\gc{lean/NetSlowCoreBoundaryRaySigns.lean\#L24}{$L<0,\ \sigma+L>75$} on the first ray and
+\gc{lean/NetSlowCoreBoundaryRaySigns.lean\#L31}{$L>0,\ \sigma+L>5$} on the second.
+Along each ray $G/\rho$ extends continuously to zero speed with zero concentration component.
+Thus \gc{lean/NetSlowCoreBoundaryRayCost.lean\#L33}{$DP[G]/\rho\to0$} by the hypothesis on $P$.
+At small positive speeds both signs persist and both corrected sums with $\lambda=1$ exceed five.
+Use the first ray if $\lambda(s^2)\le1$ and the second otherwise, so $(\lambda(s^2)-1)L\ge0$.
 \end{proof}
-The term $\lambda f^\top Mf$ corresponds to \gc{lean/NetSlowCoreBoundarySpeedSafe.lean\#L13}{adding $\tfrac\lambda2\log\rho$}
-to $P$ on the section. For $\lambda=1$, $\mathcal B_1/\rho$ is the instantaneous logarithmic growth of Euclidean area.
-This \gc{460_area_test.md}{constructed example} excludes every constant longitudinal coefficient alone
-for whole-class nonexpansion, even with abundant OmpR. State-dependent weights remain possible. The parameters illustrate a mathematical limitation and were not fitted to data.
+A constant $\lambda$ corresponds to \gc{lean/NetSlowCoreBoundarySpeedSafe.lean\#L13}{adding $\tfrac\lambda2\log\rho$} to $P$ on the section.
+For $\lambda=1$ and $P=0$ the expression is the instantaneous logarithmic growth of Euclidean area.
+Even arbitrary speed dependence and smooth concentration corrections cannot ensure whole-class nonexpansion
+in this \gc{461_matched_speed.md}{constructed example}. Local expansion at moderate phosphorylation is compatible
+with global stability. The rates were not fitted to data. Direction-dependent weights at equilibrium and tests
+restricted to candidate invariant sets remain possible.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
