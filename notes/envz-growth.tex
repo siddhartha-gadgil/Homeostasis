@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 377b6603ee67ec393bb82a367c15a350d0c9ca27/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 0292314c4cd6feefef4851a5892a5bc17072e164/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5930,7 +5930,7 @@ $f=CF/(D+F)$. For the \gc{lean/NetSlowCoreAxisRelay.lean\#L27}{three coordinates
 $T$, $T_1=T+F\Delta t/(D+F)$ and $T_2=T_1-f\Delta(a+h)/B$, sum the
 \gc{lean/NetSlowCoreAxisRelayPeak.lean\#L22}{absolute peak inequalities}
 with weights $1/F,1/f,B/(Af)$. The internal terms cancel, leaving
-\gc{lean/NetSlowCoreAxisRelayGain.lean\#L22}{$\|T\|\le\|V\|+L\|G\|$} in sup norm.
+\gc{lean/NetSlowCoreAxisRelayGain.lean\#L41}{$\|T\|\le\|V\|+L\|G\|$} in sup norm.
 For $D_1=-\Delta r$, conservation gives $\Delta p=T-D_1$. With $s=\partial_t+m$,
 \[
  sD_1=brT-(\ell(r)-m)D_1+UV-OG,\qquad sV=J(D_1-V)-OG .
@@ -5946,19 +5946,27 @@ The margin is affine in $r$, so the two tests force $V=G=0$ and
 \end{proof}
 
 \begin{corollary}[Sensor dosage alone at positive growth]
-For $m>0$, \gc{lean/NetSlowCoreAxisRelaySensor.lean\#L21}{global asymptotic stability}
-holds for every OmpR total and all transfer association and dissociation rates if
+For $m>0$, global asymptotic stability holds for every OmpR total if
 \[
- kE(m+FH)(m+O+JL)<m^2(N+O+m).
+ kE(m+FH)(m+O+L\min\{J,F\})<m^2(N+O+m).
 \]
 \end{corollary}
 \begin{proof}
-The equilibrium supply bound \gc{lean/NetSlowCoreAxisRelayDose.lean\#L21}{$my_*\le FE$}
-allows $\rho=m/(m+O+JL)$. Since $\rho(O+JL)<m$, separating the $br$ term
-gives \gc{lean/NetSlowCoreAxisRelayDose.lean\#L35}{both endpoint inequalities}.
+The supply bound \gc{lean/NetSlowCoreAxisRelayDose.lean\#L21}{$my_*\le FE$}
+allows $\rho=m/(m+O+L\min\{J,F\})$. For
+\gc{lean/NetSlowCoreAxisRelaySensor.lean\#L21}{$J\le F$}, separating the $br$ term gives
+\gc{lean/NetSlowCoreAxisRelayDose.lean\#L35}{both endpoint inequalities}.
+For \gc{lean/NetSlowCoreAxisRelayUniform.lean\#L21}{$F\le J$}, retaining dilution at the $T$ peak gives
+\[
+ \gc{lean/NetSlowCoreAxisRelayGain.lean\#L22}{(1+m/F)\|T\|\le\|V\|+L\|G\|}
+ \le (1+L\rho)\|V\|\le(1+m/F)\|V\|.
+\]
+Thus the $brL$ term drops out of the loop estimate, and $O\rho<m$
+\gc{lean/NetSlowCoreAxisRelayFree.lean\#L22}{forces $\|V\|=0$}.
 \end{proof}
-This test needs no equilibrium measurements. The allowed sensor dosage shrinks
-as growth vanishes or transfer catalysis becomes arbitrarily fast.
+Using $F$ alone gives a sensor cutoff uniform over all transfer rates.
+Even arbitrarily rapid delivery cannot bypass phosphate acquisition by EnvZ.
+The test needs no equilibrium measurements and loses uniformity as growth vanishes.
 
 \Needspace{9\baselineskip}
 The next test keeps the same rate ranges but allows arbitrary values of the binding ratio $\omega$.
