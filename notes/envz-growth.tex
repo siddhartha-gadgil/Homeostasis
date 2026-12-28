@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo c5bfa3c97486b32eb1de94a0018ed1c28eae989b/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo a70451ea4f9c12df2e9b0a4ac546d863368f2568/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -9455,6 +9455,11 @@ There exists a finite $K$ depending only on the chosen ranges
 such that $I/E\ge K$ guarantees global convergence for all
 $b,k,U,J>0$ and every $m\ge0$. At zero growth the classification
 of Section~\ref{sec:boundary} applies.
+For \gc{lean/NetSlowCoreAbundantJetGraphGlobal.lean\#L62}{rows (1) and (2)}
+the positive equilibrium is globally asymptotically stable, with uniform
+attraction on compact sets of admissible starts at fixed parameters.
+This covers every nonnegative start for $m>0$ and the prescribed class
+excluding $P_0$ for $m=0$, $I>Y$.
 \end{theorem}
 
 For instance the first row applies if ADP release is no faster than
@@ -9864,26 +9869,16 @@ range for fixed inputs. It uses the actual OmpR total through $\ell,\tau$,
 so changes in protein expression or kinetics can require a new calculation.
 A negative value does not imply instability.
 
-\begin{theorem}[ATP binding and removal in regulator excess]
-Under the preceding rate bounds $P$, there is a common $L(P)>0$ such that
-$I/E\ge L$ and
-\[
- (C\le F\ \text{or}\ F\le2D)
- \quad\text{and}\quad
- (O\ge\max(A,F)\ \text{or}\ N\ge F+O)
-\]
-give \gc{lean/NetSlowCoreAbundantJetBiology.lean\#L61}{global asymptotic stability}
-for all positive $b,U,J,k$ and every $m\ge0$ with the same initial conditions,
-including $I>Y$ at $m=0$. Attraction is uniform on compact sets of admissible
-starts at fixed parameters. Under $kE\le M_0$ or $3CF\le2(D+F)(C+D+F)$,
-\gc{lean/NetSlowCoreAbundantJetBiology.lean\#L49}{the same conclusion}
-holds for either full row (1) or (2) of Theorem~\ref{thm:finiteabundance}
-with cutoff $L(P,M_0)$.
-\end{theorem}
-Thus slow ATP binding or substantial ATP dissociation permits either rapid
-catalytic removal or frequent release of OmpR-P unchanged. Neither alternative
-requires measuring the two association constants. The rate comparisons and
-the abundance threshold still need experimental calibration.
+\begin{corollary}[Removing the binding bound at slow ADP release]
+In the undiluted coefficient test, $A\le6F$ is a
+\gc{lean/NetSlowCoreAbundantJetGraphGlobal.lean\#L33}{third alternative}
+to $kE\le M_0$ or $3CF\le2(D+F)(C+D+F)$.
+In particular rows (1) and (2) of Theorem~\ref{thm:finiteabundance}
+require no information about either association constant.
+\end{corollary}
+This allows ADP release up to six times the autophosphorylation rate
+even if ATP binding is fast and ATP dissociation is slow.
+The rate comparisons and the abundance threshold still need calibration.
 \begin{proof}
 Order the stage durations $u\ge v$. The preceding scalar $d_2(0)$ is
 \gc{lean/NetSlowCoreAbundantJetRegimes.lean\#L34}{affine in $A$}
@@ -9897,22 +9892,40 @@ $ABCO((1-Fu)^2+(1-Fv)^2)/2$.
 The residual coefficients are nonnegative on either ATP branch or
 at $A=6F$ for interpolation. Thus
 \gc{lean/NetSlowCoreAbundantJetBiology.lean\#L36}{$d_2(0)\ge0$}.
-Either ATP branch implies $3CF\le2(D+F)(C+D+F)$, removing the bound on $kE$.
+Either ATP branch implies $3CF\le2(D+F)(C+D+F)$.
+It remains to handle $A\le6F$ when $kE$ diverges.
+
+Use the graph limit $a=\phi(d)$, $d=a-y$, with $\ell>0$ by the
+instantaneous-transfer proof. The same lift $sg=j$ realizes
+$ACF a$ and $ACF y$ by the polynomials $P_a=Zs$ and $Q$ in
+$w=\partial_t$. Pair $P_a$ with $w(Q-P_a)$, so the product is
+$-(ACF)^2a d'$. Since the highest terms in $Q-P_a$
+\gc{lean/NetSlowCoreAbundantJetSupport.lean\#L66}{cancel},
+only \gc{lean/NetSlowCoreAbundantJetGraphChain.lean\#L56}{five derivatives}
+of $g$ are needed, four when $\tau=0$. The quadratic boundary form
+\gc{lean/NetSlowCoreAbundantJetPartial.lean\#L60}{differentiates}
+without requiring a derivative of $\phi$.
+
+The diagonal for this pair is the slope of the finite diagonal in
+an auxiliary dissociation rate $n$ replacing $N$, since pairing $P_a$
+with $wP_a$ contributes only a total derivative. Apply row (2)'s
+coefficient calculation for every $n\ge F+O$ and take slopes.
+All are \gc{lean/NetSlowCoreAbundantJetSlope.lean\#L60}{nonnegative}
+and the first derivative coefficient is at least $O[B(D+F)]^2$.
+This places no lower bound on the actual $N$.
+Subtract the quadratic boundary form from $-(ACF)^2\int_0^d\phi$.
+Its \gc{lean/NetSlowCoreAbundantJetGraphEnergy.lean\#L37}{derivative}
+is the resulting sum of squares. On both limiting trajectories
+zero loss forces $g$ constant, so the filter and totals force a
+\gc{lean/NetSlowCoreAbundantJetGraphRigid.lean\#L32}{stationary zero path}.
+The two-sided argument thus lets us
+\gc{lean/NetSlowCoreAbundantJetGraphCollapse.lean\#L33}{exclude motion}.
 \end{proof}
 
-\textbf{Retaining nucleotide delays.} The remaining cases of rows (1)
-and (2), and row (3), use an analytical argument.
-As in the \gc{127_finite_abundance.md}{limiting argument}, counting ADP binding
+\textbf{Remaining analytical case.} For row (3), counting ADP binding
 and dilution as exits from the two stages and $z,t$ gives a nonnegative
 response kernel $\mathcal L$ of integral one with $-(a+h)'=A(a-\mathcal L a)$.
-For the first two rows of Theorem~\ref{thm:finiteabundance}
-the opposite sign at every nonzero frequency follows from a polynomial of degree five in
-squared frequency. The
-\gc{computations/verify_finite_abundance.py}{exact checker}
-uses ten coefficient expansions, each retaining a positive term
-even when a rate comparison is an equality.
-
-\textbf{Using the total exit rate.} For the third row write
+Write
 $K_0=N+O$. In the response to a unit pulse entering free EnvZ,
 let $z_s,t_s$ denote free and ATP-bound sensor, $j_s$ the return
 flux from transfer and $S$ the total still in the chain.
