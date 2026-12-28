@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo a1b3ef3e45173d737bdd745afbec6ad31709f933/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 903823ef7a9db760759211cb8d7a4ae7b922630e/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -6176,24 +6176,24 @@ span gives the bound. This controls the binding terms even when $N$ diverges, yi
 of the weighted area. See the
 \gc{computations/verify_uniform_slow.py}{algebra checks}.
 
-\begin{theorem}[Large ADP-bound sensor reserve]
+\begin{theorem}[Positive normalized ADP-bound sensor reserve]
 In physical units let $P\ge1$ bound
 $1/A,1/B,1/C,A/B,B/A,C/D,D/C,F,1/F,O,1/O$ from above.
-There exist $\delta,L>0$ depending only on $P$ such that
+There is a $\delta>0$ depending only on $P$ such that
 \[
- \eta\le\delta,\qquad ka_*\ge L(N+O)
+ \eta<\delta,\qquad N+O\le Pka_*
 \]
-give \gc{lean/NetSlowCoreDampedGlobal.lean\#L22}{global asymptotic stability}
+give \gc{lean/NetSlowCoreShiftPositive.lean\#L47}{global asymptotic stability}
 from every nonnegative start at positive growth. At $m=0$ assume $I>Y$,
 fix the totals and exclude the absorbing state. Attraction is uniform on compact
 sets of admissible starts at fixed parameters.
 \end{theorem}
-The equilibrium capture rate per free OmpR-P molecule must be large relative
-to chemical exit from the removal complex. Total EnvZ alone cannot establish this
-comparison. The cutoffs are qualitative.
+The equilibrium capture rate per free OmpR-P molecule can be smaller than
+the chemical exit rate from the removal complex by any fixed factor. Total EnvZ alone cannot establish this
+comparison. The \gc{387_positive_reserve.md}{cutoff} is qualitative.
 \begin{proof}
 By Theorem~\ref{thm:sixgrowth} it suffices to exclude nonsingleton cores
-as $\eta,m,(N+O)/(ka_*)\to0$. The
+as $\eta,m\to0$. First suppose \gc{lean/NetSlowCoreDampedGlobal.lean\#L22}{$ka_* /(N+O)\to\infty$}. The
 \gc{lean/NetSlowCoreDampedReserve.lean\#L24}{reserve} and active pool estimates above
 give $Y\le PQ$, bounded $ky_* /(N+O)$ and bounded $R/a_*$, where $R$ is the
 peak sum of absolute deviations of $a,z,t,h,y$.
@@ -6210,9 +6210,29 @@ $w,v$ to vanish. By \gc{lean/NetSlowCoreDampedGap.lean\#L34}{compactness}
 the surviving positive weights on squared mobile deviation and $w$ then force
 both pools' normalized deviations to vanish everywhere, contradicting the
 \gc{lean/NetSlowCoreDampedWitness.lean\#L22}{peak comparison}.
+
+Otherwise take a subsequence with bounded ratio. Since
+\gc{lean/NetSlowCoreShiftPositive.lean\#L29}{$Y\le P^5a_*$}, the same
+\gc{lean/NetSlowCoreShiftRange.lean\#L27}{pool bounds} apply.
+In the conditional dissipation test shift the entropy arguments
+$y,s=y_*+\Delta(y+h),y_*$ by $\ell=a_*/3$, denoting the results by
+$\bar y,\bar s,\bar p$. At a minimum of $s$,
+$(m+O)s=Oy+my_*+J\Delta c$, so $s\ge-a_*/6$ for small $\eta$
+since $|\Delta c|J/a_*=O_P(\eta)$. For $X=\Delta a$ and $H=\bar s-\bar y=\Delta h$,
+\[
+ \gc{lean/NetSlowCoreShiftSquare.lean\#L26}{
+ -\ell XH/\bar y-a_*\bar p H^2/(\bar y\bar s)\le X^2/2}.
+\]
+Thus the \gc{lean/NetSlowCoreShiftFlux.lean\#L25}{shifted balance} retains half the
+sensor square and damping $(N+O)H^2/\max(\bar y,\bar s)$.
+The shifted arguments are uniformly comparable to $a_*$, so the logarithms
+have bounded slopes in these units. Subtracting $eH\Delta(y+h)/(ka_*)$ from $S/(ACF)+V/k$ with $V$ the shifted entropy
+and $e>0$ small gives quadratic loss also in pooled output. Adding the transfer primitive
+then gives \gc{lean/NetSlowCoreShiftStrict.lean\#L30}{strict dissipation}
+for \gc{lean/NetSlowCoreShiftMiddle.lean\#L22}{sufficiently small $\eta$}.
 \end{proof}
-This \gc{386_large_reserve.md}{verified case} leaves the bounded and vanishing
-normalized pool arguments for independent exchange speeds analytical.
+Only the case $ka_* /(N+O)\to0$ in Theorem~\ref{thm:slowtransfer} still
+requires an analytical argument for independent exchange speeds.
 
 \Needspace{6\baselineskip}
 \begin{theorem}[Regulator reserve]
