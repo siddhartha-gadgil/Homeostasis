@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo de4753f77534bbdc2e2a064ff4c4c30312ec0e4a/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo af53215c311b3b4895fd862f6cd0dee783952eb7/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -2375,6 +2375,40 @@ test including the equality case of the linear test.
 \end{proof}
 \proofs{\lean{EnvZCopySupply}{62}{supply_bound},
 \lean{EnvZCopySupply}{86}{gain_bound}.}
+
+\begin{theorem}[Linear dosage bound uniform in removal dissociation]
+With the preceding notation and $\beta=k_{11}/K$, put
+\[
+ C_0=4+\frac{4k_3}{k_4+k_5+m},\qquad G_0=k_9\beta C_0(1+k_9Y/K).
+\]
+For $m>0$, \gc{lean/NetSlowCoreAxisCenterGlobal.lean\#L40}{global asymptotic stability}
+holds from every nonnegative start if $(k_5/Y+G_0)E<m$, independently of OmpR
+abundance and transfer kinetics.
+\end{theorem}
+\begin{proof}
+As $my_*\le k_5E$, we have $G_0E<(1-\xi)m$. At the preceding weighted
+maximum $U$, the differences $Q-T_c,Q-H_c$ give
+\gc{lean/NetSlowCoreAxisCenterPools.lean\#L23}{bounds} $B_0=2U/(1-\xi)$
+on the absolute deviations of $a+z+t+h$ and $y+h$.
+At their respective peaks, the ATP balance gives
+$|\Delta t|\le2k_3 B_0/(k_4+k_5+m)$ and the $a+h$ and removal balances give
+$|\Delta h|\le B_0+\|\Delta t\|_\infty$. Thus
+\gc{lean/NetSlowCoreAxisCenterOutput.lean\#L25}{$(1-\xi)|\Delta y|\le C_0 U$}.
+The common forcing now retains $\beta$. Since
+$(K+m+k_9Y)/(K+m+\xi k_9Y)\le1+k_9Y/K$,
+the \gc{lean/NetSlowCoreAxisCenterTest.lean\#L40}{balanced comparison}
+\gc{lean/NetSlowCoreAxisCenterGlobal.lean\#L23}{forces $U=0$}.
+\end{proof}
+Frequent dissociation can return OmpR-P unchanged. The
+\gc{400_center.md}{new bound} therefore scales with $k_9E/K$ even as $k_{10}$ diverges.
+In the rate ranges of Theorem~\ref{thm:slowtransfer}, with $P$ as in Section~\ref{sec:transfer},
+any failure must satisfy
+\[
+ \gc{lean/NetSlowCoreAxisCenterLimit.lean\#L43}{
+ mK\le k_9E[P^4(P+P^2)+P(4+4P)(1+P^4)]}.
+\]
+For small $k_{10}$ the earlier linear test can give a better constant.
+Neither test settles every smaller growth rate.
 
 The \gc{189_centered_supply.md}{linear cutoff} tends to zero
 with $E$ and applies even to abundant sensor if growth is fast
@@ -11009,7 +11043,7 @@ from every nonnegative start if
 \[
  m\ge O+q_0,\qquad m(m+O)\ge 2q(O+q_0).
 \]
-In particular $m\ge O+\sqrt{2}\,CF/(D+F)$ suffices. More generally, for
+In particular \gc{lean/NetSlowCoreAxisSupplySimple.lean\#L21}{$m\ge O+\sqrt{2}\,CF/(D+F)$} suffices. More generally, for
 $s=(O+q_0)/m$ and $L=N+O+m$, the \gc{lean/NetSlowCoreAxisSupplyGlobal.lean\#L21}{free output test}
 \[
  2Bs k y_*+(A+m)kE(s-1)_+<(A+m)L+mk y_*
