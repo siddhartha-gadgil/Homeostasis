@@ -55,9 +55,9 @@ theorem arc_flux {X : Type*} [TopologicalSpace X] {S : Set X}
         ((Complex.abs_re_le_norm y).trans hy) (abs_nonneg _)))
         (add_le_add le_rfl (mul_le_mul_of_nonneg_left
         ((Complex.abs_im_le_norm y).trans hy) (abs_nonneg _))))
-  have cj : Continuous (flux F G γ) :=
+  have cj : Continuous (arcFlux F G γ) :=
     ((cf.continuous.comp cg.continuous).mul c₂).sub ((cg'.continuous.comp cg.continuous).mul c₁)
-  have err : |(∫ t in a..b, flux F G γ t)-(∫ t in a..b, H t)| ≤ ε*W*|b-a| := by
+  have err : |(∫ t in a..b, arcFlux F G γ t)-(∫ t in a..b, H t)| ≤ ε*W*|b-a| := by
     rw [← intervalIntegral.integral_sub (cj.intervalIntegrable _ _) (ch.intervalIntegrable _ _),
       ← Real.norm_eq_abs]
     apply intervalIntegral.norm_integral_le_of_norm_le_const
@@ -65,9 +65,9 @@ theorem arc_flux {X : Type*} [TopologicalSpace X] {S : Set X}
     have ht' := uIoc_subset_uIcc ht
     rw [uIcc_of_le h.lt.le] at ht'
     have mm : |(deriv γ t).re|+|(deriv γ t).im| ≤ |(deriv γ s).re|+|(deriv γ s).im| := ms ht'
-    rw [Real.norm_eq_abs,show flux F G γ t-H t =
+    rw [Real.norm_eq_abs,show arcFlux F G γ t-H t =
       (F (z (x t))-f (x t))*(deriv γ t).im-(G (z (x t))-g (x t))*(deriv γ t).re by
-        unfold flux H; rw [show γ t = z (x t) by rw [eq]; rfl]; ring]
+        unfold arcFlux H; rw [show γ t = z (x t) by rw [eq]; rfl]; ring]
     apply (abs_sub _ _).trans
     rw [abs_mul,abs_mul]
     unfold W

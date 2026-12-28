@@ -28,8 +28,8 @@ theorem Excursion.arc_bound (h : Excursion γ a b p r) (cg : ContDiff ℝ 1 γ)
     (neg : ∀ z, fderiv ℝ F z 1+fderiv ℝ G z Complex.I ≤ 0)
     {M L : ℝ} (ha : ‖γ a‖ ≤ M) (hb : ‖γ b‖ ≤ M)
     (bound : ∀ z, ‖z‖ ≤ M → |F z|+|G z| ≤ L) :
-    orientation γ a b*(∫ t in a..b, flux F G γ t) ≤ L*(2*r) := by
-  have chord : |∫ t in b..b+1, flux F G (bridge γ a b) t| ≤ L*(2*r) := by
+    orientation γ a b*(∫ t in a..b, arcFlux F G γ t) ≤ L*(2*r) := by
+  have chord : |∫ t in b..b+1, arcFlux F G (bridge γ a b) t| ≤ L*(2*r) := by
     rw [← Real.norm_eq_abs]
     have e : ‖γ a-γ b‖ ≤ 2*r := by
       rw [← dist_eq_norm]
@@ -37,11 +37,11 @@ theorem Excursion.arc_bound (h : Excursion γ a b p r) (cg : ContDiff ℝ 1 γ)
     have u : |(γ a-γ b).re| ≤ 2*r := (Complex.abs_re_le_norm _).trans e
     have v : |(γ a-γ b).im| ≤ 2*r := (Complex.abs_im_le_norm _).trans e
     have z := intervalIntegral.norm_integral_le_of_norm_le_const
-      (a := b) (b := b+1) (C := L*(2*r)) (f := flux F G (bridge γ a b)) (by
+      (a := b) (b := b+1) (C := L*(2*r)) (f := arcFlux F G (bridge γ a b)) (by
       intro t ht
       rw [uIoc_of_le (lt_add_one b).le] at ht
       have w := bound _ (bridge_norm ha hb (show t ∈ Icc b (b+1) from ⟨ht.1.le,ht.2⟩))
-      rw [Real.norm_eq_abs,flux,bridge_deriv]
+      rw [Real.norm_eq_abs,arcFlux,bridge_deriv]
       apply (abs_sub _ _).trans
       rw [abs_mul,abs_mul]
       linarith only [mul_le_mul_of_nonneg_left v (abs_nonneg (F (bridge γ a b t))),
