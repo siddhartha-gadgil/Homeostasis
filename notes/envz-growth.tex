@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 6469828ae46088e457252a0fe99d31cb8da85789/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 4d771a8663dca6212fce173ee4311fe200b5e389/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -4532,17 +4532,22 @@ two complexes and the nucleotide states.
 \gc{lean/Observability.lean\#L40}{primitiveSign} verify auxiliary identities
 and inequalities. The general eight-species argument remains analytical.}
 
-\begin{theorem}[Detection from the phosphotransfer complex]
+\begin{theorem}[One schedule for five individual species]
 Under the assumptions of Theorem~\ref{thm:mixedread}, its
-\gc{lean/NetSlowCoreBoundaryTransfer.lean\#L38}{limit criterion} and
-\gc{lean/NetSlowCoreBoundaryTransferTest.lean\#L11}{uniform late sampling equivalence}
-hold with $c$ alone in place of $o_\alpha$.
+\gc{lean/NetSlowCoreBoundaryFive.lean\#L31}{limit criterion} and
+\gc{lean/NetSlowCoreBoundaryFive.lean\#L44}{late sampling equivalence}
+hold with any one of $z,t,c,y,h$ in place of $o_\alpha$.
+The offsets and margin are common to all five species and all parameters in the compact range.
 \end{theorem}
-The donor--OmpR complex precedes phosphorylation of OmpR. In principle its concentration suffices
-without resolving either free or bound OmpR-P. The \gc{449_transfer.md}{test} supplies no assay resolution or waiting time.
+Thus an assay resolving free or ATP-bound EnvZ or the donor--OmpR complex could in principle
+detect persistent motion upstream of OmpR phosphorylation. Each comparison uses the same species throughout.
+The \gc{450_five.md}{verified test} supplies no assay resolution or waiting time and leaves $a,p,r$ to the analytical argument.
 \begin{proof}
-By the compact path argument of Theorem~\ref{thm:mixedread} it suffices to
-\gc{lean/NetSlowCoreBoundaryTransfer.lean\#L9}{exclude constant $c$} on a minimal invariant set witnessing failure.
+By the compact path argument of Theorem~\ref{thm:mixedread} it suffices to exclude
+\gc{lean/NetSlowCoreBoundaryFive.lean\#L11}{constancy} on a minimal invariant set witnessing failure.
+That theorem's proof handles $y$ and Theorem~\ref{thm:corecross} handles $h$.
+
+\textbf{Transfer complex.} Suppose \gc{lean/NetSlowCoreBoundaryTransfer.lean\#L9}{$c$ is constant}.
 Set $Q=(J+m)c-mI$, $B_0=O+m$ and $d=\dot r=Oh-mr-Q=B_0h+my-Jc$.
 Somewhere \gc{lean/NetSlowCoreBoundaryConstant.lean\#L38}{$d<0$}, since otherwise recurrence makes $r$ and then $h$
 constant, contradicting Theorem~\ref{thm:corecross}. Thus $c>0$ and the balance at minimum $y$ gives $y>0$.
@@ -4569,6 +4574,31 @@ Differentiation using $Oa=v_0-d-mr-Q$ gives the \gc{lean/NetSlowCoreBoundaryTriB
 \]
 Hence $kG-OV$ is nondecreasing and increases strictly where $d\ne0$,
 contradicting \gc{lean/NetSlowCoreBoundarySupplyTest.lean\#L16}{recurrence}.
+
+\textbf{Free and ATP-bound sensor.} If $z$ or $t$ is constant, the $t$ balance at extrema
+\gc{lean/NetSlowCoreBoundaryDonorMoves.lean\#L9}{fixes both}.
+Put $X=Ft/J$, $g=J/A$, $B_1=J+m$, $L_1=U+J+m$, $Z=B_1-Og$, $\lambda=OJ$.
+With $q=(p+c)/J$, $d=\dot q=X-c-mq$ and $v=r+c+(Og-J)q$ we have
+$p=B_1q-X+d$, $r=v+Zq-X+d$. The $z$ balance fixes $a+gc$, so $h-gc+Jq$ is constant.
+Writing $\lambda a_0=O(h-gc+Jq)+mI+(Og-J)X$, the
+\gc{lean/NetSlowCoreBoundaryDonorRates.lean\#L27}{transfer} and
+\gc{lean/NetSlowCoreBoundaryDonorRates.lean\#L46}{regulator balances} give
+\[
+ \dot d=L_1(X-mq)-(L_1+m)d-bpr,\qquad
+ \dot v=\lambda(w-q),\qquad w=a_0-mv/\lambda .
+\]
+At minimum $q$, $B_1q-X=p\ge0$. At maximum $v$, $w$ is minimal and equals $q$.
+Thus a primitive $P'(q)=B_1q-X$ is \gc{lean/NetSlowCoreBoundaryDonorRange.lean\#L31}{nondecreasing}
+on the interval spanned by $q,w$. Using polynomial primitives, \gc{lean/NetSlowCoreBoundaryDonorEnergy.lean\#L37}{differentiate}
+\[
+\begin{aligned}
+\mathcal H&=\tfrac12 d^2+L_1(mq^2/2-Xq)
+ +b\left(\int(B_1q-X)(Zq-X)\,dq+vP(q)-\int P(a_0-mv/\lambda)\,dv\right),\\
+\dot{\mathcal H}&=-[L_1+m+b(B_1q-X+r)]d^2+b\lambda(w-q)(P(q)-P(w))\le-L_1d^2 .
+\end{aligned}
+\]
+\gc{lean/NetSlowCoreBoundaryDonorFlat.lean\#L10}{Recurrence} forces $d=0$, fixing $q$ and hence $c$,
+contrary to the \gc{449_transfer.md}{transfer argument}.
 \end{proof}
 
 \Needspace{6\baselineskip}
