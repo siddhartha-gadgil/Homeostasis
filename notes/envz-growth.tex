@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 43d1d0dd29417cc776d6137b416847b147c858d8/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 83db7f35c35b90750d30c9ade045c6d4efd0cd32/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -10700,7 +10700,33 @@ At a \gc{lean/NetSlowCoreBoundaryMinimum.lean\#L9}{minimum} on a nonempty invari
 so $Q\ge cr^2$ throughout. Continuity at zero gives the gap.
 \end{proof}
 This \gc{443_uniform_gap.md}{verified estimate} concerns invariant sets only. Arbitrary transients may approach equilibrium.
-Excluding failures near the closed threshold and below it remains a separate analytical step for uniform sampling.
+
+\begin{lemma}[Isolation at a moving threshold]\label{lem:movingthreshold}
+Near any positive kinetics and sensor total with $m=0$ and $I=Y$, let all eleven rates, both totals and $m\ge0$ vary together.
+Every nonempty compact invariant set on the prescribed totals, with positive critical stock throughout if $m=0$,
+\gc{lean/NetSlowCoreBoundaryThreshold.lean\#L10}{consists of one equilibrium}.
+\end{lemma}
+\begin{proof}
+Over a compact parameter neighbourhood the pairs of parameters and states on
+\gc{lean/NetSlowCoreBoundaryLive.lean\#L12}{complete paths} form a compact set with invariant fibres.
+At the limiting parameters a stock maximum leaves only the
+\gc{lean/NetSlowCoreBoundaryCorner.lean\#L9}{absorbing corner}.
+Discard an open neighbourhood of that corner and project the remainder onto parameter space.
+The compact projection misses the limit, so all nearby invariant sets are
+\gc{lean/NetSlowCoreBoundaryTrap.lean\#L11}{trapped near the corner}.
+
+Freeze $B_\eta$ from Theorem~\ref{thm:criticalglobal} at the limiting parameters.
+Compactness on the unit sphere preserves the
+\gc{lean/NetSlowCoreBoundaryAxis.lean\#L21}{moving stock signs} inside the cone and
+\gc{lean/NetSlowCoreBoundaryRepel.lean\#L9}{strict decrease} outside.
+Maximizing over pairs again makes $a$ strictly increase and $y$ strictly decrease with stock.
+At both stock extrema $k\beta a(Y-y)=m(E+I-W)\ge0$.
+For distinct extrema the left side would strictly increase and the right side could only decrease,
+\gc{lean/NetSlowCoreBoundaryIsolate.lean\#L31}{forcing equality of the states}.
+\end{proof}
+Thus small simultaneous shifts in kinetics, expression and dilution near saturation cannot sustain recurrent variation.
+The \gc{444_moving_threshold.md}{neighbourhood} is nonnumerical. The strictly subcritical limiting case
+and the full uniform sampling conclusion below still require analytical arguments.
 
 \begin{indexcorollary}[Crossing the removal complex level]\label{cor:crossings}
 Fix compact positive ranges of all kinetic rates and both totals and a compact nonnegative growth range. There exist $\eta,T>0$
@@ -10711,7 +10737,7 @@ Thus $\limsup h\le h_*$ or $\liminf h\ge h_*$ suffices for convergence even with
 
 \begin{proof}
 Take the closure of the union of the nonconverging trajectories' omega sets, retaining parameters and equilibria.
-The threshold argument in the \gc{35_gap.md}{fluctuation proof} ensures positive limiting equilibria.
+Lemma~\ref{lem:movingthreshold} and the strictly subcritical argument in the \gc{35_gap.md}{fluctuation proof} ensure positive limiting equilibria.
 Lemma~\ref{lem:movinggap} and the stock barrier then give the compact set required by Corollary~\ref{cor:completecross}.
 Apply the preceding transfer also to the closed slice for $y$ and choose the
 \gc{169_crossings.md}{window length} larger than all offsets.
