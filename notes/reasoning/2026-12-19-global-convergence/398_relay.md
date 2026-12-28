@@ -55,3 +55,17 @@ Expand Δ(ay)=a(U−H)+y*Δa. The [removal peak](lean/NetSlowCoreAxisRelayRemova
 gives ‖H‖≤α max(‖U‖,‖H‖). Since α<1 the maximum is ‖U‖.
 The strict margin is affine in r, so both endpoint tests force
 ‖U‖=0. [All other deviations vanish](lean/NetSlowCoreAxisRelayCore.lean).
+
+## A sensor-only criterion at positive growth
+
+[relay_sensor](lean/NetSlowCoreAxisRelaySensor.lean) removes equilibrium
+measurements entirely. For m>0 it suffices that
+
+    K E (m+F A₀)(m+O+J L) < m²(N+O+m).
+
+Indeed [steady phosphate supply](lean/NetSlowCoreAxisRelayDose.lean)
+gives m y*≤FE. Therefore α≤m/(m+O+JL)<1. This upper bound times
+O+JL is strictly less than m, which implies both endpoint inequalities
+by separating the br term. This is uniform over all regulator totals,
+transfer association and release rates. It loses uniformity as m
+vanishes or J grows without bound.
