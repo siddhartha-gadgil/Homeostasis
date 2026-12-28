@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 541707c28c5b83bba1670b0f58c4e1344f0c9724/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 377b6603ee67ec393bb82a367c15a350d0c9ca27/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5923,9 +5923,7 @@ the positive equilibrium is \gc{lean/NetSlowCoreAxisRelayGlobal.lean\#L25}{globa
 under the same initial-state conventions as Theorem~\ref{thm:slowtransfer} below.
 \end{theorem}
 The \gc{398_relay.md}{comparison} balances feedback through the removal complex
-against dilution and transfer out of the free regulator pool. For unit rates and $m=1$,
-equal sufficiently small totals qualify since $y_*\le I$ and both margins remain
-positive in the limit. This gives no uniform cutoff as dilution vanishes.
+against dilution and transfer out of the free regulator pool.
 \begin{proof}
 On an invariant core write $V=\Delta u$, $G=\Delta h$, $T=V-\Delta Z$ and
 $f=CF/(D+F)$. For the \gc{lean/NetSlowCoreAxisRelay.lean\#L27}{three coordinates}
@@ -5946,6 +5944,21 @@ $\Delta(ay)=a(V-G)+y_*\Delta a$ give
 The margin is affine in $r$, so the two tests force $V=G=0$ and
 \gc{lean/NetSlowCoreAxisRelayCore.lean\#L22}{all deviations vanish}.
 \end{proof}
+
+\begin{corollary}[Sensor dosage alone at positive growth]
+For $m>0$, \gc{lean/NetSlowCoreAxisRelaySensor.lean\#L21}{global asymptotic stability}
+holds for every OmpR total and all transfer association and dissociation rates if
+\[
+ kE(m+FH)(m+O+JL)<m^2(N+O+m).
+\]
+\end{corollary}
+\begin{proof}
+The equilibrium supply bound \gc{lean/NetSlowCoreAxisRelayDose.lean\#L21}{$my_*\le FE$}
+allows $\rho=m/(m+O+JL)$. Since $\rho(O+JL)<m$, separating the $br$ term
+gives \gc{lean/NetSlowCoreAxisRelayDose.lean\#L35}{both endpoint inequalities}.
+\end{proof}
+This test needs no equilibrium measurements. The allowed sensor dosage shrinks
+as growth vanishes or transfer catalysis becomes arbitrarily fast.
 
 \Needspace{9\baselineskip}
 The next test keeps the same rate ranges but allows arbitrary values of the binding ratio $\omega$.
