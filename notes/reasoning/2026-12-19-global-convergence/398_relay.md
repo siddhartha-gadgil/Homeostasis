@@ -1,0 +1,57 @@
+# Two endpoint tests from cumulative sensor coordinates
+
+[relay_global](lean/NetSlowCoreAxisRelayGlobal.lean) gives a sufficient
+condition for global asymptotic stability in the setting of [396](396_uniform_slow.md)
+without its small transfer hypothesis. Write p*, y* for free EnvZ-P
+and free OmpR-P at the positive equilibrium. Set
+
+    L = 1+O(delayZ+delayT),    A₀ = axisCost(P),
+    α = K(E+A₀ y*)/(N+O+m),    l(r) = I+m+b(p*+r).
+
+Require α<1 and at both r=0 and r=R require
+
+    α [O l(r)+J(brL+O)] < m l(r)+J(m+bp*).
+
+Any upper bound on α can also be used. This compares amplification
+through the removal complex with damping by growth and depletion of
+free regulator through transfer. The test does not require R/E small.
+For example, with unit rates and m=1, E=R sufficiently small works
+by y*≤R and continuity of the two margins at E=R=p*=0. The constants
+are conservative. This does not prove the full small sensor statement
+of [125](125_uniform_axes.md), especially for vanishing dilution.
+
+## Proof
+
+Use deviations from equilibrium on a compact invariant core.
+Write U=Δ(y+h), H=Δh, X=Δ(a+h), Z=Δ(a+z+t+h),
+ℓ=CF/(D+F). Define three linear coordinates
+
+    T=U−Z,    B₁=T+F Δt/(D+F),    A₁=B₁−ℓ X/B.
+
+With s=∂+m, [direct differentiation](lean/NetSlowCoreAxisRelay.lean) gives
+
+    sT=(D+F)(B₁−T)−OH,
+    sB₁=B(A₁−B₁)+CD/(D+F)(T−B₁)+ℓ(U−B₁)−OH,
+    sA₁=A(B₁−A₁)−(O+Aℓ/B)H.
+
+At [absolute maxima](lean/NetSlowCoreAxisRelayPeak.lean) add the
+inequalities with weights 1/F, 1/ℓ and B/(Aℓ), respectively. This gives
+[‖T‖≤‖U‖+L‖H‖](lean/NetSlowCoreAxisRelayGain.lean).
+The coefficient one is essential. Write D₁=−Δr. The totals give
+Δp=T−D₁. Thus
+
+    sD₁=br(T−D₁)−bp*D₁+I(U−D₁)−OH,
+    sU=J(D₁−U)−OH.
+
+At the U peak use the value of |D₁| there as a lower bound for
+‖D₁‖. At its own peak use the [free regulator equation](lean/NetSlowCoreAxisRelayReturn.lean).
+Eliminating ‖D₁‖ yields the [necessary inequality](lean/NetSlowCoreAxisRelayLoop.lean)
+
+    [m l(r)+J(m+bp*)]‖U‖ ≤ [O l(r)+J(brL+O)]‖H‖
+
+for some r in [0,R]. By [397](397_regulator_axis.md) the free
+ADP-bound sensor deviation is at most A₀ max(‖U‖,‖H‖).
+Expand Δ(ay)=a(U−H)+y*Δa. The [removal peak](lean/NetSlowCoreAxisRelayRemoval.lean)
+gives ‖H‖≤α max(‖U‖,‖H‖). Since α<1 the maximum is ‖U‖.
+The strict margin is affine in r, so both endpoint tests force
+‖U‖=0. [All other deviations vanish](lean/NetSlowCoreAxisRelayCore.lean).
