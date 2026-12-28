@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 7ce2ee94362f91b55d6b7001f182c539e50069a5/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo b8f62056d4555b6f6de45ddf82d1792572baa43f/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -7965,7 +7965,8 @@ of a perturbation along a compact parameter family gives \gc{lean/RobustLimit.le
 
 The \gc{278_open.md}{proof} gives no numerical tolerance for a particular assay, and the
 absolute radius depends on the units. Compactness excludes vanishing growth or reaction rates and unbounded
-totals. The analytical extension below allows these extremes while controlling six rate ratios.
+totals in this proof. Theorem~\ref{thm:openclosed} treats perturbations from zero growth.
+The next analytical extension allows all these extremes while controlling six rate ratios.
 
 \page{Global convergence with unrestricted phosphotransfer}
 \label{sec:seven}
@@ -10769,6 +10770,32 @@ Thus $\limsup h\le h_*$ or $\liminf h\ge h_*$ suffices for convergence, as does 
 one-sided test on free OmpR-P in closed preparations. The \gc{446_detector.md}{schedule}
 and margin are existential and the waiting time may depend on the trajectory.
 A finite trace taken at an unspecified time cannot establish convergence by this test.
+
+\begin{indextheorem}[Joint openness through zero growth]\label{thm:openclosed}
+Global asymptotic stability of the positive equilibrium, with attraction uniform on compact sets of admissible starts,
+is \gc{lean/NetSlowCoreBoundaryOpen.lean\#L27}{relatively open} in all eleven positive rates, both positive totals and $m\ge0$.
+Where the positive equilibrium exists, failure of global asymptotic stability is equivalent to the existence of a
+nonconverging admissible orbit. These failure parameters form a closed set on every compact physical range. Use the starts of Theorem~\ref{cor:crossings}.
+\end{indextheorem}
+\begin{proof}
+Where a positive equilibrium exists, \gc{lean/NetSlowCoreBoundaryObstruction.lean\#L10}{failure of global asymptotic stability}
+requires a nonconverging orbit. Indeed, suppose all admissible orbits converge.
+In any compact invariant set on the prescribed totals with positive stock required at zero growth,
+take a backward cluster point of a complete trajectory. Its forward orbit enters any local stability neighbourhood.
+By continuous dependence so do arbitrarily early translates of the trajectory.
+Local stability therefore places its present state arbitrarily close to equilibrium.
+This \gc{lean/NetSlowCoreBoundaryBasin.lean\#L48}{singleton property} gives global stability as in Theorem~\ref{thm:criticalglobal}.
+
+The failure set is precisely the \gc{lean/NetSlowCoreBoundaryProjection.lean\#L43}{parameter projection}
+of the points on complete paths in the preceding compact $K$. Each failure supplies such a path through an omega limit point.
+Conversely each path is admissible and stays in a compact fibre missing equilibrium.
+The projection is \gc{lean/NetSlowCoreBoundaryProjection.lean\#L54}{compact}, even along sequences approaching zero growth.
+Closed classes with $I\le Y$ lack a positive equilibrium and do not count as failures.
+Since $I>Y$ persists locally at a stable closed class, relative openness follows.
+\end{proof}
+Thus stability on a closed supercritical class excluding its absorbing corner persists under sufficiently slow
+balanced replacement, now from every nonnegative start. The \gc{447_open_global.md}{result}
+allows the output to shift and gives neither a numerical tolerance nor a common settling time.
 
 \Needspace{16\baselineskip}
 \subsection*{A negative index from varying OmpR-P binding alone}
