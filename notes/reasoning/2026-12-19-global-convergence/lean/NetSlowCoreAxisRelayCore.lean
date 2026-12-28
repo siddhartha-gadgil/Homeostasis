@@ -23,8 +23,10 @@ theorem relay_core (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hs : Core k m E R S)
     (hp : Growth.PositiveSteady k m E R v) (tp : envzCons v = ![E,R])
     (w : ExchangeWindow k P) (o : k 10 ≤ P)
     (small : k 8*(E+v 6*axisCost P) ≤ a*(k 9+k 10+m)) (ha : a < 1)
+    (gain : ∀ M : ℝ, (∀ z ∈ S, |Cut.total (z-v)| ≤ M) →
+      (∀ z ∈ S, |(z-v) 7| ≤ a*M) → ∀ z ∈ S, |Cut.total (z-v)-mobile (z-v)| ≤ M+C*(a*M))
     (test : ∀ r ∈ Set.Icc (0 : ℝ) R, let l := k 6+m+k 5*v 3+k 5*r;
-      (l*k 10+k 7*(k 5*r*relayCost k+k 10))*a < l*m+k 7*(m+k 5*v 3)) (hu : u ∈ S) : u = v := by
+      (l*k 10+k 7*(k 5*r*C+k 10))*a < l*m+k 7*(m+k 5*v 3)) (hu : u ∈ S) : u = v := by
   obtain ⟨z,hz,e,bd⟩ := six_coordinate hs hp hu 4
   let M := |Cut.total (z-v)|
   have mn : 0 ≤ M := abs_nonneg _
@@ -38,8 +40,8 @@ theorem relay_core (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hs : Core k m E R S)
       (fun x hx => (bu x hx).trans bad.le) h
     exact (lt_irrefl _) (t.trans_lt (by simpa using mul_lt_mul_of_pos_right ha (mn.trans_lt bad)))
   have zero : M = 0 := by
-    obtain ⟨r,hr,b⟩ := relay_loop hk hm hs hp tp hz bu
-      (fun i hi => relay_removal hk hm hs hp hi w o small bu bh) rfl e
+    have gb (i) (hi : i ∈ S) := relay_removal hk hm hs hp hi w o small bu bh
+    obtain ⟨r,hr,b⟩ := relay_loop hk hm hs hp tp hz bu gb (gain M bu gb) rfl e
     by_contra h
     have t := mul_lt_mul_of_pos_right (test r hr) (lt_of_le_of_ne mn (Ne.symm h))
     dsimp only [M] at t b

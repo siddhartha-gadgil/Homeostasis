@@ -69,3 +69,24 @@ O+JL is strictly less than m, which implies both endpoint inequalities
 by separating the br term. This is uniform over all regulator totals,
 transfer association and release rates. It loses uniformity as m
 vanishes or J grows without bound.
+
+## Uniformity over every transfer rate
+
+Keeping the dilution term at the T peak gives the stronger
+[damped estimate](lean/NetSlowCoreAxisRelayGain.lean)
+
+    (1+m/F)‖T‖ ≤ ‖U‖+L‖H‖.
+
+Thus if α<1, Oα<m and FLα≤m, we have ‖T‖≤‖U‖.
+The br term now disappears from the right side of the loop estimate.
+This [proves stability](lean/NetSlowCoreAxisRelayFree.lean) regardless
+of regulator dosage and transfer kinetics whenever these three
+inequalities hold. Taking m/(m+O+FL) as an upper bound for α yields
+[relay_uniform](lean/NetSlowCoreAxisRelayUniform.lean) for m>0 under
+
+    K E (m+F A₀)(m+O+F L) < m²(N+O+m).
+
+Together with the previous test, either F or J can be used in the
+last factor on the left. Thus at fixed positive growth the small
+sensor result holds uniformly even as J tends to infinity. The
+remaining issue for the full sensor axis is growth approaching zero.

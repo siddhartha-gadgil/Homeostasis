@@ -43,6 +43,7 @@ theorem relay_global (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E) (hr : 0 <
   apply Cut.class_global hk he hr hm hy
   intro S hs _
   have eq (u) (hu : u ∈ S) := relay_core hk hm hs hp tp w o small ha
+    (C := relayCost k) (fun _ bu bh _ hi => relay_gain hk hm hs hp hi bu bh)
     (fun r h => sub_pos.mp (test r h)) hu
   exact fun u hu z hz => (eq u hu).trans (eq z hz).symm
 

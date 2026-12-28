@@ -25,9 +25,9 @@ theorem relay_return (hk : ∀ i, 0 < k i) (hs : Core k m E R S)
     (tp : envzCons v = ![E,R]) (hu : u ∈ S)
     (eq : vel k m E R u v 4 = 0)
     (bu : |Cut.total (u-v)| ≤ U) (bh : |(u-v) 7| ≤ H)
-    (bt : |Cut.total (u-v)-mobile (u-v)| ≤ U+relayCost k*H) :
+    (bt : |Cut.total (u-v)-mobile (u-v)| ≤ U+C*H) :
     (k 6+m+k 5*v 3+k 5*u 4)*(|(u-v) 4|-U)+(m+k 5*v 3)*U ≤
-      (k 5*u 4*relayCost k+k 10)*H := by
+      (k 5*u 4*C+k 10)*H := by
   have a : u 0+u 1+u 2+u 3+u 5+u 7 = E := congrFun (hs.totals u hu) 0
   have b : v 0+v 1+v 2+v 3+v 5+v 7 = E := congrFun tp 0
   have r : u 4+u 5+u 6+u 7 = R := congrFun (hs.totals u hu) 1
@@ -39,7 +39,7 @@ theorem relay_return (hk : ∀ i, 0 < k i) (hs : Core k m E R S)
     linear_combination -eq - k 5*u 4*(a-b) + (k 6+k 5*u 4)*(r-s)
   let c := sg ((u-v) 4)
   have h : c*(u-v) 7 ≤ H := (AllCapture.under _ _).trans bh
-  have t : c*(mobile (u-v)-Cut.total (u-v)) ≤ U+relayCost k*H := by
+  have t : c*(mobile (u-v)-Cut.total (u-v)) ≤ U+C*H := by
     apply (AllCapture.under _ _).trans
     rwa [abs_sub_comm]
   have i : c*(-Cut.total (u-v)) ≤ U := by

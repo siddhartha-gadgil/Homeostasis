@@ -24,7 +24,7 @@ theorem relay_peak (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hs : Core k m E R S)
     (bu : ∀ z ∈ S, |Cut.total (z-v)| ≤ U) (bh : ∀ z ∈ S, |(z-v) 7| ≤ H) :
     let l := k 2*k 4/(k 3+k 4)
     ∃ t z a : ℝ, |Cut.total (u-v)-mobile (u-v)| ≤ t ∧
-    (k 3+k 4)*(t-z) ≤ k 10*H ∧
+    (k 3+k 4)*(t-z)+m*t ≤ k 10*H ∧
     l*(z-U) ≤ k 1*(a-z)+k 2*k 3/(k 3+k 4)*(t-z)+k 10*H ∧
     k 0*(a-z) ≤ (k 10+k 0*l/k 1)*H := by
   choose y hy eq bd using relay_coordinate hs hp hu

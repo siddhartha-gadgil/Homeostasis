@@ -22,11 +22,12 @@ set_option maxHeartbeats 2200000 in
 theorem relay_loop (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hs : Core k m E R S)
     (hp : Growth.PositiveSteady k m E R v) (tp : envzCons v = ![E,R]) (hu : u ∈ S)
     (bu : ∀ z ∈ S, |Cut.total (z-v)| ≤ U) (bh : ∀ z ∈ S, |(z-v) 7| ≤ H)
+    (gain : ∀ z ∈ S, |Cut.total (z-v)-mobile (z-v)| ≤ U+C*H)
     (hit : |Cut.total (u-v)| = U) (eq : Cut.total (vel k m E R u v) = 0) :
     ∃ r ∈ Set.Icc (0 : ℝ) R, let l := k 6+m+k 5*v 3+k 5*r; (l*m+k 7*(m+k 5*v 3))*U ≤
-                                (l*k 10+k 7*(k 5*r*relayCost k+k 10))*H := by
+                                (l*k 10+k 7*(k 5*r*C+k 10))*H := by
   obtain ⟨z,hz,bd,ez⟩ := row_single hs (funext hp.2) hu 4
-  have ret := relay_return hk hs tp hz ez (bu z hz) (bh z hz) (relay_gain hk hm hs hp hz bu bh)
+  have ret := relay_return hk hs tp hz ez (bu z hz) (bh z hz) (gain z hz)
   have r : u 4+u 5+u 6+u 7 = R := congrFun (hs.totals u hu) 1
   have s : v 4+v 5+v 6+v 7 = R := congrFun tp 1
   have e : (m+k 7)*Cut.total (u-v) = k 7*(-(u-v) 4)+k 10*(-(u-v) 7) := by
