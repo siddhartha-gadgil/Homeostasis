@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo dbb28cb116ae1325beee8f40b020b32fba5a6084/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 43d1d0dd29417cc776d6137b416847b147c858d8/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -10683,8 +10683,24 @@ Combine the lists and take the smaller margin.
 \end{proof}
 Thus $\limsup y\le Y$ or $\liminf y\ge Y$ alone certifies convergence in these
 \gc{442_closed_detector.md}{closed preparations}. The waiting time may depend on the start.
-For general compact ranges the remaining analytical steps are uniform separation from the moving equilibrium
-and exclusion of failures approaching the closed threshold or subcritical regime.
+
+\begin{lemma}[Separation from a moving positive equilibrium]\label{lem:movinggap}
+Fix positive kinetics, $m\ge0$, totals and a positive equilibrium. For all nearby parameter and equilibrium pairs,
+every compact invariant set on the corresponding totals excluding its equilibrium stays at a
+\gc{lean/NetSlowCoreBoundaryNear.lean\#L31}{common positive distance} from it.
+\end{lemma}
+\begin{proof}
+Pull back the six-dimensional Hurwitz Lyapunov form to a quadratic form $Q(v)\ge c\|v\|^2$,
+$c>0$, on \gc{lean/NetSlowCoreBoundaryTangent.lean\#L17}{displacements preserving both totals}.
+Even at zero growth the derivative stays strictly negative on this unit sphere for
+\gc{lean/NetSlowCoreBoundaryMetric.lean\#L58}{nearby matrices}. The field is quadratic, so its
+\gc{lean/NetSlowCoreBoundaryNear.lean\#L10}{midpoint Jacobian} gives strict decrease for displacements
+$0<\|v\|<r$ from each nearby equilibrium with a common $r>0$.
+At a \gc{lean/NetSlowCoreBoundaryMinimum.lean\#L9}{minimum} on a nonempty invariant set the derivative vanishes,
+so $Q\ge cr^2$ throughout. Continuity at zero gives the gap.
+\end{proof}
+This \gc{443_uniform_gap.md}{verified estimate} concerns invariant sets only. Arbitrary transients may approach equilibrium.
+Excluding failures near the closed threshold and below it remains a separate analytical step for uniform sampling.
 
 \begin{indexcorollary}[Crossing the removal complex level]\label{cor:crossings}
 Fix compact positive ranges of all kinetic rates and both totals and a compact nonnegative growth range. There exist $\eta,T>0$
@@ -10695,8 +10711,8 @@ Thus $\limsup h\le h_*$ or $\liminf h\ge h_*$ suffices for convergence even with
 
 \begin{proof}
 Take the closure of the union of the nonconverging trajectories' omega sets, retaining parameters and equilibria.
-The threshold argument, common local basin and boundary barrier in the \gc{35_gap.md}{fluctuation proof}
-give the compact set required by Corollary~\ref{cor:completecross}, using Section~\ref{sec:boundary}.
+The threshold argument in the \gc{35_gap.md}{fluctuation proof} ensures positive limiting equilibria.
+Lemma~\ref{lem:movinggap} and the stock barrier then give the compact set required by Corollary~\ref{cor:completecross}.
 Apply the preceding transfer also to the closed slice for $y$ and choose the
 \gc{169_crossings.md}{window length} larger than all offsets.
 \end{proof}
