@@ -30,18 +30,18 @@ def fluxRate (q : Fin 11 → ℝ) (u : Species) :=
     (donorPool u-lagWeight q*flux q u)/(q 5*q 6)
 
 set_option maxHeartbeats 1800000 in
-theorem filter_rows (h : LimitSystem P L q x) (pl : 0 < q 5) (s : ℝ) :
+theorem filter_balances (rates : q ∈ rateBox P L) (rows : poolEquations q x) (pl : 0 < q 5) (s : ℝ) :
     HasDerivAt (fun t => donorPool (x t)) (donorRate q (x s)) s ∧
     HasDerivAt (fun t => flux q (x t)) (fluxRate q (x s)) s ∧
     donorPool (x s) = lagWeight q*flux q (x s)+q 5*q 6*fluxRate q (x s) := by
-  have id : q 5*q 7*q 8 = q 6 := h.rates.2.2.2.2.2.2.2.2.2
-  have a := h.rows s 3
-  have b := h.rows s 4
+  have id : q 5*q 7*q 8 = q 6 := rates.2.2.2.2.2.2.2.2.2
+  have a := rows s 3
+  have b := rows s 4
   simp [poolRead,poolDrive] at a b
   have d : HasDerivAt (fun t => donorPool (x t)) (donorRate q (x s)) s := by
     by_cases z : q 6 = 0
     · have e (t) : q 7*x t 5 = 0 := by
-        have r := h.rows t 4
+        have r := rows t 4
         simp [poolRead,poolDrive,z] at r
         have g := r.unique (hasDerivAt_const _ _)
         have j := (mul_eq_zero.mp (show q 5*(q 7*q 8) = 0 by rw [← mul_assoc,id,z])).resolve_left pl.ne'
@@ -72,6 +72,12 @@ theorem filter_rows (h : LimitSystem P L q x) (pl : 0 < q 5) (s : ℝ) :
   by_cases z : q 6 = 0
   · simp [lagWeight,z,flux,mul_div_cancel₀ _ pl.ne']
   simp [fluxRate,z,mul_div_cancel₀ _ (mul_ne_zero pl.ne' z)]
+
+theorem filter_rows (h : LimitSystem P L q x) (pl : 0 < q 5) (s : ℝ) :
+    HasDerivAt (fun t => donorPool (x t)) (donorRate q (x s)) s ∧
+    HasDerivAt (fun t => flux q (x t)) (fluxRate q (x s)) s ∧
+    donorPool (x s) = lagWeight q*flux q (x s)+q 5*q 6*fluxRate q (x s) :=
+  filter_balances h.rates h.rows pl s
 
 #print axioms filter_rows
 end Delay
