@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 49ad3b3cb16ada2010478d1fb9a091a3952d95a7/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo c589178506ea2c60528aff4b47b9e3771b8f863a/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -6009,6 +6009,86 @@ But $Lh_*\le kEy_*$ and $Jc_*=(O+m)h_*+my_*$ imply
 A large regulator pool may coexist with little free OmpR-P. The
 \gc{402_output_floor.md}{lower bound on output} applies only to hypothetical failures.
 At zero growth a positive equilibrium has $y_*=Y$, outside this small-output regime.
+
+\begin{theorem}[Scarce sensor below the closed set point]
+Fix the same rate bounds $P$ and any $\ell>0$. There is an $\epsilon(P,\ell)>0$
+such that for every $m>0$ and all positive totals and transfer rates,
+\[
+ kE<\epsilon(P,\ell)(N+O),\qquad y_*\le(1-\ell)Y
+\]
+give \gc{lean/NetSlowCoreAxisSensorBelow.lean\#L21}{global asymptotic stability}
+from every nonnegative start, with uniform attraction on compact sets at fixed parameters.
+\end{theorem}
+Even at arbitrarily slow growth a large OmpR pool cannot sustain oscillations
+in this regime. The gap concerns equilibrium free OmpR-P, so a transient dip
+does not establish it. The \gc{407_sensor_below.md}{cutoff} may shrink as the gap closes.
+\begin{proof}
+Along hypothetical failures with $kE/(N+O)\to0$, the preceding corollary and
+$kY\le P^4(N+O)$ keep $\theta=y_*/Y$ away from zero.
+Theorems~\ref{thm:slowtransfer} and~\ref{thm:centerdiss} keep $J$ away from zero
+and force $m\to0$. Use the six centered rows $R_i$ of Theorem~\ref{thm:centeredsupply}
+with weights $w_H=\theta$ and $w_i=1$ otherwise. On a nonsingleton core
+choose a signed scale $\sigma$ so that $w_i-\sigma R_i$ are nonnegative
+and one has a \gc{lean/NetSlowCoreAxisExtremum.lean\#L24}{stationary zero}.
+The normalized forcing and dilution are $o(1)$. The
+\gc{403_transfer_deviation.md}{reactant balances} at extrema of $bpr-Uc$
+bound the first deficit's derivative even at unbounded transfer rates.
+
+Write $q,v$ for the first and last deficits. Divide the $H$ deficit by $\theta$,
+add a small positive error allowance to each of the four internal deficits
+in order $H,A,Z,T$, and divide by three to obtain $f_i$.
+With $\rho=CF/[B(D+F)]$, $\tau=D/(D+F)$, take
+$\pi=(\theta B\rho/O,B/A,1,C\tau/(D+F))$, $P_1\ge\max\pi_i$ uniform,
+and $D_0=\sum\pi_i f_i/(4P_1)$.
+At a maximum of \gc{lean/NetSlowCoreAxisLogCompare.lean\#L22}{$16P_1\log D_0-\sum\pi_i\log f_i$},
+pairing each reversible edge in the logarithmic derivatives contributes a positive multiple of $x/y+y/x-2$.
+Thus adjacent ratios are $O(1/D_0)$, and three edges give $f_i\ge c_0 D_0^4$
+there for a uniform $c_0>0$. This bounds the maximum uniformly, so a vanishing internal deficit
+forces $D_0\to0$ at that point. The
+\gc{405_six_deficits.md}{transfer comparison} maximizes
+$D_0+2q/J-B_1\min(q,v)$ for large $B_1$. The term $2q'/J$ cancels the positive
+input from $q$ when $v$ is smaller. Hence
+\gc{lean/NetSlowCoreAxisLogUniform.lean\#L23}{$D_0\to0$ at any deficit zero}.
+
+The weighted balances give $q^2=O(D_0)+o(1)$, so $\sigma\Delta Z=o(1)$ there.
+At the zero, positive dilution and nonnegative incoming terms force $\sigma\Delta y<0$.
+Since $(1-\theta)\sigma\Delta(y+h)\ge1-\theta-q$, this requires
+\gc{lean/NetSlowCoreAxisNecessary.lean\#L24}{$\sigma\Delta h>1/2$}.
+To rule out redistribution within $Z$, maximize
+\[
+ \max\{\sigma\Delta h,\ \sigma\Delta(a+h)/(1+\nu),\ -\sigma\Delta t\}
+       -\gamma\log(1+D_0/t_0).
+\]
+For sufficiently small fixed $\nu,\gamma>0$, a value of $\sigma\Delta h>1/2$
+where $D_0\le t_0$ would put the maximum at an active row above $1/4$
+with $D_0=O(t_0)$ since the three readings are uniformly bounded above.
+Choose $2\nu ky_*\le N+O$ and $2\nu C\le D$. For small $t_0$ we have
+$|\sigma\Delta Z|\le\nu/4$ and $ka\sigma\Delta(y+h)\le(N+O)/16$, so the
+\gc{lean/NetSlowCoreAxisSensorDrift.lean\#L35}{physical balances} give
+strict negative drift bounded away from zero. Since $D_0'\ge-C_0(D_0+t_0)$,
+the penalty adds at most $\gamma C_0$, contradicting
+\gc{lean/NetSlowCoreAxisSensorBarrier.lean\#L28}{stationarity}.
+\end{proof}
+
+\begin{corollary}[Growth relative to removal]
+For the same $P,\ell$, at sufficiently small $kE/(N+O)$ the
+\gc{lean/NetSlowCoreAxisRelative.lean\#L57}{same conclusion} follows from
+$m\ge\ell k\beta E$, where $\beta=O/(N+O)$. This compares growth with
+removal if all sensor were available, counting the undiluted fraction of
+productive exits. It allows both rates to vanish together.
+\end{corollary}
+\begin{proof}
+On failure take $s=\min(1/4,\ell/2)$. Then $y_*>(1-s)Y$, and the rate bounds
+ensure $4(1+\rho+\beta)E\le Y$ at sufficiently small dosage.
+For the critical reading $W_0$ at equilibrium the
+\gc{lean/NetSlowCoreAxisBalance.lean\#L21}{balance} gives
+\[
+ m(E+I-W_0)=k\beta a_*(Y-y_*),\qquad E+I-W_0\ge y_*-(1+\rho+\beta)E>Y/2 .
+\]
+Thus $y_*<Y$ and $m<2s k\beta E$. Any
+\gc{lean/NetSlowCoreAxisRelative.lean\#L21}{positive-growth failure sequence}
+with $kE/(N+O)\to0$ would require $y_*/Y\to1$ from below and $m/(k\beta E)\to0$.
+\end{proof}
 
 \begin{theorem}[Two endpoint tests without a dosage ratio]\label{thm:relayend}
 Keep the preceding rate notation and $H$. Put
