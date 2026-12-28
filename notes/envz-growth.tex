@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 48eb9ffde6b885d8383b481c5d9629f598572e24/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 26c6f09cab3a985da0d06776a1bd2f63744cc63f/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -9441,7 +9441,7 @@ dynamics. It requires neither sufficiently fast exchange nor a
 small growth rate.
 
 \begin{theorem}[Regulator excess at finite exchange rates]\label{thm:finiteabundance}
-Fix compact positive ranges for $A,B,C,D,F,N,O$. Suppose at
+Fix compact positive ranges for $A,B,C,D,F,O$ and an upper bound on $N>0$. Suppose at
 least one row of the following table holds, with all conditions
 in the chosen row imposed together.
 \[
@@ -9451,15 +9451,13 @@ in the chosen row imposed together.
  (3) & N+O\ge B+C,\qquad (A\le6F\ \text{or}\ C\le F\ \text{or}\ 2D\ge F).
 \end{array}
 \]
-There exists a finite $K$ depending only on the chosen ranges
-such that $I/E\ge K$ guarantees global convergence for all
-$b,k,U,J>0$ and every $m\ge0$. At zero growth the classification
-of Section~\ref{sec:boundary} applies.
-For \gc{lean/NetSlowCoreAbundantJetGraphGlobal.lean\#L62}{rows (1) and (2)}
-the positive equilibrium is globally asymptotically stable, with uniform
-attraction on compact sets of admissible starts at fixed parameters.
-This covers every nonnegative start for $m>0$ and the prescribed class
-excluding $P_0$ for $m=0$, $I>Y$.
+There is one \gc{lean/NetSlowCoreAbundantFisherGlobal.lean\#L72}{finite cutoff $K$}
+depending only on those bounds such that $I/E\ge K$ guarantees global
+asymptotic stability of the positive equilibrium for all $b,k,U,J>0$
+and every $m\ge0$ for which it exists. Attraction is uniform on compact
+sets of admissible starts at fixed parameters. Allow every nonnegative
+start for $m>0$ and the prescribed class excluding $P_0$ for $m=0$, $I>Y$.
+For $m=0$, $I\le Y$ apply Section~\ref{sec:boundary}.
 \end{theorem}
 
 For instance the first row applies if ADP release is no faster than
@@ -9480,6 +9478,8 @@ For example $B=C=D=F=N=O=1$ allows any fixed $A>0$, even
 when ADP release is much faster than the other six processes
 and half the removal complexes dephosphorylate OmpR at zero
 growth. The required abundance ratio may depend on $A$.
+A fast total exit need not mean fast dephosphorylation.
+Dissociation also shortens the time for which both proteins are sequestered.
 
 The roughly $35$-fold OmpR excess observed in MC4100 \cite{CI}
 motivates this direction of the abundance comparison. Applying
@@ -9926,12 +9926,10 @@ The two-sided argument thus lets us
 For row (3) of Theorem~\ref{thm:finiteabundance}, replacing $N$ by
 $N+A/3$ in the coefficient test alone gives
 \gc{lean/NetSlowCoreAbundantJetExitTest.lean\#L35}{$d_r\ge0$ and $d_1\ge P^{-6}$}
-at every growth rate. The same global asymptotic stability conclusion as
-for rows (1) and (2) \gc{lean/NetSlowCoreAbundantJetExitGlobal.lean\#L35}{follows if}
-each bounded-binding limit with $N+O\ge B+C$ admits a continuous storage
+at every growth rate. Each bounded-binding limit with $N+O\ge B+C$ admits a continuous storage
 on its closure satisfying
 \[
- \gc{lean/NetSlowCoreAbundantJetExitLimit.lean\#L50}{(a+\sigma a')y'\le W'},
+ \gc{lean/NetSlowCoreAbundantFisherGlobal.lean\#L53}{(a+\sigma a')y'\le W'},
  \qquad \sigma=(N+O+m+A/3)^{-1}.
 \]
 \end{proposition}
@@ -9941,39 +9939,55 @@ is affine in $O$. At zero the bound $K_0\ge B+C$ suffices. At $O=K_0$
 use the \gc{434_exit_shift.md}{square expansions} on the ATP branches.
 For $C\ge F$, $A\le6F$, the quadratic in $A$ has nonnegative
 \gc{lean/NetSlowCoreAbundantJetExitBlend.lean\#L36}{endpoint and mixed coefficients}
-on $[0,3F]$ and $[3F,6F]$. Apply the preceding coefficient and two-sided
-arguments with $\sigma$ at bounded binding. The strong-binding proofs
-apply unchanged.
-\end{proof}
-The shift changes no chemical rate. The differential storage hypothesis
-remains open in Lean for both amplitude regimes. The analytical proof
-of convergence uses a sign in the mean.
+on $[0,3F]$ and $[3F,6F]$. This proves the coefficient assertion.
+The shift changes no physical rate.
 
-\textbf{Transport estimate for row (3).} Here counting ADP binding
-and dilution as exits from the two stages and $z,t$ gives a nonnegative
-response kernel $\mathcal L$ of integral one with $-(a+h)'=A(a-\mathcal L a)$.
-Write
-$K_0=N+O$. In the response to a unit pulse entering free EnvZ,
-let $z_s,t_s$ denote free and ATP-bound sensor, $j_s$ the return
-flux from transfer and $S$ the total still in the chain.
-The exit density $l=Bz_s+mS$ satisfies $S'=-l$ and
-$z_s'=-(B+C+m)z_s+Dt_s+j_s$. Thus with $\rho=B+C+m$,
+To shorten the multiplier, let $\lambda=B+C+m\le1/\eta$ and
+$\delta=\eta-\sigma$, so $3\delta=A\eta\sigma$. In the five balanced
+readings above write $x=X_0$, and let $z_1$ be the weighted mean returned
+to the input, so $D_1=A(x-z_1)$. Weight the balances by
+$\alpha=(0,C,B+C,B+C,B+C)$. This gives a second convex mean $w$ with
+\gc{lean/NetSlowCoreAbundantFisherRoute.lean\#L58}{$z_1'=\lambda(w-z_1)$}
+even at zero stage durations. For a convex cost $F$ on a reading and its
+speed, the derivative of $\sum_i\alpha_i c_i F(X_i)/(\lambda A)$ is
+\gc{lean/NetSlowCoreAbundantFisherTransfer.lean\#L36}{at most $F(x)-F(w)$}
+by the edge tangent inequalities and convexity at $w$.
+
+Add $F(z_1)/\lambda$ to this storage to obtain $Z_F$.
+Use $\Phi(x)=x\log x-x+1$, $\mathcal I(x)=(x')^2/x$ and $G(u)=(u-1)^2/(u+2)$.
+The \gc{lean/NetSlowCoreAbundantFisherScalar.lean\#L89}{bounds}
+$3G\le2\Phi$, $u(G')^2\le3G$ and Young's inequality at $u=w/z_1$
+give the \gc{lean/NetSlowCoreAbundantFisherFilter.lean\#L67}{filter estimate}
+with $B_F=F(w)-F(z_1)-F(z_1)'/\lambda$,
 \[
- l'+\rho l=B(Dt_s+j_s)+m((B+C)S-Bz_s)\ge0 .
+ \mathcal I(z_1)\le3\lambda^2B_\Phi+B_{\mathcal I}/2+
+ (\lambda z_1G(w/z_1))'.
 \]
-Hence $l$ is an exponential filter of rate $\rho$ applied to
-a probability measure with atom $l(0)/\rho$ at zero and density
-$(l'+\rho l)/\rho$ thereafter. Since $\rho\le K_0+m$,
-the estimate following Lemma~\ref{lem:fisher} applies with
-$x=a$, $f=A$ and $Y_1=\eta ky$. It gives
-$[(a+\sigma a')y']\le0$ for $\sigma=1/(K_0+m+e)$,
-$0\le e\le A/3$.
-
-Take $e=A/3$. The verified margin supplies the opposite strict sign at
-every nonzero frequency. The \gc{173_finite.md}{phase argument} on expanding
-intervals with vanishing endpoint errors then excludes even a complete
-excursion returning to equilibrium at both ends. For zero amplitude use
-the corresponding linearized estimate of Theorem~\ref{thm:exchangeexcess}.
+Combining the two costs gives
+\[
+\begin{aligned}
+ Q&=AZ_\Phi+\delta Z_{\mathcal I}/2
+ -\delta\{\lambda z_1G(w/z_1)+A[(x-z_1)\log x-\Phi(x)+\Phi(z_1)]\},\\
+ Q'&\le D_1\log x+\tfrac12 A\eta\sigma(\mathcal I(x)-\mathcal I(z_1))
+ -\delta(\mathcal I(x)+D_1x'/x).
+\end{aligned}
+\]
+Subtract this \gc{lean/NetSlowCoreAbundantFisherCharges.lean\#L31}{corrected storage}
+from the binding storage with $\eta^2$ replaced by $\eta\sigma$.
+Using \gc{lean/NetSlowCoreAbundantFisherInput.lean\#L59}{$D_1'=A(x'-z_1')$},
+the tangent inequality for $\mathcal I$ makes the transfer term in the
+\gc{lean/NetSlowCoreAbundantFisherBinding.lean\#L35}{binding derivative}
+\gc{lean/NetSlowCoreAbundantFisherBinding.lean\#L53}{dominate $Q'$}.
+The remaining loss is nonnegative, giving the claimed sign after the same centering and
+\gc{lean/NetSlowCoreAbundantFisherPositive.lean\#L74}{positive-amplitude rescaling}.
+At \gc{lean/NetSlowCoreAbundantFisherTangent.lean\#L39}{zero amplitude}
+use $X=R$, costs $x^2/2,(x')^2$ and correction $A(x-z_1)^2/2$ inside
+the braces, with the same replacement in the linear binding storage.
+The \gc{lean/NetSlowCoreAbundantJetExitGlobal.lean\#L35}{two-sided argument}
+now proves row (3) at bounded binding. Combining it with the strong-binding
+proofs gives \gc{lean/NetSlowCoreAbundantFisherGlobal.lean\#L64}{row (3)}
+without binding restrictions.
+\end{proof}
 
 \clearpage
 \subsection*{What can a measured abundance ratio establish?}
