@@ -30,7 +30,7 @@ theorem signs {s : ℝ} (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) (hm : 0 
     (hd : k 0*d=1) (hg : k 2*g=k 1*d) (hb : k 4*b=k 3*g) (be : β*(k 9+k 10)=k 10)
     (scale : ∀ x ∈ S, Scale k m A C H x) (proj : PlaneBound S (K*k 7))
     (ps : 0 ≤ s) (ks : K ≤ s) (ss : shiftCost A H K (b+g+d) ≤ s)
-    (small : s*k 7 ≤ 1/2) (cost : 2*(k 5*(R+E))*s ≤ 1/2)
+    (small : s*k 7 ≤ 1/2) (cost : ∀ x ∈ S, ∀ p ∈ S, 2*(k 5*(x 4+p 3))*s ≤ 1/2)
     (err : errorCost A C H K (b+g+d) (k 10)*k 7 ≤ 1/8) :
     Signs k m E R b g d β S := by
   intro x hx p hp v c
@@ -49,7 +49,7 @@ theorem signs {s : ℝ} (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) (hm : 0 
     linarith only [mul_le_mul_of_nonneg_right err (mul_nonneg (hk 7).le n)]
   intro h
   exact flux_c hk he hr hm hs hx hp ps w (l.trans (mul_le_mul_of_nonneg_right
-    (mul_le_mul_of_nonneg_right ks (hk 7).le) n)) small cost (sub_nonneg.mp h)
+    (mul_le_mul_of_nonneg_right ks (hk 7).le) n)) small (cost x hx p hp) (sub_nonneg.mp h)
 
 #print axioms signs
 end SlowCore

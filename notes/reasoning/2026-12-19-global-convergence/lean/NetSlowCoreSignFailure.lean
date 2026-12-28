@@ -95,7 +95,9 @@ theorem sign_all (hk : ∀ i, 0 < k i) (plo : 0 < lo) (phi : 0 < hi) :
     · have z : j 7 ≤ 1/(2*s) := by linarith only [v,n,hm,hj 6]
       linarith only [(le_div_iff₀ (by positivity : 0 < 2*s)).mp z]
     · have z : 2*(j 5*(R+E)) ≤ 1/(2*s) := by linarith only [v,hm,hj 6,hj 7]
-      linarith only [(le_div_iff₀ (by positivity : 0 < 2*s)).mp z]
+      intro x hx y hy'
+      linarith only [(le_div_iff₀ (by positivity : 0 < 2*s)).mp z,
+        mul_le_mul_of_nonneg_right (pair_total hj hs hx hy') ps.le]
     rw [e10]
     have z : j 7 ≤ 1/(8*B) := by linarith only [w,n,hm,hj 6]
     change B*j 7 ≤ _

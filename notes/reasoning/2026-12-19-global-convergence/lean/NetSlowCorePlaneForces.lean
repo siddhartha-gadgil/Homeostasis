@@ -18,7 +18,7 @@ theorem plane_forces (hk : ∀ i, 0 < k i) (hs : Core k m E R S) (hx : x ∈ S) 
     (hf : (k 9+k 10)*f=1) (hd : k 0*d=1+k 8*H*f)
     (hg : k 2*g=1+k 1*d) (hb : k 4*b=1+k 3*g)
     (pt : 0 < t) (pq : 0 < q) (tb : t ≤ b)
-    (safe : 2*q*(b+g+d+f) ≤ 1) (slow : 4*(k 6+k 7+2*k 5*(R+E)) ≤ q)
+    (safe : 2*q*(b+g+d+f) ≤ 1) (slow : 4*(k 6+k 7+2*k 5*(x 4+p 3)) ≤ q)
     (j1 : 2*(b+g)*k 7 ≤ q*t) (j2 : 8*k 7 ≤ q) (o : 8*t*k 10 ≤ q*b)
     (hy : p 6 ≤ H) (small : 2*(2*(b+g+d)+f)*k 8*x 0 ≤ q*t) :
     PlaneForces k m E R b g d f t q x p := by

@@ -19,7 +19,7 @@ theorem plane_low (hk : ∀ i, 0 < k i) (he : 0 < E) (hm : 0 ≤ m)
     (hf : (k 9+k 10)*f=1) (hd : k 0*d=1+k 8*ceiling k*f)
     (hg : k 2*g=1+k 1*d) (hb : k 4*b=1+k 3*g)
     (cost : (b+g+d+f)*(b+g) ≤ b*C)
-    (slow : 4*(k 6+k 7+2*k 5*(R+E)) ≤ Q) (supply : k 8*E*h ≤ 1)
+    (slow : ∀ x ∈ S, ∀ p ∈ S, 4*(k 6+k 7+2*k 5*(x 4+p 3)) ≤ Q) (supply : k 8*E*h ≤ 1)
     (pT : 0 < T) (pQ : 0 < Q) (tb : T*h ≤ b)
     (safe : 2*Q*(b+g+d+f) ≤ 1) (j1 : 2*(b+g) ≤ Q*T) (j2 : 8*k 7 ≤ Q)
     (o : 8*(T*h)*k 10 ≤ Q*b) (feed : 2*(2*(b+g+d)+f)*(k 8*E)*C ≤ Q*T) :
@@ -39,7 +39,7 @@ theorem plane_low (hk : ∀ i, 0 < k i) (he : 0 < E) (hm : 0 ≤ m)
   have pt := mul_pos pT ph
   apply plane_bound hs hm pQ pb pg pd pf pt
   intro x hx y hy'
-  refine plane_forces hk hs hx hy' pb pg pd pf hf hd hg hb pt pQ tb safe slow ?_ j2 o (out y hy') ?_
+  refine plane_forces hk hs hx hy' pb pg pd pf hf hd hg hb pt pQ tb safe (slow x hx y hy') ?_ j2 o (out y hy') ?_
   · linarith only [mul_le_mul_of_nonneg_right j1 ph.le,mul_le_mul_of_nonneg_left j (add_pos pb pg).le]
   have nx := hs.nonneg x hx
   have a : x 0 ≤ C*h*E := by

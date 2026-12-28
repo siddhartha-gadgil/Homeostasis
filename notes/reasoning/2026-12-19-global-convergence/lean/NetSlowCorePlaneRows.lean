@@ -14,7 +14,7 @@ variable {b g d f w q t H C D Q T h lo hi : ℝ}
 
 theorem plane_c (hk : ∀ i, 0 < k i) (hs : Core k m E R S) (hx : x ∈ S) (hp : p ∈ S)
     (pt : 0 < t) (pd : 0 ≤ D)
-    (slow : 4*(k 6+k 7+2*k 5*(R+E)) ≤ q)
+    (slow : 4*(k 6+k 7+2*k 5*(x 4+p 3)) ≤ q)
     (small : t*size (x-p) ≤ D) (u0 : t*|Cut.total (x-p)| ≤ D) (c0 : t*|(x-p) 5| ≤ D) :
     |t*(vel k m E R x p 5+m*(x-p) 5)| ≤ q/4*D := by
   let z := x-p
@@ -33,10 +33,7 @@ theorem plane_c (hk : ∀ i, 0 < k i) (hs : Core k m E R S) (hx : x ∈ S) (hp :
     exact (abs_add_le _ _).trans (add_le_add ((abs_add_le _ _).trans (add_le_add (abs_add_le _ _) le_rfl)) le_rfl)
   have xn := hs.nonneg x hx
   have pn := hs.nonneg p hp
-  have lim : x 4+p 3 ≤ R+E := by linarith only [r,u,pn 0,pn 1,pn 2,pn 5,pn 7,xn 5,xn 6,xn 7]
   have h5 := hk 5
-  have slow' : 4*(k 6+k 7+2*k 5*(x 4+p 3)) ≤ q := by
-    linarith only [slow,mul_le_mul_of_nonneg_left lim h5.le]
   have e : t*(v 5+m*z 5) =
       k 5*x 4*(t*(-(z 0+z 1+z 2+z 7)))+k 5*p 3*(t*(-Cut.total z))-
       (k 6+k 7+k 5*(x 4+p 3))*(t*z 5) := by linear_combination t*eq
@@ -51,7 +48,7 @@ theorem plane_c (hk : ∀ i, 0 < k i) (hs : Core k m E R S) (hx : x ∈ S) (hp :
   change t*size z ≤ D at small
   change t*|Cut.total z| ≤ D at u0
   change t*|z 5| ≤ D at c0
-  linarith only [mul_le_mul_of_nonneg_right slow' pd,mul_le_mul_of_nonneg_left c0 o,
+  linarith only [mul_le_mul_of_nonneg_right slow pd,mul_le_mul_of_nonneg_left c0 o,
     mul_le_mul_of_nonneg_left u0 l,mul_le_mul_of_nonneg_left ((mul_le_mul_of_nonneg_left sz pt.le).trans small) n]
 
 #print axioms plane_c
