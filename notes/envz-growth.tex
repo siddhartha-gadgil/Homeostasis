@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 4fdede9d3bca641974c0df6fc47491361fdfb09f/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo da77985d25e718e301d4e66e06ee7ceb937c5bc5/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -59,11 +59,11 @@ global asymptotic stability at every positive growth rate, with
 both association and both transfer exit rates independently arbitrary. These results
 allow arbitrary starting totals at positive growth. At zero growth
 the conserved totals and an exceptional stationary mixture matter.
-For arbitrary fixed values of the seven rates, a planar excursion bound
-gives Lean-verified global asymptotic stability for sufficiently slow
-effective phosphate delivery. The cutoff requires only an upper bound on
-the removal association rate times the smaller protein total, even for
-arbitrarily long-lived transfer complexes.
+For arbitrary fixed values of the seven rates, Lean verifies global
+asymptotic stability when effective phosphate delivery and its flux
+capacity scaled by OmpR-P association are both sufficiently small.
+The proof uses a planar excursion bound and requires no separate bounds
+on protein totals or complex lifetimes.
 For any positive kinetics and EnvZ total, Lean verifies global
 asymptotic stability at sufficiently slow growth with one cutoff
 for all positive OmpR totals up to and slightly above threshold.
@@ -264,7 +264,7 @@ kinetics. A ratio of regulator to sensor cannot locate that
 threshold.\\[5pt]
 Where does the phosphate supply slow down?
 & Slow acquisition by EnvZ and slow delivery to OmpR each
-give convergence regimes (Theorem~\ref{thm:smallerpool},
+give convergence regimes (Theorem~\ref{thm:jointsmallflux},
 Sections~\ref{sec:transfer} and~\ref{sec:uniformslow}).
 & Distinguish phosphorylation of the sensor from that of
 the regulator. The two steps can impose different limits
@@ -2881,7 +2881,7 @@ The \gc{lean/NetSlowCoreHigh.lean\#L18}{cutoff} makes this impossible for $M_0>0
 Since \gc{lean/NetSlowCoreUniform.lean\#L17}{$P\le\eta\min(E,I)$}, bounded $k_9\min(E,I)$
 allows arbitrarily fast binding when transfer catalysis is sufficiently slow and $k_7\ge L$.
 Rapid dissociation also works at fixed binding and totals.
-Theorem~\ref{thm:smallerpool} below removes the exit bound at fixed seven rates.
+Theorem~\ref{thm:jointsmallflux} below removes the exit bound at fixed seven rates.
 Here the stability bounds can be conservative and give no common settling time.
 
 \begin{corollary}[Free OmpR can replace the exit bound]
@@ -3176,7 +3176,7 @@ By Theorem~\ref{thm:planarslow}, $k_9E\to\infty$.
 In the five-coordinate estimate of Theorem~\ref{thm:slowfluxbound}
 take $q_1$ a sufficiently large fixed multiple of $J$ since $\eta\le J$.
 The minimum and output tests then apply once $k_9mE$ exceeds a fixed multiple of $J$.
-Thus \gc{lean/NetSlowCoreLinear.lean\#L45}{$k_9mE=O(J)$}.
+Thus \gc{lean/NetSlowCoreLinear.lean\#L103}{$k_9mE=O(J)$}.
 On a nonsingleton core the weighted sensor balance with input at most $P+mE$
 gives \gc{lean/NetSlowCoreScaled.lean\#L44}{$k_9(E-p-c)=O(J)$},
 while $k_9c\le k_9P/J\le M$ and $k_9u=O(1)$.
@@ -3195,7 +3195,54 @@ Finally $P\le\eta\min(E,I)$ and $\eta\le J$ give the smaller-pool test.
 \end{proof}
 Either protein can be in arbitrary excess. The \gc{370_smaller_pool.md}{flux test}
 even allows both scaled pools to be large if transfer complexes form rarely enough.
-The bound $P$ on delivery flux gives no common relaxation time.
+
+\begin{theorem}[Small effective speed and scaled flux]\label{thm:jointsmallflux}
+Fix only $k_1,\ldots,k_5,k_{10},k_{11}>0$. There is a
+\gc{lean/NetSlowCoreFluxGlobal.lean\#L86}{$\delta>0$} such that
+$\max\{\eta,k_9P\}<\delta$ gives the full stability conclusion of
+Theorem~\ref{thm:planarslow}, without any further restriction on positive
+rates or totals.
+\end{theorem}
+\begin{proof}
+Along hypothetical failures with $\eta,k_9P\to0$, Theorems~\ref{thm:slowfluxbound}
+and~\ref{thm:smallerpool} force $J=k_8\to0$ and $k_9P/J\to\infty$.
+On a nonsingleton core let $D$ be the $\ell^1$ diameter of $(X,y)$,
+$X=(a,z,t,h)$. With $s=\max(J,k_9P)$ the five-coordinate estimate gives
+\gc{lean/NetSlowCoreLinear.lean\#L45}{$k_9mE=O(s)$}, hence
+\gc{lean/NetSlowCoreScaled.lean\#L14}{$k_9\|X\|_1=O(s)$} and $k_9y\le H$
+for fixed $H$. At a peak of $|\Delta c|$, forcing is at most
+$k_6(r_1+p_2)D$ and damping at least $k_6(r_1+p_2)$.
+Thus \gc{lean/NetSlowCoreExtrema.lean\#L25}{$\operatorname{osc}c\le D$},
+so conservation implies $D>0$. At a maximum of the weighted sensor
+difference its \gc{lean/NetSlowCoreSwing.lean\#L15}{signed derivative}
+bounds $\|\Delta X\|_1$ by a fixed multiple of $(J+k_9a)D$, giving
+\gc{lean/NetSlowCoreQuiet.lean\#L16}{$\operatorname{diam}_1 X=o(D)$}.
+
+Put $W=4(1+HV)$ with $V$ as in the corrected coordinate.
+We claim $m+\beta k_9a>WJ$ throughout. If $m\le WJ$, then
+\gc{lean/NetSlowCoreFill.lean\#L15}{$\min k_9c\to\infty$}.
+Otherwise at a bounded minimum, $k_9\min(E,I)\to\infty$ forces
+$p\ge E/2$, $r\ge I/2$, so
+$k_9c=k_9k_6pr/(k_7+J+m)\ge k_9P/[4(1+W)J]$, a contradiction.
+Successive minima in the $z$ and $a$ balances now give
+\gc{lean/NetSlowCoreFill.lean\#L68}{$\beta k_9a>WJ$}.
+
+Take $T$ midway between the $y$ values of a pair attaining $D$. For the previous
+$w=u-\beta h-\beta k_9TL$ we have $\operatorname{osc}(w-y)=o(D)$.
+Thus at the maximum $x$ and minimum of $w$, respectively, $y-T\ge D/4$
+and $y-T\le-D/4$, and $\operatorname{osc}w\ge D/4$.
+Subtracting the two extremum identities at these points gives
+\gc{lean/NetSlowCoreTiltGap.lean\#L28}{$(m+\beta k_9a(x))D/4
+ \le(1+HV)JD$}, contradicting the claim. This
+\gc{lean/NetSlowCoreFluxGlobal.lean\#L16}{excludes failure}.
+\end{proof}
+For example, fix $k_6,k_9$ and take $E=I=J^{-1/2}$, $k_7=J$.
+Then $\eta\le J$ and $k_9P\le k_9\sqrt J$ even though a large sensor pool
+can be trapped in long-lived complexes at low growth.
+The \gc{371_small_flux.md}{capacity} bounds flux on an invariant core.
+An equilibrium flux measurement alone does not establish it.
+The cutoff is qualitative for fixed seven rates. With a positive exit floor,
+Theorem~\ref{thm:slowfluxbound} gives an explicit cutoff uniform on compact boxes.
 The analytical convergence theorem~\ref{thm:slowtransfer} permits wider removal kinetics.
 
 \page{All protein totals near equal rates}
@@ -21755,9 +21802,9 @@ leading square-root term. It does not establish monotonicity at finite growth ra
 The amount of sensor that maximizes free OmpR-P is a dynamical prediction at every positive growth rate under
 Theorem~\ref{thm:seven}. Starting with different distributions of phosphate among the same proteins can change the transient, but
 cannot select a different final output. The same theorem allows the transfer complex to persist for a long time or to dissociate
-repeatedly before one encounter delivers phosphate. Theorem~\ref{thm:smallerpool} allows unequal sensor rates
-when effective delivery is sufficiently slow and $k_9\min(E,I)$ is bounded above.
-The larger protein total is unrestricted. Neither convergence nor a high delivery probability alone guarantees a large free output.
+repeatedly before one encounter delivers phosphate. Theorem~\ref{thm:jointsmallflux} allows unequal sensor rates
+and arbitrarily long-lived transfer complexes when effective delivery and scaled flux capacity
+are sufficiently small. The cutoff imposes no independent ceiling on either protein total. Neither convergence nor a high delivery probability alone guarantees a large free output.
 
 Changing inputs raise a separate question about memory. Theorem~\ref{thm:shared} gives agreement in all eight
 concentrations under shared changing growth and transfer kinetics when growth and delivery are sufficiently slow.
