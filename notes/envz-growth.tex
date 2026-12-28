@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 60c57bf4461baf123cc31ec1fe608ffc2e45a272/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo d9d669e7bf03919e04381a49dc8d0f87673d2f78/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -10641,8 +10641,25 @@ Then $|g|\le b(V)g+2a$ on the support, contradicting integration. Conversely eit
 Thus at failure a single pooled OmpR-P concentration would occur in the support with net delivery both above and below dilution demand.
 Two transient observations or finitely many moments cannot establish the required \gc{310_overlap.md}{stationary probability}.
 
-The crossings on each invariant set are verified in Lean. The following
-common margin and window over parameter families still use analytical compactness.
+\begin{indexcorollary}[Finite sampling on complete trajectories]\label{cor:completecross}
+Let $K$ be compact in positive kinetic rates, growth, positive totals, positive equilibrium and current nonnegative state,
+with prescribed totals, $m\ge0$, equilibrium excluded as current state and positive critical stock at $m=0$.
+For either sign, finitely many nonnegative offsets and a positive margin suffice for every complete trajectory in $K$ at constant parameters.
+From any time origin, at some listed offset \gc{lean/NetSlowCoreBoundaryUniform.lean\#L16}{both $h$ and $kay$}
+deviate from equilibrium in that direction by more than the margin.
+For a closed family ($m=0$) the same holds separately for \gc{lean/NetSlowCoreBoundaryUniform.lean\#L31}{free OmpR-P}.
+\end{indexcorollary}
+\begin{proof}
+Bounded velocities give \gc{lean/NetSlowCoreBoundaryPaths.lean\#L58}{compactness of the paths}
+by Arzel\`a--Ascoli, since the integral equation passes to locally uniform limits.
+Theorem~\ref{thm:corecross} on each \gc{lean/NetSlowCoreBoundaryHit.lean\#L10}{omega set}
+gives a strict excursion at a finite time on the path. Continuity and a
+\gc{lean/NetSlowCoreBoundarySamples.lean\#L9}{finite subcover} give common offsets and margin.
+Time translation preserves the family.
+\end{proof}
+
+For arbitrary nonconverging starts, constructing a common $K$ and transferring these
+\gc{441_compact_samples.md}{Lean-verified samples} to late windows still use analytical arguments.
 
 \begin{indexcorollary}[Crossing the removal complex level]\label{cor:crossings}
 Fix compact positive ranges of all kinetic rates and both totals and a compact nonnegative growth range. There exist $\eta,T>0$
@@ -10651,11 +10668,14 @@ relative to $ka_*y_*$ and, at zero growth, for $y$ relative to $Y$. The times ma
 \end{indexcorollary}
 Thus $\limsup h\le h_*$ or $\liminf h\ge h_*$ suffices for convergence even without assuming a limit for $h$. The argument provides no numerical window length or detection threshold.
 
-\textbf{Proof.} If uniformity fails, choose arbitrarily late intervals of length $2n$ missing one side by margin $1/n$, passing to a
-fixed observable and side. For each $n$ translate to the centres and take a limit segment in the omega set. Next pass to limiting
-parameters and an entire limiting trajectory. The threshold argument, common local basin and boundary barrier in the \gc{35_gap.md}{fluctuation proof} keep these omega sets uniformly
-away from the limiting equilibria. The closure of the limiting trajectory is therefore compact, invariant and interior by
-Section~\ref{sec:boundary}. Continuity of the positive equilibrium contradicts Theorem~\ref{thm:corecross} there. See the \gc{169_crossings.md}{crossing proof}.
+\begin{proof}
+Take the closure of the union of the nonconverging trajectories' omega sets, retaining parameters and equilibria.
+The threshold argument, common local basin and boundary barrier in the \gc{35_gap.md}{fluctuation proof}
+give the compact set required by Corollary~\ref{cor:completecross}, using Section~\ref{sec:boundary}.
+Apply the corollary also to the closed slice for $y$. Choose $T$ larger than all offsets and halve the smallest margin.
+Arbitrarily late \gc{169_crossings.md}{windows} missing a required excursion would yield,
+by translation and subsequence extraction, a complete trajectory in this set missing it at every listed offset.
+\end{proof}
 
 \Needspace{16\baselineskip}
 \subsection*{A negative index from varying OmpR-P binding alone}
