@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 9bb160c58e5492eaf51598cf89266770d243a588/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 3179d4ec70418281a8d7c8918c08aaa2397221c7/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -4889,6 +4889,45 @@ Even arbitrary speed dependence and smooth concentration corrections cannot ensu
 in this \gc{461_matched_speed.md}{constructed example}. Local expansion at moderate phosphorylation is compatible
 with global stability. The rates were not fitted to data. Direction-dependent weights at equilibrium and tests
 restricted to candidate invariant sets remain possible.
+
+\begin{theorem}[Local area decrease and a nine-matrix stability test]
+Let $V$ be the kernel of the two protein totals. For a quadratic form $q$ positive definite on $V$
+with polar form $b_q$, put
+\[
+ W(x,v)=q(f)q(v)-b_q(f,v)^2,\qquad R_M(u)=2b_q(Mu,u),\qquad M=Df(x).
+\]
+At every positive equilibrium for positive kinetics and $m\ge0$, some such $q$ gives
+\gc{lean/NetSlowCoreBoundaryNinePlanes.lean\#L25}{$W>0$ and $DW[(f,Mv)]<0$}
+on the moving transverse section whenever $a,p,r,y$ are sufficiently close to their equilibrium values.
+
+For global asymptotic stability on the same admissible domain as in Theorem~\ref{thm:eight}, it suffices to find
+one $q$ satisfying, at the \gc{lean/NetSlowCoreBoundaryNinePlanes.lean\#L15}{nine Jacobians}
+with $(a,p)\in\{(0,0),(E,0),(0,E)\}$ and $(r,y)\in\{(0,0),(I,0),(0,I)\}$,
+\[
+ R_M(u)q(w)+q(u)R_M(w)<0\qquad(0\ne u,w\in V,\ b_q(u,w)=0).
+\]
+\end{theorem}
+\begin{proof}
+The \gc{lean/NetSlowCoreBoundaryGramFrame.lean\#L48}{projection}
+$w=v-b_q(f,v)f/q(f)$ is nonzero and $W=q(f)q(w)$.
+Transport both $f,w$ by the variational equation. The squared cross term has zero derivative at orthogonality,
+so \gc{lean/NetSlowCoreBoundaryGramFlow.lean\#L15}{$DW[(f,Mv)]$} equals the displayed left side with $u=f$.
+Locally the tangent Lyapunov form makes $R_M$ strictly negative on the unit sphere in $V$.
+This persists for \gc{lean/NetSlowCoreBoundaryGramPools.lean\#L21}{nearby reactant levels}, since only
+the two associations contribute state dependence to $M$.
+For fixed $u,w$ the inequality is \gc{lean/NetSlowCoreBoundaryGramAffine.lean\#L45}{affine in these levels}.
+The protein budgets place them in the \gc{lean/NetSlowCoreBoundaryGramTriangle.lean\#L38}{product of the two triangles},
+giving the \gc{lean/NetSlowCoreBoundaryGramSafe.lean\#L42}{global implication}.
+
+Alternatively each vertex may have its own $\gamma>0$ and linear functional $L$ with
+\gc{lean/NetSlowCoreBoundaryGramRank.lean\#L30}{$R_M(u)+\gamma q(u)\le L(u)^2<2\gamma q(u)$}
+for all nonzero $u\in V$. Applying the upper bound to $q(w)L(u)u+q(u)L(w)w$ gives
+\gc{lean/NetSlowCoreBoundaryGramBessel.lean\#L22}{$q(w)L(u)^2+q(u)L(w)^2<2\gamma q(u)q(w)$}
+by orthogonality, also immediate if both coefficients vanish. The lower bounds finish the proof.
+\end{proof}
+Thus only ADP-bound EnvZ, EnvZ-P and the two free regulator forms need local control.
+The \gc{462_gram.md}{global test} can include unattainable combinations of concentrations.
+The local construction gives no common metric for all nine matrices.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
