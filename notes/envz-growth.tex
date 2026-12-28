@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 1536a0a0e67d7776ae2ac876fd2c0a5d2aa09031/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 3923985c41911496e3faf613687ea438db28567b/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -4505,16 +4505,6 @@ Could oscillations in one chemical form escape detection in another? The result
 concerns the eight model concentrations. A transcriptional reporter adds its own
 downstream dynamics.
 
-\Needspace{6\baselineskip}
-\begin{theorem}[Convergence of one species]
-At all positive rates and totals and
-every $m\ge0$, if \emph{any one} of the eight concentrations has a
-limit, the entire trajectory converges. In particular a nonstationary
-periodic solution would oscillate in every species.
-\end{theorem}
-This strengthens the output test in Sections~\ref{sec:output}--\ref{sec:slowmodes}. A finite experimental trace that
-looks flat does not establish existence of a limit.
-
 \begin{theorem}[Finite frequency content forces stationarity]\label{thm:finitefrequency}
 At positive kinetic rates and $m\ge0$, a complete solution whose coordinates lie in a common
 finite-dimensional complex space of bounded signals on $\mathbb R$ closed under differentiation is
@@ -4553,38 +4543,26 @@ Induct on dimension.
 A nonstationary periodic orbit would therefore require infinitely many harmonics in at least one species.
 The \gc{451_harmonics.md}{theorem} gives no lower bound on their amplitudes or experimental detection threshold.
 
-\textbf{Reduction for $p,r,a$.} On a complete interior limit path where one species is constant,
-use the displayed balances on time derivatives with $s=m+\partial_\tau$, clearing denominators.
-For constant $p$ or $r$ the $c$ equation gives the other reactant's derivative as
-$(s+U+J)\dot c$ divided by $b$ times the constant reactant. Recover $\dot t,\dot h,\dot z,\dot a$ successively.
-The left side of $(B+G)\dot z=A\dot a+J\dot c$ has order three or four in $\dot c$, respectively,
-and the right side has lower order. For constant $a$ we obtain
+\begin{theorem}[One schedule for all eight species]\label{thm:eight}
+Under the assumptions of Theorem~\ref{thm:mixedread}, existence of a
+\gc{lean/NetSlowCoreBoundaryEight.lean\#L11}{limit for any one species} implies convergence of the entire trajectory.
+There are \gc{lean/NetSlowCoreBoundaryEightNoise.lean\#L10}{common finite offsets} $T\subset[0,\infty)$
+and $\epsilon>0$ for all eight species and the whole compact parameter range.
+At every sufficiently late base time $s$, choose any single species $i$. For any readings
+$|w(u)-x_i(s+u)|\le\epsilon$ at $u\in T\cup\{0\}$,
 \[
- J\dot c=(G+B)s\dot h/B=\left[s(s+N+O)/(ka)+s+O\right]\dot h .
+ x(\tau)\longrightarrow x_*\quad(\tau\to\infty)
+ \quad\Longleftrightarrow\quad |w(u)-w(0)|\le4\epsilon\quad(u\in T).
 \]
-The operators differ at $s=0$. In each case a nonzero constant-coefficient equation results.
-Boundedness on the whole line excludes growing and secular terms, so the balances and totals
-give finite frequency content for every coordinate. Theorem~\ref{thm:finitefrequency} now gives stationarity.
-See the \gc{34_any_species.md}{analytical reductions} for the passage from limit sets to convergence.
-
-\proofs{\gc{lean/Observability.lean\#L20}{sectorPreserved},
-\gc{lean/Observability.lean\#L27}{transferImaginary} and
-\gc{lean/Observability.lean\#L40}{primitiveSign} verify auxiliary identities
-and inequalities. The general eight-species argument remains analytical.}
-
-\begin{theorem}[One schedule for five individual species]
-Under the assumptions of Theorem~\ref{thm:mixedread}, its
-\gc{lean/NetSlowCoreBoundaryFive.lean\#L31}{limit criterion} and
-\gc{lean/NetSlowCoreBoundaryFive.lean\#L44}{late sampling equivalence}
-hold with any one of $z,t,c,y,h$ in place of $o_\alpha$.
-The offsets and margin are common to all five species and all parameters in the compact range.
 \end{theorem}
-Thus an assay resolving free or ATP-bound EnvZ or the donor--OmpR complex could in principle
-detect persistent motion upstream of OmpR phosphorylation. Each comparison uses the same species throughout.
-The \gc{450_five.md}{verified test} supplies no assay resolution or waiting time and leaves $a,p,r$ to the analytical argument.
+Thus an assay resolving a single sensor or complex throughout a comparison can in principle
+detect persistent motion without resolving OmpR-P. A nonstationary periodic orbit would oscillate in every species.
+The qualitative \gc{34_any_species.md}{one-species implication} also holds in the remaining closed cases
+by the boundary classification. The \gc{452_eight.md}{error bound} concerns observations alone. Neither the tolerance nor the waiting time
+is estimated, so a finite trace that looks flat cannot by itself establish convergence.
 \begin{proof}
 By the compact path argument of Theorem~\ref{thm:mixedread} it suffices to exclude
-\gc{lean/NetSlowCoreBoundaryFive.lean\#L11}{constancy} on a minimal invariant set witnessing failure.
+constancy of any species on a minimal invariant set witnessing failure.
 That theorem's proof handles $y$ and Theorem~\ref{thm:corecross} handles $h$.
 
 \textbf{Transfer complex.} Suppose \gc{lean/NetSlowCoreBoundaryTransfer.lean\#L9}{$c$ is constant}.
@@ -4639,6 +4617,36 @@ on the interval spanned by $q,w$. Using polynomial primitives, \gc{lean/NetSlowC
 \]
 \gc{lean/NetSlowCoreBoundaryDonorFlat.lean\#L10}{Recurrence} forces $d=0$, fixing $q$ and hence $c$,
 contrary to the \gc{449_transfer.md}{transfer argument}.
+
+\textbf{The remaining three species.}
+On a complete path in the minimal set call a bounded signal regular if its derivative lies
+in the complex span of the eight species and $1$. The balances make $z,t$ regular.
+If $c,h$ are regular, the balances of $a+h,p+c,r+c,y+h$ give
+\gc{lean/NetSlowCoreBoundarySpace.lean\#L53}{regularity of all species}.
+Theorem~\ref{thm:finitefrequency} then makes the path stationary, contradicting minimality and variation of $c$.
+
+If $p$ or $r$ is constant, it is positive since otherwise the maximum of $c$ is zero.
+Then $\dot c$ is affine in the species, making $c,p,r$ and hence $\dot c$ regular.
+Either $\dot r=0$ or $bp\dot r=F\dot t+U\dot c$ for constant $p$.
+Thus $\dot r$ is regular and the $r+c$ balance gives
+\gc{lean/NetSlowCoreBoundaryReactantFlat.lean\#L13}{regularity of $h$}.
+
+If $a$ is constant, put $L=ka$, $H_0=N+O$. Then $\dot h=Bz-Aa-m(a+h)$ makes $h,\dot h$ regular.
+So are $y,\dot t$ and $\dot z-\dot y$, since the common $Jc$ input cancels.
+Differentiating $Bz-Ly+H_0h=(A+m)a$ gives regularity of $\dot z$ if $B\ne L$.
+For $B=L$, substitution makes \gc{lean/NetSlowCoreBoundaryAdpFirst.lean\#L28}{$(H_0-C)z+Dt+Oh$ constant},
+giving the same conclusion unless $H_0=C$. Then substituting in $D\dot t+O\dot h=0$ and differentiating gives
+\[
+ (DC+OB)\dot z=D(D+F+m)\dot t+Om\dot h .
+\]
+Since $DC+OB>0$, in every case the $z$ equation now gives
+\gc{lean/NetSlowCoreBoundaryAdpFlat.lean\#L14}{regularity of $c$}.
+
+Finally take $\epsilon$ equal to one eighth of the common
+\gc{lean/NetSlowCoreBoundaryEight.lean\#L24}{exact sampling margin}.
+Failure gives a true change exceeding $8\epsilon$ for each species at some offset,
+whereas convergence eventually bounds every change by $2\epsilon$.
+The two measurement errors alter each difference by at most $2\epsilon$.
 \end{proof}
 
 \Needspace{6\baselineskip}
