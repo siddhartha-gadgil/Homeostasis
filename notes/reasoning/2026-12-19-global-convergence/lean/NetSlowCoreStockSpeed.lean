@@ -58,8 +58,8 @@ theorem flux_gap (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E) (hr : 0 < R)
 
 #print axioms flux_gap
 
-theorem flux_ref (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
-    (hv : v ∈ pool E R) (ev : velocity k m E R v = 0) :
+theorem flux_stationary (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
+    (hv : v ∈ pool E R) (e : velocity k m E R v 5 = 0) :
     k 7*v 5 ≤ speed k E R*E := by
   have b : v 0+v 1+v 2+v 3+v 5+v 7 = E := congrFun hv.2 0
   have s : v 4+v 5+v 6+v 7 = R := congrFun hv.2 1
@@ -72,13 +72,17 @@ theorem flux_ref (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
     linarith only [b,p 0,p 1,p 2,p 3,p 7]
   have a : v 3 ≤ E := by linarith only [b,p 0,p 1,p 2,p 5,p 7]
   have c : v 4 ≤ R+E := by linarith only [s,p 5,p 6,p 7,he]
-  have e : velocity k m E R v 5 = 0 := by rw [ev]; rfl
   simp [velocity,envz_field] at e
   rw [div_mul_eq_mul_div]
   apply (le_div_iff₀ (add_pos (hk 6) h7)).mpr
   linarith only [mul_le_mul_of_nonneg_left (mul_le_mul c a (p 3) ((p 4).trans c))
     (mul_pos h7 (hk 5)).le,congrArg (fun q => k 7*q) e,
     mul_nonneg (mul_nonneg h7.le hm) (p 5)]
+
+theorem flux_ref (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
+    (hv : v ∈ pool E R) (ev : velocity k m E R v = 0) :
+    k 7*v 5 ≤ speed k E R*E :=
+  flux_stationary hk hm he hv (by rw [ev]; rfl)
 
 theorem flux_peak (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E) (hr : 0 < R)
     (sp : speed k E R ≤ s) (hv : v ∈ pool E R) (eq : velocity k m E R v = 0)
