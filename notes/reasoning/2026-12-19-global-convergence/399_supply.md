@@ -92,3 +92,7 @@ possible failure shrinks at least linearly in the dosage scale. This
 needs no bound on ATP exchange, absolute ADP exchange speed or transfer
 kinetics. It does not control the limit of low EnvZ at fixed OmpR
 as sharply as the first criterion. Neither criterion covers zero growth.
+
+The [simple growth bound](lean/NetSlowCoreAxisSupplySimple.lean)
+m≥O+√2 CF/(D+F) from 171 follows by squaring m−O and using
+q₀≤q≤CF/(D+F).
