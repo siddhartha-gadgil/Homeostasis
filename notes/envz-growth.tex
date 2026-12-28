@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo f69991d3d3f5cf96fbd3ec6fafa2b9b32bc34c0a/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 4d0149859f046a4fc32bf378cc57b72fdbf97b01/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -4733,7 +4733,38 @@ The \gc{lean/NetSlowCoreBoundaryRimVariation.lean\#L14}{derivative flow} from $v
 \end{proof}
 Thus some infinitesimal redistribution of fixed protein stocks would retain at least its initial size
 even after correcting for a time shift. The \gc{455_escape.md}{bound} allows neutral motion and need not be
-monotone between later times. The \gc{36_transverse.md}{invariant measure formulation} remains analytical.
+monotone between later times.
+
+\begin{theorem}[Invariant transverse growth]\label{thm:rimgrowth}
+Under the hypotheses of Theorem~\ref{thm:rim}, including the supercritical closed case,
+one can choose $S$ there and an \gc{lean/NetSlowCoreBoundaryTransverse.lean\#L44}{invariant probability}
+$\mu$ on pairs $(x,v)$ with $x\in S$, both total variations zero,
+$\|v\|_\infty=1$ and $v^\top f(x)=0$, such that
+\[
+ \int \frac{v^\top Df(x)v}{v^\top v}\,d\mu(x,v)\ge0.
+\]
+Each real time shift \gc{lean/NetSlowCoreBoundaryCarry.lean\#L32}{evolves the state and variation},
+projects orthogonally off the new velocity and normalizes in the sup norm.
+\end{theorem}
+\begin{proof}
+Project the preceding $w$ to $V=w-bf(x)$ orthogonal to $f(x)$. Since the velocity solves the
+variational equation, $\dot V=Df(x)V-\dot b f(x)$. Thus the integrand at $v=V/\|V\|_\infty$
+is the \gc{lean/NetSlowCoreBoundaryProjectRate.lean\#L29}{derivative of $\log\|V\|_2$}.
+This primitive is nonnegative for future times by Theorem~\ref{thm:rim}.
+The \gc{lean/NetSlowCoreBoundaryTransport.lean\#L26}{normalized path} needs no differential equation
+for Euclidean unit vectors.
+
+On the compact space of pairs, continuous observables having a primitive bounded above along the future path
+form a convex cone disjoint from the open cone of strictly positive functions.
+Separation, normalization on $1$ and \gc{lean/NetSlowCoreBoundaryOccupation.lean\#L56}{Riesz representation}
+give one probability integrating the first cone nonpositively.
+Reversing signs gives the \gc{lean/NetSlowCoreBoundaryAverages.lean\#L17}{growth inequality}.
+For any continuous observable, its shift by $r$ minus itself has a bounded primitive along the path,
+the integral from $t$ to $t+r$. Its mean therefore vanishes, proving
+\gc{lean/NetSlowCoreBoundaryPreserve.lean\#L14}{invariance for every shift}.
+\end{proof}
+Strictly negative mean growth for every such law of protein redistributions would rule out failure.
+The \gc{457_invariant_growth.md}{necessary condition} allows zero mean and does not imply oscillation.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
@@ -7940,8 +7971,8 @@ See \gc{lean/AreaGlobal.lean\#L94}{Area.peak\_global} and
 Thus even if initial protein amounts differ, shared synthesis and dilution lead to the same free OmpR-P level
 in this regime. None of the peak tests requires a lower bound on successful delivery or on the final signal.
 The \gc{275_tube.md}{verified topological argument} uses exact reference rates. For $J>1/20$ under the strict
-area bound the analytical proof uses the \gc{36_transverse.md}{transverse measure argument}
-of Section~\ref{sec:area}. At zero growth use Theorem~\ref{thm:anytransfer} directly.
+area bound the analytical proof uses Theorem~\ref{thm:rimgrowth}
+and the area comparison of Section~\ref{sec:area}. At zero growth use Theorem~\ref{thm:anytransfer} directly.
 
 \Needspace{15\baselineskip}
 \subsection*{Very slow delivery without an abundance restriction}
