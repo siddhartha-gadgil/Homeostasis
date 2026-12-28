@@ -25,9 +25,9 @@ theorem LogChoice.six {δ : ℝ} (w : LogChoice P c l C U h δ L q t H r B e)
     (hk : ∀ i, 0 < k i) (s : LogScale k θ c P p a b)
     {f g : Species → Copy.Rows} (box : Center.Box k θ ε S f g)
     (bh : ∀ z ∈ S, f z 4 ≤ 2*θ) (pe : 0 < ε) (le : ε ≤ e)
-    (load : l ≤ k 1*Sensor.ratio k) (rate : ∀ z ∈ S, g z 0 ≤ C)
+    (load : l ≤ k 1*Sensor.ratio k) (rate : (∀ z ∈ S, g z 0 ≤ C) ∨ 2/k 7*2 ≤ U*q)
     (pj : 2/k 7 ≤ U) (pl : 0 < l) (pd : 0 < δ)
-    (slow : ∀ z ∈ S, f z 5 ≤ f z 0 → f z 5 ≤ f z 3 → f z 5 ≤ h → -ε ≤ g z 5)
+    (slow : ∀ z ∈ S, f z 5 ≤ f z 0 → f z 5 ≤ f z 3 → f z 5 ≤ h → f z 5 ≤ f z 4/θ → -ε ≤ g z 5)
     (x : Species) (hx : x ∈ S) (i : Copy.Row) (sm : f x i ≤ Center.weight θ i*e) :
     logMean P θ p a b ε (f x) < 2*δ := by
   have j := hk 7
@@ -45,8 +45,8 @@ theorem LogChoice.six {δ : ℝ} (w : LogChoice P c l C U h δ L q t H r B e)
       (show 1+2/k 7*2 ≤ B*r by linarith only [pj,w.penalty]) _ x hx
       ((mul_le_mul_of_nonneg_left u pb.le).trans w.tiny)
     intro z hz big
-    obtain ⟨u,v⟩ := guard z hz big
-    refine ⟨w.rh.trans u.le,?_⟩
+    obtain ⟨u,y,v⟩ := guard z hz big
+    refine ⟨w.rh.trans u.le,w.rh.trans y.le,?_⟩
     linarith only [w.strict,mul_le_mul_of_nonneg_left le (by positivity : 0 ≤ 1+2*B),
       mul_le_mul_of_nonneg_left v.le (by positivity : 0 ≤ l/(12*P))]
   have mid (n : Fin 4) (u : logRead θ ε (f x) n ≤ (H+ε)/3) :

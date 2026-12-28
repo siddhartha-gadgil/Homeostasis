@@ -26,7 +26,7 @@ theorem log_uniform {δ : ℝ} (pw : 0 < W) (pl : 0 < l) (pc : 0 < C)
     (∀ i, 0 < k i) → ExchangeWindow k W → k 10 ≤ W → l ≤ θ →
     Center.Box k θ ε S f g → (∀ z ∈ S, f z 4 ≤ 2*θ) → 0 < ε → ε ≤ e →
     (∀ z ∈ S, g z 0 ≤ C) → 2/k 7 ≤ U →
-    (∀ z ∈ S, f z 5 ≤ f z 0 → f z 5 ≤ f z 3 → f z 5 ≤ h → -ε ≤ g z 5) →
+    (∀ z ∈ S, f z 5 ≤ f z 0 → f z 5 ≤ f z 3 → f z 5 ≤ h → f z 5 ≤ f z 4/θ → -ε ≤ g z 5) →
     ∀ x ∈ S, ∀ i, f x i ≤ Center.weight θ i*e →
     logMean (logCeil W) θ (k 1*Sensor.ratio k/k 10)
       (k 1/k 0) (k 2*Critical.τ k/(k 3+k 4)) ε (f x) < δ := by
@@ -37,7 +37,7 @@ theorem log_uniform {δ : ℝ} (pw : 0 < W) (pl : 0 < l) (pc : 0 < C)
   refine ⟨e,w.pos,?_⟩
   intro k θ ε S f g hk win o low box bh pe le rate pj slow x hx i sm
   obtain ⟨s,load⟩ := log_window hk win o pl low box.high
-  have u := w.six hk s box bh pe le load rate pj p (by positivity) slow x hx i sm
+  have u := w.six hk s box bh pe le load (Or.inl rate) pj p (by positivity) slow x hx i sm
   rwa [mul_div_cancel₀ _ (by norm_num : (2:ℝ) ≠ 0)] at u
 
 #print axioms log_uniform

@@ -64,7 +64,7 @@ theorem interior_uniform {δ : ℝ} (pw : 0 < W) (pl : 0 < l) (pu : 0 < U) (pd :
   intro k m E R θ c M ε v S st he w o lo hi pj p le growth scarce x hx i eq
   obtain ⟨box,bh,rate,slow⟩ := st.physical he w o pl hi p
     (le.trans (min_le_right _ _)) growth scarce
-  apply h st.pos w o lo box bh p (le.trans (min_le_left _ _)) rate pj slow x hx i
+  apply h st.pos w o lo box bh p (le.trans (min_le_left _ _)) rate pj (fun z hz a b r _ => slow z hz a b r) x hx i
   rw [eq]
   exact (mul_pos (Center.weight_pos st.low i) pe).le
 

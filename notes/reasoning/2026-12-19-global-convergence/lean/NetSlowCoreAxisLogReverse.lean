@@ -25,10 +25,10 @@ theorem LogScale.reverse (s : LogScale k θ c P p a b)
     {f g : Species → Copy.Rows} {δ : ℝ} (box : Center.Box k θ ε S f g)
     (bh : ∀ z ∈ S, f z 4 ≤ 2*θ) (pe : 0 < ε) (le : ε ≤ 1)
     (load : l ≤ k 1*Sensor.ratio k) (pj : 0 < k 7)
-    (slow : ∀ z ∈ S, f z 5 ≤ f z 0 → f z 5 ≤ f z 3 → f z 5 ≤ r → -ε ≤ g z 5)
+    (slow : ∀ z ∈ S, f z 5 ≤ f z 0 → f z 5 ≤ f z 3 → f z 5 ≤ r → f z 5 ≤ f z 4/θ → -ε ≤ g z 5)
     (pd : 0 < δ) (pl : 2/k 7 ≤ L) (large : 1+2/k 7*2 ≤ L*r)
     (guard : ∀ z ∈ S, δ ≤ logMean P θ p a b ε (f z)+2/k 7*f z 0 →
-      r ≤ f z 3 ∧ 2*r+(1+2*L)*ε < l/(12*P)*f z 1)
+      r ≤ f z 3 ∧ r ≤ f z 4/θ ∧ 2*r+(1+2*L)*ε < l/(12*P)*f z 1)
     (x : Species) (hx : x ∈ S) (sm : L*min (f x 0) (f x 5) ≤ δ) :
     logMean P θ p a b ε (f x) < 2*δ := by
   let D := fun z => logMean P θ p a b ε (f z)
@@ -57,7 +57,7 @@ theorem LogScale.reverse (s : LogScale k θ c P p a b)
     apply le_of_mul_le_mul_left _ lp
     linarith only [big,top,large,pd,mul_le_mul_of_nonneg_left (box.bound z hz 0).2 pp.le]
   have mn : 0 ≤ M z := le_min (box.bound z hz 0).1 (box.bound z hz 5).1
-  obtain ⟨t,u⟩ := guard z hz (big.trans (sub_le_self _ (mul_nonneg lp.le mn)))
+  obtain ⟨t,rh,u⟩ := guard z hz (big.trans (sub_le_self _ (mul_nonneg lp.le mn)))
   obtain ⟨y,hy,mem,dy⟩ := box.path z hz
   have st := transfer_stationary (J := k 7) lp
     (log_path (X := fun t => f (y t)) ε θ p a b P dy).1 (dy 0) (dy 5)
@@ -68,7 +68,7 @@ theorem LogScale.reverse (s : LogScale k θ c P p a b)
   have v : f z 5 ≤ f z 0 → -ε ≤ g z 5 := by
     intro h
     have m := (min_eq_right h).symm.le.trans mz
-    exact slow z hz h (m.trans t) m
+    exact slow z hz h (m.trans t) m (m.trans rh)
   exact u.not_ge ((transfer_peak (box.bound z hz 0).1 pj pl pe.le sl row v st).trans
     (by change 2*M z+_ ≤ _; linarith only [mz]))
 
