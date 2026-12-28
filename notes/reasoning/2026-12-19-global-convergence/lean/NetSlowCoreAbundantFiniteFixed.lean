@@ -26,7 +26,7 @@ variable {y : ℝ → Species} {w : Species}
 namespace Circuit
 variable {U V : ℝ}
 
-theorem constant_complex (h : System P L q v x) (tr : Translate x y)
+theorem pooled_complex (rates : q ∈ rateBox P L) (rows : poolEquations q x) (tr : Translate x y)
     (fixed : ∀ s, exitFlux q (y s) = exitFlux q (y 0))
     (pool : ∀ s, donorPool (y s) = donorPool (y 0)) (s : ℝ) :
     y s 5 = y 0 5 := by
@@ -35,18 +35,24 @@ theorem constant_complex (h : System P L q v x) (tr : Translate x y)
       apply hull_eq (a := fun z => q 8*donorPool z-z 5) (b := fun _ => 0)
         (by unfold donorPool; fun_prop) continuous_const _ (tr.mem t)
       intro r
-      have a := h.rows r 4
+      have a := rows r 4
       simp [poolRead,poolDrive,e] at a
       exact a.unique (hasDerivAt_const _ _)
     have r := z s
     rw [pool s] at r
     linarith only [r,z 0]
-  have id : q 5*q 7*q 8 = q 6 := h.rates.2.2.2.2.2.2.2.2.2
+  have id : q 5*q 7*q 8 = q 6 := rates.2.2.2.2.2.2.2.2.2
   have a : q 5 ≠ 0 := fun z => e (by rw [← id,z,zero_mul,zero_mul])
   have b : q 7 ≠ 0 := fun z => e (by rw [← id,z,mul_zero,zero_mul])
   have r := fixed s
   simp only [exitFlux,Delay.flux,ite_eq_right a,ite_eq_right e] at r
   exact mul_left_cancel₀ b ((div_left_inj₀ e).mp r)
+
+theorem constant_complex (h : System P L q v x) (tr : Translate x y)
+    (fixed : ∀ s, exitFlux q (y s) = exitFlux q (y 0))
+    (pool : ∀ s, donorPool (y s) = donorPool (y 0)) (s : ℝ) :
+    y s 5 = y 0 5 :=
+  pooled_complex h.rates h.rows tr fixed pool s
 
 theorem fixed_path (h : System P L q v x) (pw : 1 ≤ P)
     (st : ∀ i, poolDrive q (reference v) 0 i = 0) (tr : Translate x y)
