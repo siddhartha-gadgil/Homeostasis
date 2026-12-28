@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo fc4ad51bacdc29dd5b629e2fed3aec8d7c097ef5/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo c5bfa3c97486b32eb1de94a0018ed1c28eae989b/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -9864,8 +9864,44 @@ range for fixed inputs. It uses the actual OmpR total through $\ell,\tau$,
 so changes in protein expression or kinetics can require a new calculation.
 A negative value does not imply instability.
 
-\textbf{Retaining nucleotide delays.} The simpler rate comparisons of
-Theorem~\ref{thm:finiteabundance} still use an analytical sign argument.
+\begin{theorem}[ATP binding and removal in regulator excess]
+Under the preceding rate bounds $P$, there is a common $L(P)>0$ such that
+$I/E\ge L$ and
+\[
+ (C\le F\ \text{or}\ F\le2D)
+ \quad\text{and}\quad
+ (O\ge\max(A,F)\ \text{or}\ N\ge F+O)
+\]
+give \gc{lean/NetSlowCoreAbundantJetBiology.lean\#L61}{global asymptotic stability}
+for all positive $b,U,J,k$ and every $m\ge0$ with the same initial conditions,
+including $I>Y$ at $m=0$. Attraction is uniform on compact sets of admissible
+starts at fixed parameters. Under $kE\le M_0$ or $3CF\le2(D+F)(C+D+F)$,
+\gc{lean/NetSlowCoreAbundantJetBiology.lean\#L49}{the same conclusion}
+holds for either full row (1) or (2) of Theorem~\ref{thm:finiteabundance}
+with cutoff $L(P,M_0)$.
+\end{theorem}
+Thus slow ATP binding or substantial ATP dissociation permits either rapid
+catalytic removal or frequent release of OmpR-P unchanged. Neither alternative
+requires measuring the two association constants. The rate comparisons and
+the abundance threshold still need experimental calibration.
+\begin{proof}
+Order the stage durations $u\ge v$. The preceding scalar $d_2(0)$ is
+\gc{lean/NetSlowCoreAbundantJetRegimes.lean\#L34}{affine in $A$}
+and nonnegative at zero. In
+\gc{lean/NetSlowCoreAbundantJetRegimes.lean\#L44}{row (1)}
+check $A=F$ if $A\le F$, otherwise $A=O$. Writing the ordered quantities
+as the smaller plus a nonnegative difference leaves nonnegative coefficients.
+In \gc{lean/NetSlowCoreAbundantJetRegimes.lean\#L60}{row (2)}
+put $N=F+O+n$, $n\ge0$, and subtract
+$ABCO((1-Fu)^2+(1-Fv)^2)/2$.
+The residual coefficients are nonnegative on either ATP branch or
+at $A=6F$ for interpolation. Thus
+\gc{lean/NetSlowCoreAbundantJetBiology.lean\#L36}{$d_2(0)\ge0$}.
+Either ATP branch implies $3CF\le2(D+F)(C+D+F)$, removing the bound on $kE$.
+\end{proof}
+
+\textbf{Retaining nucleotide delays.} The remaining cases of rows (1)
+and (2), and row (3), use an analytical argument.
 As in the \gc{127_finite_abundance.md}{limiting argument}, counting ADP binding
 and dilution as exits from the two stages and $z,t$ gives a nonnegative
 response kernel $\mathcal L$ of integral one with $-(a+h)'=A(a-\mathcal L a)$.
