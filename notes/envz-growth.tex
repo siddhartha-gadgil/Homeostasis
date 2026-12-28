@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo dbd079bd04e44d5a1b3f8eafad3ccb1f8b5dc2a9/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 725a7fe94d89ed652cdb7f413d2223ecafd66dd5/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -4991,39 +4991,12 @@ matched-speed example within it. The \gc{464_sample.md}{directional metric} succ
 the obstruction to scalar corrections. It works down to eleven OmpR per EnvZ without measuring
 phosphorylation or comparing growth to turnover. The rates are a constructed test of the method.
 
-\begin{theorem}[Enhanced ATP binding with unrestricted transfer association in regulator excess]
-Let $A=B=D=F=U=J=N=O=1$, $2\le C\le4$, $kE\le2$ and
-\[
- bE\le2\qquad\text{or}\qquad I\ge C/k+(3+C/2)E.
-\]
-The positive equilibrium is
-\gc{lean/NetSlowCoreBoundaryWideGlobal.lean\#L28}{globally asymptotically stable}
-from every nonnegative start for $m>0$. For $m=0$ require $I>Y=C/k$,
-prescribe the totals and exclude the absorbing corner.
-\end{theorem}
-\begin{proof}
-On a candidate minimal boundary set the preceding stock bound gives
-$y\le H=C/k+(3/2+C/2)E$, hence $r\ge I-E-H$.
-At a maximum of $p$, $bpr=t+c-mp\le E$. Thus
-\gc{lean/NetSlowCoreBoundaryWidePeak.lean\#L42}{$bp\le2$} throughout,
-directly in the first case and by $r\ge E/2$ in the second.
-Also $ka\le2$ and $ky\le11$. In the same tangent coordinates choose the
-\gc{lean/NetSlowCoreBoundaryWide.lean\#L15}{common metric} whose $p$ column
-minus its $c$ column equals $117e_p$. Thus the unbounded coefficient
-$br$ contributes exactly \gc{lean/NetSlowCoreBoundaryWideCost.lean\#L16}{$-234br\,v_p^2$}
-to the quadratic derivative and can be dropped for an upper bound.
-At $br=m=0$, \gc{lean/NetSlowCoreBoundaryWideSquares.lean\#L399}{rational sums of squares}
-verify both comparisons at all sixteen vertices for $(C,ka,bp,ky)$,
-allowing $\gamma,L$ to vary by vertex.
-\gc{lean/NetSlowCoreBoundaryWideAffine.lean\#L28}{Affine interpolation}
-of the plane inequality and the \gc{lean/NetSlowCoreBoundaryWideBox.lean\#L45}{dilution shift}
-complete the \gc{lean/NetSlowCoreBoundaryWideCore.lean\#L15}{area test}.
-\end{proof}
-Here $kE\le N+O$ compares maximal association per free OmpR-P with chemical
-exit from the removal complex. An excess above the closed set point of four
-to five sensor pools permits arbitrary $b$. This \gc{465_wide.md}{unequal-rate family}
-needs no phosphorylation measurement or growth ceiling even when the productive
-ATP capture ratio $C/2$ exceeds $6/5$. The eight fixed rates are illustrative.
+For general rates the stock bound $y\le H=Y+\chi E$ also gives $r\ge I-E-H$.
+At a maximum of $p$ on a candidate set, $bpr=Ft+Uc-mp\le\max(F,U)E$.
+Thus \gc{lean/NetSlowCoreBoundaryWidePeak.lean\#L42}{$bp\le d$} throughout
+if $bE\le d$ or $\max(F,U)E\le d(I-E-H)$ for $d>0$.
+A \gc{465_wide.md}{single metric} can use this bound while absorbing unbounded $br$
+as a negative square. The next method can handle both coefficients without bounds.
 
 \begin{theorem}[Finite maximum of area measurements]
 In the weighted area criterion use a finite nonempty family of nonnegative $C^1$
@@ -5069,6 +5042,50 @@ $[0,kE]\times[0,k(Y+\chi E)]$ for $(ka,ky)$ by affinity and the stock bound.
 These \gc{466_envelope.md}{maps} act on variations. They allow the active measurement
 to change as either substrate becomes abundant while leaving the chemistry unchanged.
 Existence of suitable weights for general first-order rates remains open.
+
+\begin{theorem}[Enhanced ATP binding with unrestricted transfer association]
+Let $A=B=D=F=U=J=N=O=1$, $2\le C\le4$ and $kE\le2$.
+For every $b,I>0$ the positive equilibrium is
+\gc{lean/NetSlowCoreBoundaryHexGlobal.lean\#L19}{globally asymptotically stable}
+from every nonnegative start at $m>0$. At $m=0$ require $I>C/k$,
+prescribe the totals and exclude the absorbing corner.
+\end{theorem}
+\begin{proof}
+Use tangent coordinates $(X,p)$ with $X=(a,t,p-r-y-h,y,h)$, where $p-r-y-h=p+c$
+by conservation. For a pair of variations write $B_0$ for the ten minors within $X$
+and $L(w)$ for the five minors with first row $w$ and second row from $X$. Use
+the \gc{lean/NetSlowCoreBoundaryHexForms.lean\#L18}{integer forms} $q_1,q_2$ in
+\[
+ Q_i=q_1(B_0)+q_2(L(w_i)),\qquad (w_0,w_1,w_2)=(p,r,p-r).
+\]
+These satisfy the \gc{lean/NetSlowCoreBoundaryHexWeights.lean\#L36}{area identities},
+and \gc{lean/NetSlowCoreBoundaryHexBounds.lean\#L57}{$Q_0>0$} since
+$x=(B_0,L(p))$ \gc{lean/NetSlowCoreBoundaryHexMinors.lean\#L68}{cannot vanish}
+on independent tangent pairs. Both transfer maps fix $X$, sending $(p,r)$ to
+\gc{lean/NetSlowCoreBoundaryHexReset.lean\#L39}{$(0,r-p)$} or
+\gc{lean/NetSlowCoreBoundaryHexReset.lean\#L46}{$(p-r,0)$}.
+Hence all three new values are bounded by the old $Q_2$, with convexity along
+each line since the minors vary affinely and the forms are positive definite.
+
+The stock estimate gives $ky\le C+(3/2+C/2)kE\le11$.
+At the eight vertices of $[2,4]\times[0,2]\times[0,11]$ for $(C,ka,ky)$,
+omit transfer association and dilution. For the resulting
+\gc{lean/NetSlowCoreBoundaryHexDerivative.lean\#L31}{derivatives},
+Lean verifies \gc{lean/NetSlowCoreBoundaryHexCorners.lean\#L18}{all 24 inequalities}
+using rational sums of squares, giving
+\[
+ -10Q_i'+\sum_j M_{ij}(Q_j-Q_i)\ge\|x\|^2,\qquad
+ M=\begin{pmatrix}0&5&3\\1&0&1\\3&6&0\end{pmatrix}.
+\]
+For each maximizer the sum is nonpositive, giving strict decrease even at ties.
+\gc{lean/NetSlowCoreBoundaryHexCorners.lean\#L68}{Interpolation} and the transfer
+case of the preceding corollary finish the proof.
+\end{proof}
+The \gc{467_transfer_free.md}{three measurements} remove both the $bE$ and
+regulator reserve conditions of the single metric. Transfer binding can be arbitrarily
+fast near the closed threshold or at low regulator dosage during growth. No output
+measurement is required. The bound $kE\le N+O$ compares maximal association per free
+OmpR-P with chemical exit from the removal complex. The eight fixed rates are illustrative.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
