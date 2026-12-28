@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo ea573dcaa40d0ad801088495254c7d02e14a1852/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo a1b3ef3e45173d737bdd745afbec6ad31709f933/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -6175,6 +6175,44 @@ The first decreases at least as fast as $N+1$ times the gap to the second. Integ
 span gives the bound. This controls the binding terms even when $N$ diverges, yielding the same contradiction at a maximum
 of the weighted area. See the
 \gc{computations/verify_uniform_slow.py}{algebra checks}.
+
+\begin{theorem}[Large ADP-bound sensor reserve]
+In physical units let $P\ge1$ bound
+$1/A,1/B,1/C,A/B,B/A,C/D,D/C,F,1/F,O,1/O$ from above.
+There exist $\delta,L>0$ depending only on $P$ such that
+\[
+ \eta\le\delta,\qquad ka_*\ge L(N+O)
+\]
+give \gc{lean/NetSlowCoreDampedGlobal.lean\#L22}{global asymptotic stability}
+from every nonnegative start at positive growth. At $m=0$ assume $I>Y$,
+fix the totals and exclude the absorbing state. Attraction is uniform on compact
+sets of admissible starts at fixed parameters.
+\end{theorem}
+The equilibrium capture rate per free OmpR-P molecule must be large relative
+to chemical exit from the removal complex. Total EnvZ alone cannot establish this
+comparison. The cutoffs are qualitative.
+\begin{proof}
+By Theorem~\ref{thm:sixgrowth} it suffices to exclude nonsingleton cores
+as $\eta,m,(N+O)/(ka_*)\to0$. The
+\gc{lean/NetSlowCoreDampedReserve.lean\#L24}{reserve} and active pool estimates above
+give $Y\le PQ$, bounded $ky_* /(N+O)$ and bounded $R/a_*$, where $R$ is the
+peak sum of absolute deviations of $a,z,t,h,y$.
+Normalize deviations by $R>0$, writing $x,v,w$ for those of $a,y,y+h$.
+Then $p_0=\min(2,a_*/R)$ stays bounded away from zero.
+The \gc{lean/NetSlowCoreDampedFloor.lean\#L21}{output floor} and pooled balance give
+$w\ge-o(1)$. To the cumulative sensor energy $S/(ACF)$ in normalized variables
+add $p_0 w/O+d v^2/[2(N+O)]$ with $d=\sqrt{3(N+O)/(ka_*)}$.
+Since $0\le x+p_0\le3$ and $a_*(x+p_0)\le3a$, Young's inequality
+\gc{lean/NetSlowCoreDampedDrift.lean\#L24}{absorbs} the mixed output term
+$(x+p_0)v$ up to vanishing error.
+At an energy maximum the limiting loss forces the deviations of $a,z,t$ and
+$w,v$ to vanish. By \gc{lean/NetSlowCoreDampedGap.lean\#L34}{compactness}
+the surviving positive weights on squared mobile deviation and $w$ then force
+both pools' normalized deviations to vanish everywhere, contradicting the
+\gc{lean/NetSlowCoreDampedWitness.lean\#L22}{peak comparison}.
+\end{proof}
+This \gc{386_large_reserve.md}{verified case} leaves the bounded and vanishing
+normalized pool arguments for independent exchange speeds analytical.
 
 \Needspace{6\baselineskip}
 \begin{theorem}[Regulator reserve]
