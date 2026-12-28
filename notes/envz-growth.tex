@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo cae1e165e589879987e3e3118c46bfcf2f22e0b2/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 7ce2ee94362f91b55d6b7001f182c539e50069a5/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -10651,13 +10651,7 @@ gives a strict excursion at a finite time on the path. Continuity and a
 Time translation preserves the family.
 \end{proof}
 
-\begin{indexcorollary}[Closed preparations above threshold]
-Fix positive kinetics and totals with $m=0$ and $I>Y$. One
-\gc{lean/NetSlowCoreBoundaryDetector.lean\#L32}{finite schedule and positive margin}
-as in Corollary~\ref{cor:completecross} suffice for both signs and all starts on the class except the absorbing corner.
-If convergence fails, every sufficiently late base time gives both joint excursions of $h,kay$ and both excursions of $y$.
-\end{indexcorollary}
-\begin{proof}
+\textbf{Transfer to late samples.}
 On compact invariant sets at $m\ge0$ with positive stock required at $m=0$,
 the \gc{lean/NetSlowCoreBoundaryBarrier.lean\#L9}{critical stock} is at least $\min(I-Y,E+I)$.
 At a lower minimum $y>Y$ and the replacement term is nonnegative, giving strictly positive drift
@@ -10673,9 +10667,9 @@ Whenever such a $K$ is available, even across parameters, the
 Arbitrarily late misses would give a \gc{lean/NetSlowCoreBoundaryTail.lean\#L11}{translated limit path}
 in $K$ missing every listed offset at half the margin, contradicting Corollary~\ref{cor:completecross}.
 Combine the lists and take the smaller margin.
-\end{proof}
-Thus $\limsup y\le Y$ or $\liminf y\ge Y$ alone certifies convergence in these
-\gc{442_closed_detector.md}{closed preparations}. The waiting time may depend on the start.
+This gives a \gc{lean/NetSlowCoreBoundaryDetector.lean\#L32}{common schedule}
+for \gc{442_closed_detector.md}{closed preparations} at fixed parameters above threshold, excluding the absorbing corner.
+To vary the parameters we need two separation estimates.
 
 \begin{lemma}[Separation from a moving positive equilibrium]\label{lem:movinggap}
 Fix positive kinetics, $m\ge0$, totals and a positive equilibrium. For all nearby parameter and equilibrium pairs,
@@ -10745,22 +10739,36 @@ On the compact remainder, if nonempty, $\max\{m/A,I/Y-1\}$ has a strictly positi
 Thus at sufficiently slow replacement relative to ADP release, failure would require a definite relative excess
 of OmpR over the moving set point. The \gc{445_uniform_band.md}{common margin} is existential.
 It gives neither a culture-specific cutoff nor a common settling time.
-The assembly of the uniform crossing statement below remains analytical.
 
-\begin{indexcorollary}[Crossing the removal complex level]\label{cor:crossings}
-Fix compact positive ranges of all kinetic rates and both totals and a compact nonnegative growth range. There exist $\eta,T>0$
-such that on any nonconverging autonomous trajectory, every sufficiently late interval of length $T$ contains times with $h\ge h_*+\eta$ and $h\le h_*-\eta$. The same holds for $kay$
-relative to $ka_*y_*$ and, at zero growth, for $y$ relative to $Y$. The times may differ among observables.
-\end{indexcorollary}
-Thus $\limsup h\le h_*$ or $\liminf h\ge h_*$ suffices for convergence even without assuming a limit for $h$. The argument provides no numerical window length or detection threshold.
-
+\begin{indextheorem}[Uniform finite sampling through zero growth]\label{cor:crossings}
+On any compact parameter set as in Theorem~\ref{thm:movingband}, there are
+\gc{lean/NetSlowCoreBoundaryDecision.lean\#L20}{common finite offsets} $T\subset[0,\infty)$ and $\epsilon>0$.
+Allow every nonnegative start at positive growth. At zero growth require $I>Y$, prescribed totals and exclusion of the absorbing corner.
+At every sufficiently late base time $u$, convergence to the positive equilibrium fails if and only if
+the sampling conditions below hold for \emph{both} signs $s=\pm1$. For each sign require
+\[
+ \exists t\in T:\quad s(h(u+t)-h_*)>\epsilon,\qquad
+ s(\ell(u+t)-\ell_*)>\epsilon,\qquad \ell=kay .
+\]
+At $m=0$ the readings additionally require $s(y(u+t')-Y)>\epsilon$ at some $t'\in T$ for each sign.
+\end{indextheorem}
 \begin{proof}
-Take the closure of the union of the nonconverging trajectories' omega sets, retaining parameters and equilibria.
-Theorem~\ref{thm:movingband} excludes closed limits at or below threshold, ensuring positive limiting equilibria as in the \gc{35_gap.md}{fluctuation proof}.
-Lemma~\ref{lem:movinggap} and the stock barrier then give the compact set required by Corollary~\ref{cor:completecross}.
-Apply the preceding transfer also to the closed slice for $y$ and choose the
-\gc{169_crossings.md}{window length} larger than all offsets.
+Collect the \gc{lean/NetSlowCoreBoundaryOrbit.lean\#L48}{omega sets of nonconverging orbits}
+together with their parameters and equilibria. Bounded totals give
+\gc{lean/NetSlowCoreBoundaryWitness.lean\#L30}{compact closure}.
+Theorem~\ref{thm:movingband} excludes closed limits at or below threshold.
+The \gc{lean/NetSlowCoreBoundaryPass.lean\#L24}{stock barrier} thus excludes the absorbing corner for both
+limiting states at zero growth. The limiting equilibrium remains positive, and Lemma~\ref{lem:movinggap}
+keeps the observed state distinct from it. This gives the
+\gc{lean/NetSlowCoreBoundaryClosure.lean\#L51}{common $K$} of Corollary~\ref{cor:completecross}.
+Transfer the samples for \gc{lean/NetSlowCoreBoundarySchedule.lean\#L33}{each sign}, including free output
+on the closed slice, then take the union of schedules and the smaller margin.
+Under convergence, \gc{lean/NetSlowCoreBoundaryDecision.lean\#L10}{continuity} eventually precludes these excursions.
 \end{proof}
+Thus $\limsup h\le h_*$ or $\liminf h\ge h_*$ suffices for convergence, as does the same
+one-sided test on free OmpR-P in closed preparations. The \gc{446_detector.md}{schedule}
+and margin are existential and the waiting time may depend on the trajectory.
+A finite trace taken at an unspecified time cannot establish convergence by this test.
 
 \Needspace{16\baselineskip}
 \subsection*{A negative index from varying OmpR-P binding alone}
