@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo f0e11909787659a0e273e1be2f5cd3d9ea8f0e1e/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo e95ec9bbc1f9f4e6def08fcd7f05c4083880e4a5/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -3308,7 +3308,7 @@ This matters when slow catalysis is offset by accumulation of the transfer compl
 We now verify the \gc{373_storage.md}{strict inequality} from equilibrium data alone.
 
 \begin{theorem}[Slow delivery with sustained flux]\label{thm:transferstock}
-Return to actual concentrations. Write $T=a+z+t+h+y$, $P_*=J(c_*+T_*)$,
+Return to actual concentrations. For $\sigma\ge\eta$ write $T=a+z+t+h+y$, $P_*=Jc_*+\sigma T_*$,
 $f=1/O$, $d=1/A$, $g=(1+Bd)/C$, $r_1=(1+Dg)/F$,
 $\phi=1+CF/[B(D+F)]+O/(N+O)$ and
 \[
@@ -3317,7 +3317,7 @@ $\phi=1+CF/[B(D+F)]+O/(N+O)$ and
 For $l,H>0$ assume
 \[
  l\le ka_*\le H,\quad l\le ky_*,\quad \max(m,kM_0)\le H,\quad
- 4Hl\le kJ(c_*-M_0),\quad kJM_0\le Ol.
+ 4Hl\le k(Jc_*-\sigma M_0),\quad k\sigma M_0\le Ol.
 \]
 Then \gc{lean/NetSlowCoreStockGlobal.lean\#L19}{global asymptotic stability}
 holds under the same initial-state and growth conventions for
@@ -3329,16 +3329,21 @@ $\eta< D_0/(21C_0)$, with \gc{lean/NetSlowCoreBandGlobal.lean\#L23}{constants}
 \end{align*}
 \end{theorem}
 \begin{proof}
-On an admissible core, $c>c_*+T_*$ at a maximum would decrease both free
-reactants relative to equilibrium, so \gc{lean/NetSlowCoreStock.lean\#L40}{$Jc\le P_*$}.
+At two states with $c'=0$ and $c_1>c_2$, conservation bounds each free
+reactant increment by $T_2$. Thus $\Delta(pr)\le(E+I)T_2$ and
+$(U+J+m)\Delta c=b\Delta(pr)$. Also \gc{lean/NetSlowCoreStock.lean\#L21}{$\Delta c\le T_2$},
+since otherwise both reactants would decrease. Taking the better bound gives
+\gc{lean/NetSlowCoreStockSpeed.lean\#L19}{$J\Delta c\le\eta T_2$}.
+Comparing a maximum of $c$ on the core with equilibrium yields
+\gc{lean/NetSlowCoreStockSpeed.lean\#L83}{$Jc\le P_*$}.
 At the maximum of $r_1(T-y)+g(a+z+h)+d(a+h)+f(h+y)$, binding cancels,
 giving $T-y\le(r_1+g)mE+(r_1+g+f)P_*$. With $y\le Y+\phi(T-y)$ this gives
-\gc{lean/NetSlowCoreStockCap.lean\#L28}{$T\le M_0$} everywhere.
-Reversing the complex comparison gives $c\ge c_*-M_0$.
+\gc{lean/NetSlowCoreStockCap.lean\#L30}{$T\le M_0$} everywhere.
+Reversing the complex comparison gives $Jc\ge Jc_*-\sigma M_0$.
 At a minimum of $y$, $Jc\le(ka+m)y\le2Hy$, hence
-\gc{lean/NetSlowCoreStockFloor.lean\#L29}{$ky\ge2l$}.
+\gc{lean/NetSlowCoreStockFloor.lean\#L33}{$ky\ge2l$}.
 At a minimum of $s=y+h-h_*$, $(O+m)s=Oy+my_*+J(c-c_*)$ gives
-\gc{lean/NetSlowCoreStockFloor.lean\#L50}{$ks\ge l$}.
+\gc{lean/NetSlowCoreStockFloor.lean\#L55}{$ks\ge l$}.
 
 In the preceding deviation notation put $X=a^2+z^2+t^2+h^2+u^2$,
 $\varepsilon=ke$, $L=kC_0^2/D_0$. Young's inequality in the correction gives
@@ -3354,27 +3359,27 @@ the \gc{lean/NetSlowCoreAbsorb.lean\#L61}{strict test} applies.
 \begin{theorem}[Uniform stability at sustained throughput]\label{thm:throughputuniform}
 Fix $A,B,C,D,F,N,O>0$ and $0<q\le M$. Under the same growth and
 initial-state conventions, \gc{lean/NetSlowCoreThroughUniform.lean\#L38}{one $\delta>0$}
-gives global asymptotic stability for all positive $b,U,k,E,I$ whenever
+gives global asymptotic stability for all positive $b,U,J,k,E,I$ whenever
 \[
- kmE\le M,\qquad q\le kJc_*\le M,\qquad 0<J<\delta .
+ kmE\le M,\qquad q\le kJc_*\le M,\qquad 0<\eta<\delta .
 \]
 \end{theorem}
 \begin{proof}
-Since $c_*\le E$, $mq\le JM$. Thus for small $J$ we have $m\le1$ and $2Cm\le BO$.
+Since \gc{lean/NetSlowCoreStockSpeed.lean\#L61}{$Jc_*\le\eta E$}, $mq\le\eta M$. Thus for small $\eta$ we have $m\le1$ and $2Cm\le BO$.
 Writing $j_*=Jc_*$, use $Cz_*\ge j_*$, $Bz_*=(A+m)a_*+mh_*$,
 $Oh_*\le j_*$ and $ka_*y_*\le j_*(1+N/O)$ to obtain
 \gc{lean/NetSlowCoreMeanStock.lean\#L19}{$Bj_*\le2(A+1)Ca_*$ and
 $ky_*\le2(A+1)C(1+N/O)/B$}.
 The weighted balance at equilibrium now bounds $kT_*$ uniformly.
-Since $kP_*\le M+JkT_*$ and $kY$ depends only on the seven rates,
+Take $\sigma=\eta$. Since $kP_*\le M+\eta kT_*$ and $kY$ depends only on the seven rates,
 choose \gc{lean/NetSlowCoreStockScale.lean\#L35}{$H\ge\max(1,kT_*,kM_0)$}
 uniformly. With $l=\min\{q/(8H),Bq/[2(A+1)C]\}$, $j_*\le(ka_*+m)y_*$
-gives $ky_*\ge l$. For $JH\le\min(q/2,Ol)$ and $J<D_0/(21C_0)$,
-$\eta\le J$ gives \gc{lean/NetSlowCoreThrough.lean\#L20}{the preceding test}.
+gives $ky_*\ge l$. For $\eta H\le\min(q/2,Ol)$ and $\eta<D_0/(21C_0)$,
+we obtain \gc{lean/NetSlowCoreThrough.lean\#L20}{the preceding test}.
 \end{proof}
 The \gc{376_uniform_throughput.md}{scaled synthesis and throughput bounds}
 allow unbounded protein totals and long-lived complexes, but positive growth
-must slow with delivery since $mq\le JM$.
+must slow with effective delivery since $mq\le\eta M$.
 
 \begin{corollary}[Unit equilibrium flux]
 At $m=0$ set all kinetic rates except $U,J$ to one.
@@ -3385,10 +3390,26 @@ $(2,2,1,1+U/J,1,1/J,1,1)$ is
 on the class excluding $P_0$ for $0<J<\min(1/30000,D_0/(21C_0))$
 with $H=60$, $l=1/500$.
 \end{corollary}
-Indeed \gc{lean/NetSlowCoreStockFamily.lean\#L46}{$M_0=55+378J$}
+Indeed for \gc{lean/NetSlowCoreStockGlobal.lean\#L40}{$\sigma=J$}, \gc{lean/NetSlowCoreStockFamily.lean\#L46}{$M_0=55+378J$}
 verifies the bounds and $\eta\le J$. Even for $U=J$ both exit rates can
-vanish together while $Jc_*=1$. This \gc{375_equilibrium_stock.md}{constructed family}
-requires both totals to diverge and supplies no physiological calibration.
+vanish together while $Jc_*=1$. In this \gc{375_equilibrium_stock.md}{family}
+a growing complex pool sustains flux.
+
+\begin{corollary}[Unit flux with rapid catalysis]
+Keep $m=0$ and $A=B=C=D=F=k=N=O=1$. For every $U>0$, $J\ge1$ set
+\[
+ b=(U+J)s^2/J,\quad E=6+1/s+1/J,\quad I=2+1/s+1/J.
+\]
+For all sufficiently small $s>0$ uniformly in $U,J$, the equilibrium
+$(2,2,1,1/s,1/s,1/J,1,1)$ is
+\gc{lean/NetSlowCoreWeakPair.lean\#L60}{globally asymptotically stable}
+on the class excluding $P_0$.
+\end{corollary}
+Indeed \gc{lean/NetSlowCoreWeakPair.lean\#L42}{$Jc_*=1$} and
+\gc{lean/NetSlowCoreWeakPair.lean\#L47}{$\eta\le(8+2/J)s^2+2s$},
+so Theorem~\ref{thm:throughputuniform} applies with $q=M=1$.
+At fixed $U,J$ large free reactant pools compensate for weak binding.
+Both families require diverging totals and supply no physiological calibration.
 
 \page{All protein totals near equal rates}
 \label{sec:equal}
@@ -21951,8 +21972,8 @@ repeatedly before one encounter delivers phosphate. Theorem~\ref{thm:jointsmallf
 and arbitrarily long-lived transfer complexes when effective delivery and scaled flux capacity
 are sufficiently small. The cutoff imposes no independent ceiling on either protein total.
 Theorem~\ref{thm:throughputuniform} also covers sustained scaled equilibrium flux
-through a growing pool of transfer complexes when scaled sensor synthesis is bounded.
-In this regime dilution must slow with delivery. Neither convergence nor a high delivery probability alone guarantees a large free output.
+with bounded scaled sensor synthesis. Weak binding can limit effective delivery even with arbitrarily rapid catalysis.
+Dilution must slow with effective delivery in this regime. Neither convergence nor a high delivery probability alone guarantees a large free output.
 
 Changing inputs raise a separate question about memory. Theorem~\ref{thm:shared} gives agreement in all eight
 concentrations under shared changing growth and transfer kinetics when growth and delivery are sufficiently slow.
