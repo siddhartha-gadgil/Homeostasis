@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 0235554b846b53c384b1a1c019710125cdad7910/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 2e69a59b2c05faf12bdc6ef3a6aeb1d6ccc29616/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -9827,6 +9827,26 @@ On each limiting path zero loss forces $g'=0$, hence
 \gc{lean/NetSlowCoreAbundantJetTest.lean\#L41}{constant $j=mg+g'$},
 which \gc{lean/NetSlowCoreAbundantJetTest.lean\#L65}{excludes the path}.
 \end{proof}
+
+\begin{corollary}[One test for all dilution rates]
+Keep $m$ indeterminate in the preceding theorem. If the
+\gc{lean/NetSlowCoreAbundantJetMinors.lean\#L35}{36 coefficients}
+$[m^j]d_r$ for $1\le r\le6$, $0\le j\le12-2r$ are nonnegative,
+the \gc{lean/NetSlowCoreAbundantJetUniform.lean\#L67}{same stability conclusion}
+holds for every $m\ge0$ under the same binding alternatives and initial
+conditions, with an abundance cutoff depending only on $P,M_0$.
+\end{corollary}
+\begin{proof}
+The \gc{lean/NetSlowCoreAbundantJetDenominator.lean\#L48}{shift $s=m+w$}
+gives precisely these degree bounds and $d_0=0$. For $m\ge0$ the
+\gc{lean/NetSlowCoreAbundantJetMargin.lean\#L36}{automatic margin} is
+\[
+ d_1(m)\ge d_1(0)=(N+O)B(D+F)(OT_0+ACF)\ge(OBF)^2\ge P^{-6}.
+\]
+\end{proof}
+This separates dilution from changes in cellular kinetics or abundance.
+The test still uses the actual OmpR total through $\ell,\tau$.
+If growth conditions change these inputs, the same table need not apply.
 
 \textbf{Retaining nucleotide delays.} The simpler rate comparisons of
 Theorem~\ref{thm:finiteabundance} still use an analytical sign argument.
