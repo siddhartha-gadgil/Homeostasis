@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo eb11ba33808a6b24f8059e59fc1e3247cdef7d7d/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo d402341f788e0fa6f4407409e9e87bdd2dc8157b/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -2974,8 +2974,9 @@ The \gc{364_planar_failure.md}{projection} need not describe arbitrary transient
 \begin{corollary}[Directional bounds after correcting the output]
 Under the same hypotheses, decreasing $\delta$ if necessary, put $J=k_8$,
 $\beta=k_{11}/(k_{10}+k_{11})$, $k_1d=1$, $k_3g=k_2d$, $k_5q=k_4g$ and $V=q+g$.
-For $L=(V+d)(a+h)+Vz+qt$ and $v=u-\beta h-\beta k_9uL$, a failure supplies
-a core \gc{lean/NetSlowCoreSignFailure.lean\#L106}{embedded by $(v,c)$} with
+For $L=(V+d)(a+h)+Vz+qt$ and $v=u-\beta h-\beta k_9uL$, if global asymptotic stability fails,
+every admissible compact invariant core is
+\gc{lean/NetSlowCoreSignFailure.lean\#L39}{embedded by $(v,c)$} with
 \gc{lean/NetSlowCoreSigns.lean\#L27}{secant bounds}
 \begin{align*}
  \Delta v\ge0&\implies\Delta v'\le J\Delta v/4+
@@ -3054,6 +3055,33 @@ The \gc{366_no_cycles.md}{exclusion} covers even oscillations hidden in bound co
 uniformly in OmpR dosage and without comparing transfer catalysis to association.
 Damped transients remain possible. Nonperiodic complete dynamics and hence
 global stability in this wider range remain unresolved.
+
+\begin{theorem}[Quantitative Bendixson bound for excursions]
+In the compact-set criterion above take $S\ne\varnothing$ and assume also
+$|\Delta g|\le C|\Delta v|$ on horizontal pairs and
+$|\Delta f|\le C|\Delta c|$ on vertical pairs, $C>0$.
+Let $\gamma=(v,c)\circ x$ be $C^1$ with continuous lift $x:\mathbb R\to S$
+and $\gamma'=(f,g)\circ x$. For every injective arc on $[a,b]$ with endpoints
+in a closed disk of radius $r>0$ and interior avoiding the open disk,
+\gc{lean/NetSlowCoreEnergy.lean\#L11}{$\int_a^b|\gamma'|^2\,dt\le Kr$}
+with $K$ independent of path, duration and disk.
+\end{theorem}
+\begin{proof}
+The open chord lies inside the disk, so closing the arc gives a
+\gc{lean/NetSlowCoreChord.lean\#L55}{Jordan curve} of orientation $\sigma=\pm1$.
+Put $d=-(A+B)/(2C)$. The field $(f+\sigma dg,g-\sigma df)$ has directional
+upper bounds $A+dC,B+dC$ summing to zero. In the preceding approximation,
+\gc{lean/NetSlowCoreClip.lean\#L30}{smoothly clip} the monotone residuals
+before restoring the linear terms. This bounds the approximants uniformly
+on the convex hull of $(v,c)(S)$, including all chords.
+Green's theorem gives nonpositive outward flux. Passing to the limit on the arc,
+its \gc{lean/NetSlowCoreFlux.lean\#L9}{outward flux} $d\int_a^b|\gamma'|^2\,dt$
+is therefore bounded by a constant times the chord length, at most $2r$.
+\end{proof}
+Thus \gc{367_excursions.md}{arbitrarily close returns} cannot bracket excursions
+with a fixed positive time above a fixed speed. Applying this to EnvZ--OmpR
+still requires cross bounds in the corrected chart and a lower bound on motion
+for excursions near a nonstationary accumulation point.
 
 \page{All protein totals near equal rates}
 \label{sec:equal}
