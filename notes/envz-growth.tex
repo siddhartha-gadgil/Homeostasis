@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 3179d4ec70418281a8d7c8918c08aaa2397221c7/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 0a824b3856e85b29af2e0486de3c2e77f510a5f0/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -4928,6 +4928,32 @@ by orthogonality, also immediate if both coefficients vanish. The lower bounds f
 Thus only ADP-bound EnvZ, EnvZ-P and the two free regulator forms need local control.
 The \gc{462_gram.md}{global test} can include unattainable combinations of concentrations.
 The local construction gives no common metric for all nine matrices.
+
+\begin{theorem}[Twelve Jacobians for a range of abundances and growth rates]
+Fix positive kinetics, a sensor ceiling $E_0>0$, bounds $s_-<s_+$ and a reference dilution $d$.
+Put $\chi=1+CF/[B(D+F)]+O/(N+O)$ and choose $H\ge Y+\chi E_0$.
+At dilution $d$ test the preceding two quadratic comparisons with one common $q$
+and vertex-specific $\gamma,L$ at
+\[
+ (a,p)\in\{(0,0),(E_0,0),(0,E_0)\},\qquad
+ s\in\{s_-,s_+\},\quad y\in\{0,H\},\quad r=s-y .
+\]
+If all \gc{lean/NetSlowCoreBoundaryGramShift.lean\#L54}{twelve tests} pass, global asymptotic stability
+holds on the same admissible domain for every $E\le E_0$, $I-E\ge s_-$, $I\le s_+$ and $m\ge d$ with positive totals and $m\ge0$.
+\end{theorem}
+\begin{proof}
+Each bound regulator uses one EnvZ, so $I-E\le s=r+y\le I$.
+On any candidate minimal boundary set the \gc{lean/NetSlowCoreMobile.lean\#L19}{stock estimate} gives
+$y\le Y+\chi(a+z+t+h)\le H$.
+Thus the \gc{lean/NetSlowCoreBoundaryGramCore.lean\#L18}{area argument} needs only this region.
+\gc{lean/NetSlowCoreBoundaryGramStrip.lean\#L17}{Affine interpolation} over the sensor triangle and
+the \gc{lean/NetSlowCoreBoundaryGramTwelve.lean\#L15}{rectangle in $(s,y)$} suffices.
+Increasing dilution subtracts $(m-d)\mathrm{Id}$ from the Jacobian and hence
+\gc{lean/NetSlowCoreBoundaryGramShift.lean\#L26}{$4(m-d)q(u)q(w)$} from the plane inequality's left side.
+\end{proof}
+With OmpR in excess, limited EnvZ prevents depletion of both free regulator pools.
+The \gc{463_strip.md}{test} allows initial free OmpR-P above $H$ without requiring a time of entry.
+Vertices with $y>s$ are unphysical, and the criterion supplies no numerical instance of a common metric.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
