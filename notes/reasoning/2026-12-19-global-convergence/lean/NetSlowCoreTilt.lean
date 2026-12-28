@@ -34,9 +34,9 @@ theorem tilt_zero (hs : Core k m E R S) (hu : u ∈ S)
   simp [tilt,Cut.total,velocity,envz_field] at eq ⊢
   linear_combination eq - u 7*be
 
-theorem tilt_margin {H : ℝ} (hk : ∀ i, 0 < k i) (hs : Core k m E R S) (hu : u ∈ S)
+theorem weighted_tilt_margin {H : ℝ} (hk : ∀ i, 0 < k i) (hs : Core k m E R S) (hu : u ∈ S)
     (pb : 0 < b) (pg : 0 < g) (pd : 0 < d) (pβ : 0 < β) (one : β ≤ 1)
-    (pt : 0 ≤ T) (cap : k 8*T ≤ H) :
+    (pt : 0 ≤ T) (cap : β*k 8*T ≤ H) :
     tilt k b g d β T u ≤ Cut.total u ∧
     Cut.total u ≤ tilt k b g d β T u+(1+H*(b+g+d))*E := by
   have n := hs.nonneg u hu
@@ -54,14 +54,22 @@ theorem tilt_margin {H : ℝ} (hk : ∀ i, 0 < k i) (hs : Core k m E R S) (hu : 
     linarith only [mul_nonneg pd.le (n 1),mul_nonneg (add_pos pg pd).le (n 2),
       mul_nonneg (add_pos (add_pos pb pg) pd).le (add_nonneg (n 3) (n 5))]
   have t : 0 ≤ β*k 8*T := mul_nonneg (mul_pos pβ (hk 8)).le pt
-  have v : β*k 8*T ≤ H := by
-    linarith only [cap,mul_le_mul_of_nonneg_right one (mul_nonneg (hk 8).le pt)]
+  have v := cap
   unfold tilt
   constructor
   · linarith only [mul_nonneg t l,mul_nonneg pβ.le (n 7)]
   linarith only [mul_le_mul v a l (t.trans v),mul_le_mul_of_nonneg_right one (n 7),
     mass,n 0,n 1,n 2,n 3,n 5]
 
+theorem tilt_margin {H : ℝ} (hk : ∀ i, 0 < k i) (hs : Core k m E R S) (hu : u ∈ S)
+    (pb : 0 < b) (pg : 0 < g) (pd : 0 < d) (pβ : 0 < β) (one : β ≤ 1)
+    (pt : 0 ≤ T) (cap : k 8*T ≤ H) :
+    tilt k b g d β T u ≤ Cut.total u ∧
+    Cut.total u ≤ tilt k b g d β T u+(1+H*(b+g+d))*E := by
+  apply weighted_tilt_margin hk hs hu pb pg pd pβ one pt
+  linarith only [cap,mul_le_mul_of_nonneg_right one (mul_nonneg (hk 8).le pt)]
+
+#print axioms weighted_tilt_margin
 #print axioms tilt_zero
 #print axioms tilt_margin
 end

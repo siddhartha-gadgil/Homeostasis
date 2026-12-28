@@ -34,11 +34,11 @@ theorem tilt_order (hk : ∀ i, 0 < k i) (he : 0 < E) (hm : 0 ≤ m)
     mul_nonneg (mul_nonneg p.le (hs.nonneg u hu 0)) (sub_nonneg.mpr a.le)]
 
 set_option maxHeartbeats 1200000 in
-theorem availability_split {H : ℝ} (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
+theorem weighted_split {H : ℝ} (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
     (hs : Core k m E R S) (hw : m = 0 → ∀ z ∈ S, 0 < Critical.W k z)
     (pb : 0 < b) (pg : 0 < g) (pd : 0 < d) (pβ : 0 < β) (one : β ≤ 1)
     (hd : k 0*d=1) (hg : k 2*g=k 1*d) (hb : k 4*b=k 3*g) (be : β*(k 9+k 10)=k 10)
-    (cap : ∀ z ∈ S, k 8*Cut.total z ≤ H)
+    (cap : ∀ z ∈ S, β*k 8*Cut.total z ≤ H)
     (pG : 0 < G) (pz : 0 ≤ Z) (mob : ∀ y ∈ S, mobile y ≤ Z)
     (gz : G*Z ≤ (k 6+k 7+m)*E)
     (exit : k 6+k 7+m ≤ G/16) (small : 2*(k 5*E) ≤ G/16)
@@ -51,11 +51,11 @@ theorem availability_split {H : ℝ} (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 
   have nt (z : Species) (hz : z ∈ S) : 0 ≤ Cut.total z :=
     add_nonneg (hs.nonneg z hz 6) (hs.nonneg z hz 7)
   have pt : 0 ≤ t := div_nonneg (add_nonneg (nt i hi) (nt j hj)) (by norm_num)
-  have ct : k 8*t ≤ H := by unfold t; linarith only [cap i hi,cap j hj]
+  have ct : β*k 8*t ≤ H := by unfold t; linarith only [cap i hi,cap j hj]
   have cont : Continuous (tilt k b g d β t) := by unfold tilt lag read Cut.total; fun_prop
   obtain ⟨x,hx,mx⟩ := hs.compact.exists_isMaxOn ⟨i,hi⟩ cont.continuousOn
   obtain ⟨y,hy,my⟩ := hs.compact.exists_isMinOn ⟨j,hj⟩ cont.continuousOn
-  have lim (z : Species) (hz : z ∈ S) := tilt_margin hk hs hz pb pg pd pβ one pt ct
+  have lim (z : Species) (hz : z ∈ S) := weighted_tilt_margin hk hs hz pb pg pd pβ one pt ct
   have dx : Cut.total i ≤ tilt k b g d β t x+(1+H*(b+g+d))*E :=
     (lim i hi).2.trans (add_le_add (mx hi) le_rfl)
   have dy : tilt k b g d β t y ≤ Cut.total j := (my hj).trans (lim j hj).1
@@ -88,6 +88,24 @@ theorem availability_split {H : ℝ} (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 
   unfold Cut.total at low
   linarith only [low,hs.nonneg y hy 7]
 
+theorem availability_split {H : ℝ} (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
+    (hs : Core k m E R S) (hw : m = 0 → ∀ z ∈ S, 0 < Critical.W k z)
+    (pb : 0 < b) (pg : 0 < g) (pd : 0 < d) (pβ : 0 < β) (one : β ≤ 1)
+    (hd : k 0*d=1) (hg : k 2*g=k 1*d) (hb : k 4*b=k 3*g) (be : β*(k 9+k 10)=k 10)
+    (cap : ∀ z ∈ S, k 8*Cut.total z ≤ H)
+    (pG : 0 < G) (pz : 0 ≤ Z) (mob : ∀ y ∈ S, mobile y ≤ Z)
+    (gz : G*Z ≤ (k 6+k 7+m)*E)
+    (exit : k 6+k 7+m ≤ G/16) (small : 2*(k 5*E) ≤ G/16)
+    (loss : 2*k 5*k 10*Z ≤ G*(k 6+k 7+m))
+    (margin : k 5*((1+H*(b+g+d))*E) ≤ G/32) :
+    (∀ y ∈ S, G/32 < available k R y) ∨ (∀ y ∈ S, available k R y < 3*G) := by
+  apply weighted_split hk hm he hs hw pb pg pd pβ one hd hg hb be _
+    pG pz mob gz exit small loss margin
+  intro z hz
+  have n : 0 ≤ Cut.total z := add_nonneg (hs.nonneg z hz 6) (hs.nonneg z hz 7)
+  linarith only [cap z hz,mul_le_mul_of_nonneg_right one (mul_nonneg (hk 8).le n)]
+
+#print axioms weighted_split
 #print axioms tilt_order
 #print axioms availability_split
 end
