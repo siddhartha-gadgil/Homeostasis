@@ -23,9 +23,28 @@ variable {p : ℕ → AbundantPath P}
 
 variable {y : ℝ → Species} {w : Species}
 
-theorem translate (hx : x ∈ pathBox P) (hw : w ∈ hull x) :
-    ∃ y : ℝ → Species, y 0 = w ∧ Translate x y := by
-  obtain ⟨y,g,ng,eq,mem,ty⟩ := hull_cluster hx hw
+theorem shift_joint {g : Filter ℝ} (hx : x ∈ pathBox P)
+    (ty : ∀ s, Tendsto (fun n => x (n+s)) g (𝓝 (y s))) (t : ℝ) :
+    Tendsto (fun z : ℝ × ℝ => x (z.1+z.2)) (g ×ˢ 𝓝 t) (𝓝 (y t)) := by
+  apply tendsto_pi_nhds.mpr
+  intro i
+  have a : Tendsto (fun z : ℝ × ℝ => 10*P*|z.2-t|) (g ×ˢ 𝓝 t) (𝓝 0) := by
+    have u : Tendsto (fun s : ℝ => 10*P*|s-t|) (𝓝 t) (𝓝 0) := by
+      simpa [ContinuousAt] using (show Continuous (fun s : ℝ => 10*P*|s-t|) by fun_prop).continuousAt (x := t)
+    exact u.comp tendsto_snd
+  have b : Tendsto (fun z : ℝ × ℝ => x (z.1+t) i) (g ×ˢ 𝓝 t) (𝓝 (y t i)) :=
+    (tendsto_pi_nhds.mp (ty t) i).comp tendsto_fst
+  apply tendsto_iff_dist_tendsto_zero.mpr
+  have l := a.add (tendsto_iff_dist_tendsto_zero.mp b)
+  rw [add_zero] at l
+  apply squeeze_zero (fun _ => dist_nonneg) _ l
+  intro z
+  apply (dist_triangle _ (x (z.1+t) i) _).trans
+  exact add_le_add (by rw [Real.dist_eq]; simpa using (hx.2 i (z.1+z.2) (z.1+t)).2) le_rfl
+
+theorem shift_rows {g : Filter ℝ} [g.NeBot] (hx : x ∈ pathBox P)
+    (mem : ∀ s, y s ∈ hull x) (ty : ∀ s, Tendsto (fun n => x (n+s)) g (𝓝 (y s))) :
+    Translate x y := by
   have cy : Continuous y := by
     apply continuous_pi
     intro i
@@ -38,24 +57,9 @@ theorem translate (hx : x ∈ pathBox P) (hw : w ∈ hull x) :
     rw [Real.dist_eq]
     apply le_of_tendsto (((tendsto_pi_nhds.mp (ty s) i).sub (tendsto_pi_nhds.mp (ty t) i)).abs)
     exact Eventually.of_forall fun n => by simpa using (hx.2 i (n+s) (n+t)).2
-  refine ⟨y,eq,mem,cy,?_⟩
+  refine ⟨mem,cy,?_⟩
   intro U V cu cv d t
-  have j : Tendsto (fun z : ℝ × ℝ => x (z.1+z.2)) (g ×ˢ 𝓝 t) (𝓝 (y t)) := by
-    apply tendsto_pi_nhds.mpr
-    intro i
-    have a : Tendsto (fun z : ℝ × ℝ => 10*P*|z.2-t|) (g ×ˢ 𝓝 t) (𝓝 0) := by
-      have u : Tendsto (fun s : ℝ => 10*P*|s-t|) (𝓝 t) (𝓝 0) := by
-        simpa [ContinuousAt] using (show Continuous (fun s : ℝ => 10*P*|s-t|) by fun_prop).continuousAt (x := t)
-      exact u.comp tendsto_snd
-    have b : Tendsto (fun z : ℝ × ℝ => x (z.1+t) i) (g ×ˢ 𝓝 t) (𝓝 (y t i)) :=
-      (tendsto_pi_nhds.mp (ty t) i).comp tendsto_fst
-    apply tendsto_iff_dist_tendsto_zero.mpr
-    have l := a.add (tendsto_iff_dist_tendsto_zero.mp b)
-    rw [add_zero] at l
-    apply squeeze_zero (fun _ => dist_nonneg) _ l
-    intro z
-    apply (dist_triangle _ (x (z.1+t) i) _).trans
-    exact add_le_add (by rw [Real.dist_eq]; simpa using (hx.2 i (z.1+z.2) (z.1+t)).2) le_rfl
+  have j := shift_joint hx ty t
   apply pass_derivative (f := g) (a := fun s => U (y s)) (b := fun s => V (y s))
     (U := fun n s => U (x (n+s))) (V := fun n s => V (x (n+s)))
   · intro n s
@@ -63,6 +67,11 @@ theorem translate (hx : x ∈ pathBox P) (hw : w ∈ hull x) :
   · exact fun s => (cu.tendsto _).comp (ty s)
   · exact (cv.tendsto _).comp j
   exact (cv.comp cy).continuousAt
+
+theorem translate (hx : x ∈ pathBox P) (hw : w ∈ hull x) :
+    ∃ y : ℝ → Species, y 0 = w ∧ Translate x y := by
+  obtain ⟨y,g,ng,eq,mem,ty⟩ := hull_cluster hx hw
+  exact ⟨y,eq,shift_rows hx mem ty⟩
 
 #print axioms translate
 end FiniteBinding
