@@ -19,11 +19,12 @@ variable {e h Y P U s : ℝ}
 
 
 set_option maxHeartbeats 2400000 in
-theorem cumulative_peaks (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hs : Core k m E R S)
+theorem attained_peaks (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hs : Core k m E R S)
     (hp : Growth.PositiveSteady k m E R v) (hu : u ∈ S)
     (fl : ∀ z ∈ S, k 7*|(z-v) 5| ≤ L)
     (out : ∀ z ∈ S, k 8*z 0*|(z-v) 6| ≤ W) :
     ∃ q : Fin 6 → ℝ, (∀ i, 0 ≤ q i) ∧ (∀ z ∈ S, ∀ i, |six (z-v) i| ≤ q i) ∧
+    (∃ z ∈ S, q 0 = |(z-v) 7|) ∧
     (k 9+k 10)*q 0 ≤ k 8*v 6*(q 1-q 0)+W ∧
     k 0*(q 1-q 0) ≤ k 1*(q 2-q 1) ∧
     k 2*(q 2-q 1) ≤ k 3*(q 3-q 2)+L ∧
@@ -39,7 +40,7 @@ theorem cumulative_peaks (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hs : Core k m E R
     rw [abs_mul,abs_of_pos (hk 7)]
     exact fl _ (hy i)
   have mn (i) := mul_nonneg hm (abs_nonneg (six (y i-v) i))
-  refine ⟨q,fun _ => abs_nonneg _,fun _ hz i => bd i _ hz,?_,?_,?_,?_⟩
+  refine ⟨q,fun _ => abs_nonneg _,fun _ hz i => bd i _ hz,⟨y 0,hy 0,rfl⟩,?_,?_,?_,?_⟩
   · have h := eq 0
     have e : m*six (y 0-v) 0 = k 8*v 6*(six (y 0-v) 1-six (y 0-v) 0)+
         k 8*(y 0) 0*(y 0-v) 6-(k 9+k 10)*six (y 0-v) 0 := by
@@ -90,6 +91,19 @@ theorem cumulative_peaks (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hs : Core k m E R
     linarith only [g,n,flux 3,
       mul_le_mul_of_nonneg_left (top 3 2) (hk 4).le]
 
+theorem cumulative_peaks (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (hs : Core k m E R S)
+    (hp : Growth.PositiveSteady k m E R v) (hu : u ∈ S)
+    (fl : ∀ z ∈ S, k 7*|(z-v) 5| ≤ L)
+    (out : ∀ z ∈ S, k 8*z 0*|(z-v) 6| ≤ W) :
+    ∃ q : Fin 6 → ℝ, (∀ i, 0 ≤ q i) ∧ (∀ z ∈ S, ∀ i, |six (z-v) i| ≤ q i) ∧
+    (k 9+k 10)*q 0 ≤ k 8*v 6*(q 1-q 0)+W ∧
+    k 0*(q 1-q 0) ≤ k 1*(q 2-q 1) ∧
+    k 2*(q 2-q 1) ≤ k 3*(q 3-q 2)+L ∧
+    k 4*(q 3-q 2) ≤ L := by
+  obtain ⟨q,n,b,_,e⟩ := attained_peaks hk hm hs hp hu fl out
+  exact ⟨q,n,b,e⟩
+
+#print axioms attained_peaks
 #print axioms cumulative_peaks
 
 end
