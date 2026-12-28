@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 3923985c41911496e3faf613687ea438db28567b/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo e0a9f43cc509f278a19406cfc19c07149f5024c4/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -4650,14 +4650,29 @@ The two measurement errors alter each difference by at most $2\epsilon$.
 \end{proof}
 
 \Needspace{6\baselineskip}
-\begin{proposition}[Minimum fluctuation size]
-On compact positive ranges of rates
-and totals and a compact range of nonnegative dilutions, there is an
-$\epsilon>0$ such that every invariant probability assigning zero mass
-to equilibria satisfies $\min_j\operatorname{Var}(x_j)\ge\epsilon$.
+\begin{proposition}[Minimum fluctuation size]\label{prop:variancegap}
+On any compact range of positive rates and totals and nonnegative dilution there is a
+\gc{lean/NetSlowCoreBoundaryVariance.lean\#L14}{common $\delta>0$}
+such that for every invariant probability $\mu$ on the nonnegative class with prescribed totals,
+every species $i$ and every $q\in\mathbb R$, the vector field $f$ satisfies
+\[
+ \int (x_i-q)^2\,d\mu\ \ge\ \delta\,\mu\{x:f(x)\ne0\}.
+\]
+In particular, if equilibria have zero mass, then
+\gc{lean/NetSlowCoreBoundaryVarianceGap.lean\#L15}{$\min_i\operatorname{Var}_\mu(x_i)\ge\delta$}.
 \end{proposition}
-The \gc{35_gap.md}{compactness proof} uses local attraction to exclude
-concentration at equilibrium. A failure also requires an invariant
+\begin{proof}
+By \gc{lean/NetSlowCoreBoundaryLaw.lean\#L19}{Poincaré recurrence} almost every point returns arbitrarily close
+at arbitrarily late integers. A \gc{lean/NetSlowCoreBoundaryReturn.lean\#L12}{recurrent nonstationary point}
+cannot converge, so at zero growth it must lie above threshold and away from the absorbing corner.
+Take the exact margin $e$ and offsets $T$ of Theorem~\ref{thm:eight}. At every sufficiently late baseline
+one scheduled change exceeds $e$ in absolute value. Since $(u-v)^2\le2[(u-q)^2+(v-q)^2]$,
+the sum of squared deviations at baseline and all offsets is at least $e^2/2$.
+Continuity along the returning integers \gc{lean/NetSlowCoreBoundarySpread.lean\#L14}{passes this bound}
+to the initial point. Integration and invariance give $\delta=e^2/[2(1+|T|)]$. Take $q$ equal to the species mean.
+\end{proof}
+The \gc{453_variance.md}{weighted bound} concerns deterministic fluctuations under an invariant law.
+It gives no lower bound on experimental noise. A failure also requires an invariant
 measure with \gc{36_transverse.md}{nonnegative mean transverse growth}
 on a basin boundary. These tests constrain possible recurrent behaviour
 even if the original trajectory approaches an attracting cycle.
