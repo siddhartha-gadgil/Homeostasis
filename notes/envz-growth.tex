@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo bf944adcba5a515bb21c2bcda0e8770bed0cd976/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 89f8bbf8c2472b7f0fba2f483751585a985b6fb5/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -9543,8 +9543,67 @@ $-\Delta e/M,\mu\Delta e/M$ by the transfer filter. These vanish uniformly,
 so the bounded coefficients allow \gc{lean/NetSlowCoreAbundantPass.lean\#L23}{passage to the limit}
 without differentiating the separate free binding partners.
 Instantaneous transfer ($\ell=0$) forces $H=c=0$, whereas $\tau=0<\ell$
-retains a donor pool with $sH=Ft-H/\ell$. Excluding such nonzero limiting
-paths remains analytical.
+retains a donor pool with $sH=Ft-H/\ell$.
+
+\begin{theorem}[Abundant regulator with rapid delivery and removal binding]
+Let $P\ge1$ bound $1/A,1/B,1/C,A/B,B/A,C/D,D/C,1/F,1/O$ and
+$A,B,C,D,F,N,O$. There exists $L(P)>0$ such that
+\[
+ I/E\ge L,\qquad \min\{kE,J,bIJ/(U+J)\}>L
+\]
+imply $I>Y$ and
+\gc{lean/NetSlowCoreAbundantRapidGlobal.lean\#L21}{global asymptotic stability}
+at every growth rate, with uniform attraction on compact sets of admissible
+starts at fixed parameters. All nonnegative starts are allowed for $m>0$.
+At $m=0$ use the prescribed class excluding $P_0$.
+\end{theorem}
+No ordering in Theorem~\ref{thm:finiteabundance} is needed here.
+Rapid delivery requires both rapid catalysis and rapid capture after
+discounting dissociation. A high OmpR concentration can compensate for
+weak transfer binding, but cannot itself ensure fast removal binding
+on the sensor scale. The cutoff has no numerical calibration.
+
+\begin{proof}
+As $L\to\infty$, $kY\le P^4(N+O)$ ensures $I>Y$ and
+$\ell=1/J+(U+J)/(bIJ)\to0$. A failure sequence would therefore give
+the preceding normalized limit with $H=c=0$. At zero limiting growth,
+the steady sensor budget strengthens to $E=O(a_*)$ since
+$h_*\le P^4(a_*+m(a_*+h_*))$. The product estimate then gives
+\gc{lean/NetSlowCoreAbundantClosedLink.lean\#L30}{$|y|\le C_0|a|$}
+in the limit.
+
+Set $g=(D+F)/B$, $f=F/B$, $\rho=C/(D+F)$, $o=O/B$,
+$Z=Bz/A$, $T=Bt/(A\rho)$ and $w=Z-T$.
+With $a=\phi(d)$, $d=a-y$, define the
+\gc{lean/NetSlowCoreAbundantStorage.lean\#L37}{nonnegative quadratic}
+\[
+ S=g(Z^2+\rho T^2)+\rho(gw+fT)^2+\rho g^2w^2+
+ \rho f(1+\rho g+g-f)T^2+o[g(Z+\rho T)^2+\rho T^2].
+\]
+The \gc{419_instant_energy.md}{pooled equations} give the
+\gc{lean/NetSlowCoreAbundantEnergy.lean\#L42}{Lyapunov identity}
+\[
+\begin{aligned}
+ V&=AS+2gB\int_0^d\phi(u)\,du,\\
+ -V'&=2gB(A\mathcal D+Oa^2+mad)+2mAS,\\
+ \mathcal D&=(a-Z-\rho gw)^2+\rho g(1+\rho g+2g-f)w^2+
+ \rho fT^2+o(Z^2+\rho T^2).
+\end{aligned}
+\]
+Here $f\le g$ and $0\le\int_0^d\phi\le ad$.
+On a bounded complete path, positive energy at any time would bound
+dissipation away from zero throughout its past by
+\gc{lean/NetSlowCoreAbundantDescent.lean\#L23}{compactness},
+since zero dissipation forces $a=Z=T=V=0$. This contradicts bounded energy.
+Thus all three species deviations vanish and so does $h$ by conservation.
+At positive limiting growth boundedness and $y'=-my$ give $y=0$,
+and at zero growth the preceding product estimate does so. This contradicts
+\gc{lean/NetSlowCoreAbundantObstruction.lean\#L22}{motion at time zero},
+\gc{lean/NetSlowCoreAbundantInstant.lean\#L23}{excluding instantaneous transfer}.
+\end{proof}
+
+The remaining argument for Theorem~\ref{thm:finiteabundance}, including
+positive limiting $\ell$ and bounded $kE$, is analytical.
 
 \textbf{Retaining nucleotide delays.} Normalize $E=1$ as in the
 \gc{127_finite_abundance.md}{limiting argument}. The transfer
