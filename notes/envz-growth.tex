@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo c1ae47cebafe6ae3f9e34c636cb1630d2615f846/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 6469828ae46088e457252a0fe99d31cb8da85789/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -3833,7 +3833,7 @@ An assay may recover only a fraction $\alpha$ of OmpR-P bound in the removal com
 The model allows this fraction to be unknown. Each comparison must use the same recovery
 fraction for the baseline and subsequent readings, but requires no equilibrium calibration.
 
-\begin{theorem}[Partial recovery of bound OmpR-P]
+\begin{theorem}[Partial recovery of bound OmpR-P]\label{thm:mixedread}
 Fix a compact set of positive kinetics and totals and nonnegative growth.
 Allow all nonnegative starts for $m>0$. For $m=0$ require $I>Y$, prescribed totals and exclusion of the absorbing corner.
 For any fixed $\alpha\in[0,1]$, existence of a \gc{lean/NetSlowCoreBoundaryMixLimit.lean\#L24}{limit of $o_\alpha=y+\alpha h$}
@@ -4530,7 +4530,46 @@ two complexes and the nucleotide states.
 \proofs{\gc{lean/Observability.lean\#L20}{sectorPreserved},
 \gc{lean/Observability.lean\#L27}{transferImaginary} and
 \gc{lean/Observability.lean\#L40}{primitiveSign} verify auxiliary identities
-and inequalities. The dynamical arguments are analytical.}
+and inequalities. The general eight-species argument remains analytical.}
+
+\begin{theorem}[Detection from the phosphotransfer complex]
+Under the assumptions of Theorem~\ref{thm:mixedread}, its
+\gc{lean/NetSlowCoreBoundaryTransfer.lean\#L38}{limit criterion} and
+\gc{lean/NetSlowCoreBoundaryTransferTest.lean\#L11}{uniform late sampling equivalence}
+hold with $c$ alone in place of $o_\alpha$.
+\end{theorem}
+The donor--OmpR complex precedes phosphorylation of OmpR. In principle its concentration suffices
+without resolving either free or bound OmpR-P. The \gc{449_transfer.md}{test} supplies no assay resolution or waiting time.
+\begin{proof}
+By the compact path argument of Theorem~\ref{thm:mixedread} it suffices to
+\gc{lean/NetSlowCoreBoundaryTransfer.lean\#L9}{exclude constant $c$} on a minimal invariant set witnessing failure.
+Set $Q=(J+m)c-mI$, $B_0=O+m$ and $d=\dot r=Oh-mr-Q=B_0h+my-Jc$.
+Somewhere \gc{lean/NetSlowCoreBoundaryConstant.lean\#L38}{$d<0$}, since otherwise recurrence makes $r$ and then $h$
+constant, contradicting Theorem~\ref{thm:corecross}. Thus $c>0$ and the balance at minimum $y$ gives $y>0$.
+Also $\xi=y+d/O=[B_0(I-c-r)-Jc]/O$ has its minimum at maximal $r$, where $d=0$, so
+\gc{lean/NetSlowCoreBoundaryBaseline.lean\#L10}{$\xi>0$}. Using $\dot\xi=-B_0d/O$ and $d\log(\xi/y)\ge0$ gives
+\[
+ V=O(y-\xi+\xi\log(\xi/y))-\frac{B_0+N}{B_0}\left(\frac{OJc}{B_0}\log\xi+mr\right),
+ \qquad \gc{lean/NetSlowCoreBoundaryReleaseODE.lean\#L32}{\dot V\le kad-\frac{Nd^2}{B_0y}} .
+\]
+For the opposite estimate put $\rho=B/A$, $f=BD/(AC)$, $P=\operatorname{diag}(1/A,\rho/C,f/F)$,
+and let $H$ be symmetric with $v^\top Hv=v_0^2+\rho(v_1-v_0)^2+f(v_2-v_1)^2$.
+For $v=O(a+h,a+h+z,a+h+z+t)^\top$, $e=(1,0,0)^\top$ and $S=O(mE+Jc)$,
+the \gc{lean/NetSlowCoreBoundaryTriODE.lean\#L29}{sensor balances} give
+\[
+ P\dot v=e(d+mr)-Hv-mPv+HL,\qquad HL=(Q,P_{11}S,P_{22}S)^\top.
+\]
+Thus $u=H^{-1}(er-Pv)$ satisfies $w=\dot u=v-mu-L$, $P\dot w=ed-Hw-mPw$.
+Differentiation using $Oa=v_0-d-mr-Q$ gives the \gc{lean/NetSlowCoreBoundaryTriBound.lean\#L13}{quadratic estimate}
+\[
+ \begin{aligned}
+ G&=-w^\top Pw/2+m(u_0r-u^\top Hu/2-mu^\top Pu/2-u^\top PL)+(L_0-Q)r-mr^2/2,\\
+ \dot G-Oad&=(w_0-d)^2+\rho(w_1-w_0)^2+f(w_2-w_1)^2+2m w^\top Pw\ge0 .
+ \end{aligned}
+\]
+Hence $kG-OV$ is nondecreasing and increases strictly where $d\ne0$,
+contradicting \gc{lean/NetSlowCoreBoundarySupplyTest.lean\#L16}{recurrence}.
+\end{proof}
 
 \Needspace{6\baselineskip}
 \begin{proposition}[Minimum fluctuation size]
