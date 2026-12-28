@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo c589178506ea2c60528aff4b47b9e3771b8f863a/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 18017df859f5f6ed9d2884d11374fdd012cc378b/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5834,7 +5834,12 @@ depending only on these choices such that
 \[
          \omega=\frac{k_9\min(E,I)}{k_{10}+k_{11}}<\epsilon
 \]
-implies global convergence for every $m\ge0$. All other positive rates and totals are unrestricted.
+implies \gc{lean/NetSlowCoreAxisPairGlobal.lean\#L54}{global asymptotic stability}
+of the positive equilibrium from every nonnegative start for $m>0$,
+and for $m=0$, $I>Y$ on the prescribed class excluding $P_0$.
+Attraction is uniform on compact sets of admissible starts at fixed parameters.
+All other positive rates and totals are unrestricted.
+For $m=0$, $I\le Y$ the separate boundary classification gives convergence to $P_0$.
 \end{theorem}
 
 The dimensionless ratio $\omega$ bounds the occupancy of the larger pool by $h$. Indeed at equilibrium, or at a maximum of
@@ -5846,6 +5851,8 @@ $h$ on a compact invariant set with the prescribed totals,
 by $(k_{10}+k_{11}+m)h=k_9ay$, $a\le E-h$ and $y\le I-h$. The smaller pool can still be heavily occupied. A large OmpR
 to EnvZ ratio alone cannot establish the test, since scaling both concentrations together changes $\omega$. Neither small
 observed occupancy nor rapid turnover alone establishes that $\omega$ is small.
+Once it is sufficiently small, neither rapid nor slow phosphate transfer can sustain oscillations,
+even as growth and the output gap to the closed set point vanish together.
 
 \textbf{Why the two cases differ.} First fix compact positive
 ranges for $k_1,\ldots,k_5,k_{10},k_{11}$. When EnvZ is scarce, the concentration
@@ -5879,6 +5886,7 @@ See the \gc{computations/verify_small_pools.py}{balance identities}.
 necessary condition for failure. On each invariant support supplied by the \gc{36_transverse.md}{basin boundary argument},
 adjoin the equilibrium and let $Q$ be the maximum of $h+a+z+t$. Then $k_9Q/(k_{10}+k_{11})\ge\epsilon$. This tests the sensor
 outside $p,c$ and is stronger than the corresponding bound with $E$. Its use requires knowledge of the dynamics.
+This refinement with $Q$ remains analytical. The Lean proof for total pools follows below.
 
 In the small-sensor limit the frozen equations copy values among the four states $h,a,z,t$. Traced backwards, the copies
 move on a reversible chain between external inputs. Its stationary probability at $z$ is bounded below and the mean time to reach
@@ -5954,8 +5962,8 @@ Attraction is uniform on compact sets at fixed parameters.
 Scarcity here is relative to the removal binding scale. OmpR may outnumber EnvZ,
 transfer kinetics are unrestricted and growth can be arbitrarily slow.
 At zero growth $I<Y$ places the system on the boundary branch.
-This \gc{401_regulator.md}{verified result} leaves only the scarce EnvZ side of
-Theorem~\ref{thm:smallpool} analytical. The cutoff has no physiological calibration.
+This proves the \gc{401_regulator.md}{regulator case} of Theorem~\ref{thm:smallpool}.
+The cutoff has no physiological calibration.
 \begin{proof}
 The preceding test covers sufficiently small $I/E$. Otherwise $E+2I=O_P(I)$.
 Theorem~\ref{thm:slowtransfer} below handles sufficiently small $J$.
@@ -6088,6 +6096,57 @@ For the critical reading $W_0$ at equilibrium the
 Thus $y_*<Y$ and $m<2s k\beta E$. Any
 \gc{lean/NetSlowCoreAxisRelative.lean\#L21}{positive-growth failure sequence}
 with $kE/(N+O)\to0$ would require $y_*/Y\to1$ from below and $m/(k\beta E)\to0$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:smallpool}]
+It remains to handle \gc{lean/NetSlowCoreAxisPairGlobal.lean\#L23}{scarce EnvZ}.
+Suppose stability fails with $kE/(N+O)\to0$. On admissible compact invariant
+cores we claim $|y-Y|/Y\to0$ uniformly. Indeed, for any fixed $0<\delta\le1$,
+eventually $I\ge(1-\delta/4)Y$ and $m/(k\beta E)\to0$ by the last corollary
+or the closed hypotheses. Theorem~\ref{thm:slowtransfer} gives
+$\min(J,b(E+I)J/(U+J))\ge s>0$. Repeat the tilted maximum proof for
+the output range following Theorem~\ref{thm:scarcesensor} with target error $\delta Y$,
+retaining the full lower bound $r\ge I-Y+\delta Y/2$ at a putative violation.
+Then $L=b(I-Y+\delta Y/2)$ gives
+$1/J+(U+J)/(LJ)\le(2+8/\delta)/s$.
+Thus the \gc{409_uniform_trap.md}{passage weights} remain bounded even for arbitrarily
+slow association. A sufficiently small fixed multiple of $k\beta Y$ as tilt
+makes the derivative strictly negative there. The opposite bound follows from the
+\gc{lean/NetSlowCoreAxisTrapUniform.lean\#L23}{minimum of the critical reading}.
+
+Use the projection lemma's six rows $X$ and scalar $D_0=-\Delta W$.
+For small fixed $\pi>0$ maximize
+$R^2-(D_0/\pi)^2$ over state pairs, taking $R$ among all row differences
+$X_i-X_j$ and the three physical readings
+$\Delta h,\Delta(a+h)/(1+\nu),-\Delta t$ divided by a large common constant.
+If the maximum $M$ is positive, normalize by $r_0=\sqrt{M+(D_0/\pi)^2}$
+along two complete trajectories through a maximizing pair.
+With physical divisor $B_0\ge4/\nu$ we have $|\Delta a|\le3B_0r_0$ and
+$|\Delta y|\le(2+B_0)r_0$ without dividing by $\beta$. Thus
+$\zeta=-k\beta[(y_1-Y)\Delta a+a_2\Delta y]$ satisfies $|\zeta|/r_0=o(1)$
+by trapping, giving $r_0'/r_0=o(1)$ via $D_0'=\zeta-mD_0$.
+The \gc{lean/NetSlowCoreAxisPairReject.lean\#L23}{sensor drift} above
+excludes contact with a normalized physical reading of magnitude one.
+
+Translate the normalized rows by the common integral of $J\Delta c/r_0$.
+Their diameter stays at most one. They now satisfy the critical copying
+equations up to small errors, with a shift $|D_0|/r_0\le\pi$ inside
+the last transfer input. For this row only the inward derivative bound
+near a minimum or maximum is needed, so no binding speed bound enters.
+In fact the diameter is \gc{lean/NetSlowCoreAxisTimeUniform.lean\#L23}{strictly below one}
+at time zero. Apply the logarithmic comparison above to deficits from
+both ends of the initial range on $[-T,T]$, padding the transfer rows
+together to absorb the shift. For large $J$ the correction $2q/J$ is already small, and for bounded $J$ the
+first equation bounds $q'$ directly. \gc{410_time_contraction.md}{Taper each deficit} $f$ to
+$1+(1-(t/T)^2)^2(f-1)$ to close the interval at cost $O(1/T)$.
+For large $T$ and then small errors, diameter one would force both
+deficits in the $Z$ row below $1/4$, although their sum is at least one.
+
+This excludes a \gc{411_uniform_axes.md}{positive maximum}. Thus all row differences are
+\gc{lean/NetSlowCoreAxisPairGraph.lean\#L40}{Lipschitz in $W$}.
+The core embeds in a line. At either extremum of $W$ all velocities vanish
+by the projection inequality and the totals. Uniqueness makes the extrema
+coincide, so \gc{lean/NetSlowCoreAxisPairCollapse.lean\#L23}{the core is a singleton}.
 \end{proof}
 
 \begin{theorem}[Two endpoint tests without a dosage ratio]\label{thm:relayend}
