@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 0292314c4cd6feefef4851a5892a5bc17072e164/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo e1c830089e71d403e0792795a2b6b3b2239dc8da/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5885,7 +5885,7 @@ so the sensor total and dosage bound give
 \gc{lean/NetSlowCoreAxisDosage.lean\#L38}{$p_*\ge16HI$},
 which can \gc{lean/NetSlowCoreAxisGlobal.lean\#L22}{replace the second condition}.
 On a compact invariant core put $M=\max|\Delta u|$, $Z=a+h+z+t$.
-Taking \gc{lean/NetSlowCoreAxisPeaks.lean\#L24}{absolute peaks} for
+Taking \gc{lean/NetSlowCoreAxisPeaks.lean\#L74}{absolute peaks} for
 $a+h,a+h+z-u,Z-u$ cancels the transfer input. The first condition gives
 \gc{lean/NetSlowCoreAxisOutput.lean\#L33}{$|\Delta h|\le M$}, hence
 \gc{lean/NetSlowCoreAxisScale.lean\#L27}{$|\Delta a|,|\Delta Z|\le HM$}.
@@ -5909,7 +5909,7 @@ Hence $M=0$, and the \gc{lean/NetSlowCoreAxisCore.lean\#L21}{remaining balances}
 force the equilibrium.
 \end{proof}
 
-\begin{theorem}[Two endpoint tests without a dosage ratio]
+\begin{theorem}[Two endpoint tests without a dosage ratio]\label{thm:relayend}
 Keep the preceding rate notation and $H$. Put
 \[
  d_z=(1+B/A)/C,\quad L=1+O[d_z+(1+Dd_z)/F],\quad
@@ -5928,7 +5928,7 @@ against dilution and transfer out of the free regulator pool.
 On an invariant core write $V=\Delta u$, $G=\Delta h$, $T=V-\Delta Z$ and
 $f=CF/(D+F)$. For the \gc{lean/NetSlowCoreAxisRelay.lean\#L27}{three coordinates}
 $T$, $T_1=T+F\Delta t/(D+F)$ and $T_2=T_1-f\Delta(a+h)/B$, sum the
-\gc{lean/NetSlowCoreAxisRelayPeak.lean\#L22}{absolute peak inequalities}
+\gc{lean/NetSlowCoreAxisRelayPeak.lean\#L72}{absolute peak inequalities}
 with weights $1/F,1/f,B/(Af)$. The internal terms cancel, leaving
 \gc{lean/NetSlowCoreAxisRelayGain.lean\#L41}{$\|T\|\le\|V\|+L\|G\|$} in sup norm.
 For $D_1=-\Delta r$, conservation gives $\Delta p=T-D_1$. With $s=\partial_t+m$,
@@ -10802,9 +10802,8 @@ deviation in all eight species, proving the claim by \lean{EnvZScarceSensor}{199
 \end{proof}
 This \gc{381_pool_growth.md}{test} allows arbitrary transfer kinetics. Rapid ATP release
 reduces the required margin above catalytic removal. In the preceding example $m=5$ suffices.
-The analytical Theorem~\ref{thm:supplyremoval} below already gives convergence
-in this range since $m>O+2FC/(D+F+m)$. The short proof here certifies
-stability in Lean and bounds any growth rate admitting failure by
+Theorem~\ref{thm:supplyremoval} below also gives stability
+in this range since $m>O+2FC/(D+F+m)$. The short proof here bounds any growth rate admitting failure by
 $O+2(C/D)(F+O)$. It gives no estimate of physiological growth rates.
 
 \begin{theorem}[Effective transfer at positive growth]\label{thm:sixgrowth}
@@ -11004,66 +11003,56 @@ $Ft_*=qz_*=q_0(z_*+t_*)$, where
 These are supply rates per free sensor and per sensor in the combined free and ATP-bound pool, respectively.
 
 \begin{theorem}[Dilution compared with supply and removal]\label{thm:supplyremoval}
-For arbitrary positive kinetic rates and totals every nonnegative start converges to the unique positive equilibrium if
+For arbitrary positive kinetic rates, totals and $m>0$, the positive equilibrium is
+\gc{lean/NetSlowCoreAxisSupplyGlobal.lean\#L31}{globally asymptotically stable}
+from every nonnegative start if
 \[
  m\ge O+q_0,\qquad m(m+O)\ge 2q(O+q_0).
 \]
-In particular $m\ge O+\sqrt{2}\,CF/(D+F)$ suffices.
+In particular $m\ge O+\sqrt{2}\,CF/(D+F)$ suffices. More generally, for
+$s=(O+q_0)/m$ and $L=N+O+m$, the \gc{lean/NetSlowCoreAxisSupplyGlobal.lean\#L21}{free output test}
+\[
+ 2Bs k y_*+(A+m)kE(s-1)_+<(A+m)L+mk y_*
+\]
+suffices even when $s>1$.
 \end{theorem}
-Neither ADP exchange rate enters this test. With $C=F=1$,
+Neither ADP exchange rate enters the first test. With $C=F=1$,
 $D=999$ and $O=1/1000$, the two inequalities allow $m=1/500$.
-Rapid ATP release limits the production of EnvZ-P, so dilution can dominate the supply even when it is much slower than autophosphorylation of a sensor already carrying ATP.
-This is a sufficient kinetic regime without a claim about typical growth rates. The preceding tests can still apply when removal is faster than dilution.
+Rapid ATP release limits EnvZ-P production even when ATP-bound EnvZ phosphorylates rapidly.
+This does not establish typical cellular growth rates. If $2Bs\ge m$, one can replace
+unknown $y_*$ by the \gc{lean/NetSlowCoreAxisRelayDose.lean\#L21}{upper bound} $FE/m$.
 
-\textbf{Bounding the total phosphorylated pool.}
-On the compact omega set use the differences from equilibrium in Theorem~\ref{thm:single}, with $H=\Delta h$,
-$v=\Delta(y+h)$ and $s=\partial_\tau+m$. For its sensor
-matrix $M$ write $Q=(m\,\mathrm{Id}-M)^{-1}$. We claim
-\[
- \|v\|_\infty\le V\|H\|_\infty,\qquad V=(O+q_0)/m\le1.
-\]
-Keep the coefficients $g,j$ of the difference equations fixed along each orbit. The positive system on $(w,v,d)$ is driven by $-H$. For $H=-1$ take constant comparison values
-\[
- \begin{aligned}
- C_1&=\frac{FQ_{ta}}{1+J\mathbf1^\top Qe_z},&
- v_1&=(O+JC_1)/m,\quad d_1=v_1+C_1,\\
- w_1&=Q(e_zv_1+e_a-OM^{-1}e_z).
- \end{aligned}
-\]
-They are nonnegative and solve the $w,v$ rows with
-$F(w_1)_t=d_1$. Indeed the stationary sensor balances give
-$\Delta p=-(1+J\mathbf1^\top Qe_z)\Delta c-FQ_{ta}H=0$
-at $\Delta c=C_1$. The $d$ row has right side
-$-jd_1+U(v_1-d_1)+O\le O\le md_1$. Moreover
-$Q_{ta}=AQ_{tz}/(m+A)$ and $Q_{tz}=CQ_{zz}/(D+F+m)$, so
-\[
- JC_1<\frac{FQ_{tz}}{Q_{zz}+Q_{tz}}=q_0 .
-\]
-Comparing from the past for both signs with these values scaled by $\|H\|_\infty$ proves the claim.
+\begin{proof}
+For the \gc{399_supply.md}{direct peak proof} of the \gc{171_supply.md}{supply comparison},
+use sup norms on a compact invariant core. Put $u=y+h$, $Z=a+h+z+t$,
+$V=\|\Delta u\|$, $H=\|\Delta h\|$. First $V\le sH$.
+Otherwise take the absolute peaks $t_0,t_1,t_2$ of $T,T_1,T_2$ from
+Theorem~\ref{thm:relayend} and put $f=CF/(D+F)$.
+If $t_0>V$, retaining dilution in the
+\gc{lean/NetSlowCoreAxisRelayPeak.lean\#L22}{first and last rows} gives
+$(D+F)(t_1-t_0)\ge q_0H$ and $B(t_2-t_1)\le fH$.
+The middle row then gives $(C+m)(t_1-t_0)+q_0H<fH$,
+contradicting $(D+F+C+m)q_0=(D+F)f$.
+Thus \gc{lean/NetSlowCoreAxisSupplyGain.lean\#L24}{$t_0\le V$}.
+The loop estimate loses its term proportional to $br$ on the right, giving
+\gc{lean/NetSlowCoreAxisSupplyOutput.lean\#L21}{$mV\le OH$}, again impossible.
 
-\textbf{At a peak of the removal complex.}
-If $H$ vanishes, Theorem~\ref{thm:single} gives equilibrium. Otherwise scale and orient all deviations so $\|H\|_\infty=1$ and $H=1$ at a point on a complete orbit. Keep the original
-concentrations in the coefficients. With
-$\mathcal Q=(s\,\mathrm{Id}-M)^{-1}$ the sensor balances and
-$J\Delta c=sv+OH$ give
-\[
- \Delta a=O\mathcal Q_{az}H+s\mathcal Q_{az}v-s\mathcal Q_{aa}H.
-\]
-By diagonal similarity to a symmetric matrix each diagonal filter is a convex combination of $1/(s+\lambda)$, $\lambda>0$. At the peak $s\mathcal Q_{aa}H\ge mQ_{aa}$.
-Since $\mathcal Q_{az}=B\mathcal Q_{zz}/(s+A)$, applying
-$s/(s+\lambda)=1-\lambda/(s+\lambda)$ to the $z$ entry gives
-$\|s\mathcal Q_{az}\|_{\infty\to\infty}\le2B/(m+A)-mQ_{az}$.
-The coefficient $O-mV=-q_0$ of $Q_{az}$ is strictly negative. Consequently
-\[
- \Delta a<\frac{2BV}{m+A}-mQ_{aa},\qquad
- N+O+m=ky_*\Delta a+ka(v-H)\le ky_*\Delta a .
-\]
-Now $ky_*=(N+O+m)h_*/a_*$ and $Q_{aa}\ge1/(m+A)$ yield
-\[
- Bz_*=(A+m)a_*+mh_*<2BVh_*,
- \qquad (m+O)h_*\le Ft_*=qz_*.
-\]
-Thus $m+O<2Vq$, a contradiction. The simpler sufficient bound follows by expanding with $q_0\le q\le CF/(D+F)$. See the \gc{171_supply.md}{supply comparison}.
+Let $X,Y_1,Z_1$ be the absolute peaks of the deviations of
+$a+h,a+h+z-u,Z-u$. If $Y_1>X+sH$, then $mY_1\ge OH$.
+The \gc{lean/NetSlowCoreAxisPeaks.lean\#L24}{last two cumulative rows}
+give $Z_1\le Y_1$ and $C(Y_1-X-sH)+mY_1\le D(Z_1-Y_1)+OH$, a contradiction.
+Hence the first row yields \gc{lean/NetSlowCoreAxisSupplySensor.lean\#L21}{$(A+m)X\le AH+2BsH$}.
+At a \gc{lean/NetSlowCoreAxisSupplyPeak.lean\#L22}{peak of $|\Delta h|$},
+expanding $\Delta(ay)=a\Delta y+y_*\Delta a$ gives
+$(L+ky_*)H\le kE(s-1)_+H+ky_*X$.
+The strict test forces $H=V=0$, hence
+\gc{lean/NetSlowCoreAxisSupplyCore.lean\#L22}{all deviations vanish}.
+
+Finally the rate conditions imply $s\le1$ and $2sh_*<z_*$ since
+$(m+O)h_*<Ft_*=qz_*$. The \gc{lean/NetSlowCoreAxisSupplyBalance.lean\#L22}{balances}
+$Bz_*=(A+m)a_*+mh_*$ and $ky_*a_*=Lh_*$ give the strict test.
+The simpler bound follows by expansion using $q_0\le q\le CF/(D+F)$.
+\end{proof}
 
 \page{A two-variable convergence test from the binding reactions}
 \label{sec:fluxform}
