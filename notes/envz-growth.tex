@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 7581816f67933e716167cdd553e7f7858bbeae08/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo ea573dcaa40d0ad801088495254c7d02e14a1852/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -6143,12 +6143,19 @@ suffices whether binding of OmpR-P almost always leads to phosphate removal or a
 Thus weak delivery of phosphate to OmpR and weak production of EnvZ-P (Section~\ref{sec:uniformslow}) are distinct sufficient
 conditions.
 
-Use units $O=1$, $k=N+1$. On a hypothetical invariant set away from equilibrium put $Z=h+a+z+t$, $Q=\max Z$, $u=y+h$ and
-$M=\max(\|\Delta Z\|_\infty,\|\Delta u\|_\infty)$ in deviations from equilibrium. The transfer equation gives
-$|\Delta(Jc)|\le\eta M$. The pool balances and a comparison of the remaining sensor states first force $m\to0$ along any
-sequence of failures with $\eta\to0$.
+Use units $O=1$, $k=N+1$. Adjoin the positive equilibrium to a hypothetical compact invariant core in the interior.
+Put $Z=h+a+z+t$, $Q=\max Z$ (peak mobile EnvZ outside the donor pool $p+c$), $u=y+h$ and
+$M=\max(\|\Delta Z\|_\infty,\|\Delta u\|_\infty)$ in deviations from equilibrium.
+Then \gc{lean/NetSlowCorePoolTransfer.lean\#L21}{$|\Delta(Jc)|\le\eta M$}, and
+\gc{lean/NetSlowCoreSixUniform.lean\#L24}{uniform stability away from zero growth} forces $m\to0$ along failures with $\eta\to0$.
 
-If $Q$ stays bounded below, group consecutive states along $h,a,z,t$ whenever their internal exchange becomes fast.
+If $Q$ stays bounded below, the bounded set point satisfies $Y\le P Q$ for a fixed
+\gc{lean/NetSlowCoreAdjustWindow.lean\#L20}{rate bound} $P$ chosen sufficiently large.
+For small $m,\eta$ a \gc{383_active_pool.md}{weighted maximum} cancelling binding gives
+\gc{lean/NetSlowCoreAdjustUniform.lean\#L23}{$Q\asymp mE+Jc_*\asymp a_*$}
+uniformly in exchange speeds and removal dissociation. Thus the equilibrium supply by synthesis and transfer
+controls the mobile pool even when total EnvZ is unbounded.
+Group consecutive states along $h,a,z,t$ whenever their internal exchange becomes fast.
 The group totals vary slowly because internal fluxes cancel. After normalizing by $M$, write $A_1=\Delta a/M$, $H=\Delta h/M$.
 In the limit the nucleotide equations give
 \[
