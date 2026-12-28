@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 4d0149859f046a4fc32bf378cc57b72fdbf97b01/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo e3972b20f9afc25a4e7ddfa47bde1dd00b14154e/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -4751,8 +4751,7 @@ Project the preceding $w$ to $V=w-bf(x)$ orthogonal to $f(x)$. Since the velocit
 variational equation, $\dot V=Df(x)V-\dot b f(x)$. Thus the integrand at $v=V/\|V\|_\infty$
 is the \gc{lean/NetSlowCoreBoundaryProjectRate.lean\#L29}{derivative of $\log\|V\|_2$}.
 This primitive is nonnegative for future times by Theorem~\ref{thm:rim}.
-The \gc{lean/NetSlowCoreBoundaryTransport.lean\#L26}{normalized path} needs no differential equation
-for Euclidean unit vectors.
+The \gc{lean/NetSlowCoreBoundaryTransport.lean\#L26}{normalized path} commutes with time shifts.
 
 On the compact space of pairs, continuous observables having a primitive bounded above along the future path
 form a convex cone disjoint from the open cone of strictly positive functions.
@@ -4765,6 +4764,38 @@ the integral from $t$ to $t+r$. Its mean therefore vanishes, proving
 \end{proof}
 Strictly negative mean growth for every such law of protein redistributions would rule out failure.
 The \gc{457_invariant_growth.md}{necessary condition} allows zero mean and does not imply oscillation.
+
+\begin{theorem}[Transverse moments and a pointwise convergence test]
+Use Euclidean unit directions $v\perp f(x)$ preserving both totals to first order.
+Write $M=Df(x)$, $\rho=f^\top f$, $\sigma=v^\top Mv$, $\ell=(Mf)^\top v+f^\top Mv$ and
+\[
+ \gc{lean/NetSlowCoreBoundaryPolynomial.lean\#L17}{G(x,v)}
+   =\bigl(\rho f,\ \rho(Mv-\sigma v)-\ell f\bigr).
+\]
+Under Theorem~\ref{thm:rim}'s failure hypothesis, some such minimal set $S$ admits
+\gc{lean/NetSlowCoreBoundaryMomentFailure.lean\#L13}{one probability} $\nu$ on these pairs over $S$ satisfying
+\[
+ \int \rho\,\sigma\,d\nu\ge0,\qquad \int DP(x,v)[G(x,v)]\,d\nu=0
+ \quad\text{for every }P\in C^1(\mathbb R^{16},\mathbb R).
+\]
+Consequently a single such $P$ with $\rho\,\sigma+DP[G]<0$ at every nonnegative state on the prescribed
+totals with $f\ne0$ and every permitted direction
+\gc{lean/NetSlowCoreBoundaryDual.lean\#L42}{implies convergence} from all admissible starts,
+including arbitrary nonnegative starts at positive growth.
+\end{theorem}
+\begin{proof}
+Set $v=V/\|V\|_2$ in the preceding proof. Differentiating $v^\top f=0$ gives
+\gc{lean/NetSlowCoreBoundaryAngular.lean\#L21}{$\dot v=Mv-\sigma v-(\ell/\rho)f$},
+and $(\log\|V\|_2)'=\sigma$. Apply the same separation argument to this path.
+Since $\rho>0$ on $S$, \gc{lean/NetSlowCoreBoundaryClockMeasure.lean\#L13}{weight the resulting probability}
+by $1/\rho$ and normalize. This gives both assertions since $DP[G]/\rho$ has bounded primitive $P(x,v)$.
+For every $P$ the \gc{lean/NetSlowCoreBoundaryDual.lean\#L16}{maximum} of $\rho\,\sigma+DP[G]$ over these pairs
+is therefore nonnegative, contradicting the proposed test.
+\end{proof}
+The correction $P$ allows transient amplification of a protein redistribution. No uniform negative margin
+near equilibrium is required. Polynomial $P$ gives polynomial tests, but the
+\gc{458_moment_law.md}{argument} establishes neither a polynomial converse nor variance bounds for $\nu$.
+A certificate covering unrestricted kinetics remains open.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
