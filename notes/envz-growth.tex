@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo d9d669e7bf03919e04381a49dc8d0f87673d2f78/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo dbb28cb116ae1325beee8f40b020b32fba5a6084/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -10658,8 +10658,33 @@ gives a strict excursion at a finite time on the path. Continuity and a
 Time translation preserves the family.
 \end{proof}
 
-For arbitrary nonconverging starts, constructing a common $K$ and transferring these
-\gc{441_compact_samples.md}{Lean-verified samples} to late windows still use analytical arguments.
+\begin{indexcorollary}[Closed preparations above threshold]
+Fix positive kinetics and totals with $m=0$ and $I>Y$. One
+\gc{lean/NetSlowCoreBoundaryDetector.lean\#L32}{finite schedule and positive margin}
+as in Corollary~\ref{cor:completecross} suffice for both signs and all starts on the class except the absorbing corner.
+If convergence fails, every sufficiently late base time gives both joint excursions of $h,kay$ and both excursions of $y$.
+\end{indexcorollary}
+\begin{proof}
+On compact invariant sets at $m\ge0$ with positive stock required at $m=0$,
+the \gc{lean/NetSlowCoreBoundaryBarrier.lean\#L9}{critical stock} is at least $\min(I-Y,E+I)$.
+At a lower minimum $y>Y$ and the replacement term is nonnegative, giving strictly positive drift
+since either $m>0$ or $a>0$. Closed persistence first gives
+\gc{lean/NetSlowCoreBoundaryGap.lean\#L10}{positive stock} on each admissible omega set.
+The bound and \gc{lean/NetSlowCoreBoundaryClosed.lean\#L29}{local attraction}
+thus give a \gc{lean/NetSlowCoreBoundaryGap.lean\#L25}{common compact $K$} for nonconverging limit sets.
+
+Whenever such a $K$ is available, even across parameters, the
+\gc{lean/NetSlowCoreBoundaryFamily.lean\#L9}{joint} and
+\gc{lean/NetSlowCoreBoundaryFamily.lean\#L25}{closed output} samples
+\gc{lean/NetSlowCoreBoundaryLate.lean\#L10}{transfer to late times}.
+Arbitrarily late misses would give a \gc{lean/NetSlowCoreBoundaryTail.lean\#L11}{translated limit path}
+in $K$ missing every listed offset at half the margin, contradicting Corollary~\ref{cor:completecross}.
+Combine the lists and take the smaller margin.
+\end{proof}
+Thus $\limsup y\le Y$ or $\liminf y\ge Y$ alone certifies convergence in these
+\gc{442_closed_detector.md}{closed preparations}. The waiting time may depend on the start.
+For general compact ranges the remaining analytical steps are uniform separation from the moving equilibrium
+and exclusion of failures approaching the closed threshold or subcritical regime.
 
 \begin{indexcorollary}[Crossing the removal complex level]\label{cor:crossings}
 Fix compact positive ranges of all kinetic rates and both totals and a compact nonnegative growth range. There exist $\eta,T>0$
@@ -10672,9 +10697,8 @@ Thus $\limsup h\le h_*$ or $\liminf h\ge h_*$ suffices for convergence even with
 Take the closure of the union of the nonconverging trajectories' omega sets, retaining parameters and equilibria.
 The threshold argument, common local basin and boundary barrier in the \gc{35_gap.md}{fluctuation proof}
 give the compact set required by Corollary~\ref{cor:completecross}, using Section~\ref{sec:boundary}.
-Apply the corollary also to the closed slice for $y$. Choose $T$ larger than all offsets and halve the smallest margin.
-Arbitrarily late \gc{169_crossings.md}{windows} missing a required excursion would yield,
-by translation and subsequence extraction, a complete trajectory in this set missing it at every listed offset.
+Apply the preceding transfer also to the closed slice for $y$ and choose the
+\gc{169_crossings.md}{window length} larger than all offsets.
 \end{proof}
 
 \Needspace{16\baselineskip}
