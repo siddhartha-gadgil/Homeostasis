@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 1ddbb69af7d5bd297272b0e52dc01d77daf69454/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 0a9c068692aaff21f99c83788b8c928bca0702ee/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -4990,6 +4990,40 @@ Theorem~\ref{thm:center} also covers this range, and the competition test alread
 matched-speed example within it. The \gc{464_sample.md}{directional metric} succeeds there despite
 the obstruction to scalar corrections. It works down to eleven OmpR per EnvZ without measuring
 phosphorylation or comparing growth to turnover. The rates are a constructed test of the method.
+
+\begin{theorem}[Enhanced ATP binding with unrestricted transfer association in regulator excess]
+Let $A=B=D=F=U=J=N=O=1$, $2\le C\le4$, $kE\le2$ and
+\[
+ bE\le2\qquad\text{or}\qquad I\ge C/k+(3+C/2)E.
+\]
+The positive equilibrium is
+\gc{lean/NetSlowCoreBoundaryWideGlobal.lean\#L28}{globally asymptotically stable}
+from every nonnegative start for $m>0$. For $m=0$ require $I>Y=C/k$,
+prescribe the totals and exclude the absorbing corner.
+\end{theorem}
+\begin{proof}
+On a candidate minimal boundary set the preceding stock bound gives
+$y\le H=C/k+(3/2+C/2)E$, hence $r\ge I-E-H$.
+At a maximum of $p$, $bpr=t+c-mp\le E$. Thus
+\gc{lean/NetSlowCoreBoundaryWidePeak.lean\#L42}{$bp\le2$} throughout,
+directly in the first case and by $r\ge E/2$ in the second.
+Also $ka\le2$ and $ky\le11$. In the same tangent coordinates choose the
+\gc{lean/NetSlowCoreBoundaryWide.lean\#L15}{common metric} whose $p$ column
+minus its $c$ column equals $117e_p$. Thus the unbounded coefficient
+$br$ contributes exactly \gc{lean/NetSlowCoreBoundaryWideCost.lean\#L16}{$-234br\,v_p^2$}
+to the quadratic derivative and can be dropped for an upper bound.
+At $br=m=0$, \gc{lean/NetSlowCoreBoundaryWideSquares.lean\#L399}{rational sums of squares}
+verify both comparisons at all sixteen vertices for $(C,ka,bp,ky)$,
+allowing $\gamma,L$ to vary by vertex.
+\gc{lean/NetSlowCoreBoundaryWideAffine.lean\#L28}{Affine interpolation}
+of the plane inequality and the \gc{lean/NetSlowCoreBoundaryWideBox.lean\#L45}{dilution shift}
+complete the \gc{lean/NetSlowCoreBoundaryWideCore.lean\#L15}{area test}.
+\end{proof}
+Here $kE\le N+O$ compares maximal association per free OmpR-P with chemical
+exit from the removal complex. An excess above the closed set point of four
+to five sensor pools permits arbitrary $b$. This \gc{465_wide.md}{unequal-rate family}
+needs no phosphorylation measurement or growth ceiling even when the productive
+ATP capture ratio $C/2$ exceeds $6/5$. The eight fixed rates are illustrative.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
