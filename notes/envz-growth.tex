@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 18017df859f5f6ed9d2884d11374fdd012cc378b/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 1e4f2e54d786847f7f0653cbd34847affd0218c9/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5881,12 +5881,9 @@ Each summand is at most $1/4$ by AM--GM. This leaves room to absorb the
 remaining errors as $k_9I$ and $I/E$ tend to zero. The first case already covers small $k_9I$ when $I/E$ is bounded below.
 See the \gc{computations/verify_small_pools.py}{balance identities}.
 
-\textbf{Uniformity over fast reactions.} The
-\gc{125_uniform_axes.md}{general proof} gives a sharper
-necessary condition for failure. On each invariant support supplied by the \gc{36_transverse.md}{basin boundary argument},
-adjoin the equilibrium and let $Q$ be the maximum of $h+a+z+t$. Then $k_9Q/(k_{10}+k_{11})\ge\epsilon$. This tests the sensor
-outside $p,c$ and is stronger than the corresponding bound with $E$. Its use requires knowledge of the dynamics.
-This refinement with $Q$ remains analytical. The Lean proof for total pools follows below.
+\textbf{Uniformity over fast reactions.}
+The \gc{125_uniform_axes.md}{analytical argument} also controls the sensor outside $p,c$.
+We give the Lean proof of this refinement after the total-pool proof.
 
 In the small-sensor limit the frozen equations copy values among the four states $h,a,z,t$. Traced backwards, the copies
 move on a reversible chain between external inputs. Its stationary probability at $z$ is bounded below and the mean time to reach
@@ -6147,6 +6144,40 @@ This excludes a \gc{411_uniform_axes.md}{positive maximum}. Thus all row differe
 The core embeds in a line. At either extremum of $W$ all velocities vanish
 by the projection inequality and the totals. Uniqueness makes the extrema
 coincide, so \gc{lean/NetSlowCoreAxisPairCollapse.lean\#L23}{the core is a singleton}.
+\end{proof}
+
+\begin{theorem}[Mobile EnvZ pool]
+Under the rate bounds and positive-equilibrium conventions of Theorem~\ref{thm:smallpool},
+there is an $\epsilon(P)>0$ such that if global asymptotic stability fails, every
+admissible compact invariant core $S$ containing a point other than $x_*$ satisfies
+\[
+ Q=\max_{S\cup\{x_*\}}(a+z+t+h),\qquad
+ \gc{lean/NetSlowCoreAxisStockGlobal.lean\#L34}{kQ>\epsilon(P)(N+O)} .
+\]
+Thus the opposite bound on all nonsingleton admissible cores
+\gc{lean/NetSlowCoreAxisStockGlobal.lean\#L53}{suffices for global asymptotic stability}.
+\end{theorem}
+Even abundant EnvZ can leave little sensor available for nucleotide exchange
+and removal when much of it is phosphorylated. A small equilibrium reading
+alone cannot establish the required bound over the core.
+\begin{proof}
+On failure the effective transfer speed exceeds some $s>0$ and
+$k\min(E,I)\ge a_0(N+O)$ for some $a_0>0$. Suppose $kQ/(N+O)\to0$.
+For any sufficiently small fixed $\delta>0$ we eventually have
+$(2+18P/s)Q\le\delta\min(E,I)$. The
+\gc{lean/NetSlowCoreAxisStockTransfer.lean\#L21}{transfer balances} give
+$mE\le2PQ$, $c\le3PQ/s$ and $spr\le3PQ(E+I)$. Thus $p\ge E/2$,
+so little free acceptor remains and
+\gc{lean/NetSlowCoreAxisStockOutput.lean\#L23}{$y\ge(1-\delta)I$}.
+The \gc{lean/NetSlowCoreAxisStockHigh.lean\#L21}{integrator} gives
+$y\le(1+\delta)Y$, while $kY\le P^4(N+O)$ ensures $y_*\ge\delta Y$.
+
+The two preceding sensor arguments use dosage to bound $a$ and $m$.
+Here $a\le Q$ and $m\le 2PkQ/[a_0(N+O)]$, so a
+\gc{412_mobile_pool.md}{fixed multiple of $Q$} suffices.
+If $y_*\ge(1-\delta)Y$, then $y\ge(1-\delta)^2Y$ throughout and scalar
+projection applies. Otherwise $m>0$ and the interior deficit argument applies.
+\gc{lean/NetSlowCoreAxisStockCore.lean\#L23}{Both force a singleton}, a contradiction.
 \end{proof}
 
 \begin{theorem}[Two endpoint tests without a dosage ratio]\label{thm:relayend}
