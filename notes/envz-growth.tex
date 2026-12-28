@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 4a21aae2a23c4a7263128b8f625a374e43948e20/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo c5e063ed776e911bb97ee014e8fa57f061b320ae/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -3304,8 +3304,66 @@ equilibrium. Every point is then an \gc{lean/NetSlowCoreCriterion.lean\#L17}{ext
 so the core is a singleton.
 \end{proof}
 The \gc{372_transfer_mean.md}{mean-square estimate} needs no flux ceiling.
-The \gc{373_storage.md}{strict inequality} still needs verification on the cores
-before it yields a new kinetic range.
+This matters when slow catalysis is offset by accumulation of the transfer complex.
+We now verify the \gc{373_storage.md}{strict inequality} from equilibrium data alone.
+
+\begin{theorem}[Slow delivery with sustained flux]\label{thm:transferstock}
+Return to actual concentrations. Write $T=a+z+t+h+y$, $P_*=J(c_*+T_*)$,
+$f=1/O$, $d=1/A$, $g=(1+Bd)/C$, $r_1=(1+Dg)/F$,
+$\phi=1+CF/[B(D+F)]+O/(N+O)$ and
+\[
+ M_0=\frac{fY+(r_1+g+d+f+f\phi)[(r_1+g)mE+(r_1+g+f)P_*]}{\min(r_1,f)}.
+\]
+For $l,H>0$ assume
+\[
+ l\le ka_*\le H,\quad l\le ky_*,\quad \max(m,kM_0)\le H,\quad
+ 4Hl\le kJ(c_*-M_0),\quad kJM_0\le Ol.
+\]
+Then \gc{lean/NetSlowCoreStockGlobal.lean\#L19}{global asymptotic stability}
+holds under the same initial-state and growth conventions for
+$\eta< D_0/(21C_0)$, with \gc{lean/NetSlowCoreBandGlobal.lean\#L23}{constants}
+\begin{align*}
+ \delta&=\min(l,ACF,BCF,BDF,ACFN/H),\qquad Q=3H+N+O,\\
+ e&=\delta/(\delta/2+Q+Q^2/\delta),\quad D_0=e\delta/2,\quad
+ C_0=3BF+4BD+ACF(2+H/O)/l+e .
+\end{align*}
+\end{theorem}
+\begin{proof}
+On an admissible core, $c>c_*+T_*$ at a maximum would decrease both free
+reactants relative to equilibrium, so \gc{lean/NetSlowCoreStock.lean\#L40}{$Jc\le P_*$}.
+At the maximum of $r_1(T-y)+g(a+z+h)+d(a+h)+f(h+y)$, binding cancels,
+giving $T-y\le(r_1+g)mE+(r_1+g+f)P_*$. With $y\le Y+\phi(T-y)$ this gives
+\gc{lean/NetSlowCoreStockCap.lean\#L28}{$T\le M_0$} everywhere.
+Reversing the complex comparison gives $c\ge c_*-M_0$.
+At a minimum of $y$, $Jc\le(ka+m)y\le2Hy$, hence
+\gc{lean/NetSlowCoreStockFloor.lean\#L29}{$ky\ge2l$}.
+At a minimum of $s=y+h-h_*$, $(O+m)s=Oy+my_*+J(c-c_*)$ gives
+\gc{lean/NetSlowCoreStockFloor.lean\#L50}{$ks\ge l$}.
+
+In the preceding deviation notation put $X=a^2+z^2+t^2+h^2+u^2$,
+$\varepsilon=ke$, $L=kC_0^2/D_0$. Young's inequality in the correction gives
+\gc{lean/NetSlowCoreBandLoss.lean\#L39}{dissipation at least $kD_0X$}
+after separating the $j$ terms. Since $|\log(s/y)|\le k|h|/l$,
+\gc{lean/NetSlowCoreBandGain.lean\#L22}{$|W-\varepsilon h|\le kC_0\sqrt X$}.
+Using $M^2+u^2\le4X$ and completing the square bounds the derivative by
+$-Lj^2/2+(212L\eta^2-kD_0/2)X$.
+Since $424<21^2$ and $X=j=0$ determines the state by conservation,
+the \gc{lean/NetSlowCoreAbsorb.lean\#L61}{strict test} applies.
+\end{proof}
+
+\begin{corollary}[Unit equilibrium flux]
+At $m=0$ set all kinetic rates except $U,J$ to one.
+For every $U>0$ take $E=7+(U+1)/J$, $I=3+1/J$.
+The \gc{lean/NetSlowCoreStockFamily.lean\#L41}{equilibrium}
+$(2,2,1,1+U/J,1,1/J,1,1)$ is
+\gc{lean/NetSlowCoreStockExample.lean\#L29}{globally asymptotically stable}
+on the class excluding $P_0$ for $0<J<\min(1/30000,D_0/(21C_0))$
+with $H=60$, $l=1/500$.
+\end{corollary}
+Indeed \gc{lean/NetSlowCoreStockFamily.lean\#L46}{$M_0=55+378J$}
+verifies the bounds and $\eta\le J$. Even for $U=J$ both exit rates can
+vanish together while $Jc_*=1$. This \gc{375_equilibrium_stock.md}{constructed family}
+requires both totals to diverge and supplies no physiological calibration.
 
 \page{All protein totals near equal rates}
 \label{sec:equal}
@@ -21866,7 +21924,8 @@ Theorem~\ref{thm:seven}. Starting with different distributions of phosphate amon
 cannot select a different final output. The same theorem allows the transfer complex to persist for a long time or to dissociate
 repeatedly before one encounter delivers phosphate. Theorem~\ref{thm:jointsmallflux} allows unequal sensor rates
 and arbitrarily long-lived transfer complexes when effective delivery and scaled flux capacity
-are sufficiently small. The cutoff imposes no independent ceiling on either protein total. Neither convergence nor a high delivery probability alone guarantees a large free output.
+are sufficiently small. The cutoff imposes no independent ceiling on either protein total.
+Theorem~\ref{thm:transferstock} also permits sustained equilibrium flux through a growing pool of transfer complexes. Neither convergence nor a high delivery probability alone guarantees a large free output.
 
 Changing inputs raise a separate question about memory. Theorem~\ref{thm:shared} gives agreement in all eight
 concentrations under shared changing growth and transfer kinetics when growth and delivery are sufficiently slow.
