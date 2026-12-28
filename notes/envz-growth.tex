@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 0a824b3856e85b29af2e0486de3c2e77f510a5f0/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 1ddbb69af7d5bd297272b0e52dc01d77daf69454/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -4953,7 +4953,43 @@ Increasing dilution subtracts $(m-d)\mathrm{Id}$ from the Jacobian and hence
 \end{proof}
 With OmpR in excess, limited EnvZ prevents depletion of both free regulator pools.
 The \gc{463_strip.md}{test} allows initial free OmpR-P above $H$ without requiring a time of entry.
-Vertices with $y>s$ are unphysical, and the criterion supplies no numerical instance of a common metric.
+Vertices with $y>s$ are unphysical.
+
+\begin{theorem}[A common area metric under strong transfer binding]
+Let $b=100$ and all ten other reaction rates equal one. For
+$0<E\le1/5$, $2+E\le I\le8$ and $m\ge0$, the positive equilibrium is
+\gc{lean/NetSlowCoreBoundarySampleGlobal.lean\#L15}{globally asymptotically stable}.
+At positive growth allow all nonnegative starts. At zero growth $I>Y=1$ automatically,
+and we prescribe the totals and exclude the absorbing corner.
+\end{theorem}
+\begin{proof}
+Use $(E_0,s_-,s_+,H,d)=(1/5,2,8,7/5,0)$ in the twelve-matrix test.
+In \gc{lean/NetSlowCoreBoundarySample.lean\#L33}{tangent coordinates} $(a,t,p,c,y,h)$
+the total constraints give $z=-a-t-p-c-h$ and $r=-c-y-h$.
+Set $q(v)=v^\top Pv$, $\gamma=2/5$ and $L(v)=\ell v/10$ throughout, with
+\[
+ P=\begin{pmatrix}
+ 47&2&7&7&-25&13\\
+ 2&58&35&35&25&13\\
+ 7&35&100&98&59&32\\
+ 7&35&98&98&59&32\\
+ -25&25&59&59&67&16\\
+ 13&13&32&32&16&33
+ \end{pmatrix},\qquad \ell=(28,-28,-61,-61,-67,-10).
+\]
+For each \gc{lean/NetSlowCoreBoundarySampleCost.lean\#L29}{reduced Jacobian} $M$,
+exact rational square decompositions certify
+\[
+ \gc{lean/NetSlowCoreBoundarySampleUpper.lean\#L16}{80P-\ell^\top\ell\succeq\mathrm{Id}/100},
+ \qquad
+ \gc{lean/NetSlowCoreBoundarySampleSquares.lean\#L171}{\ell^\top\ell-40P-100(PM+M^\top P)\succeq0}.
+\]
+These imply positivity of $P$ and both required comparisons.
+\end{proof}
+Theorem~\ref{thm:center} also covers this range, and the competition test already covers the
+matched-speed example within it. The \gc{464_sample.md}{directional metric} succeeds there despite
+the obstruction to scalar corrections. It works down to eleven OmpR per EnvZ without measuring
+phosphorylation or comparing growth to turnover. The rates are a constructed test of the method.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
