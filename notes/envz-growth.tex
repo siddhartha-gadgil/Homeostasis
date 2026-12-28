@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo e0a9f43cc509f278a19406cfc19c07149f5024c4/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 40ec6ff259df7cccecc38ac4f229bf30ec5faafe/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -4671,8 +4671,38 @@ the sum of squared deviations at baseline and all offsets is at least $e^2/2$.
 Continuity along the returning integers \gc{lean/NetSlowCoreBoundarySpread.lean\#L14}{passes this bound}
 to the initial point. Integration and invariance give $\delta=e^2/[2(1+|T|)]$. Take $q$ equal to the species mean.
 \end{proof}
-The \gc{453_variance.md}{weighted bound} concerns deterministic fluctuations under an invariant law.
-It gives no lower bound on experimental noise. A failure also requires an invariant
+
+\begin{corollary}[Variance of one species controls total variance]
+Under Proposition~\ref{prop:variancegap} there is a \gc{lean/NetSlowCoreBoundaryTotalVariance.lean\#L12}{common finite $K>0$}
+such that $\sum_i\operatorname{Var}_\mu(x_i)\le K\operatorname{Var}_\mu(x_j)$ for every species $j$,
+including for arbitrary mixtures of stationary and moving states under an invariant law.
+\end{corollary}
+\begin{proof}
+For each $i,j$ the equilibria lie on a line $x_i-u_i=\alpha(x_j-u_j)$ through an equilibrium $u$.
+Take $\alpha=0$ for a singleton. Two equilibria require $m=0$, $I>Y$.
+Taking $u$ as the absorbing corner, the \gc{lean/NetSlowCoreBoundaryShape.lean\#L18}{displacement}
+in order $(a,z,t,p,r,c,y,h)$ is
+\[
+ c\,(a_0,z_0,t_0,-(a_0+z_0+t_0+1+h_0),r_0,1,-(r_0+1+h_0),h_0),
+\]
+where $t_0=J/F$, $z_0=(D+F)t_0/C$, $a_0=Bz_0/A$, $r_0=(U+J)/(bp)$ and $h_0=J/O$.
+At closed equilibria \gc{lean/NetSlowCoreBoundaryRest.lean\#L37}{$p>0$}, since otherwise
+$c,t,z,a,h$ vanish successively, contradicting $E>0$. Ratios of these nonzero coefficients thus give
+\gc{lean/NetSlowCoreBoundaryRestLine.lean\#L11}{$|\alpha|\le L$} by compactness even as the equilibria merge.
+
+With $M$ a common coordinate diameter, the line residual vanishes at rest and is at most $(1+L)M$ in magnitude.
+Using $u_i+\alpha(\mathbb E_\mu x_j-u_j)$ as a trial centre gives the
+\gc{lean/NetSlowCoreBoundaryCompareVar.lean\#L12}{pairwise bound}
+\[
+ \operatorname{Var}_\mu(x_i)\le 2L^2\operatorname{Var}_\mu(x_j)+2(1+L)^2M^2\mu\{f\ne0\}.
+\]
+Apply the \gc{453_variance.md}{weighted bound} to $x_j$ and sum over $i$.
+\end{proof}
+Thus low variance in one resolved species \gc{454_total_variance.md}{bounds hidden fluctuations}
+in a stationary ensemble at fixed kinetics, growth and totals. The result supplies no calibrated factor,
+correction for measurement noise or comparison across heterogeneous cultures.
+
+A failure also requires an invariant
 measure with \gc{36_transverse.md}{nonnegative mean transverse growth}
 on a basin boundary. These tests constrain possible recurrent behaviour
 even if the original trajectory approaches an attracting cycle.
