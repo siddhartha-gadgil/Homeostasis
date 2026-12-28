@@ -24,11 +24,11 @@ variable {ν : ℝ}
 
 set_option maxHeartbeats 2400000 in
 theorem interior_exclude (pw : 0 < W) (pl : 0 < l) (pu : 0 < U) :
-    ∃ e > 0, ∀ {k : Nine.Rates} {m E R θ c M : ℝ} {v : Species} {S : Set Species},
-      InteriorData k m E R θ c M v S → 0 < m → 0 < E → ExchangeWindow k W → k 10 ≤ W →
+    ∃ e > 0, ∀ {k : Nine.Rates} {m E Q R θ c M : ℝ} {v : Species} {S : Set Species},
+      InteriorData k m E R θ c M v S → 0 < m → (∀ u ∈ S, u 0 ≤ Q) → 0 < Q → ExchangeWindow k W → k 10 ≤ W →
       l ≤ θ → l ≤ 1-θ → 2/k 7 ≤ U →
-      m*(k 9+k 10) ≤ k 8*E*centerLimit W →
-      k 8*E*interiorLimit W l ≤ e*(k 9+k 10) → 32*k 8*E ≤ l*(k 9+k 10) →
+      m*(k 9+k 10) ≤ k 8*Q*centerLimit W →
+      k 8*Q*interiorLimit W l ≤ e*(k 9+k 10) → 32*k 8*Q ≤ l*(k 9+k 10) →
       ∀ x ∈ S, ∀ i, Center.deficit k θ c v x i = 0 → Center.speed k θ c m E R x i = 0 →
       False := by
   obtain ⟨ν,a,pv,sv,h,y,pa,ha,pd,low⟩ := sensor_choice pw pl
@@ -43,15 +43,15 @@ theorem interior_exclude (pw : 0 < W) (pl : 0 < l) (pu : 0 < U) :
   simp only [e,le_min_iff] at lim
   obtain ⟨one,er,et,eb,ef⟩ := lim
   refine ⟨e,pe,?_⟩
-  intro k m E R θ c M v S st hm he w o lo hi j growth scarce input x hx i z flat
-  have big := (demand st hm he w o lo hi j pe eb growth scarce x hx i z flat).1
-  have sm := small st he w o lo hi j pe ef growth scarce x hx i z
-  have box := (st.physical he w o pl hi pe one growth scarce).1
+  intro k m E Q R θ c M v S st hm cap he w o lo hi j growth scarce input x hx i z flat
+  have big := (demand st hm cap he w o lo hi j pe eb growth scarce x hx i z flat).1
+  have sm := small st cap he w o lo hi j pe ef growth scarce x hx i z
+  have box := (st.physical cap he w o pl hi pe one growth scarce).1
   apply big.not_ge
   apply st.recover w o pl lo hi pe one et pa ha box
-    (st.margin w pv sv h y pd low) input ?_ hx sm.le
+    (st.margin w pv sv h y pd low) cap input ?_ hx sm.le
   intro u hu h
-  apply near st he w o lo hi pe er growth scarce u hu
+  apply near st cap he w o lo hi pe er growth scarce u hu
   rwa [show t*Real.exp (sensorCap W l/a) = r from div_mul_cancel₀ _ (Real.exp_pos _).ne'] at h
 
 #print axioms interior_exclude

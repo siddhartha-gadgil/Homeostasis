@@ -48,11 +48,10 @@ theorem InteriorData.margin (w : ExchangeWindow k W) (pv : 0 < ν) (small : ν �
   linarith only [mul_le_mul_of_nonneg_left w.cd pv.le,mul_le_mul_of_nonneg_right h (st.pos 3).le]
 
 theorem InteriorData.input (pl : 0 < l) (hi : l ≤ 1-θ)
-    (scarce : 32*k 8*E ≤ l*(k 9+k 10)) (hu : u ∈ S) :
+    (cap : ∀ u ∈ S, u 0 ≤ Q) (scarce : 32*k 8*Q ≤ l*(k 9+k 10)) (hu : u ∈ S) :
     k 8*u 0*(c*Cut.total (u-v)) ≤ (k 9+k 10)/16 := by
   have n := st.core.nonneg u hu
-  have eq : u 0+u 1+u 2+u 3+u 5+u 7 = E := congrFun (st.core.totals u hu) 0
-  have a : u 0 ≤ E := by linarith only [eq,n 1,n 2,n 3,n 5,n 7]
+  have a := cap u hu
   have g := pl.trans_le hi
   have t : c*Cut.total (u-v) ≤ 2/l := by
     apply (le_abs_self _).trans

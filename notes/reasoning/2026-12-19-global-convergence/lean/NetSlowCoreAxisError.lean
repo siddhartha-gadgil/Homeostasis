@@ -31,12 +31,11 @@ theorem InteriorData.free (hu : u ∈ S) :
   apply (mul_le_mul_of_nonneg_left b (abs_nonneg c)).trans
   rw [mul_left_comm,st.scale,mul_one]
 
-theorem InteriorData.error (budget : k 8*E*Critical.β k*centerCost k m ≤ (ε-m)*(1-θ))
+theorem InteriorData.error (cap : ∀ u ∈ S, u 0 ≤ Q) (budget : k 8*Q*Critical.β k*centerCost k m ≤ (ε-m)*(1-θ))
     (hu : u ∈ S) (i : Copy.Row) :
     |Center.push k c v u + m*(Center.weight θ i-Center.deficit k θ c v u i)| ≤ ε := by
   have n := st.core.nonneg u hu
-  have eq : u 0+u 1+u 2+u 3+u 5+u 7 = E := congrFun (st.core.totals u hu) 0
-  have a : u 0 ≤ E := by linarith only [eq,n 1,n 2,n 3,n 5,n 7]
+  have a := cap u hu
   have pb := (Critical.coeff st.pos).2.2.1
   have pk := st.pos 8
   have g := sub_pos.mpr st.high

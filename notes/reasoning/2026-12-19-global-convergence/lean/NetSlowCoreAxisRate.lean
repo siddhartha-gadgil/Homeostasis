@@ -23,7 +23,7 @@ variable {ι : ℝ}
 variable (st : InteriorData k m E R θ c M v S)
 include st
 
-theorem InteriorData.rate (budget : k 8*E*Critical.β k*centerCost k m ≤ (ε-m)*(1-θ))
+theorem InteriorData.rate (cap : ∀ u ∈ S, u 0 ≤ Q) (budget : k 8*Q*Critical.β k*centerCost k m ≤ (ε-m)*(1-θ))
     (pe : 0 ≤ ε) (hu : u ∈ S) :
     Center.speed k θ c m E R u 0 ≤ 2*pulseCost k m+ε := by
   have b := (pulse_rate st.pos st.growth st.core st.steady st.totals
@@ -46,7 +46,7 @@ theorem InteriorData.rate (budget : k 8*E*Critical.β k*centerCost k m ≤ (ε-m
     apply (le_abs_self _).trans
     rw [field_eq,abs_neg,abs_mul,abs_mul c,abs_mul (k 7),abs_of_pos g,abs_of_pos j]
     exact t
-  have h := (abs_le.mp ((st.box budget pe).approx u hu 0 (by decide))).2
+  have h := (abs_le.mp ((st.box cap budget pe).approx u hu 0 (by decide))).2
   unfold X at f
   linarith only [h,f]
 

@@ -18,6 +18,11 @@ variable {e h Y P U s : ℝ}
 
 
 
+theorem core_adp_cap (hs : Core k m E R S) (u : Species) (hu : u ∈ S) : u 0 ≤ E := by
+  have n := hs.nonneg u hu
+  have t : u 0+u 1+u 2+u 3+u 5+u 7 = E := congrFun (hs.totals u hu) 0
+  linarith only [t,n 1,n 2,n 3,n 5,n 7]
+
 theorem interior_stability (pw : 1 ≤ W) (pl : 0 < l) :
     ∃ ε > 0, ∀ {k : Nine.Rates} {m E R θ : ℝ} {v : Species},
       (∀ i, 0 < k i) → ExchangeWindow k W → k 10 ≤ W →
@@ -51,7 +56,7 @@ theorem interior_stability (pw : 1 ≤ W) (pl : 0 < l) :
     by_contra ne
     obtain ⟨c,M,st,x,hx,i,at0,flat⟩ := interior_extremum hk hm.le (pl.trans_le lo)
       (by linarith only [hi,pl]) v hp tp ho hs z hz ne
-    exact exclude st hm he w o lo hi pj g b a x hx i at0 flat
+    exact exclude st hm (core_adp_cap hs) he w o lo hi pj g b a x hx i at0 flat
   exact fun u hu z hz => (eq u hu).trans (eq z hz).symm
 
 #print axioms interior_stability

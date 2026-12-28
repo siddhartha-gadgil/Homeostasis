@@ -47,7 +47,7 @@ theorem scarce_sensor (pw : 1 ≤ W) :
   apply bad
   apply Cut.class_global hk he hr hm hy
   intro S hs hw
-  obtain ⟨b,ν,B,d,h,sp,sd⟩ := test hk w o
+  obtain ⟨b,ν,B,d,h,sp,sd⟩ := test (E := E) hk w o (core_adp_cap hs)
     (dose.le.trans (mul_le_mul_of_nonneg_right (min_le_left _ _) n.le)) g (t S hs hw)
   exact pair_collapse hk he hr hm h hs contract sp sd hw
 

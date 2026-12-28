@@ -40,16 +40,16 @@ theorem sensor_choice (pw : 0 < W) (pl : 0 < l) :
   linarith only [(le_div_iff₀ (by positivity)).mp b]
 
 theorem interior_mobile {δ : ℝ} (pw : 0 < W) (pl : 0 < l) (pd : 0 < δ) :
-    ∃ t > 0, ∀ {k : Nine.Rates} {m E R θ c M ε : ℝ} {v : Species} {S : Set Species},
-      InteriorData k m E R θ c M v S → 0 < E → ExchangeWindow k W → k 10 ≤ W →
+    ∃ t > 0, ∀ {k : Nine.Rates} {m E Q R θ c M ε : ℝ} {v : Species} {S : Set Species},
+      InteriorData k m E R θ c M v S → (∀ u ∈ S, u 0 ≤ Q) → 0 < Q → ExchangeWindow k W → k 10 ≤ W →
       l ≤ θ → l ≤ 1-θ → 0 < ε → ε ≤ t →
-      m*(k 9+k 10) ≤ k 8*E*centerLimit W →
-      k 8*E*interiorLimit W l ≤ ε*(k 9+k 10) →
+      m*(k 9+k 10) ≤ k 8*Q*centerLimit W →
+      k 8*Q*interiorLimit W l ≤ ε*(k 9+k 10) →
       ∀ x ∈ S, interiorMean W θ ε c k v x ≤ t → |c*mobile (x-v)| ≤ δ := by
   obtain ⟨t,pt,h⟩ := interior_penalty pw pl (mul_pos pl pd)
   refine ⟨t,pt,?_⟩
-  intro k m E R θ c M ε v S st he w o lo hi pe le growth scarce x hx sm
-  obtain ⟨q,r⟩ := h st he w o lo hi pe le growth scarce x hx sm
+  intro k m E Q R θ c M ε v S st cap he w o lo hi pe le growth scarce x hx sm
+  obtain ⟨q,r⟩ := h st cap he w o lo hi pe le growth scarce x hx sm
   apply le_of_mul_le_mul_left _ (pl.trans_le hi)
   rw [← abs_of_pos (pl.trans_le hi),← abs_mul,st.mobile_eq hx,abs_of_pos (pl.trans_le hi)]
   have b := mul_le_mul_of_nonneg_right hi pd.le

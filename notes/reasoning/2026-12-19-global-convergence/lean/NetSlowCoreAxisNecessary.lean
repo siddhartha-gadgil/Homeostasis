@@ -22,19 +22,19 @@ variable {θ : ℝ}
 variable {ι : ℝ}
 
 theorem interior_necessary {δ : ℝ} (pw : 0 < W) (pl : 0 < l) (pu : 0 < U) (pd : 0 < δ) :
-    ∃ e > 0, ∀ {k : Nine.Rates} {m E R θ c M ε : ℝ} {v : Species} {S : Set Species},
-      InteriorData k m E R θ c M v S → 0 < m → 0 < E → ExchangeWindow k W → k 10 ≤ W →
+    ∃ e > 0, ∀ {k : Nine.Rates} {m E Q R θ c M ε : ℝ} {v : Species} {S : Set Species},
+      InteriorData k m E R θ c M v S → 0 < m → (∀ u ∈ S, u 0 ≤ Q) → 0 < Q → ExchangeWindow k W → k 10 ≤ W →
       l ≤ θ → l ≤ 1-θ → 2/k 7 ≤ U → 0 < ε → ε ≤ e →
-      m*(k 9+k 10) ≤ k 8*E*centerLimit W →
-      k 8*E*interiorLimit W l ≤ ε*(k 9+k 10) →
+      m*(k 9+k 10) ≤ k 8*Q*centerLimit W →
+      k 8*Q*interiorLimit W l ≤ ε*(k 9+k 10) →
       ∀ x ∈ S, ∀ i, Center.deficit k θ c v x i = 0 → Center.speed k θ c m E R x i = 0 →
         1/2 < c*(x-v) 7 ∧ |c*mobile (x-v)| ≤ δ := by
   obtain ⟨t,pt,near⟩ := interior_penalty pw pl (by positivity : 0 < min (l/2) (l*δ))
   obtain ⟨e,pe,small⟩ := interior_uniform pw pl pu pt
   refine ⟨min e t,lt_min pe pt,?_⟩
-  intro k m E R θ c M ε v S st hm he w o lo hi pj p le growth scarce x hx i z flat
-  have sm := small st he w o lo hi pj p (le.trans (min_le_left _ _)) growth scarce x hx i z
-  obtain ⟨q,r⟩ := near st he w o lo hi p (le.trans (min_le_right _ _)) growth scarce x hx sm.le
+  intro k m E Q R θ c M ε v S st hm cap he w o lo hi pj p le growth scarce x hx i z flat
+  have sm := small st cap he w o lo hi pj p (le.trans (min_le_left _ _)) growth scarce x hx i z
+  obtain ⟨q,r⟩ := near st cap he w o lo hi p (le.trans (min_le_right _ _)) growth scarce x hx sm.le
   refine ⟨st.demand hm hx i z flat ((q.trans (min_le_left _ _)).trans (by linarith only [hi])),?_⟩
   apply le_of_mul_le_mul_left _ (pl.trans_le hi)
   rw [← abs_of_pos (pl.trans_le hi),← abs_mul,st.mobile_eq hx,abs_of_pos (pl.trans_le hi)]

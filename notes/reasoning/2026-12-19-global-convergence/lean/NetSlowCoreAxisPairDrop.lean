@@ -30,8 +30,6 @@ theorem PairFrame.drop (fr : PairFrame k p ν B M S) (h : PairTest k m E p ν B 
   have pr : 0 < r := b.pos
   have pb := zero_lt_one.trans_le h.pb
   have n := hs.nonneg u hu
-  have t : u 0+u 1+u 2+u 3+u 5+u 7 = E := congrFun (hs.totals u hu) 0
-  have e : u 0 ≤ E := by linarith only [t,n 1,n 2,n 3,n 5,n 7]
   obtain ⟨z,a⟩ := b.pools h.sp (by rw [map_sub,hs.totals u hu,hs.totals v hv,sub_self])
   have c : 1/B/r = 1/(B*r) := by field_simp
   have l : (1/B/r)*Cut.total (u-v) ≤ 2 := by
@@ -40,7 +38,7 @@ theorem PairFrame.drop (fr : PairFrame k p ν B M S) (h : PairTest k m E p ν B 
     linarith only [(abs_le.mp a).2,mul_le_mul_of_nonneg_right h.pb pr.le]
   have input : k 8*u 0*((1/B/r)*Cut.total (u-v)) ≤ (k 9+k 10)/16 := by
     linarith only [mul_le_mul_of_nonneg_left l (mul_nonneg (hk 8).le (n 0)),
-      mul_le_mul_of_nonneg_left e (hk 8).le,h.low]
+      h.low u hu]
   have small : |1/B/r*mobile (u-v)| ≤ ν/4 := by
     rw [c,one_div,inv_mul_eq_div,abs_div,abs_of_pos (mul_pos pb pr),
       div_le_iff₀ (mul_pos pb pr)]

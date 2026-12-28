@@ -30,7 +30,7 @@ theorem InteriorData.recover (st : InteriorData k m E R θ c M v S)
     (pe : 0 < ε) (le : ε ≤ 1) (et : ε ≤ t) (pa : 0 < a) (ha : a ≤ 1/4)
     (box : Center.Box k θ ε S (Center.deficit k θ c v) (Center.speed k θ c m E R))
     (s : SensorMargin k v ν (a*sensorSlope W l))
-    (scarce : 32*k 8*E ≤ l*(k 9+k 10))
+    (cap : ∀ u ∈ S, u 0 ≤ Q) (scarce : 32*k 8*Q ≤ l*(k 9+k 10))
     (near : ∀ z ∈ S, interiorMean W θ ε c k v z ≤ t*Real.exp (sensorCap W l/a) →
       |c*mobile (z-v)| ≤ ν/4)
     (hu : u ∈ S) (sm : interiorMean W θ ε c k v u ≤ t) : c*(u-v) 7 ≤ 1/2 := by
@@ -80,7 +80,7 @@ theorem InteriorData.recover (st : InteriorData k m E R θ c M v S)
     linarith only [sl,n,q,et,pos z hz]
   intro z hz h
   exact sensor_drift st.pos st.growth st.steady s (st.core.nonneg z hz 0)
-    (st.input pl hi scarce hz) (near z hz h)
+    (st.input pl hi cap scarce hz) (near z hz h)
 
 #print axioms InteriorData.recover
 end

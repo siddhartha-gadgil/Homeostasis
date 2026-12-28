@@ -25,11 +25,11 @@ def interiorPenalty (W l : ℝ) :=
   (2*interiorRate W+logCeil W/logFloor W l*2+1)/(logBase W*(1/W)/(12*logCeil W))
 
 theorem interior_penalty {δ : ℝ} (pw : 0 < W) (pl : 0 < l) (pd : 0 < δ) :
-    ∃ t > 0, ∀ {k : Nine.Rates} {m E R θ c M ε : ℝ} {v : Species} {S : Set Species},
-      InteriorData k m E R θ c M v S → 0 < E → ExchangeWindow k W → k 10 ≤ W →
+    ∃ t > 0, ∀ {k : Nine.Rates} {m E Q R θ c M ε : ℝ} {v : Species} {S : Set Species},
+      InteriorData k m E R θ c M v S → (∀ u ∈ S, u 0 ≤ Q) → 0 < Q → ExchangeWindow k W → k 10 ≤ W →
       l ≤ θ → l ≤ 1-θ → 0 < ε → ε ≤ t →
-      m*(k 9+k 10) ≤ k 8*E*centerLimit W →
-      k 8*E*interiorLimit W l ≤ ε*(k 9+k 10) →
+      m*(k 9+k 10) ≤ k 8*Q*centerLimit W →
+      k 8*Q*interiorLimit W l ≤ ε*(k 9+k 10) →
       ∀ x ∈ S, interiorMean W θ ε c k v x ≤ t →
       Center.deficit k θ c v x 0 ≤ δ ∧ Center.deficit k θ c v x 3 ≤ δ := by
   let L := interiorPenalty W l
@@ -45,9 +45,9 @@ theorem interior_penalty {δ : ℝ} (pw : 0 < W) (pl : 0 < l) (pd : 0 < δ) :
   have pt : 0 < t := by unfold t; positivity
   have b : t ≤ min (δ^2/(3*L)) (logFloor W l*δ/(12*logCeil W)) := min_le_right _ _
   refine ⟨t,pt,?_⟩
-  intro k m E R θ c M ε v S st he w o lo hi pe le growth scarce x hx sm
+  intro k m E Q R θ c M ε v S st cap he w o lo hi pe le growth scarce x hx sm
   have one := le.trans (show t ≤ 1 from min_le_left _ _)
-  obtain ⟨box,bh,rate,_⟩ := st.physical he w o pl hi pe one growth scarce
+  obtain ⟨box,bh,rate,_⟩ := st.physical cap he w o pl hi pe one growth scarce
   obtain ⟨s,load⟩ := log_window st.pos w o pl lo st.high.le
   unfold interiorMean at sm
   constructor

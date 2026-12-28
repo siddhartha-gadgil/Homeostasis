@@ -28,7 +28,7 @@ theorem InteriorData.range (hu : u ∈ S) (i : Copy.Row) :
   unfold Center.deficit
   constructor <;> linarith only [abs_le.mp (st.norm hu i)]
 
-theorem InteriorData.box (budget : k 8*E*Critical.β k*centerCost k m ≤ (ε-m)*(1-θ)) (pe : 0 ≤ ε) :
+theorem InteriorData.box (cap : ∀ u ∈ S, u 0 ≤ Q) (budget : k 8*Q*Critical.β k*centerCost k m ≤ (ε-m)*(1-θ)) (pe : 0 ≤ ε) :
     Center.Box k θ ε S (Center.deficit k θ c v) (Center.speed k θ c m E R) := by
   refine ⟨st.low.le,st.high.le,pe,st.core.compact,?_,?_,?_,?_⟩
   · intro j
@@ -48,9 +48,9 @@ theorem InteriorData.box (budget : k 8*E*Critical.β k*centerCost k m ≤ (ε-m)
   have h := st.eqn hz j
   simp only [hj,ite_false,add_zero] at h
   rw [h,add_assoc,add_sub_cancel_left]
-  exact st.error budget hz j
+  exact st.error cap budget hz j
 
-theorem InteriorData.slow (budget : k 8*E*Critical.β k*centerCost k m ≤ (ε-m)*(1-θ))
+theorem InteriorData.slow (cap : ∀ u ∈ S, u 0 ≤ Q) (budget : k 8*Q*Critical.β k*centerCost k m ≤ (ε-m)*(1-θ))
     (hu : u ∈ S) :
     let f := Center.deficit k θ c v u
     f 5 ≤ f 0 → f 5 ≤ f 3 → f 5 ≤ 1-θ → -ε ≤ Center.speed k θ c m E R u 5 := by
@@ -63,7 +63,7 @@ theorem InteriorData.slow (budget : k 8*E*Critical.β k*centerCost k m ≤ (ε-m
     (sub_nonneg.mpr (p.trans (le_add_of_nonneg_right (st.range hu 4).1)))
   have e : 0 ≤ Center.field k θ 0 0 f 5 := by simpa [Center.field] using u1
   unfold f at *
-  linarith only [h,e,u2,u3,(abs_le.mp (st.error budget hu 5)).1]
+  linarith only [h,e,u2,u3,(abs_le.mp (st.error cap budget hu 5)).1]
 
 #print axioms InteriorData.range
 #print axioms InteriorData.box
