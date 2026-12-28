@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo dfa63e7456d8a8d82e5e4821b19da43d10b171d8/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 7581816f67933e716167cdd553e7f7858bbeae08/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -3260,7 +3260,7 @@ The \gc{371_small_flux.md}{capacity} bounds flux on an invariant core.
 An equilibrium flux measurement alone does not establish it.
 The cutoff is qualitative for fixed seven rates. With a positive exit floor,
 Lemma~\ref{thm:slowfluxbound} gives an explicit cutoff uniform on compact boxes.
-The analytical convergence theorem~\ref{thm:slowtransfer} permits wider removal kinetics.
+Theorem~\ref{thm:sixgrowth} gives an explicit test independent of removal kinetics for $m>0$.
 
 \subsection*{Controlling transfer fluctuations}
 A large delivery capacity need not produce large fluctuations. We can bound the
@@ -3352,7 +3352,7 @@ $(U+J+m)\Delta c=b\Delta(pr)$. Also \gc{lean/NetSlowCoreStock.lean\#L21}{$\Delta
 since otherwise both reactants would decrease. Taking the better bound gives
 \gc{lean/NetSlowCoreStockSpeed.lean\#L19}{$J\Delta c\le\eta T_2$}.
 Comparing a maximum of $c$ on the core with equilibrium yields
-\gc{lean/NetSlowCoreStockSpeed.lean\#L83}{$Jc\le P_*$}.
+\gc{lean/NetSlowCoreStockSpeed.lean\#L87}{$Jc\le P_*$}.
 At the maximum of $r_1(T-y)+g(a+z+h)+d(a+h)+f(h+y)$, binding cancels,
 giving $T-y\le(r_1+g)mE+(r_1+g+f)P_*$. With $y\le Y+\phi(T-y)$ this gives
 \gc{lean/NetSlowCoreStockCap.lean\#L30}{$T\le M_0$} everywhere.
@@ -10490,6 +10490,47 @@ The analytical Theorem~\ref{thm:supplyremoval} below already gives convergence
 in this range since $m>O+2FC/(D+F+m)$. The short proof here certifies
 stability in Lean and bounds any growth rate admitting failure by
 $O+2(C/D)(F+O)$. It gives no estimate of physiological growth rates.
+
+\begin{theorem}[Effective transfer at positive growth]\label{thm:sixgrowth}
+Let $m>0$, $\eta=\min\{J,b(E+I)J/(U+J)\}$ and $Q=m+(F+m)C/(D+F+m)$.
+For all positive rates and totals,
+\[
+                 \eta[2mB+Q(A+2m)]\le m^2B
+\]
+gives \gc{lean/NetSlowCoreSixGlobal.lean\#L60}{global asymptotic stability}
+from all nonnegative starts, with uniform attraction on compact sets at fixed parameters.
+\end{theorem}
+\begin{proof}
+On a compact invariant core a peak of $c$ gives $Jc\le\eta E$ by the complex balance.
+The pooled output maximum then gives
+\gc{lean/NetSlowCoreSixOutput.lean\#L20}{$m(y+h)\le\eta E$}, also at equilibrium.
+In fact $ma_*\ge\eta E$. Otherwise $Bz_*=(A+m)a_*+mh_*$
+gives $mBz_*<(A+2m)\eta E$. Substitution into
+$mE\le m(a_*+h_*)+Qz_*$ \gc{lean/NetSlowCoreSixGlobal.lean\#L30}{contradicts the test}.
+Hence $y\le a_*$ throughout.
+
+Take the \gc{lean/NetSlowCoreSixPeak.lean\#L23}{largest absolute deviation} $M$ of
+$h,a+h,a+h+z,a+h+z+t,y+h,y$ from equilibrium on the core.
+At a peak of $|\Delta c|$ the complex balance gives
+\gc{lean/NetSlowCorePoolTransfer.lean\#L21}{$|J\Delta c|\le\eta M$}.
+With $s=\partial_\tau+m$, the six rows are sums of nonnegative rates
+times differences toward other signed entries or zero, plus at most one
+$J\Delta c$. For example, writing $Y_0=\Delta y$,
+\[
+ sY_0=(N+ky)(Y_1-Y_0)+ky(-x-Y_0)-k(a_*-y)Y_0+J\Delta c .
+\]
+At the signed maximum this yields \gc{lean/NetSlowCoreSixInward.lean\#L21}{$mM\le\eta M$}.
+Since $\eta<m$, \gc{lean/NetSlowCoreSixCollapse.lean\#L21}{all deviations vanish}.
+\end{proof}
+If $g,b_0,p_0,r_0,f_0$ bound $1/m,1/B,A/B,C/D,F/m$ respectively from above,
+$Q/m\le1+(1+f_0)r_0$ gives the \gc{lean/NetSlowCoreSixUniform.lean\#L24}{uniform sufficient test}
+$\eta[2g+(1+(1+f_0)r_0)(p_0g+2b_0)]\le1$.
+This covers the positive-growth range bounded away from zero in
+Theorem~\ref{thm:slowtransfer}, allowing arbitrarily rapid nucleotide exchange
+and unrestricted removal kinetics. The key comparison bounds free OmpR-P
+by the equilibrium pool of ADP-bound EnvZ. With $A=B=C=D=F=m=1$ the
+\gc{382_six_growth.md}{original test} gives $\eta\le1/7$. Weak binding can thus compensate
+for rapid catalysis. The bound loses uniformity as growth vanishes.
 
 \Needspace{15\baselineskip}
 \subsection*{A dilution bound independent of phosphate removal}
