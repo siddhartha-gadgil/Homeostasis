@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo e1c830089e71d403e0792795a2b6b3b2239dc8da/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo de4753f77534bbdc2e2a064ff4c4c30312ec0e4a/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -11053,6 +11053,23 @@ $(m+O)h_*<Ft_*=qz_*$. The \gc{lean/NetSlowCoreAxisSupplyBalance.lean\#L22}{balan
 $Bz_*=(A+m)a_*+mh_*$ and $ky_*a_*=Lh_*$ give the strict test.
 The simpler bound follows by expansion using $q_0\le q\le CF/(D+F)$.
 \end{proof}
+
+\begin{corollary}[A linear dosage threshold at low growth]
+For $m>0$, the same stability follows from the
+\gc{lean/NetSlowCoreAxisSupplyDose.lean\#L22}{dosage test}
+\[
+ k\big[E+2(B/A)\min(I,FE/m)\big](O+q_0)\le m(N+O+m).
+\]
+In particular \gc{lean/NetSlowCoreAxisSupplyLinear.lean\#L21}{$k[E+2(B/A)I](O+F)\le m(N+O)$} suffices.
+\end{corollary}
+\begin{proof}
+Use $y_*\le\min(I,FE/m)$ and $(s-1)_+\le s$ in the free output test.
+The term $mky_*>0$ ensures strictness even at equality. For the simpler test use $q_0\le F$.
+\end{proof}
+Reducing both protein totals proportionally thus lowers the sufficient growth threshold
+in the same proportion, independently of ATP exchange and transfer kinetics.
+At fixed OmpR abundance only the first test necessarily holds as EnvZ vanishes.
+Neither covers zero growth.
 
 \page{A two-variable convergence test from the binding reactions}
 \label{sec:fluxform}
