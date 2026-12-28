@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo ce80b0c71bb254207bd92358dd2a1dd1f4dbd66c/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 4fdede9d3bca641974c0df6fc47491361fdfb09f/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -61,8 +61,9 @@ allow arbitrary starting totals at positive growth. At zero growth
 the conserved totals and an exceptional stationary mixture matter.
 For arbitrary fixed values of the seven rates, a planar excursion bound
 gives Lean-verified global asymptotic stability for sufficiently slow
-phosphate delivery, uniformly in OmpR abundance and transfer binding kinetics
-given only an upper bound on the removal association rate times total EnvZ.
+effective phosphate delivery. The cutoff requires only an upper bound on
+the removal association rate times the smaller protein total, even for
+arbitrarily long-lived transfer complexes.
 For any positive kinetics and EnvZ total, Lean verifies global
 asymptotic stability at sufficiently slow growth with one cutoff
 for all positive OmpR totals up to and slightly above threshold.
@@ -263,7 +264,7 @@ kinetics. A ratio of regulator to sensor cannot locate that
 threshold.\\[5pt]
 Where does the phosphate supply slow down?
 & Slow acquisition by EnvZ and slow delivery to OmpR each
-give convergence regimes (Theorem~\ref{thm:planarslow},
+give convergence regimes (Theorem~\ref{thm:smallerpool},
 Sections~\ref{sec:transfer} and~\ref{sec:uniformslow}).
 & Distinguish phosphorylation of the sensor from that of
 the regulator. The two steps can impose different limits
@@ -2834,7 +2835,7 @@ Either can grow without bound if the other decreases sufficiently.
 The \gc{360_binding_product.md}{product cutoff} remains qualitative because the axis radius is unquantified.
 Theorem~\ref{thm:drivencapture} instead pairs removal binding with ADP capture at positive dilution.
 
-\begin{theorem}[Slow phosphate delivery]
+\begin{theorem}[Slow phosphate delivery]\label{thm:slowfluxbound}
 Fix $L>0$ and $k_1,\ldots,k_5,k_{10},k_{11}>0$. Put
 \[
  \eta=\min\{k_8,k_6(E+I)k_8/(k_7+k_8)\},\qquad
@@ -2880,7 +2881,7 @@ The \gc{lean/NetSlowCoreHigh.lean\#L18}{cutoff} makes this impossible for $M_0>0
 Since \gc{lean/NetSlowCoreUniform.lean\#L17}{$P\le\eta\min(E,I)$}, bounded $k_9\min(E,I)$
 allows arbitrarily fast binding when transfer catalysis is sufficiently slow and $k_7\ge L$.
 Rapid dissociation also works at fixed binding and totals.
-The analytical Theorem~\ref{thm:slowtransfer} allows vanishing exit rates for convergence.
+Theorem~\ref{thm:smallerpool} below removes the exit bound at fixed seven rates.
 Here the stability bounds can be conservative and give no common settling time.
 
 \begin{corollary}[Free OmpR can replace the exit bound]
@@ -3159,8 +3160,43 @@ giving the stated stability by \lean{EnvZScarceSensor}{199}{class_global}.
 At fixed removal association the \gc{369_no_floor.md}{same cutoff} works as EnvZ
 abundance tends to zero, even with long-lived transfer complexes and independently varying OmpR dosage.
 It gives neither a calibrated threshold nor a uniform settling time.
-The analytical convergence test in Theorem~\ref{thm:slowtransfer} allows a
-wider range of removal kinetics.
+
+\begin{theorem}[Effective delivery and the smaller protein pool]\label{thm:smallerpool}
+Fix the seven rates and $M>0$ as in Theorem~\ref{thm:planarslow}, and use
+$\eta,P$ from Theorem~\ref{thm:slowfluxbound}. The stability conclusion of Theorem~\ref{thm:planarslow}
+holds with \gc{lean/NetSlowCoreEffective.lean\#L28}{no lower bound on $k_7+k_8$}
+if $k_9\min(E,I)\le M$ and $\eta$ is sufficiently small.
+More generally, \gc{lean/NetSlowCoreEffective.lean\#L14}{$k_9P\le Mk_8$ and
+sufficiently small $\max(\eta,k_9P)$} suffice. Both cutoffs depend only
+on the fixed rates and $M$.
+\end{theorem}
+\begin{proof}
+First assume $k_9P\le MJ$ with $J=k_8\to0$ along failures.
+By Theorem~\ref{thm:planarslow}, $k_9E\to\infty$.
+In the five-coordinate estimate of Theorem~\ref{thm:slowfluxbound}
+take $q_1$ a sufficiently large fixed multiple of $J$ since $\eta\le J$.
+The minimum and output tests then apply once $k_9mE$ exceeds a fixed multiple of $J$.
+Thus \gc{lean/NetSlowCoreLinear.lean\#L45}{$k_9mE=O(J)$}.
+On a nonsingleton core the weighted sensor balance with input at most $P+mE$
+gives \gc{lean/NetSlowCoreScaled.lean\#L44}{$k_9(E-p-c)=O(J)$},
+while $k_9c\le k_9P/J\le M$ and $k_9u=O(1)$.
+Hence $p\ge E/2$ and $c+u\le E/4$ eventually, giving
+\gc{lean/NetSlowCoreLarge.lean\#L14}{$I+E\le4(r_x+p_z)$} for any two states.
+
+With projection weight $TJ$ and damping $qJ$ for suitably large fixed $T,q$,
+the scalar projection therefore collapses the core if $k_7+J\ge2qJ$
+or $k_6(I+E)\ge8qJ$. Otherwise both are
+\gc{lean/NetSlowCoreLarge.lean\#L26}{$O(J)$}, giving the
+\gc{lean/NetSlowCoreCapacityChart.lean\#L15}{planar estimate}
+and the same corrected secants. The excursion proof again
+\gc{lean/NetSlowCoreCapacityGlobal.lean\#L15}{excludes failure}.
+For $J$ at or above this cutoff use it as the exit floor in Theorem~\ref{thm:slowfluxbound}.
+Finally $P\le\eta\min(E,I)$ and $\eta\le J$ give the smaller-pool test.
+\end{proof}
+Either protein can be in arbitrary excess. The \gc{370_smaller_pool.md}{flux test}
+even allows both scaled pools to be large if transfer complexes form rarely enough.
+The bound $P$ on delivery flux gives no common relaxation time.
+The analytical convergence theorem~\ref{thm:slowtransfer} permits wider removal kinetics.
 
 \page{All protein totals near equal rates}
 \label{sec:equal}
@@ -21719,8 +21755,9 @@ leading square-root term. It does not establish monotonicity at finite growth ra
 The amount of sensor that maximizes free OmpR-P is a dynamical prediction at every positive growth rate under
 Theorem~\ref{thm:seven}. Starting with different distributions of phosphate among the same proteins can change the transient, but
 cannot select a different final output. The same theorem allows the transfer complex to persist for a long time or to dissociate
-repeatedly before one encounter delivers phosphate. Theorem~\ref{thm:planarslow} allows unequal sensor rates when delivery is sufficiently slow
-and $k_9E$ is bounded above, even as OmpR-P capture becomes arbitrarily slow. Neither convergence nor a high delivery probability alone guarantees a large free output.
+repeatedly before one encounter delivers phosphate. Theorem~\ref{thm:smallerpool} allows unequal sensor rates
+when effective delivery is sufficiently slow and $k_9\min(E,I)$ is bounded above.
+The larger protein total is unrestricted. Neither convergence nor a high delivery probability alone guarantees a large free output.
 
 Changing inputs raise a separate question about memory. Theorem~\ref{thm:shared} gives agreement in all eight
 concentrations under shared changing growth and transfer kinetics when growth and delivery are sufficiently slow.
