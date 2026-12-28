@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 90b6e82be248060ee24357259b8ef735501cbb35/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 0235554b846b53c384b1a1c019710125cdad7910/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -9762,11 +9762,74 @@ The two extrema coincide, so the
 \gc{lean/NetSlowCoreAbundantFiniteLimits.lean\#L54}{same argument} forces
 the original path to vanish, contradicting normalization.
 \end{proof}
-This test would detect even an excursion whose long-time averages agree
-with equilibrium. Establishing its differential inequality under the kinetic
-hypotheses remains open in Lean.
+This excludes even excursions whose long-time averages agree with equilibrium.
+The proof only needs zero loss along an entire limiting path to force
+constant delivery. The next test uses this weaker requirement.
 
-\textbf{Retaining nucleotide delays.} The analytical proof uses a sign in the mean.
+\begin{theorem}[Finite kinetic test in OmpR excess]
+Keep the rate bounds $P$ of the rapid delivery theorem and fix $M_0,\delta>0$.
+Using the actual regulator total $I$ in $\ell,\tau$, put $s=m+w$ and form
+\[
+\begin{aligned}
+ P_1&=1+\ell s+\ell\tau s^2,\qquad W_1=\ell+\ell\tau s,\\
+ Z&=((s+B+C)(s+D+F)-CD)P_1-CF,\\
+ T&=Z+A(s+D+F+C)P_1+ACF W_1,\qquad Q=(s+O)T+ACF .
+\end{aligned}
+\]
+Let $p_i,q_i$ be the \gc{lean/NetSlowCoreAbundantJetCoefficients.lean\#L44}{coefficients}
+of $w^i$ in $(s+N+O)Zs$ and $wQ$, respectively, for $0\le i\le6$.
+Require
+\[
+ d_r=\sum_{i+j=2r}(-1)^{i-r}p_iq_j\ge0\quad(0\le r\le6),
+ \qquad d_1\ge\delta .
+\]
+There exists $L(P,M_0,\delta)>0$ such that $I/E\ge L$ gives
+\gc{lean/NetSlowCoreAbundantJetGlobal.lean\#L44}{global asymptotic stability}
+whenever this test holds and either $kE\le M_0$ or $3CF\le2(D+F)(C+D+F)$.
+At each fixed parameter choice attraction is uniform on compact sets of
+admissible starts. Allow all nonnegative starts at $m>0$. At $m=0$ require
+$I>Y$ and the prescribed totals excluding $P_0$.
+\end{theorem}
+Under the ATP comparison the test allows arbitrary removal association $k$.
+It uses the delivery times at the specified abundance and growth rate.
+The fixed margin prevents loss of strictness along a family of such tests.
+No numerical abundance cutoff for a strain follows.
+
+\begin{proof}
+The strong binding theorem covers diverging $kE$ under the ATP comparison.
+Otherwise take a bounded-binding failure limit. The
+\gc{lean/NetSlowCoreAbundantJetClosed.lean\#L44}{closed coefficient inequalities}
+persist. Use $s=m+\partial_t$ and $T_0=T|_{s=0}$.
+For the normalized deviations put
+\[
+ L_1=CFz+(B+C+A)(Ft+(D+F)H)+C(A-D)H+ACF\ell\tau j .
+\]
+The \gc{lean/NetSlowCoreAbundantJetTail.lean\#L62}{stage balances} give
+$sL_1=-ACFh-T_0j$. Thus even at zero growth
+\[
+ g=\frac{ACF(y+h)-OL_1}{ACF+OT_0}
+ \quad\text{satisfies}\quad
+ \gc{lean/NetSlowCoreAbundantJetLift.lean\#L48}{sg=j}.
+\]
+The \gc{lean/NetSlowCoreAbundantJetClosure.lean\#L75}{differentiated filter}
+realizes $X=(g,g',\ldots,g^{(6)})$ as continuous state readings even for
+zero stage durations. Substitution and the product rule give
+\[
+ (N+O+m)(ACF)^2(a+\eta a')y'
+ =\gc{lean/NetSlowCoreAbundantJetReduction.lean\#L36}{(p\cdot X)(q\cdot X)}
+ =\frac{d}{dt}V_1+\sum_{r=0}^6 d_r(g^{(r)})^2 .
+\]
+Indeed moving derivatives between factors until their orders agree
+leaves only \gc{lean/NetSlowCoreAbundantJetForm.lean\#L67}{quadratic total derivatives}
+for odd sums of orders and gives the indicated signs for even sums.
+Divide by the positive prefactor and apply the two-sided argument.
+On each limiting path zero loss forces $g'=0$, hence
+\gc{lean/NetSlowCoreAbundantJetTest.lean\#L41}{constant $j=mg+g'$},
+which \gc{lean/NetSlowCoreAbundantJetTest.lean\#L65}{excludes the path}.
+\end{proof}
+
+\textbf{Retaining nucleotide delays.} The simpler rate comparisons of
+Theorem~\ref{thm:finiteabundance} still use an analytical sign argument.
 As in the \gc{127_finite_abundance.md}{limiting argument}, counting ADP binding
 and dilution as exits from the two stages and $z,t$ gives a nonnegative
 response kernel $\mathcal L$ of integral one with $-(a+h)'=A(a-\mathcal L a)$.
