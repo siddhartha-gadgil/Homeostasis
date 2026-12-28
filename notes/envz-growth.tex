@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 855cecb595bd60f97810eeb3140f85cbb1f7654b/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo f20900e8f371be07e27f8d3fda786c2d8db59d00/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -60,10 +60,9 @@ both association and both transfer exit rates independently arbitrary. These res
 allow arbitrary starting totals at positive growth. At zero growth
 the conserved totals and an exceptional stationary mixture matter.
 For arbitrary fixed values of the seven rates, Lean verifies global
-asymptotic stability when effective phosphate delivery and its flux
-capacity scaled by OmpR-P association are both sufficiently small.
-The proof uses a planar excursion bound and requires no separate bounds
-on protein totals or complex lifetimes.
+asymptotic stability for sufficiently slow effective phosphate transfer.
+A planar excursion estimate and an energy argument yield one cutoff
+independent of growth, synthesis and transfer flux.
 For any positive kinetics and EnvZ total, Lean verifies global
 asymptotic stability at sufficiently slow growth with one cutoff
 for all positive OmpR totals up to and slightly above threshold.
@@ -183,7 +182,9 @@ Sections~\ref{sec:slow} and~\ref{sec:unequal} allow rapid or finite
 capture of EnvZ-P under different rate assumptions. These tests
 require comparing doubling time $(\log 2)/m$ with reaction times.
 Even very slow growth can matter when phosphate delivery is
-slower still. When both slow together, Theorem~\ref{thm:delivery}
+slower still. Theorem~\ref{thm:allsupply} shows that sufficiently slow
+transfer catalysis alone ensures stability across all protein dosages
+and growth rates under the closed boundary convention. When both slow together, Theorem~\ref{thm:delivery}
 predicts the time course and Corollary~\ref{cor:dose} gives the
 optimal EnvZ abundance. Theorem~\ref{thm:shared} allows arbitrarily
 rapid variation of these slow rates under a shared input.
@@ -264,7 +265,7 @@ kinetics. A ratio of regulator to sensor cannot locate that
 threshold.\\[5pt]
 Where does the phosphate supply slow down?
 & Slow acquisition by EnvZ and slow delivery to OmpR each
-give convergence regimes (Theorem~\ref{thm:jointsmallflux},
+give convergence regimes (Theorem~\ref{thm:allsupply},
 Sections~\ref{sec:transfer} and~\ref{sec:uniformslow}).
 & Distinguish phosphorylation of the sensor from that of
 the regulator. The two steps can impose different limits
@@ -2835,17 +2836,33 @@ Either can grow without bound if the other decreases sufficiently.
 The \gc{360_binding_product.md}{product cutoff} remains qualitative because the axis radius is unquantified.
 Theorem~\ref{thm:drivencapture} instead pairs removal binding with ADP capture at positive dilution.
 
-\begin{theorem}[Slow phosphate delivery]\label{thm:slowfluxbound}
-Fix $L>0$ and $k_1,\ldots,k_5,k_{10},k_{11}>0$. Put
+\subsection*{Slow effective transfer at arbitrary supply}
+\begin{theorem}[A common cutoff across all protein dosages]\label{thm:allsupply}
+Fix any positive $k_1,\ldots,k_5,k_{10},k_{11}$. There is a
+\gc{lean/NetSlowCoreAllSupply.lean\#L32}{single $\delta>0$} such that
 \[
- \eta=\min\{k_8,k_6(E+I)k_8/(k_7+k_8)\},\qquad
- P=\min\{k_8\min(E,I),k_6EI k_8/(k_7+k_8)\}.
+ \eta=\min\{k_8,k_6(E+I)k_8/(k_7+k_8)\}<\delta
 \]
+implies global asymptotic stability of the positive equilibrium for all
+remaining positive rates and totals. For $m>0$ allow every nonnegative
+start. For $m=0$ require $I>Y$ and the prescribed totals excluding $P_0$.
+At fixed parameters attraction is uniform on compact sets of admissible
+starts, with Lyapunov stability relative to the prescribed class at zero growth.
+\end{theorem}
+Slow catalysis suffices independently of EnvZ and OmpR abundance.
+For rapid catalysis the alternative binding test depends on dosage.
+Neither condition specifies the final phosphorylation fraction or settling time.
+We first control small flux, then bounded equilibrium throughput, and
+finally \hyperref[proof:allsupply]{arbitrary supply}. Write
+$P=\min\{k_8\min(E,I),k_6EI k_8/(k_7+k_8)\}$.
+
+\begin{lemma}[Slow phosphate delivery with an exit floor]\label{thm:slowfluxbound}
+Fix $L>0$ and the same seven rates.
 For $k_7+k_8\ge L$, the preceding \gc{lean/NetSlowCoreGlobal.lean\#L126}{stability conclusion}
 holds if $\max(\eta,k_9P)<\varepsilon$. The \gc{lean/NetSlowCoreGlobal.lean\#L20}{explicit cutoff}
 depends only on $L$ and the \gc{lean/NetSlowCoreSeven.lean\#L46}{seven fixed rates}.
 One positive minimum works on each \gc{lean/NetSlowCoreBox.lean\#L74}{compact positive box}.
-\end{theorem}
+\end{lemma}
 \begin{proof}
 On a compact invariant core the maximum of $c$ gives $k_8c\le P$ throughout.
 Put $X=(a,z,t,h)$ and $u=y+h$. For $k_9mE\le\rho$, the
@@ -3163,7 +3180,7 @@ It gives neither a calibrated threshold nor a uniform settling time.
 
 \begin{theorem}[Effective delivery and the smaller protein pool]\label{thm:smallerpool}
 Fix the seven rates and $M>0$ as in Theorem~\ref{thm:planarslow}, and use
-$\eta,P$ from Theorem~\ref{thm:slowfluxbound}. The stability conclusion of Theorem~\ref{thm:planarslow}
+$\eta,P$ as above. The stability conclusion of Theorem~\ref{thm:planarslow}
 holds with \gc{lean/NetSlowCoreEffective.lean\#L28}{no lower bound on $k_7+k_8$}
 if $k_9\min(E,I)\le M$ and $\eta$ is sufficiently small.
 More generally, \gc{lean/NetSlowCoreEffective.lean\#L14}{$k_9P\le Mk_8$ and
@@ -3173,7 +3190,7 @@ on the fixed rates and $M$.
 \begin{proof}
 First assume $k_9P\le MJ$ with $J=k_8\to0$ along failures.
 By Theorem~\ref{thm:planarslow}, $k_9E\to\infty$.
-In the five-coordinate estimate of Theorem~\ref{thm:slowfluxbound}
+In the five-coordinate estimate of Lemma~\ref{thm:slowfluxbound}
 take $q_1$ a sufficiently large fixed multiple of $J$ since $\eta\le J$.
 The minimum and output tests then apply once $k_9mE$ exceeds a fixed multiple of $J$.
 Thus \gc{lean/NetSlowCoreLinear.lean\#L128}{$k_9mE=O(J)$}.
@@ -3190,7 +3207,7 @@ or $k_6(I+E)\ge8qJ$. Otherwise both are
 \gc{lean/NetSlowCoreCapacityChart.lean\#L15}{planar estimate}
 and the same corrected secants. The excursion proof again
 \gc{lean/NetSlowCoreCapacityGlobal.lean\#L15}{excludes failure}.
-For $J$ at or above this cutoff use it as the exit floor in Theorem~\ref{thm:slowfluxbound}.
+For $J$ at or above this cutoff use it as the exit floor in Lemma~\ref{thm:slowfluxbound}.
 Finally $P\le\eta\min(E,I)$ and $\eta\le J$ give the smaller-pool test.
 \end{proof}
 Either protein can be in arbitrary excess. The \gc{370_smaller_pool.md}{flux test}
@@ -3204,8 +3221,8 @@ Theorem~\ref{thm:planarslow}, without any further restriction on positive
 rates or totals.
 \end{theorem}
 \begin{proof}
-Along hypothetical failures with $\eta,k_9P\to0$, Theorems~\ref{thm:slowfluxbound}
-and~\ref{thm:smallerpool} force $J=k_8\to0$ and $k_9P/J\to\infty$.
+Along hypothetical failures with $\eta,k_9P\to0$, Lemma~\ref{thm:slowfluxbound}
+and Theorem~\ref{thm:smallerpool} force $J=k_8\to0$ and $k_9P/J\to\infty$.
 On a nonsingleton core let $D$ be the $\ell^1$ diameter of $(X,y)$,
 $X=(a,z,t,h)$. With $s=\max(J,k_9P)$ the five-coordinate estimate gives
 \gc{lean/NetSlowCoreLinear.lean\#L116}{$k_9mE=O(s)$}, hence
@@ -3242,7 +3259,7 @@ can be trapped in long-lived complexes at low growth.
 The \gc{371_small_flux.md}{capacity} bounds flux on an invariant core.
 An equilibrium flux measurement alone does not establish it.
 The cutoff is qualitative for fixed seven rates. With a positive exit floor,
-Theorem~\ref{thm:slowfluxbound} gives an explicit cutoff uniform on compact boxes.
+Lemma~\ref{thm:slowfluxbound} gives an explicit cutoff uniform on compact boxes.
 The analytical convergence theorem~\ref{thm:slowtransfer} permits wider removal kinetics.
 
 \subsection*{Controlling transfer fluctuations}
@@ -3356,7 +3373,7 @@ Since $424<21^2$ and $X=j=0$ determines the state by conservation,
 the \gc{lean/NetSlowCoreAbsorb.lean\#L61}{strict test} applies.
 \end{proof}
 
-\begin{theorem}[Uniform stability at bounded throughput]\label{thm:throughputuniform}
+\begin{lemma}[Uniform stability at bounded throughput]\label{thm:throughputuniform}
 Fix $A,B,C,D,F,N,O>0$ and $M>0$. Under the same growth and initial-state
 conventions, \gc{lean/NetSlowCoreFlowWindow.lean\#L20}{one $\delta>0$}
 gives global asymptotic stability for all positive $b,U,J,k,E,I$ whenever
@@ -3364,7 +3381,7 @@ the equilibrium satisfies
 \[
  kmE\le M,\qquad 0<kJc_*\le M,\qquad 0<\eta<\delta .
 \]
-\end{theorem}
+\end{lemma}
 \begin{proof}
 Write $j_*=Jc_*$ and suppose failures persist as $\eta\to0$.
 For $m>\min(1,BO/(2C))$, $kE$ is bounded, contradicting
@@ -3398,6 +3415,61 @@ positive flux, excluding the zero-flux boundary equilibrium. Only in the
 \gc{lean/NetSlowCoreStockSpeed.lean\#L61}{$Jc_*\le\eta E$} force
 $mq\le\eta M$ and hence slow growth.
 
+\phantomsection\label{proof:allsupply}
+\begin{proof}[Proof of Theorem~\ref{thm:allsupply}]
+Assume failures as $\eta\to0$. Adjoin the
+\gc{lean/NetSlowCoreAllSupply.lean\#L21}{positive equilibrium}
+(\gc{lean/NineEquilibrium.lean\#L41}{closed construction} for $m=0$)
+to a nonsingleton admissible core. Let $M$ be the maximum $\ell^1$ deviation
+of $(a,z,t,h,y)$ from equilibrium. Since $|J\Delta c|\le\eta M$, conservation gives $M>0$.
+
+\emph{Growth and supply.} Put $R_0=A+B+C+D+F+O+1$.
+For $m>0$, $\eta\le1$, at absolute deviation extrema of $a+h,y+h,z,t$,
+binding cancels and each deviation is at most $R_0M/m$.
+At a peak of $|\Delta h|$ the \gc{lean/NetSlowCoreRapidRow.lean\#L47}{binding equation}
+bounds it by the larger pooled bound. Thus
+\gc{lean/NetSlowCoreRapidBound.lean\#L23}{$M\le7R_0M/m$}, so
+\gc{lean/NetSlowCoreRapidGlobal.lean\#L30}{$m\le G=7R_0$}.
+With $W=mE+Jc_*$, Lemma~\ref{thm:throughputuniform} forces $kW\to\infty$.
+Since $(B+C+m)z_*\ge W$, $Bz_*=(A+m)a_*+mh_*$ and $Oh_*\le Jc_*\le\eta E$,
+we get \gc{lean/NetSlowCorePeakSupply.lean\#L33}{$W\le2(B+C+G)(A+G)a_*/B$}
+for small $\eta$, and $ky_*$ stays bounded by the output balance.
+The earlier \gc{lean/NetSlowCorePeakStock.lean\#L54}{stock estimate} gives
+$T\le C_1(W+\eta T_*)$ since $kW\ge1$. Applying it also at equilibrium
+and absorbing $C_1\eta T_*$ yields
+\gc{lean/NetSlowCorePeakMass.lean\#L28}{$M=O(a_*)$}.
+
+\emph{Binding and normalized peaks.} Both $a'$ and $y'$ equal
+$-k(ay-a_*y_*)$ up to errors bounded by $(A+m+B+N+O+1)M$.
+At a \gc{lean/NetSlowCoreProductPeak.lean\#L21}{maximum of $|ay-a_*y_*|$}, $(ay)'=0$, so if $a>0$ the derivatives
+cannot have the same strict sign. If $a=0$, then $a'=0$.
+Thus \gc{lean/NetSlowCoreProductRange.lean\#L32}{$k|ay-a_*y_*|=O(M)$}.
+Write $(x,Z,T_1,H,Y_1)$ for the five deviations divided by $M$,
+$u=Y_1+H$ and $\pi=\min(2,a_*/M)$, bounded away from zero.
+Then $x+\pi\ge0$ and $ka|Y_1|=O(1)$. If $a_*\ge2M$ use $a\ge a_*/2$.
+Otherwise use $Y_1\ge-y_*/M$ and $x+\pi=a/M$.
+As $ka_*\to\infty$, both cases give
+\gc{lean/NetSlowCorePeakRows.lean\#L21}{$Y_1\ge-o(1)$ and $(x+\pi)Y_1\le o(1)$}.
+At the \gc{lean/NetSlowCorePeakRows.lean\#L64}{minimum of $u$},
+$(O+m)u=J\Delta c/M+OY_1$, hence $u\ge-o(1)$.
+
+Evaluate $S,D_3$ from the dissipation test on these normalized deviations.
+Take a \gc{lean/NetSlowCorePeakGap.lean\#L42}{joint subsequential limit}
+of $m,\pi$ and the two normalized states maximizing respectively
+\gc{lean/NetSlowCoreClipped.lean\#L21}{$\mathcal E=OS+ACF\pi u$} and the $\ell^1$ deviation.
+At the first maximum the \gc{lean/NetSlowCorePeakDrift.lean\#L20}{energy derivative}
+vanishes. Since $|J\Delta c|/M\le\eta$, in the limit
+\[
+ 0=O[D_3+ACF(x+\pi)H+2mS]+ACF\pi m u .
+\]
+Here $Y_1,u\ge0$ and $(x+\pi)Y_1\le0$ at both points.
+Thus $(x+\pi)H\ge0$, forcing $x=Z=T_1=0$ and then $H=Y_1=0$ at the first.
+At the second, $0\le\mathcal E\le0$ gives $u=x+H=Z=T_1=0$.
+Now $x=Y_1\ge0$ forces $x=0$ by the same product inequality,
+\gc{lean/NetSlowCorePeakDrift.lean\#L68}{contradicting unit magnitude}.
+This \gc{380_all_supply.md}{compactness argument} gives no numerical cutoff.
+\end{proof}
+
 \begin{corollary}[Unit equilibrium flux]
 At $m=0$ set all kinetic rates except $U,J$ to one.
 For every $U>0$ take $E=7+(U+1)/J$, $I=3+1/J$.
@@ -3424,7 +3496,7 @@ on the class excluding $P_0$.
 \end{corollary}
 Indeed \gc{lean/NetSlowCoreWeakPair.lean\#L42}{$Jc_*=1$} and
 \gc{lean/NetSlowCoreWeakPair.lean\#L47}{$\eta\le(8+2/J)s^2+2s$},
-so Theorem~\ref{thm:throughputuniform} applies with $M=1$.
+so Lemma~\ref{thm:throughputuniform} applies with $M=1$.
 At fixed $U,J$ large free reactant pools compensate for weak binding.
 Both families require diverging totals and supply no physiological calibration.
 
@@ -4809,7 +4881,7 @@ functional argument above excludes a positive maximum. The closed result follows
 \gc{lean/NineStep.lean\#L38}{corrected step}, \gc{lean/NineBase.lean\#L82}{base drift},
 \gc{lean/NineSecant.lean\#L71}{secant equation}, \gc{lean/NineGlobal.lean\#L59}{decay},
 \gc{lean/NineGlobal.lean\#L105}{attractor}, \gc{lean/NineGlobal.lean\#L114}{nine\_global},
-\gc{lean/NineEquilibrium.lean\#L9}{setpoint}, \gc{lean/NineEquilibrium.lean\#L41}{closed equilibrium},
+\gc{lean/NineEquilibrium.lean\#L9}{setpoint}, \gc{lean/NineEquilibrium.lean\#L88}{closed equilibrium},
 \gc{lean/NineKernel.lean\#L7}{frozen drift}, \gc{lean/NineKernel.lean\#L48}{injectivity},
 \gc{lean/NineClosed.lean\#L64}{closed attractor}, \gc{lean/NineClosed.lean\#L69}{closed\_global},
 \gc{lean/NineOrder.lean\#L49}{Nine.rate\_order}, \lean{EnvZCritical}{358}{critical_relaxation}.}
@@ -21985,12 +22057,10 @@ leading square-root term. It does not establish monotonicity at finite growth ra
 The amount of sensor that maximizes free OmpR-P is a dynamical prediction at every positive growth rate under
 Theorem~\ref{thm:seven}. Starting with different distributions of phosphate among the same proteins can change the transient, but
 cannot select a different final output. The same theorem allows the transfer complex to persist for a long time or to dissociate
-repeatedly before one encounter delivers phosphate. Theorem~\ref{thm:jointsmallflux} allows unequal sensor rates
-and arbitrarily long-lived transfer complexes when effective delivery and scaled flux capacity
-are sufficiently small. The cutoff imposes no independent ceiling on either protein total.
-Theorem~\ref{thm:throughputuniform} requires only upper bounds on scaled sensor synthesis and positive scaled equilibrium flux
-when effective delivery is sufficiently slow. Weak binding can limit effective delivery even with arbitrarily rapid catalysis.
-Dilution must also slow if scaled throughput stays bounded away from zero. Neither convergence nor a high delivery probability alone guarantees a large free output.
+repeatedly before one encounter delivers phosphate. Theorem~\ref{thm:allsupply} allows arbitrary
+fixed values of the seven sensor and removal rates. Its single effective-transfer cutoff
+works even for unbounded synthesis and flux. The analytical Theorem~\ref{thm:slowtransfer}
+allows wider kinetic variation for convergence. Neither convergence nor a high delivery probability alone guarantees a large free output.
 
 Changing inputs raise a separate question about memory. Theorem~\ref{thm:shared} gives agreement in all eight
 concentrations under shared changing growth and transfer kinetics when growth and delivery are sufficiently slow.
