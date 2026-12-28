@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 903823ef7a9db760759211cb8d7a4ae7b922630e/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 4235aa5864b4d9756e4b00a6e7a10d2cc9c3dd40/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -6176,24 +6176,23 @@ span gives the bound. This controls the binding terms even when $N$ diverges, yi
 of the weighted area. See the
 \gc{computations/verify_uniform_slow.py}{algebra checks}.
 
-\begin{theorem}[Positive normalized ADP-bound sensor reserve]
+\begin{theorem}[Slow transfer with independent nucleotide exchange]
 In physical units let $P\ge1$ bound
 $1/A,1/B,1/C,A/B,B/A,C/D,D/C,F,1/F,O,1/O$ from above.
-There is a $\delta>0$ depending only on $P$ such that
-\[
- \eta<\delta,\qquad N+O\le Pka_*
-\]
-give \gc{lean/NetSlowCoreShiftPositive.lean\#L47}{global asymptotic stability}
-from every nonnegative start at positive growth. At $m=0$ assume $I>Y$,
-fix the totals and exclude the absorbing state. Attraction is uniform on compact
+There is a $\delta(P)>0$ such that $\eta<\delta(P)$ gives global asymptotic stability
+\gc{lean/NetSlowCoreThinClosed.lean\#L62}{at $m=0$} for $I>Y$ on the prescribed totals excluding $P_0$,
+and \gc{lean/NetSlowCoreShiftPositive.lean\#L47}{at $m>0$} from every nonnegative start
+if $N+O\le Pka_*$. Attraction is uniform on compact
 sets of admissible starts at fixed parameters.
 \end{theorem}
-The equilibrium capture rate per free OmpR-P molecule can be smaller than
+Without synthesis or dilution the free OmpR-P concentration thus converges to the set point
+even when very little ADP-bound EnvZ is available for removal. This gives no common adaptation time. At positive growth
+the equilibrium capture rate per free OmpR-P molecule can be smaller than
 the chemical exit rate from the removal complex by any fixed factor. Total EnvZ alone cannot establish this
 comparison. The \gc{387_positive_reserve.md}{cutoff} is qualitative.
 \begin{proof}
-By Theorem~\ref{thm:sixgrowth} it suffices to exclude nonsingleton cores
-as $\eta,m\to0$. First suppose \gc{lean/NetSlowCoreDampedGlobal.lean\#L22}{$ka_* /(N+O)\to\infty$}. The
+First impose the reserve bound at all growth rates. By Theorem~\ref{thm:sixgrowth} it suffices to exclude nonsingleton cores
+as $\eta,m\to0$ with $ka_* /(N+O)$ bounded below. First suppose \gc{lean/NetSlowCoreDampedGlobal.lean\#L22}{$ka_* /(N+O)\to\infty$}. The
 \gc{lean/NetSlowCoreDampedReserve.lean\#L24}{reserve} and active pool estimates above
 give $Y\le PQ$, bounded $ky_* /(N+O)$ and bounded $R/a_*$, where $R$ is the
 peak sum of absolute deviations of $a,z,t,h,y$.
@@ -6230,9 +6229,21 @@ have bounded slopes in these units. Subtracting $eH\Delta(y+h)/(ka_*)$ from $S/(
 and $e>0$ small gives quadratic loss also in pooled output. Adding the transfer primitive
 then gives \gc{lean/NetSlowCoreShiftStrict.lean\#L30}{strict dissipation}
 for \gc{lean/NetSlowCoreShiftMiddle.lean\#L22}{sufficiently small $\eta$}.
+
+For \gc{389_closed_uniform.md}{$m=0$} remove the reserve condition. Along any remaining failures with $\eta\to0$,
+\gc{lean/NetSlowCoreShiftFailure.lean\#L22}{$Q/Y\to0$}, since otherwise the active pool
+comparison and the formula for $Y$ bound $(N+O)/(ka_*)$. Put $d=\max(\eta,Q/Y)$.
+The transfer error is at most $dR$, and $ka|\Delta y|\le P^4(N+O)dR$ since $a\le Q$.
+The \gc{lean/NetSlowCoreThinCumulative.lean\#L22}{peak inequalities} for
+$h,a+h,a+h+z,Z$ therefore bound their deviations by
+\gc{lean/NetSlowCoreThinSwing.lean\#L29}{$O_P(dR)$}.
+At both \gc{lean/NetSlowCoreThinCritical.lean\#L21}{extrema of the constrained integrator}
+$W$, positivity of $a$ forces $y=Y$. Since $\Delta W+\Delta y$ is a bounded linear
+combination of these four deviations, \gc{lean/NetSlowCoreThinReconstruct.lean\#L31}{$R=O_P(dR)$},
+impossible for $R>0$ and small $d$. Transfer balance and conservation recover the remaining species.
 \end{proof}
-Only the case $ka_* /(N+O)\to0$ in Theorem~\ref{thm:slowtransfer} still
-requires an analytical argument for independent exchange speeds.
+The remaining analytical case of Theorem~\ref{thm:slowtransfer} has
+$m\to0$ through positive values and $Q/Y\to0$ simultaneously.
 
 \Needspace{6\baselineskip}
 \begin{theorem}[Regulator reserve]
