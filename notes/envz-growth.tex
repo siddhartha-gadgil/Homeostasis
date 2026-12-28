@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo a79beb372cf67ced62f887bc1b6a386a4c5034e9/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo d4382ed7be9d2a0bc4c1773c4578a1a6b8859336/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5857,6 +5857,57 @@ sensor equations have decay margins proportional to their row speeds. Integratin
 speeds in the forcing. This recovers decay first for mixed areas and then for all physical areas. For scarce OmpR, symmetrizing
 the nucleotide equations gives uniform integral bounds on their response, preserving the two-filter delay estimate above. See the
 \gc{computations/verify_uniform_axes.py}{algebra checks}.
+
+\begin{theorem}[Explicit regulator scarcity test]
+Write $(k_i)=(A,B,C,D,F,b,U,J,k,N,O)$.
+Let $P\ge1$ bound the ratios $A/B,B/A,C/D,D/C$, the rates $F,O$
+and the reciprocals of $A,B,C,F,O$. Put
+\[
+ S=P+(1+P)(P+P^2),\quad H=4+2P+PS,\quad T=P(2P+4P^2).
+\]
+At $m>0$ and arbitrary positive transfer rates, the two conditions
+\[
+ (H+32+16PS)kI<N+O,\qquad
+ (1+16H)[1+T+(1+P)(P+T)T]I\le E
+\]
+give \gc{lean/NetSlowCoreAxisGlobal.lean\#L42}{global asymptotic stability}
+from every nonnegative start, with uniform attraction on compact sets at fixed parameters.
+\end{theorem}
+This \gc{lean/NetSlowCoreAxisGlobal.lean\#L52}{verified regime} requires both low
+potential occupancy and OmpR scarcity relative to EnvZ. It concerns sensor excess,
+opposite to the abundance ordering in \cite{CI}. Depleting OmpR alone eventually
+meets both bounds, whereas reducing both proteins proportionally may not. The broader
+Theorem~\ref{thm:smallpool} remains analytical. See the \gc{397_regulator_axis.md}{detailed bounds}.
+\begin{proof}
+For $m>P+4P^2$ apply the \gc{lean/NetSlowCorePoolGlobal.lean\#L37}{dilution test}.
+Otherwise $Ft_*\le(2P+4P^2)(I+p_*)$, $z_*\le(P+T)t_*$ and $a_*\le Pz_*$,
+so the sensor total and dosage bound give
+\gc{lean/NetSlowCoreAxisDosage.lean\#L38}{$p_*\ge16HI$},
+which can \gc{lean/NetSlowCoreAxisGlobal.lean\#L22}{replace the second condition}.
+On a compact invariant core put $M=\max|\Delta u|$, $Z=a+h+z+t$.
+Taking \gc{lean/NetSlowCoreAxisPeaks.lean\#L24}{absolute peaks} for
+$a+h,a+h+z-u,Z-u$ cancels the transfer input. The first condition gives
+\gc{lean/NetSlowCoreAxisOutput.lean\#L33}{$|\Delta h|\le M$}, hence
+\gc{lean/NetSlowCoreAxisScale.lean\#L27}{$|\Delta a|,|\Delta Z|\le HM$}.
+
+For $X_1=-J\Delta c$, $X_2=O\Delta h$, put $\ell_1=U+J+m+bp_*$, $\ell_2=N+O+m+ka_*$,
+$g_1=Jbp_*/\ell_1$, $g_2=Oka_*/\ell_2$.
+With $L=(g_1+g_2)M$, the \gc{lean/NetSlowCoreAxisRates.lean\#L39}{transfer}
+and \gc{lean/NetSlowCoreAxisRemoval.lean\#L56}{removal} balances give
+$|X_i'+\ell_i(X_i-g_i\Delta u)|\le\ell_i L/8$.
+Indeed $|\Delta p|\le2HM$ by conservation and the complex balance, so
+$g_1r|\Delta p|/p_*\le L/8$ and $\|X_1\|_\infty\le2L$.
+Unshifted peaks then give $\|\Delta a\|_\infty\le2\|\Delta h\|_\infty+2SL$.
+For $W=\max(L,\|X_2\|_\infty/2)$ the second error after division by $\ell_2$
+is at most $kI(4+2PS)W/\ell_2\le W/8$, forcing $W=L$.
+Thus $|\Delta u'|\le mM+5L/4$ and the
+\gc{lean/NetSlowCoreAxisFilter.lean\#L68}{tracking error} is at most
+$L/8+(g_i/\ell_i)(mM+5L/4)$.
+At a peak of $|\Delta u|$, summing and using the delay bound gives
+\gc{lean/NetSlowCoreAxisPair.lean\#L27}{$mM+L\le L/4+(mM+5L/4)/2$}.
+Hence $M=0$, and the \gc{lean/NetSlowCoreAxisCore.lean\#L21}{remaining balances}
+force the equilibrium.
+\end{proof}
 
 \Needspace{9\baselineskip}
 The next test keeps the same rate ranges but allows arbitrary values of the binding ratio $\omega$.
