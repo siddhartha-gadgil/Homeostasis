@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo a70451ea4f9c12df2e9b0a4ac546d863368f2568/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 48eb9ffde6b885d8383b481c5d9629f598572e24/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -9821,7 +9821,7 @@ realizes $X=(g,g',\ldots,g^{(6)})$ as continuous state readings even for
 zero stage durations. Substitution and the product rule give
 \[
  (N+O+m)(ACF)^2(a+\eta a')y'
- =\gc{lean/NetSlowCoreAbundantJetReduction.lean\#L36}{(p\cdot X)(q\cdot X)}
+ =\gc{lean/NetSlowCoreAbundantJetReduction.lean\#L53}{(p\cdot X)(q\cdot X)}
  =\frac{d}{dt}V_1+\sum_{r=0}^6 d_r(g^{(r)})^2 .
 \]
 Indeed moving derivatives between factors until their orders agree
@@ -9830,7 +9830,7 @@ for odd sums of orders and gives the indicated signs for even sums.
 Divide by the positive prefactor and apply the two-sided argument.
 On each limiting path zero loss forces $g'=0$, hence
 \gc{lean/NetSlowCoreAbundantJetTest.lean\#L41}{constant $j=mg+g'$},
-which \gc{lean/NetSlowCoreAbundantJetTest.lean\#L65}{excludes the path}.
+which \gc{lean/NetSlowCoreAbundantJetTest.lean\#L89}{excludes the path}.
 \end{proof}
 
 \begin{corollary}[One undiluted coefficient for all dilution rates]
@@ -9922,7 +9922,34 @@ The two-sided argument thus lets us
 \gc{lean/NetSlowCoreAbundantJetGraphCollapse.lean\#L33}{exclude motion}.
 \end{proof}
 
-\textbf{Remaining analytical case.} For row (3), counting ADP binding
+\begin{proposition}[One shift for the total exit comparison]
+For row (3) of Theorem~\ref{thm:finiteabundance}, replacing $N$ by
+$N+A/3$ in the coefficient test alone gives
+\gc{lean/NetSlowCoreAbundantJetExitTest.lean\#L35}{$d_r\ge0$ and $d_1\ge P^{-6}$}
+at every growth rate. The same global asymptotic stability conclusion as
+for rows (1) and (2) \gc{lean/NetSlowCoreAbundantJetExitGlobal.lean\#L35}{follows if}
+each bounded-binding limit with $N+O\ge B+C$ admits a continuous storage
+on its closure satisfying
+\[
+ \gc{lean/NetSlowCoreAbundantJetExitLimit.lean\#L50}{(a+\sigma a')y'\le W'},
+ \qquad \sigma=(N+O+m+A/3)^{-1}.
+\]
+\end{proposition}
+\begin{proof}
+At fixed $K_0=N+O$, the \gc{lean/NetSlowCoreAbundantJetExitCompare.lean\#L71}{shifted scalar}
+is affine in $O$. At zero the bound $K_0\ge B+C$ suffices. At $O=K_0$
+use the \gc{434_exit_shift.md}{square expansions} on the ATP branches.
+For $C\ge F$, $A\le6F$, the quadratic in $A$ has nonnegative
+\gc{lean/NetSlowCoreAbundantJetExitBlend.lean\#L51}{endpoint and mixed coefficients}
+on $[0,3F]$ and $[3F,6F]$. Apply the preceding coefficient and two-sided
+arguments with $\sigma$ at bounded binding. The strong-binding proofs
+apply unchanged.
+\end{proof}
+The shift changes no chemical rate. The differential storage hypothesis
+remains open in Lean for both amplitude regimes. The analytical proof
+of convergence uses a sign in the mean.
+
+\textbf{Transport estimate for row (3).} Here counting ADP binding
 and dilution as exits from the two stages and $z,t$ gives a nonnegative
 response kernel $\mathcal L$ of integral one with $-(a+h)'=A(a-\mathcal L a)$.
 Write
@@ -9942,27 +9969,11 @@ $x=a$, $f=A$ and $Y_1=\eta ky$. It gives
 $[(a+\sigma a')y']\le0$ for $\sigma=1/(K_0+m+e)$,
 $0\le e\le A/3$.
 
-For $C\le F$ or $2D\ge F$ take $e=0$ if $A\le K_0$ and
-$e=A/3$ otherwise. In the remaining case take $e=A/3$.
-The \gc{173_finite.md}{phase argument} replaces $K_0$ by
-$K_0+e$ in the derivative test alone. The polynomial is affine
-in $O$ at fixed $K_0,e$. At $O=0,K_0$ the
-\gc{computations/verify_shorter.py}{exact coefficient checks}
-give nonnegative expansions after removing explicit squares
-where needed. At the upper endpoint a positive multiple of
-$B^4\min(C,F)^2$ remains. Since $O>0$, interpolation gives
-the strict sign for every nonzero frequency. The perturbation
-argument of Theorem~\ref{thm:exchangeexcess} also gives the
-test for linearized modes.
-
-When $k$ diverges, the graph estimate gives oppositely monotone
-limiting deviations as functions of the deviation in $a-y$.
-This gives the same integral sign for any positive multiplier
-length, including $\sigma$. Applying the frequency bound
-on expanding intervals with vanishing endpoint errors rules out
-even a complete excursion returning to equilibrium at both ends.
-For bounded $k$, the same frequency test applied to the
-linearization establishes stability and excludes the excursion.
+Take $e=A/3$. The verified margin supplies the opposite strict sign at
+every nonzero frequency. The \gc{173_finite.md}{phase argument} on expanding
+intervals with vanishing endpoint errors then excludes even a complete
+excursion returning to equilibrium at both ends. For zero amplitude use
+the corresponding linearized estimate of Theorem~\ref{thm:exchangeexcess}.
 
 \clearpage
 \subsection*{What can a measured abundance ratio establish?}
