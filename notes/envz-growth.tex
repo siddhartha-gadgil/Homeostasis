@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo ad690892db734e18d96d4ae3f591f3475e33b82d/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo d393c337482b4fb517f6185ace22014d4cb6311a/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -6326,8 +6326,39 @@ For $\xi=64q_0^2h_0/(bE)$ the
 then gives \gc{lean/NetSlowCoreThinFreeMin.lean\#L21}{$b(p+r)\ge2q_0h_0$},
 as required by the graph proof.
 \end{proof}
-The remaining analytical case of Theorem~\ref{thm:slowtransfer} therefore has
-positive growth with $m,k\beta a_*,U+J,bE$ all at most of order $\eta$, while $bI$ can still be large.
+Any remaining failure would have $m,k\beta a_*,U+J,bE=O_P(\eta)$.
+Although $bI$ could still be large, the free OmpR concentration obeys a stronger constraint.
+
+\begin{theorem}[Planar obstruction with independent exchange speeds]
+Under the same rate bounds, for sufficiently small $\eta$ depending only on $P$
+and $m>0$, failure of global asymptotic stability implies that
+$(u,c)=(y+h,c)$ \gc{lean/NetSlowCoreThinPlanarCore.lean\#L21}{embeds every compact invariant core}
+in the plane. For any two points $i,j$ of such a core,
+\[
+ \gc{lean/NetSlowCoreThinLocalRate.lean\#L21}{U+J+m+b(r_i+p_j)=O_P(\eta)},\qquad
+ \|\Delta(a,z,t,h)\|_1\le C(P)\eta(|\Delta u|+|\Delta c|).
+\]
+\end{theorem}
+\begin{proof}
+If $\eta<J$, then $b(E+I)\le U+J$. Otherwise each core can be
+\gc{lean/NetSlowCoreThinLocalExit.lean\#L20}{enlarged} to include a point with $br=O_P(\eta)$.
+Apply the \gc{lean/NetSlowCoreSplit.lean\#L37}{weighted output dichotomy}
+to $b(r+c)$ at scale $G=C(P)\eta$ with a sufficiently large coefficient.
+For any midpoint $T$ of pooled outputs, retaining $\beta$ in the
+\gc{lean/NetSlowCoreTilt.lean\#L37}{comparison} gives $\beta kT\le3P^5$ even for unbounded $kT$.
+Since $bc\le bE$, this point rules out the branch above $G/32$ throughout,
+so \gc{lean/NetSlowCoreThinLocal.lean\#L21}{$br\le3G$} everywhere. Also $bp\le bE$.
+
+Repeat the squared maximum argument with just the four sensor rows,
+subtracting $\tau^2[(\Delta u)^2+(\Delta c)^2]$ for $\tau=C'(P)\eta$.
+The mixed rate bound now \gc{lean/NetSlowCoreThinPlanar.lean\#L21}{controls the derivative}
+of the transfer coordinate. Again a positive maximum is impossible.
+Differencing the cumulative rows gives the \gc{lean/NetSlowCoreThinPlanarGraph.lean\#L20}{claimed bound},
+and conservation recovers all other species.
+\end{proof}
+Thus total phosphorylated OmpR and the transfer complex together determine the
+state on such a core with a \gc{395_planar_core.md}{Lipschitz inverse}. This does not reconstruct arbitrary transients or exclude
+cycles in the remaining regime of Theorem~\ref{thm:slowtransfer}.
 
 \Needspace{6\baselineskip}
 \begin{theorem}[Regulator reserve]
