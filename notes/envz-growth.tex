@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 40ec6ff259df7cccecc38ac4f229bf30ec5faafe/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo f69991d3d3f5cf96fbd3ec6fafa2b9b32bc34c0a/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -4702,10 +4702,38 @@ Thus low variance in one resolved species \gc{454_total_variance.md}{bounds hidd
 in a stationary ensemble at fixed kinetics, growth and totals. The result supplies no calibrated factor,
 correction for measurement noise or comparison across heterogeneous cultures.
 
-A failure also requires an invariant
-measure with \gc{36_transverse.md}{nonnegative mean transverse growth}
-on a basin boundary. These tests constrain possible recurrent behaviour
-even if the original trajectory approaches an attracting cycle.
+\begin{theorem}[A transverse obstruction on the basin boundary]\label{thm:rim}
+Fix positive rates and totals and $m\ge0$. Suppose a nonnegative start fails to converge to the positive equilibrium.
+At $m=0$ require $I>Y$, prescribed totals and exclusion of the absorbing corner.
+On the prescribed class the boundary of the equilibrium basin contains a compact minimal invariant set $S$
+without equilibria. There are a complete trajectory $x$ in $S$ and a
+\gc{lean/NetSlowCoreBoundaryRimWitness.lean\#L13}{variation} $\dot w=Df(x)w$
+preserving both totals to first order, with $\|w(0)\|_\infty=1$ and
+\[
+ \|w(t)-\lambda f(x(t))\|_\infty\ge1\qquad(t\ge0,\ \lambda\in\mathbb R).
+\]
+\end{theorem}
+\begin{proof}
+The failing orbit's limit set supplies points outside the basin on the prescribed class.
+\gc{lean/NetSlowCoreBoundaryRim.lean\#L42}{Connectedness} gives a boundary point.
+Take a \gc{lean/NetSlowCoreBoundaryRimCore.lean\#L19}{minimal subset} of its limit set.
+The stock barrier excludes the closed corner.
+
+Choose basin points on the class approaching $S$. Restart each orbit at its closest approach to $S$,
+attained since it converges to an equilibrium outside $S$. Write these states as $x_n+d_nv_n$ with $x_n$
+nearest in $S$, $d_n>0$ tending to zero and $\|v_n\|_\infty=1$. Pass to a subsequence with
+$(x_n,v_n)\to(x_0,v)$. For any $t\ge0$ and real $\lambda$, invariance gives
+\[
+ d_n\le\|\phi_t(x_n+d_nv_n)-\phi_{t+\lambda d_n}(x_n)\|_\infty .
+\]
+Divide by $d_n$ and use \gc{lean/NetSlowCoreBoundaryRimEscape.lean\#L13}{strict differentiability}
+in state and time. The same subsequence works for every comparison.
+The \gc{lean/NetSlowCoreBoundaryRimVariation.lean\#L14}{derivative flow} from $v$ has
+\gc{lean/NetSlowCoreBoundaryRimVariation.lean\#L33}{zero total variations} since each solves homogeneous dilution.
+\end{proof}
+Thus some infinitesimal redistribution of fixed protein stocks would retain at least its initial size
+even after correcting for a time shift. The \gc{455_escape.md}{bound} allows neutral motion and need not be
+monotone between later times. The \gc{36_transverse.md}{invariant measure formulation} remains analytical.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
@@ -5818,11 +5846,10 @@ would require $T_d\le4\log(2)/(k_8+k_{11})$ in the same time units. Thus a doubl
 Even when the test holds, fast growth can reduce the free output. Global stability concerns return to a steady level, and robustness
 concerns how that level changes with protein supply.
 
-\textbf{Why areas suffice.} On the fixed totals, a failure of convergence
-would give an \gc{36_transverse.md}{invariant measure on transverse directions} away from equilibria with nonnegative average growth.
-The area spanned by the velocity and a variation is the speed times the
-length of its transverse projection. Speed is bounded above and away from
-zero on this compact set, so exponential decay of all such areas is enough.
+\textbf{Why areas suffice.} In Theorem~\ref{thm:rim} the area spanned by velocity and variation
+is the speed times the Euclidean distance of the variation from the velocity line.
+This distance is at least one and speed has a positive minimum on $S$.
+Decay of all such areas therefore excludes failure.
 
 \textbf{Proof sketch.} For two tangent solutions take the six rows of
 variations of
@@ -8536,11 +8563,8 @@ Slow conversion of ATP-bound EnvZ to phosphorylated EnvZ therefore rules out sus
 The OmpR total can track the moving closed set point, proportional to
 $F/(k(D+F))$, on either side.
 
-\textbf{Where topology enters.} A proper basin of attraction in a
-connected region has a nonempty relative boundary. Use the interior of the prescribed class, cutting off a neighbourhood of the exceptional
-stationary point at zero growth above threshold. Uniform transverse contraction along the basin boundary would make small transverse disks
-follow it forever after small adjustments of time. Each disk meets the basin, a contradiction. Thus a \gc{36_transverse.md}{failure of convergence}
-precludes uniform exponential decay of tangent areas on a compact invariant set away from equilibria.
+\textbf{Where topology enters.} By Theorem~\ref{thm:rim} and Section~\ref{sec:area},
+failure precludes uniform exponential decay of tangent areas on a compact invariant set away from equilibria.
 
 \textbf{First bound $kE$.} In units with $E=1$ write $g=br$, $v=bp$,
 $w=ka$, $q=ky$. On these sets $q,h\to0$ as $F\to0$. When $bE$ also
