@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo d393c337482b4fb517f6185ace22014d4cb6311a/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo a79beb372cf67ced62f887bc1b6a386a4c5034e9/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -59,10 +59,10 @@ global asymptotic stability at every positive growth rate, with
 both association and both transfer exit rates independently arbitrary. These results
 allow arbitrary starting totals at positive growth. At zero growth
 the conserved totals and an exceptional stationary mixture matter.
-For arbitrary fixed values of the seven rates, Lean verifies global
-asymptotic stability for sufficiently slow effective phosphate transfer.
-A planar excursion estimate and an energy argument yield one cutoff
-independent of growth, synthesis and transfer flux.
+For sufficiently slow effective phosphate transfer, Lean verifies global
+asymptotic stability with one cutoff across growth rates and protein totals.
+A planar argument allows independently fast nucleotide exchanges at fixed
+positive ratios and unrestricted dissociation of the OmpR-P removal complex.
 For any positive kinetics and EnvZ total, Lean verifies global
 asymptotic stability at sufficiently slow growth with one cutoff
 for all positive OmpR totals up to and slightly above threshold.
@@ -182,9 +182,11 @@ Sections~\ref{sec:slow} and~\ref{sec:unequal} allow rapid or finite
 capture of EnvZ-P under different rate assumptions. These tests
 require comparing doubling time $(\log 2)/m$ with reaction times.
 Even very slow growth can matter when phosphate delivery is
-slower still. Theorem~\ref{thm:allsupply} shows that sufficiently slow
+slower still. Theorem~\ref{thm:slowtransfer} shows that sufficiently slow
 transfer catalysis alone ensures stability across all protein dosages
-and growth rates under the closed boundary convention. When both slow together, Theorem~\ref{thm:delivery}
+and growth rates under the closed boundary convention. Both nucleotide exchanges
+may speed up independently at fixed ratios, even if most removal complexes
+dissociate before catalysis. When both slow together, Theorem~\ref{thm:delivery}
 predicts the time course and Corollary~\ref{cor:dose} gives the
 optimal EnvZ abundance. Theorem~\ref{thm:shared} allows arbitrarily
 rapid variation of these slow rates under a shared input.
@@ -2034,7 +2036,7 @@ Thus $0\le[\ell k_6(I+E)-q]M$ forces $M=0$ and
 \end{proof}
 The smaller cutoff removes the synthesis bound $mE<I\rho$.
 Even abundant EnvZ can qualify if association per free acceptor, bounded by $k_6E$, is slow enough.
-The analytical Theorem~\ref{thm:slowtransfer} gives broader kinetic uniformity for convergence when
+Theorem~\ref{thm:slowtransfer} gives broader kinetic uniformity for stability when
 $k_6(E+I)k_8/(k_7+k_8)$ is small. Here Lean certifies stability without requiring small $k_6I$.
 The \gc{358_all_growth_capture.md}{explicit cutoff} can be conservative and depends on $I$ and the other
 rates, whereas Corollary~\ref{cor:lowdose} gives uniformity over five rates within a closed profile family.
@@ -2852,6 +2854,7 @@ starts, with Lyapunov stability relative to the prescribed class at zero growth.
 Slow catalysis suffices independently of EnvZ and OmpR abundance.
 For rapid catalysis the alternative binding test depends on dosage.
 Neither condition specifies the final phosphorylation fraction or settling time.
+Theorem~\ref{thm:slowtransfer} makes the cutoff uniform over a larger range of rates.
 We first control small flux, then bounded equilibrium throughput, and
 finally \hyperref[proof:allsupply]{arbitrary supply}. Write
 $P=\min\{k_8\min(E,I),k_6EI k_8/(k_7+k_8)\}$.
@@ -2994,7 +2997,7 @@ Now $\lambda=O(k_8)$ gives the bound, and conservation gives a
 Pooled OmpR-P and transfer complex occupancy would distinguish all states of this core.
 The \gc{364_planar_failure.md}{projection} need not describe arbitrary transients.
 
-\begin{corollary}[Directional bounds after correcting the output]
+\begin{corollary}[Directional bounds after correcting the output]\label{cor:lagchart}
 Under the same hypotheses, decreasing $\delta$ if necessary, put $J=k_8$,
 $\beta=k_{11}/(k_{10}+k_{11})$, $k_1d=1$, $k_3g=k_2d$, $k_5q=k_4g$ and $V=q+g$.
 For $L=(V+d)(a+h)+Vz+qt$ and $v=u-\beta h-\beta k_9uL$, if global asymptotic stability fails,
@@ -5858,12 +5861,16 @@ the nucleotide equations gives uniform integral bounds on their response, preser
 \Needspace{9\baselineskip}
 The next test keeps the same rate ranges but allows arbitrary values of the binding ratio $\omega$.
 
-\begin{theorem}[Slow transfer]\label{thm:slowtransfer}
+\begin{theorem}[Uniform stability at slow effective transfer]\label{thm:slowtransfer}
 Fix compact positive ranges for $k_2/k_1,k_3/k_4,k_5,k_{11}$ and positive lower bounds on $k_1,k_4$. There is a $\delta>0$
-depending only on these choices such that global convergence holds for every $m\ge0$ and all other positive rates and totals if
+depending only on these choices such that for all remaining positive rates and totals,
 \[
-          \min\left\{k_8,\frac{k_6(E+I)k_8}{k_7+k_8}\right\}<\delta .
+          \min\left\{k_8,\frac{k_6(E+I)k_8}{k_7+k_8}\right\}<\delta
 \]
+implies \gc{lean/NetSlowCoreThinUniform.lean\#L49}{global asymptotic stability}
+of the positive equilibrium. Allow every nonnegative start at $m>0$.
+At $m=0$ require $I>Y$ and the prescribed totals excluding $P_0$.
+At fixed parameters attraction is uniform on compact sets of admissible starts.
 \end{theorem}
 The threshold is uniform in $k_{10}$, so the lifetime of bound
 OmpR-P can approach zero through rapid dissociation. Section~\ref{sec:transfer}
@@ -6137,54 +6144,33 @@ controls those deviations, from vanishing supply, where rescaling the variations
 \gc{computations/verify_uniform_transfer.py}{identities}.
 
 \textbf{Independent speeds of exchange and phosphate removal.}
-The \gc{123_uniform_slow.md}{extension} proves Theorem~\ref{thm:slowtransfer} with $B/A,C/D,F,O$ in compact
-positive ranges, $A,D$ bounded away from zero and $N$ unrestricted. Write $\eta=\min\{J,b(E+I)J/(U+J)\}$. The same small $\eta$
+To prove Theorem~\ref{thm:slowtransfer}, take $P\ge1$ bounding
+$1/A,1/B,1/C,A/B,B/A,C/D,D/C,F,1/F,O,1/O$ from above.
+Write $\eta=\min\{J,b(E+I)J/(U+J)\}$. The same small $\eta$
 suffices whether binding of OmpR-P almost always leads to phosphate removal or almost always releases OmpR-P unchanged.
-Thus weak delivery of phosphate to OmpR and weak production of EnvZ-P (Section~\ref{sec:uniformslow}) are distinct sufficient
-conditions.
+Weak delivery of phosphate to OmpR and weak production of EnvZ-P (Section~\ref{sec:uniformslow})
+are distinct sufficient conditions. The \gc{123_uniform_slow.md}{earlier area proof}
+uses fast exchange clusters and \gc{computations/verify_uniform_slow.py}{algebra checks}.
+We give the \gc{396_uniform_slow.md}{Lean-verified argument} via energy estimates and a planar projection.
 
-Use units $O=1$, $k=N+1$. Adjoin the positive equilibrium to a hypothetical compact invariant core in the interior.
+Adjoin the positive equilibrium to an admissible compact invariant core.
 Put $Z=h+a+z+t$, $Q=\max Z$ (peak mobile EnvZ outside the donor pool $p+c$), $u=y+h$ and
 $M=\max(\|\Delta Z\|_\infty,\|\Delta u\|_\infty)$ in deviations from equilibrium.
 Then \gc{lean/NetSlowCorePoolTransfer.lean\#L21}{$|\Delta(Jc)|\le\eta M$}, and
 \gc{lean/NetSlowCoreSixUniform.lean\#L24}{uniform stability away from zero growth} forces $m\to0$ along failures with $\eta\to0$.
 
-If $Q$ stays bounded below, the bounded set point satisfies $Y\le P Q$ for a fixed
-\gc{lean/NetSlowCoreAdjustWindow.lean\#L20}{rate bound} $P$ chosen sufficiently large.
-For small $m,\eta$ a \gc{383_active_pool.md}{weighted maximum} cancelling binding gives
-\gc{lean/NetSlowCoreAdjustUniform.lean\#L23}{$Q\asymp mE+Jc_*\asymp a_*$}
-uniformly in exchange speeds and removal dissociation. Thus the equilibrium supply by synthesis and transfer
-controls the mobile pool even when total EnvZ is unbounded.
-Group consecutive states along $h,a,z,t$ whenever their internal exchange becomes fast.
-The group totals vary slowly because internal fluxes cancel. After normalizing by $M$, write $A_1=\Delta a/M$, $H=\Delta h/M$.
-In the limit the nucleotide equations give
-\[
- A_1 H=-\frac{d}{dt}\left(\frac12\sum_i r_i\lambda_i v_i^2\right)
-       -\sum_i r_i(v_i')^2,\qquad v_i'=H-\lambda_i v_i .
-\]
-Symmetrizing the reversible chain gives nonnegative weights $r_i$, with positive weight at some finite decay rate $\lambda_i>0$.
-Combining this identity with the output balance forces every bounded limiting deviation to vanish.
+Whenever $Y\le P Q$, enlarging the \gc{lean/NetSlowCoreAdjustWindow.lean\#L20}{rate bound} $P$
+if necessary, a \gc{383_active_pool.md}{weighted maximum} cancelling binding gives
+\gc{lean/NetSlowCoreAdjustUniform.lean\#L23}{$Q\asymp mE+Jc_*\asymp a_*$} for small $m,\eta$.
+Thus equilibrium supply by synthesis and transfer controls the mobile pool even when total EnvZ is unbounded.
 
-When $Q\to0$, the proof uses the area argument of Section~\ref{sec:scarce}. Binding perturbs the first two
-states in opposite directions. For the sensor propagator $\Phi$ the crucial estimate is
-\[
- \int_{-\infty}^t (N+1)\|\Phi(t,s)(e_h-e_a)\|\,ds\le C_0 .
-\]
-Propagating the indicator of any initial segment of $h,a,z,t$ backwards by the adjoint preserves the order of its entries.
-The first decreases at least as fast as $N+1$ times the gap to the second. Integrating and using that these indicators
-span gives the bound. This controls the binding terms even when $N$ diverges, yielding the same contradiction at a maximum
-of the weighted area. See the
-\gc{computations/verify_uniform_slow.py}{algebra checks}.
-
-\begin{theorem}[Slow transfer with independent nucleotide exchange]
-In physical units let $P\ge1$ bound
-$1/A,1/B,1/C,A/B,B/A,C/D,D/C,F,1/F,O,1/O$ from above.
+\begin{lemma}[Closed system or positive normalized reserve]
 There is a $\delta(P)>0$ such that $\eta<\delta(P)$ gives global asymptotic stability
 \gc{lean/NetSlowCoreThinClosed.lean\#L62}{at $m=0$} for $I>Y$ on the prescribed totals excluding $P_0$,
 and \gc{lean/NetSlowCoreShiftPositive.lean\#L47}{at $m>0$} from every nonnegative start
 if $N+O\le Pka_*$. Attraction is uniform on compact
 sets of admissible starts at fixed parameters.
-\end{theorem}
+\end{lemma}
 Without synthesis or dilution the free OmpR-P concentration thus converges to the set point
 even when very little ADP-bound EnvZ is available for removal. This gives no common adaptation time. At positive growth
 the equilibrium capture rate per free OmpR-P molecule can be smaller than
@@ -6243,7 +6229,7 @@ combination of these four deviations, \gc{lean/NetSlowCoreThinReconstruct.lean\#
 impossible for $R>0$ and small $d$. Transfer balance and conservation recover the remaining species.
 \end{proof}
 
-\begin{theorem}[Slow transfer relative to dilution and capture]
+\begin{lemma}[Slow transfer relative to dilution and capture]
 For the same rate bounds $P$, there are $\delta,C_0>0$ depending only on $P$
 such that at $m>0$,
 \[
@@ -6251,7 +6237,7 @@ such that at $m>0$,
 \]
 give \gc{lean/NetSlowCoreThinOffsetGlobal.lean\#L21}{global asymptotic stability}
 from every nonnegative start, uniformly on compact sets at fixed parameters.
-\end{theorem}
+\end{lemma}
 Dilution and equilibrium capture weighted by the probability of catalytic removal
 among chemical exits can jointly meet this condition even when both rates vanish
 along a family. The \gc{391_offset_global.md}{explicit comparison factor} $C_0$ does not estimate adaptation times.
@@ -6277,7 +6263,7 @@ Now $k\beta Y\le P^5$, so absorbing the $wd$ term gives
 \gc{lean/NetSlowCoreThinOffsetScale.lean\#L28}{$w<C_0\eta$}, a contradiction.
 \end{proof}
 
-\begin{theorem}[A one-dimensional reduction for slow transfer]
+\begin{lemma}[A one-dimensional reduction for slow transfer]
 For the same $P$ there are $\delta,C_1,C_3>0$ depending only on $P$ such that at $m>0$,
 \[
        \eta<\delta,\qquad (U+J\ge C_1\eta\ \text{or}\ bE\ge C_3\eta)
@@ -6286,7 +6272,7 @@ give \gc{lean/NetSlowCoreThinFreeGlobal.lean\#L23}{global asymptotic stability}
 from all nonnegative starts, with uniform attraction on compact sets at fixed parameters.
 When $\eta=J$, $b(r+p)\ge C_1\eta$ throughout every compact invariant core
 \gc{lean/NetSlowCoreThinConeGlobal.lean\#L21}{also suffices} in place of the parenthesized condition.
-\end{theorem}
+\end{lemma}
 The \gc{393_cone_global.md}{chemical exit rate} may decrease linearly with effective delivery, even with arbitrarily fast nucleotide exchange.
 The \gc{394_free_global.md}{dosage test} allows long residence in the transfer complex
 without measuring either free reactant. Its constant may be large.
@@ -6329,7 +6315,7 @@ as required by the graph proof.
 Any remaining failure would have $m,k\beta a_*,U+J,bE=O_P(\eta)$.
 Although $bI$ could still be large, the free OmpR concentration obeys a stronger constraint.
 
-\begin{theorem}[Planar obstruction with independent exchange speeds]
+\begin{lemma}[Planar obstruction with independent exchange speeds]
 Under the same rate bounds, for sufficiently small $\eta$ depending only on $P$
 and $m>0$, failure of global asymptotic stability implies that
 $(u,c)=(y+h,c)$ \gc{lean/NetSlowCoreThinPlanarCore.lean\#L21}{embeds every compact invariant core}
@@ -6338,7 +6324,7 @@ in the plane. For any two points $i,j$ of such a core,
  \gc{lean/NetSlowCoreThinLocalRate.lean\#L21}{U+J+m+b(r_i+p_j)=O_P(\eta)},\qquad
  \|\Delta(a,z,t,h)\|_1\le C(P)\eta(|\Delta u|+|\Delta c|).
 \]
-\end{theorem}
+\end{lemma}
 \begin{proof}
 If $\eta<J$, then $b(E+I)\le U+J$. Otherwise each core can be
 \gc{lean/NetSlowCoreThinLocalExit.lean\#L20}{enlarged} to include a point with $br=O_P(\eta)$.
@@ -6356,9 +6342,38 @@ of the transfer coordinate. Again a positive maximum is impossible.
 Differencing the cumulative rows gives the \gc{lean/NetSlowCoreThinPlanarGraph.lean\#L20}{claimed bound},
 and conservation recovers all other species.
 \end{proof}
-Thus total phosphorylated OmpR and the transfer complex together determine the
-state on such a core with a \gc{395_planar_core.md}{Lipschitz inverse}. This does not reconstruct arbitrary transients or exclude
-cycles in the remaining regime of Theorem~\ref{thm:slowtransfer}.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:slowtransfer}]
+Only positive growth remains. Under hypothetical failure, total phosphorylated OmpR
+and the transfer complex determine the state on every core with a
+\gc{395_planar_core.md}{Lipschitz inverse}. This restriction concerns complete
+trajectories on the core and need not describe arbitrary transients.
+
+Use the corrected output $v=u-\beta h-\beta kuL$ of Corollary~\ref{cor:lagchart}.
+The lag weights in $L$ remain bounded in terms of $P$.
+The essential point is to estimate the correction with $\lambda=\beta k$,
+while retaining the original dynamics. We obtain
+\[
+ \gc{lean/NetSlowCoreThinEffective.lean\#L34}{
+ \lambda Z=O_P(J),\qquad \lambda(u+c)=O_P(1)} .
+\]
+Indeed $\lambda Y\le P^5$, $Z=O_P(\eta Y)$, $u\le3Y$, and
+\gc{lean/NetSlowCoreThinPeak.lean\#L60}{$(J+m)c\le(F+O+m)Q$}.
+For $D_0=|\Delta u|+|\Delta c|$ the previous remainder estimate thus gives
+$|\Delta[\lambda(ah-u'L)]|=O_P(J^2D_0)$. Restoring $(1-\beta)h$ to
+$u-h-\lambda uL$ costs one more sensor difference, so
+$|\Delta v-\Delta u|=O_P(JD_0)$.
+In the transfer row use $b(r_i+p_j)=O_P(\eta)$ in place of $b(E+I)$.
+The \gc{lean/NetSlowCoreThinEffectiveSigns.lean\#L22}{directional estimates}
+therefore give a \gc{lean/NetSlowCoreThinSigns.lean\#L21}{corrected embedding}
+$(v,c)$ with diagonal upper bounds $J/4,-J/2$.
+
+Their negative sum excludes a repeated nonstationary point by the
+\gc{lean/NetSlowCoreNoLoop.lean\#L9}{Green--Jordan argument}.
+The \gc{lean/NetSlowCoreRigidity.lean\#L16}{excursion estimate} excludes
+an injective complete path as above. Thus every point is stationary, and uniqueness
+\gc{lean/NetSlowCoreThinUniform.lean\#L20}{collapses each core}.
+\end{proof}
 
 \Needspace{6\baselineskip}
 \begin{theorem}[Regulator reserve]
@@ -22317,10 +22332,9 @@ leading square-root term. It does not establish monotonicity at finite growth ra
 The amount of sensor that maximizes free OmpR-P is a dynamical prediction at every positive growth rate under
 Theorem~\ref{thm:seven}. Starting with different distributions of phosphate among the same proteins can change the transient, but
 cannot select a different final output. The same theorem allows the transfer complex to persist for a long time or to dissociate
-repeatedly before one encounter delivers phosphate. Theorem~\ref{thm:allsupply} allows arbitrary
-fixed values of the seven sensor and removal rates. Its single effective-transfer cutoff
-works even for unbounded synthesis and flux. The analytical Theorem~\ref{thm:slowtransfer}
-allows wider kinetic variation for convergence. Neither convergence nor a high delivery probability alone guarantees a large free output.
+repeatedly before one encounter delivers phosphate. Theorem~\ref{thm:slowtransfer} gives a single Lean-verified effective-transfer
+cutoff even for unbounded synthesis and flux, independently fast nucleotide exchange at fixed
+ratios and unrestricted removal-complex dissociation. It gives no common adaptation time. Neither convergence nor a high delivery probability alone guarantees a large free output.
 
 Changing inputs raise a separate question about memory. Theorem~\ref{thm:shared} gives agreement in all eight
 concentrations under shared changing growth and transfer kinetics when growth and delivery are sufficiently slow.
