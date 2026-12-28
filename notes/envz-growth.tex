@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo da77985d25e718e301d4e66e06ee7ceb937c5bc5/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 4a21aae2a23c4a7263128b8f625a374e43948e20/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -3244,6 +3244,68 @@ An equilibrium flux measurement alone does not establish it.
 The cutoff is qualitative for fixed seven rates. With a positive exit floor,
 Theorem~\ref{thm:slowfluxbound} gives an explicit cutoff uniform on compact boxes.
 The analytical convergence theorem~\ref{thm:slowtransfer} permits wider removal kinetics.
+
+\subsection*{Controlling transfer fluctuations}
+A large delivery capacity need not produce large fluctuations. We can bound the
+mean square of the transfer flux deviation using just the pools of mobile EnvZ
+and phosphorylated OmpR. Write $(k_i)=(A,B,C,D,F,b,U,J,k,N,O)$ and
+$\ell=U+J$. Relative to a reference in the prescribed class, put
+\[
+ d=\Delta c,\quad j=Jd,\quad M=\Delta(a+z+t+h),\quad u=\Delta(y+h).
+\]
+\begin{lemma}[Transfer estimate]
+For $m\ge0$ and any reference with $c'=0$, every stationary probability
+on the class satisfies
+\gc{lean/NetSlowCoreMean.lean\#L82}{$\langle j^2\rangle\le
+53\eta^2\langle M^2+u^2\rangle$}.
+\end{lemma}
+\begin{proof}
+Write $p_*,r_*$ for the reference free reactants. Conservation gives
+$d'=b[(p_*-d-M)(r_*-d-u)-p_*r_*]-(\ell+m)d$.
+For the two branches of $\eta$, respectively, use a primitive $\Phi(d)$ with derivative
+\[
+ \gc{lean/NetSlowCoreBinding.lean\#L50}{\frac{6J^2d}{\ell+m+b(p_*+r_*+|d|)}}
+ \quad\text{or}\quad
+ \gc{lean/NetSlowCoreBindSpeed.lean\#L17}{\frac{2J^2d}{\ell}}.
+\]
+Expanding and completing squares using nonnegativity of both free reactants gives
+\gc{lean/NetSlowCoreMean.lean\#L50}{$j^2+\dot\Phi\le53\eta^2(M^2+u^2)$}.
+Stationarity kills the derivative.
+\end{proof}
+
+\begin{theorem}[A conditional dissipation test]
+Take a positive equilibrium as reference. Locally write $a,z,t,h$ for deviations,
+keeping $y$ the actual free output. Set $s=y_*+u=y+h$, $\rho=ka_*/O$,
+$q=a+h$, $r_0=q+z$ and
+\begin{align*}
+ 2S&=CFq^2+BFr_0^2+BDM^2,\qquad D_3=ACFa^2+BCFz^2+BDFt^2,\\
+ W&=k(BFr_0+BDM)+ACF[\log(s/y)+\rho u/s-h/y].
+\end{align*}
+Under the growth and initial-state conventions of Theorem~\ref{thm:planarslow},
+\gc{lean/NetSlowCoreCriterion.lean\#L47}{global asymptotic stability follows}
+if on each admissible compact invariant core $y,s>0$ and some $L\ge0$,
+$\varepsilon\in\mathbb R$ give, everywhere off equilibrium,
+\[
+ Wj+L[53\eta^2(M^2+u^2)-j^2]-kD_3-ACFN h^2/y-2mkS-\varepsilon(uh)'<0.
+\]
+\end{theorem}
+\begin{proof}
+The cumulative sensor balances give
+\gc{lean/NetSlowCoreChain.lean\#L28}{$S'=(BFr_0+BDM)j-D_3-ACFah-2mS$}.
+For $V=s\log(s/y)+y-s+\rho[u-y_*\log(s/y_*)]$,
+\gc{lean/NetSlowCoreEntropy.lean\#L47}{log concavity} gives
+\gc{lean/NetSlowCoreCoupling.lean\#L28}{$V'\le[\log(s/y)+\rho u/s-h/y]j+kah-Nh^2/y$}.
+Thus the mixed terms \gc{lean/NetSlowCoreBalance.lean\#L28}{cancel} in $kS+ACF V$.
+Adding \gc{lean/NetSlowCoreCorrector.lean\#L28}{$L\Phi-\varepsilon uh$}
+bounds the derivative above by the displayed expression, where
+$(uh)'=jh-Oh^2+ka_*u^2+kyau-(ka_*+N+O+2m)uh$.
+Both extrema have zero derivative along complete paths, hence both occur at
+equilibrium. Every point is then an \gc{lean/NetSlowCoreCriterion.lean\#L17}{extremum},
+so the core is a singleton.
+\end{proof}
+The \gc{372_transfer_mean.md}{mean-square estimate} needs no flux ceiling.
+The \gc{373_storage.md}{strict inequality} still needs verification on the cores
+before it yields a new kinetic range.
 
 \page{All protein totals near equal rates}
 \label{sec:equal}
