@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 4d771a8663dca6212fce173ee4311fe200b5e389/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 1536a0a0e67d7776ae2ac876fd2c0a5d2aa09031/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -4515,17 +4515,57 @@ periodic solution would oscillate in every species.
 This strengthens the output test in Sections~\ref{sec:output}--\ref{sec:slowmodes}. A finite experimental trace that
 looks flat does not establish existence of a limit.
 
-For example, suppose $r$ settles. It is constant on the omega set.
-In the interior the $c$ equation now expresses $p$ as a linear
-combination of $c$ and its derivative. The linear balances recover the
-other deviations from $c$, and the remaining $z$ equation gives a
-nonzero constant-coefficient differential equation. A bounded solution
-on the whole line has only finitely many frequencies. At the highest
-positive frequency the balances force nonzero amplitudes in both
-$a$ and $y$. Their product produces twice that frequency in the $h$
-equation, which is impossible. The
-\gc{34_any_species.md}{eight cases} include separate arguments for the
-two complexes and the nucleotide states.
+\begin{theorem}[Finite frequency content forces stationarity]\label{thm:finitefrequency}
+At positive kinetic rates and $m\ge0$, a complete solution whose coordinates lie in a common
+finite-dimensional complex space of bounded signals on $\mathbb R$ closed under differentiation is
+\gc{lean/NetSlowCoreBoundaryFiniteMotion.lean\#L22}{stationary}. No sign or total constraints on the solution are needed.
+In particular this holds for \gc{lean/NetSlowCoreBoundaryRegular.lean\#L37}{finite sums of sinusoids}
+even with incommensurate frequencies.
+\end{theorem}
+\begin{proof}
+Boundedness on both time rays forces purely imaginary differentiation eigenvalues and excludes
+Jordan chains, since a chain would give $(a_0+a_1\tau)e^{\mu\tau}$ with $a_1\ne0$.
+In a nonconstant space choose an \gc{lean/NetSlowCoreBoundaryExtreme.lean\#L18}{extreme eigenvalue}
+$\mu$ of largest modulus. Write species letters for their coefficients at $\mu$ and set
+$s=m+\mu$, $G=s+C(s+F)/(s+D+F)$. Both binding products belong to the space by the complex balances.
+Only $\mu+\mu$ could contribute to $2\mu$, which is absent. Thus $ay=pr=0$ for the coefficients.
+The \gc{lean/NetSlowCoreBoundaryChannelZero.lean\#L10}{linear balances} give
+\[
+\begin{gathered}
+ Bz=(s+A)a+sh,\quad(B+G)z=Aa+Jc,\quad(s+D+F)t=Cz,\\
+ Ft=sp+(s+J)c,\qquad Oh=sr+(s+J)c,\qquad r+c+y+h=0 .
+\end{gathered}
+\]
+The summands of $G$ lie in the closed quadrant of $s$. Hence $|Gz|\le J|c|$ if $a=0$.
+If $y=0$, then $(s+O)h=Jc$ and
+\[
+ \left(G+\frac{Bs}{s+A}\right)z=Jc\,\frac{s(s+O)+AO}{(s+A)(s+O)} .
+\]
+The added term lies in the same quadrant and the fraction has modulus at most one by expanding squares.
+Thus the bound holds in both cases. If $p=0$, then
+$|(s+J)c|=|Ft|\le|(s+F)t|\le|Gz|\le J|c|$, forcing $c=0$.
+If $r=y=0$, then $(s+J+O)c=0$. For $r=a=0$, a nonzero $c$ would imply
+$s(B+G)=OBJ/(s+J)$, impossible by the opposite imaginary signs.
+Hence $c=0$ and \gc{lean/NetSlowCoreBoundaryPhasorZero.lean\#L11}{all coefficients vanish}.
+The kernel of coefficient extraction at $\mu$ is a smaller differentiation-invariant space still containing every species.
+Induct on dimension.
+\end{proof}
+A nonstationary periodic orbit would therefore require infinitely many harmonics in at least one species.
+The \gc{451_harmonics.md}{theorem} gives no lower bound on their amplitudes or experimental detection threshold.
+
+\textbf{Reduction for $p,r,a$.} On a complete interior limit path where one species is constant,
+use the displayed balances on time derivatives with $s=m+\partial_\tau$, clearing denominators.
+For constant $p$ or $r$ the $c$ equation gives the other reactant's derivative as
+$(s+U+J)\dot c$ divided by $b$ times the constant reactant. Recover $\dot t,\dot h,\dot z,\dot a$ successively.
+The left side of $(B+G)\dot z=A\dot a+J\dot c$ has order three or four in $\dot c$, respectively,
+and the right side has lower order. For constant $a$ we obtain
+\[
+ J\dot c=(G+B)s\dot h/B=\left[s(s+N+O)/(ka)+s+O\right]\dot h .
+\]
+The operators differ at $s=0$. In each case a nonzero constant-coefficient equation results.
+Boundedness on the whole line excludes growing and secular terms, so the balances and totals
+give finite frequency content for every coordinate. Theorem~\ref{thm:finitefrequency} now gives stationarity.
+See the \gc{34_any_species.md}{analytical reductions} for the passage from limit sets to convergence.
 
 \proofs{\gc{lean/Observability.lean\#L20}{sectorPreserved},
 \gc{lean/Observability.lean\#L27}{transferImaginary} and
