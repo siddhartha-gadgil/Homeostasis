@@ -1,0 +1,55 @@
+import NetSlowCoreBoundaryWindowExcessForm
+namespace GlobalEnvZ.Crossing.Net.SlowCore.Boundary
+open Nine Area LeanTheory.CRN.Design LeanTheory.CRN.Design.Phase Set Filter Topology
+noncomputable section
+variable {m E R s : ℝ} {k : Nine.Rates} {S : Set Species} {x p : Species}
+
+namespace Rim
+open Critical Sensor
+namespace Window
+variable {v u : Species} {d L : ℝ}
+
+namespace Excess
+variable {q M : ℝ}
+
+def Balance (k : Nine.Rates) (m E R : ℝ) (S : Set Species) (v : Species) :=
+  ∃ δ a b g n : ℝ, δ ∈ Icc 0 2 ∧ a ∈ Icc 0 1 ∧ b ∈ Icc 0 1 ∧ g ∈ Icc 0 1 ∧
+    n ∈ Icc 0 (1/20) ∧ ∀ z ∈ S, form δ a b g n (velocity k m E R z) = 0 →
+    ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ 0 < A+B+m ∧
+      A*(z 4-v 4)-B*(z 6-v 6)+m*coord (z-v) 2 = 0
+
+theorem closed (h : Hyp k E R q) (c : Core k 0 E R S)
+    (st : ∀ z ∈ S, 0 < Critical.W k z) (r : Ref k 0 E R v) :
+    Balance k 0 E R S v := by
+  have hk := h.hk
+  obtain ⟨a,t,b,l⟩ := Critical.coeff hk
+  have f := Fast.branch h.kinetic.choose_spec
+  have b1 : β k ≤ 1 := (div_le_one (add_pos (hk 9) (hk 10))).mpr (by linarith [hk 9])
+  have t1 : τ k ≤ 1 := (div_le_one (add_pos (hk 3) (hk 4))).mpr (by linarith [hk 4])
+  refine ⟨β k,0,0,1-τ k,ratio k,⟨b.le,by linarith⟩,by norm_num,by norm_num,
+    ⟨by linarith,by linarith⟩,⟨a.le,by linarith [f.1]⟩,?_⟩
+  intro z hz e
+  have drift (x : Species) :
+      form (β k) 0 0 (1-τ k) (ratio k) (velocity k 0 E R x) =
+      -(k 8*β k*x 0*(x 6-Growth.Y k)) := by
+    have w := Critical.drift (m := 0) (E := E) (R := R) hk x
+    simp [form,Critical.W,velocity,envz_field] at w ⊢
+    linarith only [w]
+  have av := drift v
+  rw [show velocity k 0 E R v = 0 from funext r.hp.2] at av
+  have out : v 6 = Growth.Y k := by
+    have ne := (mul_pos l (r.hp.1 0)).ne'
+    simpa [form,ne,(hk 8).ne',b.ne',(r.hp.1 0).ne',sub_eq_zero] using av
+  have pos := mul_pos l (Core.adp hk h.sensor c z hz (st z hz))
+  refine ⟨0,k 8*β k*z 0,le_rfl,pos.le,by simpa using pos,?_⟩
+  rw [drift] at e
+  rw [out]
+  linarith only [e]
+
+end Excess
+
+end Window
+end Rim
+#print axioms Rim.Window.Excess.closed
+end
+end GlobalEnvZ.Crossing.Net.SlowCore.Boundary
