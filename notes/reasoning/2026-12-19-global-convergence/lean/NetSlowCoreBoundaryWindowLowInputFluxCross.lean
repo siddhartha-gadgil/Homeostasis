@@ -17,8 +17,8 @@ open AllCapture
 variable {ε U c T P : ℝ}
 
 set_option maxHeartbeats 1400000 in
-theorem flux_cross (w : Rest k m E R P T L U S v) (he : 0 < E) (hr : 0 < R) (hm : 0 < m)
-    (fac : Cut.factor k ≤ 3) (bd : ∀ z ∈ S, mag5 (z-v) ≤ M)
+theorem full_cross (w : Rest k m E R P T L U S v) (he : 0 < E) (hr : 0 < R) (hm : 0 < m)
+    (bd : ∀ z ∈ S, mag5 (z-v) ≤ M)
     (limit : ∀ z ∈ S, 820*T*k 7*k 5*R ≤ k 6+k 7+k 5*z 4)
     (hu : u ∈ S) : R*|mobile (u-v)| ≤ v 3*M/40 := by
   obtain ⟨x,hx,top⟩ := w.core.compact.exists_isMaxOn ⟨u,hu⟩
@@ -38,8 +38,8 @@ theorem flux_cross (w : Rest k m E R P T L U S v) (he : 0 < E) (hr : 0 < R) (hm 
       by linarith only [w.slow,mul_le_mul_of_nonneg_left l w.pt.le],
       fl,w.out,w.hm,w.supply,w.occ,w.gain⟩
   have h := flux_peak w hm bd hz e
-  have f := flux_shape r he hm fac hz
-  have g := flux_shape r he hm fac hu
+  have f : |mobile (z-v)| ≤ 20*T*(k 7*C) := full_sensor r he (by intro e; exact (hm.ne' e).elim) hz 3 (by decide)
+  have g : |mobile (u-v)| ≤ 20*T*(k 7*C) := full_sensor r he (by intro e; exact (hm.ne' e).elim) hu 3 (by decide)
   have n := w.core.nonneg _ hz
   have tr : z 4+z 5+z 6+z 7 = R := congrFun (w.core.totals _ hz) 1
   have lo : z 4 ≤ R := by linarith only [tr,n 5,n 6,n 7]
@@ -49,6 +49,12 @@ theorem flux_cross (w : Rest k m E R P T L U S v) (he : 0 < E) (hr : 0 < R) (hm 
     mul_le_mul_of_nonneg_left g (mul_pos (w.pos 5) hr).le,
     mul_le_mul_of_nonneg_left f (mul_nonneg (w.pos 5).le (n 4)),
     mul_le_mul_of_nonneg_right lo (mul_nonneg (mul_pos (mul_pos w.pt (w.pos 7)) (w.pos 5)).le cn)]
+
+theorem flux_cross (w : Rest k m E R P T L U S v) (he : 0 < E) (hr : 0 < R) (hm : 0 < m)
+    (_fac : Cut.factor k ≤ 3) (bd : ∀ z ∈ S, mag5 (z-v) ≤ M)
+    (limit : ∀ z ∈ S, 820*T*k 7*k 5*R ≤ k 6+k 7+k 5*z 4)
+    (hu : u ∈ S) : R*|mobile (u-v)| ≤ v 3*M/40 := by
+  exact full_cross w he hr hm bd limit hu
 end LowInput
 end Window
 end Rim

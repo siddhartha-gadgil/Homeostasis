@@ -27,7 +27,7 @@ structure Bridge (k : Nine.Rates) (m E R M a b : ℝ) (S : Set Species) (v : Spe
   target : a*Growth.Y k = v 6
   wb : b ∈ Icc (0:ℝ) 1
   cancel : b*(k 6+k 7+k 5*v 3) = (1-a)*k 7
-  fac : Cut.factor k ≤ 3
+  fac : Cut.factor k ≤ 3 ∨ ∀ z ∈ S, |Critical.W k z-Critical.W k v+(z-v) 6| ≤ M/10
   bd : ∀ z ∈ S, mag5 (z-v) ≤ M
   sensor : ∀ z ∈ S, ∀ i : Fin 6, i ≤ 3 → |six (z-v) i| ≤ M/40
   cross : ∀ z ∈ S, R*|mobile (z-v)| ≤ v 3*M/40
@@ -46,8 +46,10 @@ theorem bridge_error (w : Bridge k m E R M a b S v) (hu : u ∈ S) :
   have l := critical_compare w.hk (w.core.totals _ hu) w.tv q
   have p := w.pos
   have wt := tiny_mul (show a ∈ Icc (0:ℝ) a from ⟨w.wa.1,le_rfl⟩)
-    (l.trans (show (1+Cut.factor k)*(M/40) ≤ M/10 by
-      linarith only [mul_le_mul_of_nonneg_right w.fac p.le]))
+    (show |Critical.W k u-Critical.W k v+(u-v) 6| ≤ M/10 by
+      rcases w.fac with f|f
+      · exact l.trans (by linarith only [mul_le_mul_of_nonneg_right f p.le])
+      exact f u hu)
   have bt : 1-β k ∈ Icc (0:ℝ) 1 := by
     have be : β k ≤ 1 := (div_le_one (add_pos (w.hk 9) (w.hk 10))).mpr (by linarith [w.hk 9])
     constructor <;> linarith [be,(Critical.coeff w.hk).2.2.1]

@@ -54,7 +54,8 @@ theorem bridge_build (w : TransferWindow k E R H P T) (hm : 0 < m)
   have ph := one_pos.trans_le w.unit
   refine ⟨a,b,hk,hm,hs,hp,tp,mp,⟨ap,al⟩,div_mul_cancel₀ _ (Growth.Y_pos hk).ne',
     ⟨bn,bu⟩,div_mul_cancel₀ _ p.ne',?_,bd,?_,?_⟩
-  · unfold Cut.factor
+  · left
+    unfold Cut.factor
     linarith only [w.ratio_le,be]
   · intro z hz i hi
     apply (g z hz i hi).trans

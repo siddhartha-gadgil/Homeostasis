@@ -54,7 +54,7 @@ theorem signed_build (w : SignedClock k E R P T) (hm : 0 < m)
     unfold Cut.factor
     linarith only [w.ratio_le,be]
   refine ⟨a,b,hk,hm,hs,hp,tp,mp,⟨ap,al⟩,div_mul_cancel₀ _ (Growth.Y_pos hk).ne',
-    ⟨bn,bu⟩,div_mul_cancel₀ _ p.ne',fac,?_⟩
+    ⟨bn,bu⟩,div_mul_cancel₀ _ p.ne',.inl fac,?_⟩
   obtain ⟨_,j,r⟩ := w.times hm mild
   obtain ⟨_,l,o,g⟩ := rest_gain w.toClock hp w.he hm.le j r
   have f : Rest k m E R P T (k 7*M) (M+R) S v := by

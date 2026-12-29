@@ -17,11 +17,10 @@ open AllCapture
 variable {ε U c T P : ℝ}
 
 
-theorem supply_time (w : Clock k P T) (hm : 0 < m) (hn : 0 < η)
-    (slow : 1000*T*η ≤ 1) (high : 8*η ≤ m) :
+theorem supply_time_bound (w : Clock k P T) (hm : 0 < m) (hn : 0 < η)
+    (slow : 1000*T*η ≤ 1) :
     1000*η ≤ k 10 ∧ 1000*η ≤ input k ∧
-    supplyCost k m*η ≤ input k*η + m*input k/500 ∧
-    supplyCost k m*η ≤ m*input k := by
+    supplyCost k m*η ≤ input k*η + m*input k/500 := by
   have d := add_pos (w.pos 3) (w.pos 4)
   have f := w.pos 4
   have ip : 0 < input k := div_pos (mul_pos (w.pos 2) f) d
@@ -45,6 +44,15 @@ theorem supply_time (w : Clock k P T) (hm : 0 < m) (hn : 0 < η)
     linarith only [mul_le_mul_of_nonneg_right t hn.le,
       mul_le_mul_of_nonneg_right a (mul_pos f hm).le,
       mul_le_mul_of_nonneg_right b (mul_pos hm ip).le]
+  exact ⟨c,a,j⟩
+
+theorem supply_time (w : Clock k P T) (hm : 0 < m) (hn : 0 < η)
+    (slow : 1000*T*η ≤ 1) (high : 8*η ≤ m) :
+    1000*η ≤ k 10 ∧ 1000*η ≤ input k ∧
+    supplyCost k m*η ≤ input k*η + m*input k/500 ∧
+    supplyCost k m*η ≤ m*input k := by
+  obtain ⟨c,a,j⟩ := supply_time_bound w hm hn slow
+  have ip : 0 < input k := div_pos (mul_pos (w.pos 2) (w.pos 4)) (add_pos (w.pos 3) (w.pos 4))
   exact ⟨c,a,j,by linarith only [j,mul_le_mul_of_nonneg_right high ip.le,mul_pos hm ip]⟩
 end LowInput
 end Window
