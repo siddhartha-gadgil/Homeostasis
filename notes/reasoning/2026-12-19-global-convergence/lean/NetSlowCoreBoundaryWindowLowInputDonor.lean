@@ -15,7 +15,7 @@ variable {η M H δ a b g n : ℝ}
 
 structure Budget (k : Nine.Rates) (m E η σ L : ℝ) (S : Set Species) (v : Species) : Prop where
   load : k 8*v 6 ≤ η*(k 9+k 10+m)
-  gain : 1000*η*k 8*E ≤ k 9+k 10
+  gain : Margin k η
   exchange : 100*σ*k 1 ≤ k 0
   donor : ∀ z ∈ S, k 5*z 3 ≤ L
   complex : input k+2*L ≤ σ*k 7

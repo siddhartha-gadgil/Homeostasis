@@ -19,7 +19,7 @@ structure Limits (k : Nine.Rates) (E η ε U : ℝ) : Prop where
   one : η ≤ 1/100
   load : ratio k ≤ η
   exit : input k ≤ η*k 10
-  gain : 1000*η*k 8*E ≤ k 9+k 10
+  gain : Margin k η
   select : min (k 2) (k 4) ≤ η*(k 3+k 4)
   exchange : 100*η*k 1 ≤ k 0
   complex : input k+2*(k 5*U) ≤ η*k 7

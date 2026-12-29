@@ -21,13 +21,12 @@ theorem weak_removal (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) {Y : ℝ} (
       ∀ m, 0 ≤ m → Cut.ClassGlobal (branch k C D F K) m E R := by
   obtain ⟨ρ,rp,a,pa,h⟩ := branch_cutoff hk he hy
   obtain ⟨s,sp,j⟩ := joint_cutoff hk he hr hy
-  refine ⟨min (k 8) s,lt_min (hk 8) sp,min a (s*ρ),lt_min pa (mul_pos sp rp),?_⟩
+  refine ⟨s,sp,min a (s*ρ),lt_min pa (mul_pos sp rp),?_⟩
   intro C D F K cp dp fp kp kb bd
-  obtain ⟨ka,ks⟩ := le_min_iff.mp kb
   obtain ⟨qa,qs⟩ := le_min_iff.mp bd
   by_cases sel : min C F/(D+F) ≤ ρ
-  · exact h C D F K cp dp fp kp ka qa sel
-  apply j C D F K cp dp fp kp _ ks
+  · exact h C D F K cp dp fp kp qa sel
+  apply j C D F K cp dp fp kp _ kb
   have den := add_pos dp fp
   have lt := (lt_div_iff₀ den).mp (lt_of_not_ge sel)
   apply le_of_mul_le_mul_right _ fp

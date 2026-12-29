@@ -33,9 +33,13 @@ structure Assumptions (k : Nine.Rates) (m E R η : ℝ) (S : Set Species) (v : S
   stock : m = 0 → ∀ z ∈ S, 0 < Critical.W k z
   ref : Ref k m E R v
 
+def Margin (k : Nine.Rates) (η : ℝ) : Prop :=
+  4000*η*(k 9+3*k 10) ≤ min (k 9) (k 10)
+
 def Row (k : Nine.Rates) (m E R η : ℝ) (S : Set Species) (v : Species) :=
   ∃ δ a b g n : ℝ, δ ∈ Icc 0 (1+η) ∧ a ∈ Icc 0 1 ∧ b ∈ Icc 0 1 ∧ g ∈ Icc 0 (1-τ k) ∧
-    n ∈ Icc 0 η ∧ ∀ z ∈ S, ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ 0 < A+B+m ∧
+    n ∈ Icc 0 η ∧
+    (Margin k η → m ≤ 2*k 10 → δ ∈ Icc (1000*η) (1-1000*η)) ∧ ∀ z ∈ S, ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ 0 < A+B+m ∧
       A*(z 4-v 4)-B*(z 6-v 6)+m*coord (z-v) 2 = form δ a b g n (velocity k m E R z)
 
 theorem static_row (hk : ∀ i, 0 < k i) (f : ratio k ≤ η) (ep : 0 < η) (he : 0 < E) (c : Core k 0 E R S)
@@ -45,7 +49,12 @@ theorem static_row (hk : ∀ i, 0 < k i) (f : ratio k ≤ η) (ep : 0 < η) (he 
   have b1 : β k ≤ 1 := (div_le_one (add_pos (hk 9) (hk 10))).mpr (by linarith [hk 9])
   have t1 : τ k ≤ 1 := (div_le_one (add_pos (hk 3) (hk 4))).mpr (by linarith [hk 4])
   refine ⟨β k,0,0,1-τ k,ratio k,⟨b.le,by linarith⟩,by norm_num,by norm_num,
-    ⟨by linarith,by linarith⟩,⟨a.le,by linarith [f]⟩,?_⟩
+    ⟨by linarith,by linarith⟩,⟨a.le,by linarith [f]⟩,?_,?_⟩
+  · intro h _
+    obtain ⟨a,b⟩ := le_min_iff.mp h
+    have t : β k*(k 9+k 10) = k 10 := div_mul_cancel₀ _ (add_pos (hk 9) (hk 10)).ne'
+    constructor <;> apply le_of_mul_le_mul_right _ (add_pos (hk 9) (hk 10)) <;>
+      linarith only [a,b,t,mul_pos ep (hk 10),hk 9,hk 10]
   intro z hz
   have drift (x : Species) :
       form (β k) 0 0 (1-τ k) (ratio k) (velocity k 0 E R x) =
@@ -63,7 +72,7 @@ theorem static_row (hk : ∀ i, 0 < k i) (f : ratio k ≤ η) (ep : 0 < η) (he 
   rw [drift,out]
   ring
 
-set_option maxHeartbeats 1200000 in
+set_option maxHeartbeats 3000000 in
 theorem balance (h : Assumptions k m E R η S v) : Row k m E R η S v := by
   have c := h.core
   have r := h.ref
@@ -102,7 +111,24 @@ theorem balance (h : Assumptions k m E R η S v) : Row k m E R η S v := by
     linarith only [bound,mul_nonneg z.hs (sub_nonneg.mpr z.lg)]
   refine ⟨d,s*t,s*t*j,l+(1-s)*(γ-l),(1-s)*n,⟨z.hd,d2⟩,⟨a,a1⟩,
     ⟨mul_nonneg a z.hj,b1⟩,g,⟨mul_nonneg (sub_nonneg.mpr z.s1) pn.le,
-      by linarith only [low,mul_nonneg z.hs pn.le]⟩,?_⟩
+      by linarith only [low,mul_nonneg z.hs pn.le]⟩,?_,?_⟩
+  · intro marg small
+    obtain ⟨u,vv⟩ := le_min_iff.mp marg
+    have de := z.drift R ![0,0,0,0,0,0,0,E] (by simp)
+    norm_num [balancedRow,Driven.mixed,Driven.residual,velocity,envz_field] at de
+    have lower : k 10-η*m ≤ d*(k 9+k 10+m) := by
+      apply le_of_mul_le_mul_right _ h.he
+      change loadRatio k m ≤ η at low
+      linarith only [de,mul_le_mul_of_nonneg_right low (mul_pos hm h.he).le,
+        mul_nonneg (mul_nonneg z.hs z.hn₀.le) (mul_pos hm h.he).le,
+        mul_pos hm (r.hp.1 3),mul_pos hm (r.hp.1 5),mul_pos hm (r.hp.1 6),mul_pos hm (r.hp.1 7)]
+    constructor
+    · apply le_of_mul_le_mul_right _ (add_pos (add_pos (hk 9) (hk 10)) hm)
+      linarith only [vv,lower,mul_le_mul_of_nonneg_left small h.ep.le,mul_pos h.ep (hk 9),mul_pos h.ep (hk 10),hk 10]
+    apply le_of_mul_le_mul_right _ (add_pos (add_pos (hk 9) (hk 10)) hm)
+    linarith only [u,z.cost,mul_le_mul_of_nonneg_right z.s1 z.hw.le,z.wc,
+      mul_le_mul_of_nonneg_right z.lg (hk 2).le,cap,h.exit,hm,
+      mul_le_mul_of_nonneg_left small h.ep.le,mul_pos h.ep (hk 9),mul_pos h.ep (hk 10),hk 9]
   intro x hx
   have non := c.nonneg _ hx
   have ap := mul_nonneg (mul_nonneg (mul_nonneg a z.hj) (hk 5).le) (non 3)

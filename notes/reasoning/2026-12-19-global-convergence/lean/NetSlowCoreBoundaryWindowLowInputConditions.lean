@@ -22,7 +22,7 @@ theorem joint_cutoff (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) {Y : ℝ} (
     ∃ s > 0, ∀ C D F K, 0 < C → 0 < D → 0 < F → 0 < K →
       C ≤ s → K ≤ s → Growth.Y (branch k C D F K) ≤ Y →
       ∀ m, 0 ≤ m → Cut.ClassGlobal (branch k C D F K) m E R := by
-  obtain ⟨ε,η,_,ep,p,_,one,room,lim,_,_,_,_⟩ := choose_scales hk he hy
+  obtain ⟨ε,η,_,ep,p,_,one,room,lim,_,cap,_,_⟩ := choose_scales hk he hy
   have h0 := hk 0
   have h9 := hk 9
   have h1 := hk 1
@@ -59,14 +59,13 @@ theorem joint_cutoff (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) {Y : ℝ} (
       100*c*R < ε*(k 9+k 10) ∧
       20000*c*k 0 < ε^2*k 7*k 1 ∧
       400000*c*k 0*(k 6+k 7) < ε^3*k 7*k 5*E*k 1 ∧
-      1000*η*c*E < k 9+k 10 ∧
       20*c*(E+R) < η*(k 9+k 10) := by
     repeat' apply Filter.Eventually.and
     all_goals
       exact ContinuousAt.eventually_lt (by fun_prop) (by fun_prop)
         (by try simp only [mul_zero,zero_mul,zero_add]
             first | exact x | exact y | positivity)
-  obtain ⟨s,ps,b0,b1,b3,b4,b5,b6,b8,b9,b10,b11,b12,b13,b14,b15,b16,b17,b18,b19,b20⟩ := positive_choice small
+  obtain ⟨s,ps,b0,b1,b3,b4,b5,b6,b8,b9,b10,b11,b12,b13,b14,b15,b16,b17,b18,b20⟩ := positive_choice small
   refine ⟨s,ps,?_⟩
   intro C D F K cp dp fp kp cs ks bd m hm
   let c := C*F/(D+F)
@@ -107,8 +106,6 @@ theorem joint_cutoff (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) {Y : ℝ} (
     exact lt_of_le_of_lt (by gcongr) b17
   have a18 : 400000*c*k 0*(k 6+k 7) < ε^3*k 7*k 5*E*k 1 := by
     exact lt_of_le_of_lt (by gcongr) b18
-  have a19 : 1000*η*K*E < k 9+k 10 := by
-    exact lt_of_le_of_lt (by gcongr) b19
   have a20 : 20*K*(E+R) < η*(k 9+k 10) := by
     exact lt_of_le_of_lt (by gcongr) b20
   have pos : ∀ i, 0 < branch k C D F K i := by
@@ -162,8 +159,7 @@ theorem joint_cutoff (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) {Y : ℝ} (
     exact (div_le_iff₀ h1).mpr a5.le
   · rw [inp]
     simpa [branch,vary,replaceRates,Mobile.capture,Function.update] using a6.le
-  · norm_num [branch,vary,replaceRates,Mobile.capture,Function.update]
-    exact a19.le
+  · simpa [Margin,branch,vary,replaceRates,Mobile.capture,Function.update] using cap
   · norm_num [branch,vary,replaceRates,Mobile.capture,Function.update]
     exact a20.le
   · norm_num [branch,vary,replaceRates,Mobile.capture,Function.update]

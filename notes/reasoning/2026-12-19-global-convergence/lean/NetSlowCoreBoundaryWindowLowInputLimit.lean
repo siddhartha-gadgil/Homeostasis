@@ -47,7 +47,7 @@ theorem branch_eq (k : Nine.Rates) (C D K : ℝ) :
 set_option maxHeartbeats 5000000 in
 theorem branch_limit (hk : ∀ i, 0 < k i) (he : 0 < E) {Y : ℝ} (hy : Y < R) :
     ∃ ρ > 0, ∀ᶠ c in 𝓝 (0:ℝ), ∀ C D F K, 0 < C → 0 < D → 0 < F → 0 < K →
-      K ≤ k 8 → C*F/(D+F) = c → min C F/(D+F) ≤ ρ →
+      C*F/(D+F) = c → min C F/(D+F) ≤ ρ →
       Growth.Y (branch k C D F K) ≤ Y →
       ∀ m, 0 ≤ m → Cut.ClassGlobal (branch k C D F K) m E R := by
   obtain ⟨ε,η,U,ep,p,up,one,room,lim,ex,cap,x,y⟩ := choose_scales hk he hy
@@ -77,7 +77,7 @@ theorem branch_limit (hk : ∀ i, 0 < k i) (he : 0 < E) {Y : ℝ} (hy : Y < R) :
   refine ⟨min (ε/100) η,lt_min (by positivity) p,?_⟩
   filter_upwards [small] with c hc
   obtain ⟨a0,a1,a3,a4,a5,a6,a8,a9,a10,a11,a12,a13,a14⟩ := hc
-  intro C D F K cp dp fp kp kle link sel bd m hm
+  intro C D F K cp dp fp kp link sel bd m hm
   have pos : ∀ i, 0 < branch k C D F K i := by
     intro i
     by_cases hf : i = 4
@@ -119,8 +119,7 @@ theorem branch_limit (hk : ∀ i, 0 < k i) (he : 0 < E) {Y : ℝ} (hy : Y < R) :
     exact (div_le_iff₀ h1).mpr a5.le
   · rw [inp]
     simpa [branch,vary,replaceRates,Mobile.capture,Function.update] using a6.le
-  · norm_num [branch,vary,replaceRates,Mobile.capture,Function.update]
-    linarith only [cap,mul_le_mul_of_nonneg_right kle (mul_pos p he).le]
+  · simpa [Margin,branch,vary,replaceRates,Mobile.capture,Function.update] using cap
   · norm_num [branch,vary,replaceRates,Mobile.capture,Function.update]
     exact min_le_iff.mp (sm.trans (mul_le_mul_of_nonneg_right (min_le_right _ _) den.le))
   · simpa [branch,vary,replaceRates,Mobile.capture,Function.update] using ex
@@ -147,11 +146,11 @@ theorem ratio_limit (hk : ∀ i, 0 < k i) (he : 0 < E) {Y : ℝ} (hy : Y < R) :
   have t : Tendsto (fun c : ℝ => c*k 4) (𝓝 0) (𝓝 0) := by
     simpa using (tendsto_id (α:=ℝ) (x:=𝓝 0)).mul_const (k 4)
   filter_upwards [t.eventually l,gt_mem_nhds rp] with c hc cr
-  intro C D K cp dp kp kle link
+  intro C D K cp dp kp _ link
   have q : C*k 4/(D+k 4) = c*k 4 := by rw [← link,div_mul_eq_mul_div]
   have sel : min C (k 4)/(D+k 4) ≤ ρ := by
     exact (div_le_div_of_nonneg_right (min_le_left _ _) (add_pos dp (hk 4)).le).trans (link.le.trans cr.le)
-  simpa only [branch_eq] using hc C D (k 4) K cp dp (hk 4) kp kle q sel
+  simpa only [branch_eq] using hc C D (k 4) K cp dp (hk 4) kp q sel
 
 theorem parameter_limit (hk : ∀ i, 0 < k i) (he : 0 < E) {Y : ℝ} (hy : Y < R) :
     ∀ᶠ c in 𝓝 (0:ℝ), 0 < c → ∀ K, 0 < K → K ≤ k 8 →

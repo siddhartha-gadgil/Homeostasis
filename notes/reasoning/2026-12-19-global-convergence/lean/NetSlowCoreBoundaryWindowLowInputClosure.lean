@@ -21,7 +21,7 @@ structure NarrowLimits (k : Nine.Rates) (E R η σ ε U : ℝ) : Prop where
   one : η ≤ 1/100
   load : ratio k ≤ η
   exit : input k ≤ η*k 10
-  gain : 1000*η*k 8*E ≤ k 9+k 10
+  gain : Margin k η
   weak : 100*k 2 ≤ η*k 0 ∧ 100*k 2 ≤ η*k 10
   exchange : 100*σ*k 1 ≤ η*k 0
   sp : 0 < σ

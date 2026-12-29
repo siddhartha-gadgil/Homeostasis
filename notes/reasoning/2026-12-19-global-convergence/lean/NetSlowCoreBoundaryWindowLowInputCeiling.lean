@@ -20,7 +20,7 @@ open Mobile
 set_option maxHeartbeats 8000000 in
 theorem narrow_cutoff (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R)  :
     ∃ Y > 0, ∃ s > 0, ∀ C D F K, 0 < C → 0 < D → 0 < F → 0 < K →
-      C ≤ s → K ≤ k 8 → Growth.Y (branch k C D F K) ≤ Y →
+      C ≤ s → Growth.Y (branch k C D F K) ≤ Y →
       ∀ m, 0 ≤ m → Cut.ClassGlobal (branch k C D F K) m E R := by
   obtain ⟨ε,η,_,ep,p,_,one,room,lim,_,cap,_,_⟩ := choose_scales hk he (show R/2 < R by linarith)
   have h0 := hk 0
@@ -66,7 +66,7 @@ theorem narrow_cutoff (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R)  :
             first | exact x | exact y | positivity)
   obtain ⟨s,ps,b0,b1,b3,b4,b5,b6,b8,b9,b10,b11,b12,b13,b14,b15,b16,b17,b18,b19,b20⟩ := positive_choice small
   refine ⟨ε*R/204,by positivity,s,ps,?_⟩
-  intro C D F K cp dp fp kp cs ks bd m hm
+  intro C D F K cp dp fp kp cs bd m hm
   have bd' : Growth.Y (branch k C D F K) ≤ R/2 := by linarith only [bd,mul_le_mul_of_nonneg_right one hr.le,hr]
   let c := C*F/(D+F)
   have link : C*F/(D+F) = c := rfl
@@ -164,8 +164,7 @@ theorem narrow_cutoff (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R)  :
     exact (div_le_iff₀ h1).mpr a5.le
   · rw [inp]
     simpa [branch,vary,replaceRates,Mobile.capture,Function.update] using a6.le
-  · norm_num [branch,vary,replaceRates,Mobile.capture,Function.update]
-    linarith only [cap,mul_le_mul_of_nonneg_right ks (mul_pos p he).le]
+  · simpa [Margin,branch,vary,replaceRates,Mobile.capture,Function.update] using cap
   · norm_num [branch,vary,replaceRates,Mobile.capture,Function.update]
     exact ⟨a19.le,a20.le⟩
   · norm_num [branch,vary,replaceRates,Mobile.capture,Function.update]

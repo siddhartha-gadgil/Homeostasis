@@ -14,17 +14,17 @@ open Excess Loose Driven
 variable {η M H δ a b g n : ℝ}
 
 theorem branch_cutoff (hk : ∀ i, 0 < k i) (he : 0 < E) {Y : ℝ} (hy : Y < R) :
-    ∃ ρ > 0, ∃ q > 0, ∀ C D F K, 0 < C → 0 < D → 0 < F → 0 < K → K ≤ k 8 →
+    ∃ ρ > 0, ∃ q > 0, ∀ C D F K, 0 < C → 0 < D → 0 < F → 0 < K →
       C*F/(D+F) ≤ q → min C F/(D+F) ≤ ρ → Growth.Y (branch k C D F K) ≤ Y →
       ∀ m, 0 ≤ m → Cut.ClassGlobal (branch k C D F K) m E R := by
   obtain ⟨ρ,p,l⟩ := branch_limit hk he hy
   obtain ⟨a,pa,le⟩ := Metric.eventually_nhds_iff.mp l
   refine ⟨ρ,p,a/2,half_pos pa,?_⟩
-  intro C D F K cp dp fp kp kb bd
+  intro C D F K cp dp fp kp bd
   have j : dist (C*F/(D+F)) 0 < a := by
     rw [Real.dist_eq,sub_zero,abs_of_pos (div_pos (mul_pos cp fp) (add_pos dp fp))]
     linarith
-  exact le j C D F K cp dp fp kp kb rfl
+  exact le j C D F K cp dp fp kp rfl
 
 def multiplier (k : Nine.Rates) := k 0*(k 9+k 10)/(k 1*k 8*k 10)
 
@@ -40,7 +40,7 @@ theorem low_flux (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R) :
   refine ⟨ρ,p,min a (R/2/multiplier k),lt_min pa (div_pos (half_pos hr) h),?_⟩
   intro C D F cp dp fp bd sel
   obtain ⟨le,x⟩ := le_min_iff.mp bd
-  apply l C D F _ cp dp fp (hk 8) le_rfl le sel
+  apply l C D F _ cp dp fp (hk 8) le sel
   have e : Growth.Y (branch k C D F (k 8)) = C*F/(D+F)*multiplier k := by
     norm_num [Growth.Y,envzACRValue,branch,vary,replaceRates,Mobile.capture,Function.update,multiplier]
     simp only [div_eq_mul_inv,mul_inv_rev]
@@ -76,12 +76,10 @@ theorem prescribed_flux (hk : ∀ i, 0 < k i) (he : 0 < E) {y₀ y₁ : ℝ}
   have p := multiplier_pos hk
   refine ⟨ρ,rp,min a (y₀/multiplier k),lt_min pa (div_pos lo p),?_⟩
   intro C D F cp dp fp le sel y hy K
-  obtain ⟨ca,cy⟩ := le_min_iff.mp le
+  obtain ⟨ca,_⟩ := le_min_iff.mp le
   have py := lo.trans_le hy.1
   have b := div_pos (mul_pos cp fp) (add_pos dp fp)
   have kp : 0 < K := div_pos (mul_pos (hk 8) (mul_pos b p)) py
-  have kb : K ≤ k 8 := (div_le_iff₀ py).mpr
-    (mul_le_mul_of_nonneg_left (((le_div_iff₀ p).mp cy).trans hy.1) (hk 8).le)
   have eq : Growth.Y (branch k C D F K) = y := by
     have h0 := hk 0
     have h1 := hk 1
@@ -90,7 +88,7 @@ theorem prescribed_flux (hk : ∀ i, 0 < k i) (he : 0 < E) {y₀ y₁ : ℝ}
     have h10 := hk 10
     norm_num [Growth.Y,envzACRValue,branch,vary,replaceRates,Mobile.capture,Function.update,K,multiplier]
     field_simp
-  exact ⟨kp,eq,h C D F K cp dp fp kp kb ca sel (eq.le.trans hy.2)⟩
+  exact ⟨kp,eq,h C D F K cp dp fp kp ca sel (eq.le.trans hy.2)⟩
 
 end LowInput
 end Window
