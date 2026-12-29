@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 5079d79a4002fed7e3eca87e3bb43670c639cddf/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo ad775f1ea7dc4522a419f48a39271d9221cf9e09/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5217,23 +5217,58 @@ inequality forces strict decrease at any nonzero maximum, contradicting stationa
 there along a complete orbit. Hence \gc{lean/NetSlowCoreBoundaryWindowCriterion.lean\#L12}{only the equilibrium remains}.
 \end{proof}
 
-\begin{corollary}[Transient expansion with global attraction]
-For the preceding expanding plane's rates, $23\le E\le24$ and $24\le I\le25$,
-\gc{lean/NetSlowCoreBoundaryWindowExample.lean\#L22}{global asymptotic stability}
-holds at every $m\ge0$ with the same initial conditions. This includes the
-\gc{lean/NetSlowCoreBoundaryWindowExample.lean\#L47}{exact totals of the expanding state}.
-\end{corollary}
+\begin{theorem}[Fast ADP capture and catalytic exits]
+Let $I\ge E>0$ and all eleven rates be positive. Suppose for some $\lambda>0$
+we have the \gc{lean/NetSlowCoreBoundaryWindowFastRates.lean\#L15}{kinetic comparisons}
+\[
+ \max(A,C,F,U)\le\lambda,\qquad 2C\le D+F\le3\lambda,\qquad
+ N\le40\lambda,\qquad \min(B,J,O,bE,kE)\ge20\lambda .
+\]
+Then the positive equilibrium is
+\gc{lean/NetSlowCoreBoundaryWindowFastGlobal.lean\#L15}{globally asymptotically stable}
+at every dilution. Allow all nonnegative starts at positive growth. At zero growth
+$I>Y$ follows automatically, and we prescribe the totals and exclude the absorbing
+corner. Attraction is uniform on compact sets of admissible starts at fixed parameters.
+\end{theorem}
 \begin{proof}
-Take $(d,L,P)=(1/40,1,4)$ and weights $(34,37,200,197,104,48)$.
-The \gc{lean/NetSlowCoreBoundaryWindowReference.lean\#L16}{equilibrium balances}
-give $20c_*,20h_*\le t_*\le6/5$ and $y_*\le1$, hence $r_*\ge22$ and $p_*\le1$.
-If $a_*+m<18$, then $20z_*=a_*+m(a_*+h_*)\le a_*+20m$,
-forcing $E<23$ by sensor conservation. Thus $a_*+m\ge18$ and
-\gc{lean/NetSlowCoreBoundaryWindowExample.lean\#L17}{all six tests pass}.
+We have $\alpha\le1/40$, $\beta\ge1/3$ and
+\gc{lean/NetSlowCoreBoundaryWindowFastRates.lean\#L44}{$\beta Y\le E/800$}.
+Take $(d,L,P)=(1/40,E/20,3E/20)$. The donor bound applies since
+$bP\ge D+F$ and $I-L-(1+\alpha+d)E+P\ge I/20\ge UI/(U+J)$.
+The same lower bound for $r$ gives $y\le11E/10$ by conservation, so in the
+fourth comparison row we may use $\ell=11kE/10$ even for unbounded $I/E$.
+
+Set $\theta=B/(B+m)$. From $Bz_*=Aa_*+m(a_*+h_*)$ and
+$(D+F+m)t_*=Cz_*$, then balancing phosphate delivery and removal, we get
+\[
+ \gc{lean/NetSlowCoreBoundaryWindowFastFlux.lean\#L16}{20t_*\le a_*+h_*},
+ \qquad 20\max(c_*,h_*)\le t_*,\qquad ka_*y_*\le3\lambda t_* .
+\]
+Thus $ky_*\le\lambda/5$, $y_*\le E/100$ and $r_*\ge19E/20$.
+Now $bp_*r_*\le\lambda(t_*+c_*)$ gives $p_*\le E/100$.
+Hence $a_*+z_*\ge9E/10$, and the $z_*$ identity with $10(a_*+h_*)\le11a_*$
+gives \gc{lean/NetSlowCoreBoundaryWindowFastReserve.lean\#L24}{$a_*\ge4\theta E/5$}.
+
+Use weights $(15,81/5,100,100-6\theta/5,49\theta,22)$, scaling the fifth
+weight and the gap between the third and fourth with the ADP-bound reserve.
+Since $22F-m(100-6\theta/5)\le22\lambda\theta$, the
+\gc{lean/NetSlowCoreBoundaryWindowFastCost.lean\#L18}{fourth row} is at most
+\[
+ -82k(4\theta E/5)+(251/5)\theta k(11E/10)+(6/5)\theta(40\lambda)+22\lambda\theta<0 .
+\]
+Substitution gives the \gc{lean/NetSlowCoreBoundaryWindowFastRows.lean\#L16}{remaining strict inequalities}.
 \end{proof}
-At comparable protein abundances the large initial EnvZ-P pool can support
-transient expansion but cannot recur above $P=4$. The \gc{471_donor_window.md}{example}
-uses fast ADP binding, transfer catalysis and catalytic removal without experimental calibration.
+
+For the expanding-plane rates take $\lambda=1$. This covers
+\gc{lean/NetSlowCoreBoundaryWindowFastGlobal.lean\#L43}{every $I\ge E\ge20$},
+including the \gc{lean/NetSlowCoreBoundaryWindowExample.lean\#L47}{exact totals of the expanding state}.
+Thus transient expansion coexists with global attraction. The initial high EnvZ-P
+level cannot recur above $3E/20$.
+The \gc{472_fast_window.md}{comparisons} allow all eleven rates to vary independently
+in an open region. They place ADP capture and both catalytic exits on a faster
+time scale than phosphate addition. The association tests use total EnvZ as a
+scale without assuming abundant free reactants. The twentyfold separation is
+sufficient and has no joint experimental calibration here.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
