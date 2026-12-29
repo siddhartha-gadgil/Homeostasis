@@ -16,7 +16,7 @@ variable {η M H δ a b g n : ℝ}
 open AllCapture
 variable {ε U c T P : ℝ}
 
-theorem rest_response (w : Rest k E R P T L M S v) (big : 8*(P*L) ≤ v 0)
+theorem rest_response (w : Rest k m E R P T L M S v) (big : 8*(P*L) ≤ v 0)
     (side : c = 1 ∨ c = -1) (bd : ∀ z ∈ S, |z 6-v 6| ≤ U) :
     ∃ H, 0 ≤ H ∧ (c = -1 → H ≤ v 7) ∧
       (k 9+k 10)*H ≤ k 8*v 6*(P*L)+2*k 8*v 0*U ∧
@@ -30,10 +30,10 @@ theorem rest_response (w : Rest k E R P T L M S v) (big : 8*(P*L) ≤ v 0)
   have dn := mul_nonneg w.pp.le w.ln
   have g := directed_product (w.core.nonneg _ hz 6) (w.hp.1 0) dn (by linarith only [big,dn])
     side (show c*(z 0-v 0) ≤ P*L by linarith only [l z hz]) (bd z hz)
-  linarith only [e,mul_le_mul_of_nonneg_left g (w.pos 8).le]
+  linarith only [e,mul_nonneg w.hm n,mul_le_mul_of_nonneg_left g (w.pos 8).le]
 
 set_option maxHeartbeats 1800000 in
-theorem rest_large (w : Rest k E R P T L M S v) (big : 8*(P*L) ≤ v 0)
+theorem rest_large (w : Rest k m E R P T L M S v) (big : 8*(P*L) ≤ v 0)
     (side : c = 1 ∨ c = -1) (hu : u ∈ S) (i : Fin 6) (hi : i ≤ 3) :
     c*six (u-v) i ≤ 2*T*L := by
   obtain ⟨z,hz,s,sign,bd,j,f⟩ := rest_output w
@@ -41,7 +41,7 @@ theorem rest_large (w : Rest k E R P T L M S v) (big : 8*(P*L) ≤ v 0)
   have un : 0 ≤ U := (abs_nonneg _).trans (bd z hz)
   obtain ⟨H,n,neg,g,l,_⟩ := rest_response w big sign bd
   have dn := mul_nonneg w.pp.le w.ln
-  have a := (rest_gain w).2.2
+  have a := And.intro w.occ w.gain
   have o := mul_le_mul_of_nonneg_right w.bounds.2 w.ln
   have d : 0 ≤ H+2*(P*L) := by linarith only [n,dn]
   have sm : s = -1 → 2*(H+2*(P*L)) ≤ v 0 := by

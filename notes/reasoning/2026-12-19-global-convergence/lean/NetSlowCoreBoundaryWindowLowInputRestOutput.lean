@@ -16,7 +16,7 @@ variable {η M H δ a b g n : ℝ}
 open AllCapture
 variable {ε U c T P : ℝ}
 
-theorem rest_output (w : Rest k E R P T L M S v) :
+theorem rest_output (w : Rest k m E R P T L M S v) :
     ∃ u ∈ S, ∃ c : ℝ, (c = 1 ∨ c = -1) ∧
       (∀ z ∈ S, |z 6-v 6| ≤ -(c*(u 6-v 6))) ∧
       -(1/k 10)*L ≤ c*(u 7-v 7) ∧
@@ -30,15 +30,19 @@ theorem rest_output (w : Rest k E R P T L M S v) :
     exact AllCapture.hit _
   have nz : -c ≠ 0 := by rcases side with hc|hc <;> rw [hc] <;> norm_num
   obtain ⟨z,hz,t,l⟩ := directed_coordinate nz w.core w.hp w.hv 4
-  have g : k 10*(z 7-v 7) = k 7*(z-v) 5 := by
+  have g : k 10*(z 7-v 7) = k 7*(z-v) 5-m*(z 6-v 6+ (z 7-v 7)) := by
     simp [six,vel,velocity,envz_field] at t
     simp only [Pi.sub_apply]
     linarith only [t]
   have f (x) (hx : x ∈ S) : -L ≤ c*(k 7*(x-v) 5) := by
     rcases side with hc|hc <;> rw [hc] <;> linarith only [abs_le.mp (w.flux x hx)]
+  have up : 0 ≤ -(c*(z 6-v 6+(z 7-v 7))) := by
+    have a := l v w.hv
+    simp [six] at a
+    linarith only [a]
   have a : -(1/k 10)*L ≤ c*(z 7-v 7) := by
     apply le_of_mul_le_mul_left _ (w.pos 10)
-    linarith only [congrArg (fun x => c*x) g,f z hz,
+    linarith only [congrArg (fun x => c*x) g,f z hz,mul_nonneg w.hm up,
       congrArg (fun x => x*L) (mul_one_div_cancel (w.pos 10).ne')]
   have r : -(1/k 10)*L ≤ c*(u 7-v 7) := by
     have j := l u hu
@@ -49,11 +53,12 @@ theorem rest_output (w : Rest k E R P T L M S v) :
     simp [six] at j
     linarith only [m,j,a]
   refine ⟨u,hu,c,side,fun _ hx => (b _ hx).trans h.ge,r,?_⟩
-  have eq : k 8*(u 0*u 6-v 0*v 6) = k 7*(u-v) 5+k 9*(u 7-v 7) := by
+  have eq : k 8*(u 0*u 6-v 0*v 6) = k 7*(u-v) 5+k 9*(u 7-v 7)-m*(u 6-v 6) := by
     simp [six,vel,velocity,envz_field] at e
     simp only [Pi.sub_apply]
     linarith only [e]
-  linarith only [congrArg (fun x => c*x) eq,f u hu,mul_le_mul_of_nonneg_left r (w.pos 9).le,
+  linarith only [congrArg (fun x => c*x) eq,f u hu,
+    mul_nonneg w.hm (show 0 ≤ -(c*(u 6-v 6)) by rw [h]; exact abs_nonneg _),mul_le_mul_of_nonneg_left r (w.pos 9).le,
     congrArg (fun x => x*L) (mul_one_div_cancel (w.pos 10).ne')]
 end LowInput
 end Window

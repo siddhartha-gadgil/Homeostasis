@@ -16,7 +16,7 @@ variable {η M H δ a b g n : ℝ}
 open AllCapture
 variable {ε U c T P : ℝ}
 
-theorem rest_bound (w : Rest k E R P T L M S v) (hu : u ∈ S) (i : Fin 6) (hi : i ≤ 3) :
+theorem rest_bound (w : Rest k m E R P T L M S v) (hu : u ∈ S) (i : Fin 6) (hi : i ≤ 3) :
     |six (u-v) i| ≤ M/40 := by
   have a (c : ℝ) (side : c = 1 ∨ c = -1) : c*six (u-v) i ≤ M/40 := by
     rcases le_total (8*(P*L)) (v 0) with big|small
@@ -33,20 +33,24 @@ theorem rest_core (w : Clock k P T) (hs : Core k 0 E R S)
     (hp : Growth.PositiveSteady k 0 E R v) (tp : envzCons v = ![E,R])
     (bd : ∀ z ∈ S, mag5 (z-v) ≤ M) (mn : 0 ≤ M)
     (slow : 1000*T*SlowCore.speed k E R ≤ 1) (he : 0 < E) (hr : 0 < R) :
-    Rest k E R P T (SlowCore.speed k E R*M) M (insert v S) v := by
+    Rest k 0 E R P T (SlowCore.speed k E R*M) M (insert v S) v := by
   have h := core_with hs hp tp
   have b (z) (hz : z ∈ insert v S) : mag5 (z-v) ≤ M := by
     rcases hz with rfl|hz
     · simpa [mag5,SlowCore.size] using mn
     exact bd z hz
+  obtain ⟨_,l,o,g⟩ := rest_gain w hp he le_rfl (by norm_num) (by simpa using (w.pos 0).le)
   refine ⟨w,h,hp,mem_insert v S,mul_nonneg (speed_pos w.pos he hr).le mn,mn,
-    by linarith only [mul_le_mul_of_nonneg_right slow mn],?_,?_⟩
+    by linarith only [mul_le_mul_of_nonneg_right slow mn],?_,?_,le_rfl,l,o,g⟩
   · intro z hz
     rw [abs_mul,abs_of_pos (w.pos 7)]
     exact c_peak w.pos le_rfl h hp tp b hz
   intro z hz
   have t := b z hz
   unfold mag5 SlowCore.size at t
+  have f : 1/k 10 ≤ T/1000 := by linarith only [w.bounds.1,w.bounds.2]
+  apply le_trans _ (show (1/k 10)*M ≤ T*M/1000 by linarith only [mul_le_mul_of_nonneg_right f mn])
+  apply mul_le_mul_of_nonneg_left _ (one_div_pos.mpr (w.pos 10)).le
   change |(z-v) 6| ≤ M
   linarith only [t,abs_nonneg ((z-v) 0),abs_nonneg ((z-v) 1),
     abs_nonneg ((z-v) 2),abs_nonneg ((z-v) 7)]
