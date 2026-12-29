@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo f14ea8d323e062e09d410cbfd2e8ea253ccebc69/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo b72471a352be96728581645e4bf905d6088a6598/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5045,7 +5045,7 @@ $[0,kE]\times[0,k(Y+\chi E)]$ for $(ka,ky)$ by affinity and the stock bound.
 \end{proof}
 These \gc{466_envelope.md}{maps} act on variations. They allow the active measurement
 to change as either substrate becomes abundant while leaving the chemistry unchanged.
-Existence of suitable weights for general first-order rates remains open.
+The obstruction below limits the range of first-order rates accessible to this test.
 
 \begin{theorem}[Unrestricted associations over a fourfold ATP binding range]\label{thm:bindingfree}
 Let $A=B=D=F=U=J=N=O=1$ and $1\le C\le4$.
@@ -5141,6 +5141,35 @@ now give the tie test. Since $G$ ignores both association rates,
 Thus the kinetic tolerance need not shrink as binding accelerates, protein abundance
 increases or growth slows. The \gc{469_open_binding.md}{radius} is existential.
 It gives neither a common relaxation time nor a numerical test for measured rates.
+
+\begin{theorem}[Binding map obstruction]
+For $(k_1,\ldots,k_{11})=(1,20,1,1,1,1,1,20,1,1,20)$,
+\gc{lean/NetSlowCoreBoundaryExpansionBarrier.lean\#L30}{no finite family}
+of smooth area weights satisfying the four binding map conditions passes the
+first-order test on all independent tangent pairs, even with any one tie exception.
+\end{theorem}
+\begin{proof}
+Take $(a,z,t,p,r,c,y,h)=(1,1,1,p,r,1,20,1)$ with
+\[
+ p=\frac{20344813830336567}{1091097284003435},\qquad
+ r=\frac{84702589209855353}{32732918520103050}.
+\]
+The undiluted Jacobian has \gc{lean/NetSlowCoreBoundaryExpansionData.lean\#L34}{independent tangent eigenvectors}
+with \gc{lean/NetSlowCoreBoundaryExpansionData.lean\#L47}{eigenvalues $4,-299/150$}.
+On this pair each weight $Q_i$ has derivative
+\gc{lean/NetSlowCoreBoundaryExpansionGrowth.lean\#L27}{$2(4-299/150)Q_i=(301/75)Q_i$}
+by homogeneity in each argument. Every maximizer would have positive value and
+nonpositive binding contributions, hence strictly positive first-order derivative.
+Even at a tie at least one maximizer must decrease, a contradiction.
+\end{proof}
+The \gc{lean/NetSlowCoreBoundaryExpansionDilution.lean\#L16}{state is moving}
+and dilution changes the relative derivative to
+\gc{lean/NetSlowCoreBoundaryExpansionDilution.lean\#L30}{$301/75-4m$}.
+Thus redistributions at fixed protein totals can expand an area instantaneously even
+for $0<m<301/300$. This \gc{470_area_obstruction.md}{constructed example} rules out
+a universal proof by these tests. It demonstrates neither equilibrium instability
+nor failure of convergence. Tests restricted to planes containing the actual velocity
+or averaged over recurrent trajectories remain possible.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
