@@ -29,7 +29,7 @@ theorem binding_free (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
   apply Cut.class_global hk he pr hm (fun _ => hy)
   intro S c st x hx u hu
   have data : Data k m E R q S v := by
-    refine ⟨foundation (standard h) hm he c st ⟨hp,tv⟩,hr.imp_right Or.inl,fun _ => Or.inl B,?_⟩
+    refine ⟨foundation (standard h) hm he c st ⟨hp,tv⟩,hr.imp_right Or.inl,fun _ => Or.inr (Or.inl B),?_⟩
     intro z hz
     have n := c.nonneg _ hz
     have te : z 0+z 1+z 2+z 3+z 5+z 7 = E := congrFun (c.totals _ hz) 0

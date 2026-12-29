@@ -47,7 +47,7 @@ theorem reduced_donor (lower : 1 ≤ ξ) (d : Base k m E R q S v) (r : Scale k q
 theorem occupancy_global (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
     (hr : (1+ε/9)*Growth.Y k+ε*E/2+4*ξ*k 4*(k 6+k 7)/(k 5*k 7) ≤ R)
     (h : MobileRates k (k 4)) (r : Scale k (k 4) ε θ ξ)
-    (extra : 1 ≤ ξ ∨ (Growth.Y k+7*ε*E ≤ R ∧ (20*k 4 ≤ k 1 ∨ 30*k 5*k 7*R ≤ (46/5*k 1-126*k 0)*(k 6+k 7)))) : Cut.ClassGlobal k m E R := by
+    (extra : 1 ≤ ξ ∨ (Growth.Y k+7*ε*E ≤ R ∧ (24*k 5*ε*E ≤ k 1 ∨ 20*k 4 ≤ k 1 ∨ 30*k 5*k 7*R ≤ (46/5*k 1-126*k 0)*(k 6+k 7)))) : Cut.ClassGlobal k m E R := by
   have ep := r.pos
   have xp := r.xp
   have id : 4*ξ*k 4*(k 6+k 7)/(k 5*k 7) = 4*(ξ*(k 4+k 6*(k 4/k 7)))/k 5 := by
@@ -67,14 +67,22 @@ theorem occupancy_global (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
   have reg : regime k E R (k 4) ε ξ := hr
   rcases extra with lower|⟨large,adp⟩
   swap
-  · have tight (z) (hz : z ∈ S) : 26*z 3 ≤ v 4 := by
+  · have small (z) (hz : z ∈ S) : z 3 ≤ 47/200*ε*E := by
       have n := d.core.nonneg z hz
       have tau : τ k ≤ 1 := (div_le_one (add_pos (hk 3) (hk 4))).mpr (by linarith [hk 4])
-      linarith only [large,carry_cap d r reg hz,(carry_bounds h r n).1,
-        mul_le_mul_of_nonneg_right tau (n 2),mul_nonneg (show 0 ≤ 1-ε/10 by linarith [r.one]) (n 5),
+      linarith only [carry_cap d r reg hz,(carry_bounds h r n).1,
+        mul_le_mul_of_nonneg_right tau (n 2),mul_nonneg (show 0 ≤ 1-ε/10 by linarith [r.one]) (n 5)]
+    have tight (z) (hz : z ∈ S) : 26*z 3 ≤ v 4 := by
+      linarith only [large,small z hz,
         spare_scaled h hm d.ref ep r.lim r.tp r.sel r.transfer r.hydro,mul_pos ep he]
     have data : Data k m E R (k 4) S v :=
-      ⟨d,Or.inr (Or.inr (Or.inr tight)),fun _ => adp.imp_right (fun a => ⟨tight,a⟩),
+      ⟨d,Or.inr (Or.inr (Or.inr tight)),fun _ => by
+          rcases adp with bound|old
+          · left
+            intro z hz
+            linarith only [bound,mul_le_mul_of_nonneg_left (small z hz) (hk 5).le,
+              mul_pos (mul_pos (hk 5) ep) he]
+          exact Or.inr (old.imp_right (fun a => ⟨tight,a⟩)),
         fun z hz => by linarith only [tight z hz,d.core.nonneg z hz 3]⟩
     rcases le_total (20*(k 5*v 4)) (39*(k 4+k 6*(k 4/k 7))) with slow|fast
     · exact (slow_rigid data hx slow).trans (slow_rigid data hu slow).symm
@@ -234,7 +242,7 @@ theorem joint_load (ep : 0 < ε) (one : ε ≤ 1) (xp : 0 < ξ) (small : ξ ≤ 
     (hr : (1+ε/9)*Growth.Y k+ε*E/2+4*ξ*k 4*(k 6+k 7)/(k 5*k 7) ≤ R)
     (room : Growth.Y k+7*ε*E ≤ R)
     (a : 20*k 0 ≤ k 1) (load : 40*k 4*k 2 ≤ ε*k 1*(k 3+k 4))
-    (b : (20*k 4 ≤ k 1 ∨ 30*k 5*k 7*R ≤ (46/5*k 1-126*k 0)*(k 6+k 7)))
+    (b : (24*k 5*ε*E ≤ k 1 ∨ 20*k 4 ≤ k 1 ∨ 30*k 5*k 7*R ≤ (46/5*k 1-126*k 0)*(k 6+k 7)))
     (atp : 3*k 2 ≤ ε^2*ξ*(k 3+k 4))
     (cat : 20*k 4 ≤ min (k 7) (k 10)) : Cut.ClassGlobal k m E R := by
   obtain ⟨j,o⟩ := le_min_iff.mp cat
@@ -272,7 +280,7 @@ theorem joint_global (ep : 0 < ε) (one : ε ≤ 1) (xp : 0 < ξ) (small : ξ �
     (adp : 20*max (k 0) (k 4) ≤ k 1) (atp : 3*k 2 ≤ ε^2*ξ*(k 3+k 4))
     (cat : 20*k 4 ≤ min (k 7) (k 10)) : Cut.ClassGlobal k m E R := by
   have b : 20*k 4 ≤ k 1 := by linarith [le_max_right (k 0) (k 4)]
-  apply joint_load ep one xp small hk hm he hr room _ _ (Or.inl b) atp cat
+  apply joint_load ep one xp small hk hm he hr room _ _ (Or.inr (Or.inl b)) atp cat
   · linarith only [adp,le_max_left (k 0) (k 4)]
   have p := add_pos (hk 3) (hk 4)
   have e : ε^2*ξ ≤ ε := (mul_le_of_le_one_right (sq_nonneg ε) small).trans (by nlinarith)
