@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 5b68dd76af75ac7fe86296d65c05d7be6b26dbff/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 1ddc8b84a52e1d7ee6d0888aff771726d09426d2/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5324,7 +5324,7 @@ For positive rates and totals suppose
 \[
  B\ge20\max(A,F),\qquad D+F\ge2C,\qquad \min(J,O)\ge20F .
 \]
-If $I\ge Y+63E$, the positive equilibrium is
+If $I\ge Y+25E$, the positive equilibrium is
 \gc{lean/NetSlowCoreBoundaryWindowMobileGlobal.lean\#L34}{globally asymptotically stable}
 at every dilution, with uniform attraction on compact sets of admissible starts
 at fixed parameters. At positive growth allow all nonnegative starts. At zero
@@ -5332,9 +5332,9 @@ growth prescribe the totals and exclude the absorbing corner.
 \end{theorem}
 \begin{proof}
 Set $g_0=br_*$ and $\rho=(F+m)/O$. For the six deviations above use the \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L69}{weights}
-$(23.2,21,110,110+3\rho,35,6)$ for $g_0J/(U+J)\le1.7F$ and
-$(12-16F/J,12,110,110+3\rho,32,14.8)$ otherwise. Suppose $M>0$.
-Now $r_*\ge60E$, so \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L62}{$60bp\le g_0$}.
+$(23.9,21,110,110+3\rho,35,5.65)$ for $g_0J/(U+J)\le1.95F$ and
+$(13.5-16.4F/J,13.5,110,110+3\rho,34.9,16.2)$ otherwise. Suppose $M>0$.
+Now $r_*\ge22.95E$, so \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L62}{$22.95bp\le g_0$}.
 At equilibrium $2t_*\le z_*$, $Bz_*=Aa_*+m(a_*+h_*)$ and
 $(O+m)h_*\le F t_*$. With $P=\max(A,F)$ this gives
 $40Pt_*\le(A+m)a_*+Ft_*$, hence
@@ -5350,14 +5350,14 @@ independently of $k$. The \gc{lean/NetSlowCoreBoundaryWindowMobileQuick.lean\#L1
 exclude $Z$ in both cases, and
 also $G,W$ when $m\ge F/5$. Indeed the extra $3\rho$ in the $W$ weight
 costs $3(F+m)$ in the $G$ row but contributes $-3\rho N$ in the $W$ row,
-absorbing the $N$ term in $35ky_*$. Here $3(F+m)+14.8F<110m$.
+absorbing the $N$ term in $35ky_*$. Here $3(F+m)+16.2F<110m$.
 
 For $m\le F/5$, $\rho\le3/50$ implies $100ky_*\le N+O$.
 In the \gc{lean/NetSlowCoreBoundaryWindowExcessGrowing.lean\#L17}{positive-growth balance}
 the factor $\gamma=F/(D+F+m)$ gives $\gamma C\le F/2$ independently of the ATP
 exchange speed. As before, let $D_l=-\Delta\mathcal L$ with $\delta$ replaced by $l$.
 Here $\delta\le21/20$ and $j\le i$, so $iX+j\Delta c=(i-j)X+jV$ costs
-at most $\max(|X|,|V|)$. Hence \gc{lean/NetSlowCoreBoundaryWindowMobileBox.lean\#L82}{$|D_l-G-lH|\le31M$}.
+at most $\max(|X|,|V|)$. Hence \gc{lean/NetSlowCoreBoundaryWindowMobileBox.lean\#L82}{$|D_l-G-lH|\le32M$}.
 For each sign $\sigma$ \gc{lean/NetSlowCoreBoundaryWindowMobileSelect.lean\#L19}{maximize}
 $\sigma D_l-2M|l-\delta|$ over the core and $l\in\{0,\delta,1.14\}$.
 Orient deviations by $\sigma$. The \gc{lean/NetSlowCoreBoundaryWindowMobileStationary.lean\#L17}{balance at the maximum} gives
@@ -5371,32 +5371,32 @@ These give \gc{lean/NetSlowCoreBoundaryWindowMobileActive.lean\#L18}{$G+lH\le42M
 Indeed at the \gc{lean/NetSlowCoreBoundaryWindowMobileTilt.lean\#L30}{top},
 a larger value implies $G+H>21M$ by the new bound on $H$.
 The bracket is at most $-16.5F H$, and $(1.14-\delta)16.5F>(1.14)(u+m)$,
-contradicting the balance. The penalized maximum is therefore at most $73M$.
+contradicting the balance. The penalized maximum is therefore at most $74M$.
 Restoring the correction and penalty and interpolating between the endpoints gives
-\gc{lean/NetSlowCoreBoundaryWindowMobileControl.lean\#L48}{$|G|,|W|\le107M$}.
+\gc{lean/NetSlowCoreBoundaryWindowMobileControl.lean\#L48}{$|G|,|W|\le109M$}.
 In the \gc{lean/NetSlowCoreBoundaryWindowMobileQuick.lean\#L56}{fast case}
-the $X$ row gains $16F>14.8F$ and the ATP row is strict by $2C\le D+F$.
-The $V$ weight is at least $11.2$, so its binding terms contribute at most
-$-(11.2-98.8/60)g_0$, offsetting $16UF/J+14.8F$
-since $g_0\ge1.7F(1+U/J)$.
+the $X$ row gains $16.4F>16.2F$ and the ATP row is strict by $2C\le D+F$.
+The $V$ weight is at least $12.68$, so its binding terms contribute at most
+$-(12.68-97.32/22.95)g_0$, offsetting $16.4UF/J+16.2F$
+since $g_0\ge1.95F(1+U/J)$.
 
 For slower effective transfer a \gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L17}{complex peak}
-gives $(U+J)|\Delta c|\le(23.2+134/60)g_0M\le43.5F(1+U/J)M$.
-Thus $J|\Delta c|\le43.5F M$ and $|V-X|=|\Delta c|<2.2M$.
+gives $(U+J)|\Delta c|\le(23.9+134/22.95)g_0M\le57.995F(1+U/J)M$.
+Thus $J|\Delta c|\le57.995F M$ and $|V-X|=|\Delta c|<2.9M$.
 Put $L_z=\max|\Delta z|$ and $T_0=\max|T|$.
 At their respective peaks, which need not coincide, the ATP and free sensor
 equations with $|\Delta a|\le|Z|+|H|\le166M$ give
 \[
  (D+F+m)T_0\le C L_z,\qquad
- (B+C+m)L_z\le(166A+43.5F)M+D T_0\le10.475BM+C L_z .
+ (B+C+m)L_z\le(166A+57.995F)M+D T_0\le11.19975BM+C L_z .
 \]
-Cancelling $C L_z$ gives $L_z\le10.475M$, hence
-\gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L54}{$L_z<11.4M$} and
-\gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L99}{$T_0<6M$}.
+Cancelling $C L_z$ gives $L_z\le11.19975M$, hence
+\gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L54}{$L_z<11.2M$} and
+\gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L99}{$T_0<5.65M$}.
 Since $\alpha A\le F/40$, put
 \gc{lean/NetSlowCoreBoundaryWindowMobileShift.lean\#L18}{$\xi=\alpha A/(O+\alpha A)\le1/800$},
 $s=(1-\xi)(1-\tau)$ and $Q=(1-\xi)\alpha Z-sT-\xi G$.
-Then \gc{lean/NetSlowCoreBoundaryWindowMobileShift.lean\#L49}{$|Q|\le(1.05+6s)M$}.
+Then \gc{lean/NetSlowCoreBoundaryWindowMobileShift.lean\#L49}{$|Q|\le(1.05+5.65s)M$}.
 Adding $Q$ to both donor deviations
 \gc{lean/NetSlowCoreBoundaryWindowMobileDrift.lean\#L32}{cancels their common forcing $-FT$}, giving
 \[
@@ -5406,14 +5406,15 @@ Adding $Q$ to both donor deviations
 \end{aligned}
 \]
 If $|X|$ reaches $21M$, orient the joint absolute maximum of $X+Q,V+Q$ positively.
-It reaches at least $(19.95-6s)M$, so $X,V\ge4M$ there. If $Z\le0$, keeping
+It reaches at least $(19.95-5.65s)M$, so $X,V\ge4.7M$ there. If $Z\le0$, keeping
 the same ATP coefficient in both estimates and using $X=Z+\Delta z+T$ gives
 \[
- (19.95-6s-2.2)M\le X+Q\le(11.4+6(1-s)+110/800)M,
+ (19.95-5.65s-2.9)M\le X+Q\le(11.2+5.65(1-s)+110/800)M,
 \]
-a contradiction. Thus \gc{lean/NetSlowCoreBoundaryWindowMobileSlow.lean\#L17}{$Z>0$ and $-g_0V+bp(G-V)\le0$}.
+a contradiction. Since $G-V\le106M$ and $4.7(22.95)>106$, we have
+\gc{lean/NetSlowCoreBoundaryWindowMobileSlow.lean\#L17}{$Z>0$ and $-g_0V+bp(G-V)\le0$}.
 Either active derivative is strictly negative, impossible at a peak.
-Hence $|X|<21M$ and $|V|<23.2M$, \gc{lean/NetSlowCoreBoundaryWindowMobileSlow.lean\#L91}{excluding all maxima}.
+Hence $|X|<21M$ and $|V|<23.9M$, \gc{lean/NetSlowCoreBoundaryWindowMobileSlow.lean\#L91}{excluding all maxima}.
 \end{proof}
 The \gc{482_relative.md}{three comparisons} allow ADP exchange to become
 arbitrarily fast relative to both catalytic exits. ADP capture must remain
@@ -5427,8 +5428,9 @@ removal binding or \gc{479_removal_exit.md}{removal-complex dissociation}
 require rechecking it. The \gc{481_atp_scale.md}{relative bound} $2C\le D+F$ allows ATP binding and
 release to be arbitrarily fast compared with both catalytic exits. The rates
 are fixed in time, so this does not address adaptation to fluctuating ATP.
-The factor $63$ is a sufficient model bound without
-experimental calibration.
+At fixed $I-Y$, the \gc{483_reserve.md}{reduced reserve} permits sensor totals up to
+$(I-Y)/25$ instead of $(I-Y)/63$. This sufficient bound identifies no dynamical
+transition and has no joint experimental calibration.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
