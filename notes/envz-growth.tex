@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 8c7758d066d94ff923886388e3a52a32fb1b56da/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 18090a5c686c577dde2eb6eb0a290ade0c120989/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -64,9 +64,9 @@ global asymptotic stability at every dilution when effective phosphate supply
 $CF/(D+F)$ is sufficiently small, without restrictions on the ratios among
 ATP capture $C$, dissociation $D$ and autophosphorylation $F$.
 One cutoff allows arbitrarily fast removal binding if the undiluted set
-point stays a fixed distance below total OmpR. The same bound works across
-ranges of both abundances and transfer speeds if supply is also sufficiently
-small relative to transfer association.
+point stays below a fixed fraction of total OmpR. Comparing supply with
+both catalytic transfer and association gives a dimensionless test uniform
+down to arbitrarily small positive EnvZ-to-OmpR ratios.
 For sufficiently slow effective phosphate transfer, Lean verifies global
 asymptotic stability with one cutoff across growth rates and protein totals.
 A planar argument allows independently fast nucleotide exchanges at fixed
@@ -155,9 +155,9 @@ allows independent perturbations of all nine throughout this interval. Both asso
 protein totals and growth remain free, subject to the closed threshold convention.
 Theorem~\ref{thm:lowinput} allows arbitrary fixed totals and relative speeds
 of all other steps when effective phosphate supply $CF/(D+F)$ is
-sufficiently small, even at high ATP occupancy. Across ranges of both totals
-the test allows unbounded transfer association $b$ and requires supply of
-order $b$ or smaller as capture slows. One cutoff covers prescribed
+sufficiently small, even at high ATP occupancy. A common cutoff on supply relative
+to catalytic transfer $J$ and potential capture $bI$ works across kinetic
+ranges with no lower bound on the positive sensor fraction $E/I$. One cutoff covers prescribed
 undiluted free OmpR-P fractions arbitrarily close to zero with no upper bound on
 removal binding (Corollary~\ref{thm:prescribedsupply}). Theorem~\ref{thm:fixedtarget} gives explicit cutoffs under additional
 rate comparisons. For arbitrary
@@ -5668,15 +5668,15 @@ At fixed remaining rates $Y/C$ is constant. From any reference pair $(C_1,Y_1)$,
 therefore suffices under these comparisons. This explicit cutoff can be very
 small. The next result removes both rate comparisons.
 
-\begin{theorem}[Uniform low phosphate supply across transfer speeds and dosages]
+\begin{theorem}[Relative phosphate supply down to arbitrarily scarce EnvZ]
 \label{thm:lowinput}
-In fixed model units fix $0<r_0\le T_0$. There is a
-\gc{lean/NetSlowCoreBoundaryWindowLowInputUniform.lean\#L94}{common $q>0$}
-such that for all positive rates and totals in the
-\gc{lean/NetSlowCoreBoundaryWindowLowInputCutoffs.lean\#L20}{following ranges}
+Fix $0<r_0\le1\le T_0$ and write $Q=CF/(D+F)$. There is a
+\gc{lean/NetSlowCoreBoundaryWindowLowInputRelative.lean\#L46}{common $q>0$}
+such that for all positive rates and totals satisfying
 \[
- E,I,A,B,J,N,O\in[r_0,T_0],\qquad U\le T_0,\qquad Y+r_0\le I,\qquad
- Q=\frac{CF}{D+F}\le q\min(1,b),
+ \frac EI\le T_0,\quad \frac YI\le1-r_0,\quad
+ \frac AJ,\frac BJ,\frac NJ,\frac OJ\in[r_0,T_0],\quad \frac UJ\le T_0,
+ \qquad \max\left\{\frac QJ,\frac Q{bI}\right\}\le q,
 \]
 the positive equilibrium is globally asymptotically stable at every $m\ge0$.
 At fixed parameters attraction is uniform on compact sets of admissible starts.
@@ -5684,6 +5684,15 @@ At positive dilution all nonnegative starts qualify. At zero dilution prescribe
 the totals and exclude the absorbing corner.
 \end{theorem}
 \begin{proof}
+The \gc{lean/NetSlowCoreBoundaryWindowLowInputUnits.lean\#L35}{change of units}
+$x(t)\mapsto x(t/J)/I$ divides totals and $Y$ by $I$, first-order rates,
+$m$ and $Q$ by $J$, and multiplies $b,k$ by $I/J$. It
+\gc{lean/NetSlowCoreBoundaryWindowLowInputRescale.lean\#L24}{preserves the stability assertion}.
+Thus take $I=J=1$ and $Q\le q\min(1,b)$.
+
+\emph{Sensor abundance bounded below.}
+First prove the \gc{lean/NetSlowCoreBoundaryWindowLowInputUniform.lean\#L94}{uniform estimate}
+with $E\ge r_0$, allowing a later decrease of $r_0$.
 Put $\alpha=Q/B$, $x=\min(C,F)/(D+F)$. We
 \gc{lean/NetSlowCoreBoundaryWindowLowInputCutoffs.lean\#L72}{choose constants}
 uniformly using $r_0,T_0$, successively imposing strict slack at zero.
@@ -5834,6 +5843,19 @@ for sufficiently small $C$. Thus $gL_t\le\eta M$ and the preceding
 applies. This \gc{lean/NetSlowCoreBoundaryWindowLowInputSelection.lean\#L25}{selection}
 covers \gc{lean/NetSlowCoreBoundaryWindowLowInputPaths.lean\#L25}{all three cases}
 and \gc{lean/NetSlowCoreBoundaryWindowLowInputTransfer.lean\#L40}{excludes failure}.
+
+\emph{Scarce sensor.} Choose the preceding constants using $r_0$ in place
+of $E$ and suppose $0<E\le u_0$. For $\alpha\le1$ the stock
+$W=(1+\alpha)a+z+\tau t+c+(1+\alpha+\beta)h+r$ lies between $I-y$ and
+$r+3E$. At a minimum below $I-Y$ we would have $y>Y$ and
+$W'=k\beta a(y-Y)+m(E+I-W)>0$, since $a>0$ on the admissible closed core.
+Thus \gc{lean/NetSlowCoreBoundaryWindowLowInputSensor.lean\#L46}{$r,r_*\ge I-Y-3E\ge\varepsilon r_0/2$}.
+Now $p+c\le E\le u_0$ directly. At the peak of $p$,
+$bp\varepsilon r_0/2\le Qr_0+Uu_0$, restoring
+\gc{lean/NetSlowCoreBoundaryWindowLowInputScarce.lean\#L20}{$bp\le\lambda$}.
+The same \gc{lean/NetSlowCoreBoundaryWindowLowInputScarce.lean\#L48}{deviation bounds}
+therefore apply. For $E\ge u_0$ use the first case with lower bound $u_0$.
+Take the \gc{lean/NetSlowCoreBoundaryWindowLowInputAbundance.lean\#L26}{smaller cutoff}.
 \end{proof}
 
 \begin{corollary}[Three ways to limit phosphate supply]
@@ -5844,7 +5866,7 @@ or \gc{lean/NetSlowCoreBoundaryWindowLowInputTarget.lean\#L52}{fast ATP dissocia
 each suffices.
 \end{corollary}
 \begin{proof}
-Absorb $\min(1,b)$ into the \gc{lean/NetSlowCoreBoundaryWindowLowInputUnified.lean\#L52}{fixed-rate cutoff}
+Absorb $\min(J,bI)$ into the \gc{lean/NetSlowCoreBoundaryWindowLowInputUnified.lean\#L52}{fixed-rate cutoff}
 $q$, reducing it to ensure $Y\le I/2$. Take $F\le qD/C$, $C\le qD/F$ or $D\ge CF/q$, respectively.
 \end{proof}
 \begin{corollary}[Prescribed output arbitrarily close to zero]
@@ -5859,7 +5881,7 @@ on starts and compact uniformity as in Theorem~\ref{thm:lowinput}.
 \end{corollary}
 \begin{proof}
 Substitution gives $Y=y_0$, so one \gc{lean/NetSlowCoreBoundaryWindowLowInputUnified.lean\#L18}{cutoff}
-works by taking $r_0\le I-Y_{\max}$ small enough and $T_0$ large enough.
+works by taking $r_0\le 1-Y_{\max}/I$ small enough and $T_0$ large enough.
 \end{proof}
 At a positive closed equilibrium $Ft_*/z_*=Q$ measures phosphate supply per
 unit free EnvZ. Scaling $C,D,F$ down together keeps $t_*/z_*=C/(D+F)$
@@ -5868,10 +5890,12 @@ Then $Y$ falls with $Q$. Matching removal binding to $Q$ instead preserves
 a \gc{499_joint_input.md}{nonzero undiluted target} even for $I<E$.
 At fixed $Q$ increasing removal binding can drive $Y$ arbitrarily low
 \gc{501_unbounded_removal.md}{under the same cutoff}. The theorem concerns
-finite rates only. The \gc{502_uniform_supply.md}{uniform bound} allows
-uncertainty in both abundances and arbitrarily slow transfer-complex
-dissociation. Transfer association can be arbitrarily fast. As $b$ approaches
-zero supply must fall at least proportionally to retain the guarantee.
+finite positive rates and abundances. The \gc{503_relative_supply.md}{relative test}
+compares supply with catalytic transfer through $Q/J$ and with association
+through $Q/(bI)$. Here $bI$ is the capture rate if all OmpR is free and
+unphosphorylated. The cutoff allows arbitrarily slow transfer-complex
+dissociation and arbitrarily scarce EnvZ, provided a fixed fraction of
+OmpR remains outside the closed free phosphorylated pool.
 These results give no measured kinetic range, uniform relaxation time or
 guarantee that growth preserves the target.
 
@@ -24669,7 +24693,7 @@ ratios and unrestricted removal-complex dissociation. It gives no common adaptat
 
 Theorem~\ref{thm:lowinput} needs only low effective phosphate supply $Q=CF/(D+F)$
 at fixed totals and arbitrary fixed remaining kinetics, even at high ATP occupancy.
-Over the stated abundance and kinetic ranges the uniform test controls both $Q$ and $Q/b$.
+The uniform test controls $Q/J$ and $Q/(bI)$ down to arbitrarily small positive $E/I$.
 Corollary~\ref{thm:prescribedsupply} permits arbitrarily fast removal binding
 and arbitrarily small positive undiluted outputs under one supply cutoff.
 
