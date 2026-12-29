@@ -13,16 +13,23 @@ namespace Mobile
 open Excess Loose
 variable {q M : ℝ} {w : Six}
 
-structure Data (k : Nine.Rates) (m E R q : ℝ) (S : Set Species) (v : Species) : Prop where
+structure Base (k : Nine.Rates) (m E R q : ℝ) (S : Set Species) (v : Species) : Prop where
   kin : Fast.Comparisons k q
   he : 0 < E
   hm : 0 ≤ m
   core : Core k m E R S
   stock : m = 0 → ∀ u ∈ S, 0 < Critical.W k u
   ref : Ref k m E R v
-  reserve : Growth.Y k + 7*E ≤ R ∨ Growth.Y k + 21/20*E + 3*(q+k 6*(q/k 7))/k 5 ≤ R
-  room : E ≤ v 4
   out : 39*(k 8*v 6) ≤ q+m+k 9*((q+m)/k 10)
+
+theorem Base.hk (d : Base k m E R q S v) : ∀ j, 0 < k j := d.kin.pos
+theorem Base.pq (d : Base k m E R q S v) : 0 < q := d.kin.scale
+
+structure Data (k : Nine.Rates) (m E R q : ℝ) (S : Set Species) (v : Species) : Prop
+    extends Base k m E R q S v where
+  reserve : Growth.Y k+7*E ≤ R ∨ Growth.Y k+21/20*E+3*(q+k 6*(q/k 7))/k 5 ≤ R ∨
+    (3*(q+k 6*(q/k 7)) ≤ k 5*v 4 ∧ ∀ u ∈ S, 180*(k 5*u 3) ≤ 23*(k 5*v 4-4/3*(q+k 6*(q/k 7))))
+  room : ∀ u ∈ S, u 3 ≤ v 4
 
 theorem Data.hk (d : Data k m E R q S v) : ∀ j, 0 < k j := d.kin.pos
 theorem Data.pq (d : Data k m E R q S v) : 0 < q := d.kin.scale

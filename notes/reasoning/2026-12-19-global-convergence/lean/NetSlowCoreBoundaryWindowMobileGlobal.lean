@@ -28,7 +28,16 @@ theorem binding_free (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
   obtain ⟨v,hp,tv⟩ := steady hk hm he pr (fun _ => hy)
   apply Cut.class_global hk he pr hm (fun _ => hy)
   intro S c st x hx u hu
-  have data := prepare h hm he hr c st (v := v) ⟨hp,tv⟩
+  have data : Data k m E R q S v := by
+    refine ⟨foundation h hm he c st ⟨hp,tv⟩,hr.imp_right Or.inl,?_⟩
+    intro z hz
+    have n := c.nonneg _ hz
+    have te : z 0+z 1+z 2+z 3+z 5+z 7 = E := congrFun (c.totals _ hz) 0
+    have le : z 3 ≤ E := by linarith only [te,n 0,n 1,n 2,n 5,n 7]
+    have res := spare h hm (v := v) (R := R) (E := E) ⟨hp,tv⟩
+    have pos := div_pos (mul_pos (by norm_num : (0:ℝ)<3)
+      (add_pos h.scale (mul_pos (hk 6) (div_pos h.scale (hk 7))))) (hk 5)
+    rcases hr with big|big <;> linarith only [big,he,res,pos,le]
   rcases le_total (39*(q+k 6*(q/k 7))) (20*(k 5*v 4)) with fast|slow
   · exact (quick data hx fast).trans (quick data hu fast).symm
   exact (slow_rigid data hx slow).trans (slow_rigid data hu slow).symm

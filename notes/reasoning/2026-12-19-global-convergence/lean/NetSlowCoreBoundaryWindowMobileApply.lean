@@ -24,8 +24,7 @@ theorem apply_frame (d : Data k m E R q S v) (box : Bounds S v w M) (low : m ≤
       (σ*coord (u-v) 0) (σ*coord (u-v) 1) (σ*coord (u-v) 2)
       (σ*(u 7-v 7)) (σ*coord (u-v) 4) := by
   have n := d.core.nonneg _ hu
-  have tot : u 0+u 1+u 2+u 3+u 5+u 7 = E := congrFun (d.core.totals u hu) 0
-  have r : u 3 ≤ v 4 := by linarith only [tot,d.he,d.room,n 0,n 1,n 2,n 5,n 7]
+  have r := d.room u hu
   have p := mul_pos (d.hk 8) (d.ref.hp.1 6)
   refine ⟨d.pq,box.pos,d.hm,low,dp,cap,ap,(small r).trans d.kin.phos,
     mul_nonneg (d.hk 8).le (n 0),by rwa [← mul_assoc δ],p.le,?_,?_,

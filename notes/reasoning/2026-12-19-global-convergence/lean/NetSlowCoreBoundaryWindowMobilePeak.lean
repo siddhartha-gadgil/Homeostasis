@@ -41,18 +41,14 @@ theorem spare (h : Fast.Comparisons k q) (hm : 0 ≤ m)
     mul_le_mul_of_nonneg_right tau (n 2).le,mul_le_mul_of_nonneg_right b (n 7).le,
     mul_le_mul_of_nonneg_right (Fast.ratio_le h) (add_pos (n 0) (n 7)).le]
 
-theorem prepare (h : Fast.Comparisons k q) (hm : 0 ≤ m) (he : 0 < E)
-    (hr : Growth.Y k + 7*E ≤ R ∨ Growth.Y k + 21/20*E + 3*(q+k 6*(q/k 7))/k 5 ≤ R) (c : Core k m E R S)
+theorem foundation (h : Fast.Comparisons k q) (hm : 0 ≤ m) (he : 0 < E)
+    (c : Core k m E R S)
     (st : m = 0 → ∀ u ∈ S, 0 < Critical.W k u) (r : Ref k m E R v) :
-    Data k m E R q S v := by
+    Base k m E R q S v := by
   have hk := h.pos
   have n := r.hp.1
   obtain ⟨t,_,_,y,oh,_,_⟩ := Fast.raw_flux h hm r.hp
-  have res := spare h hm r
-  have uu := div_pos (mul_pos (by norm_num : (0:ℝ) < 3)
-    (add_pos h.scale (mul_pos (hk 6) (div_pos h.scale (hk 7))))) (hk 5)
-  refine ⟨h,he,hm,c,st,r,hr,?_,?_⟩
-  · rcases hr with a|a <;> linarith only [a,res,uu,he]
+  refine ⟨h,he,hm,c,st,r,?_⟩
   have pos := add_pos_of_pos_of_nonneg h.scale hm
   have id := mul_div_cancel₀ (q+m) (hk 10).ne'
   apply le_of_mul_le_mul_right _ (mul_pos h.scale (n 2))
@@ -61,7 +57,7 @@ theorem prepare (h : Fast.Comparisons k q) (hm : 0 ≤ m) (he : 0 < E)
     mul_le_mul_of_nonneg_left oh (mul_pos (hk 9) (div_pos pos (hk 10))).le,
     congrArg (fun s => k 9*v 7*s) id]
 
-theorem atp_supply (d : Data k m E R q S v) (hu : u ∈ S) : 3*u 2 ≤ E := by
+theorem atp_supply (d : Base k m E R q S v) (hu : u ∈ S) : 3*u 2 ≤ E := by
   obtain ⟨z,hz,mx,eq⟩ := component_peak 2 d.core hu
   have n := d.core.nonneg z hz
   have te : z 0+z 1+z 2+z 3+z 5+z 7 = E := congrFun (d.core.totals _ hz) 0
@@ -71,7 +67,7 @@ theorem atp_supply (d : Data k m E R q S v) (hu : u ∈ S) : 3*u 2 ≤ E := by
     linarith only [eq,mul_le_mul_of_nonneg_right d.kin.select (n 2),mul_nonneg d.hm (n 2)]
   linarith only [h,te,n 0,n 3,n 5,n 7,mx u hu]
 
-theorem pool_peak (d : Data k m E R q S v) (hu : u ∈ S) (a b : ℝ) :
+theorem pool_peak (d : Base k m E R q S v) (hu : u ∈ S) (a b : ℝ) :
     ∃ z ∈ S, a*velocity k m E R z 3+b*velocity k m E R z 5 = 0 ∧
       a*u 3+b*u 5 ≤ a*z 3+b*z 5 := by
   obtain ⟨z,hz,mx⟩ := d.core.compact.exists_isMaxOn ⟨u,hu⟩
@@ -88,8 +84,8 @@ theorem pool_peak (d : Data k m E R q S v) (hu : u ∈ S) (a b : ℝ) :
   have e := loc.hasDerivAt_eq_zero (((j 3).const_mul a).add ((j 5).const_mul b))
   rwa [hf] at e
 
-theorem room_on_core (d : Data k m E R q S v) (hu : u ∈ S) :
-    R-Growth.Y k-21/20*E ≤ u 4-u 3 := by
+theorem free_from_store (d : Base k m E R q S v) (hu : u ∈ S) {δ : ℝ} (bd : δ ≤ β k)
+    (hyp : ∀ z ∈ S, L ≤ adjusted k δ z) : L-25/24*E ≤ u 4-u 3 := by
   obtain ⟨z,hz,mx⟩ := d.core.compact.exists_isMinOn ⟨u,hu⟩
     (show Continuous (fun x : Species => x 4-x 3) by fun_prop).continuousOn
   apply le_trans _ (mx hu)
@@ -115,16 +111,22 @@ theorem room_on_core (d : Data k m E R q S v) (hu : u ∈ S) :
     linarith only [e,mul_le_mul_of_nonneg_right d.kin.hydro (n 7),
       mul_le_mul_of_nonneg_right d.kin.phos (n 2),
       mul_nonneg d.hm (show 0 ≤ R-z 4+z 3 by linarith only [tr,n 5,n 6,n 7,n 3])]
-  have pos := (Critical.coeff hk).2.2.1
-  have l := Window.minimum hk d.he d.hm d.core d.stock pos le_rfl (Growth.Y_pos hk).le le_rfl hz
+  have l := hyp z hz
   unfold adjusted Critical.W at l
   dsimp only
   linarith only [l,te,n 0,n 1,n 2,n 3,n 5,n 7,low,atp_supply d hz,
-    mul_le_mul_of_nonneg_right tau (n 2),mul_le_mul_of_nonneg_right b (n 7),
+    mul_le_mul_of_nonneg_right tau (n 2),mul_le_mul_of_nonneg_right (bd.trans b) (n 7),
     mul_le_mul_of_nonneg_right (Fast.ratio_le d.kin) (add_nonneg (n 0) (n 7))]
 
+theorem room_on_core (d : Data k m E R q S v) (hu : u ∈ S) :
+    R-Growth.Y k-21/20*E ≤ u 4-u 3 := by
+  have pos := (Critical.coeff d.hk).2.2.1
+  have a := free_from_store d.toBase hu le_rfl fun _ hz =>
+    Window.minimum d.hk d.he d.hm d.core d.stock pos le_rfl (Growth.Y_pos d.hk).le le_rfl hz
+  linarith only [a,d.he]
+
 set_option maxHeartbeats 1200000 in
-theorem pool_bound (d : Data k m E R q S v) (hu : u ∈ S) (ps : 0 < s)
+theorem pool_bound (d : Base k m E R q S v) (hu : u ∈ S) (ps : 0 < s)
     (floor : ∀ z ∈ S, s ≤ k 5*z 4) : 3*k 7*s*u 3 ≤ (k 6+s+k 7)*q*E := by
   have a := add_pos (add_pos (d.hk 6) ps) (d.hk 7)
   have b := add_pos (d.hk 6) ps
@@ -150,7 +152,7 @@ theorem donor_flux (d : Data k m E R q S v) (hu : u ∈ S)
     27/2*(k 5*u 3) ≤ q+k 6*(q/k 7)+k 5*v 4/20 := by
   let s := k 5*(9/2*E)
   have ps : 0 < s := mul_pos (d.hk 5) (mul_pos (by norm_num) d.he)
-  have fl := pool_bound d hu ps fun z hz => mul_le_mul_of_nonneg_left
+  have fl := pool_bound d.toBase hu ps fun z hz => mul_le_mul_of_nonneg_left
     (show 9/2*E ≤ z 4 by linarith only [big,room_on_core d hz,d.core.nonneg z hz 3,d.he]) (d.hk 5).le
   have cap : s ≤ k 5*v 4 := mul_le_mul_of_nonneg_left
     (by linarith only [spare d.kin d.hm d.ref,big,d.he]) (d.hk 5).le
@@ -169,8 +171,10 @@ theorem fast_room (d : Data k m E R q S v)
 
 theorem slow_room (d : Data k m E R q S v)
     (slow : 20*(k 5*v 4) ≤ 39*(q+k 6*(q/k 7))) : Growth.Y k+7*E ≤ R := by
-  rcases d.reserve with big|fast
+  rcases d.reserve with big|fast|quant
   · exact big
+  swap
+  · linarith only [quant.1,slow,d.pq,mul_pos (d.hk 6) (div_pos d.pq (d.hk 7))]
   linarith only [fast_room d fast,slow,mul_pos (d.hk 5) d.he,d.pq,
     mul_pos (d.hk 6) (div_pos d.pq (d.hk 7))]
 
@@ -179,7 +183,7 @@ theorem fast_donor (d : Data k m E R q S v) (hu : u ∈ S)
     180*(k 5*u 3) ≤ 23*(k 5*v 4-3*(q+k 6*(q/k 7))) := by
   let s := 3*(q+k 6*(q/k 7))
   have ps : 0 < s := mul_pos (by norm_num) (add_pos d.pq (mul_pos (d.hk 6) (div_pos d.pq (d.hk 7))))
-  have fl := pool_bound d hu ps fun z hz => by
+  have fl := pool_bound d.toBase hu ps fun z hz => by
     have j : s/k 5 ≤ z 4 := by
       unfold s
       linarith only [room_on_core d hz,fast,d.core.nonneg z hz 3]
