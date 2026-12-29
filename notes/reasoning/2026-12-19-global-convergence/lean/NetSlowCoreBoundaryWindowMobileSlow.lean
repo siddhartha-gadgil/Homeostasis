@@ -15,7 +15,7 @@ variable {q e M : ℝ} {w : Six}
 
 set_option maxHeartbeats 1600000 in
 theorem direction (d : Data k m E R q S v) (b : Bounds S v (smallW (q/k 10)) M)
-    (slow : 10*(k 5*v 4) ≤ 17*q) (hu : u ∈ S) (i : Bool) (sg : ∀ t : ℝ, |s*t| = |t|)
+    (slow : 10*(k 5*v 4) ≤ 17*(q+k 6*(q/k 7))) (hu : u ∈ S) (i : Bool) (sg : ∀ t : ℝ, |s*t| = |t|)
     (top : (399/20-6*share k)*M ≤ s*row k i (u-v)) :
     0 < s*((u 0-v 0)+(u 7-v 7)) ∧ s*(k 5*v 4*(u 3-v 3)+k 5*u 3*(u 4-v 4)) ≤ 0 := by
   have scale {x y : ℝ} (h : |x| ≤ y) : -y ≤ s*x ∧ s*x ≤ y :=
@@ -57,7 +57,7 @@ theorem direction (d : Data k m E R q S v) (b : Bounds S v (smallW (q/k 10)) M)
 
 
 theorem row_decay (d : Data k m E R q S v) (b : Bounds S v (smallW (q/k 10)) M)
-    (slow : 10*(k 5*v 4) ≤ 17*q) (hu : u ∈ S) :
+    (slow : 10*(k 5*v 4) ≤ 17*(q+k 6*(q/k 7))) (hu : u ∈ S) :
     |coord (u-v) 1| < 21*M := by
   obtain ⟨z,hz,i,e,mx⟩ := peak_row d.core hu v
   by_contra! bad
@@ -88,7 +88,7 @@ theorem row_decay (d : Data k m E R q S v) (b : Bounds S v (smallW (q/k 10)) M)
   cases i <;> simp only [Bool.false_eq_true,↓reduceIte] at r f <;>
     linarith only [f,l,j,r,loss]
 
-theorem slow_rigid (d : Data k m E R q S v) (hx : x ∈ S) (slow : 10*(k 5*v 4) ≤ 17*q) :
+theorem slow_rigid (d : Data k m E R q S v) (hx : x ∈ S) (slow : 10*(k 5*v 4) ≤ 17*(q+k 6*(q/k 7))) :
     x = v := by
   by_contra ne
   obtain ⟨M,b,u,hu,i,top⟩ := witness d hx ne (Or.inl (rfl : (smallW (q/k 10)) = (smallW (q/k 10))))

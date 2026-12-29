@@ -14,7 +14,7 @@ open Excess Loose
 variable {q e M : ℝ} {w : Six}
 
 theorem central (d : Data k m E R q S v) (b : Bounds S v w M) (hu : u ∈ S)
-    (which : w = (smallW (q/k 10)) ∨ w = (largeW (q/k 10))) {i : Fin 6} (top : Top k m E R v u w M i) :
+    (which : w = (smallW (q/k 10)) ∨ w = (largeW (q/k 10) (q/k 7))) {i : Fin 6} (top : Top k m E R v u w M i) :
     i ≠ 2 ∧ i ≠ 3 ∧ i ≠ 4 := by
   have a := direct d b hu top
   have z := d.kin.choose_spec
@@ -53,16 +53,21 @@ theorem central (d : Data k m E R q S v) (b : Bounds S v w M) (hu : u ∈ S)
     linarith only [r,mul_le_mul_of_nonneg_left h p.le,mul_le_mul_of_nonneg_left l q.le,
       mul_le_mul_of_nonneg_right z.adp b.pos.le,mul_nonneg d.hm b.pos.le,mul_pos p b.pos,mul_le_mul_of_nonneg_right z.release b.pos.le,mul_pos d.pq b.pos]
 
-theorem quick (d : Data k m E R q S v) (hx : x ∈ S) (fast : 17*q ≤ 10*(k 5*v 4)) :
+theorem quick (d : Data k m E R q S v) (hx : x ∈ S) (fast : 17*(q+k 6*(q/k 7)) ≤ 10*(k 5*v 4)) :
     x = v := by
   by_contra ne
-  obtain ⟨M,b,u,hu,i,top⟩ := witness d hx ne (Or.inr (rfl : (largeW (q/k 10)) = (largeW (q/k 10))))
+  obtain ⟨M,b,u,hu,i,top⟩ := witness d hx ne (Or.inr (rfl : (largeW (q/k 10) (q/k 7)) = (largeW (q/k 10) (q/k 7))))
   obtain ⟨n2,n3,n4⟩ := central d b hu (Or.inr rfl) top
   have a := direct d b hu top
   have z := d.kin.choose_spec
   fin_cases i <;> first | contradiction | norm_num [cost,largeW] at a
-  · linarith only [a,fast,ratio_bound d hu,d.hm,z.off,z.phos,d.pq]
-  · linarith only [a,d.hm,z.transfer,z.phos,d.pq]
+  · have u3 := mul_nonneg (d.hk 5).le (d.core.nonneg _ hu 3)
+    have v4 := mul_pos (d.hk 5) (d.ref.hp.1 4)
+    have hi : q/k 7 ≤ 1/20 := (div_le_iff₀ (d.hk 7)).mpr (by linarith [z.transfer])
+    linarith only [a,fast,ratio_bound d hu,d.hm,z.phos,d.pq,
+      mul_le_mul_of_nonneg_left hi d.hm,mul_le_mul_of_nonneg_left hi u3,
+      mul_le_mul_of_nonneg_left hi v4.le,mul_pos (d.hk 6) (div_pos d.pq (d.hk 7))]
+  · linarith only [a,d.hm,mul_div_cancel₀ q (d.hk 7).ne',z.phos,d.pq]
   linarith only [a,d.hm,z.select,d.hk 2]
 
 end Mobile

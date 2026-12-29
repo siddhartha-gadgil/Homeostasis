@@ -15,7 +15,7 @@ variable {q e M : ℝ} {w : Six}
 
 set_option maxHeartbeats 900000 in
 theorem delivered (d : Data k m E R q S v) (b : Bounds S v (smallW (q/k 10)) M)
-    (slow : 10*(k 5*v 4) ≤ 17*q) (hu : u ∈ S) :
+    (slow : 10*(k 5*v 4) ≤ 17*(q+k 6*(q/k 7))) (hu : u ∈ S) :
     k 7*|u 5-v 5| ≤ 87/2*q*M ∧ |u 5-v 5| < 11/5*M := by
   obtain ⟨z,hz,eq,lim⟩ := at_extreme d.core hu (F := fun x => x 5)
     (continuous_apply _) (fun _ _ a => hasDerivAt_pi.mp a 5) v
@@ -35,12 +35,16 @@ theorem delivered (d : Data k m E R q S v) (b : Bounds S v (smallW (q/k 10)) M)
   have h := abs_add_le (k 5*v 4*(z 3-v 3)) (k 5*z 3*(z 4-v 4))
   rw [← f,abs_mul,abs_of_pos (add_pos_of_pos_of_nonneg (add_pos (d.hk 6) (d.hk 7)) d.hm),
     abs_mul,abs_of_pos pos,abs_mul,abs_of_nonneg nn] at h
-  have y : k 7*|u 5-v 5| ≤ 87/2*q*M := by
+  have flux : (k 6+k 7)*|u 5-v 5| ≤ 87/2*(q+k 6*(q/k 7))*M := by
     linarith only [h,mul_le_mul_of_nonneg_left a pos.le,mul_le_mul_of_nonneg_left r nn,
       mul_le_mul_of_nonneg_right (ratio_bound d hz) b.pos.le,
-      mul_le_mul_of_nonneg_right slow b.pos.le,mul_pos d.pq b.pos,
-      mul_nonneg (d.hk 6).le (abs_nonneg (z 5-v 5)),mul_nonneg d.hm (abs_nonneg (z 5-v 5)),
-      mul_le_mul_of_nonneg_left lim (d.hk 7).le]
+      mul_le_mul_of_nonneg_right slow b.pos.le,mul_pos pos b.pos,
+      mul_nonneg d.hm (abs_nonneg (z 5-v 5)),
+      mul_le_mul_of_nonneg_left lim (add_pos (d.hk 6) (d.hk 7)).le]
+  have y : k 7*|u 5-v 5| ≤ 87/2*q*M := by
+    apply le_of_mul_le_mul_left _ (add_pos (d.hk 6) (d.hk 7))
+    linarith only [mul_le_mul_of_nonneg_left flux (d.hk 7).le,
+      congrArg (fun t => k 6*M*t) (mul_div_cancel₀ q (d.hk 7).ne')]
   refine ⟨y,?_⟩
   apply lt_of_mul_lt_mul_left _ (d.hk 7).le
   linarith only [y,mul_pos d.pq b.pos,mul_le_mul_of_nonneg_right d.kin.choose_spec.transfer b.pos.le]
@@ -48,7 +52,7 @@ theorem delivered (d : Data k m E R q S v) (b : Bounds S v (smallW (q/k 10)) M)
 
 set_option maxHeartbeats 900000 in
 theorem nucleotide (d : Data k m E R q S v) (b : Bounds S v (smallW (q/k 10)) M)
-    (slow : 10*(k 5*v 4) ≤ 17*q) (hu : u ∈ S) :
+    (slow : 10*(k 5*v 4) ≤ 17*(q+k 6*(q/k 7))) (hu : u ∈ S) :
     |u 1-v 1| < 57/5*M := by
   obtain ⟨w,hw,mx⟩ := d.core.compact.exists_isMaxOn ⟨u,hu⟩
     (show Continuous (fun x : Species => |x 1-v 1|) by fun_prop).continuousOn
@@ -93,7 +97,7 @@ theorem nucleotide (d : Data k m E R q S v) (b : Bounds S v (smallW (q/k 10)) M)
     mul_nonneg d.hm (abs_nonneg (z 1-v 1)),mul_pos d.pq b.pos]
 
 theorem atp (d : Data k m E R q S v) (b : Bounds S v (smallW (q/k 10)) M)
-    (slow : 10*(k 5*v 4) ≤ 17*q) (hu : u ∈ S) :
+    (slow : 10*(k 5*v 4) ≤ 17*(q+k 6*(q/k 7))) (hu : u ∈ S) :
     |u 2-v 2| < 6*M := by
   obtain ⟨z,hz,eq,lim⟩ := at_extreme d.core hu (F := fun x => x 2)
     (continuous_apply _) (fun _ _ a => hasDerivAt_pi.mp a 2) v

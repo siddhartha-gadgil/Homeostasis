@@ -44,7 +44,7 @@ theorem share_bounds (d : Data k m E R q S v) : share k ∈ Icc (0:ℝ) 1 := by
   exact ⟨mul_nonneg p tau,by unfold share; linarith only [mul_nonneg a.le tau,(Critical.coeff hk).2.1]⟩
 
 theorem corrected (d : Data k m E R q S v) (b : Bounds S v (smallW (q/k 10)) M)
-    (slow : 10*(k 5*v 4) ≤ 17*q) (hu : u ∈ S) :
+    (slow : 10*(k 5*v 4) ≤ 17*(q+k 6*(q/k 7))) (hu : u ∈ S) :
     |adjust k (u-v)| ≤ (21/20+6*share k)*M := by
   have p := scaled (Critical.coeff d.hk).1.le (Fast.ratio_le d.kin.choose_spec)
     (b.small hu b.fifth)

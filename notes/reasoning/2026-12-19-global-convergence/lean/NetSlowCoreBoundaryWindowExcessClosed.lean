@@ -19,7 +19,7 @@ def Balance (k : Nine.Rates) (m E R : ℝ) (S : Set Species) (v : Species) :=
       B = δ*k 8*z 0 ∧ (z 3 ≤ v 4 → A ≤ k 2) ∧
       A*(z 4-v 4)-B*(z 6-v 6)+m*coord (z-v) 2 = form δ a b g n (velocity k m E R z)
 
-theorem closed {e L N : ℝ} (h : Fast.Regime k e e q L N) (he : 0 < E) (c : Core k 0 E R S)
+theorem closed {e L N I : ℝ} (h : Fast.Regime k e e q L N I) (he : 0 < E) (c : Core k 0 E R S)
     (st : ∀ z ∈ S, 0 < Critical.W k z) (r : Ref k 0 E R v) :
     Balance k 0 E R S v := by
   have hk := h.pos

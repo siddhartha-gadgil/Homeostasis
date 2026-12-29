@@ -14,7 +14,7 @@ variable {q M : ℝ}
 
 open Driven
 set_option maxHeartbeats 1200000 in
-theorem growing {e L N : ℝ} (h : Fast.Regime k e e q L N) (hm : 0 < m) (c : Core k m E R S)
+theorem growing {e L N I : ℝ} (h : Fast.Regime k e e q L N I) (hm : 0 < m) (c : Core k m E R S)
     (r : Ref k m E R v) : Balance k m E R S v := by
   have hk := h.pos
   obtain ⟨γ,t,j,l,w,b,s,d,z⟩ := balanced_exists hk hm r.hp
