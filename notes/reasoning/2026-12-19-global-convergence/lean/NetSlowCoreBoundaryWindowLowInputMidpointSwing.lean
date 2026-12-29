@@ -61,6 +61,30 @@ theorem midpoint_swing (w : Midpoint k m E R P T L S v)
     linarith only [lim 1 (.inl rfl)]
   rw [abs_of_nonpos a]
   linarith only [lim (-1) (.inr rfl)]
+
+theorem reserve_swing (w : Midpoint k m E R P T L S v) (big : 4*(P+1/k 10)*L ≤ v 0)
+    (side : c = 1 ∨ c = -1) (bd : ∀ z ∈ S, |z 6-v 6| ≤ U) :
+    ∃ H, 0 ≤ H ∧ (c = -1 → H ≤ v 7) ∧
+      (k 9+k 10)*H ≤ k 8*v 6*(P*L)+5/4*k 8*v 0*U ∧
+      (∀ u ∈ S, c*(u 0-v 0)+c*(u 7-v 7) ≤ H+P*L) ∧
+      ∀ u ∈ S, ∀ i : Fin 6, i ≤ 3 → c*six (u-v) i ≤ H+T*L := by
+  obtain ⟨z,hz,e,n,t,h⟩ := midpoint_span w side
+  refine ⟨_,n,?_,?_,t,h⟩
+  · intro hc
+    rw [hc]
+    linarith only [w.core.nonneg _ hz 7]
+  have a : c*(z 0-v 0) ≤ P*L := by linarith only [t z hz]
+  have y : z 6 ≤ v 6+U := by linarith only [abs_le.mp (bd z hz)]
+  have b : c*(z 6-v 6) ≤ U := by
+    rcases side with rfl|rfl <;> linarith only [abs_le.mp (bd z hz)]
+  have g : c*(z 0*z 6-v 0*v 6) ≤ (v 6+U)*(P*L)+v 0*U := by
+    linarith only [mul_le_mul_of_nonneg_left a (w.core.nonneg _ hz 6),
+      mul_le_mul_of_nonneg_right y (mul_nonneg w.pp.le w.ln),mul_le_mul_of_nonneg_left b (w.hp.1 0).le]
+  have d : 4*(P*L) ≤ v 0 := by
+    linarith only [big,mul_nonneg (one_div_pos.mpr (w.pos 10)).le w.ln]
+  have un := (abs_nonneg _).trans (bd z hz)
+  linarith only [mul_le_mul_of_nonneg_left g (w.pos 8).le,e,mul_nonneg w.hm n,
+    mul_le_mul_of_nonneg_right d (mul_nonneg (w.pos 8).le un)]
 end LowInput
 end Window
 end Rim

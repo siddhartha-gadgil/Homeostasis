@@ -57,7 +57,8 @@ structure Midpoint (k : Nine.Rates) (m E R P T L : ℝ) (S : Set Species) (v : S
   ln : 0 ≤ L
   flux : ∀ z ∈ S, |k 7*(z-v) 5| ≤ L
   cap : v 6 ≤ Growth.Y k
-  small : 16*magnify k*k 8*(v 0+P*L) ≤ k 9+k 10
+  small : 16*magnify k*k 8*(v 0+P*L) ≤ k 9+k 10 ∨
+    (4*(P+1/k 10)*L ≤ v 0 ∧ 10*v 7 ≤ v 0 ∧ 10*(k 8*v 6) ≤ k 9+k 10)
 
 theorem midpoint_span (w : Midpoint k m E R P T L S v) (side : c = 1 ∨ c = -1) :
     ∃ z ∈ S, (k 9+k 10+m)*(c*(z 7-v 7)) = c*(k 8*(z 0*z 6-v 0*v 6)) ∧

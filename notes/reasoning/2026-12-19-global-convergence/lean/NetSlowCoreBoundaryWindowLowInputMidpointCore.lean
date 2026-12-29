@@ -38,7 +38,12 @@ theorem midpoint_core (w : MidWindow k m E R P T) (h : Core k m E R S)
     rw [← abs_of_pos (hk 7),← abs_mul,abs_le,Pi.sub_apply]
     constructor <;> linarith only [core_delivery hk w.he w.hm h hz,
       core_delivery hk w.he w.hm h hv,mul_pos (hk 7) (hp.1 5),mul_nonneg (hk 7).le (h.nonneg _ hz 5)]
-  have f := midpoint_window w h hp hv (mul_nonneg (hk 7).le dn) up fl
+  have cl : k 7*D ≤ SlowCore.capacity k E R := by
+    unfold D
+    rw [← abs_of_pos (hk 7),← abs_mul,abs_le,Pi.sub_apply]
+    constructor <;> linarith only [SlowCore.flux hk w.hm h hz,
+      SlowCore.flux hk w.hm h hv,mul_pos (hk 7) (hp.1 5),mul_nonneg (hk 7).le (h.nonneg _ hz 5)]
+  have f := midpoint_window w h hp hv (mul_nonneg (hk 7).le dn) up cl fl
   obtain ⟨x,hx,mx⟩ := h.compact.exists_isMaxOn ⟨u,hu⟩
     (show Continuous (fun z => mag5 (z-v)) by unfold mag5 SlowCore.size; fun_prop).continuousOn
   let M := mag5 (x-v)
