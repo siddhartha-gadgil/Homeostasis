@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo b72471a352be96728581645e4bf905d6088a6598/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 5079d79a4002fed7e3eca87e3bb43670c639cddf/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5167,9 +5167,73 @@ and dilution changes the relative derivative to
 \gc{lean/NetSlowCoreBoundaryExpansionDilution.lean\#L30}{$301/75-4m$}.
 Thus redistributions at fixed protein totals can expand an area instantaneously even
 for $0<m<301/300$. This \gc{470_area_obstruction.md}{constructed example} rules out
-a universal proof by these tests. It demonstrates neither equilibrium instability
-nor failure of convergence. Tests restricted to planes containing the actual velocity
-or averaged over recurrent trajectories remain possible.
+a universal proof by these tests. Yet the same system converges globally, as the
+following bound on recurrent EnvZ-P shows.
+
+\begin{theorem}[Six tests with a donor ceiling]
+For positive rates and totals and $m\ge0$ require $I>Y$ if $m=0$.
+Write $\alpha=CF/[B(D+F)]$, $\beta=O/(N+O)$ and $\tau=D/(D+F)$.
+Choose $0<d\le\beta$, $dL\ge\beta Y$ and $P>0$ satisfying
+\[
+ F\le bP(1-\tau),\qquad UI\le(U+J)[I-L-(1+\alpha+d)E+P].
+\]
+Put $(g,j,q,\ell)=(br_*,bP,ka_*,kI)$. For positive weights
+$(V,X,G,W,Z,T)$ with $V\le G$, $W\le G+Z$, require
+\[
+\begin{aligned}
+ U(X-V)+j(G-V)-(g+m)V+FT&<0,\\
+ J(V-X)-mX+FT&<0,\\
+ O(W-G)-mG+FT&<0,\\
+ q(X-W)+(N+\ell)(G-W)+\ell Z-mW+FT&<0,\\
+ B(X-Z+T)+A(W+G-Z)-mZ&<0,\\
+ C(X+Z-T)-(D+F+m)T&<0.
+\end{aligned}
+\]
+Then the positive equilibrium is
+\gc{lean/NetSlowCoreBoundaryWindowTest.lean\#L12}{globally asymptotically stable}
+from all nonnegative starts at positive growth and on the prescribed class
+excluding the absorbing corner at zero growth.
+\end{theorem}
+\begin{proof}
+On a candidate compact invariant set put
+$S=(1+\alpha)a+z+\tau t+c+(1+\alpha+d)h+r$. Then
+\[
+ S'=ka(dy-\beta Y)+(\beta-d)(N+O)h+m(E+I-S).
+\]
+At a minimum below $I-L$ we would have $y>L$ and $S'>0$ (using $a>0$ at zero growth).
+Thus \gc{lean/NetSlowCoreBoundaryWindowStock.lean\#L15}{$S\ge I-L$}, so
+$r\ge I-L-(1+\alpha+d)E+p+(1-\tau)t$.
+At a maximum of $p$, $bpr\le Ft+Uc$ and $(U+J)\max c\le bI\max p$.
+Substitution excludes $\max p>P$, giving the
+\gc{lean/NetSlowCoreBoundaryWindowDonor.lean\#L42}{donor ceiling}.
+
+Use the \gc{lean/NetSlowCoreBoundaryWindowPeak.lean\#L16}{separating coordinates}
+$\Delta(-p,-p-c,r-p,r-p+h,a+h,t)$ relative to equilibrium.
+Expand $\Delta(pr)=r_*\Delta p+p\Delta r$ and $\Delta(ay)=a_*\Delta y+y\Delta a$.
+At the largest absolute coordinate divided by its weight, bound the
+\gc{lean/NetSlowCoreBoundaryWindowRows.lean\#L33}{off-diagonal terms} by absolute values.
+The weight comparisons permit replacing $bp,ky$ by $j,\ell$. The corresponding
+inequality forces strict decrease at any nonzero maximum, contradicting stationarity
+there along a complete orbit. Hence \gc{lean/NetSlowCoreBoundaryWindowCriterion.lean\#L12}{only the equilibrium remains}.
+\end{proof}
+
+\begin{corollary}[Transient expansion with global attraction]
+For the preceding expanding plane's rates, $23\le E\le24$ and $24\le I\le25$,
+\gc{lean/NetSlowCoreBoundaryWindowExample.lean\#L22}{global asymptotic stability}
+holds at every $m\ge0$ with the same initial conditions. This includes the
+\gc{lean/NetSlowCoreBoundaryWindowExample.lean\#L47}{exact totals of the expanding state}.
+\end{corollary}
+\begin{proof}
+Take $(d,L,P)=(1/40,1,4)$ and weights $(34,37,200,197,104,48)$.
+The \gc{lean/NetSlowCoreBoundaryWindowReference.lean\#L16}{equilibrium balances}
+give $20c_*,20h_*\le t_*\le6/5$ and $y_*\le1$, hence $r_*\ge22$ and $p_*\le1$.
+If $a_*+m<18$, then $20z_*=a_*+m(a_*+h_*)\le a_*+20m$,
+forcing $E<23$ by sensor conservation. Thus $a_*+m\ge18$ and
+\gc{lean/NetSlowCoreBoundaryWindowExample.lean\#L17}{all six tests pass}.
+\end{proof}
+At comparable protein abundances the large initial EnvZ-P pool can support
+transient expansion but cannot recur above $P=4$. The \gc{471_donor_window.md}{example}
+uses fast ADP binding, transfer catalysis and catalytic removal without experimental calibration.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
