@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 7226b6ecd8a866eff013bdb68f5f97a49df86922/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo f14ea8d323e062e09d410cbfd2e8ea253ccebc69/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -142,7 +142,8 @@ routes out of the OmpR-P removal complex must be close to a common
 value. No rate comparison is needed for formation or breakdown of
 the transfer complex, or for binding of OmpR-P.
 Theorem~\ref{thm:bindingfree} gives an explicit fourfold range of effective
-ATP binding when the other eight first-order rates coincide. Both associations,
+ATP binding when the other eight first-order rates coincide. Theorem~\ref{thm:openbinding}
+allows independent perturbations of all nine throughout this interval. Both associations,
 protein totals and growth remain free, subject to the closed threshold convention. For arbitrary
 positive rates global convergence over the entire range of
 growth rates and totals remains open.
@@ -5102,7 +5103,44 @@ Effective ATP binding includes ATP concentration. Across this
 $C/2$ runs from $1/2$ to $2$. Neither association speed, their ratio, regulator
 excess nor an output measurement enters the test. In particular the
 \gc{467_transfer_free.md}{earlier bound} $kE\le2$ is unnecessary.
-The eight equal first-order rates are a model assumption without joint experimental calibration.
+
+\begin{theorem}[One kinetic tolerance across the ATP interval]\label{thm:openbinding}
+There is a \gc{lean/NetSlowCoreBoundaryRepairGlobal.lean\#L21}{single $\delta>0$}
+such that for any $C_0\in[1,4]$ the conclusions of Theorem~\ref{thm:bindingfree}
+hold for positive rates satisfying $|C-C_0|<\delta$ and
+$|j-1|<\delta$ for each $j\in\{A,B,D,F,U,J,N,O\}$.
+At zero growth require $I>Y$ for the \emph{perturbed} rates on the prescribed
+class, excluding the absorbing corner.
+\end{theorem}
+\begin{proof}
+Fix the reference rates at $C_0$ and denote the corresponding bilinear form
+at index zero by $Q$. Replace $T_i x$ by $PT_i x$ in all nine measurements.
+This preserves closure under precomposition with binding maps.
+Write $G$ for the first-order generator on minors, $T=T_1$,
+$e=e_7+e_9+e_{13}$ with indices starting at zero, and
+$B'=130(\mathrm{Id}-T)-100TG$. The exceptional margin is
+\[
+ D(x)=130[Q(Px,Px)-Q(PTx,PTx)]-200Q(PTx,PTGx).
+\]
+Since $Te=e$ and \gc{lean/NetSlowCoreBoundaryRepairOperator.lean\#L60}{$TGe=0$},
+\gc{lean/NetSlowCoreBoundaryRepairShift.lean\#L29}{$D(x+te)=D(x)+2tQ(Pe,PB'x)$}.
+At the reference point $P=\mathrm{Id}$, four strengthened square bounds give
+\gc{lean/NetSlowCoreBoundaryRepairScore.lean\#L30}{$D(x)\ge\|x-x_{13}e\|^2$},
+forcing $Q(e,B'_0x)=0$ by varying $t$.
+
+Put $Lx=B'x+x_{13}e$. The \gc{lean/NetSlowCoreBoundaryRepairUnit.lean\#L40}{reference map $L_0$ is invertible}.
+Indeed $L_0x=0$ gives $x_{13}=0$ by pairing with $e$. Applying $T$ and using
+$T^2=T$ yields $TG_0x=0$, hence $Tx=x$ and $D(x)=0$, forcing $x=0$.
+Nearby, \gc{lean/NetSlowCoreBoundaryRepairTransport.lean\#L43}{$P=L_0L^{-1}$}
+fixes $e$ and satisfies $PB'=B'_0$, restoring translation invariance of $D$ along $e$.
+Strict positivity persists on the \gc{lean/NetSlowCoreBoundaryRepairTube.lean\#L48}{compact unit slice}
+$x_{13}=0$ and on the full sphere for the other indices. Homogeneity and translation
+now give the tie test. Since $G$ ignores both association rates,
+\gc{lean/NetSlowCoreBoundaryRepairOpen.lean\#L21}{compactness of $[1,4]$} gives one radius.
+\end{proof}
+Thus the kinetic tolerance need not shrink as binding accelerates, protein abundance
+increases or growth slows. The \gc{469_open_binding.md}{radius} is existential.
+It gives neither a common relaxation time nor a numerical test for measured rates.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
