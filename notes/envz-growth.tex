@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 844cc50bc60bdccab348d9af881df5a4cd4d1f41/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 9578eb602da1fd129ce8a197637b739bce6f70cc/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5322,7 +5322,7 @@ time or experimental calibration.
 \begin{theorem}[Independent binding speeds at large regulator reserve]
 For positive rates and totals suppose some $\lambda>0$ satisfies
 \[
- \max(A,C,F,U)\le\lambda,\quad 2C\le D+F\le3\lambda,\quad N\le40\lambda,\quad
+ \max(A,C,F,U)\le\lambda,\quad 2C\le D+F,\quad N\le40\lambda,\quad
  \min(B,J,O)\ge20\lambda .
 \]
 If $I\ge Y+63E$, the positive equilibrium is
@@ -5366,10 +5366,19 @@ Restoring the correction and penalty and interpolating between the endpoints giv
 \gc{lean/NetSlowCoreBoundaryWindowMobileControl.lean\#L48}{$|G|,|W|\le107M$}.
 The other three rows settle the \gc{lean/NetSlowCoreBoundaryWindowMobileQuick.lean\#L52}{fast case}.
 
-For slower transfer, peaks of $|\Delta c|,|\Delta z|,|T|$ give
+For slower transfer a complex peak gives
 \gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L17}{$J|\Delta c|\le43.5\lambda M$},
-$|V-X|=|\Delta c|<2.2M$, \gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L50}{$|\Delta z|<11.4M$}
-and $|T|<6M$. Set $\xi=\alpha A/(O+\alpha A)\le1/800$,
+so $|V-X|=|\Delta c|<2.2M$. Put $L_z=\max|\Delta z|$ and $T_0=\max|T|$.
+At their respective peaks, which need not coincide, the ATP and free sensor
+equations with $|\Delta a|\le|Z|+|H|\le166M$ give
+\[
+ (D+F+m)T_0\le C L_z,\qquad
+ (B+C+m)L_z\le209.5\lambda M+D T_0\le209.5\lambda M+C L_z .
+\]
+Cancelling $C L_z$ gives $L_z\le10.475M$, hence
+\gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L50}{$L_z<11.4M$} and
+\gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L95}{$T_0<6M$}.
+Set $\xi=\alpha A/(O+\alpha A)\le1/800$,
 $s=(1-\xi)(1-\tau)$ and $Q=(1-\xi)\alpha Z-sT-\xi G$.
 Then \gc{lean/NetSlowCoreBoundaryWindowMobileShift.lean\#L46}{$|Q|\le(1.05+6s)M$}.
 Adding $Q$ to both donor deviations
@@ -5390,11 +5399,11 @@ a contradiction. Thus \gc{lean/NetSlowCoreBoundaryWindowMobileSlow.lean\#L17}{$Z
 Either active derivative is strictly negative, impossible at a peak.
 Hence $|X|<21M$ and $|V|<23.2M$, \gc{lean/NetSlowCoreBoundaryWindowMobileSlow.lean\#L91}{excluding all maxima}.
 \end{proof}
-The \gc{477_both_free.md}{larger reserve} removes direct restrictions on both
-association speeds without further nucleotide conditions. At fixed totals transfer
-binding can be arbitrarily slow or fast. The reserve must still be checked when
-removal binding changes, since $Y=A\alpha/(k\beta)$. The factor $63$ is a sufficient
-model bound and gives no measured abundance or response time.
+The larger reserve removes direct restrictions on both association speeds.
+The \gc{478_atp_return.md}{paired peak estimate} also permits arbitrarily rapid
+ATP dissociation from EnvZ. At fixed totals the reserve must still be checked
+when $D$ or $k$ changes, since $Y=A\alpha/(k\beta)$ depends on both.
+The factor $63$ is a sufficient model bound and gives no measured abundance or response time.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
