@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo ffecc80b41da09cdff3450d238cd5587a1601178/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 9b7ebc5e4b11403b3700df8d5a52f89b296dbab3/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -13284,7 +13284,7 @@ $J\Delta c$. For example, writing $Y_0=\Delta y$,
 \[
  sY_0=(N+ky)(Y_1-Y_0)+ky(-x-Y_0)-k(a_*-y)Y_0+J\Delta c .
 \]
-At the signed maximum this yields \gc{lean/NetSlowCoreSixInward.lean\#L21}{$mM\le\eta M$}.
+At the signed maximum this yields \gc{lean/NetSlowCoreSixInward.lean\#L103}{$mM\le\eta M$}.
 Since $\eta<m$, \gc{lean/NetSlowCoreSixCollapse.lean\#L21}{all deviations vanish}.
 \end{proof}
 If $g,b_0,p_0,r_0,f_0$ bound $1/m,1/B,A/B,C/D,F/m$ respectively from above,
@@ -13296,6 +13296,72 @@ and unrestricted removal kinetics. The key comparison bounds free OmpR-P
 by the equilibrium pool of ADP-bound EnvZ. With $A=B=C=D=F=m=1$ the
 \gc{382_six_growth.md}{original test} gives $\eta\le1/7$. Weak binding can thus compensate
 for rapid catalysis. The bound loses uniformity as growth vanishes.
+
+\begin{theorem}[Signed peaks for slow effective transfer]\label{thm:directedgrowth}
+For positive rates, totals and growth, put $\eta=\min\{J,b(E+I)J/(U+J)\}$,
+$Q_m=CF/(D+F+m)$ and $S=m+(F+m)C/(D+F+m)$. If $8\eta\le m$ and
+\[
+ \eta[9mB+S(8A+9m)]\le mB(O+m)
+ \quad\text{or}\quad Q_m(8A+9m)\le B(O+m),
+\]
+the positive equilibrium is
+\gc{lean/NetSlowCoreBoundaryWindowLowInputDirectedGlobal.lean\#L19}{globally asymptotically stable}
+from every nonnegative start, uniformly attracting compact sets at fixed parameters.
+\end{theorem}
+\begin{proof}
+Both tests give $8h_*\le a_*$. For the first,
+\gc{lean/NetSlowCoreBoundaryWindowLowInputDirectedReserve.lean\#L19}{combine}
+$(O+m)h_*\le\eta E$, $Bz_*=(A+m)a_*+mh_*$ and
+$mE\le m(a_*+h_*)+Sz_*$. For the second use the equilibrium gain bound
+of Theorem~\ref{thm:growthsupply}, giving $8ky_*\le N+O+m$.
+
+Adjoin equilibrium to the core in Theorem~\ref{thm:sixgrowth}. For $M>0$
+the \gc{lean/NetSlowCoreSixInward.lean\#L21}{first five rows} force the peak
+to occur at $y$. Choose $s=\pm1$ so $s\Delta y=-M$ there. Then
+$s\Delta h\ge0$ since $|\Delta(y+h)|\le M$.
+Put $d=\eta M/(mE)$, $x=a+h$, $V=x+z$, $Z=V+t$. The separate
+\gc{lean/NetSlowCoreBoundaryWindowLowInputSigned.lean\#L51}{signed maxima}
+$H,X,L,P$ of $s\Delta h,s\Delta x,s\Delta V,s\Delta Z$ satisfy
+\[
+ mX+A(X-H)\le B(L-X),\quad
+ mL+C(L-X)\le D(P-L)+dmE,\quad
+ mP+F(P-L)\le dmE .
+\]
+Subtract $H+d x_*,H+dV_*,H+dZ_*$ from $X,L,P$ respectively.
+By the equilibrium balances a positive first remainder forces successively
+larger remainders, contradicting the last row. Thus
+\gc{lean/NetSlowCoreBoundaryWindowLowInputDirected.lean\#L19}{$X\le H+T$}
+with $T=d x_*$. Since $m(y+h)\le\eta E$,
+\gc{lean/NetSlowCoreBoundaryWindowLowInputDirectedScale.lean\#L19}{$4T\le a_*$ and $ky_*T\le ka_*M/8$}.
+
+At the signed $h$ maximum, $s\Delta a\le T$, giving
+$(N+O+m)H\le ky_*T+2ka_*M$. At the $y$ peak, $s\Delta a\le H+T$.
+For $s=-1$, $H\le h_*$ gives $a\ge a_*/2$ there. For $s=1$ use $y\le y_*$.
+Thus \gc{lean/NetSlowCoreBoundaryWindowLowInputDirectedProduct.lean\#L33}{$ks\Delta(ay)\le ky_*(H+T)-ka_*M/2$},
+which is \gc{lean/NetSlowCoreBoundaryWindowLowInputAdverse.lean\#L20}{nonpositive}
+since $8ky_*\le N+O+m$. The $y$ balance forces
+\gc{lean/NetSlowCoreBoundaryWindowLowInputDirectedCollapse.lean\#L20}{$mM\le\eta M$}, a contradiction.
+\end{proof}
+\begin{corollary}[Linear threshold in effective transfer speed]
+Put $Q=CF/(D+F)$. If
+\[
+ 9\eta\le B,\qquad 2\eta[9B+8A+9C+8AC/(D+F)]\le BO,
+\]
+it \gc{lean/NetSlowCoreBoundaryWindowLowInputDirectedFloor.lean\#L19}{suffices}
+that $m\ge\max\{8,16AQ/(BO)\}\eta$.
+\end{corollary}
+\begin{proof}
+In the first test use $S\le m+C$ in $9mS$ and $S\le m+Q+mC/(D+F)$ in $8AS$.
+\end{proof}
+These \gc{510_directed_transfer.md}{explicit comparisons} require neither
+$k$ nor $N$ nor a closed output threshold. Replacing $\eta$ by $J$ also
+eliminates both totals and transfer binding. For example, if $8AQ\le BO$
+and $9Q\le B$, the second test works at every $m\ge8\eta$. Thus slow
+successful transfer can permit growth far slower than phosphorylation.
+For fixed upstream rates and $O$ the linear floor improves the square-root
+scale of Theorem~\ref{thm:sixgrowth} as $\eta$ falls.
+Theorem~\ref{thm:slowtransfer} covers all growth with an unspecified cutoff.
+None of these sufficient bounds establishes a physiological transition.
 
 \Needspace{15\baselineskip}
 \subsection*{A dilution bound independent of phosphate removal}
