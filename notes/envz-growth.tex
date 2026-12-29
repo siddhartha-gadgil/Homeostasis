@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 7bc0c11e7ded370266e84870132d853793b94d19/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 3badb57bdc249ed5f4b2b800924e337e34ffbd4f/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5365,25 +5365,31 @@ and first-order comparisons still apply. Convergence alone gives no response tim
 For positive rates and totals suppose some $\lambda>0$ satisfies
 \[
  \max(A,C,F,U)\le\lambda,\quad 2C\le D+F\le3\lambda,\quad N\le40\lambda,\quad
- B\ge200\lambda,\quad \min(J,O)\ge20\lambda .
+ \min(B,J,O)\ge20\lambda .
 \]
-If $I\ge Y+123E$, the positive equilibrium is
-\gc{lean/NetSlowCoreBoundaryWindowMobileGlobal.lean\#L16}{globally asymptotically stable}
+If $I\ge Y+63E$, $B\ge56A$ and $4B\ge161A+44\lambda$, the positive equilibrium is
+\gc{lean/NetSlowCoreBoundaryWindowMobileGlobal.lean\#L20}{globally asymptotically stable}
 at every dilution, with uniform attraction on compact sets of admissible starts
 at fixed parameters. At positive growth allow all nonnegative starts. At zero
 growth prescribe the totals and exclude the absorbing corner.
 \end{theorem}
 \begin{proof}
-Use weights $(23,21,200,200,28,2)$ for $g_0\le3\lambda/2$ and
-$(11,12,200,200,26.9,13)$ otherwise. Suppose $M>0$.
-Now $r_*\ge120E$, so \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L58}{$120bp\le g_0$},
-and $ky_*\le\lambda/5$. The \gc{lean/NetSlowCoreBoundaryWindowMobileQuick.lean\#L16}{direct tests}
-exclude $Z$ and, when $m\ge\lambda$, also $G,W$.
+Use weights $(23,21,110,110,28,2)$ for $g_0\le3\lambda/2$ and
+$(11,12,110,110,26.9,13)$ otherwise. Suppose $M>0$.
+Now $r_*\ge60E$, so \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L58}{$60bp\le g_0$},
+and $ky_*\le\lambda/5$. At a peak of $|H|$,
+\[
+ (N+O+m+ky_*+ka)H=ky_*Z+ka(X-G).
+\]
+Since $|X-G|\le131M$, \gc{lean/NetSlowCoreBoundaryWindowMobileBox.lean\#L46}{$|H|\le131M$}
+independently of $k$. The \gc{lean/NetSlowCoreBoundaryWindowMobileQuick.lean\#L16}{direct tests}
+exclude $Z$ using $1.9B>(131-26.9)A$ in the faster case, and
+also $G,W$ when $m\ge\lambda$.
 
 For $m\le\lambda$ let $D_l=-\Delta\mathcal L$ with $\delta$ replaced by $l$.
-Then \gc{lean/NetSlowCoreBoundaryWindowMobileBox.lean\#L54}{$|D_l-G-lH|\le27M$}.
+Then \gc{lean/NetSlowCoreBoundaryWindowMobileBox.lean\#L83}{$|D_l-G-lH|\le27M$}.
 For each sign $\sigma$ \gc{lean/NetSlowCoreBoundaryWindowMobileSelect.lean\#L19}{maximize}
-$\sigma D_l-2M|l-\delta|$ over the core and $l\in\{0,\delta,5/4\}$.
+$\sigma D_l-2M|l-\delta|$ over the core and $l\in\{0,\delta,6/5\}$.
 Orient deviations by $\sigma$. The \gc{lean/NetSlowCoreBoundaryWindowMobileStationary.lean\#L17}{balance at the maximum} gives
 \[
  0=-u(G-V)-mG+lka(X-G-H)+(l-\delta)[ky_*Z-(N+O+m+ky_*)H],
@@ -5391,14 +5397,19 @@ Orient deviations by $\sigma$. The \gc{lean/NetSlowCoreBoundaryWindowMobileStati
 where $0\le u\le\lambda$ and $u+\delta ka+m>0$.
 Comparing scores gives $\delta H\le-2\delta M$ at zero,
 $-2\delta M\le\delta H$ and $H\le2M$ in the middle, and $H\ge2M$ at the top.
-Substitution gives \gc{lean/NetSlowCoreBoundaryWindowMobileActive.lean\#L18}{$G+lH\le123M$}
-in all cases, using $H\le400M$ and $O\ge20\lambda$ at the top.
+These give \gc{lean/NetSlowCoreBoundaryWindowMobileActive.lean\#L18}{$G+lH\le50M$}.
+Indeed at the \gc{lean/NetSlowCoreBoundaryWindowMobileTilt.lean\#L30}{top},
+a larger value implies $G+H>23M$ by the new bound on $H$.
+The bracket is at most $-17\lambda H$, and $(6/5-\delta)17\lambda>(6/5)(u+m)$,
+contradicting the balance. The penalized maximum is therefore at most $77M$.
 Restoring the correction and penalty and interpolating between the endpoints gives
-\gc{lean/NetSlowCoreBoundaryWindowMobileControl.lean\#L48}{$|G|,|W|\le180M$}.
-The other three rows settle the \gc{lean/NetSlowCoreBoundaryWindowMobileQuick.lean\#L34}{fast case}.
+\gc{lean/NetSlowCoreBoundaryWindowMobileControl.lean\#L48}{$|G|,|W|\le107M$}.
+The other three rows settle the \gc{lean/NetSlowCoreBoundaryWindowMobileQuick.lean\#L52}{fast case}.
 
 For slow transfer the \gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L17}{peak estimates}
 still give $|\Delta c|,|T|<2M$ and $|\Delta z|<4M$.
+Here $|\Delta a|\le159M$ gives
+\gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L50}{$B|\Delta z|\le(159A+44\lambda)M<4BM$} at a peak.
 With $\xi=\alpha A/(O+\alpha A)\le1/800$, set
 $\widetilde Q=(1-\xi)Q-\xi G$. Then
 \gc{lean/NetSlowCoreBoundaryWindowMobileShift.lean\#L35}{$|\widetilde Q|\le3M$}
@@ -5408,11 +5419,13 @@ gives $X,V\ge13M$ and $Z=X-\Delta z-T>0$ after orientation.
 Again the \gc{lean/NetSlowCoreBoundaryWindowMobileSlow.lean\#L45}{active derivative is negative},
 excluding the remaining maxima.
 \end{proof}
-The \gc{475_unrestricted_binding.md}{new test} removes the ceiling on $kE$ by
-raising the required regulator reserve from $63E$ to $123E$ and the ADP binding
-floor from $20\lambda$ to $200\lambda$. Both encounter speeds can vary independently,
-but $Y$ changes with $k$, so the reserve must be rechecked at fixed totals.
-These sufficient bounds have no in vivo calibration here.
+The \gc{476_capture.md}{two extra ADP comparisons} follow if
+\gc{lean/NetSlowCoreBoundaryWindowMobileGlobal.lean\#L16}{$B\ge56\lambda$ or $5A\le\lambda$}.
+Thus sufficiently slow ADP release removes the ceiling on $kE$ while retaining
+the preceding reserve and the capture floor $B\ge20\lambda$.
+Both encounter speeds can vary independently, but $Y$ changes with $k$, so the
+reserve must be rechecked at fixed totals. These sufficient conditions give no
+response time or in vivo calibration.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
