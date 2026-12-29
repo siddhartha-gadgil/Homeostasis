@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 8ebd493c68473870bf52063671745fc3b656fb8e/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo f9dc626c6ddbc550758b5db0c1ddbdb372c9cffe/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -144,7 +144,10 @@ the transfer complex, or for binding of OmpR-P.
 Theorem~\ref{thm:bindingfree} gives an explicit fourfold range of effective
 ATP binding when the other eight first-order rates coincide. Theorem~\ref{thm:openbinding}
 allows independent perturbations of all nine throughout this interval. Both associations,
-protein totals and growth remain free, subject to the closed threshold convention. For arbitrary
+protein totals and growth remain free, subject to the closed threshold convention.
+For any positive totals, Theorem~\ref{thm:fixedtarget} pairs slow ATP capture
+with removal binding to prescribe any undiluted free OmpR-P fraction in $(0,1)$
+under explicit rate comparisons. For arbitrary
 positive rates global convergence over the entire range of
 growth rates and totals remains open.
 
@@ -5590,6 +5593,40 @@ stays small. For $\delta b_{\rm eff}<8F$ the \gc{491_joint.md}{joint bound}
 restricts $C/b_{\rm eff}$, and changing $C$ also changes $Y$, so the available
 excess must be rechecked. These tests give no physiological calibration, conclusion
 at $I=Y$ or uniform convergence speed as either rate tends to zero.
+
+\begin{theorem}[Prescribing the undiluted output at arbitrary protein totals]
+\label{thm:fixedtarget}
+Take positive rates and totals with $B\ge20\max(A,F)$ and $\min(J,O)\ge20F$.
+For $0<\delta<I$ define
+\[
+ L_I=\max\{\delta,7E,2I/9+E\},\qquad
+ C_0(\delta)=\frac{\delta^2(D+F)}{3L_I^2}
+ \min\left\{1,\frac{\delta b_{\rm eff}}{8F}\right\}.
+\]
+For every $0<C\le C_0(\delta)$ and \gc{lean/NetSlowCoreBoundaryWindowMobileFamily.lean\#L70}{target}
+$0<y_0\le I-\delta$, setting
+\[
+ k=\frac{ACF(N+O)}{B(D+F)O y_0}
+\]
+gives $Y=y_0$ and global asymptotic stability at every dilution with the preceding
+conventions on starts and compact uniformity. With all other rates held fixed,
+\gc{lean/NetSlowCoreBoundaryWindowMobileFamily.lean\#L91}{sufficiently small positive $C$}
+also guarantees this stability, with $Y$ now varying.
+\end{theorem}
+\begin{proof}
+The \gc{lean/NetSlowCoreBoundaryWindowMobileFamily.lean\#L53}{positive cutoff}
+is independent of $C,k,N$. When $Y+\delta\le I$, replacing $Y$ by $I$ in the
+preceding maximum only increases the denominator of the
+\gc{lean/NetSlowCoreBoundaryWindowMobileFamily.lean\#L39}{capture bound}.
+Substitution gives \gc{lean/NetSlowCoreBoundaryWindowMobileFamily.lean\#L22}{$Y=y_0$}.
+For fixed remaining rates, $Y/C$ is constant, so from any reference pair
+$(C_1,Y_1)$ take $C\le\min\{C_0(I/2),IC_1/(2Y_1)\}$ to ensure $Y\le I/2$.
+\end{proof}
+Low ATP occupancy is therefore compatible with high free OmpR-P at zero growth,
+even for $I<E$. This \gc{492_target.md}{model family} assumes coordinated changes
+of ATP capture and removal-complex association for a fixed target. It establishes
+neither independent experimental control of those rates nor preservation of
+the target under dilution.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
