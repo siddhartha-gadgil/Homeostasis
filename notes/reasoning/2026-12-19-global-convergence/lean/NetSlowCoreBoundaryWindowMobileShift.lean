@@ -32,27 +32,31 @@ theorem delta (k : Nine.Rates) (u v : Species) (i : Bool) :
     row k i u-row k i v = row k i (u-v) := by
   cases i <;> simp [row,adjust] <;> ring
 
-theorem corrected (d : Data k m E R q S v) (b : Bounds S v smallW M)
-    (slow : 2*(k 5*v 4) ≤ 3*q) (hu : u ∈ S) :
-    |adjust k (u-v)| ≤ 3*M := by
+def share (k : Nine.Rates) := (1-tilt k)*(1-τ k)
+
+theorem share_bounds (d : Data k m E R q S v) : share k ∈ Icc (0:ℝ) 1 := by
   have hk := d.hk
   have tau : 0 ≤ 1-τ k := by
     rw [sub_nonneg,τ,div_le_iff₀ (add_pos (hk 3) (hk 4))]
     linarith [hk 4]
-  have p := scaled (Critical.coeff hk).1.le (Fast.branch d.kin.choose_spec).1
-    (b.small hu b.fifth)
-  have t := scaled tau (show 1-τ k ≤ 1 by linarith [(Critical.coeff hk).2.1])
-    (atp d b slow hu).le
-  change |ratio k * ((u 0-v 0)+(u 7-v 7))| ≤ 1/40*(28*M) at p
   obtain ⟨a,h⟩ := tilt_bounds d
-  have f := scaled (show 0 ≤ 1-tilt k by linarith) (show 1-tilt k ≤ 1 by linarith)
-    ((abs_sub _ _).trans (add_le_add p t))
+  have p : 0 ≤ 1-tilt k := by linarith
+  exact ⟨mul_nonneg p tau,by unfold share; linarith only [mul_nonneg a.le tau,(Critical.coeff hk).2.1]⟩
+
+theorem corrected (d : Data k m E R q S v) (b : Bounds S v smallW M)
+    (slow : 10*(k 5*v 4) ≤ 17*q) (hu : u ∈ S) :
+    |adjust k (u-v)| ≤ (21/20+6*share k)*M := by
+  have p := scaled (Critical.coeff d.hk).1.le (Fast.branch d.kin.choose_spec).1
+    (b.small hu b.fifth)
+  change |ratio k * ((u 0-v 0)+(u 7-v 7))| ≤ 1/40*(35*M) at p
+  obtain ⟨a,h⟩ := tilt_bounds d
+  have f := scaled (show 0 ≤ 1-tilt k by linarith) (show 1-tilt k ≤ 1 by linarith) p
   have j := scaled a.le h (b.small hu b.third.le)
   change |tilt k*((u 4-v 4)-(u 3-v 3))| ≤ 1/800*(110*M) at j
-  unfold adjust
-  apply (abs_sub _ _).trans
-  simp only [Pi.sub_apply]
-  linarith only [f,j,b.pos]
+  have t := scaled (share_bounds d).1 le_rfl (atp d b slow hu).le
+  simp only [adjust,share,Pi.sub_apply] at t ⊢
+  rw [abs_le]
+  constructor <;> linarith only [abs_le.mp f,abs_le.mp j,abs_le.mp t,b.pos]
 
 theorem peak_row (c : Core k m E R S) (hx : x ∈ S) (v : Species) :
     ∃ z ∈ S, ∃ i : Bool, row k i (velocity k m E R z) = 0 ∧

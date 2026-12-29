@@ -18,7 +18,7 @@ structure Frame (q M m δ A B C D V X G H Z : ℝ) : Prop where
   scale : 0 < q
   size : 0 < M
   growth : 0 ≤ m
-  low : m ≤ q
+  low : m ≤ q/5
   dp : 0 ≤ δ
   cap : δ ≤ 21/20
   ap : 0 ≤ A
@@ -28,10 +28,10 @@ structure Frame (q M m δ A B C D V X G H Z : ℝ) : Prop where
   cp : 0 ≤ C
   out : C ≤ q/5
   loss : 20*q ≤ D
-  donor : V ≤ 23*M
-  pool : X ≤ 23*M
+  donor : V ≤ 24*M
+  pool : X ≤ 21*M
   complex : H ≤ 131*M
-  bound : |Z| ≤ 28*M
+  bound : |Z| ≤ 35*M
 
 variable {δ A B C D V X G H Z : ℝ}
 
@@ -40,9 +40,9 @@ def rate (δ A B C D V X G H Z m l : ℝ) :=
 
 theorem bottom (f : Frame q M m δ A B C D V X G H Z)
     (hit : δ*H ≤ -(δ*(2*M)))
-    (eq : rate δ A B C D V X G H Z m 0 = 0) : G ≤ 23*M := by
+    (eq : rate δ A B C D V X G H Z m 0 = 0) : G ≤ 24*M := by
   by_contra! gt
-  have neg : 0 < (A+m+δ*q)*(G-23*M) := by
+  have neg : 0 < (A+m+δ*q)*(G-24*M) := by
     have pos : 0 < A+m+δ*q := by
       rcases f.dp.eq_or_lt with h|h
       · simpa [← h] using f.strict

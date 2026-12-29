@@ -13,13 +13,9 @@ namespace Mobile
 open Excess Loose
 variable {q e M : ℝ} {w : Six}
 
-theorem capture {A B : ℝ} (a : A ≤ q) (b : 20*q ≤ B) (h : 56*q ≤ B ∨ 5*A ≤ q) :
-    56*A ≤ B ∧ 161*A+44*q ≤ 4*B := by
-  rcases h with h|h <;> constructor <;> linarith
-
 theorem binding_free (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
     (hr : Growth.Y k + 63*E ≤ R)
-    (a : k 0 ≤ q) (B : 20*q ≤ k 1) (fast : 56*k 0 ≤ k 1 ∧ 161*k 0+44*q ≤ 4*k 1)
+    (a : k 0 ≤ q) (B : 20*q ≤ k 1)
     (C : k 2 ≤ q) (d : k 3+k 4 ≤ 3*q)
     (s : 2*k 2 ≤ k 3+k 4) (F : k 4 ≤ q) (I : k 6 ≤ q)
     (J : 20*q ≤ k 7) (N : k 9 ≤ 40*q) (O : 20*q ≤ k 10) :
@@ -35,8 +31,8 @@ theorem binding_free (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
   obtain ⟨v,hp,tv⟩ := steady hk hm he pr (fun _ => hy)
   apply Cut.class_global hk he pr hm (fun _ => hy)
   intro S c st x hx u hu
-  have data := prepare h hm he hr fast c st (v := v) ⟨hp,tv⟩
-  rcases le_total (3*q) (2*(k 5*v 4)) with fast|slow
+  have data := prepare h hm he hr c st (v := v) ⟨hp,tv⟩
+  rcases le_total (17*q) (10*(k 5*v 4)) with fast|slow
   · exact (quick data hx fast).trans (quick data hu fast).symm
   exact (slow_rigid data hx slow).trans (slow_rigid data hu slow).symm
 

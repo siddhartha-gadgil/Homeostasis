@@ -14,13 +14,13 @@ open Excess Loose
 variable {q e M : ℝ} {w : Six}
 
 theorem prepare (h : Fast.Regime k e e q) (hm : 0 ≤ m) (he : 0 < E)
-    (hr : Growth.Y k + 63*E ≤ R) (fast : 56*k 0 ≤ k 1 ∧ 161*k 0+44*q ≤ 4*k 1) (c : Core k m E R S)
+    (hr : Growth.Y k + 63*E ≤ R) (c : Core k m E R S)
     (st : m = 0 → ∀ u ∈ S, 0 < Critical.W k u) (r : Ref k m E R v) :
     Data k m E R q S v := by
   have hk := h.pos
   have n := r.hp.1
   obtain ⟨t,_,o,y,_,_⟩ := Fast.equilibrium_flux h hm r.hp
-  refine ⟨⟨e,h⟩,he,hm,c,st,r,fast,?_,?_⟩
+  refine ⟨⟨e,h⟩,he,hm,c,st,r,?_,?_⟩
   · have a : Core k m E R {v} := by
       refine ⟨isCompact_singleton,?_,?_,?_⟩
       · rintro _ rfl; exact r.tv
@@ -62,8 +62,8 @@ theorem ratio_bound (d : Data k m E R q S v) (hu : u ∈ S) :
   linarith only [mul_le_mul_of_nonneg_left
     (show 60*u 3 ≤ v 4 by linarith only [z,d.room,n 0,n 1,n 2,n 5,n 7]) (d.hk 5).le]
 
-def smallW : Six := ![23,21,110,110,28,2]
-def largeW : Six := ![11,12,110,110,269/10,13]
+def smallW : Six := ![116/5,21,110,110,35,6]
+def largeW : Six := ![56/5,12,110,110,32,74/5]
 
 theorem witness (d : Data k m E R q S v) (hx : x ∈ S) (ne : x ≠ v)
     (which : w = smallW ∨ w = largeW) :

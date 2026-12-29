@@ -15,8 +15,8 @@ variable {q e M : ℝ} {w : Six}
 
 set_option maxHeartbeats 900000 in
 theorem delivered (d : Data k m E R q S v) (b : Bounds S v smallW M)
-    (slow : 2*(k 5*v 4) ≤ 3*q) (hu : u ∈ S) :
-    k 7*|u 5-v 5| ≤ 38*q*M ∧ |u 5-v 5| < 2*M := by
+    (slow : 10*(k 5*v 4) ≤ 17*q) (hu : u ∈ S) :
+    k 7*|u 5-v 5| ≤ 87/2*q*M ∧ |u 5-v 5| < 11/5*M := by
   obtain ⟨z,hz,eq,lim⟩ := at_extreme d.core hu (F := fun x => x 5)
     (continuous_apply _) (fun _ _ a => hasDerivAt_pi.mp a 5) v
   have t := d.ref.hp.2 5
@@ -25,8 +25,8 @@ theorem delivered (d : Data k m E R q S v) (b : Bounds S v smallW M)
     linarith only [eq,t]
   have p := b.small hz b.first
   have g := b.small hz b.third.le
-  have a : |z 3-v 3| ≤ 23*M := by rw [abs_sub_comm]; simpa [coord] using p
-  have r : |z 4-v 4| ≤ 133*M := by
+  have a : |z 3-v 3| ≤ 116/5*M := by rw [abs_sub_comm]; simpa [coord] using p
+  have r : |z 4-v 4| ≤ 134*M := by
     simp [coord] at g
     rw [abs_le]
     constructor <;> linarith only [abs_le.mp g,abs_le.mp a]
@@ -35,7 +35,7 @@ theorem delivered (d : Data k m E R q S v) (b : Bounds S v smallW M)
   have h := abs_add_le (k 5*v 4*(z 3-v 3)) (k 5*z 3*(z 4-v 4))
   rw [← f,abs_mul,abs_of_pos (add_pos_of_pos_of_nonneg (add_pos (d.hk 6) (d.hk 7)) d.hm),
     abs_mul,abs_of_pos pos,abs_mul,abs_of_nonneg nn] at h
-  have y : k 7*|u 5-v 5| ≤ 38*q*M := by
+  have y : k 7*|u 5-v 5| ≤ 87/2*q*M := by
     linarith only [h,mul_le_mul_of_nonneg_left a pos.le,mul_le_mul_of_nonneg_left r nn,
       mul_le_mul_of_nonneg_right (ratio_bound d hz) b.pos.le,
       mul_le_mul_of_nonneg_right slow b.pos.le,mul_pos d.pq b.pos,
@@ -48,8 +48,8 @@ theorem delivered (d : Data k m E R q S v) (b : Bounds S v smallW M)
 
 set_option maxHeartbeats 900000 in
 theorem nucleotide (d : Data k m E R q S v) (b : Bounds S v smallW M)
-    (slow : 2*(k 5*v 4) ≤ 3*q) (hu : u ∈ S) :
-    |u 1-v 1| < 4*M := by
+    (slow : 10*(k 5*v 4) ≤ 17*q) (hu : u ∈ S) :
+    |u 1-v 1| < 57/5*M := by
   obtain ⟨z,hz,eq,lim⟩ := at_extreme d.core hu (F := fun x => x 1)
     (continuous_apply _) (fun _ _ a => hasDerivAt_pi.mp a 1) v
   have t := d.ref.hp.2 1
@@ -59,11 +59,11 @@ theorem nucleotide (d : Data k m E R q S v) (b : Bounds S v smallW M)
     linarith only [eq,t]
   have x := b.small hz b.fifth
   have h := removal d b hz
-  have a : |z 0-v 0| ≤ 159*M := by
+  have a : |z 0-v 0| ≤ 166*M := by
     simp [coord] at x
     rw [abs_le]
     constructor <;> linarith only [abs_le.mp x,abs_le.mp h]
-  have y : |z 2-v 2| ≤ 2*M := by simpa [coord,smallW,mul_comm] using b.limits z hz 5
+  have y : |z 2-v 2| ≤ 6*M := by simpa [coord,smallW,mul_comm] using b.limits z hz 5
   have l := d.kin.choose_spec
   have p := add_pos_of_pos_of_nonneg (add_pos (d.hk 1) (d.hk 2)) d.hm
   have g := congrArg abs f
@@ -75,13 +75,13 @@ theorem nucleotide (d : Data k m E R q S v) (b : Bounds S v smallW M)
   apply lt_of_mul_lt_mul_left _ p.le
   linarith only [r,mul_le_mul_of_nonneg_left lim p.le,
     mul_le_mul_of_nonneg_left a (d.hk 0).le,mul_le_mul_of_nonneg_left y (d.hk 3).le,
-    (delivered d b slow hz).1,mul_le_mul_of_nonneg_right d.fast.2 b.pos.le,
-    mul_pos (d.hk 0) b.pos,mul_le_mul_of_nonneg_right l.turnover b.pos.le,
+    (delivered d b slow hz).1,mul_le_mul_of_nonneg_right l.adp b.pos.le,
+    mul_le_mul_of_nonneg_right l.release b.pos.le,mul_le_mul_of_nonneg_right l.turnover b.pos.le,
     mul_pos (d.hk 2) b.pos,mul_pos (d.hk 4) b.pos,mul_nonneg d.hm b.pos.le,mul_pos d.pq b.pos]
 
 theorem atp (d : Data k m E R q S v) (b : Bounds S v smallW M)
-    (slow : 2*(k 5*v 4) ≤ 3*q) (hu : u ∈ S) :
-    |u 2-v 2| < 2*M := by
+    (slow : 10*(k 5*v 4) ≤ 17*q) (hu : u ∈ S) :
+    |u 2-v 2| < 6*M := by
   obtain ⟨z,hz,eq,lim⟩ := at_extreme d.core hu (F := fun x => x 2)
     (continuous_apply _) (fun _ _ a => hasDerivAt_pi.mp a 2) v
   have t := d.ref.hp.2 2
@@ -94,7 +94,7 @@ theorem atp (d : Data k m E R q S v) (b : Bounds S v smallW M)
   apply lt_of_mul_lt_mul_left _ p.le
   linarith only [g,mul_le_mul_of_nonneg_left lim p.le,
     mul_lt_mul_of_pos_left (nucleotide d b slow hz) (d.hk 2),
-    mul_le_mul_of_nonneg_right d.kin.choose_spec.select b.pos.le,mul_nonneg d.hm b.pos.le]
+    mul_le_mul_of_nonneg_right d.kin.choose_spec.select b.pos.le,mul_pos (d.hk 2) b.pos,mul_nonneg d.hm b.pos.le]
 
 end Mobile
 

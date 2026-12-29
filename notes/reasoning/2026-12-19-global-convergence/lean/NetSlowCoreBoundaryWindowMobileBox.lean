@@ -20,7 +20,6 @@ structure Data (k : Nine.Rates) (m E R q : ℝ) (S : Set Species) (v : Species) 
   core : Core k m E R S
   stock : m = 0 → ∀ u ∈ S, 0 < Critical.W k u
   ref : Ref k m E R v
-  fast : 56*k 0 ≤ k 1 ∧ 161*k 0+44*q ≤ 4*k 1
   room : 60*E ≤ v 4
   out : k 8*v 6 ≤ q/5
 
@@ -30,13 +29,13 @@ theorem Data.pq (d : Data k m E R q S v) : 0 < q := d.kin.choose_spec.scale
 structure Bounds (S : Set Species) (v : Species) (w : Six) (M : ℝ) : Prop where
   pos : 0 < M
   limits : ∀ u ∈ S, ∀ i, |coord (u-v) i| ≤ M*w i
-  first : w 0 ≤ 23
+  first : w 0 ≤ 116/5
   second : w 1 ≤ 21
-  sum0 : w 0+w 5 ≤ 25
-  sum1 : w 1+w 5 ≤ 25
+  sum0 : w 0+w 5 ≤ 146/5
+  sum1 : w 1+w 5 ≤ 146/5
   third : w 2 = 110
   fourth : w 3 = 110
-  fifth : w 4 ≤ 28
+  fifth : w 4 ≤ 35
 theorem Bounds.small (b : Bounds S v w M) (hu : u ∈ S) {i : Fin 6} {t : ℝ} (h : w i ≤ t) :
     |coord (u-v) i| ≤ t*M := (b.limits _ hu i).trans (by
   rw [mul_comm t]
@@ -85,14 +84,14 @@ theorem distance_to_tilt (box : Bounds S v w M) (hu : u ∈ S)
     (δ : ℝ)
     {a b g n : ℝ} (p : a ∈ Icc 0 1) (q : b ∈ Icc 0 1)
     (t : g ∈ Icc 0 1) (s : n ∈ Icc 0 (1/20)) (ba : b ≤ a) :
-    |form δ a b g n u-form δ a b g n v+coord (u-v) 2+δ*(u 7-v 7)| ≤ 27*M := by
+    |form δ a b g n u-form δ a b g n v+coord (u-v) 2+δ*(u 7-v 7)| ≤ 31*M := by
   have h := output tv tu
   have eq : form δ a b g n u-form δ a b g n v+coord (u-v) 2 =
       -δ*(u 7-v 7)+(a-b)*coord (u-v) 1+b*coord (u-v) 0+
       g*coord (u-v) 5-n*coord (u-v) 4 := by
     simp [coord,form] at h ⊢
     linarith only [h]
-  let L := 25*M-|coord (u-v) 5|
+  let L := 146/5*M-|coord (u-v) 5|
   have f : |coord (u-v) 1| ≤ L := by
     unfold L
     linarith only [box.limits _ hu 1,box.limits _ hu 5,
@@ -106,7 +105,7 @@ theorem distance_to_tilt (box : Bounds S v w M) (hu : u ∈ S)
   have x := abs_le.mp (scaled s.1 s.2 (box.small hu box.fifth))
   have y := abs_le.mp (scaled t.1 t.2 (le_refl |coord (u-v) 5|))
   have bnd : a*L ≤ L := by simpa using mul_le_mul_of_nonneg_right p.2 ((abs_nonneg _).trans r)
-  have el : L+|coord (u-v) 5| = 25*M := by unfold L; ring
+  have el : L+|coord (u-v) 5| = 146/5*M := by unfold L; ring
   rw [eq,abs_le]
   constructor <;> linarith only [e,j,y,x,bnd,el,box.pos]
 

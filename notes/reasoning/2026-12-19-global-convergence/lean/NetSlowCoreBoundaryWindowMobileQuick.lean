@@ -20,11 +20,11 @@ theorem central (d : Data k m E R q S v) (b : Bounds S v w M) (hu : u ∈ S)
   have z := d.kin.choose_spec
   have p := mul_nonneg (d.hk 8).le (d.core.nonneg _ hu 0)
   refine ⟨?_,?_,?_⟩ <;> intro hi <;> subst i
-  · rcases le_total m q with low|high
+  · rcases le_total m (q/5) with low|high
     · linarith only [(controlled d b low hu).1,top.1,b.pos,congrArg (M * ·) b.third]
     rcases which with rfl|rfl <;> norm_num [cost,smallW,largeW] at a <;>
       linarith only [a,high,z.phos,d.pq]
-  · rcases le_total m q with low|high
+  · rcases le_total m (q/5) with low|high
     · linarith only [(controlled d b low hu).2,top.1,b.pos,congrArg (M * ·) b.fourth]
     rcases which with rfl|rfl <;> norm_num [cost,smallW,largeW] at a <;>
       linarith only [a,high,z.phos,d.pq,p,d.out]
@@ -47,9 +47,9 @@ theorem central (d : Data k m E R q S v) (b : Bounds S v w M) (hu : u ∈ S)
   rcases which with rfl|rfl <;>
     norm_num [smallW,largeW] at r l <;>
     linarith only [r,mul_le_mul_of_nonneg_left h p.le,mul_le_mul_of_nonneg_left l q.le,
-      mul_le_mul_of_nonneg_right d.fast.1 b.pos.le,mul_nonneg d.hm b.pos.le,mul_pos p b.pos]
+      mul_le_mul_of_nonneg_right z.adp b.pos.le,mul_nonneg d.hm b.pos.le,mul_pos p b.pos,mul_le_mul_of_nonneg_right z.release b.pos.le,mul_pos d.pq b.pos]
 
-theorem quick (d : Data k m E R q S v) (hx : x ∈ S) (fast : 3*q ≤ 2*(k 5*v 4)) :
+theorem quick (d : Data k m E R q S v) (hx : x ∈ S) (fast : 17*q ≤ 10*(k 5*v 4)) :
     x = v := by
   by_contra ne
   obtain ⟨M,b,u,hu,i,top⟩ := witness d hx ne (Or.inr (rfl : largeW = largeW))

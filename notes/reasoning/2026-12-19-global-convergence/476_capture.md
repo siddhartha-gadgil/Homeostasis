@@ -1,5 +1,7 @@
 # 476. Sharper ADP capture and regulator reserve with both associations free
 
+Historical version at [3badb57](https://github.com/siddhartha-gadgil/Homeostasis/tree/3badb57bdc249ed5f4b2b800924e337e34ffbd4f/notes/reasoning/2026-12-19-global-convergence/lean). See [477](477_both_free.md) for the stronger theorem.
+
 **Theorem** ([binding_free](lean/NetSlowCoreBoundaryWindowMobileGlobal.lean)).
 Use the first-order hypotheses of 474, i.e.
 
