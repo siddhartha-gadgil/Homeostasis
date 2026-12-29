@@ -47,7 +47,7 @@ set_option maxHeartbeats 1400000 in
 theorem weighted (h : Assumptions k m E R η S v) (q : Bounds k η M H S v)
     (cut : s = 0 ∨ (s = 1000*η ∧ Margin k η ∧ m ≤ 2*k 10)) :
     ∃ δ ∈ Icc (0:ℝ) (1+η), ∀ u ∈ S, |u 4-v 4+δ*(u 7-v 7)| ≤ (1-s)*H+14*η*M := by
-  obtain ⟨d,a,b,g,n,hd,ha,hb,hg,hn,sep,dr⟩ := balance h
+  obtain ⟨d,a,b,g,n,hd,ha,hb,hg,hn,_,sep,dr⟩ := balance h
   refine ⟨d,hd,?_⟩
   intro u hu
   obtain ⟨z,hz,eq,high⟩ := form_peak h.core hu v d a b g n

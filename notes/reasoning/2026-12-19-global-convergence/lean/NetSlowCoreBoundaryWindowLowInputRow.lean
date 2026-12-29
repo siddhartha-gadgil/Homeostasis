@@ -39,6 +39,7 @@ def Margin (k : Nine.Rates) (η : ℝ) : Prop :=
 def Row (k : Nine.Rates) (m E R η : ℝ) (S : Set Species) (v : Species) :=
   ∃ δ a b g n : ℝ, δ ∈ Icc 0 (1+η) ∧ a ∈ Icc 0 1 ∧ b ∈ Icc 0 1 ∧ g ∈ Icc 0 (1-τ k) ∧
     n ∈ Icc 0 η ∧
+    (a ≤ 1/2 ∨ (0 < m ∧ k 7*k 5*v 4*E ≤ 2*m*(E+R)*(k 5*v 4+k 6+k 7+m))) ∧
     (Margin k η → m ≤ 2*k 10 → δ ∈ Icc (1000*η) (1-1000*η)) ∧ ∀ z ∈ S, ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ 0 < A+B+m ∧
       A*(z 4-v 4)-B*(z 6-v 6)+m*coord (z-v) 2 = form δ a b g n (velocity k m E R z)
 
@@ -49,7 +50,7 @@ theorem static_row (hk : ∀ i, 0 < k i) (f : ratio k ≤ η) (ep : 0 < η) (he 
   have b1 : β k ≤ 1 := (div_le_one (add_pos (hk 9) (hk 10))).mpr (by linarith [hk 9])
   have t1 : τ k ≤ 1 := (div_le_one (add_pos (hk 3) (hk 4))).mpr (by linarith [hk 4])
   refine ⟨β k,0,0,1-τ k,ratio k,⟨b.le,by linarith⟩,by norm_num,by norm_num,
-    ⟨by linarith,by linarith⟩,⟨a.le,by linarith [f]⟩,?_,?_⟩
+    ⟨by linarith,by linarith⟩,⟨a.le,by linarith [f]⟩,Or.inl (by norm_num),?_,?_⟩
   · intro h _
     obtain ⟨a,b⟩ := le_min_iff.mp h
     have t : β k*(k 9+k 10) = k 10 := div_mul_cancel₀ _ (add_pos (hk 9) (hk 10)).ne'
@@ -111,7 +112,24 @@ theorem balance (h : Assumptions k m E R η S v) : Row k m E R η S v := by
     linarith only [bound,mul_nonneg z.hs (sub_nonneg.mpr z.lg)]
   refine ⟨d,s*t,s*t*j,l+(1-s)*(γ-l),(1-s)*n,⟨z.hd,d2⟩,⟨a,a1⟩,
     ⟨mul_nonneg a z.hj,b1⟩,g,⟨mul_nonneg (sub_nonneg.mpr z.s1) pn.le,
-      by linarith only [low,mul_nonneg z.hs pn.le]⟩,?_,?_⟩
+      by linarith only [low,mul_nonneg z.hs pn.le]⟩,?_,?_,?_⟩
+  · rcases le_or_gt (s*t) (1/2) with small|large
+    · exact Or.inl small
+    right
+    refine ⟨hm,?_⟩
+    have te : v 0+v 1+v 2+v 3+v 5+v 7 = E := congrFun r.tv 0
+    have tr : v 4+v 5+v 6+v 7 = R := congrFun r.tv 1
+    have pp := mul_pos (hk 5) (r.hp.1 4)
+    have u := r.hp.1
+    have cost : j*(k 5*v 4)*E ≤ 2*m*(E+R) := by
+      linarith only [z.total,congrArg (fun x => s*x*E) z.wu,
+        mul_le_mul_of_nonneg_right large.le (mul_nonneg (mul_nonneg z.hj pp.le) h.he.le),
+        mul_nonneg (mul_nonneg a hm.le) h.he.le,
+        mul_le_mul_of_nonneg_left (show v 3+v 5+v 6+v 7 ≤ E+R by
+          linarith only [te,tr,u 0,u 1,u 2,u 4,u 5,u 7]) hm.le]
+    linarith only [mul_le_mul_of_nonneg_right cost
+      (add_pos (add_pos (add_pos pp (hk 6)) (hk 7)) hm).le,
+      congrArg (fun x => x*k 5*v 4*E) z.je]
   · intro marg small
     obtain ⟨u,vv⟩ := le_min_iff.mp marg
     have de := z.drift R ![0,0,0,0,0,0,0,E] (by simp)
