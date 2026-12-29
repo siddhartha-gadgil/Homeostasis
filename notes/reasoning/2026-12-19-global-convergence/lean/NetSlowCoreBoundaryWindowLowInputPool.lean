@@ -38,8 +38,8 @@ theorem difference (d : Assumptions k m E R η S v) (g : Gap k E R ε)
   have hk := d.hk
   have b : β k ≤ 1 := (div_le_one (add_pos (hk 9) (hk 10))).mpr (by linarith [hk 9])
   have tau : τ k ≤ 1 := (div_le_one (add_pos (hk 3) (hk 4))).mpr (by linarith [hk 4])
-  have out : k 10*z 7 ≤ k 2*E := by
-    linarith only [e,supply d hz,mul_nonneg (hk 3).le (n 2),
+  have out : k 10*z 7 ≤ input k*E := by
+    linarith only [e,input_bound d.hk (supply d hz),
       mul_nonneg d.hm (show 0 ≤ R-z 4+z 3 by linarith only [tr,n 5,n 6,n 7,n 3])]
   have low : 100*z 7 ≤ ε*E := by
     apply le_of_mul_le_mul_left _ (hk 10)
@@ -74,7 +74,7 @@ theorem pool_peak (d : Assumptions k m E R η S v) (hu : u ∈ S) (a b : ℝ) :
 
 set_option maxHeartbeats 1800000 in
 theorem small_pool (d : Assumptions k m E R η S v) (g : Gap k E R ε)
-    (c : 4*k 2*E ≤ k 7*U) (p : 40*k 2*(k 6+k 7) ≤ ε^2*k 5*k 7*U)
+    (c : 4*input k*E ≤ k 7*U) (p : 40*input k*(k 6+k 7) ≤ ε^2*k 5*k 7*U)
     (hu : u ∈ S) : u 3 ≤ U := by
   let w := weight k ε
   obtain ⟨z,hz,eq,top⟩ := pool_peak d hu 1 (1-w)
@@ -87,13 +87,13 @@ theorem small_pool (d : Assumptions k m E R η S v) (g : Gap k E R ε)
     field_simp
   have wp : 0 < w := (weights hk g).1
   have wl : w ≤ 1 := by unfold w; linarith [(weights hk g).2,g.one]
-  have cost : w*k 5*z 3*z 4+1/2*k 7*z 5 ≤ k 2*E := by
+  have cost : w*k 5*z 3*z 4+1/2*k 7*z 5 ≤ input k*E := by
     simp [velocity,envz_field] at eq
-    linarith only [eq,supply d hz,mul_nonneg (hk 3).le (n 2),
+    linarith only [eq,input_bound d.hk (supply d hz),
       congrArg (fun t => t*z 5) id,mul_le_mul_of_nonneg_right g.one (mul_nonneg (hk 7).le (n 5)),
       mul_nonneg (hk 7).le (n 5),mul_nonneg d.hm (n 3),
       mul_nonneg d.hm (mul_nonneg (sub_nonneg.mpr wl) (n 5))]
-  have f : k 7*z 5 ≤ 2*k 2*E := by
+  have f : k 7*z 5 ≤ 2*input k*E := by
     linarith only [cost,mul_nonneg (mul_nonneg (mul_pos wp (hk 5)).le (n 3)) (n 4)]
   have small : 2*z 5 ≤ U := by
     apply le_of_mul_le_mul_left _ (hk 7)
@@ -103,7 +103,7 @@ theorem small_pool (d : Assumptions k m E R η S v) (g : Gap k E R ε)
       apply le_of_mul_le_mul_left _ (hk 7)
       linarith only [f,mul_le_mul_of_nonneg_right g.transfer d.he.le]
     linarith only [difference d g top hz,l,mul_nonneg wp.le (n 5),mul_pos g.pos d.he]
-  have paid : w*k 5*z 3*(ε*E/2) ≤ k 2*E := by
+  have paid : w*k 5*z 3*(ε*E/2) ≤ input k*E := by
     linarith only [cost,mul_nonneg (hk 7).le (n 5),
       mul_le_mul_of_nonneg_left floor (mul_nonneg (mul_pos wp (hk 5)).le (n 3))]
   have tiny : 2*z 3 ≤ U := by

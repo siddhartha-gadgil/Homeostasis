@@ -41,7 +41,7 @@ theorem sensor (d : Assumptions k m E R η S v) (q : Bounds η M H S v)
   constructor <;> linarith only [abs_le.mp b,abs_le.mp (q.h u hu),cap,q.pos]
 
 set_option maxHeartbeats 2000000 in
-theorem rigid (d : Assumptions k m E R η S v) (r : Budget k E η L S v) (hu : u ∈ S) :
+theorem rigid (d : Assumptions k m E R η S v) (r : Budget k m E η L S v) (hu : u ∈ S) :
     u = v := by
   by_contra ne
   obtain ⟨x,hx,mx⟩ := d.core.compact.exists_isMaxOn ⟨u,hu⟩
@@ -54,7 +54,7 @@ theorem rigid (d : Assumptions k m E R η S v) (r : Budget k E η L S v) (hu : u
     (show Continuous (fun z : Species => |z 7-v 7|) by fun_prop).continuousOn
   let H := |w 7-v 7|
   have ft (z) (hz : z ∈ S) : k 4*|z 2-v 2| ≤ η*k 10*M := by
-    linarith only [atp d all hz,mul_nonneg (d.hk 3).le (abs_nonneg (z 2-v 2)),
+    linarith only [input_bound d.hk (atp d all hz),
       mul_le_mul_of_nonneg_right d.exit pos.le]
   have q : Bounds η M H S v := by
     refine ⟨pos,abs_nonneg _,all,fun _ hz => high hz,fun _ hz => (donor d r pos all hz).1,

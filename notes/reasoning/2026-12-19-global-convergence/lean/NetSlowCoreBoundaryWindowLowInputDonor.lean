@@ -13,13 +13,13 @@ namespace LowInput
 open Excess Loose Driven
 variable {η M H δ a b g n : ℝ}
 
-structure Budget (k : Nine.Rates) (E η L : ℝ) (S : Set Species) (v : Species) : Prop where
-  load : k 8*v 6 ≤ η*(k 9+k 10)
+structure Budget (k : Nine.Rates) (m E η L : ℝ) (S : Set Species) (v : Species) : Prop where
+  load : k 8*v 6 ≤ η*(k 9+k 10+m)
   gain : 1000*η*k 8*E ≤ k 9+k 10
   select : k 2 ≤ η*(k 3+k 4)
   donor : ∀ z ∈ S, k 5*z 3 ≤ L
-  complex : k 2+2*L ≤ η*k 7
-  free : (k 2+2*L)*(k 6+k 7) ≤ η*k 5*v 4*k 7
+  complex : input k+2*L ≤ η*k 7
+  free : (input k+2*L)*(k 6+k 7) ≤ η*k 5*v 4*k 7
 
 theorem atp (d : Assumptions k m E R η S v)
     (all : ∀ z ∈ S, ∀ i, |z i-v i| ≤ M) (hu : u ∈ S) :
@@ -37,7 +37,7 @@ theorem atp (d : Assumptions k m E R η S v)
     mul_le_mul_of_nonneg_left (all z hz 1) (d.hk 2).le]
 
 set_option maxHeartbeats 1800000 in
-theorem donor (d : Assumptions k m E R η S v) (r : Budget k E η L S v) (pos : 0 < M)
+theorem donor (d : Assumptions k m E R η S v) (r : Budget k m E η L S v) (pos : 0 < M)
     (all : ∀ z ∈ S, ∀ i, |z i-v i| ≤ M) (hu : u ∈ S) :
     |u 3-v 3| ≤ η*M ∧ |u 5-v 5| ≤ η*M := by
   have cost (z) (hz : z ∈ S) := tiny_mul
@@ -67,10 +67,10 @@ theorem donor (d : Assumptions k m E R η S v) (r : Budget k E η L S v) (pos : 
   have j := (congrArg abs g).le.trans ((abs_sub _ _).trans (add_le_add (abs_add_le _ _) le_rfl))
   rw [abs_mul,abs_of_pos (add_pos_of_pos_of_nonneg p d.hm),abs_mul,abs_of_pos (d.hk 4),
     abs_mul,abs_of_pos (d.hk 6)] at j
-  have low : k 5*v 4*|x 3-v 3| ≤ k 2*M+k 6*|z 5-v 5|+L*M := by
-    linarith only [j,cost x hx,atp d all hx,mul_nonneg (d.hk 3).le (abs_nonneg (x 2-v 2)),
+  have low : k 5*v 4*|x 3-v 3| ≤ input k*M+k 6*|z 5-v 5|+L*M := by
+    linarith only [j,cost x hx,input_bound d.hk (atp d all hx),
       mul_le_mul_of_nonneg_left ((mx hx).trans lim) (d.hk 6).le,mul_nonneg d.hm (abs_nonneg (x 3-v 3))]
-  have high : k 7*|z 5-v 5| ≤ (k 2+2*L)*M := by
+  have high : k 7*|z 5-v 5| ≤ (input k+2*L)*M := by
     linarith only [low,h,cost z hz,mul_le_mul_of_nonneg_left ((py hz).trans top) p.le,
       mul_nonneg d.hm (abs_nonneg (z 5-v 5))]
   constructor

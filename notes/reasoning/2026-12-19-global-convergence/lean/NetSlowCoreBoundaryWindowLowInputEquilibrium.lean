@@ -16,7 +16,7 @@ variable {η M H δ a b g n : ℝ}
 variable {ε U : ℝ}
 
 theorem flux (d : Assumptions k m E R η S v) :
-    k 7*v 5 ≤ k 4*v 2 ∧ (k 10+m)*v 7 ≤ k 4*v 2 ∧ k 4*v 2 ≤ k 2*E := by
+    k 7*v 5 ≤ k 4*v 2 ∧ (k 10+m)*v 7 ≤ k 4*v 2 ∧ k 4*v 2 ≤ input k*E := by
   have n := d.ref.hp.1
   have a := d.ref.hp.2 2
   have b := d.ref.hp.2 3
@@ -28,6 +28,7 @@ theorem flux (d : Assumptions k m E R η S v) :
   have p (i) := mul_nonneg d.hm (n i).le
   have l : k 7*v 5 ≤ k 4*v 2 := by linarith only [b,c,p 3,p 5]
   refine ⟨l,by linarith only [l,e,f,p 6],?_⟩
+  apply input_bound d.hk
   linarith only [a,p 2,mul_pos (d.hk 3) (n 2),mul_le_mul_of_nonneg_left
     (show v 1 ≤ E by linarith only [te,n 0,n 2,n 3,n 5,n 7]) (d.hk 2).le]
 
@@ -69,8 +70,8 @@ theorem spare (d : Assumptions k m E R η S v) (g : Gap k E R ε) :
 
 set_option maxHeartbeats 1600000 in
 theorem output (d : Assumptions k m E R η S v)
-    (slow : 2*k 2 ≤ k 1) (aa : 2*k 2*k 0 ≤ η*k 1*k 10)
-    (ff : 2*k 2*k 4 ≤ η*k 1*k 10) : k 8*v 6 ≤ η*(k 9+k 10) := by
+    (slow : 2*input k ≤ k 1) (aa : 2*input k*k 0 ≤ η*k 1*k 10)
+    (ff : 2*input k ≤ η*k 1) : k 8*v 6 ≤ η*(k 9+k 10+m) := by
   have hk := d.hk
   have n := d.ref.hp.1
   have a := d.ref.hp.2 0
@@ -78,22 +79,19 @@ theorem output (d : Assumptions k m E R η S v)
   have e := d.ref.hp.2 7
   simp [envz_field] at a b e
   have l : m*v 7 ≤ k 4*v 2 := by linarith only [(flux d).2.1,mul_pos (hk 10) (n 7)]
+  have z : k 4*v 2 ≤ input k*v 1 := by
+    apply input_bound hk
+    linarith only [b,mul_nonneg d.hm (n 2).le]
   have u : k 1*v 1 ≤ 2*(k 0+m)*v 0 := by
-    linarith only [a,e,l,b,mul_le_mul_of_nonneg_right slow (n 1).le,
-      mul_pos (hk 3) (n 2),mul_nonneg d.hm (n 2).le]
-  have f : k 4*v 2 ≤ η*k 10*v 0 := by
-    apply le_of_mul_le_mul_left _ (mul_pos (hk 1)
-      (add_pos_of_pos_of_nonneg (add_pos (hk 3) (hk 4)) d.hm))
-    linarith only [congrArg (fun t => k 1*k 4*t) b,
-      mul_le_mul_of_nonneg_left u (mul_pos (hk 2) (hk 4)).le,
-      mul_le_mul_of_nonneg_right aa (mul_pos (hk 4) (n 0)).le,
-      mul_le_mul_of_nonneg_right ff (mul_nonneg d.hm (n 0).le),
-      mul_pos (mul_pos (mul_pos d.ep (hk 1)) (hk 10)) (mul_pos (hk 3) (n 0))]
+    linarith only [a,e,l,z,mul_le_mul_of_nonneg_right slow (n 1).le]
   have o : v 7 ≤ η*v 0 := by
-    apply le_of_mul_le_mul_left _ (hk 10)
-    linarith only [(flux d).2.1,f,mul_nonneg d.hm (n 7).le]
+    apply le_of_mul_le_mul_left _ (mul_pos (hk 1) (add_pos_of_pos_of_nonneg (hk 10) d.hm))
+    have ip : 0 < input k := div_pos (mul_pos (hk 2) (hk 4)) (add_pos (hk 3) (hk 4))
+    linarith only [mul_le_mul_of_nonneg_left ((flux d).2.1.trans z) (hk 1).le,
+      mul_le_mul_of_nonneg_left u ip.le,mul_le_mul_of_nonneg_right aa (n 0).le,
+      mul_le_mul_of_nonneg_right ff (mul_nonneg d.hm (n 0).le)]
   apply le_of_mul_le_mul_right _ (n 0)
-  linarith only [e,(flux d).2.1,f,mul_le_mul_of_nonneg_left o (hk 9).le]
+  linarith only [e,mul_le_mul_of_nonneg_left o (add_pos_of_pos_of_nonneg (add_pos (hk 9) (hk 10)) d.hm).le]
 
 end LowInput
 end Window

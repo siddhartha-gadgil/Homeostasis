@@ -22,8 +22,8 @@ structure Gap (k : Nine.Rates) (E R ε : ℝ) : Prop where
   gain : ratio k ≤ ε/100
   drain : k 8*β k*Growth.Y k ≤ ε^2*k 10/800
   select : 100*k 2 ≤ ε*(k 3+k 4)
-  transfer : 100*k 2 ≤ ε*k 7
-  hydro : 100*k 2 ≤ ε*k 10
+  transfer : 100*input k ≤ ε*k 7
+  hydro : 100*input k ≤ ε*k 10
 
 theorem supply (d : Assumptions k m E R η S v) (hu : u ∈ S) :
     (k 3+k 4)*u 2 ≤ k 2*E := by

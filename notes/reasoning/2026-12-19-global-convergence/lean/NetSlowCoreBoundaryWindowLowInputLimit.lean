@@ -28,34 +28,41 @@ theorem identity_rate (hk : ∀ i, 0 < k i) : k 8*β k*Growth.Y k = ratio k*k 0 
   unfold β Growth.Y envzACRValue ratio
   field_simp
 
-set_option maxHeartbeats 4000000 in
-theorem parameter_limit (hk : ∀ i, 0 < k i) (he : 0 < E) {Y : ℝ} (hy : Y < R) :
-    ∀ᶠ c in 𝓝 (0:ℝ), 0 < c → ∀ K, 0 < K → K ≤ k 8 →
-      Growth.Y (replaceRates k c K) ≤ Y →
-      ∀ m, 0 ≤ m → Cut.ClassGlobal (replaceRates k c K) m E R := by
+def vary (k : Nine.Rates) (C D K : ℝ) := Function.update (replaceRates k C K) 3 D
+
+theorem unchanged (k : Nine.Rates) (C K : ℝ) :
+    vary k C (k 3) K = replaceRates k C K := by
+  have e : k 3 = replaceRates k C K 3 := by norm_num [replaceRates,Mobile.capture,Function.update]
+  unfold vary
+  rw [e,Function.update_eq_self]
+
+set_option maxHeartbeats 5000000 in
+theorem ratio_limit (hk : ∀ i, 0 < k i) (he : 0 < E) {Y : ℝ} (hy : Y < R) :
+    ∀ᶠ c in 𝓝 (0:ℝ), ∀ C D K, 0 < C → 0 < D → 0 < K → K ≤ k 8 → C/(D+k 4) = c →
+      Growth.Y (vary k C D K) ≤ Y →
+      ∀ m, 0 ≤ m → Cut.ClassGlobal (vary k C D K) m E R := by
   obtain ⟨ε,η,U,ep,p,up,one,room,lim,cap,x,y⟩ := choose_scales hk he hy
   have h1 := hk 1
-  have h3 := hk 3
   have h4 := hk 4
   have h5 := hk 5
   have h6 := hk 6
   have h7 := hk 7
   have h10 := hk 10
-  have small : ∀ᶠ c in 𝓝 (0:ℝ), c*k 4 < ε/100*(k 1*(k 3+k 4)) ∧
-      c*k 4*k 0 < ε^2*k 10/800*(k 1*(k 3+k 4)) ∧
-      100*c < ε*(k 3+k 4) ∧
-      100*c < ε*k 7 ∧
-      100*c < ε*k 10 ∧
-      c*k 4 < η*(k 1*(k 3+k 4)) ∧
-      c < η*k 10 ∧
-      c < η*(k 3+k 4) ∧
-      c+2*(k 5*U) < η*k 7 ∧
-      (c+2*(k 5*U))*(k 6+k 7) < η*k 5*(ε*E/2)*k 7 ∧
-      2*c < k 1 ∧
-      2*c*k 0 < η*k 1*k 10 ∧
-      2*c*k 4 < η*k 1*k 10 ∧
-      4*c*E < k 7*U ∧
-      40*c*(k 6+k 7) < ε^2*k 5*k 7*U := by
+  have small : ∀ᶠ c in 𝓝 (0:ℝ), c*k 4 < ε/100*k 1 ∧
+      c*k 4*k 0 < ε^2*k 10/800*k 1 ∧
+      100*c < ε ∧
+      100*(c*k 4) < ε*k 7 ∧
+      100*(c*k 4) < ε*k 10 ∧
+      c*k 4 < η*k 1 ∧
+      (c*k 4) < η*k 10 ∧
+      c < η ∧
+      (c*k 4)+2*(k 5*U) < η*k 7 ∧
+      ((c*k 4)+2*(k 5*U))*(k 6+k 7) < η*k 5*(ε*E/2)*k 7 ∧
+      2*(c*k 4) < k 1 ∧
+      2*(c*k 4)*k 0 < η*k 1*k 10 ∧
+      2*(c*k 4) < η*k 1 ∧
+      4*(c*k 4)*E < k 7*U ∧
+      40*(c*k 4)*(k 6+k 7) < ε^2*k 5*k 7*U := by
     repeat' apply Filter.Eventually.and
     all_goals
       exact ContinuousAt.eventually_lt (by fun_prop) (by fun_prop)
@@ -63,43 +70,77 @@ theorem parameter_limit (hk : ∀ i, 0 < k i) (he : 0 < E) {Y : ℝ} (hy : Y < R
             first | exact x | exact y | positivity)
   filter_upwards [small] with c hc
   obtain ⟨a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12,a13,a14⟩ := hc
-  intro cp K kp kle bd m hm
-  have pos : ∀ i, 0 < replaceRates k c K i := by
+  intro C D K cp dp kp kle link bd m hm
+  have pos : ∀ i, 0 < vary k C D K i := by
     intro i
+    by_cases hd : i = 3
+    · simpa [vary,hd] using dp
     by_cases hi : i = 8
-    · simpa [replaceRates,hi] using kp
-    simpa [replaceRates,hi] using capture_pos hk cp i
-  have den := mul_pos h1 (add_pos h3 h4)
-  have g : Gap (replaceRates k c K) E R ε := by
+    · simpa [vary,replaceRates,hi] using kp
+    simpa [vary,replaceRates,hi,hd] using capture_pos hk cp i
+  have den := add_pos dp h4
+  have inp : input (vary k C D K) = c*k 4 := by
+    norm_num [input,vary,replaceRates,Mobile.capture,Function.update]
+    rw [← link,div_mul_eq_mul_div]
+  have rat : ratio (vary k C D K) = c*k 4/k 1 := by
+    norm_num [ratio,vary,replaceRates,Mobile.capture,Function.update]
+    rw [← link]
+    field_simp
+  have g : Gap (vary k C D K) E R ε := by
     refine ⟨ep,one,?_,?_,?_,?_,?_,?_⟩
     · linarith only [room,mul_le_mul_of_nonneg_left bd (show 0 ≤ 1+ε/9 by positivity)]
-    · norm_num [ratio,replaceRates,Mobile.capture,Function.update]
-      exact (div_le_iff₀ den).mpr a0.le
-    · rw [identity_rate pos,ratio,div_mul_eq_mul_div]
-      norm_num [replaceRates,Mobile.capture,Function.update]
-      exact (div_le_iff₀ den).mpr a1.le
-    · simpa [replaceRates,Mobile.capture,Function.update] using a2.le
-    · simpa [replaceRates,Mobile.capture,Function.update] using a3.le
-    · simpa [replaceRates,Mobile.capture,Function.update] using a4.le
+    · rw [rat]
+      exact (div_le_iff₀ h1).mpr a0.le
+    · rw [identity_rate pos,rat,div_mul_eq_mul_div]
+      norm_num [vary,replaceRates,Mobile.capture,Function.update]
+      exact (div_le_iff₀ h1).mpr a1.le
+    · norm_num [vary,replaceRates,Mobile.capture,Function.update]
+      rw [← link,← mul_div_assoc] at a2
+      exact ((div_lt_iff₀ den).mp a2).le
+    · rw [inp]
+      simpa [vary,replaceRates,Mobile.capture,Function.update] using a3.le
+    · rw [inp]
+      simpa [vary,replaceRates,Mobile.capture,Function.update] using a4.le
   apply global (U:=U) pos hm he p g
   refine ⟨lim,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
-  · norm_num [ratio,replaceRates,Mobile.capture,Function.update]
-    exact (div_le_iff₀ den).mpr a5.le
-  · simpa [replaceRates,Mobile.capture,Function.update] using a6.le
-  · norm_num [replaceRates,Mobile.capture,Function.update]
+  · rw [rat]
+    exact (div_le_iff₀ h1).mpr a5.le
+  · rw [inp]
+    simpa [vary,replaceRates,Mobile.capture,Function.update] using a6.le
+  · norm_num [vary,replaceRates,Mobile.capture,Function.update]
     linarith only [cap,mul_le_mul_of_nonneg_right kle (mul_pos p he).le]
-  · simpa [replaceRates,Mobile.capture,Function.update] using a7.le
-  · simpa [replaceRates,Mobile.capture,Function.update] using a8.le
-  · simpa [replaceRates,Mobile.capture,Function.update] using a9.le
-  · simpa [replaceRates,Mobile.capture,Function.update] using a10.le
-  · simpa [replaceRates,Mobile.capture,Function.update] using a11.le
-  · simpa [replaceRates,Mobile.capture,Function.update] using a12.le
-  · simpa [replaceRates,Mobile.capture,Function.update] using a13.le
-  · simpa [replaceRates,Mobile.capture,Function.update] using a14.le
+  · norm_num [vary,replaceRates,Mobile.capture,Function.update]
+    rw [← link] at a7
+    exact ((div_lt_iff₀ den).mp a7).le
+  · rw [inp]
+    simpa [vary,replaceRates,Mobile.capture,Function.update] using a8.le
+  · rw [inp]
+    simpa [vary,replaceRates,Mobile.capture,Function.update] using a9.le
+  · rw [inp]
+    simpa [vary,replaceRates,Mobile.capture,Function.update] using a10.le
+  · rw [inp]
+    simpa [vary,replaceRates,Mobile.capture,Function.update] using a11.le
+  · rw [inp]
+    simpa [vary,replaceRates,Mobile.capture,Function.update] using a12.le
+  · rw [inp]
+    simpa [vary,replaceRates,Mobile.capture,Function.update] using a13.le
+  · rw [inp]
+    simpa [vary,replaceRates,Mobile.capture,Function.update] using a14.le
+
+theorem parameter_limit (hk : ∀ i, 0 < k i) (he : 0 < E) {Y : ℝ} (hy : Y < R) :
+    ∀ᶠ c in 𝓝 (0:ℝ), 0 < c → ∀ K, 0 < K → K ≤ k 8 →
+      Growth.Y (replaceRates k c K) ≤ Y →
+      ∀ m, 0 ≤ m → Cut.ClassGlobal (replaceRates k c K) m E R := by
+  have t : Tendsto (fun c : ℝ => c/(k 3+k 4)) (𝓝 0) (𝓝 0) := by
+    simpa using (tendsto_id (α:=ℝ) (x:=𝓝 0)).div_const (k 3+k 4)
+  filter_upwards [t.eventually (ratio_limit hk he hy)] with c h
+  intro cp K kp le
+  simpa only [unchanged] using h c (k 3) K cp (hk 3) kp le rfl
 
 end LowInput
 end Window
 end Rim
 #print axioms Rim.Window.LowInput.parameter_limit
+#print axioms Rim.Window.LowInput.ratio_limit
 end
 end GlobalEnvZ.Crossing.Net.SlowCore.Boundary

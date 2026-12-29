@@ -13,6 +13,14 @@ namespace LowInput
 open Excess Loose Driven
 variable {η M H δ a b g n : ℝ}
 
+def input (k : Nine.Rates) := k 2*k 4/(k 3+k 4)
+
+theorem input_bound (hk : ∀ i, 0 < k i) {T Z : ℝ}
+    (h : (k 3+k 4)*T ≤ k 2*Z) : k 4*T ≤ input k*Z := by
+  unfold input
+  rw [div_mul_eq_mul_div,le_div_iff₀ (add_pos (hk 3) (hk 4))]
+  linarith only [mul_le_mul_of_nonneg_left h (hk 4).le]
+
 structure Assumptions (k : Nine.Rates) (m E R η : ℝ) (S : Set Species) (v : Species) : Prop where
   hk : ∀ i, 0 < k i
   hm : 0 ≤ m
@@ -20,7 +28,7 @@ structure Assumptions (k : Nine.Rates) (m E R η : ℝ) (S : Set Species) (v : S
   ep : 0 < η
   small : η ≤ 1/100
   load : ratio k ≤ η
-  exit : k 2 ≤ η*k 10
+  exit : input k ≤ η*k 10
   core : Core k m E R S
   stock : m = 0 → ∀ z ∈ S, 0 < Critical.W k z
   ref : Ref k m E R v
@@ -72,10 +80,15 @@ theorem balance (h : Assumptions k m E R η S v) : Row k m E R η S v := by
     rw [div_le_iff₀ (mul_pos (hk 1) (add_pos (add_pos (hk 3) (hk 4)) hm))]
     rw [ratio,div_le_iff₀ (mul_pos (hk 1) (add_pos (hk 3) (hk 4)))] at f
     linarith only [f,mul_pos h.ep (mul_pos (hk 1) hm)]
+  have cap : γ*k 2 ≤ input k := by
+    unfold input
+    rw [le_div_iff₀ (add_pos (hk 3) (hk 4))]
+    linarith only [congrArg (fun r => k 2*r) z.hg,
+      mul_nonneg (mul_nonneg (hk 2).le (z.hl.trans z.lg)) hm.le]
   have d2 : d ≤ 1+η := by
     apply le_of_mul_le_mul_right _ (add_pos (add_pos (hk 9) (hk 10)) hm)
     linarith only [z.cost,mul_le_mul_of_nonneg_right z.s1 z.hw.le,z.wc,
-      mul_le_mul_of_nonneg_right z.lg (hk 2).le,mul_le_mul_of_nonneg_right z.g1 (hk 2).le,
+      mul_le_mul_of_nonneg_right z.lg (hk 2).le,cap,
       h.exit,hk 9,hm,mul_pos h.ep (hk 9),mul_pos h.ep hm]
   have a := mul_nonneg z.hs z.ht
   have a1 : s*t ≤ 1 := by nlinarith only [mul_le_mul_of_nonneg_left z.t1 z.hs,z.s1]

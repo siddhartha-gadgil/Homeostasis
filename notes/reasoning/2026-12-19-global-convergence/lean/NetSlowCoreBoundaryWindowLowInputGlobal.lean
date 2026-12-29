@@ -18,16 +18,16 @@ variable {ε U : ℝ}
 structure Limits (k : Nine.Rates) (E η ε U : ℝ) : Prop where
   one : η ≤ 1/100
   load : ratio k ≤ η
-  exit : k 2 ≤ η*k 10
+  exit : input k ≤ η*k 10
   gain : 1000*η*k 8*E ≤ k 9+k 10
   select : k 2 ≤ η*(k 3+k 4)
-  complex : k 2+2*(k 5*U) ≤ η*k 7
-  free : (k 2+2*(k 5*U))*(k 6+k 7) ≤ η*k 5*(ε*E/2)*k 7
-  slow : 2*k 2 ≤ k 1
-  aa : 2*k 2*k 0 ≤ η*k 1*k 10
-  ff : 2*k 2*k 4 ≤ η*k 1*k 10
-  pool : 4*k 2*E ≤ k 7*U
-  bind : 40*k 2*(k 6+k 7) ≤ ε^2*k 5*k 7*U
+  complex : input k+2*(k 5*U) ≤ η*k 7
+  free : (input k+2*(k 5*U))*(k 6+k 7) ≤ η*k 5*(ε*E/2)*k 7
+  slow : 2*input k ≤ k 1
+  aa : 2*input k*k 0 ≤ η*k 1*k 10
+  ff : 2*input k ≤ η*k 1
+  pool : 4*input k*E ≤ k 7*U
+  bind : 40*input k*(k 6+k 7) ≤ ε^2*k 5*k 7*U
 
 theorem global (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
     (ep : 0 < η) (g : Gap k E R ε) (l : Limits k E η ε U) :
@@ -40,7 +40,7 @@ theorem global (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
   intro S c st x hx u hu
   have d : Assumptions k m E R η S v :=
     ⟨hk,hm,he,ep,l.one,l.load,l.exit,c,st,⟨hp,tv⟩⟩
-  have r : Budget k E η (k 5*U) S v := by
+  have r : Budget k m E η (k 5*U) S v := by
     refine ⟨output d l.slow l.aa l.ff,l.gain,l.select,?_,l.complex,?_⟩
     · exact fun z hz => mul_le_mul_of_nonneg_left (small_pool d g l.pool l.bind hz) (hk 5).le
     linarith only [l.free,mul_le_mul_of_nonneg_left (spare d g) (mul_pos (mul_pos ep (hk 5)) (hk 7)).le]

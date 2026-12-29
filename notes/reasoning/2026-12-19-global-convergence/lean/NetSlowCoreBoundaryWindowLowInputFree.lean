@@ -47,7 +47,7 @@ theorem free (h : Assumptions k m E R η S v) (q : Bounds η M H S v)
 
 theorem removal (h : Assumptions k m E R η S v) (q : Bounds η M H S v)
     (ft : ∀ z ∈ S, k 4*|z 2-v 2| ≤ η*k 10*M)
-    (load : k 8*v 6 ≤ η*(k 9+k 10)) (gain : 1000*η*k 8*E ≤ k 9+k 10)
+    (load : k 8*v 6 ≤ η*(k 9+k 10+m)) (gain : 1000*η*k 8*E ≤ k 9+k 10)
     (hu : u ∈ S) (mx : H ≤ |u 7-v 7|) : H ≤ M/20 := by
   obtain ⟨z,hz,eq,lim⟩ := at_extreme h.core hu (F := fun x => x 7)
     (continuous_apply _) (fun _ _ a => hasDerivAt_pi.mp a 7) v
@@ -65,16 +65,16 @@ theorem removal (h : Assumptions k m E R η S v) (q : Bounds η M H S v)
   have pp := add_pos_of_pos_of_nonneg (add_pos_of_pos_of_nonneg p h.hm) j
   have a := (congrArg abs id).le.trans (abs_sub _ _)
   rw [abs_mul,abs_of_pos pp] at a
-  have b := tiny_mul (show k 8*v 6 ∈ Icc (0:ℝ) (η*(k 9+k 10)) from
+  have b := tiny_mul (show k 8*v 6 ∈ Icc (0:ℝ) (η*(k 9+k 10+m)) from
     ⟨(mul_pos (h.hk 8) (h.ref.hp.1 6)).le,load⟩) (q.all _ hz 0)
   have g := tiny_mul (show k 8*z 0 ∈ Icc (0:ℝ) (k 8*z 0) from ⟨j,le_rfl⟩)
     ((abs_add_le _ _).trans (add_le_add (free h q ft hz) (q.c z hz)))
   have le : z 0 ≤ E := by linarith only [te,n 1,n 2,n 3,n 5,n 7]
-  apply le_of_mul_le_mul_left _ p
+  apply le_of_mul_le_mul_left _ (add_pos_of_pos_of_nonneg p h.hm)
   linarith only [a,b,g,mul_le_mul_of_nonneg_left (mx.trans lim) pp.le,
-    mul_nonneg h.hm q.hp,mul_le_mul_of_nonneg_right gain q.pos.le,
+    mul_le_mul_of_nonneg_right h.small (mul_nonneg h.hm q.pos.le),mul_le_mul_of_nonneg_right gain q.pos.le,
     mul_le_mul_of_nonneg_left le (mul_pos (mul_pos h.ep (h.hk 8)) q.pos).le,
-    mul_le_mul_of_nonneg_right h.small (mul_pos p q.pos).le,mul_pos p q.pos]
+    mul_le_mul_of_nonneg_right h.small (mul_pos p q.pos).le,mul_pos p q.pos,mul_nonneg h.hm q.pos.le]
 
 end LowInput
 end Window
