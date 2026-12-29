@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 9578eb602da1fd129ce8a197637b739bce6f70cc/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 9f9a0c1c8225ce9b867bc522bf0a72d225d26e22/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5232,7 +5232,7 @@ corner. Attraction is uniform on compact sets of admissible starts at fixed para
 \end{theorem}
 \begin{proof}
 We have $\alpha\le1/40$, $\beta\ge1/3$ and
-\gc{lean/NetSlowCoreBoundaryWindowFastRates.lean\#L44}{$\beta Y\le E/800$}.
+\gc{lean/NetSlowCoreBoundaryWindowFastRates.lean\#L47}{$\beta Y\le E/800$}.
 Take $(d,L,P)=(1/40,E/20,3E/20)$. The donor bound applies since
 $bP\ge D+F$ and $I-L-(1+\alpha+d)E+P\ge I/20\ge UI/(U+J)$.
 The same lower bound for $r$ gives $y\le11E/10$ by conservation, so in the
@@ -5241,7 +5241,7 @@ fourth comparison row we may use $\ell=11kE/10$ even for unbounded $I/E$.
 Set $\theta=B/(B+m)$. From $Bz_*=Aa_*+m(a_*+h_*)$ and
 $(D+F+m)t_*=Cz_*$, then balancing phosphate delivery and removal, we get
 \[
- \gc{lean/NetSlowCoreBoundaryWindowFastFlux.lean\#L16}{20t_*\le a_*+h_*},
+ \gc{lean/NetSlowCoreBoundaryWindowFastFlux.lean\#L53}{20t_*\le a_*+h_*},
  \qquad 20\max(c_*,h_*)\le t_*,\qquad ka_*y_*\le3\lambda t_* .
 \]
 Thus $ky_*\le\lambda/5$, $y_*\le E/100$ and $r_*\ge19E/20$.
@@ -5322,7 +5322,7 @@ time or experimental calibration.
 \begin{theorem}[Independent binding speeds at large regulator reserve]
 For positive rates and totals suppose some $\lambda>0$ satisfies
 \[
- \max(A,C,F,U)\le\lambda,\quad 2C\le D+F,\quad N\le40\lambda,\quad
+ \max(A,C,F,U)\le\lambda,\quad 2C\le D+F,\quad
  \min(B,J,O)\ge20\lambda .
 \]
 If $I\ge Y+63E$, the positive equilibrium is
@@ -5332,18 +5332,23 @@ at fixed parameters. At positive growth allow all nonnegative starts. At zero
 growth prescribe the totals and exclude the absorbing corner.
 \end{theorem}
 \begin{proof}
-Set $g_0=br_*$. For the six deviations above use the \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L65}{weights}
-$(23.2,21,110,110,35,6)$ for $g_0\le1.7\lambda$ and
-$(11.2,12,110,110,32,14.8)$ otherwise. Suppose $M>0$.
-Now $r_*\ge60E$, so \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L58}{$60bp\le g_0$},
-and $ky_*\le\lambda/5$. At a peak of $|H|$,
+Set $g_0=br_*$ and $\rho=\lambda/O\le1/20$. For the six deviations above use the \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L69}{weights}
+$(23.2,21,110,110+3\rho,35,6)$ for $g_0\le1.7\lambda$ and
+$(11.2,12,110,110+3\rho,32,14.8)$ otherwise. Suppose $M>0$.
+Now $r_*\ge60E$, so \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L62}{$60bp\le g_0$}.
+At equilibrium $Oh_*\le\lambda t_*$, $ka_*y_*\le\lambda t_*+Nh_*$
+and $19t_*\le a_*$. Thus \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L16}{$19ky_*\le\lambda+N\rho$},
+so $100ky_*\le N+O$ even for arbitrarily large $N$. At a peak of $|H|$,
 \[
  (N+O+m+ky_*+ka)H=ky_*Z+ka(X-G).
 \]
 Since $|X-G|\le131M$, \gc{lean/NetSlowCoreBoundaryWindowMobileBox.lean\#L45}{$|H|\le131M$}
 independently of $k$. The \gc{lean/NetSlowCoreBoundaryWindowMobileQuick.lean\#L16}{direct tests}
 exclude $Z$ in both cases, and
-also $G,W$ when $m\ge\lambda/5$.
+also $G,W$ when $m\ge\lambda/5$. Indeed the extra $3\rho$ in the $W$ weight
+costs $3\lambda$ in the $G$ row but contributes $-3\rho N$ in the $W$ row,
+absorbing the $N$ term in $35ky_*$. In both rows $110m\ge22\lambda$
+and the ATP weight is at most $14.8$.
 
 For $m\le\lambda/5$ let $D_l=-\Delta\mathcal L$ with $\delta$ replaced by $l$.
 Here $\delta\le21/20$ and $j\le i$, so $iX+j\Delta c=(i-j)X+jV$ costs
@@ -5364,7 +5369,7 @@ The bracket is at most $-16.5\lambda H$, and $(1.14-\delta)16.5\lambda>(1.14)(u+
 contradicting the balance. The penalized maximum is therefore at most $73M$.
 Restoring the correction and penalty and interpolating between the endpoints gives
 \gc{lean/NetSlowCoreBoundaryWindowMobileControl.lean\#L48}{$|G|,|W|\le107M$}.
-The other three rows settle the \gc{lean/NetSlowCoreBoundaryWindowMobileQuick.lean\#L52}{fast case}.
+The other three rows settle the \gc{lean/NetSlowCoreBoundaryWindowMobileQuick.lean\#L56}{fast case}.
 
 For slower transfer a complex peak gives
 \gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L17}{$J|\Delta c|\le43.5\lambda M$},
@@ -5400,9 +5405,10 @@ Either active derivative is strictly negative, impossible at a peak.
 Hence $|X|<21M$ and $|V|<23.2M$, \gc{lean/NetSlowCoreBoundaryWindowMobileSlow.lean\#L91}{excluding all maxima}.
 \end{proof}
 The larger reserve removes direct restrictions on both association speeds.
-The \gc{478_atp_return.md}{paired peak estimate} also permits arbitrarily rapid
-ATP dissociation from EnvZ. At fixed totals the reserve must still be checked
-when $D$ or $k$ changes, since $Y=A\alpha/(k\beta)$ depends on both.
+Neither \gc{478_atp_return.md}{ATP dissociation} nor
+\gc{479_removal_exit.md}{removal-complex dissociation} needs an upper bound.
+Increasing $N$ lowers the probability of dephosphorylation per binding event
+and raises $Y=A\alpha/(k\beta)$. Recheck the reserve as $N,D$ or $k$ changes.
 The factor $63$ is a sufficient model bound and gives no measured abundance or response time.
 
 \Needspace{15\baselineskip}
