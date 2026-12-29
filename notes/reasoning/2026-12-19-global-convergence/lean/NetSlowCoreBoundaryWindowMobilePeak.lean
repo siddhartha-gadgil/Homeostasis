@@ -13,11 +13,24 @@ namespace Mobile
 open Excess Loose
 variable {q M : ℝ} {w : Six}
 
-theorem spare (h : Fast.Comparisons k q) (hm : 0 ≤ m)
-    (r : Ref k m E R v) : R-Growth.Y k-E/20 ≤ v 4 := by
+theorem spare_scaled {ε : ℝ} (h : Fast.Comparisons k q) (hm : 0 ≤ m)
+    (r : Ref k m E R v) (ep : 0 < ε) (lim : ratio k ≤ ε/40)
+    (jt : 20*q ≤ ε*k 7) (oh : 20*q ≤ ε*k 10) : R-Growth.Y k-ε*E/20 ≤ v 4 := by
   have hk := h.pos
   have n := r.hp.1
-  obtain ⟨_,c,o,_,_,_,_⟩ := Fast.raw_flux h hm r.hp
+  obtain ⟨_,_,_,_,h7,_,_⟩ := Fast.raw_flux h hm r.hp
+  have h5 : k 7*v 5 ≤ q*v 2 := by
+    have p := r.hp.2 3
+    have b := r.hp.2 5
+    simp [envz_field] at p b
+    linarith only [p,b,mul_nonneg hm (n 3).le,mul_nonneg hm (n 5).le,
+      mul_le_mul_of_nonneg_right h.phos (n 2).le]
+  have c : 20*v 5 ≤ ε*v 2 := by
+    apply le_of_mul_le_mul_left _ h.scale
+    linarith only [mul_le_mul_of_nonneg_left h5 ep.le,mul_le_mul_of_nonneg_right jt (n 5).le]
+  have o : 20*v 7 ≤ ε*v 2 := by
+    apply le_of_mul_le_mul_left _ h.scale
+    linarith only [mul_le_mul_of_nonneg_left h7 ep.le,mul_le_mul_of_nonneg_right oh (n 7).le]
   have te : v 0+v 1+v 2+v 3+v 5+v 7 = E := congrFun r.tv 0
   have tr : v 4+v 5+v 6+v 7 = R := congrFun r.tv 1
   have l : 2*v 2 ≤ v 1 := by
@@ -25,8 +38,12 @@ theorem spare (h : Fast.Comparisons k q) (hm : 0 ≤ m)
     simp [envz_field] at z
     apply le_of_mul_le_mul_left _ (hk 2)
     linarith only [z,mul_le_mul_of_nonneg_right h.select (n 2).le,mul_nonneg hm (n 2).le]
+  have le₂ := mul_le_mul_of_nonneg_left (show 3*v 2 ≤ E by
+    linarith only [te,l,n 0,n 3,n 5,n 7]) ep.le
+  have le₀ := mul_le_mul_of_nonneg_left (show v 0+v 7 ≤ E by
+    linarith only [te,n 1,n 2,n 3,n 5]) ep.le
   rcases le_or_gt (v 6) (Growth.Y k) with le|gt
-  · linarith only [l,te,tr,le,c,o,n 0,n 1,n 2,n 3,n 5,n 7]
+  · linarith only [le₂,mul_nonneg ep.le (n 2).le,tr,le,c,o,n 0,n 1,n 2,n 3,n 5,n 7]
   have drift := Critical.drift (m := m) (E := E) (R := R) hk v
   rw [show velocity k m E R v = 0 from funext r.hp.2,
     show Critical.W k 0 = 0 by simp [Critical.W]] at drift
@@ -37,9 +54,14 @@ theorem spare (h : Fast.Comparisons k q) (hm : 0 ≤ m)
   have tau : τ k ≤ 1 := (div_le_one (add_pos (hk 3) (hk 4))).mpr (by linarith [hk 4])
   have b : β k ≤ 1 := (div_le_one (add_pos (hk 9) (hk 10))).mpr (by linarith [hk 9])
   unfold Critical.W at high
-  linarith only [high,l,te,o,n 0,n 1,n 2,n 3,n 5,n 7,(Growth.Y_pos hk),
+  linarith only [high,le₂,le₀,mul_nonneg ep.le (n 2).le,te,o,n 0,n 1,n 2,n 3,n 5,n 7,(Growth.Y_pos hk),
     mul_le_mul_of_nonneg_right tau (n 2).le,mul_le_mul_of_nonneg_right b (n 7).le,
-    mul_le_mul_of_nonneg_right (Fast.ratio_le h) (add_pos (n 0) (n 7)).le]
+    mul_le_mul_of_nonneg_right lim (add_pos (n 0) (n 7)).le]
+
+theorem spare (h : Fast.Comparisons k q) (hm : 0 ≤ m)
+    (r : Ref k m E R v) : R-Growth.Y k-E/20 ≤ v 4 := by
+  simpa using spare_scaled h hm r one_pos (Fast.ratio_le h)
+    (by simpa using h.transfer) (by simpa using h.hydro)
 
 theorem foundation (h : Fast.Comparisons k q) (hm : 0 ≤ m) (he : 0 < E)
     (c : Core k m E R S)
@@ -85,7 +107,8 @@ theorem pool_peak (d : Base k m E R q S v) (hu : u ∈ S) (a b : ℝ) :
   rwa [hf] at e
 
 theorem free_from_store (d : Base k m E R q S v) (hu : u ∈ S) {δ : ℝ} (bd : δ ≤ β k)
-    (hyp : ∀ z ∈ S, L ≤ adjusted k δ z) : L-25/24*E ≤ u 4-u 3 := by
+    {ε : ℝ} (ep : 0 < ε) (lim : ratio k ≤ ε/40) (hyd : 20*q ≤ ε*k 10)
+    (hyp : ∀ z ∈ S, L ≤ adjusted k δ z) : L-E-ε*E/24 ≤ u 4-u 3 := by
   obtain ⟨z,hz,mx⟩ := d.core.compact.exists_isMinOn ⟨u,hu⟩
     (show Continuous (fun x : Species => x 4-x 3) by fun_prop).continuousOn
   apply le_trans _ (mx hu)
@@ -106,22 +129,25 @@ theorem free_from_store (d : Base k m E R q S v) (hu : u ∈ S) {δ : ℝ} (bd :
   have hk := d.hk
   have b : β k ≤ 1 := (div_le_one (add_pos (hk 9) (hk 10))).mpr (by linarith [hk 9])
   have tau : τ k ≤ 1 := (div_le_one (add_pos (hk 3) (hk 4))).mpr (by linarith [hk 4])
-  have low : 20*z 7 ≤ z 2 := by
-    apply le_of_mul_le_mul_left _ d.pq
-    linarith only [e,mul_le_mul_of_nonneg_right d.kin.hydro (n 7),
-      mul_le_mul_of_nonneg_right d.kin.phos (n 2),
+  have out : k 10*z 7 ≤ q*z 2 := by
+    linarith only [e,mul_le_mul_of_nonneg_right d.kin.phos (n 2),
       mul_nonneg d.hm (show 0 ≤ R-z 4+z 3 by linarith only [tr,n 5,n 6,n 7,n 3])]
+  have low : 20*z 7 ≤ ε*z 2 := by
+    apply le_of_mul_le_mul_left _ d.pq
+    linarith only [mul_le_mul_of_nonneg_left out ep.le,mul_le_mul_of_nonneg_right hyd (n 7)]
   have l := hyp z hz
   unfold adjusted Critical.W at l
   dsimp only
-  linarith only [l,te,n 0,n 1,n 2,n 3,n 5,n 7,low,atp_supply d hz,
+  linarith only [l,te,n 0,n 1,n 2,n 3,n 5,n 7,low,mul_le_mul_of_nonneg_left (atp_supply d hz) ep.le,
+    mul_le_mul_of_nonneg_left (show z 0+z 7 ≤ E by linarith only [te,n 1,n 2,n 3,n 5]) ep.le,
     mul_le_mul_of_nonneg_right tau (n 2),mul_le_mul_of_nonneg_right (bd.trans b) (n 7),
-    mul_le_mul_of_nonneg_right (Fast.ratio_le d.kin) (add_nonneg (n 0) (n 7))]
+    mul_le_mul_of_nonneg_right lim (add_nonneg (n 0) (n 7))]
 
 theorem room_on_core (d : Data k m E R q S v) (hu : u ∈ S) :
     R-Growth.Y k-21/20*E ≤ u 4-u 3 := by
   have pos := (Critical.coeff d.hk).2.2.1
-  have a := free_from_store d.toBase hu le_rfl fun _ hz =>
+  have a := free_from_store d.toBase hu le_rfl (ε := 1) one_pos (Fast.ratio_le d.kin)
+    (by simpa using d.kin.hydro) fun _ hz =>
     Window.minimum d.hk d.he d.hm d.core d.stock pos le_rfl (Growth.Y_pos d.hk).le le_rfl hz
   linarith only [a,d.he]
 
