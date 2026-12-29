@@ -64,7 +64,10 @@ theorem quick (d : Data k m E R q S v) (hx : x ∈ S) (fast : 39*(q+k 6*(q/k 7))
   · have u3 := mul_nonneg (d.hk 5).le (d.core.nonneg _ hu 3)
     have v4 := mul_pos (d.hk 5) (d.ref.hp.1 4)
     have hi : q/k 7 ≤ 1/20 := (div_le_iff₀ (d.hk 7)).mpr (by linarith [z.transfer])
-    linarith only [a,fast,donor_flux d hu,d.hm,z.phos,d.pq,
+    have bound : 27/2*(k 5*u 3) ≤ q+k 6*(q/k 7)+k 5*v 4/20 ∨
+        180*(k 5*u 3) ≤ 23*(k 5*v 4-3*(q+k 6*(q/k 7))) :=
+      d.reserve.imp (donor_flux d hu) (fast_donor d hu)
+    rcases bound with h|h <;> linarith only [a,fast,h,d.hm,z.phos,d.pq,
       mul_le_mul_of_nonneg_left hi d.hm,mul_le_mul_of_nonneg_left hi u3,
       mul_le_mul_of_nonneg_left hi v4.le,mul_pos (d.hk 6) (div_pos d.pq (d.hk 7))]
   · linarith only [a,d.hm,mul_div_cancel₀ q (d.hk 7).ne',z.phos,d.pq]

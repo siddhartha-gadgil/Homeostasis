@@ -37,7 +37,7 @@ theorem delivered (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10))
     abs_mul,abs_of_pos pos,abs_mul,abs_of_nonneg nn] at h
   have flux : (k 6+k 7)*|u 5-v 5| ≤ 11599/200*(q+k 6*(q/k 7))*M := by
     linarith only [h,mul_le_mul_of_nonneg_left a pos.le,mul_le_mul_of_nonneg_left r nn,
-      mul_le_mul_of_nonneg_right (donor_flux d hz) b.pos.le,
+      mul_le_mul_of_nonneg_right (donor_flux d hz (slow_room d slow)) b.pos.le,
       mul_le_mul_of_nonneg_right slow b.pos.le,mul_pos pos b.pos,
       mul_nonneg d.hm (abs_nonneg (z 5-v 5)),
       mul_le_mul_of_nonneg_left lim (add_pos (d.hk 6) (d.hk 7)).le]

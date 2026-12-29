@@ -20,8 +20,8 @@ structure Data (k : Nine.Rates) (m E R q : ℝ) (S : Set Species) (v : Species) 
   core : Core k m E R S
   stock : m = 0 → ∀ u ∈ S, 0 < Critical.W k u
   ref : Ref k m E R v
-  reserve : Growth.Y k + 7*E ≤ R
-  room : 13/2*E ≤ v 4
+  reserve : Growth.Y k + 7*E ≤ R ∨ Growth.Y k + 21/20*E + 3*(q+k 6*(q/k 7))/k 5 ≤ R
+  room : E ≤ v 4
   out : 39*(k 8*v 6) ≤ q+m+k 9*((q+m)/k 10)
 
 theorem Data.hk (d : Data k m E R q S v) : ∀ j, 0 < k j := d.kin.pos
