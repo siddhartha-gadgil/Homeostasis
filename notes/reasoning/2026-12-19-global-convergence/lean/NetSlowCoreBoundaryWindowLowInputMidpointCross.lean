@@ -42,21 +42,21 @@ theorem midpoint_transfer (w : Readout k m E R M a b S v) (hm : 0 < m)
     mul_nonneg (add_pos p hm).le (abs_nonneg ((x-v) 5))]
 
 set_option maxHeartbeats 1800000 in
-theorem midpoint_cross (w : Midpoint k m E R P T (k 7*|(x-v) 5|) S v)
-    (he : 0 < E) (hr : 0 < R) (hm : 0 < m)
+theorem excursion_cross {t : ℝ} (w : Excursion k m E R P T (k 7*|(x-v) 5|) S v)
+    (hr : 0 < R) (hm : 0 < m)
+    (pt : 0 < t) (sensor : ∀ z ∈ S, ∀ i : Fin 6, i ≤ 3 →
+      |six (z-v) i| ≤ 5*(t*(k 7*|(x-v) 5|)))
     (r : Readout k m E R M a b S v) (bd : ∀ z ∈ S, mag5 (z-v) ≤ M)
-    (limit : 205*(T+1/k 10)*k 7*k 5*R ≤ k 6+k 7)
+    (limit : 205*t*k 7*k 5*R ≤ k 6+k 7)
     (hx : x ∈ S) (e : vel k m E R x v 5 = 0) (hu : u ∈ S) :
     R*|mobile (u-v)| ≤ v 3*M/40 := by
   let C := |(x-v) 5|
   have cn : 0 ≤ C := abs_nonneg _
   have h := midpoint_transfer r hm bd hx e
-  let t := T+1/k 10
-  have pt : 0 < t := add_pos w.pt (one_div_pos.mpr (w.pos 10))
   have f : |mobile (x-v)| ≤ 5*(t*(k 7*C)) :=
-    midpoint_sensor w he (by intro j; exact (hm.ne' j).elim) hx 3 (by decide)
+    sensor x hx 3 (by decide)
   have g : |mobile (u-v)| ≤ 5*(t*(k 7*C)) :=
-    midpoint_sensor w he (by intro j; exact (hm.ne' j).elim) hu 3 (by decide)
+    sensor u hu 3 (by decide)
   have n := w.core.nonneg _ hx
   have tr : x 4+x 5+x 6+x 7 = R := congrFun (w.core.totals _ hx) 1
   have lo : x 4 ≤ R := by linarith only [tr,n 5,n 6,n 7]
@@ -68,6 +68,15 @@ theorem midpoint_cross (w : Midpoint k m E R P T (k 7*|(x-v) 5|) S v)
     mul_le_mul_of_nonneg_left f (mul_nonneg (w.pos 5).le (n 4)),
     mul_nonneg (mul_nonneg (w.pos 5).le (n 4)) cn,
     mul_le_mul_of_nonneg_right lo (mul_nonneg (mul_pos (mul_pos pt (w.pos 7)) (w.pos 5)).le cn)]
+
+theorem midpoint_cross (w : Midpoint k m E R P T (k 7*|(x-v) 5|) S v)
+    (he : 0 < E) (hr : 0 < R) (hm : 0 < m)
+    (r : Readout k m E R M a b S v) (bd : ∀ z ∈ S, mag5 (z-v) ≤ M)
+    (limit : 205*(T+1/k 10)*k 7*k 5*R ≤ k 6+k 7)
+    (hx : x ∈ S) (e : vel k m E R x v 5 = 0) (hu : u ∈ S) :
+    R*|mobile (u-v)| ≤ v 3*M/40 := by
+  exact excursion_cross w.toExcursion hr hm (add_pos w.pt (one_div_pos.mpr (w.pos 10)))
+    (fun _ hz => midpoint_sensor w he (by intro j; exact (hm.ne' j).elim) hz) r bd limit hx e hu
 end LowInput
 end Window
 end Rim

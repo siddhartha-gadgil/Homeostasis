@@ -48,7 +48,7 @@ theorem Residence.le (w : Residence k P T) : P ≤ T := by
   have ip : 0 < input k := div_pos (mul_pos (w.pos 2) (w.pos 4)) (add_pos (w.pos 3) (w.pos 4))
   linarith only [w.total,one_div_pos.mpr ip,one_div_pos.mpr (w.pos 4)]
 
-structure Midpoint (k : Nine.Rates) (m E R P T L : ℝ) (S : Set Species) (v : Species) : Prop
+structure Excursion (k : Nine.Rates) (m E R P T L : ℝ) (S : Set Species) (v : Species) : Prop
     extends Residence k P T where
   core : Core k m E R S
   hp : Growth.PositiveSteady k m E R v
@@ -57,10 +57,13 @@ structure Midpoint (k : Nine.Rates) (m E R P T L : ℝ) (S : Set Species) (v : S
   ln : 0 ≤ L
   flux : ∀ z ∈ S, |k 7*(z-v) 5| ≤ L
   cap : v 6 ≤ Growth.Y k
+
+structure Midpoint (k : Nine.Rates) (m E R P T L : ℝ) (S : Set Species) (v : Species) : Prop
+    extends Excursion k m E R P T L S v where
   small : 16*magnify k*k 8*(v 0+P*L) ≤ k 9+k 10 ∨
     (4*(P+1/k 10)*L ≤ v 0 ∧ 10*v 7 ≤ v 0 ∧ 10*(k 8*v 6) ≤ k 9+k 10)
 
-theorem midpoint_span (w : Midpoint k m E R P T L S v) (side : c = 1 ∨ c = -1) :
+theorem excursion_span (w : Excursion k m E R P T L S v) (side : c = 1 ∨ c = -1) :
     ∃ z ∈ S, (k 9+k 10+m)*(c*(z 7-v 7)) = c*(k 8*(z 0*z 6-v 0*v 6)) ∧
       0 ≤ c*(z 7-v 7) ∧
       (∀ u ∈ S, c*(u 0-v 0)+c*(u 7-v 7) ≤ c*(z 7-v 7)+P*L) ∧
@@ -95,6 +98,13 @@ theorem midpoint_span (w : Midpoint k m E R P T L S v) (side : c = 1 ∨ c = -1)
   rcases cases i hi with rfl|rfl|rfl|rfl <;> linarith only [eq,a,d,f,congrArg (fun x => x*L) w.total,
     mul_nonneg (one_div_pos.mpr (w.pos 4)).le w.ln,mul_le_mul_of_nonneg_right w.toResidence.le w.ln,
     mul_nonneg w.pt.le w.ln]
+
+theorem midpoint_span (w : Midpoint k m E R P T L S v) (side : c = 1 ∨ c = -1) :
+    ∃ z ∈ S, (k 9+k 10+m)*(c*(z 7-v 7)) = c*(k 8*(z 0*z 6-v 0*v 6)) ∧
+      0 ≤ c*(z 7-v 7) ∧
+      (∀ u ∈ S, c*(u 0-v 0)+c*(u 7-v 7) ≤ c*(z 7-v 7)+P*L) ∧
+      ∀ u ∈ S, ∀ i : Fin 6, i ≤ 3 → c*six (u-v) i ≤ c*(z 7-v 7)+T*L := by
+  exact excursion_span w.toExcursion side
 end LowInput
 end Window
 end Rim

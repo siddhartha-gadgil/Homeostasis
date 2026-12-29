@@ -17,7 +17,7 @@ open AllCapture
 variable {ε U c T P : ℝ}
 
 
-theorem midpoint_local (w : MidWindow k m E R P T) (hy : m = 0 → Growth.Y k < R) :
+theorem excursion_local {t : ℝ} (w : ExcursionTest k m E R P T t) (hy : m = 0 → Growth.Y k < R) :
     Cut.ClassGlobal k m E R := by
   have hk := w.pos
   have hm := w.hm
@@ -43,7 +43,7 @@ theorem midpoint_local (w : MidWindow k m E R P T) (hy : m = 0 → Growth.Y k < 
         have := n 7
         positivity
       exact hw e z hz
-    have zero (x) (hx : x ∈ S) := midpoint_core w h hp hv hb (mem_insert_of_mem v hx)
+    have zero (x) (hx : x ∈ S) := excursion_core w h hp hv hb (mem_insert_of_mem v hx)
     have c := nonpos_of_mul_nonpos_right (show k 7*|(u-v) 5| ≤ 0 by
       simpa using c_peak hk hm hs hp tp zero hu) (hk 7)
     have l := zero u hu
@@ -55,6 +55,10 @@ theorem midpoint_local (w : MidWindow k m E R P T) (hy : m = 0 → Growth.Y k < 
     exact sub_eq_zero.mp (abs_eq_zero.mp (congrFun az i))
   exact fun a ha b hb => (eqv a ha).trans (eqv b hb).symm
 
+
+theorem midpoint_local (w : MidWindow k m E R P T) (hy : m = 0 → Growth.Y k < R) :
+    Cut.ClassGlobal k m E R := by
+  exact excursion_local w.test hy
 end LowInput
 end Window
 end Rim
