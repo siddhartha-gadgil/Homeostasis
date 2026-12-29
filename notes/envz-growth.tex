@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo d6de13f057a4a2d8394a4b35958871ffb33ae204/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo f196a95b3dd6beb5278db41f07d98c9dfe45723b/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5241,7 +5241,7 @@ fourth comparison row we may use $\ell=11kE/10$ even for unbounded $I/E$.
 Set $\theta=B/(B+m)$. From $Bz_*=Aa_*+m(a_*+h_*)$ and
 $(D+F+m)t_*=Cz_*$, then balancing phosphate delivery and removal, we get
 \[
- \gc{lean/NetSlowCoreBoundaryWindowFastFlux.lean\#L53}{20t_*\le a_*+h_*},
+ \gc{lean/NetSlowCoreBoundaryWindowFastFlux.lean\#L49}{20t_*\le a_*+h_*},
  \qquad 20\max(c_*,h_*)\le t_*,\qquad ka_*y_*\le3\lambda t_* .
 \]
 Thus $ky_*\le\lambda/5$, $y_*\le E/100$ and $r_*\ge19E/20$.
@@ -5322,7 +5322,7 @@ time or experimental calibration.
 \begin{theorem}[Unrestricted protein binding and dissociation at large regulator reserve]
 For positive rates and totals suppose some $\lambda>0$ satisfies
 \[
- \max(A,C,F)\le\lambda,\quad 2C\le D+F,\quad
+ \max(A,F)\le\lambda,\quad 2C\le D+F,\quad
  \min(B,J,O)\ge20\lambda .
 \]
 If $I\ge Y+63E$, the positive equilibrium is
@@ -5332,13 +5332,16 @@ at fixed parameters. At positive growth allow all nonnegative starts. At zero
 growth prescribe the totals and exclude the absorbing corner.
 \end{theorem}
 \begin{proof}
-Set $g_0=br_*$ and $\rho=\lambda/O\le1/20$. For the six deviations above use the \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L69}{weights}
+Set $g_0=br_*$ and $\rho=(\lambda+m)/O$. For the six deviations above use the \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L69}{weights}
 $(23.2,21,110,110+3\rho,35,6)$ for $g_0J/(U+J)\le1.7\lambda$ and
 $(12-16\lambda/J,12,110,110+3\rho,32,14.8)$ otherwise. Suppose $M>0$.
 Now $r_*\ge60E$, so \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L62}{$60bp\le g_0$}.
-At equilibrium $Oh_*\le\lambda t_*$, $ka_*y_*\le\lambda t_*+Nh_*$
-and $19t_*\le a_*$. Thus \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L16}{$19ky_*\le\lambda+N\rho$},
-so $100ky_*\le N+O$ even for arbitrarily large $N$. At a peak of $|H|$,
+At equilibrium $2t_*\le z_*$, $Bz_*=Aa_*+m(a_*+h_*)$ and
+$(O+m)h_*\le\lambda t_*$, giving
+\gc{lean/NetSlowCoreBoundaryWindowFastFlux.lean\#L16}{$39\lambda t_*\le(\lambda+m)a_*$}.
+Since $ka_*y_*\le\lambda t_*+Nh_*$,
+\gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L16}{$39ky_*\le\lambda+m+N\rho$}.
+At a peak of $|H|$,
 \[
  (N+O+m+ky_*+ka)H=ky_*Z+ka(X-G).
 \]
@@ -5346,11 +5349,13 @@ Since $|X-G|\le131M$, \gc{lean/NetSlowCoreBoundaryWindowMobileBox.lean\#L45}{$|H
 independently of $k$. The \gc{lean/NetSlowCoreBoundaryWindowMobileQuick.lean\#L16}{direct tests}
 exclude $Z$ in both cases, and
 also $G,W$ when $m\ge\lambda/5$. Indeed the extra $3\rho$ in the $W$ weight
-costs $3\lambda$ in the $G$ row but contributes $-3\rho N$ in the $W$ row,
-absorbing the $N$ term in $35ky_*$. In both rows $110m\ge22\lambda$
-and the ATP weight is at most $14.8$.
+costs $3(\lambda+m)$ in the $G$ row but contributes $-3\rho N$ in the $W$ row,
+absorbing the $N$ term in $35ky_*$. Here $3(\lambda+m)+14.8\lambda<110m$.
 
-For $m\le\lambda/5$ let $D_l=-\Delta\mathcal L$ with $\delta$ replaced by $l$.
+For $m\le\lambda/5$, $\rho\le3/50$ implies $100ky_*\le N+O$.
+In the \gc{lean/NetSlowCoreBoundaryWindowExcessGrowing.lean\#L17}{positive-growth balance}
+the factor $\gamma=F/(D+F+m)$ gives $\gamma C\le F/2$ independently of the ATP
+exchange speed. As before, let $D_l=-\Delta\mathcal L$ with $\delta$ replaced by $l$.
 Here $\delta\le21/20$ and $j\le i$, so $iX+j\Delta c=(i-j)X+jV$ costs
 at most $\max(|X|,|V|)$. Hence \gc{lean/NetSlowCoreBoundaryWindowMobileBox.lean\#L82}{$|D_l-G-lH|\le31M$}.
 For each sign $\sigma$ \gc{lean/NetSlowCoreBoundaryWindowMobileSelect.lean\#L19}{maximize}
@@ -5415,7 +5420,10 @@ phosphate is $J/(U+J)$. Rapid dissociation can therefore require many encounters
 before transfer. Convergence gives no lower bound on response speed.
 The reserve depends on $Y=A\alpha/(k\beta)$, so changes in \gc{478_atp_return.md}{ATP release},
 removal binding or \gc{479_removal_exit.md}{removal-complex dissociation}
-require rechecking it. The factor $63$ is a sufficient model bound without
+require rechecking it. The \gc{481_atp_scale.md}{relative bound} $2C\le D+F$ allows ATP binding and
+release to be arbitrarily fast compared with both catalytic exits. The rates
+are fixed in time, so this does not address adaptation to fluctuating ATP.
+The factor $63$ is a sufficient model bound without
 experimental calibration.
 
 \Needspace{15\baselineskip}
