@@ -73,11 +73,11 @@ theorem pool_peak (d : Assumptions k m E R η S v) (hu : u ∈ S) (a b : ℝ) :
   rwa [hf] at e
 
 set_option maxHeartbeats 1800000 in
-theorem pool_of_floor (d : Assumptions k m E R η S v) (g : Gap k E R ε)
+theorem weighted_pool (d : Assumptions k m E R η S v) (g : Gap k E R ε)
     (bound : ∀ z ∈ S, (∀ x ∈ S, x 3+(1-weight k ε)*x 5 ≤ z 3+(1-weight k ε)*z 5) →
       100*z 5 ≤ 2*ε*E → ε*E/2 ≤ z 4)
     (c : 4*input k*E ≤ k 7*U) (p : 40*input k*(k 6+k 7) ≤ ε^2*k 5*k 7*U)
-    (hu : u ∈ S) : u 3 ≤ U := by
+    (hu : u ∈ S) : u 3+(1-weight k ε)*u 5 ≤ U := by
   let w := weight k ε
   obtain ⟨z,hz,eq,top⟩ := pool_peak d hu 1 (1-w)
   simp only [one_mul] at top eq
@@ -112,7 +112,15 @@ theorem pool_of_floor (d : Assumptions k m E R η S v) (g : Gap k E R ε)
     apply le_of_mul_le_mul_left _ (mul_pos (mul_pos (mul_pos (sq_pos_of_pos g.pos) (hk 5)) (hk 7)) d.he)
     linarith only [mul_le_mul_of_nonneg_left paid j.le,mul_le_mul_of_nonneg_right p d.he.le,
       congrArg (fun t => t*k 5*z 3*ε*E) id]
-  linarith only [top u hu,tiny,small,mul_nonneg wp.le (n 5),
+  linarith only [top u hu,tiny,small,mul_nonneg wp.le (n 5)]
+
+theorem pool_of_floor (d : Assumptions k m E R η S v) (g : Gap k E R ε)
+    (bound : ∀ z ∈ S, (∀ x ∈ S, x 3+(1-weight k ε)*x 5 ≤ z 3+(1-weight k ε)*z 5) →
+      100*z 5 ≤ 2*ε*E → ε*E/2 ≤ z 4)
+    (c : 4*input k*E ≤ k 7*U) (p : 40*input k*(k 6+k 7) ≤ ε^2*k 5*k 7*U)
+    (hu : u ∈ S) : u 3 ≤ U := by
+  have wl : weight k ε ≤ 1 := by linarith [(weights d.hk g).2,g.one]
+  linarith only [weighted_pool d g bound c p hu,
     mul_nonneg (sub_nonneg.mpr wl) (d.core.nonneg _ hu 5)]
 
 theorem small_pool (sel : 100*min (k 2) (k 4) ≤ ε*(k 3+k 4)) (d : Assumptions k m E R η S v) (g : Gap k E R ε)
