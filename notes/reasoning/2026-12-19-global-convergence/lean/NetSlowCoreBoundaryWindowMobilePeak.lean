@@ -14,7 +14,7 @@ open Excess Loose
 variable {q e M : ℝ} {w : Six}
 
 theorem prepare (h : Fast.Regime k e e q) (hm : 0 ≤ m) (he : 0 < E)
-    (hr : Growth.Y k + 123*E ≤ R) (fast : 200*q ≤ k 1) (c : Core k m E R S)
+    (hr : Growth.Y k + 63*E ≤ R) (fast : 56*k 0 ≤ k 1 ∧ 161*k 0+44*q ≤ 4*k 1) (c : Core k m E R S)
     (st : m = 0 → ∀ u ∈ S, 0 < Critical.W k u) (r : Ref k m E R v) :
     Data k m E R q S v := by
   have hk := h.pos
@@ -56,14 +56,14 @@ theorem prepare (h : Fast.Regime k e e q) (hm : 0 ≤ m) (he : 0 < E)
     (show 15*v 2 ≤ v 0 by linarith only [t,o,n 2]) h.scale.le]
 
 theorem ratio_bound (d : Data k m E R q S v) (hu : u ∈ S) :
-    120*(k 5*u 3) ≤ k 5*v 4 := by
+    60*(k 5*u 3) ≤ k 5*v 4 := by
   have n := d.core.nonneg _ hu
   have z : u 0+u 1+u 2+u 3+u 5+u 7 = E := congrFun (d.core.totals _ hu) 0
   linarith only [mul_le_mul_of_nonneg_left
-    (show 120*u 3 ≤ v 4 by linarith only [z,d.room,n 0,n 1,n 2,n 5,n 7]) (d.hk 5).le]
+    (show 60*u 3 ≤ v 4 by linarith only [z,d.room,n 0,n 1,n 2,n 5,n 7]) (d.hk 5).le]
 
-def smallW : Six := ![23,21,200,200,28,2]
-def largeW : Six := ![11,12,200,200,269/10,13]
+def smallW : Six := ![23,21,110,110,28,2]
+def largeW : Six := ![11,12,110,110,269/10,13]
 
 theorem witness (d : Data k m E R q S v) (hx : x ∈ S) (ne : x ≠ v)
     (which : w = smallW ∨ w = largeW) :

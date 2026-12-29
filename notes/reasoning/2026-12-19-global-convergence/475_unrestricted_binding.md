@@ -1,5 +1,7 @@
 # 475. Global stability with independent binding speeds at large regulator reserve
 
+Historical version at [7bc0c11](https://github.com/siddhartha-gadgil/Homeostasis/tree/7bc0c11e7ded370266e84870132d853793b94d19/notes/reasoning/2026-12-19-global-convergence/lean). The linked modules now prove the stronger [476](476_capture.md).
+
 **Theorem** ([binding_free](lean/NetSlowCoreBoundaryWindowMobileGlobal.lean)).
 Take arbitrary positive kinetic constants A,B,C,D,F,b,I,J,K,N,O with
 

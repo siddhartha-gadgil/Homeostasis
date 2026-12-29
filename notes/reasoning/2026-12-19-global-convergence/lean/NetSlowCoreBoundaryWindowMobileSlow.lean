@@ -33,7 +33,7 @@ theorem direction (d : Data k m E R q S v) (b : Bounds S v smallW M)
   simp [envzCons] at t e
   constructor
   · linarith only [p.2,a,z,b.pos,congrArg (fun x => s*x) t,congrArg (fun x => s*x) e]
-  have y : s*(u 4-v 4) ≤ 200*M := by
+  have y : s*(u 4-v 4) ≤ 110*M := by
     simp [coord] at g
     linarith only [g.2,p.1,b.pos]
   have k1 := mul_pos (d.hk 5) (d.ref.hp.1 4)

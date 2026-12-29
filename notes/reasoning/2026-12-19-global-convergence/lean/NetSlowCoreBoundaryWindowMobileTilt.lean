@@ -29,17 +29,17 @@ theorem middle (f : Frame q M m δ A B C D V X G H Z)
 
 theorem top_tilt (f : Frame q M m δ A B C D V X G H Z)
     (hi : 2*M ≤ H)
-    (eq : rate δ A B C D V X G H Z m (5/4) = 0) : G+5/4*H ≤ 123*M := by
+    (eq : rate δ A B C D V X G H Z m (6/5) = 0) : G+6/5*H ≤ 50*M := by
   by_contra! gt
   have hp : 0 < H := by linarith [f.size]
   have u := mul_nonneg f.bp (show 0 ≤ G+H-X by linarith [f.complex,f.pool])
-  have a := mul_nonneg f.ap (show 0 ≤ G-V+5/4*H by linarith [f.donor,f.size])
-  have b := mul_nonneg f.growth (show 0 ≤ G+5/4*H by linarith [f.size])
+  have a := mul_nonneg f.ap (show 0 ≤ G-V+6/5*H by linarith [f.donor,f.size])
+  have b := mul_nonneg f.growth (show 0 ≤ G+6/5*H by linarith [f.size])
   have z := (abs_le.mp (scaled f.cp f.out f.bound)).2
   have drain : C*Z-D*H ≤ -17*q*H := by
     linarith only [z,mul_le_mul_of_nonneg_right f.loss hp.le,
       mul_le_mul_of_nonneg_left hi f.scale.le,mul_pos f.scale f.size]
-  have t := mul_le_mul_of_nonneg_left drain (show 0 ≤ 5/4-δ by linarith [f.cap])
+  have t := mul_le_mul_of_nonneg_left drain (show 0 ≤ 6/5-δ by linarith [f.cap])
   unfold rate at eq
   linarith only [eq,u,a,b,t,mul_le_mul_of_nonneg_right f.cap (mul_pos f.scale hp).le,
     mul_le_mul_of_nonneg_right f.small hp.le,mul_le_mul_of_nonneg_right f.low hp.le,

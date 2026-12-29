@@ -28,8 +28,26 @@ theorem central (d : Data k m E R q S v) (b : Bounds S v w M) (hu : u ∈ S)
     · linarith only [(controlled d b low hu).2,top.1,b.pos,congrArg (M * ·) b.fourth]
     rcases which with rfl|rfl <;> norm_num [cost,smallW,largeW] at a <;>
       linarith only [a,high,z.phos,d.pq,p,d.out]
-  rcases which with rfl|rfl <;> norm_num [cost,smallW,largeW] at a <;>
-    linarith only [a,d.fast,z.release,d.hm,d.pq]
+  have h := removal d b hu
+  obtain ⟨t,e⟩ := top
+  have f : (k 0+k 1+m)*coord (u-v) 4 =
+      k 1*(coord (u-v) 1-coord (u-v) 5)+k 0*(u 7-v 7) := by
+    have a := congrFun (d.core.totals u hu) 0
+    have z := congrFun d.ref.tv 0
+    have x := d.ref.hp.2 0
+    have y := d.ref.hp.2 7
+    simp [coord,velocity,envz_field,envzCons] at a z x y e ⊢
+    linarith only [e,x,y,congrArg (fun t => k 1*t) a,congrArg (fun t => k 1*t) z]
+  have p := d.hk 0
+  have q := d.hk 1
+  have l := (abs_sub _ _).trans (add_le_add (b.limits u hu 1) (b.limits u hu 5))
+  have r := abs_add_le (k 1*(coord (u-v) 1-coord (u-v) 5)) (k 0*(u 7-v 7))
+  rw [← f,abs_mul,abs_of_pos (add_pos_of_pos_of_nonneg (add_pos p q) d.hm),
+    t,abs_mul,abs_of_pos q,abs_mul,abs_of_pos p] at r
+  rcases which with rfl|rfl <;>
+    norm_num [smallW,largeW] at r l <;>
+    linarith only [r,mul_le_mul_of_nonneg_left h p.le,mul_le_mul_of_nonneg_left l q.le,
+      mul_le_mul_of_nonneg_right d.fast.1 b.pos.le,mul_nonneg d.hm b.pos.le,mul_pos p b.pos]
 
 theorem quick (d : Data k m E R q S v) (hx : x ∈ S) (fast : 3*q ≤ 2*(k 5*v 4)) :
     x = v := by

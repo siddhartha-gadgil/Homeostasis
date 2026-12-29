@@ -30,7 +30,7 @@ structure Frame (q M m δ A B C D V X G H Z : ℝ) : Prop where
   loss : 20*q ≤ D
   donor : V ≤ 23*M
   pool : X ≤ 23*M
-  complex : H ≤ 400*M
+  complex : H ≤ 131*M
   bound : |Z| ≤ 28*M
 
 variable {δ A B C D V X G H Z : ℝ}

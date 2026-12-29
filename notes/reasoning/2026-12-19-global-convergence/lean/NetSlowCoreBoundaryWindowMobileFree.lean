@@ -26,7 +26,7 @@ theorem delivered (d : Data k m E R q S v) (b : Bounds S v smallW M)
   have p := b.small hz b.first
   have g := b.small hz b.third.le
   have a : |z 3-v 3| ≤ 23*M := by rw [abs_sub_comm]; simpa [coord] using p
-  have r : |z 4-v 4| ≤ 223*M := by
+  have r : |z 4-v 4| ≤ 133*M := by
     simp [coord] at g
     rw [abs_le]
     constructor <;> linarith only [abs_le.mp g,abs_le.mp a]
@@ -58,8 +58,8 @@ theorem nucleotide (d : Data k m E R q S v) (b : Bounds S v smallW M)
     simp [velocity,envz_field] at eq t
     linarith only [eq,t]
   have x := b.small hz b.fifth
-  have h := removal b hz
-  have a : |z 0-v 0| ≤ 428*M := by
+  have h := removal d b hz
+  have a : |z 0-v 0| ≤ 159*M := by
     simp [coord] at x
     rw [abs_le]
     constructor <;> linarith only [abs_le.mp x,abs_le.mp h]
@@ -75,8 +75,8 @@ theorem nucleotide (d : Data k m E R q S v) (b : Bounds S v smallW M)
   apply lt_of_mul_lt_mul_left _ p.le
   linarith only [r,mul_le_mul_of_nonneg_left lim p.le,
     mul_le_mul_of_nonneg_left a (d.hk 0).le,mul_le_mul_of_nonneg_left y (d.hk 3).le,
-    (delivered d b slow hz).1,mul_le_mul_of_nonneg_right d.fast b.pos.le,
-    mul_le_mul_of_nonneg_right l.release b.pos.le,mul_le_mul_of_nonneg_right l.turnover b.pos.le,
+    (delivered d b slow hz).1,mul_le_mul_of_nonneg_right d.fast.2 b.pos.le,
+    mul_pos (d.hk 0) b.pos,mul_le_mul_of_nonneg_right l.turnover b.pos.le,
     mul_pos (d.hk 2) b.pos,mul_pos (d.hk 4) b.pos,mul_nonneg d.hm b.pos.le,mul_pos d.pq b.pos]
 
 theorem atp (d : Data k m E R q S v) (b : Bounds S v smallW M)

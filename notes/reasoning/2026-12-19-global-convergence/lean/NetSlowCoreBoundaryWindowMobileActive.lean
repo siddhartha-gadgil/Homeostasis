@@ -16,14 +16,14 @@ variable {q e M : ℝ} {w : Six}
 variable {δ A B C D V X G H Z : ℝ}
 
 theorem active (f : Frame q M m δ A B C D V X G H Z)
-    {l : ℝ} (hl : l ∈ ({0,δ,5/4} : Finset ℝ))
-    (best : ∀ j ∈ ({0,δ,5/4} : Finset ℝ),
+    {l : ℝ} (hl : l ∈ ({0,δ,6/5} : Finset ℝ))
+    (best : ∀ j ∈ ({0,δ,6/5} : Finset ℝ),
       j*H-|j-δ| * (2*M) ≤ l*H-|l-δ| * (2*M))
-    (eq : rate δ A B C D V X G H Z m l = 0) : G+l*H ≤ 123*M := by
+    (eq : rate δ A B C D V X G H Z m l = 0) : G+l*H ≤ 50*M := by
   have a := best 0 (by simp)
   have b := best δ (by simp)
-  have c := best (5/4) (by simp)
-  have p : 0 < 5/4-δ := by linarith [f.cap]
+  have c := best (6/5) (by simp)
+  have p : 0 < 6/5-δ := by linarith [f.cap]
   simp only [Finset.mem_insert,Finset.mem_singleton] at hl
   rcases hl with rfl|rfl|rfl <;>
     simp only [zero_sub,abs_neg,abs_of_nonneg f.dp,sub_self,abs_zero,abs_of_pos p] at a b c
@@ -37,9 +37,9 @@ theorem active (f : Frame q M m δ A B C D V X G H Z)
     linarith only [b]
 
 theorem envelope {a b g n δ σ l : ℝ} (hz : u ∈ S)
-    (best : ∀ j ∈ ({0,δ,5/4} : Finset ℝ), ∀ x ∈ S,
+    (best : ∀ j ∈ ({0,δ,6/5} : Finset ℝ), ∀ x ∈ S,
       score v a b g n δ M σ j x ≤ score v a b g n δ M σ l u) :
-    ∀ j ∈ ({0,δ,5/4} : Finset ℝ),
+    ∀ j ∈ ({0,δ,6/5} : Finset ℝ),
       j*(σ*(u 7-v 7))-|j-δ| * (2*M) ≤ l*(σ*(u 7-v 7))-|l-δ| * (2*M) := by
   intro j hj
   have h := best j hj u hz

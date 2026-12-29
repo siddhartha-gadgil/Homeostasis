@@ -18,14 +18,14 @@ def score (v : Species) (a b g n δ M σ l : ℝ) (x : Species) :=
 
 theorem select (c : Core k m E R S) (hu : u ∈ S) (v : Species)
     (a b g n δ M σ : ℝ) (ne : σ ≠ 0) :
-    ∃ l ∈ ({0,δ,5/4} : Finset ℝ), ∃ z ∈ S,
+    ∃ l ∈ ({0,δ,6/5} : Finset ℝ), ∃ z ∈ S,
       form l a b g n (velocity k m E R z) = 0 ∧
-      ∀ j ∈ ({0,δ,5/4} : Finset ℝ), ∀ x ∈ S,
+      ∀ j ∈ ({0,δ,6/5} : Finset ℝ), ∀ x ∈ S,
         score v a b g n δ M σ j x ≤ score v a b g n δ M σ l z := by
   let F := score v a b g n δ M σ
   choose y hy best using fun l : ℝ => c.compact.exists_isMaxOn ⟨u,hu⟩
     (show Continuous (F l) by unfold F score form; fun_prop).continuousOn
-  obtain ⟨l,hl,h⟩ := Finset.exists_max_image ({0,δ,5/4} : Finset ℝ) (fun j => F j (y j))
+  obtain ⟨l,hl,h⟩ := Finset.exists_max_image ({0,δ,6/5} : Finset ℝ) (fun j => F j (y j))
     (by exact ⟨0,by simp⟩)
   refine ⟨l,hl,y l,hy l,?_,fun j hj _ hx => (best j hx).trans (h j hj)⟩
   obtain ⟨f,hf,mem,df⟩ := c.lift _ (hy l)

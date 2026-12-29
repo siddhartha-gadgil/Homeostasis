@@ -48,7 +48,7 @@ theorem corrected (d : Data k m E R q S v) (b : Bounds S v smallW M)
   have f := scaled (show 0 ≤ 1-tilt k by linarith) (show 1-tilt k ≤ 1 by linarith)
     ((abs_sub _ _).trans (add_le_add p t))
   have j := scaled a.le h (b.small hu b.third.le)
-  change |tilt k*((u 4-v 4)-(u 3-v 3))| ≤ 1/800*(200*M) at j
+  change |tilt k*((u 4-v 4)-(u 3-v 3))| ≤ 1/800*(110*M) at j
   unfold adjust
   apply (abs_sub _ _).trans
   simp only [Pi.sub_apply]

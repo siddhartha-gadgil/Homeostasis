@@ -30,7 +30,7 @@ theorem apply_frame (d : Data k m E R q S v) (box : Bounds S v w M) (low : m ≤
   refine ⟨d.pq,box.pos,d.hm,low,dp,cap,ap,(small r).trans d.kin.choose_spec.atp,
     mul_nonneg (d.hk 8).le (n 0),by rwa [← mul_assoc δ],p.le,d.out,?_,
     oriented hs (box.small hu box.first),oriented hs (box.small hu (box.second.trans
-      (by norm_num : (21:ℝ) ≤ 23))),oriented hs (removal box hu),?_⟩
+      (by norm_num : (21:ℝ) ≤ 23))),oriented hs (removal d box hu),?_⟩
   · linarith only [p,d.hk 9,d.hm,d.kin.choose_spec.hydro]
   rw [abs_mul,hs,one_mul]
   exact box.small hu box.fifth
