@@ -1,0 +1,108 @@
+import NetSlowCoreBoundaryWindowMobileFamily
+namespace GlobalEnvZ.Crossing.Net.SlowCore.Boundary
+open Nine Area LeanTheory.CRN.Design LeanTheory.CRN.Design.Phase Set Filter Topology
+noncomputable section
+variable {m E R s : ℝ} {k : Nine.Rates} {S : Set Species} {x p : Species}
+
+namespace Rim
+open Critical Sensor
+namespace Window
+variable {v u : Species} {d L : ℝ}
+
+namespace LowInput
+open Excess Loose Driven
+variable {η M H δ a b g n : ℝ}
+
+structure Assumptions (k : Nine.Rates) (m E R η : ℝ) (S : Set Species) (v : Species) : Prop where
+  hk : ∀ i, 0 < k i
+  hm : 0 ≤ m
+  he : 0 < E
+  ep : 0 < η
+  small : η ≤ 1/100
+  load : ratio k ≤ η
+  exit : k 2 ≤ η*k 10
+  core : Core k m E R S
+  stock : m = 0 → ∀ z ∈ S, 0 < Critical.W k z
+  ref : Ref k m E R v
+
+def Row (k : Nine.Rates) (m E R η : ℝ) (S : Set Species) (v : Species) :=
+  ∃ δ a b g n : ℝ, δ ∈ Icc 0 (1+η) ∧ a ∈ Icc 0 1 ∧ b ∈ Icc 0 1 ∧ g ∈ Icc 0 1 ∧
+    n ∈ Icc 0 η ∧ ∀ z ∈ S, ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ 0 < A+B+m ∧
+      A*(z 4-v 4)-B*(z 6-v 6)+m*coord (z-v) 2 = form δ a b g n (velocity k m E R z)
+
+theorem static_row (hk : ∀ i, 0 < k i) (f : ratio k ≤ η) (ep : 0 < η) (he : 0 < E) (c : Core k 0 E R S)
+    (st : ∀ z ∈ S, 0 < Critical.W k z) (r : Ref k 0 E R v) :
+    Row k 0 E R η S v := by
+  obtain ⟨a,t,b,l⟩ := Critical.coeff hk
+  have b1 : β k ≤ 1 := (div_le_one (add_pos (hk 9) (hk 10))).mpr (by linarith [hk 9])
+  have t1 : τ k ≤ 1 := (div_le_one (add_pos (hk 3) (hk 4))).mpr (by linarith [hk 4])
+  refine ⟨β k,0,0,1-τ k,ratio k,⟨b.le,by linarith⟩,by norm_num,by norm_num,
+    ⟨by linarith,by linarith⟩,⟨a.le,by linarith [f]⟩,?_⟩
+  intro z hz
+  have drift (x : Species) :
+      form (β k) 0 0 (1-τ k) (ratio k) (velocity k 0 E R x) =
+      -(k 8*β k*x 0*(x 6-Growth.Y k)) := by
+    have w := Critical.drift (m := 0) (E := E) (R := R) hk x
+    simp [form,Critical.W,velocity,envz_field] at w ⊢
+    linarith only [w]
+  have av := drift v
+  rw [show velocity k 0 E R v = 0 from funext r.hp.2] at av
+  have out : v 6 = Growth.Y k := by
+    have ne := (mul_pos l (r.hp.1 0)).ne'
+    simpa [form,ne,(hk 8).ne',b.ne',(r.hp.1 0).ne',sub_eq_zero] using av
+  have pos := mul_pos l (Core.adp hk he c z hz (st z hz))
+  refine ⟨0,k 8*β k*z 0,le_rfl,pos.le,by simpa using pos,?_⟩
+  rw [drift,out]
+  ring
+
+set_option maxHeartbeats 1200000 in
+theorem balance (h : Assumptions k m E R η S v) : Row k m E R η S v := by
+  have c := h.core
+  have r := h.ref
+  have hk := h.hk
+  have f := h.load
+  rcases h.hm.eq_or_lt with q|hm
+  · subst m
+    exact static_row hk f h.ep h.he c (h.stock rfl) r
+  obtain ⟨γ,t,j,l,w,b,s,d,z⟩ := balanced_exists hk hm r.hp
+  let n := loadRatio k m
+  have pn : 0 < n := z.hn₀
+  have low : n ≤ η := by
+    unfold n loadRatio
+    rw [div_le_iff₀ (mul_pos (hk 1) (add_pos (add_pos (hk 3) (hk 4)) hm))]
+    rw [ratio,div_le_iff₀ (mul_pos (hk 1) (add_pos (hk 3) (hk 4)))] at f
+    linarith only [f,mul_pos h.ep (mul_pos (hk 1) hm)]
+  have d2 : d ≤ 1+η := by
+    apply le_of_mul_le_mul_right _ (add_pos (add_pos (hk 9) (hk 10)) hm)
+    linarith only [z.cost,mul_le_mul_of_nonneg_right z.s1 z.hw.le,z.wc,
+      mul_le_mul_of_nonneg_right z.lg (hk 2).le,mul_le_mul_of_nonneg_right z.g1 (hk 2).le,
+      h.exit,hk 9,hm,mul_pos h.ep (hk 9),mul_pos h.ep hm]
+  have a := mul_nonneg z.hs z.ht
+  have a1 : s*t ≤ 1 := by nlinarith only [mul_le_mul_of_nonneg_left z.t1 z.hs,z.s1]
+  have b1 : s*t*j ≤ 1 := by linarith only [a1,mul_le_mul_of_nonneg_left z.j1 a]
+  have g : l+(1-s)*(γ-l) ∈ Icc (0:ℝ) 1 := by
+    constructor
+    · exact add_nonneg z.hl (mul_nonneg (sub_nonneg.mpr z.s1) (sub_nonneg.mpr z.lg))
+    linarith only [z.g1,mul_nonneg z.hs (sub_nonneg.mpr z.lg)]
+  refine ⟨d,s*t,s*t*j,l+(1-s)*(γ-l),(1-s)*n,⟨z.hd,d2⟩,⟨a,a1⟩,
+    ⟨mul_nonneg a z.hj,b1⟩,g,⟨mul_nonneg (sub_nonneg.mpr z.s1) pn.le,
+      by linarith only [low,mul_nonneg z.hs pn.le]⟩,?_⟩
+  intro x hx
+  have non := c.nonneg _ hx
+  have ap := mul_nonneg (mul_nonneg (mul_nonneg a z.hj) (hk 5).le) (non 3)
+  have bp := mul_nonneg (mul_nonneg z.hd (hk 8).le) (non 0)
+  refine ⟨_,_,ap,bp,add_pos_of_nonneg_of_pos (add_nonneg ap bp) hm,?_⟩
+  have dr := z.drift R x (congrFun (c.totals x hx) 0)
+  unfold balancedRow Driven.mixed Driven.residual at dr
+  unfold form
+  have a' := congrFun (c.totals x hx) 1
+  have b' := congrFun r.tv 1
+  simp [envzCons,coord] at a' b' ⊢
+  linarith only [dr,congrArg (fun t => m*t) a',congrArg (fun t => m*t) b']
+
+end LowInput
+end Window
+end Rim
+#print axioms Rim.Window.LowInput.balance
+end
+end GlobalEnvZ.Crossing.Net.SlowCore.Boundary

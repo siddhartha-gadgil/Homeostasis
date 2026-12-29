@@ -46,11 +46,11 @@ theorem production (h : MobileRates k q) (r : Scale k q ε θ ξ) :
   rw [e]
   exact ⟨r.drain,r.prod⟩
 
-theorem store_low (d : Base k m E R q S v) (r : Scale k q ε θ ξ) (hu : u ∈ S) :
+theorem store_bound (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
+    (c : Core k m E R S) (stock : m = 0 → ∀ z ∈ S, 0 < Critical.W k z)
+    (ep : 0 < ε) (one : ε ≤ 1) (drain : k 8*β k*Growth.Y k ≤ ε^2*k 10/800) (hu : u ∈ S) :
     ∃ w ∈ S, adjusted k (cut k ε) w ≤ adjusted k (cut k ε) u ∧
     (E+R ≤ adjusted k (cut k ε) w ∨ (w 6 ≤ (1+ε/9)*Growth.Y k ∧ 80*w 7 ≤ ε*E)) := by
-  have hk := d.hk
-  have c := d.core
   have cont : Continuous (adjusted k (cut k ε)) :=
     (continuous_W k).sub (continuous_const.mul (continuous_apply _))
   obtain ⟨w,hw,low⟩ := c.compact.exists_isMinOn ⟨u,hu⟩ cont.continuousOn
@@ -81,25 +81,30 @@ theorem store_low (d : Base k m E R q S v) (r : Scale k q ε θ ξ) (hu : u ∈ 
   have n := c.nonneg _ hw
   have pos := (Critical.coeff hk).2.2.2
   have g0 := mul_nonneg pos.le (n 0)
-  have j := mul_nonneg d.hm (sub_pos.mpr l).le
-  have rho : 0 < 1-ε/10 := by linarith only [r.one]
-  have bp := mul_nonneg (mul_pos r.pos (hk 10)).le (n 7)
+  have j := mul_nonneg hm (sub_pos.mpr l).le
+  have rho : 0 < 1-ε/10 := by linarith only [one]
+  have bp := mul_nonneg (mul_pos ep (hk 10)).le (n 7)
   constructor
   · by_contra! bad
     have hi : 0 < (1-ε/10)*w 6-Growth.Y k := by
       linarith only [mul_lt_mul_of_pos_left bad rho,
-        mul_nonneg (mul_pos r.pos (Growth.Y_pos hk)).le (sub_nonneg.mpr r.one)]
-    rcases d.hm.eq_or_lt with h|h
+        mul_nonneg (mul_pos ep (Growth.Y_pos hk)).le (sub_nonneg.mpr one)]
+    rcases hm.eq_or_lt with h|h
     · subst m
-      have a := Core.adp hk d.he c w hw (d.stock rfl w hw)
+      have a := Core.adp hk he c w hw (stock rfl w hw)
       linarith only [id,bp,mul_pos (mul_pos pos a) hi]
     linarith only [id,mul_nonneg g0 hi.le,mul_pos h (sub_pos.mpr l),bp]
   have te : w 0+w 1+w 2+w 3+w 5+w 7 = E := congrFun (c.totals w hw) 0
-  apply le_of_mul_le_mul_left _ (mul_pos r.pos (hk 10))
+  apply le_of_mul_le_mul_left _ (mul_pos ep (hk 10))
   linarith only [id,j,mul_nonneg g0 (mul_nonneg rho.le (n 6)),
-    mul_le_mul_of_nonneg_right (production d.kin r).1 (n 0),
+    mul_le_mul_of_nonneg_right drain (n 0),
     mul_le_mul_of_nonneg_left (show w 0 ≤ E by linarith only [te,n 1,n 2,n 3,n 5,n 7])
-      (mul_pos (sq_pos_of_pos r.pos) (hk 10)).le]
+      (mul_pos (sq_pos_of_pos ep) (hk 10)).le]
+
+theorem store_low (d : Base k m E R q S v) (r : Scale k q ε θ ξ) (hu : u ∈ S) :
+    ∃ w ∈ S, adjusted k (cut k ε) w ≤ adjusted k (cut k ε) u ∧
+    (E+R ≤ adjusted k (cut k ε) w ∨ (w 6 ≤ (1+ε/9)*Growth.Y k ∧ 80*w 7 ≤ ε*E)) := by
+  exact store_bound d.hk d.hm d.he d.core d.stock r.pos r.one (production d.kin r).1 hu
 
 end Mobile
 end Window
