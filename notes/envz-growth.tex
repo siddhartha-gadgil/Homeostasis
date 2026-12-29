@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 5f5c370d46a4f07564624d7faccdf2e4a562d9cf/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 48455710ed026f4c6ba05ab351a860e060d33cba/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5462,30 +5462,33 @@ are fixed in time, so this does not address adaptation to fluctuating ATP.
 
 \begin{theorem}[ATP occupancy and a variable OmpR reserve]
 For positive rates and totals suppose $B\ge20\max(A,F)$, $D+F\ge2C$ and
-$\min(J,O)\ge20F$. For $0<\varepsilon,\theta\le1$ assume
+$\min(J,O)\ge20F$. For $0<\varepsilon\le1$, $1\le\xi\le1/\varepsilon$ and $0<\theta\le\varepsilon\xi$ assume
 \[
- I\ge(1+\varepsilon/9)Y+\varepsilon E/2+4F/(\varepsilon b_{\rm eff}),\qquad
+ I\ge(1+\varepsilon/9)Y+\varepsilon E/2+4\xi F/b_{\rm eff},\qquad
  3C\le\theta(C+D+F),\quad 20\theta F\le\varepsilon\min(J,O),
 \]
 \[
- 40\alpha\le\varepsilon,\qquad 40\alpha A\le\varepsilon F,\qquad
+ 40\alpha\le\varepsilon,\qquad 40\alpha A\le\varepsilon^2\xi F,\qquad
  800\alpha A\le\varepsilon^2O.
 \]
-Then the preceding \gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L48}{global stability conclusions}
-hold at every dilution. Given the abundance bound, either of the following
-suffices under the three initial comparisons.
+Then the preceding \gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L47}{global stability conclusions}
+hold at every dilution. Under the three initial comparisons, it suffices to impose the
+abundance bound with the indicated $\xi$ in either row.
 \[
- \gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L79}{\varepsilon B\ge20\max(A,F),\quad
- \varepsilon\min(J,O)\ge20F}
- \qquad\text{or}\qquad
- \gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L149}{2C\le\varepsilon^2(D+F)}.
+\begin{array}{cl}
+ \xi=1/\varepsilon &
+ \gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L78}{\varepsilon B\ge20\max(A,F),\quad
+ \varepsilon\min(J,O)\ge20F}\\
+ \xi=1 &
+ \gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L153}{2C\le\varepsilon^2(D+F)}
+\end{array}
 \]
-In particular, at \gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L100}{$\varepsilon=1$}
+In particular, at \gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L104}{$\varepsilon=1$}
 with $Y\le0.09E$ and $b_{\rm eff}E\ge20F$,
-\gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L110}{$I\ge0.8E$ suffices}.
+\gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L114}{$I\ge0.8E$ suffices}.
 \end{theorem}
 \begin{proof}
-The first alternative takes $\theta=1$. For the second take $\theta=\varepsilon$,
+The first row takes $\theta=1$. For the second take $\theta=\varepsilon$,
 using $(3-\varepsilon)\varepsilon\le2$, $40\alpha\le\varepsilon^2$ and
 $40\alpha A\le\varepsilon^2F$.
 At an ATP peak $(C+D+F)t\le C(z+t)\le CE$, so
@@ -5498,12 +5501,12 @@ Let $P_{\max}$ be the core maximum of the
  P=p+\left(1-\frac{\varepsilon J}{10(U+J)}\right)c+2(1-\tau+\alpha)t+2\alpha z.
 \]
 Minimize $S$ with $d=(1-\varepsilon/10)\beta$. If its minimum is below $E+I$,
-the \gc{lean/NetSlowCoreBoundaryWindowMobileStore.lean\#L47}{drift} gives
+the \gc{lean/NetSlowCoreBoundaryWindowMobileStore.lean\#L49}{drift} gives
 $y\le(1+\varepsilon/9)Y$ and $\varepsilon Oh/10\le\alpha Aa$, hence
 $80h\le\varepsilon E$ there.
 Since $P\ge p+(1-\varepsilon/10)c+(1-\tau)t$, in either case
 $S\ge E+I-(1+\varepsilon/9)Y-P_{\max}-9\varepsilon E/80$.
-At the minimum of $r-p$ $Oh\le Ft$ similarly gives $60h\le\varepsilon E$. Thus throughout the core
+At the minimum of $r-p$, $Oh\le Ft$ similarly gives $60h\le\varepsilon E$. Thus throughout the core
 \gc{lean/NetSlowCoreBoundaryWindowMobileCarry.lean\#L54}{$r-p\ge I-(1+\varepsilon/9)Y-P_{\max}-0.16\varepsilon E$}.
 
 At a \gc{lean/NetSlowCoreBoundaryWindowMobileCharge.lean\#L17}{peak of $P$},
@@ -5511,16 +5514,16 @@ At a \gc{lean/NetSlowCoreBoundaryWindowMobileCharge.lean\#L17}{peak of $P$},
  mP_{\max}=2\alpha(Aa+mE)-(1+2\alpha)Ft-(1-\varepsilon/10-2\alpha)Jc-\varepsilon b_{\rm eff}pr/10.
 \]
 If $P_{\max}\ge\varepsilon E/20$, then
-$Ft+0.85Jc+\varepsilon b_{\rm eff}pr/10\le\varepsilon Fa/20$.
-Thus $20t,340c\le\varepsilon a$ and $P_{\max}\le p+0.11\varepsilon E$.
-With $Q'=Q_0/\varepsilon$ the difference bound now gives $br\ge4Q'$ at the peak,
+$Ft+0.85Jc+\varepsilon b_{\rm eff}pr/10\le\varepsilon^2\xi Fa/20$.
+Since $\varepsilon\xi\le1$, $20t,340c\le\varepsilon a$ and $P_{\max}\le p+0.11\varepsilon E$.
+With $Q'=\xi Q_0$ the difference bound now gives $br\ge4Q'$ at the peak,
 so $8p\le\varepsilon E$. In either case $P_{\max}\le0.235\varepsilon E$.
 Putting $X_0=\varepsilon bE$ gives
 \gc{lean/NetSlowCoreBoundaryWindowMobileFloor.lean\#L44}{$br\ge s_0=X_0/10+4Q'$},
 while \gc{lean/NetSlowCoreBoundaryWindowMobileFloor.lean\#L56}{$g_0\ge0.45X_0+4Q'$}.
 The \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L168}{pool estimate}
-now gives $3Js_0p\le(U+s_0+J)F\theta E$. Since $\theta\le1$,
-$Q'X_0=Q_0bE$ and $20\theta F\le\varepsilon J$, this yields
+now gives $3Js_0p\le(U+s_0+J)F\theta E$. Since $\theta\le\varepsilon\xi$ gives
+$\theta Q_0bE\le Q'X_0$ and $20\theta F\le\varepsilon J$, this yields
 $3s_0bp\le Q'X_0+s_0X_0/20$. Using $(X_0-17.5Q')^2\ge0$ yields
 $3bp\le0.17X_0+Q'$, hence
 \gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L25}{$180bp\le23(g_0-4Q_0/3)$}
@@ -5530,27 +5533,29 @@ as required for the fast donor row and tilted regulator estimates.
 
 \begin{corollary}[Any positive excess over the set point]
 Let $I\ge Y+\delta$ with $\delta>0$ and put $L=\max\{\delta,2Y/9+E\}$.
-The \gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L120}{same conclusions} follow if
+Under the three initial comparisons either row below ensures the same stability.
 \[
- \delta B\ge20L\max(A,F),\quad D+F\ge2C,\quad
- \delta\min(J,O)\ge20LF,\quad \delta^2 b_{\rm eff}\ge8FL .
+\begin{array}{ll}
+ \gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L124}{\delta B\ge20L\max(A,F),\quad\delta\min(J,O)\ge20LF}
+ &\delta^2 b_{\rm eff}\ge8FL\\
+ \gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L185}{2CL^2\le\delta^2(D+F)}
+ &\delta b_{\rm eff}\ge8F
+\end{array}
 \]
 \end{corollary}
 \begin{proof}
-Set $\varepsilon=\delta/L$. Then $\varepsilon(Y/9+E/2)$ and
-$4F/(\varepsilon b_{\rm eff})$ each cost at most $\delta/2$.
+Set $\varepsilon=\delta/L$ and choose $\xi$ as in the corresponding row above.
+Then $\varepsilon(Y/9+E/2)$ and $4\xi F/b_{\rm eff}$ each cost at most $\delta/2$.
 \end{proof}
-Thus rapid ADP capture and catalytic exits with efficient transfer can permit
-stability even with \gc{487_subsensor.md}{less OmpR than EnvZ}. Alternatively,
-\gc{489_occupancy.md}{slower ATP capture relative to dissociation and phosphorylation}
-reduces ATP-bound EnvZ and the supply of phosphate. This can reduce the required
-sensor contribution $\varepsilon E/2$ without faster ADP capture or catalysis.
-The effective binding term still applies, and changing $C$ also changes $Y$.
-At fixed $E,Y,F$
-the \gc{488_scaled.md}{sufficient effective binding rate} grows as $\delta^{-2}$
-near the threshold. These bounds give no physiological calibration, instability
-criterion or conclusion at $I=Y$. The earlier additive reserve may be preferable
-for large $Y$.
+Efficient transfer can permit stability even with \gc{487_subsensor.md}{less OmpR than EnvZ}.
+At fixed $E,Y,F$ near the threshold, the first row asks for effective binding
+of order \gc{488_scaled.md}{$\delta^{-2}$}. The second needs only
+\gc{490_binding.md}{$8F/\delta$} and keeps the original ADP capture and catalytic
+comparisons. Its quadratic restriction falls on \gc{489_occupancy.md}{ATP capture}
+relative to dissociation and phosphorylation, limiting ATP-bound EnvZ and phosphate
+supply. Changing $C$ also changes $Y$, which must be rechecked.
+We have no necessity result for either scaling. These tests give no
+physiological calibration, instability criterion or conclusion at $I=Y$.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
