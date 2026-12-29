@@ -12,13 +12,13 @@ variable {v u : Species} {d L : ℝ}
 namespace Fast
 variable {q : ℝ}
 
-structure Regime (k : Nine.Rates) (E R q : ℝ) (ceiling : ℝ := 3*q) (exitCap : ℝ := 40*q) (offCap : ℝ := q) : Prop where
+structure Regime (k : Nine.Rates) (E R q : ℝ) (ceiling : ℝ := 3*q) (exitCap : ℝ := 40*q) (offCap : ℝ := q) (capture : ℝ := q) : Prop where
   pos : ∀ i, 0 < k i
   sensor : 0 < E
   reserve : E ≤ R
   release : k 0 ≤ q
   adp : 20*q ≤ k 1
-  atp : k 2 ≤ q
+  atp : k 2 ≤ capture
   turnover : k 3+k 4 ≤ ceiling
   select : 2*k 2 ≤ k 3+k 4
   phos : k 4 ≤ q
@@ -29,9 +29,9 @@ structure Regime (k : Nine.Rates) (E R q : ℝ) (ceiling : ℝ := 3*q) (exitCap 
   diss : k 9 ≤ exitCap
   hydro : 20*q ≤ k 10
 
-theorem Regime.scale {L N I : ℝ} (h : Regime k E R q L N I) : 0 < q := (h.pos 4).trans_le h.phos
+theorem Regime.scale {L N I C : ℝ} (h : Regime k E R q L N I C) : 0 < q := (h.pos 4).trans_le h.phos
 
-theorem ratio_le {L N I : ℝ} (h : Regime k E R q L N I) : ratio k ≤ 1/40 := by
+theorem ratio_le {L N I C : ℝ} (h : Regime k E R q L N I C) : ratio k ≤ 1/40 := by
   have p := h.pos
   rw [ratio,div_le_iff₀ (mul_pos (p 1) (add_pos (p 3) (p 4)))]
   linarith only [mul_le_mul_of_nonneg_right h.select (p 4).le,

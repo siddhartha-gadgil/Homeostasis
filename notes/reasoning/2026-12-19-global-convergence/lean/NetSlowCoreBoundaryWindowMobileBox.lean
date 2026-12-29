@@ -14,14 +14,14 @@ open Excess Loose
 variable {q e M : ℝ} {w : Six}
 
 structure Data (k : Nine.Rates) (m E R q : ℝ) (S : Set Species) (v : Species) : Prop where
-  kin : ∃ e, Fast.Regime k e e q (k 3+k 4) (k 9) (k 6)
+  kin : ∃ e, Fast.Regime k e e q (k 3+k 4) (k 9) (k 6) (k 2)
   he : 0 < E
   hm : 0 ≤ m
   core : Core k m E R S
   stock : m = 0 → ∀ u ∈ S, 0 < Critical.W k u
   ref : Ref k m E R v
   room : 60*E ≤ v 4
-  out : 19*(k 8*v 6) ≤ q+k 9*(q/k 10)
+  out : 39*(k 8*v 6) ≤ q+m+k 9*((q+m)/k 10)
 
 theorem Data.hk (d : Data k m E R q S v) : ∀ j, 0 < k j := d.kin.choose_spec.pos
 theorem Data.pq (d : Data k m E R q S v) : 0 < q := d.kin.choose_spec.scale

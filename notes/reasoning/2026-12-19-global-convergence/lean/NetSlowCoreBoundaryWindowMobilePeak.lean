@@ -13,13 +13,13 @@ namespace Mobile
 open Excess Loose
 variable {q e M : ℝ} {w : Six}
 
-theorem prepare (h : Fast.Regime k e e q (k 3+k 4) (k 9) (k 6)) (hm : 0 ≤ m) (he : 0 < E)
+theorem prepare (h : Fast.Regime k e e q (k 3+k 4) (k 9) (k 6) (k 2)) (hm : 0 ≤ m) (he : 0 < E)
     (hr : Growth.Y k + 63*E ≤ R) (c : Core k m E R S)
     (st : m = 0 → ∀ u ∈ S, 0 < Critical.W k u) (r : Ref k m E R v) :
     Data k m E R q S v := by
   have hk := h.pos
   have n := r.hp.1
-  obtain ⟨t,_,o,y,oh,_,_⟩ := Fast.raw_flux h hm r.hp
+  obtain ⟨t,_,_,y,oh,_,_⟩ := Fast.raw_flux h hm r.hp
   refine ⟨⟨e,h⟩,he,hm,c,st,r,?_,?_⟩
   · have a : Core k m E R {v} := by
       refine ⟨isCompact_singleton,?_,?_,?_⟩
@@ -51,13 +51,13 @@ theorem prepare (h : Fast.Regime k e e q (k 3+k 4) (k 9) (k 6)) (hm : 0 ≤ m) (
     have b : β k ≤ 1 := (div_le_one (add_pos (hk 9) (hk 10))).mpr (by linarith [hk 9])
     linarith only [l,hr,he,n 3,mul_nonneg tau (n 2).le,mul_le_mul_of_nonneg_right b he.le,
       mul_le_mul_of_nonneg_right (Fast.ratio_le h) he.le]
-  have a : 19*v 2 ≤ v 0 := by linarith only [t,o,n 2]
-  have b : v 7 ≤ q/k 10*v 2 := by
-    rw [div_mul_eq_mul_div,le_div_iff₀ (hk 10),mul_comm]
-    exact oh
-  apply le_of_mul_le_mul_right _ (n 2)
-  linarith only [y,mul_le_mul_of_nonneg_left a (mul_pos (hk 8) (n 6)).le,
-    mul_le_mul_of_nonneg_left b (hk 9).le]
+  have pos := add_pos_of_pos_of_nonneg h.scale hm
+  have id := mul_div_cancel₀ (q+m) (hk 10).ne'
+  apply le_of_mul_le_mul_right _ (mul_pos h.scale (n 2))
+  linarith only [mul_le_mul_of_nonneg_left t (mul_pos (hk 8) (n 6)).le,
+    mul_le_mul_of_nonneg_left y pos.le,
+    mul_le_mul_of_nonneg_left oh (mul_pos (hk 9) (div_pos pos (hk 10))).le,
+    congrArg (fun s => k 9*v 7*s) id]
 
 theorem ratio_bound (d : Data k m E R q S v) (hu : u ∈ S) :
     60*(k 5*u 3) ≤ k 5*v 4 := by
@@ -70,9 +70,9 @@ def smallW (ρ : ℝ) : Six := ![116/5,21,110,110+3*ρ,35,6]
 def largeW (ρ η : ℝ) : Six := ![12-16*η,12,110,110+3*ρ,32,74/5]
 
 theorem witness (d : Data k m E R q S v) (hx : x ∈ S) (ne : x ≠ v)
-    (which : w = (smallW (q/k 10)) ∨ w = (largeW (q/k 10) (q/k 7))) :
+    (which : w = (smallW ((q+m)/k 10)) ∨ w = (largeW ((q+m)/k 10) (q/k 7))) :
     ∃ M, Bounds S v w M ∧ ∃ u ∈ S, ∃ i, Top k m E R v u w M i := by
-  have gap := div_pos d.pq (d.hk 10)
+  have gap := div_pos (add_pos_of_pos_of_nonneg d.pq d.hm) (d.hk 10)
   have hp := div_pos d.pq (d.hk 7)
   have hi : q/k 7 ≤ 1/20 := (div_le_iff₀ (d.hk 7)).mpr (by linarith [d.kin.choose_spec.transfer])
   have pw : ∀ i, 0 < w i := by

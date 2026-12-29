@@ -14,7 +14,7 @@ open Excess Loose
 variable {q e M : ℝ} {w : Six}
 
 set_option maxHeartbeats 1600000 in
-theorem direction (d : Data k m E R q S v) (b : Bounds S v (smallW (q/k 10)) M)
+theorem direction (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10)) M)
     (slow : 10*(k 5*v 4) ≤ 17*(q+k 6*(q/k 7))) (hu : u ∈ S) (i : Bool) (sg : ∀ t : ℝ, |s*t| = |t|)
     (top : (399/20-6*share k)*M ≤ s*row k i (u-v)) :
     0 < s*((u 0-v 0)+(u 7-v 7)) ∧ s*(k 5*v 4*(u 3-v 3)+k 5*u 3*(u 4-v 4)) ≤ 0 := by
@@ -56,7 +56,7 @@ theorem direction (d : Data k m E R q S v) (b : Bounds S v (smallW (q/k 10)) M)
     mul_le_mul_of_nonneg_right (ratio_bound d hu) b.pos.le,mul_pos k1 b.pos]
 
 
-theorem row_decay (d : Data k m E R q S v) (b : Bounds S v (smallW (q/k 10)) M)
+theorem row_decay (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10)) M)
     (slow : 10*(k 5*v 4) ≤ 17*(q+k 6*(q/k 7))) (hu : u ∈ S) :
     |coord (u-v) 1| < 21*M := by
   obtain ⟨z,hz,i,e,mx⟩ := peak_row d.core hu v
@@ -91,7 +91,7 @@ theorem row_decay (d : Data k m E R q S v) (b : Bounds S v (smallW (q/k 10)) M)
 theorem slow_rigid (d : Data k m E R q S v) (hx : x ∈ S) (slow : 10*(k 5*v 4) ≤ 17*(q+k 6*(q/k 7))) :
     x = v := by
   by_contra ne
-  obtain ⟨M,b,u,hu,i,top⟩ := witness d hx ne (Or.inl (rfl : (smallW (q/k 10)) = (smallW (q/k 10))))
+  obtain ⟨M,b,u,hu,i,top⟩ := witness d hx ne (Or.inl (rfl : (smallW ((q+m)/k 10)) = (smallW ((q+m)/k 10))))
   obtain ⟨n2,n3,n4⟩ := central d b hu (Or.inl rfl) top
   have t := top.1
   have a := row_decay d b slow hu

@@ -16,10 +16,10 @@ def Balance (k : Nine.Rates) (m E R : ℝ) (S : Set Species) (v : Species) :=
   ∃ δ a b g n : ℝ, δ ∈ Icc 0 2 ∧ a ∈ Icc 0 1 ∧ b ∈ Icc 0 1 ∧ g ∈ Icc 0 1 ∧
     n ∈ Icc 0 (1/20) ∧ δ ≤ 21/20 ∧ b ≤ a ∧ ∀ z ∈ S,
     ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ 0 < A+B+m ∧
-      B = δ*k 8*z 0 ∧ (z 3 ≤ v 4 → A ≤ k 2) ∧
+      B = δ*k 8*z 0 ∧ (z 3 ≤ v 4 → A ≤ k 4) ∧
       A*(z 4-v 4)-B*(z 6-v 6)+m*coord (z-v) 2 = form δ a b g n (velocity k m E R z)
 
-theorem closed {e L N I : ℝ} (h : Fast.Regime k e e q L N I) (he : 0 < E) (c : Core k 0 E R S)
+theorem closed {e L N I C : ℝ} (h : Fast.Regime k e e q L N I C) (he : 0 < E) (c : Core k 0 E R S)
     (st : ∀ z ∈ S, 0 < Critical.W k z) (r : Ref k 0 E R v) :
     Balance k 0 E R S v := by
   have hk := h.pos
@@ -42,7 +42,7 @@ theorem closed {e L N I : ℝ} (h : Fast.Regime k e e q L N I) (he : 0 < E) (c :
     have ne := (mul_pos l (r.hp.1 0)).ne'
     simpa [form,ne,(hk 8).ne',b.ne',(r.hp.1 0).ne',sub_eq_zero] using av
   have pos := mul_pos l (Core.adp hk he c z hz (st z hz))
-  refine ⟨0,k 8*β k*z 0,le_rfl,pos.le,by simpa using pos,by ring,fun _ => (hk 2).le,?_⟩
+  refine ⟨0,k 8*β k*z 0,le_rfl,pos.le,by simpa using pos,by ring,fun _ => (hk 4).le,?_⟩
   rw [drift,out]
   ring
 

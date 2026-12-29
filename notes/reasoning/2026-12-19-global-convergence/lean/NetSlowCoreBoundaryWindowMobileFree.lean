@@ -14,7 +14,7 @@ open Excess Loose
 variable {q e M : ℝ} {w : Six}
 
 set_option maxHeartbeats 900000 in
-theorem delivered (d : Data k m E R q S v) (b : Bounds S v (smallW (q/k 10)) M)
+theorem delivered (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10)) M)
     (slow : 10*(k 5*v 4) ≤ 17*(q+k 6*(q/k 7))) (hu : u ∈ S) :
     k 7*|u 5-v 5| ≤ 87/2*q*M ∧ |u 5-v 5| < 11/5*M := by
   obtain ⟨z,hz,eq,lim⟩ := at_extreme d.core hu (F := fun x => x 5)
@@ -51,7 +51,7 @@ theorem delivered (d : Data k m E R q S v) (b : Bounds S v (smallW (q/k 10)) M)
 
 
 set_option maxHeartbeats 900000 in
-theorem nucleotide (d : Data k m E R q S v) (b : Bounds S v (smallW (q/k 10)) M)
+theorem nucleotide (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10)) M)
     (slow : 10*(k 5*v 4) ≤ 17*(q+k 6*(q/k 7))) (hu : u ∈ S) :
     |u 1-v 1| < 57/5*M := by
   obtain ⟨w,hw,mx⟩ := d.core.compact.exists_isMaxOn ⟨u,hu⟩
@@ -96,7 +96,7 @@ theorem nucleotide (d : Data k m E R q S v) (b : Bounds S v (smallW (q/k 10)) M)
     mul_le_mul_of_nonneg_right l.adp b.pos.le,mul_le_mul_of_nonneg_right l.release b.pos.le,
     mul_nonneg d.hm (abs_nonneg (z 1-v 1)),mul_pos d.pq b.pos]
 
-theorem atp (d : Data k m E R q S v) (b : Bounds S v (smallW (q/k 10)) M)
+theorem atp (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10)) M)
     (slow : 10*(k 5*v 4) ≤ 17*(q+k 6*(q/k 7))) (hu : u ∈ S) :
     |u 2-v 2| < 6*M := by
   obtain ⟨z,hz,eq,lim⟩ := at_extreme d.core hu (F := fun x => x 2)

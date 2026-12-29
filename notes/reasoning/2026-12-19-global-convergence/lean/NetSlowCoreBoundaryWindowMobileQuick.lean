@@ -14,13 +14,13 @@ open Excess Loose
 variable {q e M : ℝ} {w : Six}
 
 theorem central (d : Data k m E R q S v) (b : Bounds S v w M) (hu : u ∈ S)
-    (which : w = (smallW (q/k 10)) ∨ w = (largeW (q/k 10) (q/k 7))) {i : Fin 6} (top : Top k m E R v u w M i) :
+    (which : w = (smallW ((q+m)/k 10)) ∨ w = (largeW ((q+m)/k 10) (q/k 7))) {i : Fin 6} (top : Top k m E R v u w M i) :
     i ≠ 2 ∧ i ≠ 3 ∧ i ≠ 4 := by
   have a := direct d b hu top
   have z := d.kin.choose_spec
   have p := mul_nonneg (d.hk 8).le (d.core.nonneg _ hu 0)
-  have gap := div_pos d.pq (d.hk 10)
-  have cancel : k 10*(q/k 10) = q := mul_div_cancel₀ q (d.hk 10).ne'
+  have gap := div_pos (add_pos_of_pos_of_nonneg d.pq d.hm) (d.hk 10)
+  have cancel : k 10*((q+m)/k 10) = q+m := mul_div_cancel₀ (q+m) (d.hk 10).ne'
   have yp := mul_pos (d.hk 8) (d.ref.hp.1 6)
   refine ⟨?_,?_,?_⟩ <;> intro hi <;> subst i
   · rcases le_total m (q/5) with low|high
@@ -56,7 +56,7 @@ theorem central (d : Data k m E R q S v) (b : Bounds S v w M) (hu : u ∈ S)
 theorem quick (d : Data k m E R q S v) (hx : x ∈ S) (fast : 17*(q+k 6*(q/k 7)) ≤ 10*(k 5*v 4)) :
     x = v := by
   by_contra ne
-  obtain ⟨M,b,u,hu,i,top⟩ := witness d hx ne (Or.inr (rfl : (largeW (q/k 10) (q/k 7)) = (largeW (q/k 10) (q/k 7))))
+  obtain ⟨M,b,u,hu,i,top⟩ := witness d hx ne (Or.inr (rfl : (largeW ((q+m)/k 10) (q/k 7)) = (largeW ((q+m)/k 10) (q/k 7))))
   obtain ⟨n2,n3,n4⟩ := central d b hu (Or.inr rfl) top
   have a := direct d b hu top
   have z := d.kin.choose_spec

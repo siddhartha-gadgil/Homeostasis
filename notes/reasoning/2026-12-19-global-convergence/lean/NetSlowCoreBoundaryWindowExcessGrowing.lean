@@ -14,21 +14,25 @@ variable {q M : ℝ}
 
 open Driven
 set_option maxHeartbeats 1200000 in
-theorem growing {e L N I : ℝ} (h : Fast.Regime k e e q L N I) (hm : 0 < m) (c : Core k m E R S)
+theorem growing {e L N I C : ℝ} (h : Fast.Regime k e e q L N I C) (hm : 0 < m) (c : Core k m E R S)
     (r : Ref k m E R v) : Balance k m E R S v := by
   have hk := h.pos
   obtain ⟨γ,t,j,l,w,b,s,d,z⟩ := balanced_exists hk hm r.hp
   let n := loadRatio k m
   have pn : 0 < n := z.hn₀
+  have cap : γ*k 2 ≤ k 4 := by
+    have p := z.hl.trans z.lg
+    linarith only [z.hg,mul_le_mul_of_nonneg_left h.select p,
+      mul_nonneg p hm.le,hk 4]
   have low : n ≤ 1/20 := by
     apply le_of_mul_le_mul_right _ (hk 1)
     have u := h
-    linarith only [z.hn,mul_le_mul_of_nonneg_right z.g1 (hk 2).le,u.atp,u.adp]
+    linarith only [z.hn,cap,u.phos,u.adp]
   have d2 : d ≤ 21/20 := by
     apply le_of_mul_le_mul_right _ (add_pos (add_pos (hk 9) (hk 10)) hm)
     have u := h
     linarith only [z.cost,mul_le_mul_of_nonneg_right z.s1 z.hw.le,z.wc,
-      mul_le_mul_of_nonneg_right (z.lg.trans z.g1) (hk 2).le,u.atp,u.hydro,
+      mul_le_mul_of_nonneg_right z.lg (hk 2).le,cap,u.phos,u.hydro,
       hk 9,hm,h.scale]
   have a := mul_nonneg z.hs z.ht
   have a1 : s*t ≤ 1 := by nlinarith only [mul_le_mul_of_nonneg_left z.t1 z.hs,z.s1]
@@ -50,7 +54,7 @@ theorem growing {e L N I : ℝ} (h : Fast.Regime k e e q L N I) (hm : 0 < m) (c 
       linarith only [z.wu,mul_nonneg z.ht hm.le,
         mul_le_mul_of_nonneg_left le (mul_nonneg (mul_nonneg z.ht z.hj) (hk 5).le)]
     linarith only [mul_le_mul_of_nonneg_left h₁ z.hs,mul_le_mul_of_nonneg_right z.s1 z.hw.le,
-      z.wc,mul_le_mul_of_nonneg_right (z.lg.trans z.g1) (hk 2).le]
+      z.wc,mul_le_mul_of_nonneg_right z.lg (hk 2).le,cap]
   have dr := z.drift R x (congrFun (c.totals x hx) 0)
   unfold balancedRow Driven.mixed Driven.residual at dr
   unfold form
