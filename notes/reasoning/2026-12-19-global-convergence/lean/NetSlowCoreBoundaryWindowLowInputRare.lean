@@ -17,14 +17,50 @@ variable {ε U : ℝ}
 
 variable {σ : ℝ}
 
+def feed (k : Nine.Rates) (m : ℝ) := k 2*k 4/(k 3+k 4+m)
+
+theorem donor_cap (d : Assumptions k m E R η S v) (hu : u ∈ S) :
+    u 3 ≤ E ∧ m*u 3 ≤ feed k m*E := by
+  have n := d.core.nonneg _ hu
+  have te : u 0+u 1+u 2+u 3+u 5+u 7 = E := congrFun (d.core.totals _ hu) 0
+  refine ⟨by linarith only [te,n 0,n 1,n 2,n 5,n 7],?_⟩
+  obtain ⟨z,hz,mx⟩ := d.core.compact.exists_isMaxOn ⟨u,hu⟩
+    (show Continuous (fun x : Species => x 3+x 5) by fun_prop).continuousOn
+  obtain ⟨f,hf,mem,df⟩ := d.core.lift _ hz
+  have loc : IsLocalMax (fun t => f t 3+f t 5) 0 := by
+    apply Eventually.of_forall
+    intro t
+    dsimp only
+    rw [hf]
+    exact mx (mem t)
+  have j (i) := hasDerivAt_pi.mp (df 0) i
+  have eq := loc.hasDerivAt_eq_zero ((j 3).add (j 5))
+  rw [hf] at eq
+  simp [velocity,envz_field] at eq
+  have top : m*u 3 ≤ k 4*z 2 := by
+    linarith only [eq,mul_le_mul_of_nonneg_left (mx hu) d.hm,mul_nonneg d.hm (n 5),
+      mul_nonneg (d.hk 7).le (d.core.nonneg _ hz 5)]
+  obtain ⟨w,hw,high,e⟩ := component_peak 2 d.core hz
+  have nw := d.core.nonneg _ hw
+  have tw : w 0+w 1+w 2+w 3+w 5+w 7 = E := congrFun (d.core.totals _ hw) 0
+  simp [velocity,envz_field] at e
+  have h := add_pos_of_pos_of_nonneg (add_pos (d.hk 3) (d.hk 4)) d.hm
+  apply top.trans
+  unfold feed
+  rw [div_mul_eq_mul_div,le_div_iff₀ h]
+  have le : (k 3+k 4+m)*z 2 ≤ k 2*E := by
+    linarith only [e,mul_le_mul_of_nonneg_left (high z hz) h.le,
+      mul_le_mul_of_nonneg_left (show w 1 ≤ E by linarith only [tw,nw 0,nw 2,nw 3,nw 5,nw 7]) (d.hk 2).le]
+  linarith only [mul_le_mul_of_nonneg_left le (d.hk 4).le]
+
 structure Rare (k : Nine.Rates) (m E R η σ δ : ℝ) : Prop where
   sep : Separation k η σ δ
   sp : 0 < σ
   tiny : 4*η ≤ σ
   small : σ ≤ 1/10000
   exchange : 100*σ*k 1 ≤ 1/100*k 0
-  reserve : E ≤ η*(R-Growth.Y k-3*E) ∨ share k*k 5*E ≤ η*(drive k+m)
-  bind : k 5*(R+E) ≤ η*(k 6+k 7)
+  reserve : E ≤ η*(R-Growth.Y k-3*E) ∨ ∀ P : ℝ, P ≤ E → m*P ≤ feed k m*E → share k*k 5*P ≤ η*(drive k+m)
+  bind : ∀ P : ℝ, P ≤ E → m*P ≤ feed k m*E → k 5*(R+P) ≤ η*(k 6+k 7+m)
   margin : Margin k (2*σ)
   drive_small : input k ≤ η*k 0
   slow : 2*input k ≤ k 1
@@ -53,7 +89,7 @@ theorem rare_dual (d : Assumptions k m E R (η/2) S v) (r : Rare k m E R η σ �
         linarith only [le,b,mul_le_mul_of_nonneg_left (sensor_reserve d hz).2 ep.le]
       linarith only [mul_le_mul_of_nonneg_left a j.le,
         mul_pos ep (add_pos_of_pos_of_nonneg (drive_bounds d.hk).1 d.hm)]
-    linarith only [mul_le_mul_of_nonneg_left le j.le,b,mul_pos (mul_pos ep j) (d.ref.hp.1 4)]
+    linarith only [b _ le (donor_cap d hz).2,mul_pos (mul_pos ep j) (d.ref.hp.1 4)]
   · intro u hu
     obtain ⟨z,hz,eq,lim⟩ := at_extreme d.core hu (F:=fun x => x 5)
       (continuous_apply _) (fun _ _ a => hasDerivAt_pi.mp a 5) v
@@ -68,15 +104,15 @@ theorem rare_dual (d : Assumptions k m E R (η/2) S v) (r : Rare k m E R η σ �
     have b := tiny_mul (show k 5*v 4 ∈ Icc (0:ℝ) (k 5*R) from
       ⟨(mul_pos (d.hk 5) (vt 4)).le,mul_le_mul_of_nonneg_left
         (by linarith only [tr,vt 5,vt 6,vt 7]) (d.hk 5).le⟩) (all z hz 3)
-    have c := tiny_mul (show k 5*z 3 ∈ Icc (0:ℝ) (k 5*E) from
-      ⟨mul_nonneg (d.hk 5).le (n 3),mul_le_mul_of_nonneg_left
-        (by linarith only [te,n 0,n 1,n 2,n 5,n 7]) (d.hk 5).le⟩) (all z hz 4)
+    have c := tiny_mul (show k 5*z 3 ∈ Icc (0:ℝ) (k 5*z 3) from
+      ⟨mul_nonneg (d.hk 5).le (n 3),le_rfl⟩) (all z hz 4)
     have p := add_pos (d.hk 6) (d.hk 7)
     have a := (congrArg abs f).le.trans (abs_add_le _ _)
     rw [abs_mul,abs_of_pos (add_pos_of_pos_of_nonneg p d.hm)] at a
-    apply le_of_mul_le_mul_left _ p
-    linarith only [a,b,c,mul_le_mul_of_nonneg_left lim p.le,mul_le_mul_of_nonneg_right r.bind pos.le,
-      mul_nonneg d.hm (abs_nonneg (z 5-v 5))]
+    have pm := add_pos_of_pos_of_nonneg p d.hm
+    apply le_of_mul_le_mul_left _ pm
+    obtain ⟨l,h⟩ := donor_cap d hz
+    linarith only [a,b,c,mul_le_mul_of_nonneg_left lim pm.le,mul_le_mul_of_nonneg_right (r.bind _ l h) pos.le]
 
 end LowInput
 end Window

@@ -106,10 +106,12 @@ theorem rare_window (hk : ∀ i, 0 < k i) (rp : 0 < r) (z : RangeData k r R r T)
   · linarith only [c.hσ1,mul_le_mul_of_nonneg_left z.back.2 p.le,z.adp.1]
   · left
     linarith only [c.hq1,et,mul_le_mul_of_nonneg_left et e.le,mul_le_mul_of_nonneg_left z.gap e.le]
-  · calc
+  · intro P pl _
+    calc
+      _ ≤ k 5*(R+E) := by gcongr
       _ ≤ q*(T+q) := by gcongr; exact z.reg.2
       _ ≤ η*r := c.hq2.le
-      _ ≤ _ := mul_le_mul_of_nonneg_left (by linarith only [z.transfer.1,h6]) e.le
+      _ ≤ _ := mul_le_mul_of_nonneg_left (by linarith only [z.transfer.1,h6,hm]) e.le
   · unfold Margin
     calc
       _ ≤ 4000*(2*σ)*(T+3*T) := by gcongr; exact z.release.2; exact z.hydro.2
