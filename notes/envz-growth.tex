@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 48455710ed026f4c6ba05ab351a860e060d33cba/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 8ebd493c68473870bf52063671745fc3b656fb8e/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5332,7 +5332,7 @@ at fixed parameters. At positive growth allow all nonnegative starts. At zero
 growth prescribe the totals and exclude the absorbing corner.
 \end{theorem}
 \begin{proof}
-Set $g_0=br_*$ and $\rho=(F+m)/O$. For the six deviations above use the \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L243}{weights}
+Set $g_0=br_*$ and $\rho=(F+m)/O$. For the six deviations above use the \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L242}{weights}
 $(23.9,21,70,70+3\rho,35,5.65)$ for $g_0J/(U+J)\le1.95F$ and
 $(13.5-16.4F/J,13.5,110,110+3\rho,34.9,16.2)$ otherwise. Suppose $M>0$.
 
@@ -5352,7 +5352,7 @@ Write $Q_0=F(1+U/J)$. If $I\ge Y+7E$, take $s_0=4.5bE\le g_0$ to get
 The other reserve condition gives $br\ge3Q_0$ and
 \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L209}{$g_0\ge bE+3Q_0$}.
 Taking $s_0=3Q_0$ gives $180p\le23E$, hence
-\gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L224}{$180bp\le23(g_0-3Q_0)$}.
+\gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L223}{$180bp\le23(g_0-3Q_0)$}.
 Thus \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L215}{slow transfer} ($g_0\le1.95Q_0$) requires the first alternative.
 
 At equilibrium $2t_*\le z_*$, $Bz_*=Aa_*+m(a_*+h_*)$ and
@@ -5368,7 +5368,7 @@ At a peak of $|H|$,
 \[
  (N+O+m+ky_*+ka)H=ky_*Z+ka(X-G).
 \]
-Since $|X-G|\le131M$, \gc{lean/NetSlowCoreBoundaryWindowMobileBox.lean\#L53}{$|H|\le131M$}
+Since $|X-G|\le131M$, \gc{lean/NetSlowCoreBoundaryWindowMobileBox.lean\#L54}{$|H|\le131M$}
 independently of $k$, improving to $91M$ for slow transfer. The \gc{lean/NetSlowCoreBoundaryWindowMobileQuick.lean\#L16}{direct tests}
 exclude $Z$ in both cases, and
 also $G,W$ when $m\ge F/5$. Indeed the extra $3\rho$ in the $W$ weight
@@ -5395,7 +5395,7 @@ In particular, at the top a violation implies $G+H>X$ since $0.14(131)<19$.
 The bracket is then at most $-16.5FH$, contradicting the balance.
 
 Choose $L$ after selecting the peak. For slow transfer take
-\gc{lean/NetSlowCoreBoundaryWindowMobileBox.lean\#L136}{$L=P_0+(59-24i)M$}.
+\gc{lean/NetSlowCoreBoundaryWindowMobileBox.lean\#L137}{$L=P_0+(59-24i)M$}.
 The first two terms of $P_0$ cost at most $24iM$ and differ from $iX$ or $iV$
 by at most $3iM$ since $|V-X|<2.9M$. The last two cost at most $7.5M$.
 These estimates give all three lower bounds on $L$, so the maximum score
@@ -5417,8 +5417,8 @@ equations with $|\Delta a|\le|Z|+|H|\le126M$ give
  (B+C+m)L_z\le(126A+57.995F)M+D T_0\le9.19975BM+C L_z .
 \]
 Cancelling $C L_z$ gives $L_z\le9.19975M$, hence
-\gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L54}{$L_z<9.2M$} and
-\gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L101}{$T_0<4.65M$}.
+\gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L58}{$L_z<9.2M$} and
+\gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L105}{$T_0<4.65M$}.
 Since $\alpha A\le F/40$, put
 \gc{lean/NetSlowCoreBoundaryWindowMobileShift.lean\#L18}{$\xi=\alpha A/(O+\alpha A)\le1/800$},
 $s=(1-\xi)(1-\tau)$ and $Q=(1-\xi)\alpha Z-sT-\xi G$.
@@ -5442,7 +5442,7 @@ a contradiction. Thus $Z>0$. Only a maximizing $V+Q$ needs the
 Then $V\ge21M-2\max|Q|\ge9.5M$, so $G-V\le61M$.
 Since $r_*\ge6.5E$ and $6.5(9.5)>61$, the sign follows.
 Either active derivative is strictly negative, impossible at a peak.
-Hence $|X|<21M$ and $|V|<23.9M$, \gc{lean/NetSlowCoreBoundaryWindowMobileSlow.lean\#L98}{excluding all maxima}.
+Hence $|X|<21M$ and $|V|<23.9M$, \gc{lean/NetSlowCoreBoundaryWindowMobileSlow.lean\#L102}{excluding all maxima}.
 \end{proof}
 The \gc{482_relative.md}{three comparisons} allow ADP exchange to become
 arbitrarily fast relative to both catalytic exits. ADP capture must remain
@@ -5462,7 +5462,8 @@ are fixed in time, so this does not address adaptation to fluctuating ATP.
 
 \begin{theorem}[ATP occupancy and a variable OmpR reserve]
 For positive rates and totals suppose $B\ge20\max(A,F)$, $D+F\ge2C$ and
-$\min(J,O)\ge20F$. For $0<\varepsilon\le1$, $1\le\xi\le1/\varepsilon$ and $0<\theta\le\varepsilon\xi$ assume
+$\min(J,O)\ge20F$. For $0<\varepsilon\le1$, $0<\theta\le\varepsilon\xi\le1$
+assume either $\xi\ge1$ or $I\ge Y+7\varepsilon E$, and require
 \[
  I\ge(1+\varepsilon/9)Y+\varepsilon E/2+4\xi F/b_{\rm eff},\qquad
  3C\le\theta(C+D+F),\quad 20\theta F\le\varepsilon\min(J,O),
@@ -5477,15 +5478,15 @@ abundance bound with the indicated $\xi$ in either row.
 \[
 \begin{array}{cl}
  \xi=1/\varepsilon &
- \gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L78}{\varepsilon B\ge20\max(A,F),\quad
+ \gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L92}{\varepsilon B\ge20\max(A,F),\quad
  \varepsilon\min(J,O)\ge20F}\\
  \xi=1 &
- \gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L153}{2C\le\varepsilon^2(D+F)}
+ \gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L167}{2C\le\varepsilon^2(D+F)}
 \end{array}
 \]
-In particular, at \gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L104}{$\varepsilon=1$}
+In particular, at \gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L118}{$\varepsilon=1$}
 with $Y\le0.09E$ and $b_{\rm eff}E\ge20F$,
-\gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L114}{$I\ge0.8E$ suffices}.
+\gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L128}{$I\ge0.8E$ suffices}.
 \end{theorem}
 \begin{proof}
 The first row takes $\theta=1$. For the second take $\theta=\varepsilon$,
@@ -5517,10 +5518,22 @@ If $P_{\max}\ge\varepsilon E/20$, then
 $Ft+0.85Jc+\varepsilon b_{\rm eff}pr/10\le\varepsilon^2\xi Fa/20$.
 Since $\varepsilon\xi\le1$, $20t,340c\le\varepsilon a$ and $P_{\max}\le p+0.11\varepsilon E$.
 With $Q'=\xi Q_0$ the difference bound now gives $br\ge4Q'$ at the peak,
-so $8p\le\varepsilon E$. In either case $P_{\max}\le0.235\varepsilon E$.
-Putting $X_0=\varepsilon bE$ gives
-\gc{lean/NetSlowCoreBoundaryWindowMobileFloor.lean\#L44}{$br\ge s_0=X_0/10+4Q'$},
-while \gc{lean/NetSlowCoreBoundaryWindowMobileFloor.lean\#L56}{$g_0\ge0.45X_0+4Q'$}.
+so $8p\le\varepsilon E$. In either case
+\gc{lean/NetSlowCoreBoundaryWindowMobileFloor.lean\#L44}{$p\le P_{\max}\le0.235\varepsilon E$}.
+
+If $I\ge Y+7\varepsilon E$, the \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L34}{scaled equilibrium estimate}
+gives $r_*\ge I-Y-\varepsilon E/20\ge6.95\varepsilon E$, hence $26p\le r_*$.
+This single donor comparison covers both transfer speeds.
+For $20g_0\ge39Q_0$ it gives $180bp\le23(g_0-4Q_0/3)$ for the
+\gc{lean/NetSlowCoreBoundaryWindowMobileQuick.lean\#L56}{fast row}.
+Otherwise $13.5bp\le Q_0+g_0/20$ controls the
+\gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L17}{complex deviation}, and
+$6.5p\le r_*$ gives the \gc{lean/NetSlowCoreBoundaryWindowMobileSlow.lean\#L17}{slow sign}
+since $6.5(9.5)>61$.
+
+In the remaining case $\xi\ge1$. Putting $X_0=\varepsilon bE$ gives
+\gc{lean/NetSlowCoreBoundaryWindowMobileFloor.lean\#L53}{$br\ge s_0=X_0/10+4Q'$},
+while \gc{lean/NetSlowCoreBoundaryWindowMobileFloor.lean\#L62}{$g_0\ge0.45X_0+4Q'$}.
 The \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L168}{pool estimate}
 now gives $3Js_0p\le(U+s_0+J)F\theta E$. Since $\theta\le\varepsilon\xi$ gives
 $\theta Q_0bE\le Q'X_0$ and $20\theta F\le\varepsilon J$, this yields
@@ -5536,9 +5549,9 @@ Let $I\ge Y+\delta$ with $\delta>0$ and put $L=\max\{\delta,2Y/9+E\}$.
 Under the three initial comparisons either row below ensures the same stability.
 \[
 \begin{array}{ll}
- \gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L124}{\delta B\ge20L\max(A,F),\quad\delta\min(J,O)\ge20LF}
+ \gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L138}{\delta B\ge20L\max(A,F),\quad\delta\min(J,O)\ge20LF}
  &\delta^2 b_{\rm eff}\ge8FL\\
- \gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L185}{2CL^2\le\delta^2(D+F)}
+ \gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L199}{2CL^2\le\delta^2(D+F)}
  &\delta b_{\rm eff}\ge8F
 \end{array}
 \]
@@ -5553,9 +5566,30 @@ of order \gc{488_scaled.md}{$\delta^{-2}$}. The second needs only
 \gc{490_binding.md}{$8F/\delta$} and keeps the original ADP capture and catalytic
 comparisons. Its quadratic restriction falls on \gc{489_occupancy.md}{ATP capture}
 relative to dissociation and phosphorylation, limiting ATP-bound EnvZ and phosphate
-supply. Changing $C$ also changes $Y$, which must be rechecked.
-We have no necessity result for either scaling. These tests give no
-physiological calibration, instability criterion or conclusion at $I=Y$.
+supply. Neither scaling is asserted necessary.
+
+\begin{theorem}[Joint ATP capture and transfer at any positive excess]
+For positive rates and totals let $I\ge Y+\delta$, $\delta>0$, and
+$L=\max\{\delta,7E,2Y/9+E\}$. If
+\[
+ B\ge20\max(A,F),\qquad \min(J,O)\ge20F,\qquad
+ 3CL^2\le\delta^2(D+F)\min\{1,\delta b_{\rm eff}/(8F)\},
+\]
+then the preceding \gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L256}{global stability conclusions}
+hold at every dilution.
+\end{theorem}
+\begin{proof}
+Take $\varepsilon=\delta/L$, $\xi=\min\{1,\delta b_{\rm eff}/(8F)\}$.
+Then $7\varepsilon E\le\delta$, and the two costs above are each at most $\delta/2$.
+With \gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L219}{$\theta=\varepsilon\xi$},
+$3C\le\varepsilon^2\xi(D+F)$ gives the occupancy comparisons, since
+$60\alpha\le\varepsilon^2\xi$ and $60\alpha A\le\varepsilon^2\xi F$.
+\end{proof}
+Even very inefficient transfer is allowed when the phosphorylated donor pool
+stays small. For $\delta b_{\rm eff}<8F$ the \gc{491_joint.md}{joint bound}
+restricts $C/b_{\rm eff}$, and changing $C$ also changes $Y$, so the available
+excess must be rechecked. These tests give no physiological calibration, conclusion
+at $I=Y$ or uniform convergence speed as either rate tends to zero.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
