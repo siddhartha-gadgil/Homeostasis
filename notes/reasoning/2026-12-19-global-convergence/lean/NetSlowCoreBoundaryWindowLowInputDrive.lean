@@ -19,7 +19,7 @@ def drive (k : Nine.Rates) := input k/(1+k 1/k 0+k 2/(k 3+k 4))
 def share (k : Nine.Rates) := k 7/(k 6+k 7)
 def fraction (k : Nine.Rates) := (k 4-drive k)/(k 3+k 4)
 def donorStock (k : Nine.Rates) (x : Species) :=
-  x 3+(1-share k)*x 5+fraction k*x 2-drive k/k 0*(x 0+x 7)
+  x 3+(1-share k)*x 5+fraction k*x 2-drive k/k 0*(x 0+x 7)+drive k/k 10*(x 4-x 3)
 
 theorem drive_bounds (hk : ∀ i, 0 < k i) :
     0 < drive k ∧ drive k ≤ input k ∧ drive k ≤ k 4 ∧
@@ -48,7 +48,7 @@ theorem drive_bounds (hk : ∀ i, 0 < k i) :
 theorem donor_rate (hk : ∀ i, 0 < k i)
     (te : x 0+x 1+x 2+x 3+x 5+x 7 = E) :
     donorStock k (velocity k m E R x) =
-      drive k*(E-x 3-x 5-x 7)-share k*k 5*x 3*x 4-m*donorStock k x := by
+      drive k*(E-x 3-x 5)-drive k/k 10*(k 4*x 2-m*R)-share k*k 5*x 3*x 4-m*donorStock k x := by
   have h0 := hk 0
   have h1 := hk 1
   have h2 := hk 2
@@ -65,8 +65,9 @@ theorem donor_rate (hk : ∀ i, 0 < k i)
     unfold input at l
     field_simp at l ⊢
     linarith only [l]
+  have o : drive k/k 10*k 10 = drive k := div_mul_cancel₀ _ (hk 10).ne'
   simp [donorStock,velocity,envz_field]
-  linarith only [congrArg (fun t => t*x 0) a,congrArg (fun t => t*x 5) b,
+  linarith only [congrArg (fun t => t*x 7) o,congrArg (fun t => t*x 0) a,congrArg (fun t => t*x 5) b,
     congrArg (fun t => t*x 2) f,congrArg (fun t => t*x 1) g,congrArg (fun t => drive k*t) te]
 
 end LowInput

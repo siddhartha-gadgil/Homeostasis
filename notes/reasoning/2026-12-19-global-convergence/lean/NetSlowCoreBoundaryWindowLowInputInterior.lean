@@ -36,33 +36,7 @@ theorem interior_supply {r T : ℝ} (rp : 0 < r) (lo : r ≤ 1) (hi : 1 ≤ T) :
       Relative k E R r T → input k/k 7 ≤ q → E/R ≤ q → r ≤ Growth.Y k/R →
       ∀ m, 0 ≤ m → Cut.ClassGlobal k m E R := by
   obtain ⟨a,ap,h⟩ := rare_supply rp lo hi
-  have tp : 0 < T := by linarith
-  let L := T/r*((T+T)/r)*(T/r)
-  have lp : 0 < L := by unfold L; positivity
-  refine ⟨min a (a/L),lt_min ap (div_pos ap lp),?_⟩
-  intro k E R hk he hr z low sensor y
-  obtain ⟨la,lb⟩ := le_min_iff.mp low
-  apply h k E R hk he hr z la
-  right
-  refine ⟨sensor.trans (min_le_left _ _),?_⟩
-  rw [binding_ratio hk hr]
-  have p : 0 < input k := div_pos (mul_pos (hk 2) (hk 4)) (add_pos (hk 3) (hk 4))
-  have b := hk 1
-  have c := hk 7
-  have d := hk 10
-  have n := hk 9
-  have yy := Growth.Y_pos hk
-  calc
-    _ ≤ input k/k 7 * T / r * ((T+T)/r) * (T/r) := by
-      gcongr
-      · exact z.adp.2
-      · exact z.back.1
-      · exact z.release.2
-      · exact z.hydro.2
-      · exact z.hydro.1
-      exact z.sensor
-    _ = input k/k 7*L := by unfold L; ring
-    _ ≤ a := (le_div_iff₀ lp).mp lb
+  exact ⟨a,ap,fun k E R hk he hr z l e _ => h k E R hk he hr z l (Or.inr e)⟩
 
 end LowInput
 end Window

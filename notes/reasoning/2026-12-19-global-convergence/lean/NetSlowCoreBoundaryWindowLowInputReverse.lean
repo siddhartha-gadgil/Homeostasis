@@ -18,7 +18,7 @@ variable {ε U : ℝ}
 variable {σ : ℝ}
 
 theorem reverse_peak (d : Assumptions k m E R η S v) (q : Dual k M η σ S v)
-    (hu : u ∈ S) : ∃ z ∈ S, |donorStock k u-donorStock k v| ≤ fraction k*|z 2-v 2|+5*η*M := by
+    (hu : u ∈ S) : ∃ z ∈ S, |donorStock k u-donorStock k v| ≤ fraction k*|z 2-v 2|+7*η*M := by
   obtain ⟨z,hz,eq,lim⟩ := at_extreme d.core hu (F:=donorStock k)
     (by unfold donorStock; fun_prop) (fun _ _ h => donor_deriv h) v
   refine ⟨z,hz,lim.trans ?_⟩
@@ -35,6 +35,12 @@ theorem reverse_peak (d : Assumptions k m E R η S v) (q : Dual k M η σ S v)
   have t := tiny_mul (show z 3 ∈ Icc (0:ℝ) (η*v 4) from ⟨d.core.nonneg _ hz 3,q.small z hz⟩) (q.all z hz 4)
   have c := dual_error d.hk q hz
   have gp := (drive_bounds d.hk).1
+  have err : |drive k/k 10*(k 4*(z 2-v 2))| ≤ drive k*(η*M) := by
+    rw [abs_mul,abs_of_pos (div_pos gp (d.hk 10)),abs_mul,abs_of_pos (d.hk 4)]
+    have l : k 4*|z 2-v 2| ≤ η*k 10*M := by
+      linarith only [input_bound d.hk (atp d q.all hz),mul_le_mul_of_nonneg_right d.exit q.pos.le]
+    linarith only [mul_le_mul_of_nonneg_left l (div_pos gp (d.hk 10)).le,
+      congrArg (fun t => t*η*M) (div_mul_cancel₀ (drive k) (d.hk 10).ne')]
   have fp := (drive_bounds d.hk).2.2.2.1.1
   have b : |fraction k*(z 2-v 2)| ≤ fraction k*|z 2-v 2| := by rw [abs_mul,abs_of_nonneg fp]
   have p := mul_pos (mul_pos a d.ep) q.pos
@@ -44,7 +50,7 @@ theorem reverse_peak (d : Assumptions k m E R η S v) (q : Dual k M η σ S v)
       apply le_of_mul_le_mul_left _ (add_pos gp a)
       linarith only [eq,ev,p,mul_nonneg d.hm h,mul_le_mul_of_nonneg_left (abs_le.mp t).1 j.le,
         mul_le_mul_of_nonneg_left (abs_le.mp (q.c z hz)).1 gp.le,
-        mul_le_mul_of_nonneg_left (abs_le.mp (q.h z hz)).1 gp.le]
+        (abs_le.mp err).1]
     linarith only [f,abs_le.mp c.1,abs_le.mp c.2,abs_le.mp b]
   rw [abs_of_nonpos h]
   have f : -(2*η*M) ≤ z 3-v 3 := by
@@ -52,7 +58,7 @@ theorem reverse_peak (d : Assumptions k m E R η S v) (q : Dual k M η σ S v)
     linarith only [eq,ev,p,mul_nonpos_of_nonneg_of_nonpos d.hm h,
       mul_le_mul_of_nonneg_left (abs_le.mp t).2 j.le,
       mul_le_mul_of_nonneg_left (abs_le.mp (q.c z hz)).2 gp.le,
-      mul_le_mul_of_nonneg_left (abs_le.mp (q.h z hz)).2 gp.le]
+      (abs_le.mp err).2]
   linarith only [f,abs_le.mp c.1,abs_le.mp c.2,abs_le.mp b]
 
 end LowInput

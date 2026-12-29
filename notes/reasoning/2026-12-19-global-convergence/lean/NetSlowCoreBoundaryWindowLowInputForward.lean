@@ -32,8 +32,9 @@ theorem held_deriv {f : ℝ → Species} {y : Species} (h : HasDerivAt f y 0) :
 theorem donor_deriv {f : ℝ → Species} {y : Species} (h : HasDerivAt f y 0) :
     HasDerivAt (fun t => donorStock k (f t)) (donorStock k y) 0 := by
   have j := hasDerivAt_pi.mp h
-  exact ((held_deriv h).add ((j 2).const_mul (fraction k))).sub
-    (((j 0).add (j 7)).const_mul (drive k/k 0))
+  exact (((held_deriv h).add ((j 2).const_mul (fraction k))).sub
+    (((j 0).add (j 7)).const_mul (drive k/k 0))).add
+    (((j 4).sub (j 3)).const_mul (drive k/k 10))
 
 structure Dual (k : Nine.Rates) (M η σ : ℝ) (S : Set Species) (v : Species) : Prop where
   pos : 0 < M
@@ -42,24 +43,26 @@ structure Dual (k : Nine.Rates) (M η σ : ℝ) (S : Set Species) (v : Species) 
   all : ∀ z ∈ S, ∀ i, |z i-v i| ≤ M
   small : ∀ z ∈ S, z 3 ≤ η*v 4
   c : ∀ z ∈ S, |z 5-v 5| ≤ η*M
-  h : ∀ z ∈ S, |z 7-v 7| ≤ η*M
+  weak : drive k/k 10 ≤ η
   drive_small : drive k/k 0 ≤ η
 
 theorem dual_error (hk : ∀ i, 0 < k i) (q : Dual k M η σ S v) (hu : u ∈ S) :
     |held k u-held k v-(u 3-v 3)| ≤ η*M ∧
-    |donorStock k u-donorStock k v-(held k u-held k v)-fraction k*(u 2-v 2)| ≤ 2*η*M := by
+    |donorStock k u-donorStock k v-(held k u-held k v)-fraction k*(u 2-v 2)| ≤ 4*η*M := by
   obtain ⟨gp,_,_,_,j⟩ := drive_bounds hk
   have b := tiny_mul (show 1-share k ∈ Icc (0:ℝ) 1 from
     ⟨by linarith [j.2],by linarith [j.1]⟩) (q.c u hu)
   have t (i) := tiny_mul (show drive k/k 0 ∈ Icc (0:ℝ) η from
     ⟨(div_pos gp (hk 0)).le,q.drive_small⟩) (q.all u hu i)
+  have w (i) := tiny_mul (show drive k/k 10 ∈ Icc (0:ℝ) η from
+    ⟨(div_pos gp (hk 10)).le,q.weak⟩) (q.all u hu i)
   unfold donorStock held
   constructor <;> rw [abs_le] <;> constructor <;>
-    linarith only [abs_le.mp b,abs_le.mp (t 0),abs_le.mp (t 7)]
+    linarith only [abs_le.mp b,abs_le.mp (t 0),abs_le.mp (t 7),abs_le.mp (w 3),abs_le.mp (w 4)]
 
 theorem forward_peak (d : Assumptions k m E R η S v) (q : Dual k M η σ S v)
     (hu : u ∈ S) (high : σ*M ≤ |u 3-v 3|) :
-    ∃ z ∈ S, |u 3-v 3| ≤ |donorStock k z-donorStock k v|+3*η*M := by
+    ∃ z ∈ S, |u 3-v 3| ≤ |donorStock k z-donorStock k v|+5*η*M := by
   obtain ⟨z,hz,eq,lim⟩ := at_extreme d.core hu (F:=held k)
     (by unfold held; fun_prop) (fun _ _ h => held_deriv h) v
   refine ⟨z,hz,?_⟩

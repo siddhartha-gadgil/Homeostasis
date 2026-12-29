@@ -21,12 +21,13 @@ structure RareCut (r T σ δ η q : ℝ) : Prop where
   pσ : 0 < σ
   hσ0 : σ < 1/10000
   hσ1 : 100*σ*T < 1/100*r
+  hσ2 : 4000*(2*σ)*(T+3*T) < r
   pδ : 0 < δ
   hδ0 : δ < 1/2
   hδ1 : δ*(1+T/r) < σ/4
   pη : 0 < η
   hη0 : 4*η < σ
-  hη1 : 12*η < δ*σ
+  hη1 : 20*η < δ*σ
   pq : 0 < q
   hq0 : 200*q < σ*η*r
   hq1 : q < η*(r-3*q)
@@ -40,12 +41,12 @@ structure RareCut (r T σ δ η q : ℝ) : Prop where
 theorem rare_cut (rp : 0 < r) (T : ℝ) :
     ∃ σ δ η q, RareCut r T σ δ η q := by
   have cσ : ∀ᶠ σ in 𝓝 (0:ℝ), σ < 1/10000 ∧
-      100*σ*T < 1/100*r := by
+      100*σ*T < 1/100*r ∧ 4000*(2*σ)*(T+3*T) < r := by
     repeat' apply Filter.Eventually.and
     all_goals
       exact ContinuousAt.eventually_lt (by fun_prop) (by fun_prop)
         (by simp [rp])
-  obtain ⟨σ,pσ,hσ0,hσ1⟩ := positive_choice cσ
+  obtain ⟨σ,pσ,hσ0,hσ1,hσ2⟩ := positive_choice cσ
   have cδ : ∀ᶠ δ in 𝓝 (0:ℝ), δ < 1/2 ∧
       δ*(1+T/r) < σ/4 := by
     repeat' apply Filter.Eventually.and
@@ -54,7 +55,7 @@ theorem rare_cut (rp : 0 < r) (T : ℝ) :
         (by first | positivity | (simp; positivity))
   obtain ⟨δ,pδ,hδ0,hδ1⟩ := positive_choice cδ
   have cη : ∀ᶠ η in 𝓝 (0:ℝ), 4*η < σ ∧
-      12*η < δ*σ := by
+      20*η < δ*σ := by
     repeat' apply Filter.Eventually.and
     all_goals
       exact ContinuousAt.eventually_lt (by fun_prop) (by fun_prop)
@@ -73,11 +74,11 @@ theorem rare_cut (rp : 0 < r) (T : ℝ) :
       exact ContinuousAt.eventually_lt (by fun_prop) (by fun_prop)
         (by first | positivity | (simp; positivity))
   obtain ⟨q,pq,hq0,hq1,hq2,hq3,hq4,hq5,hq6,hq7⟩ := positive_choice cq
-  exact ⟨σ,δ,η,q,pσ,hσ0,hσ1,pδ,hδ0,hδ1,pη,hη0,hη1,pq,hq0,hq1,hq2,hq3,hq4,hq5,hq6,hq7⟩
+  exact ⟨σ,δ,η,q,pσ,hσ0,hσ1,hσ2,pδ,hδ0,hδ1,pη,hη0,hη1,pq,hq0,hq1,hq2,hq3,hq4,hq5,hq6,hq7⟩
 
 theorem rare_window (hk : ∀ i, 0 < k i) (rp : 0 < r) (z : RangeData k r R r T)
     (c : RareCut r T σ δ η q) (he : 0 < E) (et : E ≤ q) (low : input k ≤ q)
-    (clear : k 8*E ≤ q) (bind : k 5 ≤ q) (hm : 0 ≤ m) :
+    (bind : k 5 ≤ q) (hm : 0 ≤ m) :
     Cut.ClassGlobal k m E R := by
   have e := c.pη
   have p := c.pσ
@@ -108,7 +109,11 @@ theorem rare_window (hk : ∀ i, 0 < k i) (rp : 0 < r) (z : RangeData k r R r T)
       _ ≤ q*(T+q) := by gcongr; exact z.reg.2
       _ ≤ η*r := c.hq2.le
       _ ≤ _ := mul_le_mul_of_nonneg_left (by linarith only [z.transfer.1,h6]) e.le
-  · linarith only [clear,c.hq3,mul_le_mul_of_nonneg_left z.hydro.1 e.le,mul_pos e h9]
+  · unfold Margin
+    calc
+      _ ≤ 4000*(2*σ)*(T+3*T) := by gcongr; exact z.release.2; exact z.hydro.2
+      _ ≤ r := c.hσ2.le
+      _ ≤ _ := le_min z.release.1 z.hydro.1
   · linarith only [low,c.hq4,mul_le_mul_of_nonneg_left z.adp.1 e.le]
   · linarith only [low,c.hq5,z.back.1]
   · calc

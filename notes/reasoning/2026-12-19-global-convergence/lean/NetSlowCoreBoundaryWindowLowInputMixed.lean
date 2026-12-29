@@ -18,7 +18,7 @@ variable {ε U : ℝ}
 theorem mixed_supply {r T : ℝ} (rp : 0 < r) :
     ∃ q > 0, ∀ (k : Nine.Rates) E R, (∀ i, 0 < k i) → RangeData k r R r T →
       0 < E → E ≤ T → input k ≤ q →
-      (input k ≤ q*k 5 ∨ (E ≤ q ∧ k 8*E ≤ q)) →
+      (input k ≤ q*k 5 ∨ E ≤ q) →
       ∀ m, 0 ≤ m → Cut.ClassGlobal k m E R := by
   obtain ⟨a,ap,h⟩ := sensor_uniform (T:=T) rp
   obtain ⟨σ,δ,η,b,c⟩ := rare_cut rp T
@@ -26,17 +26,17 @@ theorem mixed_supply {r T : ℝ} (rp : 0 < r) :
   intro k E R hk z he et low sel m hm
   obtain ⟨la,lb⟩ := le_min_iff.mp low
   have fast := h k E R hk z he et la
-  rcases sel with s|⟨e,w⟩
+  rcases sel with s|e
   · exact fast (s.trans (mul_le_mul_of_nonneg_right (min_le_left _ _) (hk 5).le)) m hm
   rcases le_total (k 5) b with small|large
   · have l := (min_le_right a (min b (a*b))).trans (min_le_left _ _)
-    exact rare_window hk rp z c he (e.trans l) (le_min_iff.mp lb).1 (w.trans l) small hm
+    exact rare_window hk rp z c he (e.trans l) (le_min_iff.mp lb).1 small hm
   exact fast ((le_min_iff.mp lb).2.trans (mul_le_mul_of_nonneg_left large ap.le)) m hm
 
 theorem rare_supply {r T : ℝ} (rp : 0 < r) (lo : r ≤ 1) (hi : 1 ≤ T) :
     ∃ q > 0, ∀ (k : Nine.Rates) E R, (∀ i, 0 < k i) → 0 < E → 0 < R →
       Relative k E R r T → input k/k 7 ≤ q → (input k/(k 5*R) ≤ q ∨
-        (E/R ≤ q ∧ k 8*E/k 7 ≤ q)) →
+        E/R ≤ q) →
       ∀ m, 0 ≤ m → Cut.ClassGlobal k m E R := by
   obtain ⟨q,qp,h⟩ := mixed_supply (T:=T) rp
   refine ⟨q,qp,?_⟩
@@ -61,17 +61,14 @@ theorem rare_supply {r T : ℝ} (rp : 0 < r) (lo : r ≤ 1) (hi : 1 ≤ T) :
   · rw [input_units hk dp,inv_mul_eq_div]
     exact low
   · rw [input_units hk dp]
-    rcases rel with rel|⟨e,w⟩
+    rcases rel with rel|e
     · left
       norm_num [units]
       field_simp
       linarith only [(div_le_iff₀ (mul_pos (hk 5) hr)).mp rel]
     right
     rw [inv_mul_eq_div]
-    refine ⟨e,?_⟩
-    norm_num [units]
-    field_simp
-    linarith only [(div_le_iff₀ hp).mp w]
+    exact e
 
 end LowInput
 end Window

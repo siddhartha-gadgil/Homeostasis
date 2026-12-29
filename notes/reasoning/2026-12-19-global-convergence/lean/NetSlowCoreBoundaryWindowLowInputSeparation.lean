@@ -41,7 +41,7 @@ structure Separation (k : Nine.Rates) (η σ δ : ℝ) : Prop where
   dp : 0 < δ
   small : δ ≤ 1/2
   gain : δ*(1+k 1/k 0) ≤ σ/4
-  tiny : 12*η < δ*σ
+  tiny : 20*η < δ*σ
   capture : 200*input k ≤ σ*η*k 0
   hydro : 200*input k ≤ σ*η*k 10
 
