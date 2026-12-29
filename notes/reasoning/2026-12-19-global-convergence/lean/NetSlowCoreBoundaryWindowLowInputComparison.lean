@@ -17,7 +17,7 @@ variable {ε U : ℝ}
 
 variable {σ : ℝ}
 
-theorem rare_rigid (h : Assumptions k m E R (η/2) S v) (r : Rare k E R η σ δ)
+theorem rare_rigid (h : Assumptions k m E R (η/2) S v) (r : Rare k m E R η σ δ)
     (hu : u ∈ S) : u = v := by
   have ep : 0 < η := by linarith [h.ep]
   have d := enlarge h (show η/2 ≤ η by linarith) (show η ≤ 1/100 by linarith [r.tiny,r.small])
@@ -85,15 +85,11 @@ theorem rare_rigid (h : Assumptions k m E R (η/2) S v) (r : Rare k E R η σ δ
   change M ≤ M/2 at small
   linarith
 
-theorem rare_global (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E) (ep : 0 < η)
-    (r : Rare k E R η σ δ) (exit : input k ≤ η/2*k 10) :
+theorem rare_global (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E) (pr : 0 < R) (hy : m = 0 → Growth.Y k < R) (ep : 0 < η)
+    (r : Rare k m E R η σ δ) (exit : input k ≤ η/2*k 10) :
     Cut.ClassGlobal k m E R := by
-  have hy : Growth.Y k < R := by
-    by_contra! bad
-    linarith only [r.reserve,he,mul_le_mul_of_nonneg_left bad ep.le,mul_pos ep he]
-  have pr := (Growth.Y_pos hk).trans hy
-  obtain ⟨v,hp,tv⟩ := steady hk hm he pr (fun _ => hy)
-  apply Cut.class_global hk he pr hm (fun _ => hy)
+  obtain ⟨v,hp,tv⟩ := steady hk hm he pr hy
+  apply Cut.class_global hk he pr hm hy
   intro S c st x hx u hu
   have l : ratio k ≤ η/2 := by
     apply le_of_mul_le_mul_right _ (hk 1)

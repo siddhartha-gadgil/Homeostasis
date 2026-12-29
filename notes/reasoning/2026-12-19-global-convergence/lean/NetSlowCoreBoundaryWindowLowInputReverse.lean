@@ -17,8 +17,8 @@ variable {ε U : ℝ}
 
 variable {σ : ℝ}
 
-theorem reverse_peak (d : Assumptions k m E R η S v) (q : Dual k M η σ S v)
-    (hu : u ∈ S) : ∃ z ∈ S, |donorStock k u-donorStock k v| ≤ fraction k*|z 2-v 2|+7*η*M := by
+theorem reverse_peak (d : Assumptions k m E R η S v) (q : Dual k m M η σ S v)
+    (hu : u ∈ S) : ∃ z ∈ S, |donorStock k u-donorStock k v| ≤ fraction k*|z 2-v 2|+8*η*M := by
   obtain ⟨z,hz,eq,lim⟩ := at_extreme d.core hu (F:=donorStock k)
     (by unfold donorStock; fun_prop) (fun _ _ h => donor_deriv h) v
   refine ⟨z,hz,lim.trans ?_⟩
@@ -32,7 +32,8 @@ theorem reverse_peak (d : Assumptions k m E R η S v) (q : Dual k M η σ S v)
   have j := mul_pos (div_pos (d.hk 7) (add_pos (d.hk 6) (d.hk 7))) (d.hk 5)
   change 0 < share k*k 5 at j
   have a := mul_pos j (d.ref.hp.1 4)
-  have t := tiny_mul (show z 3 ∈ Icc (0:ℝ) (η*v 4) from ⟨d.core.nonneg _ hz 3,q.small z hz⟩) (q.all z hz 4)
+  have t := tiny_mul (show share k*k 5*z 3 ∈ Icc (0:ℝ) (η*(share k*k 5*v 4+drive k+m))
+    from ⟨mul_nonneg j.le (d.core.nonneg _ hz 3),q.small z hz⟩) (q.all z hz 4)
   have c := dual_error d.hk q hz
   have gp := (drive_bounds d.hk).1
   have err : |drive k/k 10*(k 4*(z 2-v 2))| ≤ drive k*(η*M) := by
@@ -44,19 +45,22 @@ theorem reverse_peak (d : Assumptions k m E R η S v) (q : Dual k M η σ S v)
   have fp := (drive_bounds d.hk).2.2.2.1.1
   have b : |fraction k*(z 2-v 2)| ≤ fraction k*|z 2-v 2| := by rw [abs_mul,abs_of_nonneg fp]
   have p := mul_pos (mul_pos a d.ep) q.pos
+  have em := mul_pos d.ep q.pos
+  by_cases large : η*M ≤ |donorStock k z-donorStock k v|
+  swap
+  · linarith only [large,em,mul_nonneg fp (abs_nonneg (z 2-v 2))]
   rcases le_total 0 (donorStock k z-donorStock k v) with h|h
-  · rw [abs_of_nonneg h]
-    have f : z 3-v 3 ≤ 2*η*M := by
+  · rw [abs_of_nonneg h] at large ⊢
+    have f : z 3-v 3 ≤ 3*η*M := by
       apply le_of_mul_le_mul_left _ (add_pos gp a)
-      linarith only [eq,ev,p,mul_nonneg d.hm h,mul_le_mul_of_nonneg_left (abs_le.mp t).1 j.le,
+      linarith only [eq,ev,p,mul_le_mul_of_nonneg_left large d.hm,(abs_le.mp t).1,
         mul_le_mul_of_nonneg_left (abs_le.mp (q.c z hz)).1 gp.le,
         (abs_le.mp err).1]
     linarith only [f,abs_le.mp c.1,abs_le.mp c.2,abs_le.mp b]
-  rw [abs_of_nonpos h]
-  have f : -(2*η*M) ≤ z 3-v 3 := by
+  rw [abs_of_nonpos h] at large ⊢
+  have f : -(3*η*M) ≤ z 3-v 3 := by
     apply le_of_mul_le_mul_left _ (add_pos gp a)
-    linarith only [eq,ev,p,mul_nonpos_of_nonneg_of_nonpos d.hm h,
-      mul_le_mul_of_nonneg_left (abs_le.mp t).2 j.le,
+    linarith only [eq,ev,p,mul_le_mul_of_nonneg_left large d.hm,(abs_le.mp t).2,
       mul_le_mul_of_nonneg_left (abs_le.mp (q.c z hz)).2 gp.le,
       (abs_le.mp err).2]
   linarith only [f,abs_le.mp c.1,abs_le.mp c.2,abs_le.mp b]

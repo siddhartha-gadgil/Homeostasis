@@ -17,13 +17,13 @@ variable {ε U : ℝ}
 
 variable {σ : ℝ}
 
-structure Rare (k : Nine.Rates) (E R η σ δ : ℝ) : Prop where
+structure Rare (k : Nine.Rates) (m E R η σ δ : ℝ) : Prop where
   sep : Separation k η σ δ
   sp : 0 < σ
   tiny : 4*η ≤ σ
   small : σ ≤ 1/10000
   exchange : 100*σ*k 1 ≤ 1/100*k 0
-  reserve : E ≤ η*(R-Growth.Y k-3*E)
+  reserve : E ≤ η*(R-Growth.Y k-3*E) ∨ share k*k 5*E ≤ η*(drive k+m)
   bind : k 5*(R+E) ≤ η*(k 6+k 7)
   margin : Margin k (2*σ)
   drive_small : input k ≤ η*k 0
@@ -36,8 +36,8 @@ theorem enlarge (d : Assumptions k m E R η S v) (lo : η ≤ σ) (hi : σ ≤ 1
   ⟨d.hk,d.hm,d.he,d.ep.trans_le lo,hi,d.load.trans lo,
     d.exit.trans (mul_le_mul_of_nonneg_right lo (d.hk 10).le),d.core,d.stock,d.ref⟩
 
-theorem rare_dual (d : Assumptions k m E R (η/2) S v) (r : Rare k E R η σ δ)
-    (pos : 0 < M) (all : ∀ z ∈ S, ∀ i, |z i-v i| ≤ M) : Dual k M η σ S v := by
+theorem rare_dual (d : Assumptions k m E R (η/2) S v) (r : Rare k m E R η σ δ)
+    (pos : 0 < M) (all : ∀ z ∈ S, ∀ i, |z i-v i| ≤ M) : Dual k m M η σ S v := by
   have ep : 0 < η := by linarith [d.ep]
   have w := (drive_bounds d.hk).2.1.trans d.exit
   refine ⟨pos,r.sp,r.tiny,all,?_,?_,(div_le_iff₀ (d.hk 10)).mpr
@@ -46,8 +46,14 @@ theorem rare_dual (d : Assumptions k m E R (η/2) S v) (r : Rare k E R η σ δ)
   · intro z hz
     have n := d.core.nonneg _ hz
     have te : z 0+z 1+z 2+z 3+z 5+z 7 = E := congrFun (d.core.totals _ hz) 0
-    linarith only [te,n 0,n 1,n 2,n 5,n 7,r.reserve,
-      mul_le_mul_of_nonneg_left (sensor_reserve d hz).2 ep.le]
+    have le : z 3 ≤ E := by linarith only [te,n 0,n 1,n 2,n 5,n 7]
+    have j : 0 < share k*k 5 := mul_pos (div_pos (d.hk 7) (add_pos (d.hk 6) (d.hk 7))) (d.hk 5)
+    rcases r.reserve with b|b
+    · have a : z 3 ≤ η*v 4 := by
+        linarith only [le,b,mul_le_mul_of_nonneg_left (sensor_reserve d hz).2 ep.le]
+      linarith only [mul_le_mul_of_nonneg_left a j.le,
+        mul_pos ep (add_pos_of_pos_of_nonneg (drive_bounds d.hk).1 d.hm)]
+    linarith only [mul_le_mul_of_nonneg_left le j.le,b,mul_pos (mul_pos ep j) (d.ref.hp.1 4)]
   · intro u hu
     obtain ⟨z,hz,eq,lim⟩ := at_extreme d.core hu (F:=fun x => x 5)
       (continuous_apply _) (fun _ _ a => hasDerivAt_pi.mp a 5) v

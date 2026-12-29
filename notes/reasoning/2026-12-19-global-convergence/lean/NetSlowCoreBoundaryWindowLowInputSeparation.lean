@@ -45,7 +45,7 @@ structure Separation (k : Nine.Rates) (η σ δ : ℝ) : Prop where
   capture : 200*input k ≤ σ*η*k 0
   hydro : 200*input k ≤ σ*η*k 10
 
-theorem dual_donor (d : Assumptions k m E R η S v) (q : Dual k M η σ S v)
+theorem dual_donor (d : Assumptions k m E R η S v) (q : Dual k m M η σ S v)
     (sep : Separation k η σ δ) (hu : u ∈ S) : |u 3-v 3| ≤ σ*M := by
   by_contra! bad
   obtain ⟨x,hx,mx⟩ := d.core.compact.exists_isMaxOn ⟨u,hu⟩

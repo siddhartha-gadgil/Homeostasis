@@ -17,7 +17,7 @@ variable {ε U : ℝ}
 
 variable {σ : ℝ}
 
-theorem offset_cap (d : Assumptions k m E R η S v) (q : Dual k M η σ S v)
+theorem offset_cap (d : Assumptions k m E R η S v) (q : Dual k m M η σ S v)
     (small : 100*k 2 ≤ η*k 0) (slow : 100*k 2 ≤ η*k 10) (pp : 0 ≤ L)
     (cap : ∀ x ∈ S, |x 3-v 3| ≤ L)
     (hu : u ∈ S) : |u 2-v 2| ≤ L+2*η*M := by

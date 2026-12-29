@@ -36,17 +36,17 @@ theorem donor_deriv {f : ℝ → Species} {y : Species} (h : HasDerivAt f y 0) :
     (((j 0).add (j 7)).const_mul (drive k/k 0))).add
     (((j 4).sub (j 3)).const_mul (drive k/k 10))
 
-structure Dual (k : Nine.Rates) (M η σ : ℝ) (S : Set Species) (v : Species) : Prop where
+structure Dual (k : Nine.Rates) (m M η σ : ℝ) (S : Set Species) (v : Species) : Prop where
   pos : 0 < M
   sp : 0 < σ
   sm : 4*η ≤ σ
   all : ∀ z ∈ S, ∀ i, |z i-v i| ≤ M
-  small : ∀ z ∈ S, z 3 ≤ η*v 4
+  small : ∀ z ∈ S, share k*k 5*z 3 ≤ η*(share k*k 5*v 4+drive k+m)
   c : ∀ z ∈ S, |z 5-v 5| ≤ η*M
   weak : drive k/k 10 ≤ η
   drive_small : drive k/k 0 ≤ η
 
-theorem dual_error (hk : ∀ i, 0 < k i) (q : Dual k M η σ S v) (hu : u ∈ S) :
+theorem dual_error (hk : ∀ i, 0 < k i) (q : Dual k m M η σ S v) (hu : u ∈ S) :
     |held k u-held k v-(u 3-v 3)| ≤ η*M ∧
     |donorStock k u-donorStock k v-(held k u-held k v)-fraction k*(u 2-v 2)| ≤ 4*η*M := by
   obtain ⟨gp,_,_,_,j⟩ := drive_bounds hk
@@ -60,9 +60,9 @@ theorem dual_error (hk : ∀ i, 0 < k i) (q : Dual k M η σ S v) (hu : u ∈ S)
   constructor <;> rw [abs_le] <;> constructor <;>
     linarith only [abs_le.mp b,abs_le.mp (t 0),abs_le.mp (t 7),abs_le.mp (w 3),abs_le.mp (w 4)]
 
-theorem forward_peak (d : Assumptions k m E R η S v) (q : Dual k M η σ S v)
+theorem forward_peak (d : Assumptions k m E R η S v) (q : Dual k m M η σ S v)
     (hu : u ∈ S) (high : σ*M ≤ |u 3-v 3|) :
-    ∃ z ∈ S, |u 3-v 3| ≤ |donorStock k z-donorStock k v|+5*η*M := by
+    ∃ z ∈ S, |u 3-v 3| ≤ |donorStock k z-donorStock k v|+6*η*M := by
   obtain ⟨z,hz,eq,lim⟩ := at_extreme d.core hu (F:=held k)
     (by unfold held; fun_prop) (fun _ _ h => held_deriv h) v
   refine ⟨z,hz,?_⟩
@@ -75,7 +75,11 @@ theorem forward_peak (d : Assumptions k m E R η S v) (q : Dual k M η σ S v)
   have a := mul_pos j (d.ref.hp.1 4)
   have b := dual_error d.hk q hu
   have c := dual_error d.hk q hz
-  have t := tiny_mul (show z 3 ∈ Icc (0:ℝ) (η*v 4) from ⟨d.core.nonneg _ hz 3,q.small z hz⟩) (q.all z hz 4)
+  have t := tiny_mul (show share k*k 5*z 3 ∈ Icc (0:ℝ) (η*(share k*k 5*v 4+drive k+m))
+    from ⟨mul_nonneg j.le (d.core.nonneg _ hz 3),q.small z hz⟩) (q.all z hz 4)
+  have g := drive_bounds d.hk
+  have one : fraction k ≤ 1 := by linarith only [g.2.2.2.1.2,(Critical.coeff d.hk).2.1]
+  have em := mul_pos d.ep q.pos
   have p := (drive_bounds d.hk).2.2.2.1.1
   have hi : 4*η*M ≤ |u 3-v 3| := (mul_le_mul_of_nonneg_right q.sm q.pos.le).trans high
   have near : |u 3-v 3| ≤ |held k z-held k v|+η*M := by
@@ -84,20 +88,21 @@ theorem forward_peak (d : Assumptions k m E R η S v) (q : Dual k M η σ S v)
       neg_le_abs (held k u-held k v)]
   rcases le_total 0 (held k z-held k v) with h|h
   · rw [abs_of_nonneg h] at near
-    have f : 0 ≤ z 2-v 2 := by
-      apply nonneg_of_mul_nonneg_right _ (d.hk 4)
-      linarith only [eq,ev,mul_nonneg d.hm h,
-        mul_le_mul_of_nonneg_left (show η*M ≤ z 3-v 3 by linarith only [hi,near,abs_le.mp c.1]) a.le,
-        mul_le_mul_of_nonneg_left (abs_le.mp t).1 j.le]
-    linarith only [near,abs_le.mp c.2,mul_nonneg p f,le_abs_self (donorStock k z-donorStock k v)]
+    have f : -(η*M) ≤ z 2-v 2 := by
+      apply le_of_mul_le_mul_left _ (d.hk 4)
+      linarith only [eq,ev,(abs_le.mp t).1,mul_le_mul_of_nonneg_right g.2.2.1 em.le,
+        mul_le_mul_of_nonneg_left (show η*M ≤ held k z-held k v by linarith only [hi,near,em]) d.hm,
+        mul_le_mul_of_nonneg_left (show η*M ≤ z 3-v 3 by linarith only [hi,near,abs_le.mp c.1,em]) a.le]
+    linarith only [near,abs_le.mp c.2,mul_le_mul_of_nonneg_left f p,
+      mul_le_mul_of_nonneg_right one em.le,le_abs_self (donorStock k z-donorStock k v)]
   rw [abs_of_nonpos h] at near
-  have f : z 2-v 2 ≤ 0 := by
+  have f : z 2-v 2 ≤ η*M := by
     apply le_of_mul_le_mul_left _ (d.hk 4)
-    linarith only [eq,ev,mul_nonpos_of_nonneg_of_nonpos d.hm h,
-      mul_le_mul_of_nonneg_left (show z 3-v 3 ≤ -(η*M) by linarith only [hi,near,abs_le.mp c.1]) a.le,
-      mul_le_mul_of_nonneg_left (abs_le.mp t).2 j.le]
-  linarith only [near,abs_le.mp c.2,mul_nonpos_of_nonneg_of_nonpos p f,
-    neg_le_abs (donorStock k z-donorStock k v)]
+    linarith only [eq,ev,(abs_le.mp t).2,mul_le_mul_of_nonneg_right g.2.2.1 em.le,
+      mul_le_mul_of_nonneg_left (show held k z-held k v ≤ -(η*M) by linarith only [hi,near,em]) d.hm,
+      mul_le_mul_of_nonneg_left (show z 3-v 3 ≤ -(η*M) by linarith only [hi,near,abs_le.mp c.1,em]) a.le]
+  linarith only [near,abs_le.mp c.2,mul_le_mul_of_nonneg_left f p,
+    mul_le_mul_of_nonneg_right one em.le,neg_le_abs (donorStock k z-donorStock k v)]
 
 end LowInput
 end Window

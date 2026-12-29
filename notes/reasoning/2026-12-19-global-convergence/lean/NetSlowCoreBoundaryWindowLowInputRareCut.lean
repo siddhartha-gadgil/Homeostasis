@@ -95,7 +95,7 @@ theorem rare_window (hk : ∀ i, 0 < k i) (rp : 0 < r) (z : RangeData k r R r T)
   have qi : 0 < input k := div_pos (mul_pos (hk 2) (hk 4)) (add_pos (hk 3) (hk 4))
   have exit : input k ≤ η/2*k 10 := by
     linarith only [low,c.hq3,mul_le_mul_of_nonneg_left z.hydro.1 e.le]
-  apply rare_global (σ:=σ) (δ:=δ) hk hm he e _ exit
+  apply rare_global (σ:=σ) (δ:=δ) hk hm he hr (fun _ => by linarith [z.gap]) e _ exit
   refine ⟨⟨h,c.hδ0.le,?_,c.hη1,?_,?_⟩,p,c.hη0.le,c.hσ0.le,?_,?_,?_,?_,?_,?_,?_,?_⟩
   · apply le_trans _ c.hδ1.le
     gcongr
@@ -104,7 +104,8 @@ theorem rare_window (hk : ∀ i, 0 < k i) (rp : 0 < r) (z : RangeData k r R r T)
   · linarith only [low,c.hq0,mul_le_mul_of_nonneg_left z.adp.1 (mul_pos p e).le]
   · linarith only [low,c.hq0,mul_le_mul_of_nonneg_left z.hydro.1 (mul_pos p e).le]
   · linarith only [c.hσ1,mul_le_mul_of_nonneg_left z.back.2 p.le,z.adp.1]
-  · linarith only [c.hq1,et,mul_le_mul_of_nonneg_left et e.le,mul_le_mul_of_nonneg_left z.gap e.le]
+  · left
+    linarith only [c.hq1,et,mul_le_mul_of_nonneg_left et e.le,mul_le_mul_of_nonneg_left z.gap e.le]
   · calc
       _ ≤ q*(T+q) := by gcongr; exact z.reg.2
       _ ≤ η*r := c.hq2.le
