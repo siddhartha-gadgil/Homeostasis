@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 96701fffd95e1d759de49343b6f496f474024f03/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 819b3e2b6a216be07f7c8ad54cf8bc0d31c00fd1/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\closedproof}[2]{\href{\repo 907613c93b31b8c871be089c7456ead362fac3bf/notes/reasoning/2026-12-19-global-convergence/#1}{#2}}
@@ -13623,7 +13623,7 @@ Since $1000G(T+1/O)\eta\le1$, this suffices for the preceding
 \gc{lean/NetSlowCoreBoundaryWindowLowInputMidpointRead.lean\#L20}{signed maxima}
 or \gc{lean/NetSlowCoreBoundaryWindowLowInputMidpointCross.lean\#L45}{transfer peak comparison},
 and for closed reconstruction. Thus the
-\gc{lean/NetSlowCoreBoundaryWindowLowInputMidpointCore.lean\#L21}{core collapses}.
+\gc{lean/NetSlowCoreBoundaryWindowLowInputMidpointCore.lean\#L113}{core collapses}.
 \end{proof}
 
 \begin{corollary}[Arbitrary EnvZ abundance]
@@ -13639,6 +13639,44 @@ and transfer binding and dissociation rates, with no prescribed cap on the
 closed ratio $h_*/a_*=1/(OP)$. The \gc{518_reserve_capacity.md}{explicit bounds}
 concern model parameters and give no measurement of cellular flux.
 
+
+\begin{theorem}[Slow transfer below equal removal occupancy]
+With $f=1/O$ and $G$ as above, the
+\gc{lean/NetSlowCoreBoundaryWindowLowInputRangeGlobal.lean\#L58}{conclusions of Theorem~\ref{thm:freetransfer}}
+hold under the single condition
+\[
+ f/P+1000G(T+f)\eta\le1 .
+\]
+\end{theorem}
+\begin{proof}
+Put $H=P/(P-f)$. For $m\ge8H\eta$ use the preceding
+\gc{lean/NetSlowCoreBoundaryWindowLowInputRangeGlobal.lean\#L20}{growth comparison}.
+Otherwise \gc{lean/NetSlowCoreBoundaryWindowLowInputRangeSupply.lean\#L34}{$P(Jc_*+mE)\le5a_*/4$}.
+If $a_*\le8HPL$, this gives $Jc+mE\le11HL$ on the core, hence
+\gc{lean/NetSlowCoreBoundaryWindowLowInputRangeLoad.lean\#L20}{$Z\le11(T+f)HL$}.
+At a positive $h$ peak use its equation for $y\le Y$ and the
+\gc{lean/NetSlowCoreBoundaryWindowLowInputRangeSmall.lean\#L41}{load bound} otherwise.
+
+For $a_*\ge8HPL$ write $l,q,r$ for the minimum, equilibrium and maximum
+of $ky/(N+O+m)$, so $q\le1-1/H$. Put $d=PL$ and $i=\max\Delta h$, $j=\max(-\Delta h)$.
+The \gc{lean/NetSlowCoreBoundaryWindowLowInputRangeLarge.lean\#L21}{four peak inequalities} are
+\[
+ i\le(a_*+d)r-a_*q,\quad j\le a_*q-(a_*-d)l,\quad
+ (a_*+i+d+fL)l+fL\ge a_*q,\; (a_*-j-d-fL)r\le a_*q+fL .
+\]
+Substituting in $il+jr$ cancels $a_*lr$, giving
+$(a_*(1-q)-4d)(r-l)\le8d$, hence
+\gc{lean/NetSlowCoreBoundaryWindowLowInputRangeGap.lean\#L21}{$i,j\le19Hd$}.
+In either case the \gc{lean/NetSlowCoreBoundaryWindowLowInputRangeSensor.lean\#L20}{four cumulative deviations}
+are bounded by $25H(T+f)L$. Apply the
+\gc{lean/NetSlowCoreBoundaryWindowLowInputMidpointCore.lean\#L41}{core argument} with time $5H(T+f)$.
+\end{proof}
+Every closed ratio $h_*/a_*=f/P<1$ allows a positive speed cutoff.
+Replacing $\eta$ by $J$ removes both association rates and totals from the
+test. Equality of the two pools only exhausts this estimate. Physiological
+applicability is uncertain since Groban et al.\ observed transfer in under
+$40$ ms in vitro \cite{Groban}, and the joint slow-transfer conditions
+have not been established in cells.
 
 \Needspace{15\baselineskip}
 \subsection*{A dilution bound independent of phosphate removal}
