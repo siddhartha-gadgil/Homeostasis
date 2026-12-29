@@ -13,7 +13,7 @@ namespace Fast
 variable {q : ℝ}
 
 set_option maxHeartbeats 1200000 in
-theorem equilibrium_flux {e r : ℝ} (h : Regime k e r q) (hm : 0 ≤ m)
+theorem equilibrium_flux {e r L : ℝ} (h : Regime k e r q L) (hm : 0 ≤ m)
     (hp : Growth.PositiveSteady k m E R v) :
     20*v 2 ≤ v 0+v 7 ∧ 20*v 5 ≤ v 2 ∧ 20*v 7 ≤ v 2 ∧
       k 8*v 0*v 6 ≤ 3*q*v 2 ∧ k 5*v 3*v 4 ≤ q*(v 2+v 5) ∧

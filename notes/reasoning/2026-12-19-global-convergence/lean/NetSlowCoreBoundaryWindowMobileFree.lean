@@ -50,7 +50,9 @@ set_option maxHeartbeats 900000 in
 theorem nucleotide (d : Data k m E R q S v) (b : Bounds S v smallW M)
     (slow : 10*(k 5*v 4) ≤ 17*q) (hu : u ∈ S) :
     |u 1-v 1| < 57/5*M := by
-  obtain ⟨z,hz,eq,lim⟩ := at_extreme d.core hu (F := fun x => x 1)
+  obtain ⟨w,hw,mx⟩ := d.core.compact.exists_isMaxOn ⟨u,hu⟩
+    (show Continuous (fun x : Species => |x 1-v 1|) by fun_prop).continuousOn
+  obtain ⟨z,hz,eq,lim⟩ := at_extreme d.core hw (F := fun x => x 1)
     (continuous_apply _) (fun _ _ a => hasDerivAt_pi.mp a 1) v
   have t := d.ref.hp.2 1
   have f : (k 1+k 2+m)*(z 1-v 1) =
@@ -63,7 +65,19 @@ theorem nucleotide (d : Data k m E R q S v) (b : Bounds S v smallW M)
     simp [coord] at x
     rw [abs_le]
     constructor <;> linarith only [abs_le.mp x,abs_le.mp h]
-  have y : |z 2-v 2| ≤ 6*M := by simpa [coord,smallW,mul_comm] using b.limits z hz 5
+  have y : k 3*|z 2-v 2| ≤ k 2*|z 1-v 1| := by
+    obtain ⟨r,hr,er,high⟩ := at_extreme d.core hz (F := fun x => x 2)
+      (continuous_apply _) (fun _ _ a => hasDerivAt_pi.mp a 2) v
+    have pr := d.ref.hp.2 2
+    have id : (k 3+k 4+m)*(r 2-v 2) = k 2*(r 1-v 1) := by
+      simp [velocity,envz_field] at er pr
+      linarith only [er,pr]
+    have p := add_pos_of_pos_of_nonneg (add_pos (d.hk 3) (d.hk 4)) d.hm
+    have g := congrArg abs id
+    rw [abs_mul,abs_of_pos p,abs_mul,abs_of_pos (d.hk 2)] at g
+    linarith only [g,mul_le_mul_of_nonneg_left high (d.hk 3).le,
+      mul_le_mul_of_nonneg_left ((mx hr).trans lim) (d.hk 2).le,
+      mul_nonneg (d.hk 4).le (abs_nonneg (r 2-v 2)),mul_nonneg d.hm (abs_nonneg (r 2-v 2))]
   have l := d.kin.choose_spec
   have p := add_pos_of_pos_of_nonneg (add_pos (d.hk 1) (d.hk 2)) d.hm
   have g := congrArg abs f
@@ -72,12 +86,11 @@ theorem nucleotide (d : Data k m E R q S v) (b : Bounds S v smallW M)
     (add_le_add (abs_add_le _ _) le_rfl))
   rw [abs_mul,abs_of_pos (d.hk 0),abs_mul,abs_of_pos (d.hk 3),
     abs_mul,abs_of_pos (d.hk 7)] at r
-  apply lt_of_mul_lt_mul_left _ p.le
-  linarith only [r,mul_le_mul_of_nonneg_left lim p.le,
-    mul_le_mul_of_nonneg_left a (d.hk 0).le,mul_le_mul_of_nonneg_left y (d.hk 3).le,
-    (delivered d b slow hz).1,mul_le_mul_of_nonneg_right l.adp b.pos.le,
-    mul_le_mul_of_nonneg_right l.release b.pos.le,mul_le_mul_of_nonneg_right l.turnover b.pos.le,
-    mul_pos (d.hk 2) b.pos,mul_pos (d.hk 4) b.pos,mul_nonneg d.hm b.pos.le,mul_pos d.pq b.pos]
+  apply lt_of_mul_lt_mul_left _ (d.hk 1).le
+  linarith only [r,y,mul_le_mul_of_nonneg_left ((mx hu).trans lim) (d.hk 1).le,
+    mul_le_mul_of_nonneg_left a (d.hk 0).le,(delivered d b slow hz).1,
+    mul_le_mul_of_nonneg_right l.adp b.pos.le,mul_le_mul_of_nonneg_right l.release b.pos.le,
+    mul_nonneg d.hm (abs_nonneg (z 1-v 1)),mul_pos d.pq b.pos]
 
 theorem atp (d : Data k m E R q S v) (b : Bounds S v smallW M)
     (slow : 10*(k 5*v 4) ≤ 17*q) (hu : u ∈ S) :

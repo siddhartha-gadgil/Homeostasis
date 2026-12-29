@@ -14,7 +14,7 @@ open Excess Loose
 variable {q e M : ℝ} {w : Six}
 
 structure Data (k : Nine.Rates) (m E R q : ℝ) (S : Set Species) (v : Species) : Prop where
-  kin : ∃ e, Fast.Regime k e e q
+  kin : ∃ e, Fast.Regime k e e q (k 3+k 4)
   he : 0 < E
   hm : 0 ≤ m
   core : Core k m E R S

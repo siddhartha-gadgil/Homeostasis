@@ -12,14 +12,14 @@ variable {v u : Species} {d L : ℝ}
 namespace Fast
 variable {q : ℝ}
 
-structure Regime (k : Nine.Rates) (E R q : ℝ) : Prop where
+structure Regime (k : Nine.Rates) (E R q : ℝ) (ceiling : ℝ := 3*q) : Prop where
   pos : ∀ i, 0 < k i
   sensor : 0 < E
   reserve : E ≤ R
   release : k 0 ≤ q
   adp : 20*q ≤ k 1
   atp : k 2 ≤ q
-  turnover : k 3+k 4 ≤ 3*q
+  turnover : k 3+k 4 ≤ ceiling
   select : 2*k 2 ≤ k 3+k 4
   phos : k 4 ≤ q
   binding : 20*q ≤ k 5*E
@@ -29,9 +29,9 @@ structure Regime (k : Nine.Rates) (E R q : ℝ) : Prop where
   diss : k 9 ≤ 40*q
   hydro : 20*q ≤ k 10
 
-theorem Regime.scale (h : Regime k E R q) : 0 < q := (h.pos 4).trans_le h.phos
+theorem Regime.scale {L : ℝ} (h : Regime k E R q L) : 0 < q := (h.pos 4).trans_le h.phos
 
-theorem branch (h : Regime k E R q) : ratio k ≤ 1/40 ∧ 1/3 ≤ β k := by
+theorem branch {L : ℝ} (h : Regime k E R q L) : ratio k ≤ 1/40 ∧ 1/3 ≤ β k := by
   have p := h.pos
   constructor
   · rw [ratio,div_le_iff₀ (mul_pos (p 1) (add_pos (p 3) (p 4)))]

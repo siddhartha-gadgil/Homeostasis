@@ -13,7 +13,7 @@ namespace Mobile
 open Excess Loose
 variable {q e M : ℝ} {w : Six}
 
-theorem prepare (h : Fast.Regime k e e q) (hm : 0 ≤ m) (he : 0 < E)
+theorem prepare (h : Fast.Regime k e e q (k 3+k 4)) (hm : 0 ≤ m) (he : 0 < E)
     (hr : Growth.Y k + 63*E ≤ R) (c : Core k m E R S)
     (st : m = 0 → ∀ u ∈ S, 0 < Critical.W k u) (r : Ref k m E R v) :
     Data k m E R q S v := by
