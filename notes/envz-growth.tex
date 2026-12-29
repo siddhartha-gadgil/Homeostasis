@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo ad775f1ea7dc4522a419f48a39271d9221cf9e09/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo c350d052082fe5f209e598695c0e45fb63f0189d/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5269,6 +5269,55 @@ in an open region. They place ADP capture and both catalytic exits on a faster
 time scale than phosphate addition. The association tests use total EnvZ as a
 scale without assuming abundant free reactants. The twentyfold separation is
 sufficient and has no joint experimental calibration here.
+
+\begin{theorem}[A regulator reserve permits slow association]
+Retain the preceding first-order comparisons, replacing the conditions on
+$I,bE,kE$ by
+\[
+ I\ge Y+\max\{6E,40\lambda/b\}.
+\]
+The \gc{lean/NetSlowCoreBoundaryWindowExcessGlobal.lean\#L30}{same global stability conclusions}
+hold at every dilution.
+\end{theorem}
+\begin{proof}
+Use the six deviations $(V,X,G,W,Z,T)$, with weights
+$(3,4,100,w,24,10)$ and maximum normalized magnitude $M$.
+Taking $d=\beta,L=Y$ gives $r\ge5(I-Y)/8$ on the candidate set and at equilibrium.
+Thus $br\ge25\lambda$, and $bpr\le\lambda E$ at a donor peak gives
+\gc{lean/NetSlowCoreBoundaryWindowExcessSetup.lean\#L45}{$p\le E/20$}.
+The \gc{lean/NetSlowCoreBoundaryWindowExcessOrdinary.lean\#L20}{first, second, fifth and sixth rows}
+exclude a positive maximum there for $w\le110$.
+For $kE\ge\lambda$ take $w=99.45$. The third row is strict. In the fourth use
+$(ka,ky_*)$ when $m\ge\lambda$, since $ky_*\le\lambda/5$.
+Otherwise use $(ka_*,ky)$ with
+\gc{lean/NetSlowCoreBoundaryWindowExcessSteady.lean\#L19}{$a_*\ge3E/4$}
+from the equilibrium balances and $y\le1.35E$ from $d=1/8,L=E/5$.
+Both give \gc{lean/NetSlowCoreBoundaryWindowExcessStrong.lean\#L43}{strict decrease}.
+
+For $kE\le\lambda$ take $w=110$. Put $H=\Delta h$.
+At a peak of $|H|$,
+$(N+O+m+ky_*)H=ky_* Z+ka\Delta y$.
+Since $|\Delta y|=|X-W|\le114M$, this gives
+\gc{lean/NetSlowCoreBoundaryWindowExcessHold.lean\#L16}{$|H|\le8M$}.
+The \gc{254_balanced.md}{balanced row} at
+\gc{lean/NetSlowCoreBoundaryWindowExcessGrowing.lean\#L17}{positive growth}
+and the \gc{lean/NetSlowCoreBoundaryWindowExcessClosed.lean\#L21}{closed integrator}
+give an observable
+\[
+ \mathcal L=y+h+p+c-\delta h-i(p+c)+jc+gt-n(a+h),
+ \quad 0\le\delta\le2,\quad i,j,g\in[0,1],\quad 0\le n\le1/20 .
+\]
+At its extrema $A_0\Delta r-B_0\Delta y+mG=0$ for nonnegative $A_0,B_0$
+with $A_0+B_0+m>0$. Hence $(A_0+B_0+m)G=A_0V+B_0(X-H)$ and $|G|\le12M$ there.
+Since \gc{lean/NetSlowCoreBoundaryWindowExcessForm.lean\#L34}{$|\Delta \mathcal L+G|\le39M$}
+everywhere, $|\Delta \mathcal L|\le51M$ and
+\gc{lean/NetSlowCoreBoundaryWindowExcessRecovery.lean\#L16}{$|G|\le90M$}.
+Thus $|W|=|G+H|\le98M$, \gc{lean/NetSlowCoreBoundaryWindowExcessWeak.lean\#L15}{excluding $M>0$}.
+\end{proof}
+The \gc{473_free_removal.md}{reserve} scales transfer capture by regulator available
+above the closed set point. Both $bE$ and $kE$ can approach zero together, at the
+cost of increasing $I$ since $Y=A\alpha/(k\beta)$. This gives no uniform relaxation
+time or experimental calibration.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
