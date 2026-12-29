@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 9b7ebc5e4b11403b3700df8d5a52f89b296dbab3/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 907613c93b31b8c871be089c7456ead362fac3bf/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -13362,6 +13362,71 @@ For fixed upstream rates and $O$ the linear floor improves the square-root
 scale of Theorem~\ref{thm:sixgrowth} as $\eta$ falls.
 Theorem~\ref{thm:slowtransfer} covers all growth with an unspecified cutoff.
 None of these sufficient bounds establishes a physiological transition.
+
+\begin{theorem}[Explicit transfer cutoff at zero dilution]
+At $m=0$ let all rates and totals be positive with $I>Y$. Put
+$Q=CF/(D+F)$, $P=B/(AQ)$, $T=P+1/Q+1/F$ and
+$\eta=\min\{J,b(E+I)J/(U+J)\}$. If
+\[
+ Q\le10B,\qquad OP\ge1000,\qquad 1000T\eta\le1,
+\]
+the positive equilibrium is
+\gc{lean/NetSlowCoreBoundaryWindowLowInputRestGlobal.lean\#L20}{globally asymptotically stable}
+on the prescribed totals excluding the absorbing corner. At fixed parameters
+attraction is uniform on compact subsets of this domain.
+\end{theorem}
+For delivery flux $j_*=Jc_*$, the
+\gc{lean/NetSlowCoreBoundaryWindowLowInputRestGain.lean\#L19}{steady balances}
+give $(a_*,z_*,t_*,h_*)=j_*(P,1/Q,1/F,1/O)$.
+Thus $P$ and $T$ measure the residence time per delivery in ADP-bound EnvZ
+and in all three states $a,z,t$ together. The second test limits $h_*/a_*$
+to $1/1000$, the third compares transfer with the sensor cycle.
+Replacing $\eta$ by $J$ removes both protein association and dissociation
+rates and both totals from the tests apart from existence.
+
+\begin{proof}
+Adjoin equilibrium to the compact invariant core and put
+$M=\max(|\Delta a|+|\Delta z|+|\Delta t|+|\Delta h|+|\Delta y|)$.
+The transfer bound gives $|\Delta j|\le L=\eta M$ for $j=Jc$.
+For either sign $s$ the \gc{lean/NetSlowCoreBoundaryWindowLowInputRest.lean\#L35}{signed peaks}
+$H,X,V_0,Z_0$ of the deviations of $h,x=a+h,V=x+z,Z=V+t$ satisfy
+\[
+ X\le H+PL,\qquad V_0\le X+L/Q,\qquad Z_0\le V_0+L/F
+\]
+by the preceding peak inequalities at $m=0$, read backwards.
+
+Write $D_0=PL$ and $W_y=\max|\Delta y|$. If $a_*\ge8D_0$, at the
+signed $h$ peak, $s\Delta a\le D_0$ gives
+$(N+O)H\le ky_*D_0+2ka_*W_y$. Choose $s$ so $s\Delta y=-W_y$ at a
+free output peak. Maximizing $-s\Delta(y+h)$ separately gives
+$s\Delta h\ge-L/O$ at the free peak, so the
+\gc{lean/NetSlowCoreBoundaryWindowLowInputRestOutput.lean\#L19}{output balance}
+and the same product comparison as above give
+\[
+ -(N+O)L/O\le ks\Delta(ay)\le ky_*(H+2D_0)-ka_*W_y/2 .
+\]
+As $1000ky_*\le N+O$ and $1000L/O\le D_0$, these bounds yield
+$ka_*W_y\le(N+O)D_0/10$, hence
+\gc{lean/NetSlowCoreBoundaryWindowLowInputRestLarge.lean\#L36}{$H\le D_0$} for both signs.
+
+If $a_*\le8D_0$, then $j\le9L$. With $f=1/O$, $d=1/A$ and
+$g=(1+Bd)/C$, the \gc{lean/NetSlowCoreBoundaryWindowLowInputRestLoad.lean\#L20}{weighted sum}
+$(T+d)x+Tz+(T-g)t+f(h+y)$ has derivative $(T+f)j-Z$.
+At its maximum $Z\le M/60$. Comparing with any other point costs at
+most $2fM$ in the free output term. Since $T+d+f$ is the largest sensor
+coefficient and $1000f\le T$, this gives $h\le M/50$ everywhere.
+
+Thus \gc{lean/NetSlowCoreBoundaryWindowLowInputRestBound.lean\#L19}{all four cumulative deviations}
+are bounded by $M/40$. At both extrema of the constrained integrator $y=Y$,
+so \gc{lean/NetSlowCoreThinReconstruct.lean\#L31}{reconstruction} gives
+$M\le[9+2(1+Q/B+\beta)]M/40\le33M/40$. Transfer balance and conservation
+then give equality in all eight coordinates.
+\end{proof}
+The \gc{511_closed_transfer.md}{explicit bound} permits $C$ or $F$ to
+approach zero if transfer slows accordingly. The
+\gc{389_closed_uniform.md}{qualitative closed result} needs neither the
+$Q/B$ nor the $OP$ restriction within its kinetic ranges. These conservative
+tests give no interpolation to intermediate growth rates.
 
 \Needspace{15\baselineskip}
 \subsection*{A dilution bound independent of phosphate removal}
