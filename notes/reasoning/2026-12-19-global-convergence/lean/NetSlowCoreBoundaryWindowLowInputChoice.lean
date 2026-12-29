@@ -20,19 +20,21 @@ theorem positive_choice {P : ℝ → Prop} (h : ∀ᶠ x in 𝓝 (0:ℝ), P x) :
 
 theorem choose_scales (hk : ∀ i, 0 < k i) (he : 0 < E) {Y : ℝ} (hy : Y < R) :
     ∃ ε η U : ℝ, 0 < ε ∧ 0 < η ∧ 0 < U ∧ ε ≤ 1 ∧ (1+ε/9)*Y+ε*E ≤ R ∧
-      η ≤ 1/100 ∧ 1000*η*k 8*E ≤ k 9+k 10 ∧
+      η ≤ 1/100 ∧ 100*η*k 1 ≤ k 0 ∧ 1000*η*k 8*E ≤ k 9+k 10 ∧
       2*(k 5*U) < η*k 7 ∧ 2*(k 5*U)*(k 6+k 7) < η*k 5*(ε*E/2)*k 7 := by
   have a : ∀ᶠ ε in 𝓝 (0:ℝ), ε < 1 ∧ (1+ε/9)*Y+ε*E < R := by
     apply Filter.Eventually.and
     · exact gt_mem_nhds one_pos
     exact ContinuousAt.eventually_lt (by fun_prop) (by fun_prop) (by simpa using hy)
   obtain ⟨ε,ep,one,room⟩ := positive_choice a
-  have b : ∀ᶠ η in 𝓝 (0:ℝ), η < 1/100 ∧ 1000*η*k 8*E < k 9+k 10 := by
+  have b : ∀ᶠ η in 𝓝 (0:ℝ), η < 1/100 ∧ 100*η*k 1 < k 0 ∧ 1000*η*k 8*E < k 9+k 10 := by
     apply Filter.Eventually.and
     · exact gt_mem_nhds (by norm_num)
+    apply Filter.Eventually.and
+    · exact ContinuousAt.eventually_lt (by fun_prop) (by fun_prop) (by simpa using hk 0)
     exact ContinuousAt.eventually_lt (by fun_prop) (by fun_prop)
       (by simpa using add_pos (hk 9) (hk 10))
-  obtain ⟨η,p,lim,cap⟩ := positive_choice b
+  obtain ⟨η,p,lim,ex,cap⟩ := positive_choice b
   have c : ∀ᶠ U in 𝓝 (0:ℝ), 2*(k 5*U) < η*k 7 ∧
       2*(k 5*U)*(k 6+k 7) < η*k 5*(ε*E/2)*k 7 := by
     have h := hk 5
@@ -40,7 +42,7 @@ theorem choose_scales (hk : ∀ i, 0 < k i) (he : 0 < E) {Y : ℝ} (hy : Y < R) 
     apply Filter.Eventually.and <;>
       exact ContinuousAt.eventually_lt (by fun_prop) (by fun_prop) (by simp; positivity)
   obtain ⟨U,up,x,y⟩ := positive_choice c
-  exact ⟨ε,η,U,ep,p,up,one.le,room.le,lim.le,cap.le,x,y⟩
+  exact ⟨ε,η,U,ep,p,up,one.le,room.le,lim.le,ex.le,cap.le,x,y⟩
 
 end LowInput
 end Window

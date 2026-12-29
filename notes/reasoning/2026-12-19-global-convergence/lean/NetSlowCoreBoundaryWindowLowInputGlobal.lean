@@ -20,7 +20,8 @@ structure Limits (k : Nine.Rates) (E η ε U : ℝ) : Prop where
   load : ratio k ≤ η
   exit : input k ≤ η*k 10
   gain : 1000*η*k 8*E ≤ k 9+k 10
-  select : k 2 ≤ η*(k 3+k 4)
+  select : min (k 2) (k 4) ≤ η*(k 3+k 4)
+  exchange : 100*η*k 1 ≤ k 0
   complex : input k+2*(k 5*U) ≤ η*k 7
   free : (input k+2*(k 5*U))*(k 6+k 7) ≤ η*k 5*(ε*E/2)*k 7
   slow : 2*input k ≤ k 1
@@ -41,7 +42,7 @@ theorem global (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
   have d : Assumptions k m E R η S v :=
     ⟨hk,hm,he,ep,l.one,l.load,l.exit,c,st,⟨hp,tv⟩⟩
   have r : Budget k m E η (k 5*U) S v := by
-    refine ⟨output d l.slow l.aa l.ff,l.gain,l.select,?_,l.complex,?_⟩
+    refine ⟨output d l.slow l.aa l.ff,l.gain,l.select,l.exchange,?_,l.complex,?_⟩
     · exact fun z hz => mul_le_mul_of_nonneg_left (small_pool d g l.pool l.bind hz) (hk 5).le
     linarith only [l.free,mul_le_mul_of_nonneg_left (spare d g) (mul_pos (mul_pos ep (hk 5)) (hk 7)).le]
   exact (rigid d r hx).trans (rigid d r hu).symm

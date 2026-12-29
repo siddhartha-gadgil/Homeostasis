@@ -13,7 +13,7 @@ namespace LowInput
 open Excess Loose Driven
 variable {η M H δ a b g n : ℝ}
 
-theorem free (h : Assumptions k m E R η S v) (q : Bounds η M H S v)
+theorem free (h : Assumptions k m E R η S v) (q : Bounds k η M H S v)
     (ft : ∀ z ∈ S, k 4*|z 2-v 2| ≤ η*k 10*M) (hu : u ∈ S) :
     |u 4-v 4| ≤ H+18*η*M := by
   obtain ⟨d,hd,low⟩ := weighted h q
@@ -45,7 +45,7 @@ theorem free (h : Assumptions k m E R η S v) (q : Bounds η M H S v)
   rw [abs_le]
   constructor <;> linarith only [abs_le.mp (lim.trans peak),abs_le.mp (q.p u hu)]
 
-theorem removal (h : Assumptions k m E R η S v) (q : Bounds η M H S v)
+theorem removal (h : Assumptions k m E R η S v) (q : Bounds k η M H S v)
     (ft : ∀ z ∈ S, k 4*|z 2-v 2| ≤ η*k 10*M)
     (load : k 8*v 6 ≤ η*(k 9+k 10+m)) (gain : 1000*η*k 8*E ≤ k 9+k 10)
     (hu : u ∈ S) (mx : H ≤ |u 7-v 7|) : H ≤ M/20 := by

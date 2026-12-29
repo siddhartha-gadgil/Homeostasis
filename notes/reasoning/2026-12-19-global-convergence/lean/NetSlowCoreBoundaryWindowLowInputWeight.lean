@@ -13,23 +13,23 @@ namespace LowInput
 open Excess Loose Driven
 variable {η M H δ a b g n : ℝ}
 
-structure Bounds (η M H : ℝ) (S : Set Species) (v : Species) : Prop where
+structure Bounds (k : Nine.Rates) (η M H : ℝ) (S : Set Species) (v : Species) : Prop where
   pos : 0 < M
   hp : 0 ≤ H
   all : ∀ z ∈ S, ∀ i, |z i-v i| ≤ M
   h : ∀ z ∈ S, |z 7-v 7| ≤ H
   p : ∀ z ∈ S, |z 3-v 3| ≤ η*M
   c : ∀ z ∈ S, |z 5-v 5| ≤ η*M
-  t : ∀ z ∈ S, |z 2-v 2| ≤ η*M
+  t : ∀ z ∈ S, (1-τ k)*|z 2-v 2| ≤ η*M
 
 theorem tiny_mul {x l r : ℝ} (ha : a ∈ Icc (0:ℝ) l) (hx : |x| ≤ r) :
     |a*x| ≤ l*r := by
   rw [abs_mul,abs_of_nonneg ha.1]
   exact mul_le_mul ha.2 hx (abs_nonneg _) (ha.1.trans ha.2)
 
-theorem form_error (h : Assumptions k m E R η S v) (q : Bounds η M H S v)
+theorem form_error (h : Assumptions k m E R η S v) (q : Bounds k η M H S v)
     (ha : a ∈ Icc (0:ℝ) 1) (hb : b ∈ Icc (0:ℝ) 1)
-    (hg : g ∈ Icc (0:ℝ) 1) (hn : n ∈ Icc (0:ℝ) η) (hu : u ∈ S) :
+    (hg : g ∈ Icc (0:ℝ) (1-τ k)) (hn : n ∈ Icc (0:ℝ) η) (hu : u ∈ S) :
     |form δ a b g n u-form δ a b g n v+(u 4-v 4)+δ*(u 7-v 7)| ≤ 6*η*M := by
   have tr : u 4+u 5+u 6+u 7 = R := congrFun (h.core.totals _ hu) 1
   have tv : v 4+v 5+v 6+v 7 = R := congrFun h.ref.tv 1
@@ -37,11 +37,11 @@ theorem form_error (h : Assumptions k m E R η S v) (q : Bounds η M H S v)
   rw [abs_le]
   constructor <;> linarith only [tr,tv,abs_le.mp (tiny_mul (show 1-a ∈ Icc (0:ℝ) 1 from ⟨by linarith [ha.2],by linarith [ha.1]⟩) (q.p _ hu)),
     abs_le.mp (tiny_mul ha (q.c _ hu)),abs_le.mp (tiny_mul hb (q.c _ hu)),
-    abs_le.mp (tiny_mul hg (q.t _ hu)),abs_le.mp (tiny_mul hn (q.all _ hu 0)),
+    abs_le.mp ((tiny_mul hg (le_refl |u 2-v 2|)).trans (q.t _ hu)),abs_le.mp (tiny_mul hn (q.all _ hu 0)),
     abs_le.mp (tiny_mul hn (q.all _ hu 7))]
 
 set_option maxHeartbeats 1400000 in
-theorem weighted (h : Assumptions k m E R η S v) (q : Bounds η M H S v) :
+theorem weighted (h : Assumptions k m E R η S v) (q : Bounds k η M H S v) :
     ∃ δ ∈ Icc (0:ℝ) (1+η), ∀ u ∈ S, |u 4-v 4+δ*(u 7-v 7)| ≤ H+14*η*M := by
   obtain ⟨d,a,b,g,n,hd,ha,hb,hg,hn,dr⟩ := balance h
   refine ⟨d,hd,?_⟩

@@ -36,96 +36,120 @@ theorem unchanged (k : Nine.Rates) (C K : ℝ) :
   unfold vary
   rw [e,Function.update_eq_self]
 
+def branch (k : Nine.Rates) (C D F K : ℝ) := Function.update (vary k C D K) 4 F
+
+theorem branch_eq (k : Nine.Rates) (C D K : ℝ) :
+    branch k C D (k 4) K = vary k C D K := by
+  have e : k 4 = vary k C D K 4 := by norm_num [vary,replaceRates,Mobile.capture,Function.update]
+  unfold branch
+  rw [e,Function.update_eq_self]
+
 set_option maxHeartbeats 5000000 in
-theorem ratio_limit (hk : ∀ i, 0 < k i) (he : 0 < E) {Y : ℝ} (hy : Y < R) :
-    ∀ᶠ c in 𝓝 (0:ℝ), ∀ C D K, 0 < C → 0 < D → 0 < K → K ≤ k 8 → C/(D+k 4) = c →
-      Growth.Y (vary k C D K) ≤ Y →
-      ∀ m, 0 ≤ m → Cut.ClassGlobal (vary k C D K) m E R := by
-  obtain ⟨ε,η,U,ep,p,up,one,room,lim,cap,x,y⟩ := choose_scales hk he hy
+theorem branch_limit (hk : ∀ i, 0 < k i) (he : 0 < E) {Y : ℝ} (hy : Y < R) :
+    ∃ ρ > 0, ∀ᶠ c in 𝓝 (0:ℝ), ∀ C D F K, 0 < C → 0 < D → 0 < F → 0 < K →
+      K ≤ k 8 → C*F/(D+F) = c → min C F/(D+F) ≤ ρ →
+      Growth.Y (branch k C D F K) ≤ Y →
+      ∀ m, 0 ≤ m → Cut.ClassGlobal (branch k C D F K) m E R := by
+  obtain ⟨ε,η,U,ep,p,up,one,room,lim,ex,cap,x,y⟩ := choose_scales hk he hy
   have h1 := hk 1
-  have h4 := hk 4
   have h5 := hk 5
   have h6 := hk 6
   have h7 := hk 7
   have h10 := hk 10
-  have small : ∀ᶠ c in 𝓝 (0:ℝ), c*k 4 < ε/100*k 1 ∧
-      c*k 4*k 0 < ε^2*k 10/800*k 1 ∧
-      100*c < ε ∧
-      100*(c*k 4) < ε*k 7 ∧
-      100*(c*k 4) < ε*k 10 ∧
-      c*k 4 < η*k 1 ∧
-      (c*k 4) < η*k 10 ∧
-      c < η ∧
-      (c*k 4)+2*(k 5*U) < η*k 7 ∧
-      ((c*k 4)+2*(k 5*U))*(k 6+k 7) < η*k 5*(ε*E/2)*k 7 ∧
-      2*(c*k 4) < k 1 ∧
-      2*(c*k 4)*k 0 < η*k 1*k 10 ∧
-      2*(c*k 4) < η*k 1 ∧
-      4*(c*k 4)*E < k 7*U ∧
-      40*(c*k 4)*(k 6+k 7) < ε^2*k 5*k 7*U := by
+  have small : ∀ᶠ c in 𝓝 (0:ℝ), c < ε/100*k 1 ∧
+      c*k 0 < ε^2*k 10/800*k 1 ∧
+      100*c < ε*k 7 ∧
+      100*c < ε*k 10 ∧
+      c < η*k 1 ∧
+      c < η*k 10 ∧
+      c+2*(k 5*U) < η*k 7 ∧
+      (c+2*(k 5*U))*(k 6+k 7) < η*k 5*(ε*E/2)*k 7 ∧
+      2*c < k 1 ∧
+      2*c*k 0 < η*k 1*k 10 ∧
+      2*c < η*k 1 ∧
+      4*c*E < k 7*U ∧
+      40*c*(k 6+k 7) < ε^2*k 5*k 7*U := by
     repeat' apply Filter.Eventually.and
     all_goals
       exact ContinuousAt.eventually_lt (by fun_prop) (by fun_prop)
         (by try simp only [mul_zero,zero_mul,zero_add]
             first | exact x | exact y | positivity)
+  refine ⟨min (ε/100) η,lt_min (by positivity) p,?_⟩
   filter_upwards [small] with c hc
-  obtain ⟨a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12,a13,a14⟩ := hc
-  intro C D K cp dp kp kle link bd m hm
-  have pos : ∀ i, 0 < vary k C D K i := by
+  obtain ⟨a0,a1,a3,a4,a5,a6,a8,a9,a10,a11,a12,a13,a14⟩ := hc
+  intro C D F K cp dp fp kp kle link sel bd m hm
+  have pos : ∀ i, 0 < branch k C D F K i := by
     intro i
+    by_cases hf : i = 4
+    · simpa [branch,hf] using fp
+    simp only [branch,Function.update_of_ne hf]
     by_cases hd : i = 3
     · simpa [vary,hd] using dp
     by_cases hi : i = 8
     · simpa [vary,replaceRates,hi] using kp
     simpa [vary,replaceRates,hi,hd] using capture_pos hk cp i
-  have den := add_pos dp h4
-  have inp : input (vary k C D K) = c*k 4 := by
-    norm_num [input,vary,replaceRates,Mobile.capture,Function.update]
-    rw [← link,div_mul_eq_mul_div]
-  have rat : ratio (vary k C D K) = c*k 4/k 1 := by
-    norm_num [ratio,vary,replaceRates,Mobile.capture,Function.update]
+  have den := add_pos dp fp
+  have inp : input (branch k C D F K) = c := by
+    norm_num [input,branch,vary,replaceRates,Mobile.capture,Function.update]
+    exact link
+  have rat : ratio (branch k C D F K) = c/k 1 := by
+    norm_num [ratio,branch,vary,replaceRates,Mobile.capture,Function.update]
     rw [← link]
     field_simp
-  have g : Gap (vary k C D K) E R ε := by
+  have sm := (div_le_iff₀ den).mp sel
+  have g : Gap (branch k C D F K) E R ε := by
     refine ⟨ep,one,?_,?_,?_,?_,?_,?_⟩
     · linarith only [room,mul_le_mul_of_nonneg_left bd (show 0 ≤ 1+ε/9 by positivity)]
     · rw [rat]
       exact (div_le_iff₀ h1).mpr a0.le
     · rw [identity_rate pos,rat,div_mul_eq_mul_div]
-      norm_num [vary,replaceRates,Mobile.capture,Function.update]
+      norm_num [branch,vary,replaceRates,Mobile.capture,Function.update]
       exact (div_le_iff₀ h1).mpr a1.le
-    · norm_num [vary,replaceRates,Mobile.capture,Function.update]
-      rw [← link,← mul_div_assoc] at a2
-      exact ((div_lt_iff₀ den).mp a2).le
+    · norm_num [branch,vary,replaceRates,Mobile.capture,Function.update]
+      linarith only [sm,mul_le_mul_of_nonneg_right (min_le_left (ε/100) η) den.le]
     · rw [inp]
-      simpa [vary,replaceRates,Mobile.capture,Function.update] using a3.le
+      simpa [branch,vary,replaceRates,Mobile.capture,Function.update] using a3.le
     · rw [inp]
-      simpa [vary,replaceRates,Mobile.capture,Function.update] using a4.le
+      simpa [branch,vary,replaceRates,Mobile.capture,Function.update] using a4.le
   apply global (U:=U) pos hm he p g
-  refine ⟨lim,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+  refine ⟨lim,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
   · rw [rat]
     exact (div_le_iff₀ h1).mpr a5.le
   · rw [inp]
-    simpa [vary,replaceRates,Mobile.capture,Function.update] using a6.le
-  · norm_num [vary,replaceRates,Mobile.capture,Function.update]
+    simpa [branch,vary,replaceRates,Mobile.capture,Function.update] using a6.le
+  · norm_num [branch,vary,replaceRates,Mobile.capture,Function.update]
     linarith only [cap,mul_le_mul_of_nonneg_right kle (mul_pos p he).le]
-  · norm_num [vary,replaceRates,Mobile.capture,Function.update]
-    rw [← link] at a7
-    exact ((div_lt_iff₀ den).mp a7).le
+  · norm_num [branch,vary,replaceRates,Mobile.capture,Function.update]
+    exact min_le_iff.mp (sm.trans (mul_le_mul_of_nonneg_right (min_le_right _ _) den.le))
+  · simpa [branch,vary,replaceRates,Mobile.capture,Function.update] using ex
   · rw [inp]
-    simpa [vary,replaceRates,Mobile.capture,Function.update] using a8.le
+    simpa [branch,vary,replaceRates,Mobile.capture,Function.update] using a8.le
   · rw [inp]
-    simpa [vary,replaceRates,Mobile.capture,Function.update] using a9.le
+    simpa [branch,vary,replaceRates,Mobile.capture,Function.update] using a9.le
   · rw [inp]
-    simpa [vary,replaceRates,Mobile.capture,Function.update] using a10.le
+    simpa [branch,vary,replaceRates,Mobile.capture,Function.update] using a10.le
   · rw [inp]
-    simpa [vary,replaceRates,Mobile.capture,Function.update] using a11.le
+    simpa [branch,vary,replaceRates,Mobile.capture,Function.update] using a11.le
   · rw [inp]
-    simpa [vary,replaceRates,Mobile.capture,Function.update] using a12.le
+    simpa [branch,vary,replaceRates,Mobile.capture,Function.update] using a12.le
   · rw [inp]
-    simpa [vary,replaceRates,Mobile.capture,Function.update] using a13.le
+    simpa [branch,vary,replaceRates,Mobile.capture,Function.update] using a13.le
   · rw [inp]
-    simpa [vary,replaceRates,Mobile.capture,Function.update] using a14.le
+    simpa [branch,vary,replaceRates,Mobile.capture,Function.update] using a14.le
+
+theorem ratio_limit (hk : ∀ i, 0 < k i) (he : 0 < E) {Y : ℝ} (hy : Y < R) :
+    ∀ᶠ c in 𝓝 (0:ℝ), ∀ C D K, 0 < C → 0 < D → 0 < K → K ≤ k 8 → C/(D+k 4) = c →
+      Growth.Y (vary k C D K) ≤ Y →
+      ∀ m, 0 ≤ m → Cut.ClassGlobal (vary k C D K) m E R := by
+  obtain ⟨ρ,rp,l⟩ := branch_limit hk he hy
+  have t : Tendsto (fun c : ℝ => c*k 4) (𝓝 0) (𝓝 0) := by
+    simpa using (tendsto_id (α:=ℝ) (x:=𝓝 0)).mul_const (k 4)
+  filter_upwards [t.eventually l,gt_mem_nhds rp] with c hc cr
+  intro C D K cp dp kp kle link
+  have q : C*k 4/(D+k 4) = c*k 4 := by rw [← link,div_mul_eq_mul_div]
+  have sel : min C (k 4)/(D+k 4) ≤ ρ := by
+    exact (div_le_div_of_nonneg_right (min_le_left _ _) (add_pos dp (hk 4)).le).trans (link.le.trans cr.le)
+  simpa only [branch_eq] using hc C D (k 4) K cp dp (hk 4) kp kle q sel
 
 theorem parameter_limit (hk : ∀ i, 0 < k i) (he : 0 < E) {Y : ℝ} (hy : Y < R) :
     ∀ᶠ c in 𝓝 (0:ℝ), 0 < c → ∀ K, 0 < K → K ≤ k 8 →

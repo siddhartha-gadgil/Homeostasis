@@ -21,7 +21,7 @@ structure Gap (k : Nine.Rates) (E R ε : ℝ) : Prop where
   room : (1+ε/9)*Growth.Y k+ε*E ≤ R
   gain : ratio k ≤ ε/100
   drain : k 8*β k*Growth.Y k ≤ ε^2*k 10/800
-  select : 100*k 2 ≤ ε*(k 3+k 4)
+  select : 100*min (k 2) (k 4) ≤ ε*(k 3+k 4)
   transfer : 100*input k ≤ ε*k 7
   hydro : 100*input k ≤ ε*k 10
 
@@ -56,9 +56,17 @@ theorem store (d : Assumptions k m E R η S v) (g : Gap k E R ε)
   have n := d.core.nonneg _ hw
   have te : w 0+w 1+w 2+w 3+w 5+w 7 = E := congrFun (d.core.totals _ hw) 0
   have tr : w 4+w 5+w 6+w 7 = R := congrFun (d.core.totals _ hw) 1
-  have t : 100*w 2 ≤ ε*E := by
-    apply le_of_mul_le_mul_left _ (add_pos (d.hk 3) (d.hk 4))
-    linarith only [supply d hw,mul_le_mul_of_nonneg_right g.select d.he.le]
+  have t : 100*(1-τ k)*w 2 ≤ ε*E := by
+    have hk := d.hk
+    have eq : (1-τ k)*(k 3+k 4) = k 4 := by
+      unfold τ
+      linarith only [div_mul_cancel₀ (k 3) (add_pos (hk 3) (hk 4)).ne']
+    have le : k 4*w 2 ≤ min (k 2) (k 4)*E := by
+      rw [min_mul_of_nonneg _ _ d.he.le]
+      exact le_min (by linarith only [supply d hw,mul_nonneg (hk 3).le (n 2)])
+        (mul_le_mul_of_nonneg_left (by linarith only [te,n 0,n 1,n 3,n 5,n 7]) (hk 4).le)
+    apply le_of_mul_le_mul_left _ (add_pos (hk 3) (hk 4))
+    linarith only [le,mul_le_mul_of_nonneg_right g.select d.he.le,congrArg (fun a => a*w 2) eq]
   obtain ⟨a,b,p,_⟩ := Critical.coeff d.hk
   have cut : 0 ≤ Mobile.cut k ε := mul_nonneg (by linarith [g.one]) p.le
   apply le_trans _ l

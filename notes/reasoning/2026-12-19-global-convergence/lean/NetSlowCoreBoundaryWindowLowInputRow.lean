@@ -34,7 +34,7 @@ structure Assumptions (k : Nine.Rates) (m E R η : ℝ) (S : Set Species) (v : S
   ref : Ref k m E R v
 
 def Row (k : Nine.Rates) (m E R η : ℝ) (S : Set Species) (v : Species) :=
-  ∃ δ a b g n : ℝ, δ ∈ Icc 0 (1+η) ∧ a ∈ Icc 0 1 ∧ b ∈ Icc 0 1 ∧ g ∈ Icc 0 1 ∧
+  ∃ δ a b g n : ℝ, δ ∈ Icc 0 (1+η) ∧ a ∈ Icc 0 1 ∧ b ∈ Icc 0 1 ∧ g ∈ Icc 0 (1-τ k) ∧
     n ∈ Icc 0 η ∧ ∀ z ∈ S, ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ 0 < A+B+m ∧
       A*(z 4-v 4)-B*(z 6-v 6)+m*coord (z-v) 2 = form δ a b g n (velocity k m E R z)
 
@@ -93,10 +93,13 @@ theorem balance (h : Assumptions k m E R η S v) : Row k m E R η S v := by
   have a := mul_nonneg z.hs z.ht
   have a1 : s*t ≤ 1 := by nlinarith only [mul_le_mul_of_nonneg_left z.t1 z.hs,z.s1]
   have b1 : s*t*j ≤ 1 := by linarith only [a1,mul_le_mul_of_nonneg_left z.j1 a]
-  have g : l+(1-s)*(γ-l) ∈ Icc (0:ℝ) 1 := by
+  have g : l+(1-s)*(γ-l) ∈ Icc (0:ℝ) (1-τ k) := by
     constructor
     · exact add_nonneg z.hl (mul_nonneg (sub_nonneg.mpr z.s1) (sub_nonneg.mpr z.lg))
-    linarith only [z.g1,mul_nonneg z.hs (sub_nonneg.mpr z.lg)]
+    have bound : γ ≤ 1-τ k := by
+      rw [τ,le_sub_comm,div_le_iff₀ (add_pos (hk 3) (hk 4))]
+      linarith only [z.hg,mul_nonneg (z.hl.trans z.lg) hm.le]
+    linarith only [bound,mul_nonneg z.hs (sub_nonneg.mpr z.lg)]
   refine ⟨d,s*t,s*t*j,l+(1-s)*(γ-l),(1-s)*n,⟨z.hd,d2⟩,⟨a,a1⟩,
     ⟨mul_nonneg a z.hj,b1⟩,g,⟨mul_nonneg (sub_nonneg.mpr z.s1) pn.le,
       by linarith only [low,mul_nonneg z.hs pn.le]⟩,?_⟩
