@@ -96,10 +96,10 @@ theorem light_error (d : Assumptions k m E R η S v) (q : Basic σ M H S v)
     mul_nonneg d.hm (abs_nonneg (z 7-v 7)),mul_le_mul_of_nonneg_right tight q.pos.le]
 
 set_option maxHeartbeats 2000000 in
-theorem rigid (d : Assumptions k m E R η S v) (r : Budget k m E η σ L S v)
+theorem rigid_of (d : Assumptions k m E R η S v) (r : Budget k m E η σ L S v)
     (small : σ ≤ η)
-    (sel : min (k 2) (k 4) ≤ η*(k 3+k 4) ∨
-      (20*k 8*(E+R) ≤ η*(k 9+k 10) ∧ 100*σ*k 1 ≤ η*k 0 ∧ σ ≤ η/100)) (hu : u ∈ S) :
+    (est : ∀ {M H : ℝ} {w : Species}, Basic σ M H S v → w ∈ S → H ≤ |w 7-v 7| →
+      ∀ z ∈ S, (1-τ k)*|z 2-v 2| ≤ η*M) (hu : u ∈ S) :
     u = v := by
   by_contra ne
   obtain ⟨x,hx,mx⟩ := d.core.compact.exists_isMaxOn ⟨u,hu⟩
@@ -123,21 +123,7 @@ theorem rigid (d : Assumptions k m E R η S v) (r : Budget k m E η σ L S v)
   have q : Bounds k η M H S v := by
     refine ⟨lifted,?_⟩
     intro z hz
-    rcases sel with sel|⟨tight,ex,sm⟩
-    swap
-    · have bound := light_error d basic tight hw le_rfl
-      have t := (sensor d basic bound ex sm d.ep hz).2
-      linarith only [t,mul_nonneg (Critical.coeff d.hk).2.1.le (abs_nonneg (z 2-v 2)),mul_pos d.ep pos]
-    have hk := d.hk
-    have eq : (1-τ k)*(k 3+k 4) = k 4 := by
-      unfold τ
-      linarith only [div_mul_cancel₀ (k 3) (add_pos (hk 3) (hk 4)).ne']
-    have le : k 4*|z 2-v 2| ≤ min (k 2) (k 4)*M := by
-      rw [min_mul_of_nonneg _ _ pos.le]
-      exact le_min (by linarith only [atp d all hz,mul_nonneg (hk 3).le (abs_nonneg (z 2-v 2))])
-        (mul_le_mul_of_nonneg_left (all z hz 2) (hk 4).le)
-    apply le_of_mul_le_mul_left _ (add_pos (hk 3) (hk 4))
-    linarith only [le,mul_le_mul_of_nonneg_right sel pos.le,congrArg (fun a => a*|z 2-v 2|) eq]
+    exact est basic hw le_rfl z hz
   have cap := removal d q ft r.load r.gain hw le_rfl
   obtain ⟨a,t⟩ := sensor d basic (W:=1) (by simpa using cap) (by simpa using r.exchange) (small.trans d.small) one_pos hx
   have f := free d q ft hx
@@ -155,6 +141,31 @@ theorem rigid (d : Assumptions k m E R η S v) (r : Budget k m E η σ L S v)
         mul_le_mul_of_nonneg_right d.small pos.le]
   change M ≤ M/2 at small
   linarith
+
+theorem rigid (d : Assumptions k m E R η S v) (r : Budget k m E η σ L S v)
+    (small : σ ≤ η)
+    (sel : min (k 2) (k 4) ≤ η*(k 3+k 4) ∨
+      (20*k 8*(E+R) ≤ η*(k 9+k 10) ∧ 100*σ*k 1 ≤ η*k 0 ∧ σ ≤ η/100)) (hu : u ∈ S) :
+    u = v := by
+  apply rigid_of d r small _ hu
+  intro M H w basic hw peak z hz
+  have pos := basic.pos
+  have all := basic.all
+  rcases sel with sel|⟨tight,ex,sm⟩
+  swap
+  · have bound := light_error d basic tight hw peak
+    have t := (sensor d basic bound ex sm d.ep hz).2
+    linarith only [t,mul_nonneg (Critical.coeff d.hk).2.1.le (abs_nonneg (z 2-v 2)),mul_pos d.ep pos]
+  have hk := d.hk
+  have eq : (1-τ k)*(k 3+k 4) = k 4 := by
+    unfold τ
+    linarith only [div_mul_cancel₀ (k 3) (add_pos (hk 3) (hk 4)).ne']
+  have le : k 4*|z 2-v 2| ≤ min (k 2) (k 4)*M := by
+    rw [min_mul_of_nonneg _ _ pos.le]
+    exact le_min (by linarith only [atp d all hz,mul_nonneg (hk 3).le (abs_nonneg (z 2-v 2))])
+      (mul_le_mul_of_nonneg_left (all z hz 2) (hk 4).le)
+  apply le_of_mul_le_mul_left _ (add_pos (hk 3) (hk 4))
+  linarith only [le,mul_le_mul_of_nonneg_right sel pos.le,congrArg (fun a => a*|z 2-v 2|) eq]
 
 end LowInput
 end Window
