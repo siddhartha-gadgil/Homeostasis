@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 8e32c47abf41be642cca3154267155e2e5d5c4cd/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo e0163e0263895bfd942cc16b6e7946faf06e96df/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\closedproof}[2]{\href{\repo 907613c93b31b8c871be089c7456ead362fac3bf/notes/reasoning/2026-12-19-global-convergence/#1}{#2}}
@@ -13426,14 +13426,18 @@ then give equality in all eight coordinates.
 The \closedproof{511_closed_transfer.md}{explicit bound} permits $C$ or $F$ to
 approach zero if transfer slows accordingly. The
 \closedproof{389_closed_uniform.md}{qualitative closed result} needs neither the
-$Q/B$ nor the $OP$ restriction within its kinetic ranges. The following dosage condition permits a single test across all growth rates.
+$Q/B$ nor the $OP$ restriction within its kinetic ranges. The following alternatives cover all growth rates.
 
 \begin{theorem}[An explicit transfer test at every dilution]
-With $Q,P,T,\eta$ as in the zero-dilution test, set
-$H=\max\{1,2(I/E)(1+bI/(U+J))\}$. For positive rates and totals suppose
+With $Q,P,T,\eta$ as in the zero-dilution test, suppose
+$9Q\le B$, $OP\ge1000$, $1000T\eta\le1$. It suffices to have
+\gc{lean/NetSlowCoreBoundaryWindowLowInputRoomGlobal.lean\#L19}{either}
 \[
- 9Q\le B,\qquad OP\ge1000,\qquad OT\ge1000H,\qquad 1000T\eta H\le1 .
+ 820TJbI\le U+J \qquad\text{or}\qquad I\ge6(Y+4E).
 \]
+More generally, allow $820TJbI\le U+J+b(I-Y-4E)_+$, or the
+\gc{lean/NetSlowCoreBoundaryWindowLowInputAllTransfer.lean\#L49}{dosage test}
+$OT\ge1000H$, $1000T\eta H\le1$ with $H=\max\{1,2(I/E)(1+bI/(U+J))\}$.
 Then the positive equilibrium is
 \gc{lean/NetSlowCoreBoundaryWindowLowInputAllTransfer.lean\#L19}{globally asymptotically stable}
 from every nonnegative start at every $m>0$. At $m=0$ require $I>Y$,
@@ -13441,11 +13445,15 @@ prescribe the totals and exclude the absorbing corner. Attraction is uniform
 on compact sets of admissible starts at fixed parameters.
 \end{theorem}
 \begin{proof}
+The first simple test implies the general flux inequality directly.
+Under the second, $(I-Y-4E)_+\ge5I/6$. If $\eta=J$ use $820TJ\le0.82$,
+otherwise $1000TbJ(E+I)\le U+J$ suffices.
+Use $H=1$ for the flux inequality, since $OT\ge OP$.
 The preceding theorem covers $m=0$. Since $8AQ\le BO$ and $9Q\le B$,
 Theorem~\ref{thm:directedgrowth} covers $m\ge8\eta$. For $0<m<8\eta$ use
 the same core, $M$ and $Z=a+h+z+t$ as at zero dilution. Assume $M>0$.
 The \gc{lean/NetSlowCoreBoundaryWindowLowInputRestGain.lean\#L20}{steady estimates}
-give $Z_*\le2T(Jc_*+mE)\le E/2$. Thus $p_*+c_*\ge E/2$ and
+give $Z_*\le2T(Jc_*+mE)\le E/2$. Under the dosage test $p_*+c_*\ge E/2$ and
 $(U+J)c_*\le bp_*I$ yield
 \gc{lean/NetSlowCoreBoundaryWindowLowInputBridgeRates.lean\#L51}{$I\le Hp_*$}.
 The stock $W$ of Theorem~\ref{thm:lowinput} satisfies $W_*\le E+I$
@@ -13457,7 +13465,25 @@ Indeed the additional dilution terms at signed maxima are nonnegative
 on the left. Use $P(Jc_*+mE)\le2a_*$, $100h_*\le a_*$ and
 $100ky_*\le N+O$. In the small $a_*$ case the load argument uses
 $Jc+mE\le17\eta M$ and $|\Delta y|/O\le TM/(1000H)$.
-In particular $I|\Delta Z|\le p_*M/40$.
+Thus the dosage test gives $I|\Delta Z|\le p_*M/40$.
+
+For the flux alternative set $L=\max J|\Delta c|$ on the core including
+equilibrium. The signed comparison with this actual maximum gives
+\gc{lean/NetSlowCoreBoundaryWindowLowInputFluxShape.lean\#L19}{$|\Delta Z|\le20TL$}.
+Indeed for $a_*\ge8PL$ the large-reserve estimate gives $2TL$.
+Otherwise $Jc_*+mE\le16L$ and negative $h$ deviations are bounded by $h_*$.
+At a positive $h$ peak $a\le a_*+PL$. If $y\le Y$, use $1000kY\le N+O$
+in the $h$ balance. For $y\ge Y$ compare with the load maximum of the
+previous proof, where $Z\le17.5TL$ and $y\le Y+3Z$.
+This gives \gc{lean/NetSlowCoreBoundaryWindowLowInputFluxRead.lean\#L41}{$h\le18TL$}
+at the peak. At an \gc{lean/NetSlowCoreBoundaryWindowLowInputFluxPeak.lean\#L31}{absolute transfer peak},
+\[
+ (U+J+br)L\le20JbrTL+Jbp_*M .
+\]
+Since $y\le Y+3Z$ and $c+h\le E$, we have
+\gc{lean/NetSlowCoreBoundaryWindowLowInputFluxRoom.lean\#L22}{$r\ge(I-Y-4E)_+$}.
+Hence $820TJbI\le U+J+br$ and $r\le I$ imply $800TIL\le p_*M$,
+again giving \gc{lean/NetSlowCoreBoundaryWindowLowInputFluxCross.lean\#L20}{$I|\Delta Z|\le p_*M/40$}.
 
 Put $V=-\theta W+(1-\theta)(y+(1-\beta)h)$,
 $\alpha=(1-\theta)J/(U+J+bp_*)$, and $u=y+h$.
@@ -13480,12 +13506,16 @@ What remains is $-\alpha b[r(s\Delta c+s\Delta Z)+p_*s\Delta u]\le0$
 since $s\Delta u\ge M/5$. In either case dilution gives a strictly negative
 signed derivative, \gc{lean/NetSlowCoreBoundaryWindowLowInputBridgeStop.lean\#L20}{a contradiction}.
 \end{proof}
-High OmpR dosage relative to EnvZ or rapid capture relative to transfer-complex
-exit raises $H$ and tightens this \gc{512_transfer_all_growth.md}{sufficient test}.
-Removal association and dissociation remain unrestricted.
-Theorem~\ref{thm:slowtransfer} needs no dosage condition. Here the cutoff is
-explicit and $C,D,F$ can vary outside fixed kinetic ranges. The constants
-provide no calibration for a growing cell.
+The \gc{513_transfer_room.md}{first test} limits $bI$ times the probability
+$J/(U+J)$ of transfer before dissociation without a separate abundance-ratio
+condition. The second permits arbitrarily fast capture when $1000TJ\le1$.
+It requires excess OmpR above both the set point and the sensor pool,
+so a large OmpR-to-EnvZ ratio alone does not establish it. High regulator dosage or rapid capture increases $H$ in the
+\gc{512_transfer_all_growth.md}{dosage test}. This latter test leaves
+removal association and dissociation unrestricted. Theorem~\ref{thm:slowtransfer}
+needs no dosage condition. Here the cutoff is explicit and $C,D,F$ can
+vary outside fixed kinetic ranges. The constants provide no calibration
+for a growing cell.
 
 \Needspace{15\baselineskip}
 \subsection*{A dilution bound independent of phosphate removal}
