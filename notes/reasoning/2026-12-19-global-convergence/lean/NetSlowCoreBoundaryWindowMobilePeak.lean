@@ -11,16 +11,16 @@ variable {v u : Species} {d L : ℝ}
 
 namespace Mobile
 open Excess Loose
-variable {q e M : ℝ} {w : Six}
+variable {q M : ℝ} {w : Six}
 
-theorem prepare (h : Fast.Regime k e e q (k 3+k 4) (k 9) (k 6) (k 2)) (hm : 0 ≤ m) (he : 0 < E)
+theorem prepare (h : Fast.Comparisons k q) (hm : 0 ≤ m) (he : 0 < E)
     (hr : Growth.Y k + 63*E ≤ R) (c : Core k m E R S)
     (st : m = 0 → ∀ u ∈ S, 0 < Critical.W k u) (r : Ref k m E R v) :
     Data k m E R q S v := by
   have hk := h.pos
   have n := r.hp.1
   obtain ⟨t,_,_,y,oh,_,_⟩ := Fast.raw_flux h hm r.hp
-  refine ⟨⟨e,h⟩,he,hm,c,st,r,?_,?_⟩
+  refine ⟨h,he,hm,c,st,r,?_,?_⟩
   · have a : Core k m E R {v} := by
       refine ⟨isCompact_singleton,?_,?_,?_⟩
       · rintro _ rfl; exact r.tv
@@ -74,7 +74,7 @@ theorem witness (d : Data k m E R q S v) (hx : x ∈ S) (ne : x ≠ v)
     ∃ M, Bounds S v w M ∧ ∃ u ∈ S, ∃ i, Top k m E R v u w M i := by
   have gap := div_pos (add_pos_of_pos_of_nonneg d.pq d.hm) (d.hk 10)
   have hp := div_pos d.pq (d.hk 7)
-  have hi : q/k 7 ≤ 1/20 := (div_le_iff₀ (d.hk 7)).mpr (by linarith [d.kin.choose_spec.transfer])
+  have hi : q/k 7 ≤ 1/20 := (div_le_iff₀ (d.hk 7)).mpr (by linarith [d.kin.transfer])
   have pw : ∀ i, 0 < w i := by
     intro i
     rcases which with rfl|rfl <;> fin_cases i <;> norm_num [smallW,largeW] <;> linarith only [gap,hp,hi]

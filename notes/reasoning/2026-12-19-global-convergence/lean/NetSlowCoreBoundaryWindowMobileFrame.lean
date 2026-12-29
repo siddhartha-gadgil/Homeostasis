@@ -11,7 +11,7 @@ variable {v u : Species} {d L : ℝ}
 
 namespace Mobile
 open Excess Loose
-variable {q e M : ℝ} {w : Six}
+variable {q M : ℝ} {w : Six}
 
 /-- Signed deviations and coefficients at a stationary tilted observable. -/
 structure Frame (q M m δ A B C D V X G H Z : ℝ) : Prop where

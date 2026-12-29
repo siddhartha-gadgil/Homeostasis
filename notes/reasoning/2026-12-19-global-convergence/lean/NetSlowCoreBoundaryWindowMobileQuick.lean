@@ -11,13 +11,13 @@ variable {v u : Species} {d L : ℝ}
 
 namespace Mobile
 open Excess Loose
-variable {q e M : ℝ} {w : Six}
+variable {q M : ℝ} {w : Six}
 
 theorem central (d : Data k m E R q S v) (b : Bounds S v w M) (hu : u ∈ S)
     (which : w = (smallW ((q+m)/k 10)) ∨ w = (largeW ((q+m)/k 10) (q/k 7))) {i : Fin 6} (top : Top k m E R v u w M i) :
     i ≠ 2 ∧ i ≠ 3 ∧ i ≠ 4 := by
   have a := direct d b hu top
-  have z := d.kin.choose_spec
+  have z := d.kin
   have p := mul_nonneg (d.hk 8).le (d.core.nonneg _ hu 0)
   have gap := div_pos (add_pos_of_pos_of_nonneg d.pq d.hm) (d.hk 10)
   have cancel : k 10*((q+m)/k 10) = q+m := mul_div_cancel₀ (q+m) (d.hk 10).ne'
@@ -59,7 +59,7 @@ theorem quick (d : Data k m E R q S v) (hx : x ∈ S) (fast : 17*(q+k 6*(q/k 7))
   obtain ⟨M,b,u,hu,i,top⟩ := witness d hx ne (Or.inr (rfl : (largeW ((q+m)/k 10) (q/k 7)) = (largeW ((q+m)/k 10) (q/k 7))))
   obtain ⟨n2,n3,n4⟩ := central d b hu (Or.inr rfl) top
   have a := direct d b hu top
-  have z := d.kin.choose_spec
+  have z := d.kin
   fin_cases i <;> first | contradiction | norm_num [cost,largeW] at a
   · have u3 := mul_nonneg (d.hk 5).le (d.core.nonneg _ hu 3)
     have v4 := mul_pos (d.hk 5) (d.ref.hp.1 4)

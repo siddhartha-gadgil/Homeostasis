@@ -11,7 +11,7 @@ variable {v u : Species} {d L : ℝ}
 
 namespace Mobile
 open Excess Loose
-variable {q e M : ℝ} {w : Six}
+variable {q M : ℝ} {w : Six}
 
 theorem oriented {σ x t : ℝ} (hs : |σ| = 1) (h : |x| ≤ t) : σ*x ≤ t :=
   (le_abs_self _).trans (by rwa [abs_mul,hs,one_mul])
@@ -27,13 +27,13 @@ theorem apply_frame (d : Data k m E R q S v) (box : Bounds S v w M) (low : m ≤
   have tot : u 0+u 1+u 2+u 3+u 5+u 7 = E := congrFun (d.core.totals u hu) 0
   have r : u 3 ≤ v 4 := by linarith only [tot,d.he,d.room,n 0,n 1,n 2,n 5,n 7]
   have p := mul_pos (d.hk 8) (d.ref.hp.1 6)
-  refine ⟨d.pq,box.pos,d.hm,low,dp,cap,ap,(small r).trans d.kin.choose_spec.phos,
+  refine ⟨d.pq,box.pos,d.hm,low,dp,cap,ap,(small r).trans d.kin.phos,
     mul_nonneg (d.hk 8).le (n 0),by rwa [← mul_assoc δ],p.le,?_,?_,
     oriented hs (box.small hu (box.first.trans (by norm_num : (116/5:ℝ) ≤ 24))),oriented hs (box.small hu box.second),oriented hs (removal d box hu),?_⟩
-  · have h : (q+m)/k 10 ≤ 3/50 := (div_le_iff₀ (d.hk 10)).mpr (by linarith [d.kin.choose_spec.hydro])
+  · have h : (q+m)/k 10 ≤ 3/50 := (div_le_iff₀ (d.hk 10)).mpr (by linarith [d.kin.hydro])
     linarith only [d.out,mul_le_mul_of_nonneg_left h (d.hk 9).le,
-      d.kin.choose_spec.hydro,p,d.hk 9,d.hm,low,d.pq]
-  · linarith only [p,d.hk 9,d.hm,d.kin.choose_spec.hydro]
+      d.kin.hydro,p,d.hk 9,d.hm,low,d.pq]
+  · linarith only [p,d.hk 9,d.hm,d.kin.hydro]
   rw [abs_mul,hs,one_mul]
   exact box.small hu box.fifth
 end Mobile

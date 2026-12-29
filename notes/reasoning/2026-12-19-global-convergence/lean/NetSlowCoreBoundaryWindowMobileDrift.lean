@@ -11,7 +11,7 @@ variable {v u : Species} {d L : ℝ}
 
 namespace Mobile
 open Excess Loose
-variable {q e M : ℝ} {w : Six}
+variable {q M : ℝ} {w : Six}
 
 theorem correction_rate (hk : ∀ i, 0 < k i) (m E R : ℝ) (x : Species) :
     adjust k (velocity k m E R x) =

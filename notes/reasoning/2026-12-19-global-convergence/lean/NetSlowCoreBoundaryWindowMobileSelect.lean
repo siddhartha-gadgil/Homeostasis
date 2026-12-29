@@ -11,7 +11,7 @@ variable {v u : Species} {d L : ℝ}
 
 namespace Mobile
 open Excess Loose
-variable {q e M : ℝ} {w : Six}
+variable {q M : ℝ} {w : Six}
 
 def score (v : Species) (a b g n δ M σ l : ℝ) (x : Species) :=
   σ*(form l a b g n v-form l a b g n x)-|l-δ| *(2*M)

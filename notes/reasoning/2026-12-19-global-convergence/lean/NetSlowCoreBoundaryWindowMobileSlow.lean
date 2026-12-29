@@ -11,7 +11,7 @@ variable {v u : Species} {d L : ℝ}
 
 namespace Mobile
 open Excess Loose
-variable {q e M : ℝ} {w : Six}
+variable {q M : ℝ} {w : Six}
 
 set_option maxHeartbeats 1600000 in
 theorem direction (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10)) M)

@@ -11,7 +11,7 @@ variable {v u : Species} {d L : ℝ}
 
 namespace Mobile
 open Excess Loose
-variable {q e M : ℝ} {w : Six}
+variable {q M : ℝ} {w : Six}
 
 def tilt (k : Nine.Rates) := ratio k*k 0/(k 10+ratio k*k 0)
 
@@ -19,9 +19,12 @@ theorem tilt_bounds (d : Data k m E R q S v) : 0 < tilt k ∧ tilt k ≤ 1/800 :
   have p := mul_pos (Critical.coeff d.hk).1 (d.hk 0)
   have t := add_pos (d.hk 10) p
   refine ⟨div_pos p t,(div_le_iff₀ t).mpr ?_⟩
-  have a := d.kin.choose_spec
-  linarith only [mul_le_mul_of_nonneg_right (Fast.ratio_le a) (d.hk 0).le,
-    a.release,a.hydro,p]
+  have a := d.kin
+  have h : ratio k*k 0 ≤ k 4/40 := by
+    rw [ratio,div_mul_eq_mul_div,div_le_iff₀ (mul_pos (d.hk 1) (add_pos (d.hk 3) (d.hk 4)))]
+    linarith only [mul_le_mul_of_nonneg_right a.select (mul_pos (d.hk 4) (d.hk 0)).le,
+      mul_le_mul_of_nonneg_right a.release (mul_pos (d.hk 4) (add_pos (d.hk 3) (d.hk 4))).le]
+  linarith only [h,a.phos,a.hydro,p]
 
 def adjust (k : Nine.Rates) (x : Species) :=
   (1-tilt k)*(ratio k*(x 0+x 7)-(1-τ k)*x 2)-tilt k*(x 4-x 3)
@@ -46,7 +49,7 @@ theorem share_bounds (d : Data k m E R q S v) : share k ∈ Icc (0:ℝ) 1 := by
 theorem corrected (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10)) M)
     (slow : 10*(k 5*v 4) ≤ 17*(q+k 6*(q/k 7))) (hu : u ∈ S) :
     |adjust k (u-v)| ≤ (21/20+6*share k)*M := by
-  have p := scaled (Critical.coeff d.hk).1.le (Fast.ratio_le d.kin.choose_spec)
+  have p := scaled (Critical.coeff d.hk).1.le (Fast.ratio_le d.kin)
     (b.small hu b.fifth)
   change |ratio k * ((u 0-v 0)+(u 7-v 7))| ≤ 1/40*(35*M) at p
   obtain ⟨a,h⟩ := tilt_bounds d

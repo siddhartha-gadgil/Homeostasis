@@ -11,7 +11,7 @@ variable {v u : Species} {d L : ℝ}
 
 namespace Mobile
 open Excess Loose
-variable {q e M : ℝ} {w : Six}
+variable {q M : ℝ} {w : Six}
 
 set_option maxHeartbeats 900000 in
 theorem delivered (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10)) M)
@@ -47,7 +47,7 @@ theorem delivered (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10))
       congrArg (fun t => k 6*M*t) (mul_div_cancel₀ q (d.hk 7).ne')]
   refine ⟨y,?_⟩
   apply lt_of_mul_lt_mul_left _ (d.hk 7).le
-  linarith only [y,mul_pos d.pq b.pos,mul_le_mul_of_nonneg_right d.kin.choose_spec.transfer b.pos.le]
+  linarith only [y,mul_pos d.pq b.pos,mul_le_mul_of_nonneg_right d.kin.transfer b.pos.le]
 
 
 set_option maxHeartbeats 900000 in
@@ -82,7 +82,7 @@ theorem nucleotide (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10)
     linarith only [g,mul_le_mul_of_nonneg_left high (d.hk 3).le,
       mul_le_mul_of_nonneg_left ((mx hr).trans lim) (d.hk 2).le,
       mul_nonneg (d.hk 4).le (abs_nonneg (r 2-v 2)),mul_nonneg d.hm (abs_nonneg (r 2-v 2))]
-  have l := d.kin.choose_spec
+  have l := d.kin
   have p := add_pos_of_pos_of_nonneg (add_pos (d.hk 1) (d.hk 2)) d.hm
   have g := congrArg abs f
   rw [abs_mul,abs_of_pos p] at g
@@ -111,7 +111,7 @@ theorem atp (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10)) M)
   apply lt_of_mul_lt_mul_left _ p.le
   linarith only [g,mul_le_mul_of_nonneg_left lim p.le,
     mul_lt_mul_of_pos_left (nucleotide d b slow hz) (d.hk 2),
-    mul_le_mul_of_nonneg_right d.kin.choose_spec.select b.pos.le,mul_pos (d.hk 2) b.pos,mul_nonneg d.hm b.pos.le]
+    mul_le_mul_of_nonneg_right d.kin.select b.pos.le,mul_pos (d.hk 2) b.pos,mul_nonneg d.hm b.pos.le]
 
 end Mobile
 

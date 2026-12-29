@@ -20,8 +20,8 @@ theorem recover (h : Hyp k E R q) (hm : 0 ≤ m) (c : Core k m E R S)
   have bal : Balance k m E R S v := by
     rcases hm.eq_or_lt with e|e
     · subst m
-      exact closed h.kinetic.choose_spec h.sensor c (st rfl) r
-    exact growing h.kinetic.choose_spec e c r
+      exact closed h.kinetic.choose_spec.common h.sensor c (st rfl) r
+    exact growing h.kinetic.choose_spec.common e c r
   obtain ⟨δ,a,b,g,n,pd,pa,pb,pg,pn,_,_,dr⟩ := bal
   obtain ⟨z,hz,eq,peak⟩ := form_peak c hu v δ a b g n
   obtain ⟨A,B,ha,hb,hp,_,_,d⟩ := dr z hz

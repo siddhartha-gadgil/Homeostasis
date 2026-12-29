@@ -22,8 +22,8 @@ theorem controlled (h : Data k m E R q S v) (box : Bounds S v w M)
   have bal : Balance k m E R S v := by
     rcases hm.eq_or_lt with e|e
     · subst m
-      exact closed h.kin.choose_spec h.he c (h.stock rfl) r
-    exact growing h.kin.choose_spec e c r
+      exact closed h.kin.choose_spec.common h.he c (h.stock rfl) r
+    exact growing h.kin.choose_spec.common e c r
   obtain ⟨δ,a,b,g,n,pd,pa,pb,pg,pn,dd,ba,dr⟩ := bal
   obtain ⟨z,hz,eq,peak⟩ := form_peak c hu v δ a b g n
   obtain ⟨A,B,ha,hb,hp,_,_,d⟩ := dr z hz

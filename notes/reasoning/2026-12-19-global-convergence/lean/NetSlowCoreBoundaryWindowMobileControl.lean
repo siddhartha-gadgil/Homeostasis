@@ -11,7 +11,7 @@ variable {v u : Species} {d L : ℝ}
 
 namespace Mobile
 open Excess Loose
-variable {q e M : ℝ} {w : Six}
+variable {q M : ℝ} {w : Six}
 
 set_option maxHeartbeats 1500000 in
 theorem signed_control (d : Data k m E R q S v) (box : Bounds S v w M)
@@ -20,8 +20,8 @@ theorem signed_control (d : Data k m E R q S v) (box : Bounds S v w M)
   have bal : Balance k m E R S v := by
     rcases d.hm.eq_or_lt with e|e
     · subst m
-      exact closed d.kin.choose_spec d.he d.core (d.stock rfl) d.ref
-    exact growing d.kin.choose_spec e d.core d.ref
+      exact closed d.kin d.he d.core (d.stock rfl) d.ref
+    exact growing d.kin e d.core d.ref
   obtain ⟨δ,a,b,g,n,pd,pa,pb,pg,pn,dd,ba,dr⟩ := bal
   obtain ⟨l,hl,z,hz,eq,best⟩ := select d.core hu v a b g n δ M σ
     (by intro e; simp [e] at hs)
