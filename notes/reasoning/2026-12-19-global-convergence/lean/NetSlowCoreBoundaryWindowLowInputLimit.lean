@@ -97,21 +97,23 @@ theorem branch_limit (hk : ∀ i, 0 < k i) (he : 0 < E) {Y : ℝ} (hy : Y < R) :
     rw [← link]
     field_simp
   have sm := (div_le_iff₀ den).mp sel
+  have sb : 100*min ((branch k C D F K) 2) ((branch k C D F K) 4) ≤
+      ε*((branch k C D F K) 3+(branch k C D F K) 4) := by
+    norm_num [branch,vary,replaceRates,Mobile.capture,Function.update]
+    linarith only [sm,mul_le_mul_of_nonneg_right (min_le_left (ε/100) η) den.le]
   have g : Gap (branch k C D F K) E R ε := by
-    refine ⟨ep,one,?_,?_,?_,?_,?_,?_⟩
+    refine ⟨ep,one,?_,?_,?_,?_,?_⟩
     · linarith only [room,mul_le_mul_of_nonneg_left bd (show 0 ≤ 1+ε/9 by positivity)]
     · rw [rat]
       exact (div_le_iff₀ h1).mpr a0.le
     · rw [identity_rate pos,rat,div_mul_eq_mul_div]
       norm_num [branch,vary,replaceRates,Mobile.capture,Function.update]
       exact (div_le_iff₀ h1).mpr a1.le
-    · norm_num [branch,vary,replaceRates,Mobile.capture,Function.update]
-      linarith only [sm,mul_le_mul_of_nonneg_right (min_le_left (ε/100) η) den.le]
     · rw [inp]
       simpa [branch,vary,replaceRates,Mobile.capture,Function.update] using a3.le
     · rw [inp]
       simpa [branch,vary,replaceRates,Mobile.capture,Function.update] using a4.le
-  apply global (U:=U) pos hm he p g
+  apply global (U:=U) pos hm he p g sb
   refine ⟨lim,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
   · rw [rat]
     exact (div_le_iff₀ h1).mpr a5.le

@@ -13,14 +13,13 @@ namespace LowInput
 open Excess Loose Driven
 variable {η M H δ a b g n : ℝ}
 
-structure Budget (k : Nine.Rates) (m E η L : ℝ) (S : Set Species) (v : Species) : Prop where
+structure Budget (k : Nine.Rates) (m E η σ L : ℝ) (S : Set Species) (v : Species) : Prop where
   load : k 8*v 6 ≤ η*(k 9+k 10+m)
   gain : 1000*η*k 8*E ≤ k 9+k 10
-  select : min (k 2) (k 4) ≤ η*(k 3+k 4)
-  exchange : 100*η*k 1 ≤ k 0
+  exchange : 100*σ*k 1 ≤ k 0
   donor : ∀ z ∈ S, k 5*z 3 ≤ L
-  complex : input k+2*L ≤ η*k 7
-  free : (input k+2*L)*(k 6+k 7) ≤ η*k 5*v 4*k 7
+  complex : input k+2*L ≤ σ*k 7
+  free : (input k+2*L)*(k 6+k 7) ≤ σ*k 5*v 4*k 7
 
 theorem atp (d : Assumptions k m E R η S v)
     (all : ∀ z ∈ S, ∀ i, |z i-v i| ≤ M) (hu : u ∈ S) :
@@ -38,9 +37,9 @@ theorem atp (d : Assumptions k m E R η S v)
     mul_le_mul_of_nonneg_left (all z hz 1) (d.hk 2).le]
 
 set_option maxHeartbeats 1800000 in
-theorem donor (d : Assumptions k m E R η S v) (r : Budget k m E η L S v) (pos : 0 < M)
+theorem donor {σ : ℝ} (d : Assumptions k m E R η S v) (r : Budget k m E η σ L S v) (pos : 0 < M)
     (all : ∀ z ∈ S, ∀ i, |z i-v i| ≤ M) (hu : u ∈ S) :
-    |u 3-v 3| ≤ η*M ∧ |u 5-v 5| ≤ η*M := by
+    |u 3-v 3| ≤ σ*M ∧ |u 5-v 5| ≤ σ*M := by
   have cost (z) (hz : z ∈ S) := tiny_mul
     (show k 5*z 3 ∈ Icc (0:ℝ) L from ⟨mul_nonneg (d.hk 5).le (d.core.nonneg _ hz 3),r.donor z hz⟩)
     (all z hz 4)

@@ -15,7 +15,7 @@ variable {η M H δ a b g n : ℝ}
 
 variable {ε U : ℝ}
 
-theorem difference (d : Assumptions k m E R η S v) (g : Gap k E R ε)
+theorem difference (sel : 100*min (k 2) (k 4) ≤ ε*(k 3+k 4)) (d : Assumptions k m E R η S v) (g : Gap k E R ε)
     (top : ∀ x ∈ S, x 3+(1-weight k ε)*x 5 ≤ L) (hu : u ∈ S) :
     4/5*ε*E-L ≤ u 4-u 3 := by
   obtain ⟨z,hz,mx⟩ := d.core.compact.exists_isMinOn ⟨u,hu⟩
@@ -47,7 +47,7 @@ theorem difference (d : Assumptions k m E R η S v) (g : Gap k E R ε)
   have cut : Mobile.cut k ε ≤ 1 := by
     unfold Mobile.cut
     linarith only [b,mul_pos g.pos (Critical.coeff hk).2.2.1]
-  have l := store d g top hz
+  have l := store sel d g top hz
   unfold adjusted Critical.W at l
   dsimp only
   linarith only [l,te,low,g.room,mul_pos g.pos d.he,
@@ -73,7 +73,9 @@ theorem pool_peak (d : Assumptions k m E R η S v) (hu : u ∈ S) (a b : ℝ) :
   rwa [hf] at e
 
 set_option maxHeartbeats 1800000 in
-theorem small_pool (d : Assumptions k m E R η S v) (g : Gap k E R ε)
+theorem pool_of_floor (d : Assumptions k m E R η S v) (g : Gap k E R ε)
+    (bound : ∀ z ∈ S, (∀ x ∈ S, x 3+(1-weight k ε)*x 5 ≤ z 3+(1-weight k ε)*z 5) →
+      100*z 5 ≤ 2*ε*E → ε*E/2 ≤ z 4)
     (c : 4*input k*E ≤ k 7*U) (p : 40*input k*(k 6+k 7) ≤ ε^2*k 5*k 7*U)
     (hu : u ∈ S) : u 3 ≤ U := by
   let w := weight k ε
@@ -102,7 +104,7 @@ theorem small_pool (d : Assumptions k m E R η S v) (g : Gap k E R ε)
     have l : 100*z 5 ≤ 2*ε*E := by
       apply le_of_mul_le_mul_left _ (hk 7)
       linarith only [f,mul_le_mul_of_nonneg_right g.transfer d.he.le]
-    linarith only [difference d g top hz,l,mul_nonneg wp.le (n 5),mul_pos g.pos d.he]
+    exact bound z hz top l
   have paid : w*k 5*z 3*(ε*E/2) ≤ input k*E := by
     linarith only [cost,mul_nonneg (hk 7).le (n 5),
       mul_le_mul_of_nonneg_left floor (mul_nonneg (mul_pos wp (hk 5)).le (n 3))]
@@ -112,6 +114,14 @@ theorem small_pool (d : Assumptions k m E R η S v) (g : Gap k E R ε)
       congrArg (fun t => t*k 5*z 3*ε*E) id]
   linarith only [top u hu,tiny,small,mul_nonneg wp.le (n 5),
     mul_nonneg (sub_nonneg.mpr wl) (d.core.nonneg _ hu 5)]
+
+theorem small_pool (sel : 100*min (k 2) (k 4) ≤ ε*(k 3+k 4)) (d : Assumptions k m E R η S v) (g : Gap k E R ε)
+    (c : 4*input k*E ≤ k 7*U) (p : 40*input k*(k 6+k 7) ≤ ε^2*k 5*k 7*U)
+    (hu : u ∈ S) : u 3 ≤ U := by
+  apply pool_of_floor d g _ c p hu
+  intro z hz top l
+  linarith only [difference sel d g top hz,l,mul_nonneg (weights d.hk g).1.le (d.core.nonneg _ hz 5),
+    mul_pos g.pos d.he]
 
 end LowInput
 end Window

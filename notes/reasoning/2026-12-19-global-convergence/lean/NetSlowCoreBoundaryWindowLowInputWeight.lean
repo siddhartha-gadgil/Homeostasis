@@ -13,13 +13,16 @@ namespace LowInput
 open Excess Loose Driven
 variable {η M H δ a b g n : ℝ}
 
-structure Bounds (k : Nine.Rates) (η M H : ℝ) (S : Set Species) (v : Species) : Prop where
+structure Basic (η M H : ℝ) (S : Set Species) (v : Species) : Prop where
   pos : 0 < M
   hp : 0 ≤ H
   all : ∀ z ∈ S, ∀ i, |z i-v i| ≤ M
   h : ∀ z ∈ S, |z 7-v 7| ≤ H
   p : ∀ z ∈ S, |z 3-v 3| ≤ η*M
   c : ∀ z ∈ S, |z 5-v 5| ≤ η*M
+
+structure Bounds (k : Nine.Rates) (η M H : ℝ) (S : Set Species) (v : Species) : Prop
+    extends Basic η M H S v where
   t : ∀ z ∈ S, (1-τ k)*|z 2-v 2| ≤ η*M
 
 theorem tiny_mul {x l r : ℝ} (ha : a ∈ Icc (0:ℝ) l) (hx : |x| ≤ r) :

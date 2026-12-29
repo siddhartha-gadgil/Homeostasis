@@ -31,7 +31,7 @@ structure Limits (k : Nine.Rates) (E η ε U : ℝ) : Prop where
   bind : 40*input k*(k 6+k 7) ≤ ε^2*k 5*k 7*U
 
 theorem global (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
-    (ep : 0 < η) (g : Gap k E R ε) (l : Limits k E η ε U) :
+    (ep : 0 < η) (g : Gap k E R ε) (sel : 100*min (k 2) (k 4) ≤ ε*(k 3+k 4)) (l : Limits k E η ε U) :
     Cut.ClassGlobal k m E R := by
   have hy : Growth.Y k < R := by
     linarith only [g.room,mul_pos g.pos (Growth.Y_pos hk),mul_pos g.pos he]
@@ -41,11 +41,11 @@ theorem global (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
   intro S c st x hx u hu
   have d : Assumptions k m E R η S v :=
     ⟨hk,hm,he,ep,l.one,l.load,l.exit,c,st,⟨hp,tv⟩⟩
-  have r : Budget k m E η (k 5*U) S v := by
-    refine ⟨output d l.slow l.aa l.ff,l.gain,l.select,l.exchange,?_,l.complex,?_⟩
-    · exact fun z hz => mul_le_mul_of_nonneg_left (small_pool d g l.pool l.bind hz) (hk 5).le
+  have r : Budget k m E η η (k 5*U) S v := by
+    refine ⟨output d l.slow l.aa l.ff,l.gain,l.exchange,?_,l.complex,?_⟩
+    · exact fun z hz => mul_le_mul_of_nonneg_left (small_pool sel d g l.pool l.bind hz) (hk 5).le
     linarith only [l.free,mul_le_mul_of_nonneg_left (spare d g) (mul_pos (mul_pos ep (hk 5)) (hk 7)).le]
-  exact (rigid d r hx).trans (rigid d r hu).symm
+  exact (rigid d r le_rfl (Or.inl l.select) hx).trans (rigid d r le_rfl (Or.inl l.select) hu).symm
 
 end LowInput
 end Window
