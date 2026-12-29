@@ -1,4 +1,4 @@
-import NetSlowCoreBoundaryWindowLowInputBridgeStop
+import NetSlowCoreBoundaryWindowLowInputFluxRoom
 namespace GlobalEnvZ.Crossing.Net.SlowCore.Boundary
 open Nine Area LeanTheory.CRN.Design LeanTheory.CRN.Design.Phase Set Filter Topology
 noncomputable section
@@ -23,7 +23,7 @@ structure TransferWindow (k : Nine.Rates) (E R H P T : ℝ) : Prop extends Clock
   load : input k ≤ k 1
   fast : 1000*H ≤ k 10*T
   slow : 1000*T*SlowCore.speed k E R*H ≤ 1
-  pool : 2*R*(k 6+k 7+k 5*R) ≤ H*E*(k 6+k 7)
+  pool : 2*R*(k 6+k 7+k 5*R) ≤ H*E*(k 6+k 7) ∨ roomTest k E R T
 
 theorem TransferWindow.ratio_le (w : TransferWindow k E R H P T) : Sensor.ratio k ≤ 1 := by
   unfold Sensor.ratio
@@ -51,7 +51,7 @@ theorem TransferWindow.times (w : TransferWindow k E R H P T)
 theorem bridge_rates (w : TransferWindow k E R H P T) (hm : 0 < m)
     (mild : m ≤ 8*SlowCore.speed k E R)
     (hp : Growth.PositiveSteady k m E R v) (tv : envzCons v = ![E,R]) :
-    2*mobile v ≤ E ∧ R ≤ H*v 3 := by
+    2*mobile v ≤ E ∧ (R ≤ H*v 3 ∨ roomTest k E R T) := by
   obtain ⟨l,h,e⟩ := w.times hm mild
   have f := flux_stationary w.pos hm.le w.he
     (show v ∈ pool E R from ⟨fun i => (hp.1 i).le,tv⟩) (hp.2 5)
@@ -60,6 +60,10 @@ theorem bridge_rates (w : TransferWindow k E R H P T) (hm : 0 < m)
     linarith only [g,mul_le_mul_of_nonneg_left f w.pt.le,
       mul_le_mul_of_nonneg_right l w.he.le,mul_le_mul_of_nonneg_right h w.he.le,w.he]
   refine ⟨t,?_⟩
+  rcases w.pool with pool|room
+  swap
+  · exact .inr room
+  left
   have te : v 0+v 1+v 2+v 3+v 5+v 7 = E := congrFun tv 0
   have tr : v 4+v 5+v 6+v 7 = R := congrFun tv 1
   have n := hp.1
@@ -72,7 +76,7 @@ theorem bridge_rates (w : TransferWindow k E R H P T) (hm : 0 < m)
     linarith only [b,mul_le_mul_of_nonneg_left r (mul_pos (w.pos 5) (n 3)).le,
       mul_pos hm (n 5),mul_le_mul_of_nonneg_right (show E ≤ 2*(v 3+v 5) by linarith only [te,t]) q.le]
   apply le_of_mul_le_mul_right _ (add_pos q (mul_pos (w.pos 5) w.hr))
-  linarith only [w.pool,mul_le_mul_of_nonneg_left a (zero_le_one.trans w.unit)]
+  linarith only [pool,mul_le_mul_of_nonneg_left a (zero_le_one.trans w.unit)]
 end LowInput
 end Window
 end Rim

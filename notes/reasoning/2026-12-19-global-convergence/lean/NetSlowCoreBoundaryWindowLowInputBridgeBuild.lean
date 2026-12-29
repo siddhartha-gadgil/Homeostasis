@@ -60,6 +60,17 @@ theorem bridge_build (w : TransferWindow k E R H P T) (hm : 0 < m)
     apply (g z hz i hi).trans
     exact div_le_div_of_nonneg_right (div_le_self mp.le w.unit) (by norm_num)
   intro z hz
+  rcases pool with pool|test
+  swap
+  · have fac : Cut.factor k ≤ 3 := by
+      unfold Cut.factor
+      linarith only [w.ratio_le,be]
+    have full (x) (hx : x ∈ insert v S) : mag5 (x-v) ≤ M := by
+      rcases hx with rfl|hx
+      · simpa [mag5,SlowCore.size] using mp.le
+      exact bd x hx
+    exact flux_cross r w.he w.hr hm fac full (fun _ hx => flux_room r w.he hm fac test hx)
+      (mem_insert_of_mem v hz)
   have lim : |mobile (z-v)| ≤ M/H/40 := g z hz 3 (by decide)
   apply (mul_le_mul_of_nonneg_left lim w.hr.le).trans
   field_simp

@@ -17,8 +17,9 @@ open AllCapture
 variable {ε U c T P : ℝ}
 
 set_option maxHeartbeats 1400000 in
-theorem rest_load (w : Rest k m E R P T L M S v) (small : v 0 ≤ 8*(P*L))
-    (hu : u ∈ S) : u 7 ≤ M/50 := by
+theorem load_comparison (w : Rest k m E R P T L M S v) (small : v 0 ≤ 8*(P*L))
+    (hu : u ∈ S) : ∃ z ∈ S, mobile z ≤ 35*T*L/2 ∧
+      (T+delayA k+1/k 10)*(u 7-mobile z) ≤ (1/k 10)*(z 6-u 6) := by
   let f := 1/k 10
   let b := delayT k
   let g := delayZ k
@@ -40,7 +41,7 @@ theorem rest_load (w : Rest k m E R P T L M S v) (small : v 0 ≤ 8*(P*L))
     have h := w.flux z hz
     simp only [Pi.sub_apply] at h
     linarith only [abs_le.mp h,l]
-  have a : mobile z ≤ 7*M/400 := by
+  have a : mobile z ≤ 35*T*L/2 := by
     have nz := w.core.nonneg _ hz
     have nn : 0 ≤ loadX b g d f f z := by
       unfold loadX read
@@ -56,25 +57,36 @@ theorem rest_load (w : Rest k m E R P T L M S v) (small : v 0 ≤ 8*(P*L))
     have te : z 0+z 1+z 2+z 3+z 5+z 7 = E := congrFun (w.core.totals _ hz) 0
     have en : 0 ≤ E := by linarith only [te,nz 0,nz 1,nz 2,nz 3,nz 5,nz 7]
     linarith only [eq,mul_nonneg pf.le (mul_nonneg w.hm en),mul_nonneg w.hm nn,mul_le_mul_of_nonneg_left j (add_pos (add_pos pb pg) pf).le,
-      mul_le_mul_of_nonneg_right fl w.ln,w.slow,w.mn,congrArg (fun x => x*L) tt]
+      mul_le_mul_of_nonneg_right fl w.ln,mul_nonneg w.pt.le w.ln,congrArg (fun x => x*L) tt]
   have n := w.core.nonneg _ hu
   have low : (b+g+d+f)*u 7 ≤ read b g d f u := by
     unfold read
     linarith only [mul_nonneg (add_pos (add_pos pb pg) pd).le (n 0),
       mul_nonneg (add_pos pb pg).le (n 1),mul_nonneg pb.le (n 2)]
   have high := (mobile_bounds pb pg pd pf (w.core.nonneg _ hz)).2
-  have pos : 0 < b+g+d+f := add_pos (add_pos (add_pos pb pg) pd) pf
+  refine ⟨z,hz,a,?_⟩
+  unfold loadX at le
+  rw [tt]
+  change (b+g+d+f)*(u 7-mobile z) ≤ f*(z 6-u 6)
+  linarith only [le,low,high]
+
+theorem rest_load (w : Rest k m E R P T L M S v) (small : v 0 ≤ 8*(P*L))
+    (hu : u ∈ S) : u 7 ≤ M/50 := by
+  obtain ⟨z,hz,a,le⟩ := load_comparison w small hu
+  let f := 1/k 10
+  have pf : 0 < f := one_div_pos.mpr (w.pos 10)
   have y : f*(z 6-u 6) ≤ 2*(T*M/1000) := by
     have lim (x) (hx : x ∈ S) : |f*(x 6-v 6)| ≤ T*M/1000 := by
       rw [abs_mul,abs_of_pos pf]
       exact w.out x hx
     linarith only [abs_le.mp (lim _ hz),abs_le.mp (lim _ hu)]
-  have r : T ≤ b+g+d+f := by
-    change 0 < d at pd
-    linarith only [tt,pd,pf]
-  unfold loadX at le
+  have pd := (delay_pos w.pos).1
+  have pos := add_pos (add_pos w.pt pd) pf
+  have r : T ≤ T+delayA k+f := by linarith
+  have b : mobile z ≤ 7*M/400 := by linarith only [a,w.slow]
+  change (T+delayA k+f)*(u 7-mobile z) ≤ f*(z 6-u 6) at le
   apply le_of_mul_le_mul_left _ pos
-  linarith only [le,low,high,mul_le_mul_of_nonneg_left a pos.le,
+  linarith only [le,mul_le_mul_of_nonneg_left b pos.le,
     y,mul_le_mul_of_nonneg_right r w.mn,mul_nonneg pos.le w.mn]
 end LowInput
 end Window

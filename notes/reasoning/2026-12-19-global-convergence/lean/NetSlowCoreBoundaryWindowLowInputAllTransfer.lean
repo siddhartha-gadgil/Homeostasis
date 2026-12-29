@@ -16,13 +16,13 @@ variable {η M H δ a b g n : ℝ}
 open AllCapture
 variable {ε U c T P : ℝ}
 
-theorem transfer_all_growth (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R)
+theorem transfer_either (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R)
     (hm : 0 ≤ m) (hy : m = 0 → Growth.Y k < R)
     (unit : 1 ≤ H) (load : 9*input k ≤ k 1)
     (ex : 1000 ≤ k 10*holdTime k)
     (fast : 1000*H ≤ k 10*transit k)
     (slow : 1000*transit k*SlowCore.speed k E R*H ≤ 1)
-    (pool : 2*R*(k 6+k 7+k 5*R) ≤ H*E*(k 6+k 7)) :
+    (pool : 2*R*(k 6+k 7+k 5*R) ≤ H*E*(k 6+k 7) ∨ roomTest k E R (transit k)) :
     Cut.ClassGlobal k m E R := by
   have d := add_pos (hk 3) (hk 4)
   have ip : 0 < input k := div_pos (mul_pos (hk 2) (hk 4)) d
@@ -45,9 +45,21 @@ theorem transfer_all_growth (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R)
       congrArg (fun x => x*k 10) id]
   linarith only [a,mul_le_mul_of_nonneg_right load hm,mul_pos (hk 0) ip,
     mul_le_mul_of_nonneg_right q (hk 0).le,mul_le_mul_of_nonneg_right q hm]
+
+theorem transfer_all_growth (hk : ∀ i, 0 < k i) (he : 0 < E) (hr : 0 < R)
+    (hm : 0 ≤ m) (hy : m = 0 → Growth.Y k < R)
+    (unit : 1 ≤ H) (load : 9*input k ≤ k 1)
+    (ex : 1000 ≤ k 10*holdTime k)
+    (fast : 1000*H ≤ k 10*transit k)
+    (slow : 1000*transit k*SlowCore.speed k E R*H ≤ 1)
+    (pool : 2*R*(k 6+k 7+k 5*R) ≤ H*E*(k 6+k 7)) :
+    Cut.ClassGlobal k m E R := by
+  exact transfer_either hk he hr hm hy unit load ex fast slow (.inl pool)
+
 end LowInput
 end Window
 end Rim
+#print axioms Rim.Window.LowInput.transfer_either
 #print axioms Rim.Window.LowInput.transfer_all_growth
 end
 end GlobalEnvZ.Crossing.Net.SlowCore.Boundary
