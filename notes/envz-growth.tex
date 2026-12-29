@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 75dbd4e6c3b90fc7efa5286798cd85f6d1f462fd/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 0979be883679050adae00946031cf50ce9c72a40/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -63,6 +63,8 @@ For arbitrary fixed positive totals and eight other rates, Lean verifies
 global asymptotic stability at every dilution when effective phosphate supply
 $CF/(D+F)$ is sufficiently small, without restrictions on the ratios among
 ATP capture $C$, dissociation $D$ and autophosphorylation $F$.
+One cutoff allows arbitrarily fast removal binding if the undiluted set
+point stays below a fixed ceiling less than total OmpR.
 For sufficiently slow effective phosphate transfer, Lean verifies global
 asymptotic stability with one cutoff across growth rates and protein totals.
 A planar argument allows independently fast nucleotide exchanges at fixed
@@ -151,9 +153,9 @@ allows independent perturbations of all nine throughout this interval. Both asso
 protein totals and growth remain free, subject to the closed threshold convention.
 Theorem~\ref{thm:lowinput} allows arbitrary fixed totals and relative speeds
 of all other steps when effective phosphate supply $CF/(D+F)$ is
-sufficiently small, even at high ATP occupancy. With removal binding adjusted
-to prescribe any undiluted free OmpR-P fraction in $(0,1)$,
-Theorem~\ref{thm:prescribedsupply} needs only low effective phosphate supply. Theorem~\ref{thm:fixedtarget} gives explicit cutoffs under additional
+sufficiently small, even at high ATP occupancy. One cutoff covers prescribed
+undiluted free OmpR-P fractions arbitrarily close to zero with no upper bound on
+removal binding (Corollary~\ref{thm:prescribedsupply}). Theorem~\ref{thm:fixedtarget} gives explicit cutoffs under additional
 rate comparisons. For arbitrary
 positive rates global convergence over the entire range of
 growth rates and totals remains open.
@@ -5675,7 +5677,7 @@ qualify. At zero dilution prescribe the totals and exclude the absorbing corner.
 
 More generally, with the other seven rates fixed, one
 \gc{lean/NetSlowCoreBoundaryWindowLowInputUnified.lean\#L18}{common cutoff}
-works for $0<k\le k_{\max}$ and $Y\le Y_{\max}<I$ for fixed ceilings.
+works for every $k>0$ with $Y\le Y_{\max}$ for any fixed $0<Y_{\max}<I$.
 \end{theorem}
 \begin{proof}
 Prove the uniform assertion. Put $\alpha=Q/B$ and $x=\min(C,F)/(D+F)$.
@@ -5684,7 +5686,7 @@ for sufficiently small $\rho>0$, then remove this restriction.
 
 \emph{Small ratio.} \gc{lean/NetSlowCoreBoundaryWindowLowInputChoice.lean\#L21}{Choose}
 $0<\varepsilon\le1$ with $(1+\varepsilon/9)Y_{\max}+\varepsilon E\le I$,
-then $0<\eta\le0.01$ with $1000\eta k_{\max}E\le N+O$ and $100\eta B\le A$, then $u>0$ so that
+then $0<\eta\le0.01$ with $4000\eta(N+3O)\le\min(N,O)$ and $100\eta B\le A$, then $u>0$ so that
 \[
  Q+2bu\le\eta J,\qquad (Q+2bu)(U+J)\le\eta b(\varepsilon E/2)J
 \]
@@ -5720,29 +5722,36 @@ give $(U+J)L_c\le br_*L_p+buM$ and $br_*L_p\le FL_t+UL_c+buM$.
 Since $FL_t\le QM$, cancellation and the initial two inequalities give
 $L_c,L_p\le\eta M$.
 
-Since \gc{lean/NetSlowCoreBoundaryWindowLowInputRow.lean\#L18}{$FC/(D+F+m)\le Q$},
-the \gc{lean/NetSlowCoreBoundaryWindowLowInputRow.lean\#L67}{balance observable}
-has ATP coefficient $0\le g\le F/(D+F)$ in both cases.
-Using also $L_t\le M$ gives $gL_t\le xM$. For $\alpha\le\eta$
-its deviation is therefore within $6\eta M$ of
-$-\Delta r-d'\Delta h$ for some $0\le d'\le1+\eta$. At its absolute peak,
+For $m\le2O$ set $s=1000\eta$. The
+\gc{lean/NetSlowCoreBoundaryWindowLowInputRow.lean\#L76}{balance observable}
+has ATP coefficient $0\le g\le F/(D+F)$ and removal coefficient $s\le d'\le1-s$.
+Indeed at zero growth $d'=\beta$. At positive growth the coefficient bound
+and \gc{lean/NetSlowCoreBoundaryWindowLowInputRow.lean\#L18}{$FC/(D+F+m)\le Q$}
+give $d'(N+O+m)\le O+Q$. Evaluating the linear balance with all $E$ in $h$
+gives $d'(N+O+m)\ge O-\eta m$. This algebraic evaluation requires only the
+sensor total. The choice of $\eta$ now gives both margins.
+
+Since $gL_t\le xM$ and $\alpha\le\eta$, the observable's deviation is within
+$6\eta M$ of $-\Delta r-d'\Delta h$. At its absolute peak,
 \[
  A_1\Delta r-B_1\Delta y+m(\Delta r-\Delta p)=0,\qquad
  A_1,B_1\ge0,\quad A_1+B_1+m>0.
 \]
 Regulator conservation puts $\Delta r,-\Delta y,\Delta r-\Delta p$ each within
-$H+2\eta M$ of $\Delta r+d'\Delta h$. Thus the latter has magnitude at most
-$H+2\eta M$ there and \gc{lean/NetSlowCoreBoundaryWindowLowInputWeight.lean\#L47}{$H+14\eta M$ everywhere}.
+$(1-s)H+2\eta M$ of $\Delta r+d'\Delta h$. Thus the latter has magnitude at most
+that bound there and \gc{lean/NetSlowCoreBoundaryWindowLowInputWeight.lean\#L47}{$(1-s)H+14\eta M$ everywhere}.
 At an absolute peak of $\Delta r-\Delta p$ we have
 $O\Delta h=F\Delta t+m(\Delta r-\Delta p)$. Orienting the peak positively
 gives $\Delta h\ge-\eta M$, hence
-\gc{lean/NetSlowCoreBoundaryWindowLowInputFree.lean\#L16}{$L_r\le H+18\eta M$}.
-At a peak of $|\Delta h|$,
+\gc{lean/NetSlowCoreBoundaryWindowLowInputFree.lean\#L16}{$L_r\le(1-s)H+18\eta M$}.
+For $m>2O$ the peak identity directly gives $L_r\le H/2+2\eta M$.
+Thus if $H>M/20$, in either case $L_r+L_c\le H$. At a peak of $|\Delta h|$,
 \[
  (N+O+m+ka)\Delta h=ky_*\Delta a-ka(\Delta r+\Delta c).
 \]
-Cancelling $kaH$ gives $(N+O+m)H\le[\eta(N+O+m)+19\eta kE]M$,
-so \gc{lean/NetSlowCoreBoundaryWindowLowInputFree.lean\#L48}{$H\le M/20$}.
+Cancelling $kaH$ yields $H\le\eta M$, a contradiction. Hence
+\gc{lean/NetSlowCoreBoundaryWindowLowInputFree.lean\#L72}{$H\le M/20$}
+without a bound on $k$.
 To bound ATP occupancy deviations, put $Z_0=\max|\Delta(a+h)|$.
 Sensor conservation at the ATP peak and the peak of $|\Delta(a+h)|$ give
 \gc{lean/NetSlowCoreBoundaryWindowLowInputRigid.lean\#L18}{coupled bounds}
@@ -5825,26 +5834,27 @@ each suffices.
 \begin{proof}
 Take $F\le qD/C$, $C\le qD/F$ or $D\ge CF/q$, respectively.
 \end{proof}
-\begin{theorem}[Prescribed output without a ratio condition]
+\begin{corollary}[Prescribed output arbitrarily close to zero]
 \label{thm:prescribedsupply}
 Fix positive totals and the seven positive rates other than $C,D,F,k$.
-For every closed interval $[y_-,y_+]\subset(0,I)$ there exists $q>0$ such
-that whenever $Q=CF/(D+F)\le q$, every
-\gc{lean/NetSlowCoreBoundaryWindowLowInputSupply.lean\#L37}{target $y_0$ in the interval}
+For any fixed $0<Y_{\max}<I$ there exists $q>0$ such that whenever
+$Q=CF/(D+F)\le q$, every
+\gc{lean/NetSlowCoreBoundaryWindowLowInputUnified.lean\#L68}{target $0<y_0\le Y_{\max}$}
 is realized as $Y$ by taking $k=AQ(N+O)/(BOy_0)$. The positive equilibrium
 is globally asymptotically stable at every dilution with the same conventions
 on starts and compact uniformity as in Theorem~\ref{thm:lowinput}.
-\end{theorem}
+\end{corollary}
 \begin{proof}
-Take $Y_{\max}=y_+$ and reduce $q$ until the prescribed $k$ at $y_-$
-is at most $k_{\max}$. Then apply Theorem~\ref{thm:lowinput}.
+Substitution gives $Y=y_0$, so the common cutoff applies for all these $k$.
 \end{proof}
 At a positive closed equilibrium $Ft_*/z_*=Q$ measures phosphate supply per
 unit free EnvZ. Scaling $C,D,F$ down together keeps $t_*/z_*=C/(D+F)$
 unchanged and potentially large, even at \gc{500_low_supply.md}{fixed removal kinetics}.
 Then $Y$ falls with $Q$. Matching removal binding to $Q$ instead preserves
 a \gc{499_joint_input.md}{nonzero undiluted target} even for $I<E$.
-The cutoff depends on the fixed parameters and any imposed ceilings.
+At fixed $Q$ increasing removal binding can drive $Y$ arbitrarily low
+\gc{501_unbounded_removal.md}{under the same cutoff}. The theorem concerns
+finite rates only. The cutoff depends on the fixed parameters and output ceiling.
 These results give no measured kinetic range, uniform relaxation time or
 guarantee that growth preserves the target.
 
@@ -24642,8 +24652,8 @@ ratios and unrestricted removal-complex dissociation. It gives no common adaptat
 
 Theorem~\ref{thm:lowinput} needs only low effective phosphate supply $Q=CF/(D+F)$
 at fixed totals and arbitrary fixed remaining kinetics, even at high ATP occupancy.
-With removal binding matched to $Q$, Theorem~\ref{thm:prescribedsupply} covers a whole
-interval of undiluted outputs.
+Corollary~\ref{thm:prescribedsupply} permits arbitrarily fast removal binding
+and arbitrarily small positive undiluted outputs under one supply cutoff.
 
 Changing inputs raise a separate question about memory. Theorem~\ref{thm:shared} gives agreement in all eight
 concentrations under shared changing growth and transfer kinetics when growth and delivery are sufficiently slow.
