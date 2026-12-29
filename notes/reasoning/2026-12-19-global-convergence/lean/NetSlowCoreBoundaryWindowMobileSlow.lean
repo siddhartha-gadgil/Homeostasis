@@ -15,8 +15,8 @@ variable {q M : ℝ} {w : Six}
 
 set_option maxHeartbeats 1600000 in
 theorem direction (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10)) M)
-    (slow : 10*(k 5*v 4) ≤ 17*(q+k 6*(q/k 7))) (hu : u ∈ S) (i : Bool) (sg : ∀ t : ℝ, |s*t| = |t|)
-    (top : (399/20-6*share k)*M ≤ s*row k i (u-v)) :
+    (slow : 20*(k 5*v 4) ≤ 39*(q+k 6*(q/k 7))) (hu : u ∈ S) (i : Bool) (sg : ∀ t : ℝ, |s*t| = |t|)
+    (top : (399/20-113/20*share k)*M ≤ s*row k i (u-v)) :
     0 < s*((u 0-v 0)+(u 7-v 7)) ∧ s*(k 5*v 4*(u 3-v 3)+k 5*u 3*(u 4-v 4)) ≤ 0 := by
   have scale {x y : ℝ} (h : |x| ≤ y) : -y ≤ s*x ∧ s*x ≤ y :=
     abs_le.mp ((sg _).le.trans h)
@@ -26,7 +26,7 @@ theorem direction (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10))
   have z := scale (atp d b slow hu).le
   have g := scale (b.small hu b.third.le)
   have upper := mul_le_mul_of_nonneg_right (share_bounds d).2 b.pos.le
-  have p : 4*M ≤ s*(-(u 3-v 3)) ∧ 4*M ≤ s*(-(u 3-v 3)-(u 5-v 5)) := by
+  have p : 47/10*M ≤ s*(-(u 3-v 3)) ∧ 47/10*M ≤ s*(-(u 3-v 3)-(u 5-v 5)) := by
     cases i <;> simp only [row,Pi.sub_apply,Bool.false_eq_true,↓reduceIte] at top <;>
       constructor <;> linarith only [c,l,top,b.pos,upper]
   have t := congrFun (d.core.totals u hu) 0
@@ -40,14 +40,14 @@ theorem direction (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10))
     have tt := mul_le_mul_of_nonneg_left z.2 (sub_nonneg.mpr (share_bounds d).2)
     have j := mul_le_mul_of_nonneg_left g.1 ht.le
     simp [coord] at j
-    have lower : (399/20-6*share k)*M - 11/5*M ≤
+    have lower : (399/20-113/20*share k)*M - 29/10*M ≤
         s*(adjust k (u-v)-(u 3-v 3)-(u 5-v 5)) := by
       cases i <;> simp only [row,Pi.sub_apply,Bool.false_eq_true,↓reduceIte] at top <;>
         linarith only [l,top,b.pos]
     simp only [adjust,Pi.sub_apply,share] at lower tt
     linarith only [lower,a.2,tt,neg,neg',j,mul_le_mul_of_nonneg_right lt b.pos.le,b.pos,
       congrArg (fun x => s*x) t,congrArg (fun x => s*x) e]
-  have y : s*(u 4-v 4) ≤ 110*M := by
+  have y : s*(u 4-v 4) ≤ 106*M := by
     simp [coord] at g
     linarith only [g.2,p.1,b.pos]
   have k1 := mul_pos (d.hk 5) (d.ref.hp.1 4)
@@ -57,11 +57,11 @@ theorem direction (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10))
 
 
 theorem row_decay (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10)) M)
-    (slow : 10*(k 5*v 4) ≤ 17*(q+k 6*(q/k 7))) (hu : u ∈ S) :
+    (slow : 20*(k 5*v 4) ≤ 39*(q+k 6*(q/k 7))) (hu : u ∈ S) :
     |coord (u-v) 1| < 21*M := by
   obtain ⟨z,hz,i,e,mx⟩ := peak_row d.core hu v
   by_contra! bad
-  have low : (399/20-6*share k)*M ≤ |row k i (z-v)| := by
+  have low : (399/20-113/20*share k)*M ≤ |row k i (z-v)| := by
     have j := mx u hu false
     have l := abs_sub (row k false (u-v)) (adjust k (u-v))
     rw [show row k false (u-v)-adjust k (u-v) = coord (u-v) 1 by
@@ -88,7 +88,7 @@ theorem row_decay (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10))
   cases i <;> simp only [Bool.false_eq_true,↓reduceIte] at r f <;>
     linarith only [f,l,j,r,loss]
 
-theorem slow_rigid (d : Data k m E R q S v) (hx : x ∈ S) (slow : 10*(k 5*v 4) ≤ 17*(q+k 6*(q/k 7))) :
+theorem slow_rigid (d : Data k m E R q S v) (hx : x ∈ S) (slow : 20*(k 5*v 4) ≤ 39*(q+k 6*(q/k 7))) :
     x = v := by
   by_contra ne
   obtain ⟨M,b,u,hu,i,top⟩ := witness d hx ne (Or.inl (rfl : (smallW ((q+m)/k 10)) = (smallW ((q+m)/k 10))))
@@ -100,7 +100,7 @@ theorem slow_rigid (d : Data k m E R q S v) (hx : x ∈ S) (slow : 10*(k 5*v 4) 
     rw [j] at t
     linarith only [a,t,(delivered d b slow hu).2,abs_add_le (coord (u-v) 1) (u 5-v 5)]
   · linarith only [a,t]
-  change |u 2-v 2| = M*6 at t
+  change |u 2-v 2| = M*(113/20) at t
   linarith only [t,atp d b slow hu]
 
 end Mobile

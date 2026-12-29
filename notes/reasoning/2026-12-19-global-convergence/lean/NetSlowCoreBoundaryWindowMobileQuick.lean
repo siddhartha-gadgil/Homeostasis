@@ -53,7 +53,7 @@ theorem central (d : Data k m E R q S v) (b : Bounds S v w M) (hu : u ∈ S)
     linarith only [r,mul_le_mul_of_nonneg_left h p.le,mul_le_mul_of_nonneg_left l q.le,
       mul_le_mul_of_nonneg_right z.adp b.pos.le,mul_nonneg d.hm b.pos.le,mul_pos p b.pos,mul_le_mul_of_nonneg_right z.release b.pos.le,mul_pos d.pq b.pos]
 
-theorem quick (d : Data k m E R q S v) (hx : x ∈ S) (fast : 17*(q+k 6*(q/k 7)) ≤ 10*(k 5*v 4)) :
+theorem quick (d : Data k m E R q S v) (hx : x ∈ S) (fast : 39*(q+k 6*(q/k 7)) ≤ 20*(k 5*v 4)) :
     x = v := by
   by_contra ne
   obtain ⟨M,b,u,hu,i,top⟩ := witness d hx ne (Or.inr (rfl : (largeW ((q+m)/k 10) (q/k 7)) = (largeW ((q+m)/k 10) (q/k 7))))

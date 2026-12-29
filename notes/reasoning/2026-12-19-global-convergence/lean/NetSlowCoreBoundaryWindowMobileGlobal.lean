@@ -14,7 +14,7 @@ open Excess Loose
 variable {q M : ℝ} {w : Six}
 
 theorem binding_free (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
-    (hr : Growth.Y k + 63*E ≤ R)
+    (hr : Growth.Y k + 25*E ≤ R)
     (a : 20*k 0 ≤ k 1) (B : 20*q ≤ k 1)
     (s : 2*k 2 ≤ k 3+k 4) (F : k 4 ≤ q)
     (J : 20*q ≤ k 7) (O : 20*q ≤ k 10) :
@@ -26,13 +26,13 @@ theorem binding_free (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
   apply Cut.class_global hk he pr hm (fun _ => hy)
   intro S c st x hx u hu
   have data := prepare h hm he hr c st (v := v) ⟨hp,tv⟩
-  rcases le_total (17*(q+k 6*(q/k 7))) (10*(k 5*v 4)) with fast|slow
+  rcases le_total (39*(q+k 6*(q/k 7))) (20*(k 5*v 4)) with fast|slow
   · exact (quick data hx fast).trans (quick data hu fast).symm
   exact (slow_rigid data hx slow).trans (slow_rigid data hu slow).symm
 
 /-- A scale-free comparison of ADP and ATP exchange and the two catalytic exits. -/
 theorem relative (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
-    (hr : Growth.Y k + 63*E ≤ R) (adp : 20*max (k 0) (k 4) ≤ k 1)
+    (hr : Growth.Y k + 25*E ≤ R) (adp : 20*max (k 0) (k 4) ≤ k 1)
     (atp : 2*k 2 ≤ k 3+k 4) (cat : 20*k 4 ≤ min (k 7) (k 10)) :
     Cut.ClassGlobal k m E R := by
   obtain ⟨j,o⟩ := le_min_iff.mp cat
