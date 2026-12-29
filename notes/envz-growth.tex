@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 9f9a0c1c8225ce9b867bc522bf0a72d225d26e22/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo d6de13f057a4a2d8394a4b35958871ffb33ae204/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5319,10 +5319,10 @@ above the closed set point. Both $bE$ and $kE$ can approach zero together, at th
 cost of increasing $I$ since $Y=A\alpha/(k\beta)$. This gives no uniform relaxation
 time or experimental calibration.
 
-\begin{theorem}[Independent binding speeds at large regulator reserve]
+\begin{theorem}[Unrestricted protein binding and dissociation at large regulator reserve]
 For positive rates and totals suppose some $\lambda>0$ satisfies
 \[
- \max(A,C,F,U)\le\lambda,\quad 2C\le D+F,\quad
+ \max(A,C,F)\le\lambda,\quad 2C\le D+F,\quad
  \min(B,J,O)\ge20\lambda .
 \]
 If $I\ge Y+63E$, the positive equilibrium is
@@ -5333,8 +5333,8 @@ growth prescribe the totals and exclude the absorbing corner.
 \end{theorem}
 \begin{proof}
 Set $g_0=br_*$ and $\rho=\lambda/O\le1/20$. For the six deviations above use the \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L69}{weights}
-$(23.2,21,110,110+3\rho,35,6)$ for $g_0\le1.7\lambda$ and
-$(11.2,12,110,110+3\rho,32,14.8)$ otherwise. Suppose $M>0$.
+$(23.2,21,110,110+3\rho,35,6)$ for $g_0J/(U+J)\le1.7\lambda$ and
+$(12-16\lambda/J,12,110,110+3\rho,32,14.8)$ otherwise. Suppose $M>0$.
 Now $r_*\ge60E$, so \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L62}{$60bp\le g_0$}.
 At equilibrium $Oh_*\le\lambda t_*$, $ka_*y_*\le\lambda t_*+Nh_*$
 and $19t_*\le a_*$. Thus \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L16}{$19ky_*\le\lambda+N\rho$},
@@ -5369,11 +5369,16 @@ The bracket is at most $-16.5\lambda H$, and $(1.14-\delta)16.5\lambda>(1.14)(u+
 contradicting the balance. The penalized maximum is therefore at most $73M$.
 Restoring the correction and penalty and interpolating between the endpoints gives
 \gc{lean/NetSlowCoreBoundaryWindowMobileControl.lean\#L48}{$|G|,|W|\le107M$}.
-The other three rows settle the \gc{lean/NetSlowCoreBoundaryWindowMobileQuick.lean\#L56}{fast case}.
+In the \gc{lean/NetSlowCoreBoundaryWindowMobileQuick.lean\#L56}{fast case}
+the $X$ row gains $16\lambda>14.8F$ and the ATP row is strict by $2C\le D+F$.
+The $V$ weight is at least $11.2$, so its binding terms contribute at most
+$-(11.2-98.8/60)g_0$, offsetting $16U\lambda/J+14.8F$
+since $g_0\ge1.7\lambda(1+U/J)$.
 
-For slower transfer a complex peak gives
-\gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L17}{$J|\Delta c|\le43.5\lambda M$},
-so $|V-X|=|\Delta c|<2.2M$. Put $L_z=\max|\Delta z|$ and $T_0=\max|T|$.
+For slower effective transfer a \gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L17}{complex peak}
+gives $(U+J)|\Delta c|\le(23.2+134/60)g_0M\le43.5\lambda(1+U/J)M$.
+Thus $J|\Delta c|\le43.5\lambda M$ and $|V-X|=|\Delta c|<2.2M$.
+Put $L_z=\max|\Delta z|$ and $T_0=\max|T|$.
 At their respective peaks, which need not coincide, the ATP and free sensor
 equations with $|\Delta a|\le|Z|+|H|\le166M$ give
 \[
@@ -5381,8 +5386,8 @@ equations with $|\Delta a|\le|Z|+|H|\le166M$ give
  (B+C+m)L_z\le209.5\lambda M+D T_0\le209.5\lambda M+C L_z .
 \]
 Cancelling $C L_z$ gives $L_z\le10.475M$, hence
-\gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L50}{$L_z<11.4M$} and
-\gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L95}{$T_0<6M$}.
+\gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L54}{$L_z<11.4M$} and
+\gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L99}{$T_0<6M$}.
 Set $\xi=\alpha A/(O+\alpha A)\le1/800$,
 $s=(1-\xi)(1-\tau)$ and $Q=(1-\xi)\alpha Z-sT-\xi G$.
 Then \gc{lean/NetSlowCoreBoundaryWindowMobileShift.lean\#L46}{$|Q|\le(1.05+6s)M$}.
@@ -5404,12 +5409,14 @@ a contradiction. Thus \gc{lean/NetSlowCoreBoundaryWindowMobileSlow.lean\#L17}{$Z
 Either active derivative is strictly negative, impossible at a peak.
 Hence $|X|<21M$ and $|V|<23.2M$, \gc{lean/NetSlowCoreBoundaryWindowMobileSlow.lean\#L91}{excluding all maxima}.
 \end{proof}
-The larger reserve removes direct restrictions on both association speeds.
-Neither \gc{478_atp_return.md}{ATP dissociation} nor
-\gc{479_removal_exit.md}{removal-complex dissociation} needs an upper bound.
-Increasing $N$ lowers the probability of dephosphorylation per binding event
-and raises $Y=A\alpha/(k\beta)$. Recheck the reserve as $N,D$ or $k$ changes.
-The factor $63$ is a sufficient model bound and gives no measured abundance or response time.
+The \gc{480_transfer_exit.md}{larger reserve} removes direct restrictions on
+$b,U,k,N$. Among chemical exits from the transfer complex the fraction delivering
+phosphate is $J/(U+J)$. Rapid dissociation can therefore require many encounters
+before transfer. Convergence gives no lower bound on response speed.
+The reserve depends on $Y=A\alpha/(k\beta)$, so changes in \gc{478_atp_return.md}{ATP release},
+removal binding or \gc{479_removal_exit.md}{removal-complex dissociation}
+require rechecking it. The factor $63$ is a sufficient model bound without
+experimental calibration.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
