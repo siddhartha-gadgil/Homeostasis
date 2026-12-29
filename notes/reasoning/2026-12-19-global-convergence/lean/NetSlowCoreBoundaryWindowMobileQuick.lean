@@ -14,7 +14,7 @@ open Excess Loose
 variable {q M : ℝ} {w : Six}
 
 theorem central (d : Data k m E R q S v) (b : Bounds S v w M) (hu : u ∈ S)
-    (which : w = (smallW ((q+m)/k 10)) ∨ w = (largeW ((q+m)/k 10) (q/k 7))) {i : Fin 6} (top : Top k m E R v u w M i) :
+    (tight : Narrow S v w M) (which : w = (smallW ((q+m)/k 10)) ∨ w = (largeW ((q+m)/k 10) (q/k 7))) {i : Fin 6} (top : Top k m E R v u w M i) :
     i ≠ 2 ∧ i ≠ 3 ∧ i ≠ 4 := by
   have a := direct d b hu top
   have z := d.kin
@@ -24,11 +24,11 @@ theorem central (d : Data k m E R q S v) (b : Bounds S v w M) (hu : u ∈ S)
   have yp := mul_pos (d.hk 8) (d.ref.hp.1 6)
   refine ⟨?_,?_,?_⟩ <;> intro hi <;> subst i
   · rcases le_total m (q/5) with low|high
-    · linarith only [(controlled d b low hu).1,top.1,b.pos,congrArg (M * ·) b.third]
+    · linarith only [(controlled d b tight low hu).1,top.1,b.pos]
     rcases which with rfl|rfl <;> norm_num [cost,smallW,largeW] at a <;>
       linarith only [a,high,z.phos,d.pq,cancel]
   · rcases le_total m (q/5) with low|high
-    · linarith only [(controlled d b low hu).2,top.1,b.pos,mul_le_mul_of_nonneg_left b.fourth b.pos.le]
+    · linarith only [(controlled d b tight low hu).2,top.1,b.pos,mul_le_mul_of_nonneg_left b.fourth b.pos.le]
     rcases which with rfl|rfl <;> norm_num [cost,smallW,largeW] at a <;>
       linarith only [a,high,z.phos,d.pq,p,d.out,mul_nonneg p gap.le,
         mul_nonneg d.hm gap.le,mul_pos (d.hk 9) gap,mul_pos yp gap,yp]
@@ -57,7 +57,7 @@ theorem quick (d : Data k m E R q S v) (hx : x ∈ S) (fast : 39*(q+k 6*(q/k 7))
     x = v := by
   by_contra ne
   obtain ⟨M,b,u,hu,i,top⟩ := witness d hx ne (Or.inr (rfl : (largeW ((q+m)/k 10) (q/k 7)) = (largeW ((q+m)/k 10) (q/k 7))))
-  obtain ⟨n2,n3,n4⟩ := central d b hu (Or.inr rfl) top
+  obtain ⟨n2,n3,n4⟩ := central d b hu (Or.inl (by norm_num [largeW])) (Or.inr rfl) top
   have a := direct d b hu top
   have z := d.kin
   fin_cases i <;> first | contradiction | norm_num [cost,largeW] at a

@@ -48,25 +48,18 @@ theorem share_bounds (d : Data k m E R q S v) : share k ∈ Icc (0:ℝ) 1 := by
 
 theorem corrected (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10)) M)
     (slow : 20*(k 5*v 4) ≤ 39*(q+k 6*(q/k 7))) (hu : u ∈ S) :
-    |adjust k (u-v)| ≤ (21/20+113/20*share k)*M ∧
-      ((60*k 0 ≤ k 1 ∧ 60*q ≤ k 1) → |adjust k (u-v)| ≤ 59/20*M) := by
+    |adjust k (u-v)| ≤ (21/20+93/20*share k)*M := by
   have p := scaled (Critical.coeff d.hk).1.le (Fast.ratio_le d.kin)
     (b.small hu b.fifth)
   change |ratio k * ((u 0-v 0)+(u 7-v 7))| ≤ 1/40*(35*M) at p
   obtain ⟨a,h⟩ := tilt_bounds d
   have f := scaled (show 0 ≤ 1-tilt k by linarith) (show 1-tilt k ≤ 1 by linarith) p
-  have j := scaled a.le h (b.small hu b.third.le)
+  have j := scaled a.le h (b.small hu b.third)
   change |tilt k*((u 4-v 4)-(u 3-v 3))| ≤ 1/800*(110*M) at j
-  have t := scaled (share_bounds d).1 le_rfl (atp d b slow hu).1.le
-  constructor
-  · simp only [adjust,share,Pi.sub_apply] at t ⊢
-    rw [abs_le]
-    constructor <;> linarith only [abs_le.mp f,abs_le.mp j,abs_le.mp t,b.pos]
-  intro h
-  have r := scaled (share_bounds d).1 (share_bounds d).2 ((atp d b slow hu).2 h).le
-  simp only [adjust,share,Pi.sub_apply] at r ⊢
+  have t := scaled (share_bounds d).1 le_rfl (atp d b slow hu).le
+  simp only [adjust,share,Pi.sub_apply] at t ⊢
   rw [abs_le]
-  constructor <;> linarith only [abs_le.mp f,abs_le.mp j,abs_le.mp r,b.pos]
+  constructor <;> linarith only [abs_le.mp f,abs_le.mp j,abs_le.mp t,b.pos]
 
 theorem peak_row (c : Core k m E R S) (hx : x ∈ S) (v : Species) :
     ∃ z ∈ S, ∃ i : Bool, row k i (velocity k m E R z) = 0 ∧

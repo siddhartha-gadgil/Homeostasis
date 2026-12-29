@@ -24,7 +24,7 @@ theorem delivered (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10))
     simp [velocity,envz_field] at eq t
     linarith only [eq,t]
   have p := b.small hz b.first
-  have g := b.small hz b.third.le
+  have g := b.small hz b.third
   have a : |z 3-v 3| ≤ 239/10*M := by rw [abs_sub_comm]; simpa [coord] using p
   have r : |z 4-v 4| ≤ 134*M := by
     simp [coord] at g
@@ -53,7 +53,7 @@ theorem delivered (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10))
 set_option maxHeartbeats 900000 in
 theorem nucleotide (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10)) M)
     (slow : 20*(k 5*v 4) ≤ 39*(q+k 6*(q/k 7))) (hu : u ∈ S) :
-    |u 1-v 1| < 56/5*M ∧ ((60*k 0 ≤ k 1 ∧ 60*q ≤ k 1) → |u 1-v 1| < 19/5*M) := by
+    |u 1-v 1| < 46/5*M := by
   obtain ⟨w,hw,mx⟩ := d.core.compact.exists_isMaxOn ⟨u,hu⟩
     (show Continuous (fun x : Species => |x 1-v 1|) by fun_prop).continuousOn
   obtain ⟨z,hz,eq,lim⟩ := at_extreme d.core hw (F := fun x => x 1)
@@ -64,8 +64,8 @@ theorem nucleotide (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10)
     simp [velocity,envz_field] at eq t
     linarith only [eq,t]
   have x := b.small hz b.fifth
-  have h := removal d b hz
-  have a : |z 0-v 0| ≤ 166*M := by
+  have h := removal_le d b hz (t := 70) (by norm_num [smallW]) (by norm_num)
+  have a : |z 0-v 0| ≤ 126*M := by
     simp [coord] at x
     rw [abs_le]
     constructor <;> linarith only [abs_le.mp x,abs_le.mp h]
@@ -90,22 +90,17 @@ theorem nucleotide (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10)
     (add_le_add (abs_add_le _ _) le_rfl))
   rw [abs_mul,abs_of_pos (d.hk 0),abs_mul,abs_of_pos (d.hk 3),
     abs_mul,abs_of_pos (d.hk 7)] at r
-  have cap : k 1*|u 1-v 1| ≤ (166*k 0+11599/200*q)*M := by
+  have cap : k 1*|u 1-v 1| ≤ (126*k 0+11599/200*q)*M := by
     linarith only [r,y,mul_le_mul_of_nonneg_left ((mx hu).trans lim) (d.hk 1).le,
     mul_le_mul_of_nonneg_left a (d.hk 0).le,(delivered d b slow hz).1,
       mul_nonneg d.hm (abs_nonneg (z 1-v 1))]
-  constructor
-  · apply lt_of_mul_lt_mul_left _ (d.hk 1).le
-    linarith only [cap,mul_le_mul_of_nonneg_right l.adp b.pos.le,
-      mul_le_mul_of_nonneg_right l.release b.pos.le,mul_pos d.pq b.pos]
-  intro extra
   apply lt_of_mul_lt_mul_left _ (d.hk 1).le
-  linarith only [cap,mul_le_mul_of_nonneg_right extra.1 b.pos.le,
-    mul_le_mul_of_nonneg_right extra.2 b.pos.le,mul_pos d.pq b.pos]
+  linarith only [cap,mul_le_mul_of_nonneg_right l.adp b.pos.le,
+    mul_le_mul_of_nonneg_right l.release b.pos.le,mul_pos d.pq b.pos]
 
 theorem atp (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10)) M)
     (slow : 20*(k 5*v 4) ≤ 39*(q+k 6*(q/k 7))) (hu : u ∈ S) :
-    |u 2-v 2| < 113/20*M ∧ ((60*k 0 ≤ k 1 ∧ 60*q ≤ k 1) → |u 2-v 2| < 19/10*M) := by
+    |u 2-v 2| < 93/20*M := by
   obtain ⟨z,hz,eq,lim⟩ := at_extreme d.core hu (F := fun x => x 2)
     (continuous_apply _) (fun _ _ a => hasDerivAt_pi.mp a 2) v
   have t := d.ref.hp.2 2
@@ -121,10 +116,7 @@ theorem atp (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10)) M)
       mul_le_mul_of_nonneg_right d.kin.select (abs_nonneg (u 2-v 2)),
       mul_nonneg d.hm (abs_nonneg (u 2-v 2))]
   have j := nucleotide d b slow hz
-  constructor
-  · linarith only [high,j.1,b.pos]
-  intro strong
-  linarith only [high,j.2 strong]
+  linarith only [high,j,b.pos]
 
 end Mobile
 

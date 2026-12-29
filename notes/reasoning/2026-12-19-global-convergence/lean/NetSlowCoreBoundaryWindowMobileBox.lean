@@ -22,7 +22,6 @@ structure Data (k : Nine.Rates) (m E R q : ℝ) (S : Set Species) (v : Species) 
   ref : Ref k m E R v
   reserve : Growth.Y k + 7*E ≤ R
   room : 13/2*E ≤ v 4
-  extra : 27/2*E ≤ v 4 ∨ (60*k 0 ≤ k 1 ∧ 60*q ≤ k 1)
   out : 39*(k 8*v 6) ≤ q+m+k 9*((q+m)/k 10)
 
 theorem Data.hk (d : Data k m E R q S v) : ∀ j, 0 < k j := d.kin.pos
@@ -35,8 +34,8 @@ structure Bounds (S : Set Species) (v : Species) (w : Six) (M : ℝ) : Prop wher
   second : w 1 ≤ 21
   sum0 : w 0+w 5 ≤ 30
   sum1 : w 1+w 5 ≤ 30
-  third : w 2 = 110
-  fourth : 110 ≤ w 3
+  third : w 2 ≤ 110
+  fourth : w 2 ≤ w 3
   fifth : w 4 ≤ 35
 theorem Bounds.small (b : Bounds S v w M) (hu : u ∈ S) {i : Fin 6} {t : ℝ} (h : w i ≤ t) :
     |coord (u-v) i| ≤ t*M := (b.limits _ hu i).trans (by
@@ -44,8 +43,8 @@ theorem Bounds.small (b : Bounds S v w M) (hu : u ∈ S) {i : Fin 6} {t : ℝ} (
   exact mul_le_mul_of_nonneg_left h b.pos.le)
 
 set_option maxHeartbeats 1200000 in
-theorem removal (d : Data k m E R q S v) (bnd : Bounds S v w M)
-    (hu : u ∈ S) : |u 7-v 7| ≤ 131*M := by
+theorem removal_le (d : Data k m E R q S v) (bnd : Bounds S v w M)
+    (hu : u ∈ S) {t : ℝ} (lim : w 2 ≤ t) (hi : 35 ≤ t) : |u 7-v 7| ≤ (21+t)*M := by
   have c := d.core
   have r := d.ref
   have hm := d.hm
@@ -71,14 +70,21 @@ theorem removal (d : Data k m E R q S v) (bnd : Bounds S v w M)
     rw [output r.tv (c.totals z hz)] at a
     simp [coord] at a ⊢
     linarith only [a]
-  have l := (abs_sub _ _).trans (add_le_add (bnd.small hz bnd.second) (bnd.small hz bnd.third.le))
+  have l := (abs_sub _ _).trans (add_le_add (bnd.small hz bnd.second) (bnd.small hz lim))
   have j := congrArg abs row
   rw [abs_mul,abs_of_pos p] at j
   have f := j.le.trans (abs_add_le _ _)
   rw [abs_mul,abs_of_pos b,abs_mul,abs_of_nonneg g] at f
   apply le_of_mul_le_mul_left _ p
-  linarith only [f,mul_le_mul_of_nonneg_left l g,mul_le_mul_of_nonneg_left x b.le,
+  have th := mul_le_mul_of_nonneg_right hi mn
+  linarith only [mul_le_mul_of_nonneg_left th (hk 9).le,mul_le_mul_of_nonneg_left th (hk 10).le,
+    mul_le_mul_of_nonneg_left th hm,mul_le_mul_of_nonneg_left th b.le,
+    f,mul_le_mul_of_nonneg_left l g,mul_le_mul_of_nonneg_left x b.le,
     mul_nonneg (hk 9).le mn,mul_nonneg (hk 10).le mn,mul_nonneg hm mn,mul_nonneg b.le mn]
+
+theorem removal (d : Data k m E R q S v) (b : Bounds S v w M)
+    (hu : u ∈ S) : |u 7-v 7| ≤ 131*M := by
+  linarith only [removal_le d b hu b.third (by norm_num)]
 
 set_option maxHeartbeats 1200000 in
 theorem distance_to_tilt (box : Bounds S v w M) (hu : u ∈ S)
@@ -110,6 +116,58 @@ theorem distance_to_tilt (box : Bounds S v w M) (hu : u ∈ S)
   have el : L+|coord (u-v) 5| = 30*M := by unfold L; ring
   rw [eq,abs_le]
   constructor <;> linarith only [e,j,y,x,bnd,el,box.pos]
+
+def Narrow (S : Set Species) (v : Species) (w : Six) (M : ℝ) :=
+  w 2 = 110 ∨ (w 2 = 70 ∧ w 5 ≤ 113/20 ∧ ∀ z ∈ S, |z 5-v 5| ≤ 3*M)
+
+def budget (w : Six) (a M : ℝ) := if w 2 = 110 then 74*M else (59-24*a)*M
+
+def offset (v u : Species) (j a b g n σ : ℝ) :=
+  σ*(form j a b g n u-form j a b g n v+coord (u-v) 2+j*(u 7-v 7))
+
+set_option maxHeartbeats 1800000 in
+theorem shift_budget (box : Bounds S v w M) (tight : Narrow S v w M) (hu : u ∈ S)
+    (tv : envzCons v = ![E,R]) (tu : envzCons u = ![E,R])
+    (j : ℝ) {a b g n σ : ℝ} (hs : |σ| = 1)
+    (p : a ∈ Icc 0 1) (q : b ∈ Icc 0 1) (t : g ∈ Icc 0 1) (s : n ∈ Icc 0 (1/20)) (ba : b ≤ a) :
+    let L := offset v u j a b g n σ+budget w a M
+    3*M ≤ L ∧ σ*coord (u-v) 0+3*M ≤ L ∧ σ*coord (u-v) 1+19*M ≤ L ∧
+    L ≤ (w 2-33/10)*M := by
+  have r : |coord (u-v) 0| ≤ 24*M := box.small hu (box.first.trans (by norm_num : (239/10:ℝ) ≤ 24))
+  have f := box.small hu box.second
+  have sg (x : ℝ) : |σ*x| = |x| := by rw [abs_mul,hs,one_mul]
+  have vr := abs_le.mp ((sg _).le.trans r)
+  have xf := abs_le.mp ((sg _).le.trans f)
+  dsimp only [offset,budget]
+  rcases tight with wide|⟨wide,wt,lim⟩
+  · rw [ite_eq_left wide,wide]
+    have l := distance_to_tilt box hu tv tu j p q t s ba
+    have y := abs_le.mp ((sg _).le.trans l)
+    refine ⟨?_,?_,?_,?_⟩ <;> linarith only [vr,xf,y,box.pos]
+  rw [ite_eq_right (by rw [wide]; norm_num),wide]
+  have h := output tv tu
+  have eq : form j a b g n u-form j a b g n v+coord (u-v) 2+j*(u 7-v 7) =
+      (a-b)*coord (u-v) 1+b*coord (u-v) 0+g*coord (u-v) 5-n*coord (u-v) 4 := by
+    simp [coord,form] at h ⊢
+    linarith only [h]
+  have dc : |coord (u-v) 0-coord (u-v) 1| ≤ 3*M := by simpa [coord] using lim u hu
+  have diff := abs_le.mp ((sg _).le.trans dc)
+  have j₁ := abs_le.mp ((sg _).le.trans (scaled s.1 s.2 (box.small hu box.fifth)))
+  have j₂ := abs_le.mp ((sg _).le.trans (scaled t.1 t.2 (box.small hu wt)))
+  have am := mul_le_mul_of_nonneg_right p.2 box.pos.le
+  have bm := mul_le_mul_of_nonneg_right ba box.pos.le
+  have u₁ := mul_le_mul_of_nonneg_left xf.1 (sub_nonneg.mpr ba)
+  have u₂ := mul_le_mul_of_nonneg_left xf.2 (sub_nonneg.mpr ba)
+  have v₁ := mul_le_mul_of_nonneg_left vr.1 q.1
+  have v₂ := mul_le_mul_of_nonneg_left vr.2 q.1
+  rw [eq]
+  refine ⟨?_,?_,?_,?_⟩
+  · linarith only [am,bm,u₁,v₁,j₁,j₂,box.pos]
+  · linarith only [mul_le_mul_of_nonneg_left vr.2 (sub_nonneg.mpr p.2),
+      mul_le_mul_of_nonneg_left diff.2 (sub_nonneg.mpr ba),am,mul_nonneg q.1 box.pos.le,j₁,j₂,box.pos]
+  · linarith only [mul_le_mul_of_nonneg_left xf.2 (sub_nonneg.mpr p.2),
+      mul_le_mul_of_nonneg_left diff.1 q.1,am,bm,j₁,j₂,box.pos]
+  linarith only [u₂,v₂,j₁,j₂,bm,box.pos]
 
 end Mobile
 

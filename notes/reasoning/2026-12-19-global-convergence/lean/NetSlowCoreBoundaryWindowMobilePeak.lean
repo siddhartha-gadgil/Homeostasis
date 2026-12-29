@@ -37,18 +37,14 @@ theorem spare (h : Fast.Comparisons k q) (hm : 0 ≤ m)
     mul_le_mul_of_nonneg_right (Fast.ratio_le h) (add_pos (n 0) (n 7)).le]
 
 theorem prepare (h : Fast.Comparisons k q) (hm : 0 ≤ m) (he : 0 < E)
-    (hr : Growth.Y k + 7*E ≤ R)
-    (extra : Growth.Y k + 14*E ≤ R ∨ (60*k 0 ≤ k 1 ∧ 60*q ≤ k 1)) (c : Core k m E R S)
+    (hr : Growth.Y k + 7*E ≤ R) (c : Core k m E R S)
     (st : m = 0 → ∀ u ∈ S, 0 < Critical.W k u) (r : Ref k m E R v) :
     Data k m E R q S v := by
   have hk := h.pos
   have n := r.hp.1
   obtain ⟨t,_,_,y,oh,_,_⟩ := Fast.raw_flux h hm r.hp
   have res := spare h hm r
-  refine ⟨h,he,hm,c,st,r,hr,by linarith only [hr,res],?_,?_⟩
-  · rcases extra with a|a
-    · exact Or.inl (by linarith only [a,res])
-    exact Or.inr a
+  refine ⟨h,he,hm,c,st,r,hr,by linarith only [hr,res],?_⟩
   have pos := add_pos_of_pos_of_nonneg h.scale hm
   have id := mul_div_cancel₀ (q+m) (hk 10).ne'
   apply le_of_mul_le_mul_right _ (mul_pos h.scale (n 2))
@@ -125,7 +121,7 @@ theorem donor_flux (d : Data k m E R q S v) (hu : u ∈ S) :
   unfold s at fl l r
   linarith only [j,fl,mul_le_mul_of_nonneg_right l d.he.le,mul_le_mul_of_nonneg_right r d.he.le]
 
-def smallW (ρ : ℝ) : Six := ![239/10,21,110,110+3*ρ,35,113/20]
+def smallW (ρ : ℝ) : Six := ![239/10,21,70,70+3*ρ,35,113/20]
 def largeW (ρ η : ℝ) : Six := ![27/2-82/5*η,27/2,110,110+3*ρ,349/10,81/5]
 
 theorem witness (d : Data k m E R q S v) (hx : x ∈ S) (ne : x ≠ v)

@@ -39,17 +39,18 @@ def rate (δ A B C D V X G H Z m l : ℝ) :=
   -A*(G-V)-m*G+l*B*(X-G-H)+(l-δ)*(C*Z-D*H)
 
 theorem bottom (f : Frame q M m δ A B C D V X G H Z)
+    {L : ℝ} (floor : 3*M ≤ L) (donor : V+3*M ≤ L)
     (hit : δ*H ≤ -(δ*(2*M)))
-    (eq : rate δ A B C D V X G H Z m 0 = 0) : G ≤ 24*M := by
+    (eq : rate δ A B C D V X G H Z m 0 = 0) : G ≤ L := by
   by_contra! gt
-  have neg : 0 < (A+m+δ*q)*(G-24*M) := by
+  have neg : 0 < (A+m+δ*q)*(G-L) := by
     have pos : 0 < A+m+δ*q := by
       rcases f.dp.eq_or_lt with h|h
       · simpa [← h] using f.strict
       exact add_pos_of_nonneg_of_pos (add_nonneg f.ap f.growth) (mul_pos h f.scale)
     exact mul_pos pos (sub_pos.mpr gt)
   have drift : 0 ≤ A*(G-V)+m*G := add_nonneg
-    (mul_nonneg f.ap (sub_nonneg.mpr (f.donor.trans gt.le)))
+    (mul_nonneg f.ap (sub_nonneg.mpr (by linarith [f.size])))
     (mul_nonneg f.growth (by linarith [f.size]))
   unfold rate at eq
   have a := abs_le.mp (scaled f.cp f.out f.bound)
@@ -61,7 +62,8 @@ theorem bottom (f : Frame q M m δ A B C D V X G H Z)
     have p := mul_pos (mul_pos (lt_of_le_of_ne f.dp (Ne.symm h)) f.scale) f.size
     linarith only [eq,drift,b,c,d,p]
   rw [z] at neg eq
-  linarith only [eq,neg,mul_le_mul_of_nonneg_left f.donor f.ap,mul_nonneg f.growth f.size.le]
+  linarith only [eq,neg,mul_le_mul_of_nonneg_left donor f.ap,mul_nonneg f.ap f.size.le,
+    mul_le_mul_of_nonneg_left floor f.growth,mul_nonneg f.growth f.size.le]
 end Mobile
 
 end Window

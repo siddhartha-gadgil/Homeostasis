@@ -17,14 +17,14 @@ set_option maxHeartbeats 1600000 in
 theorem direction (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10)) M)
     (slow : 20*(k 5*v 4) ≤ 39*(q+k 6*(q/k 7))) (hu : u ∈ S) (i : Bool) (sg : ∀ t : ℝ, |s*t| = |t|)
     (hx : x ∈ S) (raw : 21*M ≤ s*row k i (u-v)+|adjust k (x-v)|)
-    (top : (399/20-113/20*share k)*M ≤ s*row k i (u-v)) :
+    (top : (399/20-93/20*share k)*M ≤ s*row k i (u-v)) :
     0 < s*((u 0-v 0)+(u 7-v 7)) ∧ s*(if i then k 5*v 4*(u 3-v 3)+k 5*u 3*(u 4-v 4) else 0) ≤ 0 := by
   have scale {x y : ℝ} (h : |x| ≤ y) : -y ≤ s*x ∧ s*x ≤ y :=
     abs_le.mp ((sg _).le.trans h)
   have l := scale (delivered d b slow hu).2.le
-  have a := scale (nucleotide d b slow hu).1.le
-  have z := scale (atp d b slow hu).1.le
-  have g := scale (b.small hu b.third.le)
+  have a := scale (nucleotide d b slow hu).le
+  have z := scale (atp d b slow hu).le
+  have g := scale (b.small hu (i := 2) (t := 70) (by norm_num [smallW]))
   have t := congrFun (d.core.totals u hu) 0
   have e := congrFun d.ref.tv 0
   simp [envzCons] at t e
@@ -36,7 +36,7 @@ theorem direction (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10))
     have tt := mul_le_mul_of_nonneg_left z.2 (sub_nonneg.mpr (share_bounds d).2)
     have j := mul_le_mul_of_nonneg_left g.1 ht.le
     simp [coord] at j
-    have lower : (399/20-113/20*share k)*M - 29/10*M ≤
+    have lower : (399/20-93/20*share k)*M - 29/10*M ≤
         s*(adjust k (u-v)-(u 3-v 3)-(u 5-v 5)) := by
       cases i <;> simp only [row,Pi.sub_apply,Bool.false_eq_true,↓reduceIte] at top <;>
         linarith only [l,top,b.pos]
@@ -53,17 +53,10 @@ theorem direction (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10))
   have k1 := mul_pos (d.hk 5) (d.ref.hp.1 4)
   have k2 := mul_nonneg (d.hk 5).le (nn 3)
   simp [coord] at g
-  rcases d.extra with big|tight
-  · have p : 38/5*M ≤ s*(-(u 3-v 3)) := by
-      linarith only [raw,scale (corrected d b slow hu).1,(corrected d b slow hx).1,
-        mul_le_mul_of_nonneg_right (share_bounds d).2 b.pos.le]
-    have y : s*(u 4-v 4) ≤ 512/5*M := by linarith only [g.2,p]
-    have bp := mul_le_mul_of_nonneg_left (show 27/2*u 3 ≤ v 4 by linarith only [ue,big]) (d.hk 5).le
-    linarith only [mul_le_mul_of_nonneg_left y k2,mul_le_mul_of_nonneg_left p k1.le,
-      mul_le_mul_of_nonneg_right bp b.pos.le,mul_pos k1 b.pos]
-  have p : 15*M ≤ s*(-(u 3-v 3)) := by
-    linarith only [raw,scale ((corrected d b slow hu).2 tight),(corrected d b slow hx).2 tight,b.pos]
-  have y : s*(u 4-v 4) ≤ 95*M := by linarith only [g.2,p]
+  have p : 19/2*M ≤ s*(-(u 3-v 3)) := by
+    linarith only [raw,scale (corrected d b slow hu),corrected d b slow hx,
+      mul_le_mul_of_nonneg_right (share_bounds d).2 b.pos.le,b.pos]
+  have y : s*(u 4-v 4) ≤ 61*M := by linarith only [g.2,p,b.pos]
   have bp := mul_le_mul_of_nonneg_left (show 13/2*u 3 ≤ v 4 by linarith only [ue,d.room]) (d.hk 5).le
   linarith only [mul_le_mul_of_nonneg_left y k2,mul_le_mul_of_nonneg_left p k1.le,
     mul_le_mul_of_nonneg_right bp b.pos.le,mul_pos k1 b.pos]
@@ -79,8 +72,8 @@ theorem row_decay (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10))
     rw [show row k false (u-v)-adjust k (u-v) = coord (u-v) 1 by
       simp [row,coord]; ring] at l
     linarith only [bad,j,l]
-  have low : (399/20-113/20*share k)*M ≤ |row k i (z-v)| := by
-    linarith only [raw,(corrected d b slow hu).1]
+  have low : (399/20-93/20*share k)*M ≤ |row k i (z-v)| := by
+    linarith only [raw,corrected d b slow hu]
   let s : ℝ := if 0 ≤ row k i (z-v) then 1 else -1
   have sg (t : ℝ) : |s*t| = |t| := by unfold s; split <;> simp
   have sign : s*row k i (z-v) = |row k i (z-v)| := by
@@ -106,7 +99,11 @@ theorem slow_rigid (d : Data k m E R q S v) (hx : x ∈ S) (slow : 20*(k 5*v 4) 
     x = v := by
   by_contra ne
   obtain ⟨M,b,u,hu,i,top⟩ := witness d hx ne (Or.inl (rfl : (smallW ((q+m)/k 10)) = (smallW ((q+m)/k 10))))
-  obtain ⟨n2,n3,n4⟩ := central d b hu (Or.inl rfl) top
+  have tight : Narrow S v (smallW ((q+m)/k 10)) M := by
+    refine Or.inr ⟨by norm_num [smallW],by norm_num [smallW],?_⟩
+    intro z hz
+    linarith only [(delivered d b slow hz).2,b.pos]
+  obtain ⟨n2,n3,n4⟩ := central d b hu tight (Or.inl rfl) top
   have t := top.1
   have a := row_decay d b slow hu
   fin_cases i <;> first | contradiction | norm_num [smallW] at t
@@ -115,7 +112,7 @@ theorem slow_rigid (d : Data k m E R q S v) (hx : x ∈ S) (slow : 20*(k 5*v 4) 
     linarith only [a,t,(delivered d b slow hu).2,abs_add_le (coord (u-v) 1) (u 5-v 5)]
   · linarith only [a,t]
   change |u 2-v 2| = M*(113/20) at t
-  linarith only [t,(atp d b slow hu).1]
+  linarith only [t,atp d b slow hu,b.pos]
 
 end Mobile
 
