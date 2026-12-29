@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo e5f931b93deec58a772f6cb5527aef1dde6e44ac/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo d9e8db36682bec7c7970b2a856e2695a40ec8d67/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\closedproof}[2]{\href{\repo 907613c93b31b8c871be089c7456ead362fac3bf/notes/reasoning/2026-12-19-global-convergence/#1}{#2}}
@@ -13542,6 +13542,67 @@ the tests, while the alternative through successful capture depends on $E+I$.
 The occupancy restriction remains substantial. At a positive closed equilibrium
 $h_*/a_*=1/(OP)\le1/1000$. This sufficient condition has no experimental
 calibration.
+
+\begin{theorem}[A midpoint comparison at arbitrary removal occupancy]
+Keep $Q,P,T,\eta$ of Theorem~\ref{thm:freetransfer}. Put
+$G=2+Q/B+\beta$, $H=\max\{8,16/(OP)\}$ and $S=(2+H)\eta$.
+For positive rates and totals the two conditions
+\[
+ 100G(T+1/O)S\le1,\qquad 16GkPSE\le N+O
+\]
+give the \gc{lean/NetSlowCoreBoundaryWindowLowInputMidpointGlobal.lean\#L51}{same global asymptotic stability}
+at every dilution, with the same initial conditions, compact attraction
+and requirement $I>Y$ at zero dilution.
+\end{theorem}
+Here $h_*/a_*=1/(OP)$ at zero dilution has no prescribed upper bound.
+Instead, at fixed sensor and removal kinetics the second inequality limits
+the scale $\eta E$, permitting sensor dosage to grow inversely with transfer
+speed. Using $J$ for $\eta$ eliminates the regulator total and transfer
+association and dissociation rates from both tests. This
+\gc{517_midpoint_transfer.md}{explicit cutoff} concerns a parameter bound
+on delivery capacity. It provides no estimate of actual cellular flux.
+
+\begin{proof}
+For $m\ge H\eta$ use the first test of Theorem~\ref{thm:directedgrowth}.
+Indeed \gc{lean/NetSlowCoreBoundaryWindowLowInputMidpointCost.lean\#L20}{$m+(F+m)C/(D+F+m)\le Q(1+mT)$}.
+Using $AQ=B/P$, $16\eta\le mPO$, $1600T\eta\le PO$ and
+$1000G(T+1/O)\eta\le1$ in the expanded left side gives the
+\gc{lean/NetSlowCoreBoundaryWindowLowInputMidpointHigh.lean\#L21}{required inequality}.
+
+For $m\le H\eta$ adjoin equilibrium to the core and set
+$L=\max J|\Delta c|$, $U_y=\max|\Delta y|$, $B_0=N+O$.
+The \gc{lean/NetSlowCoreBoundaryWindowLowInputMidpointSupply.lean\#L32}{supply estimates}
+give $L\le\eta E$, $a_*\le P(\eta+m)E$ and $Z_*\le(T+1/O)(\eta+m)E$.
+Thus $W_*\le E+I$, whence $y_*\le Y$, and
+\gc{lean/NetSlowCoreBoundaryWindowLowInputMidpointWindow.lean\#L29}{$16Gk(a_*+PL)\le B_0$}.
+At either \gc{lean/NetSlowCoreBoundaryWindowLowInputMidpointSpan.lean\#L62}{signed $h$ peak},
+$s\Delta a\le PL$. Since $\Delta(ay)=y\Delta a+a_*\Delta y$,
+$y\le Y+U_y$ and $kYP=B_0/O$, the $h$ balance followed by the other
+three signed comparisons bounds all four
+\gc{lean/NetSlowCoreBoundaryWindowLowInputMidpointSwing.lean\#L43}{cumulative deviations} by
+\[
+ d=(T+1/O)L+k(a_*+PL)U_y/B_0 .
+\]
+If $U_y\le8Gd$, as closed reconstruction implies at $m=0$, then
+$d\le2(T+1/O)L$. Otherwise take $s\Delta y(u)=U_y$ and put
+$y_0=\min\{Y,(y(u)+y_*)/2\}$. In the preceding output comparison take
+$\theta=y_0/Y$. We have $|V-\Delta y|\le Gd$ and the
+\gc{lean/NetSlowCoreBoundaryWindowLowInputMidpointRate.lean\#L20}{identity}
+\[
+ V'=(1-\theta)J\Delta c-k\beta[a(y-y_0)+a_*(y_0-y_*)]-mV .
+\]
+At a maximum of $sV$, $sV>0$ and $s\Delta y>U_y/2$.
+Both bracketed terms have nonnegative signed value, excluding $\theta=1$.
+Thus $y_0$ is the actual midpoint, giving
+\gc{lean/NetSlowCoreBoundaryWindowLowInputMidpointPeak.lean\#L21}{$U_y\le2Y$ and $k\beta a_*U_y\le2L$}.
+The equilibrium pool $a_*$ supplies damping even if $a$ becomes scarce elsewhere.
+Substitution yields \gc{lean/NetSlowCoreBoundaryWindowLowInputMidpointSensor.lean\#L21}{$d\le5(T+1/O)L$}.
+Since $1000G(T+1/O)\eta\le1$, this suffices for the preceding
+\gc{lean/NetSlowCoreBoundaryWindowLowInputMidpointRead.lean\#L20}{signed maxima}
+or \gc{lean/NetSlowCoreBoundaryWindowLowInputMidpointCross.lean\#L45}{transfer peak comparison},
+and for closed reconstruction. Thus the
+\gc{lean/NetSlowCoreBoundaryWindowLowInputMidpointCore.lean\#L21}{core collapses}.
+\end{proof}
 
 \Needspace{15\baselineskip}
 \subsection*{A dilution bound independent of phosphate removal}
