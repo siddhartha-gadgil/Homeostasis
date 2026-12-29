@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo aa179af7efe86587107e935a21d344b6f537aa3e/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 977f5832a52c7dee7f76b368bd4aa049eed12a55/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5332,35 +5332,35 @@ at fixed parameters. At positive growth allow all nonnegative starts. At zero
 growth prescribe the totals and exclude the absorbing corner.
 \end{theorem}
 \begin{proof}
-Set $g_0=br_*$ and $\rho=(F+m)/O$. For the six deviations above use the \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L200}{weights}
+Set $g_0=br_*$ and $\rho=(F+m)/O$. For the six deviations above use the \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L226}{weights}
 $(23.9,21,70,70+3\rho,35,5.65)$ for $g_0J/(U+J)\le1.95F$ and
 $(13.5-16.4F/J,13.5,110,110+3\rho,34.9,16.2)$ otherwise. Suppose $M>0$.
 
-At a peak of $t$, $2t\le z$, hence \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L60}{$t\le E/3$} everywhere.
+At a peak of $t$, $2t\le z$, hence \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L82}{$t\le E/3$} everywhere.
 Since $c_*,h_*\le t_*/20$, conservation gives
-\gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L16}{$r_*\ge I-Y-E/20$} if $y_*\le Y$.
+\gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L61}{$r_*\ge I-Y-E/20$} if $y_*\le Y$.
 Otherwise the drift of $S$ with $d=\beta$ forces $E+I\le S_*\le E+r_*+E/40+h_*$.
 At a minimum of $r-p$ transfer cancels, giving $0=Oh-Ft+m(I-r+p)$ and $20h\le t$.
 Thus $I-Y\le S=E+r-p+\alpha(a+h)-(1-\tau)t+\beta h$ implies
-\gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L121}{$r-p\ge I-Y-1.05E$} on the core.
+\gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L146}{$r-p\ge I-Y-1.05E$} on the core.
 
 For any constant $0<s_0\le br$ throughout the core, maximize $(U+s_0+J)p+(U+s_0)c$.
 Its derivative there is at most $(U+s_0+J)FE/3-Js_0(p+c)$ and the maximizing
-$p+c$ bounds $p$ everywhere. Thus \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L129}{$3Js_0p\le(U+s_0+J)FE$}.
+$p+c$ bounds $p$ everywhere. Thus \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L155}{$3Js_0p\le(U+s_0+J)FE$}.
 Write $Q_0=F(1+U/J)$. If $I\ge Y+7E$, take $s_0=4.5bE\le g_0$ to get
-\gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L150}{$13.5bp\le Q_0+g_0/20$}.
+\gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L176}{$13.5bp\le Q_0+g_0/20$}.
 The other reserve condition gives $br\ge3Q_0$ and
-\gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L166}{$g_0\ge bE+3Q_0$}.
+\gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L192}{$g_0\ge bE+3Q_0$}.
 Taking $s_0=3Q_0$ gives $180p\le23E$, hence
-\gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L181}{$180bp\le23(g_0-3Q_0)$}.
-Thus \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L172}{slow transfer} ($g_0\le1.95Q_0$) requires the first alternative.
+\gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L207}{$180bp\le23(g_0-3Q_0)$}.
+Thus \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L198}{slow transfer} ($g_0\le1.95Q_0$) requires the first alternative.
 
 At equilibrium $2t_*\le z_*$, $Bz_*=Aa_*+m(a_*+h_*)$ and
 $(O+m)h_*\le F t_*$. With $P=\max(A,F)$ this gives
 $40Pt_*\le(A+m)a_*+Ft_*$, hence
 \gc{lean/NetSlowCoreBoundaryWindowFastFlux.lean\#L16}{$39F t_*\le(F+m)a_*$}.
 Since $ka_*y_*\le F t_*+Nh_*$,
-\gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L44}{$39ky_*\le F+m+N\rho$}.
+\gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L66}{$39ky_*\le F+m+N\rho$}.
 For slower effective transfer a \gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L17}{complex peak}
 gives $(U+J)|\Delta c|\le(23.9g_0+134bp)M\le57.995F(1+U/J)M$.
 Thus $J|\Delta c|\le57.995F M$ and $|V-X|=|\Delta c|<2.9M$.
@@ -5460,46 +5460,72 @@ require rechecking it. The \gc{481_atp_scale.md}{relative bound} $2C\le D+F$ all
 release to be arbitrarily fast compared with both catalytic exits. The rates
 are fixed in time, so this does not address adaptation to fluctuating ATP.
 
-\begin{theorem}[Less OmpR than EnvZ]
-Under the same three rate comparisons, the preceding global stability conclusions
+\begin{theorem}[A variable OmpR reserve]
+For positive rates and totals let $0<\varepsilon\le1$. The preceding
+\gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L47}{global stability conclusions}
 hold at every dilution if
-\gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L42}{$I\ge(10/9)Y+E/2+4F/b_{\rm eff}$}.
-In particular, for $Y\le0.09E$ and $b_{\rm eff}E\ge20F$,
-\gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L74}{$I\ge0.8E$ suffices}.
+\[
+ \varepsilon B\ge20\max(A,F),\quad D+F\ge2C,\quad
+ \varepsilon\min(J,O)\ge20F,\quad
+ I\ge(1+\varepsilon/9)Y+\varepsilon E/2+4F/(\varepsilon b_{\rm eff}).
+\]
+In particular, at \gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L84}{$\varepsilon=1$}
+with $Y\le0.09E$ and $b_{\rm eff}E\ge20F$,
+\gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L94}{$I\ge0.8E$ suffices}.
 \end{theorem}
 \begin{proof}
+Here $\alpha\le\varepsilon/40$ and $\alpha A\le\varepsilon F/40$.
 Let $P_{\max}$ be the core maximum of the
 \gc{lean/NetSlowCoreBoundaryWindowMobileCarry.lean\#L16}{weighted pool}
 \[
- P=p+\left(1-\frac{J}{10(U+J)}\right)c+2(1-\tau+\alpha)t+2\alpha z.
+ P=p+\left(1-\frac{\varepsilon J}{10(U+J)}\right)c+2(1-\tau+\alpha)t+2\alpha z.
 \]
-Minimize $S$ with $d=0.9\beta$. If its minimum is below $E+I$, the drift gives
-$y\le10Y/9$ and $Oh/10\le\alpha Aa\le FE/40$, hence $h\le E/80$ there.
-Since $P\ge p+0.9c+(1-\tau)t$, in either case
-\gc{lean/NetSlowCoreBoundaryWindowMobileStore.lean\#L35}{$S\ge E+I-10Y/9-P_{\max}-9E/80$}.
-At the minimum of $r-p$ use $20h\le t\le E/3$ as above. Thus throughout the core
-\gc{lean/NetSlowCoreBoundaryWindowMobileCarry.lean\#L54}{$r-p\ge I-10Y/9-P_{\max}-0.16E$}.
+Minimize $S$ with $d=(1-\varepsilon/10)\beta$. If its minimum is below $E+I$,
+the \gc{lean/NetSlowCoreBoundaryWindowMobileStore.lean\#L53}{drift} gives
+$y\le(1+\varepsilon/9)Y$ and $80h\le\varepsilon E$ there.
+Since $P\ge p+(1-\varepsilon/10)c+(1-\tau)t$, in either case
+$S\ge E+I-(1+\varepsilon/9)Y-P_{\max}-9\varepsilon E/80$.
+At the minimum of $r-p$ use $20h\le\varepsilon t\le\varepsilon E/3$ as above. Thus throughout the core
+\gc{lean/NetSlowCoreBoundaryWindowMobileCarry.lean\#L54}{$r-p\ge I-(1+\varepsilon/9)Y-P_{\max}-0.16\varepsilon E$}.
 
 At a \gc{lean/NetSlowCoreBoundaryWindowMobileCharge.lean\#L17}{peak of $P$},
 \[
- mP_{\max}=2\alpha(Aa+mE)-(1+2\alpha)Ft-(0.9-2\alpha)Jc-b_{\rm eff}pr/10.
+ mP_{\max}=2\alpha(Aa+mE)-(1+2\alpha)Ft-(1-\varepsilon/10-2\alpha)Jc-\varepsilon b_{\rm eff}pr/10.
 \]
-If $P_{\max}\ge E/20$, then $2\alpha\le1/20$ gives
-$Ft+0.85Jc+b_{\rm eff}pr/10\le Fa/20$.
-Thus $20t,340c\le a$ and $P_{\max}\le p+0.11E$. The difference bound now gives
-$br\ge4Q_0$ at the peak, so $p\le E/8$. In either case $P_{\max}\le0.235E$.
-Substitution gives \gc{lean/NetSlowCoreBoundaryWindowMobileFloor.lean\#L42}{$br\ge s_0=bE/10+4Q_0$},
-while $g_0\ge0.45bE+4Q_0$ by the equilibrium estimate.
-The preceding pool bound gives $3s_0bp\le Q_0bE+s_0bE/20$.
-Using $(bE-17.5Q_0)^2\ge0$ yields $3bp\le0.17bE+Q_0$, hence
-\gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L25}{$180bp\le23(g_0-4Q_0/3)$}.
-This gives both $12.68g_0>97.32bp+16.4Q_0$ and $p\le r_*$, as required
-for the fast donor row and tilted regulator estimates.
+If $P_{\max}\ge\varepsilon E/20$, then
+$Ft+0.85Jc+\varepsilon b_{\rm eff}pr/10\le\varepsilon Fa/20$.
+Thus $20t,340c\le\varepsilon a$ and $P_{\max}\le p+0.11\varepsilon E$.
+With $Q'=Q_0/\varepsilon$ the difference bound now gives $br\ge4Q'$ at the peak,
+so $8p\le\varepsilon E$. In either case $P_{\max}\le0.235\varepsilon E$.
+Putting $X_0=\varepsilon bE$ gives
+\gc{lean/NetSlowCoreBoundaryWindowMobileFloor.lean\#L44}{$br\ge s_0=X_0/10+4Q'$},
+while \gc{lean/NetSlowCoreBoundaryWindowMobileFloor.lean\#L56}{$g_0\ge0.45X_0+4Q'$}.
+Since $Q'X_0=Q_0bE$ and $20F\le\varepsilon J$, the preceding pool bound gives
+$3s_0bp\le Q'X_0+s_0X_0/20$. Using $(X_0-17.5Q')^2\ge0$ yields
+$3bp\le0.17X_0+Q'$, hence
+\gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L25}{$180bp\le23(g_0-4Q_0/3)$}
+since $Q'\ge Q_0$. This gives both $12.68g_0>97.32bp+16.4Q_0$ and $p\le r_*$,
+as required for the fast donor row and tilted regulator estimates.
 \end{proof}
-Thus efficient transfer and a low set point can permit stability even in
-\gc{487_subsensor.md}{regulator scarcity}. The preceding additive reserve can
-be preferable at large $Y$. Neither bound identifies a physiological copy
-number or a stability transition.
+
+\begin{corollary}[Any positive excess over the set point]
+Let $I\ge Y+\delta$ with $\delta>0$ and put $L=\max\{\delta,2Y/9+E\}$.
+The \gc{lean/NetSlowCoreBoundaryWindowMobileTrade.lean\#L104}{same conclusions} follow if
+\[
+ \delta B\ge20L\max(A,F),\quad D+F\ge2C,\quad
+ \delta\min(J,O)\ge20LF,\quad \delta^2 b_{\rm eff}\ge8FL .
+\]
+\end{corollary}
+\begin{proof}
+Set $\varepsilon=\delta/L$. Then $\varepsilon(Y/9+E/2)$ and
+$4F/(\varepsilon b_{\rm eff})$ each cost at most $\delta/2$.
+\end{proof}
+Thus rapid ADP capture and catalytic exits with efficient transfer can permit
+stability even with \gc{487_subsensor.md}{less OmpR than EnvZ}. At fixed $E,Y,F$
+the \gc{488_scaled.md}{sufficient effective binding rate} grows as $\delta^{-2}$
+near the threshold. These bounds give no physiological calibration, instability
+criterion or conclusion at $I=Y$. The earlier additive reserve may be preferable
+for large $Y$.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
