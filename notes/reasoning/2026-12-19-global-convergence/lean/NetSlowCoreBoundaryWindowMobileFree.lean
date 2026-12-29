@@ -99,7 +99,7 @@ theorem nucleotide (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10)
     mul_le_mul_of_nonneg_left a (d.hk 0).le,(delivered d b slow hz).1,
       mul_nonneg d.hm (abs_nonneg (z 1-v 1))]
   apply lt_of_mul_lt_mul_left _ (d.hk 1).le
-  linarith only [cap,mul_le_mul_of_nonneg_right l.adp b.pos.le,
+  linarith only [cap,mul_le_mul_of_nonneg_right (d.slow_adp slow) b.pos.le,
     mul_le_mul_of_nonneg_right l.release b.pos.le,mul_pos d.pq b.pos]
 
 theorem atp (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10)) M)

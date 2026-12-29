@@ -31,13 +31,13 @@ theorem exit_bound {θ ε a t : ℝ} (tp : 0 < θ) (ep : 0 < ε) (pq : 0 < q)
   linarith only [mul_le_mul_of_nonneg_right exit ha,mul_le_mul_of_nonneg_left flux ep.le,
     mul_le_mul_of_nonneg_left occ (mul_pos ep pq).le]
 
-theorem spare_scaled {ε : ℝ} (h : Fast.Comparisons k q) (hm : 0 ≤ m)
+theorem spare_scaled {ε : ℝ} (h : MobileRates k q) (hm : 0 ≤ m)
     (r : Ref k m E R v) (ep : 0 < ε) (lim : ratio k ≤ ε/40)
     {θ : ℝ} (tp : 0 < θ) (sel : 3*k 2 ≤ θ*(k 2+k 3+k 4))
     (jt : 20*θ*q ≤ ε*k 7) (oh : 20*θ*q ≤ ε*k 10) : R-Growth.Y k-ε*E/20 ≤ v 4 := by
   have hk := h.pos
   have n := r.hp.1
-  obtain ⟨_,_,_,_,h7,_,_⟩ := Fast.raw_flux h hm r.hp
+  obtain ⟨_,_,h7⟩ := MobileRates.flux h hm r.hp
   have h5 : k 7*v 5 ≤ q*v 2 := by
     have p := r.hp.2 3
     have b := r.hp.2 5
@@ -71,18 +71,18 @@ theorem spare_scaled {ε : ℝ} (h : Fast.Comparisons k q) (hm : 0 ≤ m)
     mul_le_mul_of_nonneg_right tau (n 2).le,mul_le_mul_of_nonneg_right b (n 7).le,
     mul_le_mul_of_nonneg_right lim (add_pos (n 0) (n 7)).le]
 
-theorem spare (h : Fast.Comparisons k q) (hm : 0 ≤ m)
+theorem spare (h : MobileRates k q) (hm : 0 ≤ m)
     (r : Ref k m E R v) : R-Growth.Y k-E/20 ≤ v 4 := by
-  simpa using spare_scaled h hm r one_pos (Fast.ratio_le h) (θ:=1) one_pos (by linarith [h.select])
+  simpa using spare_scaled h hm r one_pos (MobileRates.ratio_le h) (θ:=1) one_pos (by linarith [h.select])
     (by simpa using h.transfer) (by simpa using h.hydro)
 
-theorem foundation (h : Fast.Comparisons k q) (hm : 0 ≤ m) (he : 0 < E)
+theorem foundation (h : MobileRates k q) (hm : 0 ≤ m) (he : 0 < E)
     (c : Core k m E R S)
     (st : m = 0 → ∀ u ∈ S, 0 < Critical.W k u) (r : Ref k m E R v) :
     Base k m E R q S v := by
   have hk := h.pos
   have n := r.hp.1
-  obtain ⟨t,_,_,y,oh,_,_⟩ := Fast.raw_flux h hm r.hp
+  obtain ⟨t,y,oh⟩ := MobileRates.flux h hm r.hp
   refine ⟨h,he,hm,c,st,r,?_⟩
   have pos := add_pos_of_pos_of_nonneg h.scale hm
   have id := mul_div_cancel₀ (q+m) (hk 10).ne'
@@ -159,7 +159,7 @@ theorem free_from_store (d : Base k m E R q S v) (hu : u ∈ S) {δ : ℝ} (bd :
 theorem room_on_core (d : Data k m E R q S v) (hu : u ∈ S) :
     R-Growth.Y k-21/20*E ≤ u 4-u 3 := by
   have pos := (Critical.coeff d.hk).2.2.1
-  have a := free_from_store d.toBase hu le_rfl (ε := 1) one_pos (Fast.ratio_le d.kin) (θ:=1) one_pos (by linarith [d.kin.select])
+  have a := free_from_store d.toBase hu le_rfl (ε := 1) one_pos (MobileRates.ratio_le d.kin) (θ:=1) one_pos (by linarith [d.kin.select])
     (by simpa using d.kin.hydro) fun _ hz =>
     Window.minimum d.hk d.he d.hm d.core d.stock pos le_rfl (Growth.Y_pos d.hk).le le_rfl hz
   linarith only [a,d.he]

@@ -51,7 +51,7 @@ theorem central (d : Data k m E R q S v) (b : Bounds S v w M) (hu : u ∈ S)
   rcases which with rfl|rfl <;>
     norm_num [smallW,largeW] at r l <;>
     linarith only [r,mul_le_mul_of_nonneg_left h p.le,mul_le_mul_of_nonneg_left l q.le,
-      mul_le_mul_of_nonneg_right z.adp b.pos.le,mul_nonneg d.hm b.pos.le,mul_pos p b.pos,mul_le_mul_of_nonneg_right z.release b.pos.le,mul_pos d.pq b.pos]
+      mul_nonneg d.hm b.pos.le,mul_pos p b.pos,mul_le_mul_of_nonneg_right z.release b.pos.le,mul_pos d.pq b.pos]
 
 theorem quick (d : Data k m E R q S v) (hx : x ∈ S) (fast : 39*(q+k 6*(q/k 7)) ≤ 20*(k 5*v 4)) :
     x = v := by

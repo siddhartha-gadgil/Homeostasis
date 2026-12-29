@@ -19,12 +19,10 @@ def Balance (k : Nine.Rates) (m E R : ℝ) (S : Set Species) (v : Species) :=
       B = δ*k 8*z 0 ∧ (z 3 ≤ v 4 → A ≤ k 4) ∧
       A*(z 4-v 4)-B*(z 6-v 6)+m*coord (z-v) 2 = form δ a b g n (velocity k m E R z)
 
-theorem closed (h : Fast.Comparisons k q) (he : 0 < E) (c : Core k 0 E R S)
+theorem closed_ratio (hk : ∀ i, 0 < k i) (f : ratio k ≤ 1/40) (he : 0 < E) (c : Core k 0 E R S)
     (st : ∀ z ∈ S, 0 < Critical.W k z) (r : Ref k 0 E R v) :
     Balance k 0 E R S v := by
-  have hk := h.pos
   obtain ⟨a,t,b,l⟩ := Critical.coeff hk
-  have f := Fast.ratio_le h
   have b1 : β k ≤ 1 := (div_le_one (add_pos (hk 9) (hk 10))).mpr (by linarith [hk 9])
   have t1 : τ k ≤ 1 := (div_le_one (add_pos (hk 3) (hk 4))).mpr (by linarith [hk 4])
   refine ⟨β k,0,0,1-τ k,ratio k,⟨b.le,by linarith⟩,by norm_num,by norm_num,
@@ -45,6 +43,11 @@ theorem closed (h : Fast.Comparisons k q) (he : 0 < E) (c : Core k 0 E R S)
   refine ⟨0,k 8*β k*z 0,le_rfl,pos.le,by simpa using pos,by ring,fun _ => (hk 4).le,?_⟩
   rw [drift,out]
   ring
+
+theorem closed (h : Fast.Comparisons k q) (he : 0 < E) (c : Core k 0 E R S)
+    (st : ∀ z ∈ S, 0 < Critical.W k z) (r : Ref k 0 E R v) :
+    Balance k 0 E R S v := by
+  exact closed_ratio h.pos (Fast.ratio_le h) he c st r
 
 end Excess
 

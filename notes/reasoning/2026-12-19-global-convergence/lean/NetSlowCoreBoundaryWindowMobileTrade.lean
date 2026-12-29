@@ -46,8 +46,8 @@ theorem reduced_donor (lower : 1 ≤ ξ) (d : Base k m E R q S v) (r : Scale k q
 
 theorem occupancy_global (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
     (hr : (1+ε/9)*Growth.Y k+ε*E/2+4*ξ*k 4*(k 6+k 7)/(k 5*k 7) ≤ R)
-    (h : Fast.Comparisons k (k 4)) (r : Scale k (k 4) ε θ ξ)
-    (extra : 1 ≤ ξ ∨ Growth.Y k+7*ε*E ≤ R) : Cut.ClassGlobal k m E R := by
+    (h : MobileRates k (k 4)) (r : Scale k (k 4) ε θ ξ)
+    (extra : 1 ≤ ξ ∨ (Growth.Y k+7*ε*E ≤ R ∧ 20*k 4 ≤ k 1)) : Cut.ClassGlobal k m E R := by
   have ep := r.pos
   have xp := r.xp
   have id : 4*ξ*k 4*(k 6+k 7)/(k 5*k 7) = 4*(ξ*(k 4+k 6*(k 4/k 7)))/k 5 := by
@@ -65,7 +65,7 @@ theorem occupancy_global (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
   intro S c st x hx u hu
   have d := foundation h hm he c st (v := v) ⟨hp,tv⟩
   have reg : regime k E R (k 4) ε ξ := hr
-  rcases extra with lower|large
+  rcases extra with lower|⟨large,adp⟩
   swap
   · have tight (z) (hz : z ∈ S) : 26*z 3 ≤ v 4 := by
       have n := d.core.nonneg z hz
@@ -74,7 +74,7 @@ theorem occupancy_global (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
         mul_le_mul_of_nonneg_right tau (n 2),mul_nonneg (show 0 ≤ 1-ε/10 by linarith [r.one]) (n 5),
         spare_scaled h hm d.ref ep r.lim r.tp r.sel r.transfer r.hydro,mul_pos ep he]
     have data : Data k m E R (k 4) S v :=
-      ⟨d,Or.inr (Or.inr (Or.inr tight)),fun z hz => by linarith only [tight z hz,d.core.nonneg z hz 3]⟩
+      ⟨d,Or.inr (Or.inr (Or.inr tight)),fun _ => adp,fun z hz => by linarith only [tight z hz,d.core.nonneg z hz 3]⟩
     rcases le_total (20*(k 5*v 4)) (39*(k 4+k 6*(k 4/k 7))) with slow|fast
     · exact (slow_rigid data hx slow).trans (slow_rigid data hu slow).symm
     exact (quick data hx fast).trans (quick data hu fast).symm
@@ -82,7 +82,7 @@ theorem occupancy_global (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
   have a := ref_floor d r reg
   have p := mul_pos (hk 5) he
   have data : Data k m E R (k 4) S v := by
-    refine ⟨d,Or.inr (Or.inr (Or.inl ⟨by linarith only [a,mul_pos ep p,qp,big],fun _ hz => reduced_donor lower d r reg hz⟩)),?_⟩
+    refine ⟨d,Or.inr (Or.inr (Or.inl ⟨by linarith only [a,mul_pos ep p,qp,big],fun _ hz => reduced_donor lower d r reg hz⟩)),fun slow => by linarith only [a,mul_pos ep p,qp,big,slow],?_⟩
     intro z hz
     apply le_of_mul_le_mul_left _ (hk 5)
     linarith only [reduced_donor lower d r reg hz,a,mul_pos ep p,qp,big]
@@ -107,7 +107,7 @@ theorem scaled_global (ep : 0 < ε) (one : ε ≤ 1) (hk : ∀ i, 0 < k i) (hm :
     linarith only [mul_le_mul_of_nonneg_right atp (mul_pos (hk 4) (hk 0)).le,
       mul_le_mul_of_nonneg_right (show 20*k 0 ≤ ε*k 1 by linarith [le_max_left (k 0) (k 4)]) (mul_pos (hk 4) (add_pos (hk 3) (hk 4))).le]
   have id : ε*(1/ε) = 1 := mul_one_div_cancel ep.ne'
-  refine occupancy_global (ε:=ε) (θ:=1) (ξ:=1/ε) hk hm he ?_ h ?_ (Or.inl ((one_le_div ep).mpr one))
+  refine occupancy_global (ε:=ε) (θ:=1) (ξ:=1/ε) hk hm he ?_ (standard h) ?_ (Or.inl ((one_le_div ep).mpr one))
   · have a := hk 5
     have b := hk 7
     convert hr using 1
@@ -164,27 +164,25 @@ theorem excess_global {δ : ℝ} (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < 
     linarith only [adp,congrArg (fun t => t*k 1) id]
 
 set_option maxHeartbeats 1200000 in
-theorem weak_capture_global (ep : 0 < ε) (one : ε ≤ 1)
+theorem relative_capture_global (ep : 0 < ε) (one : ε ≤ 1)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
     (hr : (1+ε/9)*Growth.Y k+ε*E/2+4*k 4*(k 6+k 7)/(k 5*k 7) ≤ R)
-    (adp : 20*max (k 0) (k 4) ≤ k 1) (atp : 2*k 2 ≤ ε^2*(k 3+k 4))
+    (a : 20*k 0 ≤ k 1) (cap : 40*k 4*k 2 ≤ ε*k 1*(k 3+k 4))
+    (atp : 2*k 2 ≤ ε^2*(k 3+k 4))
     (cat : 20*k 4 ≤ min (k 7) (k 10)) : Cut.ClassGlobal k m E R := by
   obtain ⟨j,o⟩ := le_min_iff.mp cat
-  have a : 20*k 0 ≤ k 1 := by linarith [le_max_left (k 0) (k 4)]
-  have b : 20*k 4 ≤ k 1 := by linarith [le_max_right (k 0) (k 4)]
   have p := add_pos (hk 3) (hk 4)
   have e : ε^2 ≤ ε := by nlinarith
-  have h : Fast.Comparisons k (k 4) :=
-    ⟨hk,a,b,atp.trans (mul_le_of_le_one_left p.le (e.trans one)),le_rfl,j,o⟩
+  have h : MobileRates k (k 4) :=
+    ⟨hk,a,by linarith only [cap,mul_le_of_le_one_left (mul_pos (hk 1) p).le one],
+      atp.trans (mul_le_of_le_one_left p.le (e.trans one)),le_rfl,j,o⟩
   have sel : 3*k 2 ≤ ε*(k 2+k 3+k 4) := by
     have aux : 0 ≤ (1-ε)*(2-ε) := mul_nonneg (by linarith) (by linarith)
     linarith only [mul_le_mul_of_nonneg_left atp (show 0 ≤ 3-ε by linarith),
       mul_nonneg aux (mul_pos ep p).le]
   have lim : ratio k ≤ ε/40 := by
     rw [ratio,div_le_iff₀ (mul_pos (hk 1) p)]
-    linarith only [mul_le_mul_of_nonneg_right atp (hk 4).le,
-      mul_le_mul_of_nonneg_right b (mul_pos ep p).le,
-      mul_le_mul_of_nonneg_right e (mul_pos (hk 4) p).le]
+    linarith only [cap]
   have prod : ratio k*k 0 ≤ ε^2*k 4/40 := by
     rw [ratio,div_mul_eq_mul_div,div_le_iff₀ (mul_pos (hk 1) p)]
     linarith only [mul_le_mul_of_nonneg_right atp (mul_pos (hk 4) (hk 0)).le,
@@ -195,6 +193,20 @@ theorem weak_capture_global (ep : 0 < ε) (one : ε ≤ 1)
     by linarith only [prod,mul_le_mul_of_nonneg_left o (sq_nonneg ε)],
     by linarith only [mul_le_mul_of_nonneg_left j ep.le],
     by linarith only [mul_le_mul_of_nonneg_left o ep.le]⟩
+
+theorem weak_capture_global (ep : 0 < ε) (one : ε ≤ 1)
+    (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
+    (hr : (1+ε/9)*Growth.Y k+ε*E/2+4*k 4*(k 6+k 7)/(k 5*k 7) ≤ R)
+    (adp : 20*max (k 0) (k 4) ≤ k 1) (atp : 2*k 2 ≤ ε^2*(k 3+k 4))
+    (cat : 20*k 4 ≤ min (k 7) (k 10)) : Cut.ClassGlobal k m E R := by
+  apply relative_capture_global ep one hk hm he hr _ _ atp cat
+  · linarith only [adp,le_max_left (k 0) (k 4)]
+  have b : 20*k 4 ≤ k 1 := by linarith [le_max_right (k 0) (k 4)]
+  have p := add_pos (hk 3) (hk 4)
+  have e : ε^2 ≤ ε := by nlinarith
+  linarith only [mul_le_mul_of_nonneg_right atp (hk 4).le,
+    mul_le_mul_of_nonneg_right b (mul_pos ep p).le,
+    mul_le_mul_of_nonneg_right e (mul_pos (hk 4) p).le]
 
 theorem weak_excess_global {δ : ℝ} (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
     (pos : 0 < δ) (hr : Growth.Y k+δ ≤ R)
@@ -246,7 +258,7 @@ theorem joint_global (ep : 0 < ε) (one : ε ≤ 1) (xp : 0 < ξ) (small : ξ �
     linarith only [mul_le_mul_of_nonneg_right atp (mul_pos (hk 4) (hk 0)).le,
       mul_le_mul_of_nonneg_right a (mul_pos pp (mul_pos (hk 4) p)).le,
       mul_pos (hk 2) (mul_pos (hk 4) (hk 0))]
-  refine occupancy_global (θ:=ε*ξ) hk hm he hr h ?_ (Or.inr room)
+  refine occupancy_global (θ:=ε*ξ) hk hm he hr (standard h) ?_ (Or.inr ⟨room,b⟩)
   exact ⟨ep,one,tp,xp,top.trans one,le_rfl,sel,lim,
     by linarith only [prod],
     by linarith only [prod,mul_le_mul_of_nonneg_left o (sq_nonneg ε),mul_le_mul_of_nonneg_right sq (hk 4).le],
@@ -289,5 +301,6 @@ end Rim
 #print axioms Rim.Window.Mobile.weak_excess_global
 #print axioms Rim.Window.Mobile.joint_global
 #print axioms Rim.Window.Mobile.joint_excess_global
+#print axioms Rim.Window.Mobile.relative_capture_global
 end
 end GlobalEnvZ.Crossing.Net.SlowCore.Boundary

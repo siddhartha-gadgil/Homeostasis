@@ -13,8 +13,61 @@ namespace Mobile
 open Excess Loose
 variable {q M : ℝ} {w : Six}
 
+structure MobileRates (k : Nine.Rates) (q : ℝ) : Prop where
+  pos : ∀ i, 0 < k i
+  release : 20*k 0 ≤ k 1
+  capture : 40*q*k 2 ≤ k 1*(k 3+k 4)
+  select : 2*k 2 ≤ k 3+k 4
+  phos : k 4 ≤ q
+  transfer : 20*q ≤ k 7
+  hydro : 20*q ≤ k 10
+
+theorem MobileRates.scale (h : MobileRates k q) : 0 < q := (h.pos 4).trans_le h.phos
+
+theorem MobileRates.ratio_le (h : MobileRates k q) : ratio k ≤ 1/40 := by
+  rw [ratio,div_le_iff₀ (mul_pos (h.pos 1) (add_pos (h.pos 3) (h.pos 4)))]
+  linarith only [h.capture,mul_le_mul_of_nonneg_right h.phos (h.pos 2).le]
+
+theorem standard (h : Fast.Comparisons k q) : MobileRates k q := by
+  refine ⟨h.pos,h.release,?_,h.select,h.phos,h.transfer,h.hydro⟩
+  linarith only [mul_le_mul_of_nonneg_right h.adp (h.pos 2).le,
+    mul_le_mul_of_nonneg_left h.select (h.pos 1).le]
+
+theorem MobileRates.flux (h : MobileRates k q) (hm : 0 ≤ m)
+    (hp : Growth.PositiveSteady k m E R v) :
+    39*q*v 2 ≤ (q+m)*v 0 ∧
+      k 8*v 0*v 6 ≤ q*v 2+k 9*v 7 ∧ k 10*v 7 ≤ q*v 2 := by
+  have a := hp.2 0
+  have t := hp.2 2
+  have p := hp.2 3
+  have c := hp.2 5
+  have y := hp.2 6
+  have z := hp.2 7
+  simp [envz_field] at a t p c y z
+  have n := hp.1
+  have d (i) := mul_nonneg hm (n i).le
+  have e := mul_le_mul_of_nonneg_right h.phos (n 2).le
+  have f : k 1*v 1 = k 0*v 0+m*(v 0+v 7) := by linarith only [a,z]
+  have j : k 7*v 5 ≤ q*v 2 := by linarith only [p,c,d 3,d 5,e]
+  refine ⟨?_,by linarith only [j,y,d 6],by linarith only [j,y,z,d 6,d 7]⟩
+  · have l : 2*v 2 ≤ v 1 := by
+      apply le_of_mul_le_mul_left _ (h.pos 2)
+      linarith only [t,mul_le_mul_of_nonneg_right h.select (n 2).le,d 2]
+    have mq : m*v 7 ≤ q*v 2 := by linarith only [j,y,z,d 6,mul_pos (h.pos 10) (n 7)]
+    rcases le_total (k 0) q with lo|hi
+    · have g : 40*q*v 2 ≤ k 1*v 1 := by
+        apply le_of_mul_le_mul_left _ (add_pos (h.pos 3) (h.pos 4))
+        linarith only [mul_le_mul_of_nonneg_right h.capture (n 1).le,
+          congrArg (fun u => q*u) t,mul_nonneg h.scale.le (d 2)]
+      linarith only [f,mq,g,mul_le_mul_of_nonneg_right lo (n 0).le]
+    have a : 39*k 0*v 2 ≤ (k 0+m)*v 0 := by
+      linarith only [f,mq,mul_le_mul_of_nonneg_right h.release (n 1).le,
+        mul_le_mul_of_nonneg_left l (h.pos 0).le,mul_le_mul_of_nonneg_right hi (n 2).le]
+    apply le_of_mul_le_mul_left _ (h.pos 0)
+    linarith only [mul_le_mul_of_nonneg_left a h.scale.le,mul_le_mul_of_nonneg_right hi (d 0)]
+
 structure Base (k : Nine.Rates) (m E R q : ℝ) (S : Set Species) (v : Species) : Prop where
-  kin : Fast.Comparisons k q
+  kin : MobileRates k q
   he : 0 < E
   hm : 0 ≤ m
   core : Core k m E R S
@@ -30,6 +83,7 @@ structure Data (k : Nine.Rates) (m E R q : ℝ) (S : Set Species) (v : Species) 
   reserve : Growth.Y k+7*E ≤ R ∨ Growth.Y k+21/20*E+3*(q+k 6*(q/k 7))/k 5 ≤ R ∨
     (3*(q+k 6*(q/k 7)) ≤ k 5*v 4 ∧ ∀ u ∈ S, 180*(k 5*u 3) ≤ 23*(k 5*v 4-4/3*(q+k 6*(q/k 7))))
     ∨ (∀ u ∈ S, 26*u 3 ≤ v 4)
+  slow_adp : 20*(k 5*v 4) ≤ 39*(q+k 6*(q/k 7)) → 20*q ≤ k 1
   room : ∀ u ∈ S, u 3 ≤ v 4
 
 theorem Data.hk (d : Data k m E R q S v) : ∀ j, 0 < k j := d.kin.pos

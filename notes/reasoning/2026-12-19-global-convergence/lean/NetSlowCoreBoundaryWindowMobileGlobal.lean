@@ -29,12 +29,12 @@ theorem binding_free (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
   apply Cut.class_global hk he pr hm (fun _ => hy)
   intro S c st x hx u hu
   have data : Data k m E R q S v := by
-    refine ⟨foundation h hm he c st ⟨hp,tv⟩,hr.imp_right Or.inl,?_⟩
+    refine ⟨foundation (standard h) hm he c st ⟨hp,tv⟩,hr.imp_right Or.inl,fun _ => B,?_⟩
     intro z hz
     have n := c.nonneg _ hz
     have te : z 0+z 1+z 2+z 3+z 5+z 7 = E := congrFun (c.totals _ hz) 0
     have le : z 3 ≤ E := by linarith only [te,n 0,n 1,n 2,n 5,n 7]
-    have res := spare h hm (v := v) (R := R) (E := E) ⟨hp,tv⟩
+    have res := spare (standard h) hm (v := v) (R := R) (E := E) ⟨hp,tv⟩
     have pos := div_pos (mul_pos (by norm_num : (0:ℝ)<3)
       (add_pos h.scale (mul_pos (hk 6) (div_pos h.scale (hk 7))))) (hk 5)
     rcases hr with big|big <;> linarith only [big,he,res,pos,le]

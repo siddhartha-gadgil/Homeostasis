@@ -31,7 +31,7 @@ structure Scale (k : Nine.Rates) (q ε θ ξ : ℝ) : Prop where
 
 def cut (k : Nine.Rates) (ε : ℝ) := (1-ε/10)*β k
 
-theorem production (h : Fast.Comparisons k q) (r : Scale k q ε θ ξ) :
+theorem production (h : MobileRates k q) (r : Scale k q ε θ ξ) :
     k 8*β k*Growth.Y k ≤ ε^2*k 10/800 ∧ ratio k*k 0 ≤ ε*ξ*ε*k 4/40 := by
   have p := h.pos
   have e : k 8*β k*Growth.Y k = ratio k*k 0 := by

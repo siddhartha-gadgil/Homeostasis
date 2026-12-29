@@ -49,7 +49,7 @@ theorem share_bounds (d : Data k m E R q S v) : share k ∈ Icc (0:ℝ) 1 := by
 theorem corrected (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10)) M)
     (slow : 20*(k 5*v 4) ≤ 39*(q+k 6*(q/k 7))) (hu : u ∈ S) :
     |adjust k (u-v)| ≤ (21/20+93/20*share k)*M := by
-  have p := scaled (Critical.coeff d.hk).1.le (Fast.ratio_le d.kin)
+  have p := scaled (Critical.coeff d.hk).1.le (MobileRates.ratio_le d.kin)
     (b.small hu b.fifth)
   change |ratio k * ((u 0-v 0)+(u 7-v 7))| ≤ 1/40*(35*M) at p
   obtain ⟨a,h⟩ := tilt_bounds d

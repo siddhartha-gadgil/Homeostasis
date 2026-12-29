@@ -52,7 +52,7 @@ theorem charge (d : Base k m E R q S v) (r : Scale k q ε θ ξ) (hz : u ∈ S)
   linarith only [a,mul_le_mul_of_nonneg_left cost d.hm,
     mul_le_mul_of_nonneg_right (production d.kin r).2 (n 0),
     mul_nonneg (Critical.coeff hk).1.le (mul_nonneg (hk 4).le (n 2)),
-    mul_le_mul_of_nonneg_right r.one (mul_nonneg (hk 7).le (n 5)),mul_le_mul_of_nonneg_right (Fast.ratio_le d.kin) (mul_nonneg (hk 7).le (n 5))]
+    mul_le_mul_of_nonneg_right r.one (mul_nonneg (hk 7).le (n 5)),mul_le_mul_of_nonneg_right (MobileRates.ratio_le d.kin) (mul_nonneg (hk 7).le (n 5))]
 
 theorem downstream (d : Base k m E R q S v) (r : Scale k q ε θ ξ) (hz : u ∈ S)
     (eq : carry k ε (velocity k m E R u) = 0) (high : ε*E/20 ≤ carry k ε u) :

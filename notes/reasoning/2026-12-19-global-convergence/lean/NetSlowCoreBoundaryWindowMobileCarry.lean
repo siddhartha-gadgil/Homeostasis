@@ -35,7 +35,7 @@ theorem carry_peak (d : Base k m E R q S v) (hu : u ∈ S) :
     ((j 1).const_mul (2*ratio k)))
   rwa [hf] at e
 
-theorem carry_bounds (h : Fast.Comparisons k q) (r : Scale k q ε θ ξ) (n : ∀ i, 0 ≤ u i) :
+theorem carry_bounds (h : MobileRates k q) (r : Scale k q ε θ ξ) (n : ∀ i, 0 ≤ u i) :
     u 3+(1-ε/10)*u 5+(1-τ k)*u 2 ≤ carry k ε u ∧
     carry k ε u ≤ u 3+u 5+41/20*u 2+ε/20*u 1 := by
   have hk := h.pos
@@ -49,7 +49,7 @@ theorem carry_bounds (h : Fast.Comparisons k q) (r : Scale k q ε θ ξ) (n : �
   · linarith only [mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left j r.pos.le) (n 5),mul_le_mul_of_nonneg_right tau (n 2),
       mul_nonneg a.le (n 2),mul_nonneg a.le (n 1)]
   linarith only [mul_nonneg (mul_pos r.pos p).le (n 5),mul_nonneg t.le (n 2),
-    mul_le_mul_of_nonneg_right (Fast.ratio_le h) (n 2),mul_le_mul_of_nonneg_right (r.lim) (n 1)]
+    mul_le_mul_of_nonneg_right (MobileRates.ratio_le h) (n 2),mul_le_mul_of_nonneg_right (r.lim) (n 1)]
 
 theorem margin (d : Base k m E R q S v) (r : Scale k q ε θ ξ) (hu : u ∈ S) (hx : x ∈ S)
     (top : ∀ w ∈ S, carry k ε w ≤ carry k ε x) :

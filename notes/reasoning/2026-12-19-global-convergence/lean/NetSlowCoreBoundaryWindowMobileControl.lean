@@ -20,8 +20,8 @@ theorem signed_control (d : Data k m E R q S v) (box : Bounds S v w M)
   have bal : Balance k m E R S v := by
     rcases d.hm.eq_or_lt with e|e
     · subst m
-      exact closed d.kin d.he d.core (d.stock rfl) d.ref
-    exact growing d.kin e d.core d.ref
+      exact closed_ratio d.hk d.kin.ratio_le d.he d.core (d.stock rfl) d.ref
+    exact growing_ratio d.hk d.kin.ratio_le d.kin.select d.kin.phos d.kin.hydro e d.core d.ref
   obtain ⟨δ,a,b,g,n,pd,pa,pb,pg,pn,dd,ba,dr⟩ := bal
   obtain ⟨l,hl,z,hz,eq,best⟩ := select d.core hu v a b g n δ M σ
     (by intro e; simp [e] at hs)
