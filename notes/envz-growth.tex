@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 9d651be2c3d15446158eaf9065fb4e197ce290b3/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo d84faf925024256ee10353c1cfabd1e1258142a9/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -59,6 +59,9 @@ global asymptotic stability at every positive growth rate, with
 both association and both transfer exit rates independently arbitrary. These results
 allow arbitrary starting totals at positive growth. At zero growth
 the conserved totals and an exceptional stationary mixture matter.
+For arbitrary fixed positive protein totals and ten other rates,
+Lean verifies global asymptotic stability at every dilution for all
+sufficiently small positive ATP capture rates.
 For sufficiently slow effective phosphate transfer, Lean verifies global
 asymptotic stability with one cutoff across growth rates and protein totals.
 A planar argument allows independently fast nucleotide exchanges at fixed
@@ -145,9 +148,11 @@ Theorem~\ref{thm:bindingfree} gives an explicit fourfold range of effective
 ATP binding when the other eight first-order rates coincide. Theorem~\ref{thm:openbinding}
 allows independent perturbations of all nine throughout this interval. Both associations,
 protein totals and growth remain free, subject to the closed threshold convention.
-For any positive totals, Theorem~\ref{thm:fixedtarget} pairs slow ATP capture
-with removal binding to prescribe any undiluted free OmpR-P fraction in $(0,1)$
-under explicit rate comparisons. For arbitrary
+Theorem~\ref{thm:lowinput} allows arbitrary fixed totals and relative speeds
+of all other steps when ATP capture is sufficiently slow. Slowing removal
+binding as well permits any prescribed undiluted free OmpR-P fraction in
+$(0,1)$. Theorem~\ref{thm:fixedtarget} gives explicit cutoffs under additional
+rate comparisons. For arbitrary
 positive rates global convergence over the entire range of
 growth rates and totals remains open.
 
@@ -5509,7 +5514,7 @@ Let $P_{\max}$ be the core maximum of the
  P=p+\left(1-\frac{\varepsilon J}{10(U+J)}\right)c+2(1-\tau+\alpha)t+2\alpha z.
 \]
 Minimize $S$ with $d=(1-\varepsilon/10)\beta$. If its minimum is below $E+I$,
-the \gc{lean/NetSlowCoreBoundaryWindowMobileStore.lean\#L49}{drift} gives
+the \gc{lean/NetSlowCoreBoundaryWindowMobileStore.lean\#L104}{drift} gives
 $y\le(1+\varepsilon/9)Y$ and $\varepsilon Oh/10\le\alpha Aa$, hence
 $80h\le\varepsilon E$ there.
 Since $P\ge p+(1-\varepsilon/10)c+(1-\tau)t$, in either case
@@ -5650,21 +5655,100 @@ since the latter forces $\xi=1$. For $B\ge20F$ the
 allows omitting both this term and the second cutoff term.
 \end{proof}
 
-\begin{corollary}[Varying ATP capture alone]
-Under the same rate comparisons, with all other rates and totals fixed,
-\gc{lean/NetSlowCoreBoundaryWindowMobileFamily.lean\#L180}{sufficiently small positive $C$}
-gives the same stability at every dilution.
-\end{corollary}
+At fixed remaining rates $Y/C$ is constant. From any reference pair $(C_1,Y_1)$,
+\gc{lean/NetSlowCoreBoundaryWindowMobileFamily.lean\#L180}{$0<C\le\min\{C_0(I/2),IC_1/(2Y_1)\}$}
+therefore suffices under these comparisons. This explicit cutoff can be very
+small. The next result removes both rate comparisons.
+
+\begin{theorem}[Slow ATP capture at arbitrary relative reaction speeds]
+\label{thm:lowinput}
+Fix any positive protein totals $E,I$ and any positive values of the ten rates
+other than $C$. There is a \gc{lean/NetSlowCoreBoundaryWindowLowInputTarget.lean\#L32}{cutoff}
+$C_*>0$ such that for all $0<C\le C_*$ and every $m\ge0$ the positive equilibrium
+is globally asymptotically stable. At fixed parameters attraction is uniform on
+compact sets of admissible starts. At positive dilution all nonnegative starts
+qualify. At zero dilution prescribe the totals and exclude the absorbing corner.
+
+More generally, with the other nine rates fixed, one
+\gc{lean/NetSlowCoreBoundaryWindowLowInputTarget.lean\#L16}{common cutoff}
+works for $0<k\le k_{\max}$ and $Y\le Y_{\max}<I$ for fixed ceilings.
+Consequently one cutoff works for every undiluted free OmpR-P target
+$y_0\in[y_-,y_+]\subset(0,I)$ under the
+\gc{lean/NetSlowCoreBoundaryWindowLowInputTarget.lean\#L52}{prescription}
+$k=ACF(N+O)/[B(D+F)Oy_0]$.
+\end{theorem}
 \begin{proof}
-With $Y/C=Y_1/C_1$, take
-$0<C\le\min\{C_0(I/2),IC_1/(2Y_1)\}$ to ensure $Y\le I/2$.
+Prove the common cutoff first. \gc{lean/NetSlowCoreBoundaryWindowLowInputChoice.lean\#L21}{Choose}
+$0<\varepsilon\le1$ with $(1+\varepsilon/9)Y_{\max}+\varepsilon E\le I$,
+then $0<\eta\le0.01$ with $1000\eta k_{\max}E\le N+O$, then $u>0$ so that
+\[
+ C+2bu\le\eta J,\qquad (C+2bu)(U+J)\le\eta b(\varepsilon E/2)J
+\]
+hold strictly at $C=0$. These and the remaining
+\gc{lean/NetSlowCoreBoundaryWindowLowInputGlobal.lean\#L32}{smallness conditions}
+below hold for all sufficiently small positive $C$ by
+\gc{lean/NetSlowCoreBoundaryWindowLowInputLimit.lean\#L32}{continuity}.
+
+On a compact invariant core $(D+F)t\le CE$ by the ATP peak.
+Take $w=\varepsilon J/[10(U+J)]$ and $P=p+(1-w)c$. As above use
+$d=(1-\varepsilon/10)\beta$. For $800\alpha A\le\varepsilon^2O$ and
+$100C\le\varepsilon(D+F)$ the
+\gc{lean/NetSlowCoreBoundaryWindowLowInputStock.lean\#L48}{store minimum} gives
+$S\ge E+I-(1+\varepsilon/9)Y-\max P-\varepsilon E/8$.
+At the minimum of $r-p$, $Oh\le Ft\le CE$, so for $100C\le\varepsilon O$
+and $100\alpha\le\varepsilon$ we get $r-p\ge0.8\varepsilon E-\max P$.
+At the \gc{lean/NetSlowCoreBoundaryWindowLowInputPool.lean\#L76}{peak of $P$},
+$wbpr+Jc/2\le CE$. Taking $100C\le\varepsilon J$ gives $c\le\varepsilon E/50$
+and hence $r\ge\varepsilon E/2$ there. For $4CE\le Ju$ and
+$40C(U+J)\le\varepsilon^2bJu$, both $p,c\le u/2$ at this peak, so $p\le u$
+everywhere. The steady balances give
+\gc{lean/NetSlowCoreBoundaryWindowLowInputEquilibrium.lean\#L34}{$r_*\ge\varepsilon E/2$}
+and \gc{lean/NetSlowCoreBoundaryWindowLowInputEquilibrium.lean\#L71}{$ky_*\le\eta(N+O)$}.
+Indeed $2C\le B$ gives $Bz_*\le2(A+m)a_*$ and
+$2C\max(A,F)\le\eta BO$ then gives $Ft_*\le\eta Oa_*$.
+
+Write $M=\max_i L_i$ for the largest absolute species deviation and $H=L_h$.
+Suppose $M>0$. Taking $C\le\eta\min(D+F,O)$ gives $L_t\le\eta M$ and
+$FL_t\le\eta OM$. The \gc{lean/NetSlowCoreBoundaryWindowLowInputDonor.lean\#L40}{two donor peaks}
+give $(U+J)L_c\le br_*L_p+buM$ and $br_*L_p\le FL_t+UL_c+buM$.
+Since $FL_t\le CM$, cancellation and the initial two inequalities give
+$L_c,L_p\le\eta M$.
+
+For $\alpha\le\eta$ the \gc{lean/NetSlowCoreBoundaryWindowLowInputRow.lean\#L59}{balance observable}
+from the closed or growing argument has deviation within $6\eta M$ of
+$-\Delta r-d'\Delta h$ for some $0\le d'\le1+\eta$. At its absolute peak,
+\[
+ A_1\Delta r-B_1\Delta y+m(\Delta r-\Delta p)=0,\qquad
+ A_1,B_1\ge0,\quad A_1+B_1+m>0.
+\]
+Regulator conservation puts $\Delta r,-\Delta y,\Delta r-\Delta p$ each within
+$H+2\eta M$ of $\Delta r+d'\Delta h$. Thus the latter has magnitude at most
+$H+2\eta M$ there and \gc{lean/NetSlowCoreBoundaryWindowLowInputWeight.lean\#L44}{$H+14\eta M$ everywhere}.
+At an absolute peak of $\Delta r-\Delta p$ we have
+$O\Delta h=F\Delta t+m(\Delta r-\Delta p)$. Orienting the peak positively
+gives $\Delta h\ge-\eta M$, hence
+\gc{lean/NetSlowCoreBoundaryWindowLowInputFree.lean\#L16}{$L_r\le H+18\eta M$}.
+At a peak of $|\Delta h|$,
+\[
+ (N+O+m+ka)\Delta h=ky_*\Delta a-ka(\Delta r+\Delta c).
+\]
+Cancelling $kaH$ gives $(N+O)H\le[\eta(N+O)+19\eta kE]M$,
+so \gc{lean/NetSlowCoreBoundaryWindowLowInputFree.lean\#L48}{$H\le M/20$}.
+At a peak of $|\Delta(a+h)|$,
+$(A+B+m)\Delta(a+h)=A\Delta h-B\Delta(t+p+c)$, giving $L_a\le M/5$.
+Both conservation laws now bound all deviations by $M/2$,
+a \gc{lean/NetSlowCoreBoundaryWindowLowInputRigid.lean\#L44}{contradiction}.
+
+For fixed $k$, reduce the cutoff so $Y\le I/2$ by proportionality to $C$.
+For prescribed targets take $Y_{\max}=y_+$ and reduce the cutoff so the
+prescribed $k$ at $y_-$ is at most $k_{\max}$.
 \end{proof}
-Low ATP occupancy is compatible with high free OmpR-P at zero growth even for
-$I<E$. The \gc{495_all_transfer.md}{cutoff covers all transfer speeds} but depends
-on transfer kinetics and can be very small. No uniform relaxation time follows.
-The \gc{492_target.md}{fixed target} uses coordinated changes of ATP capture
-and removal binding, with no claim of independent experimental control or
-preservation of the target under dilution.
+Slow ATP capture limits phosphate supply. With fixed removal kinetics the
+undiluted output tends to zero, yet \gc{496_low_input.md}{coordinated slowing}
+of removal binding allows high free output even for $I<E$. This mathematical
+family establishes neither independent experimental control nor preservation
+of the target under dilution. The cutoff depends on the fixed parameters and
+gives no uniform relaxation time.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
@@ -24457,6 +24541,10 @@ cannot select a different final output. The same theorem allows the transfer com
 repeatedly before one encounter delivers phosphate. Theorem~\ref{thm:slowtransfer} gives a single Lean-verified effective-transfer
 cutoff even for unbounded synthesis and flux, independently fast nucleotide exchange at fixed
 ratios and unrestricted removal-complex dissociation. It gives no common adaptation time. Neither convergence nor a high delivery probability alone guarantees a large free output.
+
+Theorem~\ref{thm:lowinput} instead limits ATP capture, with no ordering of the other ten rates.
+One cutoff covers every growth rate at fixed kinetics and totals, and coordinated removal
+binding permits a whole interval of undiluted outputs.
 
 Changing inputs raise a separate question about memory. Theorem~\ref{thm:shared} gives agreement in all eight
 concentrations under shared changing growth and transfer kinetics when growth and delivery are sufficiently slow.
