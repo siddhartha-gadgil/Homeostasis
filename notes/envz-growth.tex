@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo dc4ffb6e9cda52ae1a8d82e30ecd9600f81519af/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 8683b52a96105f2cbf4b2bf808b78365721c5c46/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5888,18 +5888,24 @@ The last term cancels $h$ via $(r-p)'=Oh-Ft+m(I-r+p)$, giving the
 \[
  X_1'=Ft-jbpr-mX_1,\qquad Z'=G(E-p-c)-(G/O)(Ft-mI)-jbpr-mZ.
 \]
-If $L_p>\sigma M$, then at an absolute deviation peak of $X_1$,
-$\Delta(pr)=r_*\Delta p+p\Delta r$ has the sign of $\Delta X_1$,
-so $\Delta t$ does too. Since $G/A,G/O\le\eta$, this gives
-\gc{lean/NetSlowCoreBoundaryWindowLowInputForward.lean\#L63}{$L_p\le L_Z+5\eta M$}.
-At a peak of $|\Delta Z|$, orient deviations so $\Delta Z\ge0$.
-Using $FL_t\le QM\le\eta OM$, the second balance gives $\Delta p\le2\eta M$ there, hence
-\gc{lean/NetSlowCoreBoundaryWindowLowInputReverse.lean\#L20}{$L_Z\le\gamma L_t+7\eta M$}.
+We use only the weaker bound
+\gc{lean/NetSlowCoreBoundaryWindowLowInputRare.lean\#L39}{$jbp\le\eta(jbr_*+G+m)$}
+in the two peak comparisons. If $L_p>\sigma M$, orient deviations at a peak
+of $|\Delta X_1|$ so $\Delta X_1\ge\eta M$ and $\Delta p\ge\eta M$.
+In the first balance $jbr_*\Delta p+m\Delta X_1$ absorbs all but $G\eta M$
+of the possible error $jbp|\Delta r|$. Thus $\Delta t\ge-\eta M$ since
+$G\le F$. With $G/A,G/O\le\eta$ this gives
+\gc{lean/NetSlowCoreBoundaryWindowLowInputForward.lean\#L63}{$L_p\le L_Z+6\eta M$}.
+At a peak oriented so $\Delta Z=L_Z\ge\eta M$, dilution again absorbs
+$m\eta M$. Since $FL_t\le QM\le\eta OM$, the second balance gives
+$\Delta p\le3\eta M$ there, hence
+\gc{lean/NetSlowCoreBoundaryWindowLowInputReverse.lean\#L20}{$L_Z\le\gamma L_t+8\eta M$},
+also immediate for $L_Z<\eta M$.
 Thus $\gamma L_t>\sigma M/2$, forcing both $C/(D+F)$ and $F/(D+F)$
 above $\sigma/2$ by the ATP peak and $\gamma\le F/(D+F)$.
 The first gives $\gamma\le1-\delta$ by substitution, the second $C\le2Q/\sigma$.
 The \gc{lean/NetSlowCoreBoundaryWindowLowInputCap.lean\#L20}{shifted ATP estimate}
-then gives $L_t\le L_p+2\eta M$. This would imply $\delta L_p\le14\eta M$.
+then gives $L_t\le L_p+2\eta M$. This would imply $\delta L_p\le16\eta M$.
 Thus \gc{lean/NetSlowCoreBoundaryWindowLowInputSeparation.lean\#L48}{$L_p\le\sigma M$}. Now $(1-\tau)L_t\le2\sigma M$ directly if $F/(D+F)\le\sigma$,
 and otherwise by the shifted estimate since $C\le Q/\sigma$.
 The weighted regulator comparison above with tolerance $2\sigma$ now bounds
@@ -5965,8 +5971,37 @@ Here ATP dissociation and autophosphorylation both contribute to exit.
 The \gc{506_opposite_peaks.md}{comparison} permits EnvZ to outnumber OmpR
 within the stated range, with no upper bound on ATP capture or $t_*/z_*$.
 
+\begin{theorem}[Slow binding across the closed threshold]
+\label{thm:slowbind}
+Fix $0<r_0\le1\le T_0$. For positive rates and totals with
+$B/A,N/O\in[r_0,T_0]$, there is a
+\gc{lean/NetSlowCoreBoundaryWindowLowInputSlowBind.lean\#L18}{common $q=q(r_0,T_0)>0$}
+such that, writing $j=J/(U+J)$ and $G=Q/(1+B/A+C/(D+F))$,
+\[
+ Q\le q\min(A,O),\qquad b(I+E)\le q(U+J),\qquad jbE\le q(G+m)
+\]
+imply global asymptotic stability of the positive equilibrium at $m\ge0$
+with the same start and compact attraction conventions as in
+Theorem~\ref{thm:lowinput}. Require $Y<I$ only when $m=0$.
+\end{theorem}
+\begin{proof}
+The two ratio bounds allow the same choice of $\sigma,\delta,\eta$
+in the two donor comparisons. Take $q\le\eta$ small enough for the
+supply and transfer-complex estimates there. Now $p\le E$ gives
+$jbp\le\eta(G+m)$ directly, so the
+\gc{lean/NetSlowCoreBoundaryWindowLowInputComparison.lean\#L88}{same rigidity proof}
+needs no reserve.
+\end{proof}
+The \gc{507_slow_binding.md}{binding tests} compare capture to transfer-complex
+exit and effective transfer capacity per regulator to donor replenishment
+and dilution. Replacing $G+m$ by $G$ suffices across dilutions.
+For any abundance ratio, sufficiently slow binding can satisfy both tests.
+At positive growth this allows $Y$ on either side of $I$ or at equality,
+with unrestricted removal association. The cutoff is existential and gives
+no common response time.
+
 \begin{corollary}[Three ways to limit phosphate supply]
-Holding the totals and all other rates fixed, sufficiently
+In Theorem~\ref{thm:lowinput}, holding the totals and all other rates fixed, sufficiently
 \gc{lean/NetSlowCoreBoundaryWindowLowInputBranch.lean\#L51}{slow autophosphorylation},
 \gc{lean/NetSlowCoreBoundaryWindowLowInputTarget.lean\#L107}{slow ATP capture}
 or \gc{lean/NetSlowCoreBoundaryWindowLowInputTarget.lean\#L52}{fast ATP dissociation}
