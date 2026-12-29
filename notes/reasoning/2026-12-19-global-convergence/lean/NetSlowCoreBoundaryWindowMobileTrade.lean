@@ -11,7 +11,7 @@ variable {v u : Species} {d L : ℝ}
 
 namespace Mobile
 open Excess Loose
-variable {q M ε θ : ℝ} {w : Six}
+variable {q M ε θ ξ : ℝ} {w : Six}
 
 theorem trade {X Q P g : ℝ} (xp : 0 < X) (qp : 0 < Q)
     (peak : 3*(X/10+4*Q)*P ≤ Q*X+(X/10+4*Q)*X/20)
@@ -22,35 +22,34 @@ theorem trade {X Q P g : ℝ} (xp : 0 < X) (qp : 0 < Q)
   linarith only [a,floor,xp,qp]
 
 set_option maxHeartbeats 1200000 in
-theorem reduced_donor (d : Base k m E R q S v) (r : Scale k q ε θ) (reg : regime k E R q ε) (hu : u ∈ S) :
+theorem reduced_donor (d : Base k m E R q S v) (r : Scale k q ε θ ξ) (reg : regime k E R q ε ξ) (hu : u ∈ S) :
     180*(k 5*u 3) ≤ 23*(k 5*v 4-4/3*(q+k 6*(q/k 7))) := by
-  let Q := (q+k 6*(q/k 7))/ε
+  let Q := ξ*(q+k 6*(q/k 7))
   have ep := r.pos
   let s := ε*(k 5*E)/10+4*Q
   have p := mul_pos (d.hk 5) d.he
-  have qp : 0 < Q := div_pos (add_pos d.pq (mul_pos (d.hk 6) (div_pos d.pq (d.hk 7)))) ep
+  have qp : 0 < Q := mul_pos (lt_of_lt_of_le one_pos r.lower) (add_pos d.pq (mul_pos (d.hk 6) (div_pos d.pq (d.hk 7))))
   have ps : 0 < s := by unfold s; positivity
   have f := pool_occ r.sel d hu ps fun _ hz => core_floor d r reg hz
-  have e : k 7*Q*ε = k 7*q+k 6*q := by
+  have e : k 7*Q = ξ*(k 7*q+k 6*q) := by
     unfold Q
-    rw [mul_assoc,div_mul_cancel₀ _ ep.ne']
-    linarith only [congrArg (fun t => k 6*t) (mul_div_cancel₀ q (d.hk 7).ne')]
+    linarith only [congrArg (fun t => ξ*k 6*t) (mul_div_cancel₀ q (d.hk 7).ne')]
   have big : q+k 6*(q/k 7) ≤ Q := by
     unfold Q
-    exact (le_div_iff₀ ep).mpr (mul_le_of_le_one_right (add_pos d.pq (mul_pos (d.hk 6) (div_pos d.pq (d.hk 7)))).le r.one)
+    exact le_mul_of_one_le_left (add_pos d.pq (mul_pos (d.hk 6) (div_pos d.pq (d.hk 7)))).le r.lower
   refine le_trans (trade (mul_pos ep p) qp ?_ (ref_floor d r reg)) (by linarith only [big])
   change 3*s*(k 5*u 3) ≤ Q*(ε*(k 5*E))+s*(ε*(k 5*E))/20
-  have small := mul_le_of_le_one_left (show 0 ≤ (k 6+k 7)*q*(k 5*E) from (mul_pos (mul_pos (add_pos (d.hk 6) (d.hk 7)) d.pq) p).le) r.top
+  have small := mul_le_mul_of_nonneg_right r.top (show 0 ≤ (k 6+k 7)*q*(k 5*E) from (mul_pos (mul_pos (add_pos (d.hk 6) (d.hk 7)) d.pq) p).le)
   apply le_of_mul_le_mul_left _ (d.hk 7)
-  linarith only [mul_le_mul_of_nonneg_left f (d.hk 5).le,small,congrArg (fun t => t*(k 5*E)) e,
+  linarith only [mul_le_mul_of_nonneg_left f (d.hk 5).le,small,congrArg (fun t => t*ε*(k 5*E)) e,
     mul_le_mul_of_nonneg_right r.transfer (mul_pos ps p).le]
 
 theorem occupancy_global (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
-    (hr : (1+ε/9)*Growth.Y k+ε*E/2+4*k 4*(k 6+k 7)/(ε*k 5*k 7) ≤ R)
-    (h : Fast.Comparisons k (k 4)) (r : Scale k (k 4) ε θ) : Cut.ClassGlobal k m E R := by
+    (hr : (1+ε/9)*Growth.Y k+ε*E/2+4*ξ*k 4*(k 6+k 7)/(k 5*k 7) ≤ R)
+    (h : Fast.Comparisons k (k 4)) (r : Scale k (k 4) ε θ ξ) : Cut.ClassGlobal k m E R := by
   have ep := r.pos
-  have one := r.one
-  have id : 4*k 4*(k 6+k 7)/(ε*k 5*k 7) = 4*((k 4+k 6*(k 4/k 7))/ε)/k 5 := by
+  have xp := lt_of_lt_of_le one_pos r.lower
+  have id : 4*ξ*k 4*(k 6+k 7)/(k 5*k 7) = 4*(ξ*(k 4+k 6*(k 4/k 7)))/k 5 := by
     have a := hk 5
     have b := hk 7
     field_simp
@@ -58,14 +57,14 @@ theorem occupancy_global (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
   rw [id] at hr
   have qp := add_pos (hk 4) (mul_pos (hk 6) (div_pos (hk 4) (hk 7)))
   have hy : Growth.Y k < R := by
-    linarith only [hr,mul_pos ep he,mul_pos ep (Growth.Y_pos hk),div_pos (mul_pos (by norm_num : (0:ℝ) < 4) (div_pos qp ep)) (hk 5)]
+    linarith only [hr,mul_pos ep he,mul_pos ep (Growth.Y_pos hk),div_pos (mul_pos (by norm_num : (0:ℝ) < 4) (mul_pos xp qp)) (hk 5)]
   have pr := (Growth.Y_pos hk).trans hy
   obtain ⟨v,hp,tv⟩ := steady hk hm he pr (fun _ => hy)
   apply Cut.class_global hk he pr hm (fun _ => hy)
   intro S c st x hx u hu
   have d := foundation h hm he c st (v := v) ⟨hp,tv⟩
-  have reg : regime k E R (k 4) ε := hr
-  have big := (le_div_iff₀ ep).mpr (mul_le_of_le_one_right qp.le one)
+  have reg : regime k E R (k 4) ε ξ := hr
+  have big := le_mul_of_one_le_left qp.le r.lower
   have a := ref_floor d r reg
   have p := mul_pos (hk 5) he
   have data : Data k m E R (k 4) S v := by
@@ -93,8 +92,13 @@ theorem scaled_global (ep : 0 < ε) (one : ε ≤ 1) (hk : ∀ i, 0 < k i) (hm :
     rw [ratio,div_mul_eq_mul_div,div_le_iff₀ (mul_pos (hk 1) (add_pos (hk 3) (hk 4)))]
     linarith only [mul_le_mul_of_nonneg_right atp (mul_pos (hk 4) (hk 0)).le,
       mul_le_mul_of_nonneg_right (show 20*k 0 ≤ ε*k 1 by linarith [le_max_left (k 0) (k 4)]) (mul_pos (hk 4) (add_pos (hk 3) (hk 4))).le]
-  apply occupancy_global (θ:=1) hk hm he hr h
-  exact ⟨ep,one,one_pos,le_rfl,by linarith,lim,prod,
+  have id : ε*(1/ε) = 1 := mul_one_div_cancel ep.ne'
+  refine occupancy_global (ε:=ε) (θ:=1) (ξ:=1/ε) hk hm he ?_ h ?_
+  · have a := hk 5
+    have b := hk 7
+    convert hr using 1
+    field_simp
+  exact ⟨ep,one,one_pos,(one_le_div ep).mpr one,id.le,id.ge,by linarith,lim,by rwa [id,one_mul],
     by linarith only [prod,mul_le_mul_of_nonneg_left o ep.le],by simpa using j,by simpa using o⟩
 
 theorem trade_global (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
@@ -148,7 +152,7 @@ theorem excess_global {δ : ℝ} (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < 
 set_option maxHeartbeats 1200000 in
 theorem weak_capture_global (ep : 0 < ε) (one : ε ≤ 1)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
-    (hr : (1+ε/9)*Growth.Y k+ε*E/2+4*k 4*(k 6+k 7)/(ε*k 5*k 7) ≤ R)
+    (hr : (1+ε/9)*Growth.Y k+ε*E/2+4*k 4*(k 6+k 7)/(k 5*k 7) ≤ R)
     (adp : 20*max (k 0) (k 4) ≤ k 1) (atp : 2*k 2 ≤ ε^2*(k 3+k 4))
     (cat : 20*k 4 ≤ min (k 7) (k 10)) : Cut.ClassGlobal k m E R := by
   obtain ⟨j,o⟩ := le_min_iff.mp cat
@@ -171,12 +175,31 @@ theorem weak_capture_global (ep : 0 < ε) (one : ε ≤ 1)
     rw [ratio,div_mul_eq_mul_div,div_le_iff₀ (mul_pos (hk 1) p)]
     linarith only [mul_le_mul_of_nonneg_right atp (mul_pos (hk 4) (hk 0)).le,
       mul_le_mul_of_nonneg_right a (mul_pos (sq_pos_of_pos ep) (mul_pos (hk 4) p)).le]
-  apply occupancy_global (θ:=ε) hk hm he hr h
-  exact ⟨ep,one,ep,one,sel,lim,
-    by linarith only [prod,mul_le_mul_of_nonneg_right e (hk 4).le],
+  apply occupancy_global (θ:=ε) (ξ:=1) hk hm he (by simpa using hr) h
+  exact ⟨ep,one,ep,le_rfl,by simpa using one,by simp,sel,lim,
+    by linarith only [prod],
     by linarith only [prod,mul_le_mul_of_nonneg_left o (sq_nonneg ε)],
     by linarith only [mul_le_mul_of_nonneg_left j ep.le],
     by linarith only [mul_le_mul_of_nonneg_left o ep.le]⟩
+
+theorem weak_excess_global {δ : ℝ} (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
+    (pos : 0 < δ) (hr : Growth.Y k+δ ≤ R)
+    (adp : 20*max (k 0) (k 4) ≤ k 1)
+    (atp : 2*k 2*(max δ (2/9*Growth.Y k+E))^2 ≤ δ^2*(k 3+k 4))
+    (cat : 20*k 4 ≤ min (k 7) (k 10))
+    (eff : 8*k 4*(k 6+k 7) ≤ δ*k 5*k 7) : Cut.ClassGlobal k m E R := by
+  let L := max δ (2/9*Growth.Y k+E)
+  have low : δ ≤ L := le_max_left _ _
+  have lp := pos.trans_le low
+  have ep := div_pos pos lp
+  refine weak_capture_global ep ((div_le_one lp).mpr low) hk hm he ?_ adp ?_ cat
+  · have a : δ/L*(2/9*Growth.Y k+E) ≤ δ :=
+      (mul_le_mul_of_nonneg_left (le_max_right _ _) ep.le).trans_eq (div_mul_cancel₀ _ lp.ne')
+    have b : 4*k 4*(k 6+k 7)/(k 5*k 7) ≤ δ/2 :=
+      (div_le_iff₀ (mul_pos (hk 5) (hk 7))).mpr (by linarith only [eff])
+    linarith only [a,b,hr]
+  · rw [div_pow,div_mul_eq_mul_div,le_div_iff₀ (sq_pos_of_pos lp)]
+    exact atp
 
 end Mobile
 end Window
@@ -187,5 +210,6 @@ end Rim
 #print axioms Rim.Window.Mobile.excess_global
 #print axioms Rim.Window.Mobile.occupancy_global
 #print axioms Rim.Window.Mobile.weak_capture_global
+#print axioms Rim.Window.Mobile.weak_excess_global
 end
 end GlobalEnvZ.Crossing.Net.SlowCore.Boundary

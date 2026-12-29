@@ -13,24 +13,26 @@ namespace Mobile
 open Excess Loose
 variable {q M : ℝ} {w : Six}
 
-variable {ε θ : ℝ}
+variable {ε θ ξ : ℝ}
 
-structure Scale (k : Nine.Rates) (q ε θ : ℝ) : Prop where
+structure Scale (k : Nine.Rates) (q ε θ ξ : ℝ) : Prop where
   pos : 0 < ε
   one : ε ≤ 1
   tp : 0 < θ
-  top : θ ≤ 1
+  lower : 1 ≤ ξ
+  upper : ε*ξ ≤ 1
+  top : θ ≤ ε*ξ
   sel : 3*k 2 ≤ θ*(k 2+k 3+k 4)
   lim : ratio k ≤ ε/40
-  prod : ratio k*k 0 ≤ ε*k 4/40
+  prod : ratio k*k 0 ≤ ε*ξ*ε*k 4/40
   drain : ratio k*k 0 ≤ ε^2*k 10/800
   transfer : 20*θ*q ≤ ε*k 7
   hydro : 20*θ*q ≤ ε*k 10
 
 def cut (k : Nine.Rates) (ε : ℝ) := (1-ε/10)*β k
 
-theorem production (h : Fast.Comparisons k q) (r : Scale k q ε θ) :
-    k 8*β k*Growth.Y k ≤ ε^2*k 10/800 ∧ ratio k*k 0 ≤ ε*k 4/40 := by
+theorem production (h : Fast.Comparisons k q) (r : Scale k q ε θ ξ) :
+    k 8*β k*Growth.Y k ≤ ε^2*k 10/800 ∧ ratio k*k 0 ≤ ε*ξ*ε*k 4/40 := by
   have p := h.pos
   have e : k 8*β k*Growth.Y k = ratio k*k 0 := by
     have a := p 1
@@ -44,7 +46,7 @@ theorem production (h : Fast.Comparisons k q) (r : Scale k q ε θ) :
   rw [e]
   exact ⟨r.drain,r.prod⟩
 
-theorem store_low (d : Base k m E R q S v) (r : Scale k q ε θ) (hu : u ∈ S) :
+theorem store_low (d : Base k m E R q S v) (r : Scale k q ε θ ξ) (hu : u ∈ S) :
     ∃ w ∈ S, adjusted k (cut k ε) w ≤ adjusted k (cut k ε) u ∧
     (E+R ≤ adjusted k (cut k ε) w ∨ (w 6 ≤ (1+ε/9)*Growth.Y k ∧ 80*w 7 ≤ ε*E)) := by
   have hk := d.hk

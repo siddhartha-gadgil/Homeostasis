@@ -11,7 +11,7 @@ variable {v u : Species} {d L : ℝ}
 
 namespace Mobile
 open Excess Loose
-variable {q M ε θ : ℝ} {w : Six}
+variable {q M ε θ ξ : ℝ} {w : Six}
 
 set_option maxHeartbeats 1400000 in
 theorem carry_rate (hk : ∀ i, 0 < k i) (u : Species) :
@@ -35,14 +35,14 @@ theorem carry_rate (hk : ∀ i, 0 < k i) (u : Species) :
   simp [carry,velocity,envz_field]
   linear_combination -2*u 1*a - 2*u 2*b + (ε*u 5/10)*c
 
-def regime (k : Nine.Rates) (E R q ε : ℝ) :=
-  (1+ε/9)*Growth.Y k + ε*E/2 + 4*((q+k 6*(q/k 7))/ε)/k 5 ≤ R
+def regime (k : Nine.Rates) (E R q ε ξ : ℝ) :=
+  (1+ε/9)*Growth.Y k + ε*E/2 + 4*(ξ*(q+k 6*(q/k 7)))/k 5 ≤ R
 
 set_option maxHeartbeats 1200000 in
-theorem charge (d : Base k m E R q S v) (r : Scale k q ε θ) (hz : u ∈ S)
+theorem charge (d : Base k m E R q S v) (r : Scale k q ε θ ξ) (hz : u ∈ S)
     (eq : carry k ε (velocity k m E R u) = 0)
     (high : ε*E/20 ≤ carry k ε u) :
-    k 4*u 2+17/20*k 7*u 5+ε*(k 7/(10*(k 6+k 7)))*k 5*u 3*u 4 ≤ ε*k 4/20*u 0 := by
+    k 4*u 2+17/20*k 7*u 5+ε*(k 7/(10*(k 6+k 7)))*k 5*u 3*u 4 ≤ ε*ξ*ε*k 4/20*u 0 := by
   have hk := d.hk
   have n := d.core.nonneg _ hz
   have a := carry_rate (ε := ε) (m := m) (E := E) (R := R) hk u
@@ -54,12 +54,13 @@ theorem charge (d : Base k m E R q S v) (r : Scale k q ε θ) (hz : u ∈ S)
     mul_nonneg (Critical.coeff hk).1.le (mul_nonneg (hk 4).le (n 2)),
     mul_le_mul_of_nonneg_right r.one (mul_nonneg (hk 7).le (n 5)),mul_le_mul_of_nonneg_right (Fast.ratio_le d.kin) (mul_nonneg (hk 7).le (n 5))]
 
-theorem downstream (d : Base k m E R q S v) (r : Scale k q ε θ) (hz : u ∈ S)
+theorem downstream (d : Base k m E R q S v) (r : Scale k q ε θ ξ) (hz : u ∈ S)
     (eq : carry k ε (velocity k m E R u) = 0) (high : ε*E/20 ≤ carry k ε u) :
     carry k ε u ≤ u 3+11/100*ε*E := by
   have hk := d.hk
   have n := d.core.nonneg _ hz
-  have a := charge d r hz eq high
+  have a := (charge d r hz eq high).trans (show ε*ξ*ε*k 4/20*u 0 ≤ ε*k 4/20*u 0 by
+    linarith only [mul_le_mul_of_nonneg_right r.upper (mul_nonneg (mul_pos r.pos (hk 4)).le (n 0))])
   have p := div_pos (hk 7) (mul_pos (by norm_num : (0:ℝ)<10) (add_pos (hk 6) (hk 7)))
   have b := mul_nonneg (mul_nonneg (mul_pos (mul_pos r.pos p) (hk 5)).le (n 3)) (n 4)
   have c : u 2 ≤ ε*u 0/20 := by
