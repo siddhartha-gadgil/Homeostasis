@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 479c05c238480102811b6e5d0f6534146ea4a237/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo e5f931b93deec58a772f6cb5527aef1dde6e44ac/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\closedproof}[2]{\href{\repo 907613c93b31b8c871be089c7456ead362fac3bf/notes/reasoning/2026-12-19-global-convergence/#1}{#2}}
@@ -13426,52 +13426,59 @@ then give equality in all eight coordinates.
 The \closedproof{511_closed_transfer.md}{explicit bound} permits $C$ or $F$ to
 approach zero if transfer slows accordingly. The
 \closedproof{389_closed_uniform.md}{qualitative closed result} needs neither the
-$Q/B$ nor the $OP$ restriction within its kinetic ranges. A stronger supply restriction gives an explicit test across all growth rates.
+$Q/B$ nor the $OP$ restriction within its kinetic ranges. Weighting the transfer speed removes the ceiling on $Q/B$ and gives an explicit test across all growth rates.
 
 \begin{theorem}[Slow transfer at every dilution without a dosage restriction]
 \label{thm:freetransfer}
-For positive rates and totals, with $Q,P,T,\eta$ as in the zero-dilution test, suppose
+For positive rates and totals, with $Q,P,T,\eta$ as in the zero-dilution test,
+put $\rho=Q/B$, $H=\max(1,\rho)$ and suppose
 \[
- Q\le B,\qquad OP\ge1000,\qquad 1000T\eta\le1 .
+ OP\ge1000,\qquad 1000T\eta H\le1 .
 \]
 Then the unique positive equilibrium is
-\gc{lean/NetSlowCoreBoundaryWindowLowInputBalancedTransfer.lean\#L19}{globally asymptotically stable}
+\gc{lean/NetSlowCoreBoundaryWindowLowInputWeightedGlobal.lean\#L20}{globally asymptotically stable}
 from every nonnegative start at every $m>0$. At $m=0$ require $I>Y$,
 prescribe the totals and exclude the absorbing corner. Attraction is uniform
 on compact sets of admissible starts at fixed parameters.
 \end{theorem}
 \begin{proof}
-The preceding theorem covers $m=0$. For $m\ge8\eta$ put
-$S=m+(F+m)C/(D+F+m)$. Since $1/Q,1/F,1/O\le T$,
-$1000\eta\le\min(Q,F,O)$, giving the
+For $m\ge8\eta$ put $S=m+(F+m)C/(D+F+m)$. Since $1/Q,1/F,1/O\le T$,
+$1000\eta H\le\min(Q,F,O)$. Thus for $v=\eta,\eta H$ the
 \gc{lean/NetSlowCoreBoundaryWindowLowInputSupplyTime.lean\#L20}{supply estimate}
-\[
- \eta S\le\eta(m+Q+mQ/F)\le\eta Q+mQ/500\le mQ .
-\]
-Thus $8A\eta S\le8mBO/1000$ by $OP\ge1000$, while
-$9m\eta S\le9m\eta Q+9m^2Q/500$. Even $Q\le50B$ suffices here for
-\gc{lean/NetSlowCoreBoundaryWindowLowInputSupplyHigh.lean\#L20}{$\eta[9mB+S(8A+9m)]\le mB(O+m)$},
-the first test of Theorem~\ref{thm:directedgrowth}.
+is $vS\le v(m+Q+mQ/F)\le vQ+mQ/500$.
+First $\eta S\le mQ$, then dividing the second bound by $H$ gives
+$\eta S\le B\eta H+mB/500$. Use the first for $8A\eta S$ with
+$1000AQ\le BO$, the second for $9m\eta S$. This gives
+\gc{lean/NetSlowCoreBoundaryWindowLowInputWeightedHigh.lean\#L20}{$\eta[9mB+S(8A+9m)]\le mB(O+m)$},
+as required by Theorem~\ref{thm:directedgrowth}.
 
-For $0<m<8\eta$, adjoin equilibrium to the compact invariant core. Put $Z=a+h+z+t$,
+For $0\le m<8\eta$, adjoin equilibrium to the compact invariant core,
+excluding the absorbing corner at zero growth. Put $Z=a+h+z+t$,
 $X=\Delta Z$, $u=\Delta(y+h)$, $D_c=\max|\Delta c|$ and $L=JD_c$.
-The \gc{lean/NetSlowCoreBoundaryWindowLowInputRestGain.lean\#L20}{steady estimates}
-give $Z_*\le2T(Jc_*+mE)\le E/2$, $P(Jc_*+mE)\le2a_*$,
-$100h_*\le a_*$ and $100ky_*\le N+O$.
-The stock $W$ of Theorem~\ref{thm:lowinput} satisfies $W_*\le E+I$
-since $Q/B\le1$ and $Z_*\le E/2$. Its balance gives $\theta=y_*/Y\le1$.
-
-The \gc{lean/NetSlowCoreBoundaryWindowLowInputOriented.lean\#L19}{signed sensor comparison}
+Since \gc{lean/NetSlowCoreBoundaryWindowLowInputWeightedTime.lean\#L20}{$100mTH\le1$ and $10m\le A$},
+the \gc{lean/NetSlowCoreBoundaryWindowLowInputRestGain.lean\#L20}{steady estimates}
+give $P(Jc_*+mE)\le2a_*$, $100h_*\le a_*$ and $100ky_*\le N+O$.
+The \gc{lean/NetSlowCoreBoundaryWindowLowInputFluxShape.lean\#L19}{signed sensor comparison}
 bounds all four cumulative deviations by $20TL$.
 Indeed dilution contributes nonnegative terms at signed maxima.
 For $a_*\ge8PL$ the large-reserve argument gives $2TL$.
 Otherwise $Jc_*+mE\le16L$ and negative $h$ deviations are bounded by $h_*$.
 At a positive $h$ peak $a\le a_*+PL$. If $y\le Y$, use $1000kY\le N+O$
 in the $h$ balance. For $y\ge Y$ compare with the load maximum of the
-previous proof, where $Z\le17.5TL$ and $y\le Y+3Z$.
-This gives \gc{lean/NetSlowCoreBoundaryWindowLowInputFluxRead.lean\#L41}{$h\le18TL$}
-at the peak.
+previous proof, where $Z\le17.5TL$ and $y\le Y+GZ$ for $G=1+\rho+\beta$.
+Writing $f=1/O$, the identity $\rho P=1/A$ and $1000f\le P$ give
+\gc{lean/NetSlowCoreBoundaryWindowLowInputFluxRead.lean\#L54}{$500fG\le T+1/A+f$}.
+Thus the output difference costs at most $GZf$ against the coefficient
+$T+1/A+f$ of $h$, giving
+\gc{lean/NetSlowCoreBoundaryWindowLowInputFluxRead.lean\#L64}{$h\le18TL$}
+at the peak even for large $\rho$.
 
+At \gc{lean/NetSlowCoreBoundaryWindowLowInputWeightedClock.lean\#L39}{zero growth},
+use $M$ of the preceding proof. Since $L\le\eta M$ and $G\le3H$,
+reconstruction gives $M\le(9+2G)20TL\le 0.3M$, as needed.
+At positive growth \gc{lean/NetSlowCoreBoundaryWindowLowInputWeightedTime.lean\#L37}{$2HZ_*\le E$}
+since $Z_*\le2T(Jc_*+mE)$. Hence the stock $W$ of Theorem~\ref{thm:lowinput}
+satisfies $W_*\le E+I$, giving $\theta=y_*/Y\le1$.
 Set $\alpha=(1-\theta)J/(U+J+bp_*)$ and
 $V=\Delta[-\theta W+(1-\theta)(y+(1-\beta)h)]$.
 The \gc{lean/NetSlowCoreBoundaryWindowLowInputTilted.lean\#L22}{balances} are
@@ -13481,10 +13488,12 @@ The \gc{lean/NetSlowCoreBoundaryWindowLowInputTilted.lean\#L22}{balances} are
  (\partial_t+m)\Delta c&=-(U+J+bp_*)\Delta c-br(\Delta c+X)-bp_*u .
 \end{aligned}
 \]
-First suppose $1000TJ\le1$. The sensor bound is at most $D_c/40$,
-so \gc{lean/NetSlowCoreBoundaryWindowLowInputSignedBuild.lean\#L19}{substitution}
-gives \gc{lean/NetSlowCoreBoundaryWindowLowInputSignedRead.lean\#L33}{$|V-\Delta y|\le D_c/10$}
-and $|V-u|\le D_c/8$. If $D_c>0$ take a point $z_0$ and sign $s$ with
+The \gc{lean/NetSlowCoreBoundaryWindowLowInputWeightedRead.lean\#L20}{integrator comparison}
+gives $|V-\Delta y|\le(1+G)20TL\le M_0/10$ whenever $1000TLH\le M_0$.
+\gc{lean/NetSlowCoreBoundaryWindowLowInputWeightedCore.lean\#L20}{Split the minimum} defining $\eta$.
+First suppose $1000TJH\le1$. Take $M_0=D_c$. The sensor deviations
+are at most $D_c/40$, hence $|V-u|\le D_c/8$.
+If $D_c>0$ take a point $z_0$ and sign $s$ with
 $s\Delta c(z_0)=-D_c$ and write $u_0=su(z_0)$. Stationarity gives
 \[
  (U+J+bp_*+br(z_0)/2)D_c\le bp_*u_0 .
@@ -13509,10 +13518,10 @@ Thus $r(x_0)sX(x_0)+p_*u_1\ge0$, and the signed derivative at $x_0$ is
 a \gc{lean/NetSlowCoreBoundaryWindowLowInputSignedStop.lean\#L21}{contradiction}.
 If $D_c=0$ a nonzero $V$ is likewise impossible at an absolute peak.
 The sensor bounds and conservation then
-\gc{lean/NetSlowCoreBoundaryWindowLowInputSignedGlobal.lean\#L19}{force equilibrium}.
+\gc{lean/NetSlowCoreBoundaryWindowLowInputSignedStop.lean\#L21}{force equilibrium}.
 
-In the remaining \gc{lean/NetSlowCoreBoundaryWindowLowInputBridgeGlobal.lean\#L19}{effective binding case},
-$1000TJb(E+I)\le U+J$. Use $M$ of the preceding proof.
+In the remaining effective binding case,
+$1000TJb(E+I)H\le U+J$. Take $M_0=M$ of the preceding proof.
 At a \gc{lean/NetSlowCoreBoundaryWindowLowInputFluxPeak.lean\#L31}{transfer peak}
 $(U+J+br)L\le20JbrTL+Jbp_*M$, giving
 \gc{lean/NetSlowCoreBoundaryWindowLowInputFluxCross.lean\#L20}{$I|X|\le p_*M/40$}.
@@ -13525,13 +13534,14 @@ If $V$ wins, $\alpha s\Delta c\le0$. Otherwise $\alpha s\Delta c\ge0$
 and $su\ge M/5$, so the bound on $I|X|$ gives the same
 \gc{lean/NetSlowCoreBoundaryWindowLowInputBridgeStop.lean\#L20}{strictly negative derivative}.
 \end{proof}
-The \gc{515_balanced_transfer.md}{supply comparison} allows effective
-phosphorylation per unit free EnvZ to reach the ADP binding rate $B$.
-Under this and the residence condition, $1000TJ\le1$ permits independent changes of
-both protein totals and binding speeds without a dosage condition.
-The alternative through successful capture depends on $E+I$.
-Neither test requires a reserve above the closed set point at positive
-growth. The constants are sufficient model bounds with no experimental calibration.
+The \gc{516_weighted_transfer.md}{weighted cutoff} allows any ratio of
+effective phosphorylation to ADP binding. Above $Q=B$ the factor $H$
+tightens the transfer test, and changing $Q$ also changes $P,T$.
+Using $1000TJH\le1$ removes both protein totals and binding rates from
+the tests, while the alternative through successful capture depends on $E+I$.
+The occupancy restriction remains substantial. At a positive closed equilibrium
+$h_*/a_*=1/(OP)\le1/1000$. This sufficient condition has no experimental
+calibration.
 
 \Needspace{15\baselineskip}
 \subsection*{A dilution bound independent of phosphate removal}
