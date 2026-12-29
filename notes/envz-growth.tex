@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 3badb57bdc249ed5f4b2b800924e337e34ffbd4f/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 844cc50bc60bdccab348d9af881df5a4cd4d1f41/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5319,77 +5319,37 @@ above the closed set point. Both $bE$ and $kE$ can approach zero together, at th
 cost of increasing $I$ since $Y=A\alpha/(k\beta)$. This gives no uniform relaxation
 time or experimental calibration.
 
-\begin{theorem}[Arbitrarily slow transfer at fixed totals]
-Under the same first-order comparisons, replace the reserve condition by
-$I\ge Y+63E$ and $kE\le\lambda$. The same global asymptotic stability conclusions
-hold for \gc{lean/NetSlowCoreBoundaryWindowLooseGlobal.lean\#L16}{every $b>0$}.
-\end{theorem}
-\begin{proof}
-Put $g_0=br_*$. Use the preceding deviations with weights $(11,12,100,108,26,13)$
-if $g_0\ge3\lambda/2$ and $(23,21,100,108,28,2)$ otherwise. Assume $M>0$.
-Since $r_*\ge60E$, \gc{lean/NetSlowCoreBoundaryWindowLooseData.lean\#L72}{$bp\le g_0/60$}.
-The removal peak bound with $|\Delta y|\le129M$ gives
-\gc{lean/NetSlowCoreBoundaryWindowLooseSize.lean\#L22}{$|H|\le7M$}.
-In $\mathcal L$ we have $\delta\le21/20$ and $j\le i$, so
-$iX+j\Delta c=(i-j)X+jV$ costs at most $\max(|X|,|V|)$.
-Thus \gc{lean/NetSlowCoreBoundaryWindowLooseDistance.lean\#L17}{$|\Delta\mathcal L+G|\le34M$}.
-At its extrema $|G|\le28M$, hence
-\gc{lean/NetSlowCoreBoundaryWindowLooseBalance.lean\#L16}{$|G|\le96M$} everywhere and $|W|\le103M$.
-Using $H=W-G$ directly in the \gc{lean/NetSlowCoreBoundaryWindowLoosePeak.lean\#L42}{$Z$ row}
-excludes a maximum there. The first, second and sixth tests finish the
-\gc{lean/NetSlowCoreBoundaryWindowLooseQuick.lean\#L38}{faster case}.
-
-In the slower case, at a peak $J|\Delta c|\le g_0|V|+bp|G-V|\le38\lambda M$,
-so \gc{lean/NetSlowCoreBoundaryWindowLooseComplex.lean\#L17}{$|V-X|<2M$}.
-Similarly $B|\Delta z|\le77\lambda M$ at a peak since $|\Delta a|\le35M$
-and $D\le2\lambda$. Hence $|\Delta z|<4M$ and
-\gc{lean/NetSlowCoreBoundaryWindowLooseFree.lean\#L49}{$|T|<2M$}.
-With $Q=\alpha Z-(1-\tau)T$, correcting both donor coordinates
-\gc{lean/NetSlowCoreBoundaryWindowLooseDrift.lean\#L37}{cancels their common forcing $-FT$} to give
-\[
- (\partial_t+m)(X+Q)=J(V-X)-\alpha A\Delta a,\qquad
- (\partial_t+m)(V+Q)=U(X-V)-g_0V+bp\Delta r-\alpha A\Delta a .
-\]
-If $|X|$ reaches $21M$, the joint absolute maximum of the corrected coordinates
-is at least $18.3M$ since $|Q|\le2.7M$. Orient deviations to make it positive.
-There $X,V\ge13.5M$, so $\Delta a=X-\Delta z-T-H>0$ and
-\gc{lean/NetSlowCoreBoundaryWindowLooseSign.lean\#L17}{$-g_0V+bp(G-V)\le0$}.
-Either active derivative is strictly negative, impossible at a peak. Thus
-$|X|<21M$ and $|V|<23M$, \gc{lean/NetSlowCoreBoundaryWindowLooseSlow.lean\#L47}{excluding all maxima}.
-\end{proof}
-A \gc{474_all_transfer.md}{larger reserve} lets EnvZ-P encounter free OmpR arbitrarily
-slowly without increasing either protein total as $b$ decreases. The removal bound
-and first-order comparisons still apply. Convergence alone gives no response time.
-
 \begin{theorem}[Independent binding speeds at large regulator reserve]
 For positive rates and totals suppose some $\lambda>0$ satisfies
 \[
  \max(A,C,F,U)\le\lambda,\quad 2C\le D+F\le3\lambda,\quad N\le40\lambda,\quad
  \min(B,J,O)\ge20\lambda .
 \]
-If $I\ge Y+63E$, $B\ge56A$ and $4B\ge161A+44\lambda$, the positive equilibrium is
-\gc{lean/NetSlowCoreBoundaryWindowMobileGlobal.lean\#L20}{globally asymptotically stable}
+If $I\ge Y+63E$, the positive equilibrium is
+\gc{lean/NetSlowCoreBoundaryWindowMobileGlobal.lean\#L16}{globally asymptotically stable}
 at every dilution, with uniform attraction on compact sets of admissible starts
 at fixed parameters. At positive growth allow all nonnegative starts. At zero
 growth prescribe the totals and exclude the absorbing corner.
 \end{theorem}
 \begin{proof}
-Use weights $(23,21,110,110,28,2)$ for $g_0\le3\lambda/2$ and
-$(11,12,110,110,26.9,13)$ otherwise. Suppose $M>0$.
+Set $g_0=br_*$. For the six deviations above use the \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L65}{weights}
+$(23.2,21,110,110,35,6)$ for $g_0\le1.7\lambda$ and
+$(11.2,12,110,110,32,14.8)$ otherwise. Suppose $M>0$.
 Now $r_*\ge60E$, so \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L58}{$60bp\le g_0$},
 and $ky_*\le\lambda/5$. At a peak of $|H|$,
 \[
  (N+O+m+ky_*+ka)H=ky_*Z+ka(X-G).
 \]
-Since $|X-G|\le131M$, \gc{lean/NetSlowCoreBoundaryWindowMobileBox.lean\#L46}{$|H|\le131M$}
+Since $|X-G|\le131M$, \gc{lean/NetSlowCoreBoundaryWindowMobileBox.lean\#L45}{$|H|\le131M$}
 independently of $k$. The \gc{lean/NetSlowCoreBoundaryWindowMobileQuick.lean\#L16}{direct tests}
-exclude $Z$ using $1.9B>(131-26.9)A$ in the faster case, and
-also $G,W$ when $m\ge\lambda$.
+exclude $Z$ in both cases, and
+also $G,W$ when $m\ge\lambda/5$.
 
-For $m\le\lambda$ let $D_l=-\Delta\mathcal L$ with $\delta$ replaced by $l$.
-Then \gc{lean/NetSlowCoreBoundaryWindowMobileBox.lean\#L83}{$|D_l-G-lH|\le27M$}.
+For $m\le\lambda/5$ let $D_l=-\Delta\mathcal L$ with $\delta$ replaced by $l$.
+Here $\delta\le21/20$ and $j\le i$, so $iX+j\Delta c=(i-j)X+jV$ costs
+at most $\max(|X|,|V|)$. Hence \gc{lean/NetSlowCoreBoundaryWindowMobileBox.lean\#L82}{$|D_l-G-lH|\le31M$}.
 For each sign $\sigma$ \gc{lean/NetSlowCoreBoundaryWindowMobileSelect.lean\#L19}{maximize}
-$\sigma D_l-2M|l-\delta|$ over the core and $l\in\{0,\delta,6/5\}$.
+$\sigma D_l-2M|l-\delta|$ over the core and $l\in\{0,\delta,1.14\}$.
 Orient deviations by $\sigma$. The \gc{lean/NetSlowCoreBoundaryWindowMobileStationary.lean\#L17}{balance at the maximum} gives
 \[
  0=-u(G-V)-mG+lka(X-G-H)+(l-\delta)[ky_*Z-(N+O+m+ky_*)H],
@@ -5397,35 +5357,44 @@ Orient deviations by $\sigma$. The \gc{lean/NetSlowCoreBoundaryWindowMobileStati
 where $0\le u\le\lambda$ and $u+\delta ka+m>0$.
 Comparing scores gives $\delta H\le-2\delta M$ at zero,
 $-2\delta M\le\delta H$ and $H\le2M$ in the middle, and $H\ge2M$ at the top.
-These give \gc{lean/NetSlowCoreBoundaryWindowMobileActive.lean\#L18}{$G+lH\le50M$}.
+These give \gc{lean/NetSlowCoreBoundaryWindowMobileActive.lean\#L18}{$G+lH\le42M$}.
 Indeed at the \gc{lean/NetSlowCoreBoundaryWindowMobileTilt.lean\#L30}{top},
-a larger value implies $G+H>23M$ by the new bound on $H$.
-The bracket is at most $-17\lambda H$, and $(6/5-\delta)17\lambda>(6/5)(u+m)$,
-contradicting the balance. The penalized maximum is therefore at most $77M$.
+a larger value implies $G+H>21M$ by the new bound on $H$.
+The bracket is at most $-16.5\lambda H$, and $(1.14-\delta)16.5\lambda>(1.14)(u+m)$,
+contradicting the balance. The penalized maximum is therefore at most $73M$.
 Restoring the correction and penalty and interpolating between the endpoints gives
 \gc{lean/NetSlowCoreBoundaryWindowMobileControl.lean\#L48}{$|G|,|W|\le107M$}.
 The other three rows settle the \gc{lean/NetSlowCoreBoundaryWindowMobileQuick.lean\#L52}{fast case}.
 
-For slow transfer the \gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L17}{peak estimates}
-still give $|\Delta c|,|T|<2M$ and $|\Delta z|<4M$.
-Here $|\Delta a|\le159M$ gives
-\gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L50}{$B|\Delta z|\le(159A+44\lambda)M<4BM$} at a peak.
-With $\xi=\alpha A/(O+\alpha A)\le1/800$, set
-$\widetilde Q=(1-\xi)Q-\xi G$. Then
-\gc{lean/NetSlowCoreBoundaryWindowMobileShift.lean\#L35}{$|\widetilde Q|\le3M$}
-and \gc{lean/NetSlowCoreBoundaryWindowMobileDrift.lean\#L16}{$(\partial_t+m)\widetilde Q=FT-(1-\xi)\alpha A Z$},
-eliminating $H$. If $|X|$ reaches $21M$, the preceding joint peak argument now
-gives $X,V\ge13M$ and $Z=X-\Delta z-T>0$ after orientation.
-Again the \gc{lean/NetSlowCoreBoundaryWindowMobileSlow.lean\#L45}{active derivative is negative},
-excluding the remaining maxima.
+For slower transfer, peaks of $|\Delta c|,|\Delta z|,|T|$ give
+\gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L17}{$J|\Delta c|\le43.5\lambda M$},
+$|V-X|=|\Delta c|<2.2M$, \gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L50}{$|\Delta z|<11.4M$}
+and $|T|<6M$. Set $\xi=\alpha A/(O+\alpha A)\le1/800$,
+$s=(1-\xi)(1-\tau)$ and $Q=(1-\xi)\alpha Z-sT-\xi G$.
+Then \gc{lean/NetSlowCoreBoundaryWindowMobileShift.lean\#L46}{$|Q|\le(1.05+6s)M$}.
+Adding $Q$ to both donor deviations
+\gc{lean/NetSlowCoreBoundaryWindowMobileDrift.lean\#L32}{cancels their common forcing $-FT$}, giving
+\[
+\begin{aligned}
+ (\partial_t+m)(X+Q)&=J(V-X)-(1-\xi)\alpha A Z,\\
+ (\partial_t+m)(V+Q)&=U(X-V)-g_0V+bp(G-V)-(1-\xi)\alpha A Z .
+\end{aligned}
+\]
+If $|X|$ reaches $21M$, orient the joint absolute maximum of $X+Q,V+Q$ positively.
+It reaches at least $(19.95-6s)M$, so $X,V\ge4M$ there. If $Z\le0$, keeping
+the same ATP coefficient in both estimates and using $X=Z+\Delta z+T$ gives
+\[
+ (19.95-6s-2.2)M\le X+Q\le(11.4+6(1-s)+110/800)M,
+\]
+a contradiction. Thus \gc{lean/NetSlowCoreBoundaryWindowMobileSlow.lean\#L17}{$Z>0$ and $-g_0V+bp(G-V)\le0$}.
+Either active derivative is strictly negative, impossible at a peak.
+Hence $|X|<21M$ and $|V|<23.2M$, \gc{lean/NetSlowCoreBoundaryWindowMobileSlow.lean\#L91}{excluding all maxima}.
 \end{proof}
-The \gc{476_capture.md}{two extra ADP comparisons} follow if
-\gc{lean/NetSlowCoreBoundaryWindowMobileGlobal.lean\#L16}{$B\ge56\lambda$ or $5A\le\lambda$}.
-Thus sufficiently slow ADP release removes the ceiling on $kE$ while retaining
-the preceding reserve and the capture floor $B\ge20\lambda$.
-Both encounter speeds can vary independently, but $Y$ changes with $k$, so the
-reserve must be rechecked at fixed totals. These sufficient conditions give no
-response time or in vivo calibration.
+The \gc{477_both_free.md}{larger reserve} removes direct restrictions on both
+association speeds without further nucleotide conditions. At fixed totals transfer
+binding can be arbitrarily slow or fast. The reserve must still be checked when
+removal binding changes, since $Y=A\alpha/(k\beta)$. The factor $63$ is a sufficient
+model bound and gives no measured abundance or response time.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
