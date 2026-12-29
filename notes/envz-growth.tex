@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo f1c97f752a1973dbec71dea95518e865eff57023/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo dc4ffb6e9cda52ae1a8d82e30ecd9600f81519af/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -69,7 +69,9 @@ both catalytic transfer and association gives a dimensionless test uniform
 down to arbitrarily small positive EnvZ-to-OmpR ratios. For sufficiently
 scarce EnvZ, the supply test relative to catalytic transfer alone covers
 every positive transfer association rate and every removal association
-rate consistent with the output ceiling.
+rate consistent with the output ceiling. At comparable abundances, transfer
+association remains unrestricted for interior set points if ATP-complex
+exit is bounded below relative to catalytic transfer.
 For sufficiently slow effective phosphate transfer, Lean verifies global
 asymptotic stability with one cutoff across growth rates and protein totals.
 A planar argument allows independently fast nucleotide exchanges at fixed
@@ -162,7 +164,9 @@ sufficiently small, even at high ATP occupancy. A common cutoff on supply relati
 to catalytic transfer $J$ and potential capture $bI$ works across kinetic
 ranges with no lower bound on the positive abundance ratio $E/I$.
 For small enough $E/I$
-the comparison with $bI$ drops out even as the closed output tends to zero. One cutoff covers prescribed
+the comparison with $bI$ drops out even as the closed output tends to zero.
+It also drops out at comparable abundances for interior targets with a
+lower bound on $(D+F)/J$ (Corollary~\ref{cor:turnoversupply}). One cutoff covers prescribed
 undiluted free OmpR-P fractions arbitrarily close to zero with no upper bound on
 removal binding (Corollary~\ref{thm:prescribedsupply}). Theorem~\ref{thm:fixedtarget} gives explicit cutoffs under additional
 rate comparisons. For arbitrary
@@ -5676,14 +5680,18 @@ small. The next result removes both rate comparisons.
 \begin{theorem}[Relative phosphate supply down to arbitrarily scarce EnvZ]
 \label{thm:lowinput}
 Fix $0<r_0\le1\le T_0$ and write $Q=CF/(D+F)$. There is a
-\gc{lean/NetSlowCoreBoundaryWindowLowInputMixed.lean\#L36}{common $q>0$}
+\gc{lean/NetSlowCoreBoundaryWindowLowInputPairSupply.lean\#L53}{common $q>0$}
 such that for all positive rates and totals satisfying
 \[
  \frac EI\le T_0,\quad \frac YI\le1-r_0,\quad
  \frac AJ,\frac BJ,\frac NJ,\frac OJ\in[r_0,T_0],\quad \frac UJ\le T_0,\quad
  \frac QJ\le q,
 \]
-and $\min\{Q/(bI),E/I\}\le q$,
+and at least one of
+\[
+ \frac{Q}{bI}\le q,\qquad \frac EI\le q,\qquad
+ \left(\frac YI\ge r_0\ \text{and}\ \frac{\min(C,F)}{D+F}\le q\right),
+\]
 the positive equilibrium is globally asymptotically stable at every $m\ge0$.
 At fixed parameters attraction is uniform on compact sets of admissible starts.
 At positive dilution all nonnegative starts qualify. At zero dilution prescribe
@@ -5750,7 +5758,7 @@ $Jbr_*L_p\le(U+J)(Q+2\lambda)M$. Since $Q+2\lambda\le(q+2L)\min(1,b)$,
 both $L_c,L_p\le\sigma M$.
 
 For $m\le2O$ set $s=1000\eta$. The
-\gc{lean/NetSlowCoreBoundaryWindowLowInputRow.lean\#L76}{balance observable}
+\gc{lean/NetSlowCoreBoundaryWindowLowInputRow.lean\#L77}{balance observable}
 has ATP coefficient $0\le g\le F/(D+F)$ and removal coefficient $s\le d'\le1-s$.
 Indeed at zero growth $d'=\beta$. At positive growth the coefficient bound
 and \gc{lean/NetSlowCoreBoundaryWindowLowInputRow.lean\#L18}{$FC/(D+F+m)\le Q$}
@@ -5865,7 +5873,7 @@ therefore apply. For $E\ge u_0$ use the first case with lower bound $u_0$.
 Take the \gc{lean/NetSlowCoreBoundaryWindowLowInputAbundance.lean\#L26}{smaller cutoff}.
 
 \emph{Two donor peaks for unrestricted transfer association.}
-Now suppose $E,Q$ are small. Above any fixed positive threshold for $b$
+Now \gc{lean/NetSlowCoreBoundaryWindowLowInputMixed.lean\#L36}{suppose $E,Q$ are small}. Above any fixed positive threshold for $b$
 we can reduce the supply cutoff and use the preceding case. Below a sufficiently
 small threshold choose fresh tolerances $\sigma,\delta,\eta>0$ in that order
 with $\delta\le1/2$, $\delta(1+B/A)\le\sigma/4$ and $20\eta<\delta\sigma$.
@@ -5897,7 +5905,65 @@ and otherwise by the shifted estimate since $C\le Q/\sigma$.
 The weighted regulator comparison above with tolerance $2\sigma$ now bounds
 $H\le M/20$ independently of $k$. The remaining sensor and free regulator
 bounds \gc{lean/NetSlowCoreBoundaryWindowLowInputComparison.lean\#L20}{force $M=0$}.
+
+\emph{Opposite extrema for interior targets.}
+In the last case we may now bound $E$ below and take $b$ small.
+Since $Y\ge r_0$ in normalized units, $k=AQ(N+O)/(BOY)$ is small.
+The stock drift gives \gc{lean/NetSlowCoreBoundaryWindowLowInputExclude.lean\#L52}{$y_*\le Y$}
+since $W_*\le E+I+\alpha E-y_*$ and $\alpha E\le Y$.
+Thus $r_*$ is bounded below by conservation and small complex occupancies.
+Fix small $\sigma>0$, then $\eta>0$ much smaller. By reducing the cutoffs,
+the complex and ATP peaks give
+\gc{lean/NetSlowCoreBoundaryWindowLowInputPair.lean\#L27}{$L_c,L_h,(1-\tau)L_t\le\eta M$},
+so $|\Delta Z-\Delta p|\le6\eta M$.
+Suppose $s\Delta Z(u)=L_Z\ge\sigma M$ with $s=\pm1$.
+The \gc{lean/NetSlowCoreBoundaryWindowLowInputFace.lean\#L31}{donor balance}
+forces $-s\Delta r(u)\ge100\eta M$ and $G\sigma\le2jbE$.
+This excludes $|w\Delta p-\Delta r|\le w(L_Z+6\eta M)+20\eta M$
+at $u$ for any $1/2\le w\le1$. The
+\gc{lean/NetSlowCoreBoundaryWindowLowInputMild.lean\#L18}{weighted balance}
+therefore forces $m>0$ and
+\[
+ Jbr_*E\le2m(E+I)(br_*+U+J+m).
+\]
+
+Conversely, put $\lambda=y_*/Y$ and maximize $-s\Delta V$ at $v$ for
+\gc{lean/NetSlowCoreBoundaryWindowLowInputRegulator.lean\#L32}{$V=\lambda(W+Z)+(1-\lambda)(r+(1-j)c+\beta h)$}.
+Since $|\Delta V-\Delta r|\le10\eta M$, we have
+$s(r(v)-r(u))\le20\eta M$ and $s\Delta y(v)\ge0$ by conservation.
+Also $s(p(v)-p(u))\le12\eta M$. The removal term $k\beta a\Delta y$
+thus has favorable sign. Subtracting the
+\gc{lean/NetSlowCoreBoundaryWindowLowInputPeakCost.lean\#L34}{donor} and
+\gc{lean/NetSlowCoreBoundaryWindowLowInputPeakCost.lean\#L49}{regulator}
+peak inequalities gives
+\[
+ mL_Z\le 16G\eta M+jb\,s\big[(pr)(v)-(pr)(u)\big]
+ \le 16G\eta M+20jb(E+I)\eta M .
+\]
+Using $G\sigma\le2jbE$ yields
+\gc{lean/NetSlowCoreBoundaryWindowLowInputCeilingGrowth.lean\#L20}{$m\sigma^2\le52jb(E+I)\eta$}.
+Choose $52\eta<\sigma^2$ and $b(E+I)\le U+J$, so $m\le U+J$.
+The lower bound now implies $jbr_*E\le6m(E+I)$,
+\gc{lean/NetSlowCoreBoundaryWindowLowInputExclude.lean\#L20}{impossible}
+for $312\eta(E+I)^2<\sigma^2r_*E$.
+The \gc{lean/NetSlowCoreBoundaryWindowLowInputBox.lean\#L37}{uniform choices}
+therefore give $L_p\le2\sigma M$, and the earlier comparisons
+\gc{lean/NetSlowCoreBoundaryWindowLowInputRectangleGlobal.lean\#L20}{force rigidity}.
 \end{proof}
+
+\begin{corollary}[ATP-complex turnover and unrestricted transfer association]
+\label{cor:turnoversupply}
+In the same ranges for the rate ratios and $E/I$, suppose
+$r_0\le Y/I\le1-r_0$ and $(D+F)/J\ge r_0$. Sufficiently small $Q/J$
+then suffices \gc{lean/NetSlowCoreBoundaryWindowLowInputTurnover.lean\#L32}{for every $b>0$}.
+\end{corollary}
+\begin{proof}
+Use \gc{lean/NetSlowCoreBoundaryWindowLowInputTurnover.lean\#L18}{$[\min(C,F)/(D+F)]^2\le Q/(D+F)$}
+and reduce the cutoff to $\min(q,r_0q^2)$.
+\end{proof}
+Here ATP dissociation and autophosphorylation both contribute to exit.
+The \gc{506_opposite_peaks.md}{comparison} permits EnvZ to outnumber OmpR
+within the stated range, with no upper bound on ATP capture or $t_*/z_*$.
 
 \begin{corollary}[Three ways to limit phosphate supply]
 Holding the totals and all other rates fixed, sufficiently
@@ -24738,7 +24804,8 @@ ratios and unrestricted removal-complex dissociation. It gives no common adaptat
 
 Theorem~\ref{thm:lowinput} needs only low effective phosphate supply $Q=CF/(D+F)$
 at fixed totals and arbitrary fixed remaining kinetics, even at high ATP occupancy.
-For sufficiently scarce EnvZ the comparison with $bI$ drops out under the output ceiling alone.
+The comparison with $bI$ drops out for sufficiently scarce EnvZ under the output ceiling alone,
+and for interior targets with ATP-complex turnover bounded below relative to $J$.
 Corollary~\ref{thm:prescribedsupply} permits arbitrarily fast removal binding
 and arbitrarily small positive undiluted outputs under one supply cutoff.
 
