@@ -1,0 +1,68 @@
+import NetSlowCoreBoundaryWindowLooseSign
+namespace GlobalEnvZ.Crossing.Net.SlowCore.Boundary
+open Nine Area LeanTheory.CRN.Design LeanTheory.CRN.Design.Phase Set Filter Topology
+noncomputable section
+variable {m E R s : ℝ} {k : Nine.Rates} {S : Set Species} {x p : Species}
+
+namespace Rim
+open Critical Sensor
+namespace Window
+variable {v u : Species} {d L : ℝ}
+
+namespace Loose
+open Excess
+variable {q e M : ℝ} {w : Six}
+
+theorem row_decay (d : Data k m E R q S v) (b : Bounds S v smallW M)
+    (slow : 2*(k 5*v 4) ≤ 3*q) (hu : u ∈ S) :
+    |coord (u-v) 1| < 21*M := by
+  obtain ⟨z,hz,i,e,mx⟩ := peak_row d.core hu v
+  by_contra! bad
+  have low : 183/10*M ≤ |row k i (z-v)| := by
+    have j := mx u hu false
+    have l := abs_sub (row k false (u-v)) (adjust k (u-v))
+    rw [show row k false (u-v)-adjust k (u-v) = coord (u-v) 1 by
+      simp [row,coord]; ring] at l
+    linarith only [bad,j,l,corrected d b slow hu]
+  let s : ℝ := if 0 ≤ row k i (z-v) then 1 else -1
+  have sg (t : ℝ) : |s*t| = |t| := by unfold s; split <;> simp
+  have sign : s*row k i (z-v) = |row k i (z-v)| := by
+    unfold s
+    split
+    · rename_i p; simp [abs_of_nonneg p]
+    · rename_i p; simp [abs_of_neg (lt_of_not_ge p)]
+  rw [← sign] at low
+  obtain ⟨pa,loss⟩ := direction d b slow hz i sg low
+  have n : s*(row k (!i) (z-v)-row k i (z-v)) ≤ 0 := by
+    rw [mul_sub,sign]
+    exact sub_nonpos.mpr ((le_abs_self _).trans ((sg _).le.trans (mx _ hz _)))
+  have c : 0 < (if i then k 6 else k 7) := by split <;> apply d.hk
+  have f := mul_nonpos_of_nonneg_of_nonpos c.le n
+  have j := mul_pos (mul_pos (Critical.coeff d.hk).1 (d.hk 0)) pa
+  have l := mul_nonneg d.hm (show 0 ≤ s*row k i (z-v) by rw [sign]; exact abs_nonneg _)
+  have r := congrArg (fun t => s*t) (drift d z i e)
+  cases i <;> simp only [Bool.false_eq_true,↓reduceIte] at r f <;>
+    linarith only [f,l,j,r,loss]
+
+theorem slow_rigid (d : Data k m E R q S v) (hx : x ∈ S) (slow : 2*(k 5*v 4) ≤ 3*q) :
+    x = v := by
+  by_contra ne
+  obtain ⟨M,b,u,hu,i,top⟩ := witness d hx ne (Or.inl (rfl : smallW = smallW))
+  obtain ⟨n2,n3,n4⟩ := central d b hu (by norm_num [smallW]) top
+  have t := top.1
+  have a := row_decay d b slow hu
+  fin_cases i <;> first | contradiction | norm_num [smallW] at t
+  · have j : coord (u-v) 0 = coord (u-v) 1 + (u 5-v 5) := by simp [coord]
+    rw [j] at t
+    linarith only [a,t,(delivered d b slow hu).2,abs_add_le (coord (u-v) 1) (u 5-v 5)]
+  · linarith only [a,t]
+  change |u 2-v 2| = M*2 at t
+  linarith only [t,atp d b slow hu]
+
+end Loose
+
+end Window
+end Rim
+#print axioms Rim.Window.Loose.slow_rigid
+end
+end GlobalEnvZ.Crossing.Net.SlowCore.Boundary

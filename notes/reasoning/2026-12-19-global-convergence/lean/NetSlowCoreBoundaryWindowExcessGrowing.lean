@@ -14,22 +14,22 @@ variable {q M : ℝ}
 
 open Driven
 set_option maxHeartbeats 1200000 in
-theorem growing (h : Hyp k E R q) (hm : 0 < m) (c : Core k m E R S)
+theorem growing {e : ℝ} (h : Fast.Regime k e e q) (hm : 0 < m) (c : Core k m E R S)
     (r : Ref k m E R v) : Balance k m E R S v := by
-  have hk := h.hk
+  have hk := h.pos
   obtain ⟨γ,t,j,l,w,b,s,d,z⟩ := balanced_exists hk hm r.hp
   let n := loadRatio k m
   have pn : 0 < n := z.hn₀
   have low : n ≤ 1/20 := by
     apply le_of_mul_le_mul_right _ (hk 1)
-    have u := h.kinetic.choose_spec
+    have u := h
     linarith only [z.hn,mul_le_mul_of_nonneg_right z.g1 (hk 2).le,u.atp,u.adp]
-  have d2 : d ≤ 2 := by
+  have d2 : d ≤ 21/20 := by
     apply le_of_mul_le_mul_right _ (add_pos (add_pos (hk 9) (hk 10)) hm)
-    have u := h.kinetic.choose_spec
+    have u := h
     linarith only [z.cost,mul_le_mul_of_nonneg_right z.s1 z.hw.le,z.wc,
       mul_le_mul_of_nonneg_right (z.lg.trans z.g1) (hk 2).le,u.atp,u.hydro,
-      hk 9,hm,h.pq]
+      hk 9,hm,h.scale]
   have a := mul_nonneg z.hs z.ht
   have a1 : s*t ≤ 1 := by nlinarith only [mul_le_mul_of_nonneg_left z.t1 z.hs,z.s1]
   have b1 : s*t*j ≤ 1 := by linarith only [a1,mul_le_mul_of_nonneg_left z.j1 a]
@@ -37,9 +37,9 @@ theorem growing (h : Hyp k E R q) (hm : 0 < m) (c : Core k m E R S)
     constructor
     · exact add_nonneg z.hl (mul_nonneg (sub_nonneg.mpr z.s1) (sub_nonneg.mpr z.lg))
     linarith only [z.g1,mul_nonneg z.hs (sub_nonneg.mpr z.lg)]
-  refine ⟨d,s*t,s*t*j,l+(1-s)*(γ-l),(1-s)*n,⟨z.hd,d2⟩,⟨a,a1⟩,
+  refine ⟨d,s*t,s*t*j,l+(1-s)*(γ-l),(1-s)*n,⟨z.hd,by linarith⟩,⟨a,a1⟩,
     ⟨mul_nonneg a z.hj,b1⟩,g,⟨mul_nonneg (sub_nonneg.mpr z.s1) pn.le,
-      by linarith only [low,mul_nonneg z.hs pn.le]⟩,?_⟩
+      by linarith only [low,mul_nonneg z.hs pn.le]⟩,d2,by linarith only [mul_le_mul_of_nonneg_left z.j1 a],?_⟩
   intro x hx eq
   have non := c.nonneg _ hx
   have ap := mul_nonneg (mul_nonneg (mul_nonneg a z.hj) (hk 5).le) (non 3)
