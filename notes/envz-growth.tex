@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo d152136455e82be4148ab36d199827ade3f4bf66/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo ffecc80b41da09cdff3450d238cd5587a1601178/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -169,7 +169,10 @@ It also drops out at comparable abundances for interior targets with a
 lower bound on $(D+F)/J$ (Corollary~\ref{cor:turnoversupply}). One cutoff covers prescribed
 undiluted free OmpR-P fractions arbitrarily close to zero with no upper bound on
 removal binding (Corollary~\ref{thm:prescribedsupply}). Theorem~\ref{thm:fixedtarget} gives explicit cutoffs under additional
-rate comparisons. For arbitrary
+rate comparisons. At positive growth Theorem~\ref{thm:growthsupply}
+compares dilution with supply independently of all transfer rates, both
+protein association rates and both totals. Its explicit growth floor
+decreases linearly with supply. For arbitrary
 positive rates global convergence over the entire range of
 growth rates and totals remains open.
 
@@ -13197,6 +13200,61 @@ reduces the required margin above catalytic removal. In the preceding example $m
 Theorem~\ref{thm:supplyremoval} below also gives stability
 in this range since $m>O+2FC/(D+F+m)$. The short proof here bounds any growth rate admitting failure by
 $O+2(C/D)(F+O)$. It gives no estimate of physiological growth rates.
+
+\begin{theorem}[Growth relative to phosphate supply]\label{thm:growthsupply}
+For positive rates, totals and $m$, put $Q_m=CF/(D+F+m)$. If
+\[
+ 5Q_m(A+B+m)(N+O+m)\le mB(O+m),
+\]
+the positive equilibrium is
+\gc{lean/NetSlowCoreBoundaryWindowLowInputGrowthSupply.lean\#L18}{globally asymptotically stable}
+from every nonnegative start, with uniform attraction on compact sets
+at fixed parameters.
+\end{theorem}
+\begin{proof}
+Write $H=D+F+m$, $L=B(O+m)-mQ_m$ and $S=(A+B+m)(N+O+m)$.
+We prove the \gc{lean/NetSlowCoreBoundaryWindowLowInputGrowthTest.lean\#L18}{sharper test}
+$L>0$, $2Q_m S<(m-3Q_m)L$. The stated hypothesis implies these
+inequalities since $m^2+B(O+m)\le S$.
+At equilibrium $(O+m)h_*\le Q_m z_*$, $Bz_*=(A+m)a_*+mh_*$
+and $ka_*y_*=(N+O+m)h_*$. Eliminating $h_*,z_*$ gives
+\gc{lean/NetSlowCoreBoundaryWindowLowInputGrowthGain.lean\#L20}{$Lky_*\le Q_m(A+m)(N+O+m)$}.
+
+On a compact invariant core use the six deviations
+$\Delta(-p,-p-c,r-p,r-p+h,a+h,t)$ with
+\gc{lean/NetSlowCoreBoundaryWindowLowInputGrowthWeights.lean\#L18}{weights}
+$(1,1,1,1,x,v)$. For $u=B/(A+m)$ and $w=C/H$, choose
+$(x,v)=(2+2u,\min(3w,3+2u))$ if $u\le w$ and
+$(2+2w,\min(3w,1+2w))$ otherwise. Then
+\[
+ B(1-x+v)+(A+m)(2-x)\le0,\qquad C(1+x-v)<Hv .
+\]
+Thus the last two rows of the
+\gc{lean/NetSlowCoreBoundaryWindowCompare.lean\#L13}{weighted maximum comparison}
+point strictly inward, the fifth having an additional $-2m$.
+Expand $\Delta(pr)=r_*\Delta p+p\Delta r$ and $\Delta(ay)=a\Delta y+y_*\Delta a$.
+The first four equal weights cancel the positive transfer couplings.
+Their row bounds are at most $ky_*x+Fv-m$, strictly negative since
+$x\le2(A+B+m)/(A+m)$, $Fv\le3Q_m$ and $2Q_m S<(m-3Q_m)L$.
+Hence no positive weighted maximum is possible.
+\end{proof}
+\begin{corollary}[An explicit growth floor]
+For $Q=CF/(D+F)$ with $10Q(N+O)\le BO$, it
+\gc{lean/NetSlowCoreBoundaryWindowLowInputGrowthFloor.lean\#L18}{suffices} that
+\[
+ m\ge10Q(1+A/B)(1+N/O).
+\]
+\end{corollary}
+\begin{proof}
+Adding the two bounds gives $5Q(A+B+m)(N+O)\le mBO$.
+Use $Q_m\le Q$ and $(N+O+m)/(O+m)\le(N+O)/O$.
+\end{proof}
+The \gc{509_growth_supply.md}{supply test} requires no protein abundances,
+transfer kinetics, protein association rates or ordering of $Y$ and $I$.
+For fixed $A,B,N,O$ and decreasing $Q$, any failure at positive growth
+is confined to a window of width at most a constant times $Q$.
+Thus the test can apply even for $m\ll O$. It gives no measured transition
+or conclusion at zero growth.
 
 \begin{theorem}[Effective transfer at positive growth]\label{thm:sixgrowth}
 Let $m>0$, $\eta=\min\{J,b(E+I)J/(U+J)\}$ and $Q=m+(F+m)C/(D+F+m)$.
