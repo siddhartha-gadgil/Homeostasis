@@ -24,7 +24,8 @@ theorem recover (h : Hyp k E R q) (hm : 0 ≤ m) (c : Core k m E R S)
     exact growing h.kinetic.choose_spec e c r
   obtain ⟨δ,a,b,g,n,pd,pa,pb,pg,pn,_,_,dr⟩ := bal
   obtain ⟨z,hz,eq,peak⟩ := form_peak c hu v δ a b g n
-  obtain ⟨A,B,ha,hb,hp,d⟩ := dr z hz eq
+  obtain ⟨A,B,ha,hb,hp,_,_,d⟩ := dr z hz
+  rw [eq] at d
   have hold' := hold h hm c r slow box mn hz
   have stat : |coord (z-v) 2| ≤ 12*M := by
     have e : (A+B+m)*coord (z-v) 2 = A*coord (z-v) 0+B*(coord (z-v) 1-(z 7-v 7)) := by

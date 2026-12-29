@@ -1,0 +1,98 @@
+import NetSlowCoreBoundaryWindowMobileDrift
+namespace GlobalEnvZ.Crossing.Net.SlowCore.Boundary
+open Nine Area LeanTheory.CRN.Design LeanTheory.CRN.Design.Phase Set Filter Topology
+noncomputable section
+variable {m E R s : ℝ} {k : Nine.Rates} {S : Set Species} {x p : Species}
+
+namespace Rim
+open Critical Sensor
+namespace Window
+variable {v u : Species} {d L : ℝ}
+
+namespace Mobile
+open Excess Loose
+variable {q e M : ℝ} {w : Six}
+
+set_option maxHeartbeats 1600000 in
+theorem direction (d : Data k m E R q S v) (b : Bounds S v smallW M)
+    (slow : 2*(k 5*v 4) ≤ 3*q) (hu : u ∈ S) (i : Bool) (sg : ∀ t : ℝ, |s*t| = |t|)
+    (top : 18*M ≤ s*row k i (u-v)) :
+    0 < s*((u 0-v 0)+(u 7-v 7)) ∧ s*(k 5*v 4*(u 3-v 3)+k 5*u 3*(u 4-v 4)) ≤ 0 := by
+  have scale {x y : ℝ} (h : |x| ≤ y) : -y ≤ s*x ∧ s*x ≤ y :=
+    abs_le.mp ((sg _).le.trans h)
+  have c := scale (corrected d b slow hu)
+  have l := scale (delivered d b slow hu).2.le
+  have a := scale (nucleotide d b slow hu).le
+  have z := scale (atp d b slow hu).le
+  have g := scale (b.small hu b.third.le)
+  have p : 13*M ≤ s*(-(u 3-v 3)) ∧ 13*M ≤ s*(-(u 3-v 3)-(u 5-v 5)) := by
+    cases i <;> simp only [row,Pi.sub_apply,Bool.false_eq_true,↓reduceIte] at top <;>
+      constructor <;> linarith only [c,l,top,b.pos]
+  have t := congrFun (d.core.totals u hu) 0
+  have e := congrFun d.ref.tv 0
+  simp [envzCons] at t e
+  constructor
+  · linarith only [p.2,a,z,b.pos,congrArg (fun x => s*x) t,congrArg (fun x => s*x) e]
+  have y : s*(u 4-v 4) ≤ 200*M := by
+    simp [coord] at g
+    linarith only [g.2,p.1,b.pos]
+  have k1 := mul_pos (d.hk 5) (d.ref.hp.1 4)
+  have k2 := mul_nonneg (d.hk 5).le (d.core.nonneg u hu 3)
+  linarith only [mul_le_mul_of_nonneg_left y k2,mul_le_mul_of_nonneg_left p.1 k1.le,
+    mul_le_mul_of_nonneg_right (ratio_bound d hu) b.pos.le,mul_pos k1 b.pos]
+
+
+theorem row_decay (d : Data k m E R q S v) (b : Bounds S v smallW M)
+    (slow : 2*(k 5*v 4) ≤ 3*q) (hu : u ∈ S) :
+    |coord (u-v) 1| < 21*M := by
+  obtain ⟨z,hz,i,e,mx⟩ := peak_row d.core hu v
+  by_contra! bad
+  have low : 18*M ≤ |row k i (z-v)| := by
+    have j := mx u hu false
+    have l := abs_sub (row k false (u-v)) (adjust k (u-v))
+    rw [show row k false (u-v)-adjust k (u-v) = coord (u-v) 1 by
+      simp [row,coord]; ring] at l
+    linarith only [bad,j,l,corrected d b slow hu]
+  let s : ℝ := if 0 ≤ row k i (z-v) then 1 else -1
+  have sg (t : ℝ) : |s*t| = |t| := by unfold s; split <;> simp
+  have sign : s*row k i (z-v) = |row k i (z-v)| := by
+    unfold s
+    split
+    · rename_i p; simp [abs_of_nonneg p]
+    · rename_i p; simp [abs_of_neg (lt_of_not_ge p)]
+  rw [← sign] at low
+  obtain ⟨pa,loss⟩ := direction d b slow hz i sg low
+  have n : s*(row k (!i) (z-v)-row k i (z-v)) ≤ 0 := by
+    rw [mul_sub,sign]
+    exact sub_nonpos.mpr ((le_abs_self _).trans ((sg _).le.trans (mx _ hz _)))
+  have c : 0 < (if i then k 6 else k 7) := by split <;> apply d.hk
+  have f := mul_nonpos_of_nonneg_of_nonpos c.le n
+  have pt : 0 < 1-tilt k := by linarith [(tilt_bounds d).2]
+  have j := mul_pos (mul_pos (mul_pos pt (Critical.coeff d.hk).1) (d.hk 0)) pa
+  have l := mul_nonneg d.hm (show 0 ≤ s*row k i (z-v) by rw [sign]; exact abs_nonneg _)
+  have r := congrArg (fun t => s*t) (drift d z i e)
+  cases i <;> simp only [Bool.false_eq_true,↓reduceIte] at r f <;>
+    linarith only [f,l,j,r,loss]
+
+theorem slow_rigid (d : Data k m E R q S v) (hx : x ∈ S) (slow : 2*(k 5*v 4) ≤ 3*q) :
+    x = v := by
+  by_contra ne
+  obtain ⟨M,b,u,hu,i,top⟩ := witness d hx ne (Or.inl (rfl : smallW = smallW))
+  obtain ⟨n2,n3,n4⟩ := central d b hu (Or.inl rfl) top
+  have t := top.1
+  have a := row_decay d b slow hu
+  fin_cases i <;> first | contradiction | norm_num [smallW] at t
+  · have j : coord (u-v) 0 = coord (u-v) 1 + (u 5-v 5) := by simp [coord]
+    rw [j] at t
+    linarith only [a,t,(delivered d b slow hu).2,abs_add_le (coord (u-v) 1) (u 5-v 5)]
+  · linarith only [a,t]
+  change |u 2-v 2| = M*2 at t
+  linarith only [t,atp d b slow hu]
+
+end Mobile
+
+end Window
+end Rim
+#print axioms Rim.Window.Mobile.slow_rigid
+end
+end GlobalEnvZ.Crossing.Net.SlowCore.Boundary

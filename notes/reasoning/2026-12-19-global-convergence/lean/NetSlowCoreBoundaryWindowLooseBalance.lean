@@ -26,7 +26,8 @@ theorem controlled (h : Data k m E R q S v) (box : Bounds S v w M)
     exact growing h.kin.choose_spec e c r
   obtain ⟨δ,a,b,g,n,pd,pa,pb,pg,pn,dd,ba,dr⟩ := bal
   obtain ⟨z,hz,eq,peak⟩ := form_peak c hu v δ a b g n
-  obtain ⟨A,B,ha,hb,hp,d⟩ := dr z hz eq
+  obtain ⟨A,B,ha,hb,hp,_,_,d⟩ := dr z hz
+  rw [eq] at d
   have hold' := removal h box hz
   have stat : |coord (z-v) 2| ≤ 28*M := by
     have e : (A+B+m)*coord (z-v) 2 = A*coord (z-v) 0+B*(coord (z-v) 1-(z 7-v 7)) := by

@@ -40,17 +40,20 @@ theorem growing {e : ℝ} (h : Fast.Regime k e e q) (hm : 0 < m) (c : Core k m E
   refine ⟨d,s*t,s*t*j,l+(1-s)*(γ-l),(1-s)*n,⟨z.hd,by linarith⟩,⟨a,a1⟩,
     ⟨mul_nonneg a z.hj,b1⟩,g,⟨mul_nonneg (sub_nonneg.mpr z.s1) pn.le,
       by linarith only [low,mul_nonneg z.hs pn.le]⟩,d2,by linarith only [mul_le_mul_of_nonneg_left z.j1 a],?_⟩
-  intro x hx eq
+  intro x hx
   have non := c.nonneg _ hx
   have ap := mul_nonneg (mul_nonneg (mul_nonneg a z.hj) (hk 5).le) (non 3)
   have bp := mul_nonneg (mul_nonneg z.hd (hk 8).le) (non 0)
-  refine ⟨_,_,ap,bp,add_pos_of_nonneg_of_pos (add_nonneg ap bp) hm,?_⟩
-  have e : balancedRow n γ t j l b s d (velocity k m E R x) = 0 := by
-    convert eq using 1
-    unfold balancedRow Driven.mixed Driven.residual form
-    ring
+  refine ⟨_,_,ap,bp,add_pos_of_nonneg_of_pos (add_nonneg ap bp) hm,rfl,?_,?_⟩
+  · intro le
+    have h₁ : t*j*k 5*x 3 ≤ w := by
+      linarith only [z.wu,mul_nonneg z.ht hm.le,
+        mul_le_mul_of_nonneg_left le (mul_nonneg (mul_nonneg z.ht z.hj) (hk 5).le)]
+    linarith only [mul_le_mul_of_nonneg_left h₁ z.hs,mul_le_mul_of_nonneg_right z.s1 z.hw.le,
+      z.wc,mul_le_mul_of_nonneg_right (z.lg.trans z.g1) (hk 2).le]
   have dr := z.drift R x (congrFun (c.totals x hx) 0)
-  rw [show balancedRow (loadRatio k m) γ t j l b s d (velocity k m E R x) = 0 from e] at dr
+  unfold balancedRow Driven.mixed Driven.residual at dr
+  unfold form
   have a' := congrFun (c.totals x hx) 1
   have b' := congrFun r.tv 1
   simp [envzCons,coord] at a' b' ⊢

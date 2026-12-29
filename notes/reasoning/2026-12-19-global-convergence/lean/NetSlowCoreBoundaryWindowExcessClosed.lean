@@ -14,9 +14,10 @@ variable {q M : ℝ}
 
 def Balance (k : Nine.Rates) (m E R : ℝ) (S : Set Species) (v : Species) :=
   ∃ δ a b g n : ℝ, δ ∈ Icc 0 2 ∧ a ∈ Icc 0 1 ∧ b ∈ Icc 0 1 ∧ g ∈ Icc 0 1 ∧
-    n ∈ Icc 0 (1/20) ∧ δ ≤ 21/20 ∧ b ≤ a ∧ ∀ z ∈ S, form δ a b g n (velocity k m E R z) = 0 →
+    n ∈ Icc 0 (1/20) ∧ δ ≤ 21/20 ∧ b ≤ a ∧ ∀ z ∈ S,
     ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ 0 < A+B+m ∧
-      A*(z 4-v 4)-B*(z 6-v 6)+m*coord (z-v) 2 = 0
+      B = δ*k 8*z 0 ∧ (z 3 ≤ v 4 → A ≤ k 2) ∧
+      A*(z 4-v 4)-B*(z 6-v 6)+m*coord (z-v) 2 = form δ a b g n (velocity k m E R z)
 
 theorem closed {e : ℝ} (h : Fast.Regime k e e q) (he : 0 < E) (c : Core k 0 E R S)
     (st : ∀ z ∈ S, 0 < Critical.W k z) (r : Ref k 0 E R v) :
@@ -28,7 +29,7 @@ theorem closed {e : ℝ} (h : Fast.Regime k e e q) (he : 0 < E) (c : Core k 0 E 
   have t1 : τ k ≤ 1 := (div_le_one (add_pos (hk 3) (hk 4))).mpr (by linarith [hk 4])
   refine ⟨β k,0,0,1-τ k,ratio k,⟨b.le,by linarith⟩,by norm_num,by norm_num,
     ⟨by linarith,by linarith⟩,⟨a.le,by linarith [f.1]⟩,by linarith,le_rfl,?_⟩
-  intro z hz e
+  intro z hz
   have drift (x : Species) :
       form (β k) 0 0 (1-τ k) (ratio k) (velocity k 0 E R x) =
       -(k 8*β k*x 0*(x 6-Growth.Y k)) := by
@@ -41,10 +42,9 @@ theorem closed {e : ℝ} (h : Fast.Regime k e e q) (he : 0 < E) (c : Core k 0 E 
     have ne := (mul_pos l (r.hp.1 0)).ne'
     simpa [form,ne,(hk 8).ne',b.ne',(r.hp.1 0).ne',sub_eq_zero] using av
   have pos := mul_pos l (Core.adp hk he c z hz (st z hz))
-  refine ⟨0,k 8*β k*z 0,le_rfl,pos.le,by simpa using pos,?_⟩
-  rw [drift] at e
-  rw [out]
-  linarith only [e]
+  refine ⟨0,k 8*β k*z 0,le_rfl,pos.le,by simpa using pos,by ring,fun _ => (hk 2).le,?_⟩
+  rw [drift,out]
+  ring
 
 end Excess
 
