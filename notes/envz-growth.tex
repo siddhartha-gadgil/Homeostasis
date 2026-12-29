@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo af928e4bde57006957b9cbcecd69f2719d6c6c49/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo b0adc1b600de0687ed09ca1175329106f28f4a79/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5319,42 +5319,48 @@ above the closed set point. Both $bE$ and $kE$ can approach zero together, at th
 cost of increasing $I$ since $Y=A\alpha/(k\beta)$. This gives no uniform relaxation
 time or experimental calibration.
 
-\begin{theorem}[Three relative rate comparisons with a seven-sensor reserve]
-For positive rates and totals suppose
+\begin{theorem}[Relative rate comparisons and a transfer-dependent reserve]
+For positive rates and totals put $b_{\rm eff}=bJ/(U+J)$. Suppose
 \[
- B\ge20\max(A,F),\qquad D+F\ge2C,\qquad \min(J,O)\ge20F,\qquad I\ge Y+7E.
+ B\ge20\max(A,F),\quad D+F\ge2C,\quad \min(J,O)\ge20F,\quad
+ I\ge Y+\min\{7E,1.05E+3F/b_{\rm eff}\}.
 \]
 Then the positive equilibrium is
-\gc{lean/NetSlowCoreBoundaryWindowMobileGlobal.lean\#L34}{globally asymptotically stable}
+\gc{lean/NetSlowCoreBoundaryWindowMobileGlobal.lean\#L52}{globally asymptotically stable}
 at every dilution, with uniform attraction on compact sets of admissible starts
 at fixed parameters. At positive growth allow all nonnegative starts. At zero
 growth prescribe the totals and exclude the absorbing corner.
 \end{theorem}
 \begin{proof}
-Set $g_0=br_*$ and $\rho=(F+m)/O$. For the six deviations above use the \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L124}{weights}
+Set $g_0=br_*$ and $\rho=(F+m)/O$. For the six deviations above use the \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L196}{weights}
 $(23.9,21,70,70+3\rho,35,5.65)$ for $g_0J/(U+J)\le1.95F$ and
 $(13.5-16.4F/J,13.5,110,110+3\rho,34.9,16.2)$ otherwise. Suppose $M>0$.
 
-First \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L16}{$r_*\ge I-Y-E/2$}.
-Indeed $c_*,h_*\le t_*/20$, so conservation suffices for $y_*\le Y$.
-Otherwise the drift of $S$ with $d=\beta$ forces
-$E+I\le S_*\le E+r_*+E/40+h_*$.
-Throughout the core the same stock estimate gives
-\gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L83}{$r\ge4.5E$},
-and at a peak of $t$, $2t\le z$, hence $t\le E/3$ everywhere.
-Set $s_0=4.5bE$. At a maximum of $(U+s_0+J)p+(U+s_0)c$ its derivative
-is at most $(U+s_0+J)FE/3-Js_0(p+c)$.
-There $p+c$ bounds $p$ on the whole core. Since $s_0\le g_0$ and $J\ge20F$,
-\[
- \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L94}{13.5bp\le F(1+U/J)+g_0/20}.
-\]
+At a peak of $t$, $2t\le z$, hence \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L64}{$t\le E/3$} everywhere.
+Since $c_*,h_*\le t_*/20$, conservation gives
+\gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L16}{$r_*\ge I-Y-E/20$} if $y_*\le Y$.
+Otherwise the drift of $S$ with $d=\beta$ forces $E+I\le S_*\le E+r_*+E/40+h_*$.
+At a minimum of $r-p$ transfer cancels, giving $0=Oh-Ft+m(I-r+p)$ and $20h\le t$.
+Thus $I-Y\le S=E+r-p+\alpha(a+h)-(1-\tau)t+\beta h$ implies
+\gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L91}{$r-p\ge I-Y-1.05E$} on the core.
+
+For any constant $0<s_0\le br$ throughout the core, maximize $(U+s_0+J)p+(U+s_0)c$.
+Its derivative there is at most $(U+s_0+J)FE/3-Js_0(p+c)$ and the maximizing
+$p+c$ bounds $p$ everywhere. Thus \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L127}{$3Js_0p\le(U+s_0+J)FE$}.
+Write $Q_0=F(1+U/J)$. If $I\ge Y+7E$, take $s_0=4.5bE\le g_0$ to get
+\gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L148}{$13.5bp\le Q_0+g_0/20$}.
+The other reserve condition gives $br\ge3Q_0$ and
+\gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L164}{$g_0\ge bE+3Q_0$}.
+Taking $s_0=3Q_0$ gives $180p\le23E$, hence
+\gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L177}{$180bp\le23(g_0-3Q_0)$}.
+Thus \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L170}{slow transfer} ($g_0\le1.95Q_0$) requires the first alternative.
 
 At equilibrium $2t_*\le z_*$, $Bz_*=Aa_*+m(a_*+h_*)$ and
 $(O+m)h_*\le F t_*$. With $P=\max(A,F)$ this gives
 $40Pt_*\le(A+m)a_*+Ft_*$, hence
 \gc{lean/NetSlowCoreBoundaryWindowFastFlux.lean\#L16}{$39F t_*\le(F+m)a_*$}.
 Since $ka_*y_*\le F t_*+Nh_*$,
-\gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L39}{$39ky_*\le F+m+N\rho$}.
+\gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L44}{$39ky_*\le F+m+N\rho$}.
 For slower effective transfer a \gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L17}{complex peak}
 gives $(U+J)|\Delta c|\le(23.9g_0+134bp)M\le57.995F(1+U/J)M$.
 Thus $J|\Delta c|\le57.995F M$ and $|V-X|=|\Delta c|<2.9M$.
@@ -5400,10 +5406,10 @@ For fast transfer $|P_0|\le32M$, so $L=P_0+74M$ similarly gives $109M$.
 In the \gc{lean/NetSlowCoreBoundaryWindowMobileQuick.lean\#L56}{fast case}
 the $X$ row gains $16.4F>16.2F$ and the ATP row is strict by $2C\le D+F$.
 The $V$ weight is at least $12.68$, so its binding terms contribute at most
-$-12.68g_0+97.32bp$, offsetting $16.4UF/J+16.2F$ by the donor bound
-since $g_0\ge1.95F(1+U/J)$.
+$-12.68g_0+97.32bp$, offsetting $16.4UF/J+16.2F$ since either donor bound
+gives $12.68g_0>97.32bp+16.4Q_0$ for $g_0>1.95Q_0$.
 
-Put $L_z=\max|\Delta z|$ and $T_0=\max|T|$.
+For slow transfer put $L_z=\max|\Delta z|$ and $T_0=\max|T|$.
 At their respective peaks, which need not coincide, the ATP and free sensor
 equations with $|\Delta a|\le|Z|+|H|\le126M$ give
 \[
@@ -5441,18 +5447,18 @@ Hence $|X|<21M$ and $|V|<23.9M$, \gc{lean/NetSlowCoreBoundaryWindowMobileSlow.le
 The \gc{482_relative.md}{three comparisons} allow ADP exchange to become
 arbitrarily fast relative to both catalytic exits. ADP capture must remain
 fast relative to release and autophosphorylation.
-The \gc{480_transfer_exit.md}{larger reserve} removes direct restrictions on
-$b,U,k,N$. Among chemical exits from the transfer complex the fraction delivering
-phosphate is $J/(U+J)$. Rapid dissociation can therefore require many encounters
-before transfer. Convergence gives no lower bound on response speed.
+The \gc{485_seven.md}{reserve of seven sensor totals} above $Y$ allows arbitrary
+$b,U,k,N$. The effective rate $b_{\rm eff}$ weights encounters by the fraction
+of chemical exits from the transfer complex delivering phosphate.
+As it increases, the \gc{486_effective_reserve.md}{sufficient OmpR reserve}
+falls toward $1.05E$. For example, $b_{\rm eff}E\ge3F$ makes $2.05E$ sufficient.
+This gives neither a necessary protein ratio nor evidence of a transition in vivo.
+Convergence gives no lower bound on response speed.
 The reserve depends on $Y=A\alpha/(k\beta)$, so changes in \gc{478_atp_return.md}{ATP release},
 removal binding or \gc{479_removal_exit.md}{removal-complex dissociation}
 require rechecking it. The \gc{481_atp_scale.md}{relative bound} $2C\le D+F$ allows ATP binding and
 release to be arbitrarily fast compared with both catalytic exits. The rates
 are fixed in time, so this does not address adaptation to fluctuating ATP.
-The \gc{485_seven.md}{reserve of seven sensor totals} above the actual set point
-suffices under these comparisons. It gives neither a necessary protein ratio nor
-evidence of a transition in vivo.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
