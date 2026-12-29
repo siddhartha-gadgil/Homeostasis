@@ -13,13 +13,13 @@ namespace Mobile
 open Excess Loose
 variable {q e M : ℝ} {w : Six}
 
-theorem prepare (h : Fast.Regime k e e q (k 3+k 4)) (hm : 0 ≤ m) (he : 0 < E)
+theorem prepare (h : Fast.Regime k e e q (k 3+k 4) (k 9)) (hm : 0 ≤ m) (he : 0 < E)
     (hr : Growth.Y k + 63*E ≤ R) (c : Core k m E R S)
     (st : m = 0 → ∀ u ∈ S, 0 < Critical.W k u) (r : Ref k m E R v) :
     Data k m E R q S v := by
   have hk := h.pos
   have n := r.hp.1
-  obtain ⟨t,_,o,y,_,_⟩ := Fast.equilibrium_flux h hm r.hp
+  obtain ⟨t,_,o,y,oh,_,_⟩ := Fast.raw_flux h hm r.hp
   refine ⟨⟨e,h⟩,he,hm,c,st,r,?_,?_⟩
   · have a : Core k m E R {v} := by
       refine ⟨isCompact_singleton,?_,?_,?_⟩
@@ -50,10 +50,14 @@ theorem prepare (h : Fast.Regime k e e q (k 3+k 4)) (hm : 0 ≤ m) (he : 0 < E)
       linarith [hk 4]
     have b : β k ≤ 1 := (div_le_one (add_pos (hk 9) (hk 10))).mpr (by linarith [hk 9])
     linarith only [l,hr,he,n 3,mul_nonneg tau (n 2).le,mul_le_mul_of_nonneg_right b he.le,
-      mul_le_mul_of_nonneg_right (Fast.branch h).1 he.le]
-  apply le_of_mul_le_mul_left _ (n 0)
-  linarith only [y,mul_le_mul_of_nonneg_left
-    (show 15*v 2 ≤ v 0 by linarith only [t,o,n 2]) h.scale.le]
+      mul_le_mul_of_nonneg_right (Fast.ratio_le h) he.le]
+  have a : 19*v 2 ≤ v 0 := by linarith only [t,o,n 2]
+  have b : v 7 ≤ q/k 10*v 2 := by
+    rw [div_mul_eq_mul_div,le_div_iff₀ (hk 10),mul_comm]
+    exact oh
+  apply le_of_mul_le_mul_right _ (n 2)
+  linarith only [y,mul_le_mul_of_nonneg_left a (mul_pos (hk 8) (n 6)).le,
+    mul_le_mul_of_nonneg_left b (hk 9).le]
 
 theorem ratio_bound (d : Data k m E R q S v) (hu : u ∈ S) :
     60*(k 5*u 3) ≤ k 5*v 4 := by
@@ -62,15 +66,16 @@ theorem ratio_bound (d : Data k m E R q S v) (hu : u ∈ S) :
   linarith only [mul_le_mul_of_nonneg_left
     (show 60*u 3 ≤ v 4 by linarith only [z,d.room,n 0,n 1,n 2,n 5,n 7]) (d.hk 5).le]
 
-def smallW : Six := ![116/5,21,110,110,35,6]
-def largeW : Six := ![56/5,12,110,110,32,74/5]
+def smallW (ρ : ℝ) : Six := ![116/5,21,110,110+3*ρ,35,6]
+def largeW (ρ : ℝ) : Six := ![56/5,12,110,110+3*ρ,32,74/5]
 
 theorem witness (d : Data k m E R q S v) (hx : x ∈ S) (ne : x ≠ v)
-    (which : w = smallW ∨ w = largeW) :
+    (which : w = (smallW (q/k 10)) ∨ w = (largeW (q/k 10))) :
     ∃ M, Bounds S v w M ∧ ∃ u ∈ S, ∃ i, Top k m E R v u w M i := by
+  have gap := div_pos d.pq (d.hk 10)
   have pw : ∀ i, 0 < w i := by
     intro i
-    rcases which with rfl|rfl <;> fin_cases i <;> norm_num [smallW,largeW]
+    rcases which with rfl|rfl <;> fin_cases i <;> norm_num [smallW,largeW] <;> linarith only [gap]
   choose z hz s eq sign mag mx using fun i => peak d.core hx v i
   let b (i) := |coord (z i-v) i| / w i
   obtain ⟨i,_,hi⟩ := Finset.exists_max_image Finset.univ b Finset.univ_nonempty
@@ -82,7 +87,7 @@ theorem witness (d : Data k m E R q S v) (hx : x ∈ S) (ne : x ≠ v)
       abs_nonpos_iff.mp ((lim x hx j).trans (mul_nonpos_of_nonpos_of_nonneg n (pw j).le)))
   refine ⟨b i,⟨pos,lim,?_,?_,?_,?_,?_,?_,?_⟩,z i,hz i,i,
     by unfold b; rw [div_mul_cancel₀ _ (pw i).ne'],eq i⟩
-  all_goals rcases which with rfl|rfl <;> norm_num [smallW,largeW]
+  all_goals rcases which with rfl|rfl <;> norm_num [smallW,largeW] <;> linarith only [gap]
 
 theorem direct (d : Data k m E R q S v) (b : Bounds S v w M) (hu : u ∈ S)
     {i : Fin 6} (top : Top k m E R v u w M i) :

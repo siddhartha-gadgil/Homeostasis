@@ -20,7 +20,7 @@ theorem tilt_bounds (d : Data k m E R q S v) : 0 < tilt k ∧ tilt k ≤ 1/800 :
   have t := add_pos (d.hk 10) p
   refine ⟨div_pos p t,(div_le_iff₀ t).mpr ?_⟩
   have a := d.kin.choose_spec
-  linarith only [mul_le_mul_of_nonneg_right (Fast.branch a).1 (d.hk 0).le,
+  linarith only [mul_le_mul_of_nonneg_right (Fast.ratio_le a) (d.hk 0).le,
     a.release,a.hydro,p]
 
 def adjust (k : Nine.Rates) (x : Species) :=
@@ -43,10 +43,10 @@ theorem share_bounds (d : Data k m E R q S v) : share k ∈ Icc (0:ℝ) 1 := by
   have p : 0 ≤ 1-tilt k := by linarith
   exact ⟨mul_nonneg p tau,by unfold share; linarith only [mul_nonneg a.le tau,(Critical.coeff hk).2.1]⟩
 
-theorem corrected (d : Data k m E R q S v) (b : Bounds S v smallW M)
+theorem corrected (d : Data k m E R q S v) (b : Bounds S v (smallW (q/k 10)) M)
     (slow : 10*(k 5*v 4) ≤ 17*q) (hu : u ∈ S) :
     |adjust k (u-v)| ≤ (21/20+6*share k)*M := by
-  have p := scaled (Critical.coeff d.hk).1.le (Fast.branch d.kin.choose_spec).1
+  have p := scaled (Critical.coeff d.hk).1.le (Fast.ratio_le d.kin.choose_spec)
     (b.small hu b.fifth)
   change |ratio k * ((u 0-v 0)+(u 7-v 7))| ≤ 1/40*(35*M) at p
   obtain ⟨a,h⟩ := tilt_bounds d

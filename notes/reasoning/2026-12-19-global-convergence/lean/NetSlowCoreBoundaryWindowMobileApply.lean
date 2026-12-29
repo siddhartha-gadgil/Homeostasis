@@ -28,8 +28,11 @@ theorem apply_frame (d : Data k m E R q S v) (box : Bounds S v w M) (low : m ≤
   have r : u 3 ≤ v 4 := by linarith only [tot,d.he,d.room,n 0,n 1,n 2,n 5,n 7]
   have p := mul_pos (d.hk 8) (d.ref.hp.1 6)
   refine ⟨d.pq,box.pos,d.hm,low,dp,cap,ap,(small r).trans d.kin.choose_spec.atp,
-    mul_nonneg (d.hk 8).le (n 0),by rwa [← mul_assoc δ],p.le,d.out,?_,
+    mul_nonneg (d.hk 8).le (n 0),by rwa [← mul_assoc δ],p.le,?_,?_,
     oriented hs (box.small hu (box.first.trans (by norm_num : (116/5:ℝ) ≤ 24))),oriented hs (box.small hu box.second),oriented hs (removal d box hu),?_⟩
+  · have h : q/k 10 ≤ 1/20 := (div_le_iff₀ (d.hk 10)).mpr (by linarith [d.kin.choose_spec.hydro])
+    linarith only [d.out,mul_le_mul_of_nonneg_left h (d.hk 9).le,
+      d.kin.choose_spec.hydro,p,d.hk 9,d.hm]
   · linarith only [p,d.hk 9,d.hm,d.kin.choose_spec.hydro]
   rw [abs_mul,hs,one_mul]
   exact box.small hu box.fifth

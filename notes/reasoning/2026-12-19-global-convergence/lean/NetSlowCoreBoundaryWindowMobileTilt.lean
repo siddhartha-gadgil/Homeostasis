@@ -38,7 +38,7 @@ theorem top_tilt (f : Frame q M m δ A B C D V X G H Z)
   have z := (abs_le.mp (scaled f.cp f.out f.bound)).2
   have drain : C*Z-D*H ≤ -(33/2)*q*H := by
     linarith only [z,mul_le_mul_of_nonneg_right f.loss hp.le,
-      mul_le_mul_of_nonneg_left hi f.scale.le,mul_pos f.scale f.size]
+      mul_le_mul_of_nonneg_left hi (show 0 ≤ D by linarith [f.loss,f.scale]),mul_pos f.scale f.size]
   have t := mul_le_mul_of_nonneg_left drain (show 0 ≤ 57/50-δ by linarith [f.cap])
   unfold rate at eq
   linarith only [eq,u,a,b,t,mul_le_mul_of_nonneg_right f.cap (mul_pos f.scale hp).le,

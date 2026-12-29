@@ -26,7 +26,7 @@ structure Frame (q M m δ A B C D V X G H Z : ℝ) : Prop where
   bp : 0 ≤ B
   strict : 0 < A+δ*B+m
   cp : 0 ≤ C
-  out : C ≤ q/5
+  out : C ≤ D/100
   loss : 20*q ≤ D
   donor : V ≤ 24*M
   pool : X ≤ 21*M

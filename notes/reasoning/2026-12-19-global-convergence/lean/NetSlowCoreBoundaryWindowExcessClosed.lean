@@ -19,16 +19,16 @@ def Balance (k : Nine.Rates) (m E R : ℝ) (S : Set Species) (v : Species) :=
       B = δ*k 8*z 0 ∧ (z 3 ≤ v 4 → A ≤ k 2) ∧
       A*(z 4-v 4)-B*(z 6-v 6)+m*coord (z-v) 2 = form δ a b g n (velocity k m E R z)
 
-theorem closed {e L : ℝ} (h : Fast.Regime k e e q L) (he : 0 < E) (c : Core k 0 E R S)
+theorem closed {e L N : ℝ} (h : Fast.Regime k e e q L N) (he : 0 < E) (c : Core k 0 E R S)
     (st : ∀ z ∈ S, 0 < Critical.W k z) (r : Ref k 0 E R v) :
     Balance k 0 E R S v := by
   have hk := h.pos
   obtain ⟨a,t,b,l⟩ := Critical.coeff hk
-  have f := Fast.branch h
+  have f := Fast.ratio_le h
   have b1 : β k ≤ 1 := (div_le_one (add_pos (hk 9) (hk 10))).mpr (by linarith [hk 9])
   have t1 : τ k ≤ 1 := (div_le_one (add_pos (hk 3) (hk 4))).mpr (by linarith [hk 4])
   refine ⟨β k,0,0,1-τ k,ratio k,⟨b.le,by linarith⟩,by norm_num,by norm_num,
-    ⟨by linarith,by linarith⟩,⟨a.le,by linarith [f.1]⟩,by linarith,le_rfl,?_⟩
+    ⟨by linarith,by linarith⟩,⟨a.le,by linarith [f]⟩,by linarith,le_rfl,?_⟩
   intro z hz
   have drift (x : Species) :
       form (β k) 0 0 (1-τ k) (ratio k) (velocity k 0 E R x) =

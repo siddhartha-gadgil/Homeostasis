@@ -13,10 +13,10 @@ namespace Fast
 variable {q : ℝ}
 
 set_option maxHeartbeats 1200000 in
-theorem equilibrium_flux {e r L : ℝ} (h : Regime k e r q L) (hm : 0 ≤ m)
+theorem raw_flux {e r L N : ℝ} (h : Regime k e r q L N) (hm : 0 ≤ m)
     (hp : Growth.PositiveSteady k m E R v) :
     20*v 2 ≤ v 0+v 7 ∧ 20*v 5 ≤ v 2 ∧ 20*v 7 ≤ v 2 ∧
-      k 8*v 0*v 6 ≤ 3*q*v 2 ∧ k 5*v 3*v 4 ≤ q*(v 2+v 5) ∧
+      k 8*v 0*v 6 ≤ q*v 2+k 9*v 7 ∧ k 10*v 7 ≤ q*v 2 ∧ k 5*v 3*v 4 ≤ q*(v 2+v 5) ∧
       k 1*v 1 = k 0*v 0+m*(v 0+v 7) := by
   have a := hp.2 0
   have t := hp.2 2
@@ -34,7 +34,7 @@ theorem equilibrium_flux {e r L : ℝ} (h : Regime k e r q L) (hm : 0 ≤ m)
   have low : 20*v 7 ≤ v 2 := by
     apply le_of_mul_le_mul_left _ h.scale
     linarith only [o,mul_le_mul_of_nonneg_right h.hydro (n 7).le]
-  refine ⟨?_,?_,low,?_,?_,f⟩
+  refine ⟨?_,?_,low,?_,o,?_,f⟩
   · have high : k 2*(k 0+m) ≤ q*(k 3+k 4+m) := by
       linarith only [mul_le_mul_of_nonneg_left h.release (h.pos 2).le,
         mul_le_mul_of_nonneg_right h.atp hm,mul_le_mul_of_nonneg_left h.select h.scale.le,
@@ -47,9 +47,18 @@ theorem equilibrium_flux {e r L : ℝ} (h : Regime k e r q L) (hm : 0 ≤ m)
       mul_pos (mul_pos (h.pos 2) (h.pos 0)) (n 7)]
   · apply le_of_mul_le_mul_left _ h.scale
     linarith only [j,mul_le_mul_of_nonneg_right h.transfer (n 5).le]
-  · linarith only [y,d 6,j,mul_le_mul_of_nonneg_right h.diss (n 7).le,
-      mul_le_mul_of_nonneg_left low h.scale.le]
+  · linarith only [y,d 6,j]
   linarith only [p,e,d 3,mul_le_mul_of_nonneg_right h.off (n 5).le]
+
+theorem equilibrium_flux {e r L : ℝ} (h : Regime k e r q L) (hm : 0 ≤ m)
+    (hp : Growth.PositiveSteady k m E R v) :
+    20*v 2 ≤ v 0+v 7 ∧ 20*v 5 ≤ v 2 ∧ 20*v 7 ≤ v 2 ∧
+      k 8*v 0*v 6 ≤ 3*q*v 2 ∧ k 5*v 3*v 4 ≤ q*(v 2+v 5) ∧
+      k 1*v 1 = k 0*v 0+m*(v 0+v 7) := by
+  obtain ⟨a,b,c,d,_,e,f⟩ := raw_flux h hm hp
+  refine ⟨a,b,c,?_,e,f⟩
+  linarith only [d,mul_le_mul_of_nonneg_right h.diss (hp.1 7).le,
+    mul_le_mul_of_nonneg_left c h.scale.le]
 
 end Fast
 

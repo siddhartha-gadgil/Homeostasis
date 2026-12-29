@@ -12,7 +12,7 @@ variable {v u : Species} {d L : ℝ}
 namespace Fast
 variable {q : ℝ}
 
-structure Regime (k : Nine.Rates) (E R q : ℝ) (ceiling : ℝ := 3*q) : Prop where
+structure Regime (k : Nine.Rates) (E R q : ℝ) (ceiling : ℝ := 3*q) (exitCap : ℝ := 40*q) : Prop where
   pos : ∀ i, 0 < k i
   sensor : 0 < E
   reserve : E ≤ R
@@ -26,18 +26,21 @@ structure Regime (k : Nine.Rates) (E R q : ℝ) (ceiling : ℝ := 3*q) : Prop wh
   off : k 6 ≤ q
   transfer : 20*q ≤ k 7
   removal : 20*q ≤ k 8*E
-  diss : k 9 ≤ 40*q
+  diss : k 9 ≤ exitCap
   hydro : 20*q ≤ k 10
 
-theorem Regime.scale {L : ℝ} (h : Regime k E R q L) : 0 < q := (h.pos 4).trans_le h.phos
+theorem Regime.scale {L N : ℝ} (h : Regime k E R q L N) : 0 < q := (h.pos 4).trans_le h.phos
+
+theorem ratio_le {L N : ℝ} (h : Regime k E R q L N) : ratio k ≤ 1/40 := by
+  have p := h.pos
+  rw [ratio,div_le_iff₀ (mul_pos (p 1) (add_pos (p 3) (p 4)))]
+  linarith only [mul_le_mul_of_nonneg_right h.select (p 4).le,
+      mul_le_mul_of_nonneg_right (show 20*k 4 ≤ k 1 by linarith [h.adp,h.phos])
+        (add_pos (p 3) (p 4)).le]
 
 theorem branch {L : ℝ} (h : Regime k E R q L) : ratio k ≤ 1/40 ∧ 1/3 ≤ β k := by
   have p := h.pos
-  constructor
-  · rw [ratio,div_le_iff₀ (mul_pos (p 1) (add_pos (p 3) (p 4)))]
-    linarith only [mul_le_mul_of_nonneg_right h.select (p 4).le,
-      mul_le_mul_of_nonneg_right (show 20*k 4 ≤ k 1 by linarith [h.adp,h.phos])
-        (add_pos (p 3) (p 4)).le]
+  refine ⟨ratio_le h,?_⟩
   rw [β,le_div_iff₀ (add_pos (p 9) (p 10))]
   linarith [h.diss,h.hydro]
 
