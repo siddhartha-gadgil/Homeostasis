@@ -47,7 +47,7 @@ theorem reduced_donor (lower : 1 ≤ ξ) (d : Base k m E R q S v) (r : Scale k q
 theorem occupancy_global (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
     (hr : (1+ε/9)*Growth.Y k+ε*E/2+4*ξ*k 4*(k 6+k 7)/(k 5*k 7) ≤ R)
     (h : MobileRates k (k 4)) (r : Scale k (k 4) ε θ ξ)
-    (extra : 1 ≤ ξ ∨ (Growth.Y k+7*ε*E ≤ R ∧ 20*k 4 ≤ k 1)) : Cut.ClassGlobal k m E R := by
+    (extra : 1 ≤ ξ ∨ (Growth.Y k+7*ε*E ≤ R ∧ (20*k 4 ≤ k 1 ∨ 30*k 5*k 7*R ≤ (46/5*k 1-126*k 0)*(k 6+k 7)))) : Cut.ClassGlobal k m E R := by
   have ep := r.pos
   have xp := r.xp
   have id : 4*ξ*k 4*(k 6+k 7)/(k 5*k 7) = 4*(ξ*(k 4+k 6*(k 4/k 7)))/k 5 := by
@@ -74,7 +74,8 @@ theorem occupancy_global (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
         mul_le_mul_of_nonneg_right tau (n 2),mul_nonneg (show 0 ≤ 1-ε/10 by linarith [r.one]) (n 5),
         spare_scaled h hm d.ref ep r.lim r.tp r.sel r.transfer r.hydro,mul_pos ep he]
     have data : Data k m E R (k 4) S v :=
-      ⟨d,Or.inr (Or.inr (Or.inr tight)),fun _ => adp,fun z hz => by linarith only [tight z hz,d.core.nonneg z hz 3]⟩
+      ⟨d,Or.inr (Or.inr (Or.inr tight)),fun _ => adp.imp_right (fun a => ⟨tight,a⟩),
+        fun z hz => by linarith only [tight z hz,d.core.nonneg z hz 3]⟩
     rcases le_total (20*(k 5*v 4)) (39*(k 4+k 6*(k 4/k 7))) with slow|fast
     · exact (slow_rigid data hx slow).trans (slow_rigid data hu slow).symm
     exact (quick data hx fast).trans (quick data hu fast).symm
@@ -228,15 +229,15 @@ theorem weak_excess_global {δ : ℝ} (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he :
     exact atp
 
 set_option maxHeartbeats 1800000 in
-theorem joint_global (ep : 0 < ε) (one : ε ≤ 1) (xp : 0 < ξ) (small : ξ ≤ 1)
+theorem joint_load (ep : 0 < ε) (one : ε ≤ 1) (xp : 0 < ξ) (small : ξ ≤ 1)
     (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
     (hr : (1+ε/9)*Growth.Y k+ε*E/2+4*ξ*k 4*(k 6+k 7)/(k 5*k 7) ≤ R)
     (room : Growth.Y k+7*ε*E ≤ R)
-    (adp : 20*max (k 0) (k 4) ≤ k 1) (atp : 3*k 2 ≤ ε^2*ξ*(k 3+k 4))
+    (a : 20*k 0 ≤ k 1) (load : 40*k 4*k 2 ≤ ε*k 1*(k 3+k 4))
+    (b : (20*k 4 ≤ k 1 ∨ 30*k 5*k 7*R ≤ (46/5*k 1-126*k 0)*(k 6+k 7)))
+    (atp : 3*k 2 ≤ ε^2*ξ*(k 3+k 4))
     (cat : 20*k 4 ≤ min (k 7) (k 10)) : Cut.ClassGlobal k m E R := by
   obtain ⟨j,o⟩ := le_min_iff.mp cat
-  have a : 20*k 0 ≤ k 1 := by linarith [le_max_left (k 0) (k 4)]
-  have b : 20*k 4 ≤ k 1 := by linarith [le_max_right (k 0) (k 4)]
   have p := add_pos (hk 3) (hk 4)
   have tp := mul_pos ep xp
   have top := mul_le_of_le_one_right ep.le small
@@ -244,26 +245,40 @@ theorem joint_global (ep : 0 < ε) (one : ε ≤ 1) (xp : 0 < ξ) (small : ξ �
   have sq := mul_le_of_le_one_right (sq_nonneg ε) small
   have e : ε^2*ξ ≤ ε*ξ := mul_le_mul_of_nonneg_right (by nlinarith) xp.le
   have cap := atp.trans (mul_le_mul_of_nonneg_right e p.le)
-  have h : Fast.Comparisons k (k 4) :=
-    ⟨hk,a,b,by linarith only [cap,mul_le_of_le_one_left p.le (top.trans one),hk 2],le_rfl,j,o⟩
+  have h : MobileRates k (k 4) :=
+    ⟨hk,a,by linarith only [load,mul_le_of_le_one_left (mul_pos (hk 1) p).le one],
+      by linarith only [cap,mul_le_of_le_one_left p.le (top.trans one),hk 2],le_rfl,j,o⟩
   have sel : 3*k 2 ≤ ε*ξ*(k 2+k 3+k 4) := by
     linarith only [cap,mul_pos tp (hk 2)]
   have lim : ratio k ≤ ε/40 := by
     rw [ratio,div_le_iff₀ (mul_pos (hk 1) p)]
-    linarith only [mul_le_mul_of_nonneg_right cap (hk 4).le,
-      mul_le_mul_of_nonneg_right b (mul_pos ep p).le,
-      mul_le_mul_of_nonneg_right top (mul_pos (hk 4) p).le,mul_pos (hk 2) (hk 4)]
+    linarith only [load]
   have prod : ratio k*k 0 ≤ ε^2*ξ*k 4/40 := by
     rw [ratio,div_mul_eq_mul_div,div_le_iff₀ (mul_pos (hk 1) p)]
     linarith only [mul_le_mul_of_nonneg_right atp (mul_pos (hk 4) (hk 0)).le,
       mul_le_mul_of_nonneg_right a (mul_pos pp (mul_pos (hk 4) p)).le,
       mul_pos (hk 2) (mul_pos (hk 4) (hk 0))]
-  refine occupancy_global (θ:=ε*ξ) hk hm he hr (standard h) ?_ (Or.inr ⟨room,b⟩)
+  refine occupancy_global (θ:=ε*ξ) hk hm he hr h ?_ (Or.inr ⟨room,b⟩)
   exact ⟨ep,one,tp,xp,top.trans one,le_rfl,sel,lim,
     by linarith only [prod],
     by linarith only [prod,mul_le_mul_of_nonneg_left o (sq_nonneg ε),mul_le_mul_of_nonneg_right sq (hk 4).le],
     by linarith only [mul_le_mul_of_nonneg_left j ep.le,mul_le_mul_of_nonneg_right top (hk 4).le],
     by linarith only [mul_le_mul_of_nonneg_left o ep.le,mul_le_mul_of_nonneg_right top (hk 4).le]⟩
+
+theorem joint_global (ep : 0 < ε) (one : ε ≤ 1) (xp : 0 < ξ) (small : ξ ≤ 1)
+    (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
+    (hr : (1+ε/9)*Growth.Y k+ε*E/2+4*ξ*k 4*(k 6+k 7)/(k 5*k 7) ≤ R)
+    (room : Growth.Y k+7*ε*E ≤ R)
+    (adp : 20*max (k 0) (k 4) ≤ k 1) (atp : 3*k 2 ≤ ε^2*ξ*(k 3+k 4))
+    (cat : 20*k 4 ≤ min (k 7) (k 10)) : Cut.ClassGlobal k m E R := by
+  have b : 20*k 4 ≤ k 1 := by linarith [le_max_right (k 0) (k 4)]
+  apply joint_load ep one xp small hk hm he hr room _ _ (Or.inl b) atp cat
+  · linarith only [adp,le_max_left (k 0) (k 4)]
+  have p := add_pos (hk 3) (hk 4)
+  have e : ε^2*ξ ≤ ε := (mul_le_of_le_one_right (sq_nonneg ε) small).trans (by nlinarith)
+  linarith only [mul_le_mul_of_nonneg_right atp (hk 4).le,
+    mul_le_mul_of_nonneg_right b (mul_pos ep p).le,mul_pos (hk 2) (hk 4),
+    mul_le_mul_of_nonneg_right e (mul_pos (hk 4) p).le]
 
 theorem joint_excess_global {δ : ℝ} (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
     (pos : 0 < δ) (hr : Growth.Y k+δ ≤ R)
@@ -302,5 +317,6 @@ end Rim
 #print axioms Rim.Window.Mobile.joint_global
 #print axioms Rim.Window.Mobile.joint_excess_global
 #print axioms Rim.Window.Mobile.relative_capture_global
+#print axioms Rim.Window.Mobile.joint_load
 end
 end GlobalEnvZ.Crossing.Net.SlowCore.Boundary

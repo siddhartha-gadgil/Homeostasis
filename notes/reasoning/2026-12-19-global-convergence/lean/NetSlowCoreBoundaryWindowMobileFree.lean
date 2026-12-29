@@ -13,10 +13,10 @@ namespace Mobile
 open Excess Loose
 variable {q M : ℝ} {w : Six}
 
-set_option maxHeartbeats 900000 in
+set_option maxHeartbeats 1800000 in
 theorem delivered (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10)) M)
     (slow : 20*(k 5*v 4) ≤ 39*(q+k 6*(q/k 7))) (hu : u ∈ S) :
-    k 7*|u 5-v 5| ≤ 11599/200*q*M ∧ |u 5-v 5| < 29/10*M := by
+    k 7*|u 5-v 5| < (46/5*k 1-126*k 0)*M ∧ |u 5-v 5| < 29/10*M := by
   obtain ⟨z,hz,eq,lim⟩ := at_extreme d.core hu (F := fun x => x 5)
     (continuous_apply _) (fun _ _ a => hasDerivAt_pi.mp a 5) v
   have t := d.ref.hp.2 5
@@ -49,7 +49,21 @@ theorem delivered (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10))
     apply le_of_mul_le_mul_left _ (add_pos (d.hk 6) (d.hk 7))
     linarith only [mul_le_mul_of_nonneg_left flux (d.hk 7).le,
       congrArg (fun t => k 6*M*t) (mul_div_cancel₀ q (d.hk 7).ne')]
-  refine ⟨y,?_⟩
+  constructor
+  · rcases d.slow_adp slow with old|⟨tight,rate⟩
+    · linarith only [y,mul_le_mul_of_nonneg_right old b.pos.le,
+        mul_le_mul_of_nonneg_right d.kin.release b.pos.le,mul_pos d.pq b.pos]
+    have tr : v 4+v 5+v 6+v 7 = R := congrFun d.ref.tv 1
+    have vt := d.ref.hp.1
+    have cap : (k 6+k 7)*|u 5-v 5| < 30*k 5*R*M := by
+      have bd : v 4 ≤ R := by linarith only [tr,vt 5,vt 6,vt 7]
+      have pp := mul_pos (d.hk 5) b.pos
+      linarith only [h,mul_le_mul_of_nonneg_left a pos.le,mul_le_mul_of_nonneg_left r nn,
+        mul_le_mul_of_nonneg_left (tight z hz) pp.le,mul_le_mul_of_nonneg_left bd pp.le,
+        mul_pos pos b.pos,mul_nonneg d.hm (abs_nonneg (z 5-v 5)),
+        mul_le_mul_of_nonneg_left lim (add_pos (d.hk 6) (d.hk 7)).le]
+    apply lt_of_mul_lt_mul_left _ (add_pos (d.hk 6) (d.hk 7)).le
+    linarith only [mul_lt_mul_of_pos_left cap (d.hk 7),mul_le_mul_of_nonneg_right rate b.pos.le]
   apply lt_of_mul_lt_mul_left _ (d.hk 7).le
   linarith only [y,mul_pos d.pq b.pos,mul_le_mul_of_nonneg_right d.kin.transfer b.pos.le]
 
@@ -94,13 +108,12 @@ theorem nucleotide (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10)
     (add_le_add (abs_add_le _ _) le_rfl))
   rw [abs_mul,abs_of_pos (d.hk 0),abs_mul,abs_of_pos (d.hk 3),
     abs_mul,abs_of_pos (d.hk 7)] at r
-  have cap : k 1*|u 1-v 1| ≤ (126*k 0+11599/200*q)*M := by
+  have cap : k 1*|u 1-v 1| < 46/5*k 1*M := by
     linarith only [r,y,mul_le_mul_of_nonneg_left ((mx hu).trans lim) (d.hk 1).le,
     mul_le_mul_of_nonneg_left a (d.hk 0).le,(delivered d b slow hz).1,
       mul_nonneg d.hm (abs_nonneg (z 1-v 1))]
   apply lt_of_mul_lt_mul_left _ (d.hk 1).le
-  linarith only [cap,mul_le_mul_of_nonneg_right (d.slow_adp slow) b.pos.le,
-    mul_le_mul_of_nonneg_right l.release b.pos.le,mul_pos d.pq b.pos]
+  linarith only [cap]
 
 theorem atp (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10)) M)
     (slow : 20*(k 5*v 4) ≤ 39*(q+k 6*(q/k 7))) (hu : u ∈ S) :
