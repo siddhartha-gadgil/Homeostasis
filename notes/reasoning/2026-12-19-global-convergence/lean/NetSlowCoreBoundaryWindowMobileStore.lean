@@ -19,7 +19,7 @@ structure Scale (k : Nine.Rates) (q ε θ ξ : ℝ) : Prop where
   pos : 0 < ε
   one : ε ≤ 1
   tp : 0 < θ
-  lower : 1 ≤ ξ
+  xp : 0 < ξ
   upper : ε*ξ ≤ 1
   top : θ ≤ ε*ξ
   sel : 3*k 2 ≤ θ*(k 2+k 3+k 4)

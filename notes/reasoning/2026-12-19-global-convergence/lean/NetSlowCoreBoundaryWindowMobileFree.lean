@@ -35,9 +35,13 @@ theorem delivered (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10))
   have h := abs_add_le (k 5*v 4*(z 3-v 3)) (k 5*z 3*(z 4-v 4))
   rw [← f,abs_mul,abs_of_pos (add_pos_of_pos_of_nonneg (add_pos (d.hk 6) (d.hk 7)) d.hm),
     abs_mul,abs_of_pos pos,abs_mul,abs_of_nonneg nn] at h
+  have cost : 27/2*(k 5*z 3) ≤ q+k 6*(q/k 7)+k 5*v 4/20 := by
+    rcases slow_room d slow with big|tight
+    · exact donor_flux d hz big
+    linarith only [mul_le_mul_of_nonneg_left (tight z hz) (d.hk 5).le,slow,pos]
   have flux : (k 6+k 7)*|u 5-v 5| ≤ 11599/200*(q+k 6*(q/k 7))*M := by
     linarith only [h,mul_le_mul_of_nonneg_left a pos.le,mul_le_mul_of_nonneg_left r nn,
-      mul_le_mul_of_nonneg_right (donor_flux d hz (slow_room d slow)) b.pos.le,
+      mul_le_mul_of_nonneg_right cost b.pos.le,
       mul_le_mul_of_nonneg_right slow b.pos.le,mul_pos pos b.pos,
       mul_nonneg d.hm (abs_nonneg (z 5-v 5)),
       mul_le_mul_of_nonneg_left lim (add_pos (d.hk 6) (d.hk 7)).le]

@@ -29,6 +29,7 @@ structure Data (k : Nine.Rates) (m E R q : ℝ) (S : Set Species) (v : Species) 
     extends Base k m E R q S v where
   reserve : Growth.Y k+7*E ≤ R ∨ Growth.Y k+21/20*E+3*(q+k 6*(q/k 7))/k 5 ≤ R ∨
     (3*(q+k 6*(q/k 7)) ≤ k 5*v 4 ∧ ∀ u ∈ S, 180*(k 5*u 3) ≤ 23*(k 5*v 4-4/3*(q+k 6*(q/k 7))))
+    ∨ (∀ u ∈ S, 26*u 3 ≤ v 4)
   room : ∀ u ∈ S, u 3 ≤ v 4
 
 theorem Data.hk (d : Data k m E R q S v) : ∀ j, 0 < k j := d.kin.pos

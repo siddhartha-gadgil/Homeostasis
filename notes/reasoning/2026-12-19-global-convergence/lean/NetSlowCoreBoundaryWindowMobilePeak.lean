@@ -213,13 +213,12 @@ theorem fast_room (d : Data k m E R q S v)
   linarith only [(div_le_iff₀ (d.hk 5)).mp l]
 
 theorem slow_room (d : Data k m E R q S v)
-    (slow : 20*(k 5*v 4) ≤ 39*(q+k 6*(q/k 7))) : Growth.Y k+7*E ≤ R := by
-  rcases d.reserve with big|fast|quant
-  · exact big
-  swap
+    (slow : 20*(k 5*v 4) ≤ 39*(q+k 6*(q/k 7))) : Growth.Y k+7*E ≤ R ∨ (∀ u ∈ S, 26*u 3 ≤ v 4) := by
+  rcases d.reserve with big|fast|quant|tight
+  · exact Or.inl big
+  · linarith only [fast_room d fast,slow,mul_pos (d.hk 5) d.he,d.pq,mul_pos (d.hk 6) (div_pos d.pq (d.hk 7))]
   · linarith only [quant.1,slow,d.pq,mul_pos (d.hk 6) (div_pos d.pq (d.hk 7))]
-  linarith only [fast_room d fast,slow,mul_pos (d.hk 5) d.he,d.pq,
-    mul_pos (d.hk 6) (div_pos d.pq (d.hk 7))]
+  exact Or.inr tight
 
 theorem fast_donor (d : Data k m E R q S v) (hu : u ∈ S)
     (fast : Growth.Y k+21/20*E+3*(q+k 6*(q/k 7))/k 5 ≤ R) :

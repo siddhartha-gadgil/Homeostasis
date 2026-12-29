@@ -57,7 +57,11 @@ theorem direction (d : Data k m E R q S v) (b : Bounds S v (smallW ((q+m)/k 10))
     linarith only [raw,scale (corrected d b slow hu),corrected d b slow hx,
       mul_le_mul_of_nonneg_right (share_bounds d).2 b.pos.le,b.pos]
   have y : s*(u 4-v 4) ≤ 61*M := by linarith only [g.2,p,b.pos]
-  have bp := mul_le_mul_of_nonneg_left (show 13/2*u 3 ≤ v 4 by linarith only [ue,slow_room d slow,spare d.kin d.hm d.ref,d.he]) (d.hk 5).le
+  have room : 13/2*u 3 ≤ v 4 := by
+    rcases slow_room d slow with big|tight
+    · linarith only [ue,big,spare d.kin d.hm d.ref,d.he]
+    linarith only [tight u hu,nn 3]
+  have bp := mul_le_mul_of_nonneg_left room (d.hk 5).le
   linarith only [mul_le_mul_of_nonneg_left y k2,mul_le_mul_of_nonneg_left p k1.le,
     mul_le_mul_of_nonneg_right bp b.pos.le,mul_pos k1 b.pos]
 
