@@ -12,6 +12,7 @@
 \definecolor{ink}{HTML}{16344B}
 \definecolor{link}{HTML}{00696C}
 \usepackage[colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
+pdfauthor={Siddhartha Gadgil},
 pdftitle={Local and global stability of the EnvZ--OmpR reaction network}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Homeostasis \quad / \quad Stability}
@@ -31,8 +32,17 @@ pdftitle={Local and global stability of the EnvZ--OmpR reaction network}]{hyperr
 \newcommand{\OO}{\mathcal O}
 \newcommand{\page}[1]{\par\Needspace{10\baselineskip}\section{#1}}
 
+\author{Siddhartha Gadgil}
+\makeatletter
+\newcommand{\printbyline}{%
+  \medskip
+  {\large\bfseries\@author\par}
+  {\small Department of Mathematics, Indian Institute of Science, Bangalore 560012, India\par}
+  \smallskip}
+\makeatother
 \begin{document}
 {\color{ink}\LARGE\bfseries Local and global stability of the EnvZ--OmpR reaction network\par}
+\printbyline
 {\small Dynamical systems \hfill 29 December 2026}
 \medskip
 
