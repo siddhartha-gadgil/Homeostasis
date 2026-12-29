@@ -18,9 +18,9 @@ variable {e h Y P U s : ℝ}
 
 
 set_option maxHeartbeats 3000000 in
-theorem six_inward (hk : ∀ i, 0 < k i) (hs : Core k m E R S)
+theorem six_inward_except (hk : ∀ i, 0 < k i) (hs : Core k m E R S)
     (hp : Growth.PositiveSteady k m E R v) (hu : u ∈ S)
-    (low : u 6 ≤ v 0) (i : Fin 6) (c : ℝ)
+    (i : Fin 6) (low : i = 5 → u 6 ≤ v 0) (c : ℝ)
     (top : ∀ a, c*six (u-v) a ≤ M) (bot : ∀ a, -(c*six (u-v) a) ≤ M)
     (hit : c*six (u-v) i = M) (mn : 0 ≤ M)
     (eq : six (vel k m E R u v) i = 0)
@@ -98,7 +98,16 @@ theorem six_inward (hk : ∀ i, 0 < k i) (hs : Core k m E R S)
     linarith only [g,fl,
       mul_le_mul_of_nonneg_left (top 4) (add_nonneg (hk 9).le (mul_nonneg (hk 8).le (hn 6))),
       mul_le_mul_of_nonneg_left (bot 1) (mul_nonneg (hk 8).le (hn 6)),
-      mul_nonneg (mul_nonneg (hk 8).le (sub_nonneg.mpr low)) mn]
+      mul_nonneg (mul_nonneg (hk 8).le (sub_nonneg.mpr (low rfl))) mn]
+
+theorem six_inward (hk : ∀ i, 0 < k i) (hs : Core k m E R S)
+    (hp : Growth.PositiveSteady k m E R v) (hu : u ∈ S)
+    (low : u 6 ≤ v 0) (i : Fin 6) (c : ℝ)
+    (top : ∀ a, c*six (u-v) a ≤ M) (bot : ∀ a, -(c*six (u-v) a) ≤ M)
+    (hit : c*six (u-v) i = M) (mn : 0 ≤ M)
+    (eq : six (vel k m E R u v) i = 0)
+    (fl : c*(k 7*(u-v) 5) ≤ L) (ln : 0 ≤ L) : m*M ≤ L := by
+  exact six_inward_except hk hs hp hu i (fun _ => low) c top bot hit mn eq fl ln
 
 #print axioms six_inward
 
