@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 78a6e6a959f30f3ce8cbb8e0f49e60c3cf39d9b7/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 479c05c238480102811b6e5d0f6534146ea4a237/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\closedproof}[2]{\href{\repo 907613c93b31b8c871be089c7456ead362fac3bf/notes/reasoning/2026-12-19-global-convergence/#1}{#2}}
@@ -13432,24 +13432,34 @@ $Q/B$ nor the $OP$ restriction within its kinetic ranges. A stronger supply rest
 \label{thm:freetransfer}
 For positive rates and totals, with $Q,P,T,\eta$ as in the zero-dilution test, suppose
 \[
- 9Q\le B,\qquad OP\ge1000,\qquad 1000T\eta\le1 .
+ Q\le B,\qquad OP\ge1000,\qquad 1000T\eta\le1 .
 \]
 Then the unique positive equilibrium is
-\gc{lean/NetSlowCoreBoundaryWindowLowInputFreeTransfer.lean\#L19}{globally asymptotically stable}
+\gc{lean/NetSlowCoreBoundaryWindowLowInputBalancedTransfer.lean\#L19}{globally asymptotically stable}
 from every nonnegative start at every $m>0$. At $m=0$ require $I>Y$,
 prescribe the totals and exclude the absorbing corner. Attraction is uniform
 on compact sets of admissible starts at fixed parameters.
 \end{theorem}
 \begin{proof}
-The preceding theorem covers $m=0$. Since $8AQ\le BO$ and $9Q\le B$,
-Theorem~\ref{thm:directedgrowth} covers $m\ge8\eta$. For $0<m<8\eta$,
-adjoin equilibrium to the compact invariant core. Put $Z=a+h+z+t$,
+The preceding theorem covers $m=0$. For $m\ge8\eta$ put
+$S=m+(F+m)C/(D+F+m)$. Since $1/Q,1/F,1/O\le T$,
+$1000\eta\le\min(Q,F,O)$, giving the
+\gc{lean/NetSlowCoreBoundaryWindowLowInputSupplyTime.lean\#L20}{supply estimate}
+\[
+ \eta S\le\eta(m+Q+mQ/F)\le\eta Q+mQ/500\le mQ .
+\]
+Thus $8A\eta S\le8mBO/1000$ by $OP\ge1000$, while
+$9m\eta S\le9m\eta Q+9m^2Q/500$. Even $Q\le50B$ suffices here for
+\gc{lean/NetSlowCoreBoundaryWindowLowInputSupplyHigh.lean\#L20}{$\eta[9mB+S(8A+9m)]\le mB(O+m)$},
+the first test of Theorem~\ref{thm:directedgrowth}.
+
+For $0<m<8\eta$, adjoin equilibrium to the compact invariant core. Put $Z=a+h+z+t$,
 $X=\Delta Z$, $u=\Delta(y+h)$, $D_c=\max|\Delta c|$ and $L=JD_c$.
 The \gc{lean/NetSlowCoreBoundaryWindowLowInputRestGain.lean\#L20}{steady estimates}
 give $Z_*\le2T(Jc_*+mE)\le E/2$, $P(Jc_*+mE)\le2a_*$,
 $100h_*\le a_*$ and $100ky_*\le N+O$.
 The stock $W$ of Theorem~\ref{thm:lowinput} satisfies $W_*\le E+I$
-since $Q/B\le1/9$ and $Z_*\le E/2$. Its balance gives $\theta=y_*/Y\le1$.
+since $Q/B\le1$ and $Z_*\le E/2$. Its balance gives $\theta=y_*/Y\le1$.
 
 The \gc{lean/NetSlowCoreBoundaryWindowLowInputOriented.lean\#L19}{signed sensor comparison}
 bounds all four cumulative deviations by $20TL$.
@@ -13501,7 +13511,7 @@ If $D_c=0$ a nonzero $V$ is likewise impossible at an absolute peak.
 The sensor bounds and conservation then
 \gc{lean/NetSlowCoreBoundaryWindowLowInputSignedGlobal.lean\#L19}{force equilibrium}.
 
-In the remaining \gc{lean/NetSlowCoreBoundaryWindowLowInputRoomGlobal.lean\#L19}{effective binding case},
+In the remaining \gc{lean/NetSlowCoreBoundaryWindowLowInputBridgeGlobal.lean\#L19}{effective binding case},
 $1000TJb(E+I)\le U+J$. Use $M$ of the preceding proof.
 At a \gc{lean/NetSlowCoreBoundaryWindowLowInputFluxPeak.lean\#L31}{transfer peak}
 $(U+J+br)L\le20JbrTL+Jbp_*M$, giving
@@ -13515,8 +13525,9 @@ If $V$ wins, $\alpha s\Delta c\le0$. Otherwise $\alpha s\Delta c\ge0$
 and $su\ge M/5$, so the bound on $I|X|$ gives the same
 \gc{lean/NetSlowCoreBoundaryWindowLowInputBridgeStop.lean\#L20}{strictly negative derivative}.
 \end{proof}
-With the two supply and residence comparisons in force,
-\gc{514_free_transfer.md}{$1000TJ\le1$} permits independent changes of
+The \gc{515_balanced_transfer.md}{supply comparison} allows effective
+phosphorylation per unit free EnvZ to reach the ADP binding rate $B$.
+Under this and the residence condition, $1000TJ\le1$ permits independent changes of
 both protein totals and binding speeds without a dosage condition.
 The alternative through successful capture depends on $E+I$.
 Neither test requires a reserve above the closed set point at positive
