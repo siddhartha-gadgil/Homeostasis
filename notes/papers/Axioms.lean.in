@@ -1,0 +1,33 @@
+import LeanTheory
+import EnvZVerified
+import Lean.Util.CollectAxioms
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  let mut checked : Nat := 0
+  let mut names : NameSet := {}
+  for (name, ci) in env.constants.toList do
+    let some idx := env.getModuleIdxFor? name | continue
+    let mod := env.allImportedModuleNames[idx.toNat]!
+    unless mod.isAtomic || (`LeanTheory).isPrefixOf mod do continue
+    unless ci.isTheorem do continue
+    if mod == `Init || mod == `Lean || mod == `Mathlib then continue
+    let axs ← collectAxioms name
+    for ax in axs do
+      unless allowed.contains ax do throwError "Unexpected {ax} in {name}"
+    checked := checked + 1
+    names := names.insert mod
+  logInfo m!"Checked {checked} theorems in {names.toList.length} modules"
+#print axioms LeanTheory.CRN.Design.Growth.Boxes.compact_assay
+#print axioms LeanTheory.CRN.Design.Growth.dose_shape
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.balanced_hurwitz
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.balanced_growing_local
+#print axioms LeanTheory.CRN.Design.Growth.Jacobian.balanced_closed_local
+#print axioms GlobalEnvZ.Area.center_global
+#print axioms GlobalEnvZ.Crossing.Net.SlowCore.uniform_slow_transfer
+#print axioms GlobalEnvZ.Crossing.Net.SlowCore.Boundary.uniform_band
+#print axioms GlobalEnvZ.Crossing.Net.SlowCore.Boundary.Rim.Window.LowInput.pair_supply
+#print axioms LeanTheory.CRN.Design.Growth.Boxes.assay_prediction
+#print axioms GlobalEnvZ.BoundaryLimits.growing
+#print axioms GlobalEnvZ.BoundaryLimits.closed

@@ -1,0 +1,1926 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage{amsthm,needspace,array}
+\newtheoremstyle{result}{5pt}{5pt}{\normalfont}{}{\color{ink}\bfseries}{.}{.5em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\definecolor{ink}{HTML}{16344B}
+\definecolor{link}{HTML}{00696C}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
+pdftitle={Local and global stability of the EnvZ--OmpR reaction network}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Homeostasis \quad / \quad Stability}
+\fancyhead[R]{\small\color{ink}EnvZ--OmpR}
+\fancyfoot[R]{\thepage}
+\setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
+\newcommand{\lean}[3]{\href{\repo 7994a349f2d4fd5b9dc21950fec1eddde486c5b8/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
+\newcommand{\record}[3]{\href{\repo 2ddbcf7887fecfec82436f5afa9c6552c8f9f800/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
+\newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
+\newcommand{\closedproof}[2]{\href{\repo 907613c93b31b8c871be089c7456ead362fac3bf/notes/reasoning/2026-12-19-global-convergence/#1}{#2}}
+\newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
+\newcommand{\go}[1]{\xrightarrow{#1}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\page}[1]{\par\Needspace{10\baselineskip}\section{#1}}
+
+\begin{document}
+{\color{ink}\LARGE\bfseries Local and global stability of the EnvZ--OmpR reaction network\par}
+{\small Dynamical systems \hfill 29 December 2026}
+\medskip
+
+\begin{abstract}
+We study the eight-species ADP-dependent EnvZ--OmpR mass-action system, with either conserved protein pools or uniform dilution and compensating synthesis.
+Every positive equilibrium is locally exponentially stable for every positive choice of the eleven kinetic constants, on its conservation class in the closed case.
+The proof reduces the sixth-order Hurwitz test to four polynomial sign certificates.
+When seven first-order rates coincide we obtain global asymptotic stability at every growth rate, leaving both association constants and both transfer-complex exit rates free. A polyhedral norm controls most of the parameter range. For slow delivery we instead control oriented areas and use connectedness of the basin.
+For unequal rates we prove uniform results for weak phosphate transfer and weak phosphate supply. The former uses a planar projection of compact invariant sets and a quantitative flux bound for injective excursions.
+The global problem with unrestricted rates remains open.
+\end{abstract}
+\section{Can a perturbation produce persistent motion?}
+The same protein can help add phosphate to a response regulator and help remove it. In the EnvZ--OmpR system of \emph{Escherichia coli}, these competing activities control a signal involved in porin expression. Transcriptional measurements suggest robustness to changes in protein abundance \cite{BG}. Phosphate measurements also distinguish the fraction of OmpR carrying phosphate from the downstream transcriptional response \cite{BWS}. We study relaxation of the underlying reaction system. Its state includes free and complexed protein, and omits dimerization and DNA binding.
+
+The closed model has absolute concentration robustness. At every positive equilibrium the concentration of free OmpR-P is fixed by the kinetics \cite{SF,CGK}. This fact by itself says little about the fate of a large perturbation. In a growing cell even the steady value depends on protein supply, since replacement competes with phosphate transfer \cite{QD}. We ask whether the output settles to the same value from different initial distributions of the two proteins.
+
+Li and Muldowney developed a geometric criterion for global stability using the higher-dimensional Bendixson principle \cite{LM}. Our use of area contraction is localized. We first bound the output on compact sets of complete trajectories, then use a tube around a reference orbit to control the basin boundary. The separate slow-transfer argument uses planar flux on a projection whose image need not contain the domain enclosed by a loop.
+
+There are two distinct mathematical difficulties. At zero growth the conservation laws give two neutral directions and a fully phosphorylated stationary state persists on every class. At positive growth a local instability would invalidate recovery even for small disturbances. Section~\ref{sec:local} excludes the latter possibility throughout the positive parameter space. A remote invariant set is still conceivable. Each global result below excludes such a set under specified hypotheses.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.28\linewidth}>{\raggedright\arraybackslash}p{.31\linewidth}>{\raggedright\arraybackslash}p{.32\linewidth}@{}}
+\toprule
+Kinetic hypothesis & Freedom retained & Main argument\\ \midrule
+All positive rates & All positive equilibria & Reduced Jacobian and Hurwitz minors\\
+First-order comparisons & Both associations and totals & A common polyhedral norm\\
+Seven equal rates & Both transfer exits as well & Parameter-dependent norms and transverse contraction\\
+Weak transfer & Independent exchange speeds within ratio bounds & Projection and planar flux\\
+Weak supply & Relative abundance and kinetic bounds & Opposite extrema on complete trajectories\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last four rows are sufficient conditions. In particular, the equalities are a mathematical reference family. We do not assume that a strain realizes these ratios. The physical relevance of leaving binding speeds free is that changes in abundance can change encounter frequencies even when microscopic rate constants are unchanged \cite{CI,MK}.
+
+\page{Balanced growth and the closed threshold}
+\label{sec:model}
+Each complex contains one molecule of each protein. Diluting a complex therefore
+removes both at once. The choice of which free species replenish the pools
+specifies how newly supplied proteins enter the cycle.
+
+We use the ADP-dependent variant in Fig.~2D of \cite{SF}. In reaction order
+the positive constants are $k_1,\ldots,k_{11}$ (Lean index $i-1$ for $k_i$).
+Write $a,z,t,p$ for ADP-bound, free, ATP-bound and phosphorylated EnvZ.
+Write $r,y$ for free OmpR and free OmpR-P, and $c,h$ for the transfer and
+dephosphorylation complexes. With mass-action kinetics,
+\[
+\begin{aligned}
+ a&\rev{k_1}{k_2} z \rev{k_3}{k_4} t \go{k_5} p,\\
+ p+r&\rev{k_6}{k_7} c \go{k_8} z+y,\\
+ a+y&\rev{k_9}{k_{10}} h \go{k_{11}} a+r .
+\end{aligned}
+\]
+Let $x=(a,z,t,p,r,c,y,h)$ and let $F$ denote the reaction field. Supply
+free EnvZ and unphosphorylated OmpR at rates $mE$ and $mI$,
+respectively, with $E,I>0$. The concentration equations are
+\[
+ \dot x=F(x)+m\big((0,E,0,0,I,0,0,0)-x\big).
+\]
+The pools $E_x=a+z+t+p+c+h$ and $I_x=r+c+y+h$ obey
+$\dot E_x=m(E-E_x)$ and $\dot I_x=m(I-I_x)$. Thus $E,I$ are prescribed
+equilibrium totals. For $m=0$ we impose them as conserved totals.
+The six remaining equilibrium equations are
+\begin{align}
+ (k_{10}+k_{11}+m)h&=k_9ay,&
+ k_2z&=(k_1+m)a+mh,\nonumber\\
+ (k_4+k_5+m)t&=k_3z,&
+ k_8c&=(k_{11}+m)h+my,\label{balances}\\
+ k_6pr&=(k_7+k_8+m)c,&
+ k_5t&=(k_8+m)c+mp.\nonumber
+\end{align}
+They follow from the equations for $h,a+h,t,y+h,c,p+c$.
+With the totals these combinations recover all eight equations.
+
+\Needspace{8\baselineskip}
+\begin{theorem}[Closed set point]
+At $m=0$ the unique positive equilibrium on fixed totals exists
+exactly when $I>Y$. Its free output is $Y$, independent of both
+totals, where $Y$ is given below.
+\end{theorem}
+For positive concentrations, equating
+$k_5t=k_8c=k_{11}h$ and cancelling $a$ gives
+\[
+ Y=y=\frac{k_1 k_3 k_5(k_{10}+k_{11})}
+ {k_2(k_4+k_5)k_9k_{11}}.
+\]
+There is a positive equilibrium exactly when $I>Y$. Indeed $z,t,c,h$
+are fixed positive multiples of $a$, $r=I-Y-c-h$ and
+$p=(k_7+k_8)c/(k_6 r)$. As $a$ increases from zero to the point where
+$r$ vanishes, the enzyme total increases strictly from zero to infinity.
+This also proves uniqueness within each feasible class. At $I=Y$ the
+limiting state has $p=E,\ y=Y$ and all other entries zero.
+\proofs{\lean{EnvZOmpR}{88}{envz_field},
+\lean{EnvZOmpR}{109}{envz_steady_OmpRP},
+\lean{EnvZFeasibility}{16}{closed_feasible}, \lean{EnvZConvergence}{101}{closed_unique},
+\lean{EnvZGrowth}{23}{balances}.}
+
+\begin{theorem}[Global existence and uniqueness]\label{thm:initial}
+For all positive reaction rates and targets $E,I$, every $m\ge0$
+and every nonnegative initial vector $x_0$, there is a unique
+solution on $[0,\infty)$ starting at $x_0$. It remains
+nonnegative. Each protein total $P_x$ with target $P=E$ or $I$
+satisfies
+\[
+              P_{x(\tau)}=P+(P_{x_0}-P)e^{-m\tau}.
+\]
+\end{theorem}
+\begin{proof}
+The polynomial field $V$ including synthesis and dilution gives
+local existence and uniqueness. At any nonnegative state with
+$x_i=0$, every consumption term for species $i$ vanishes, so
+$V_i(x)\ge0$.
+
+On a finite solution interval choose a Lipschitz constant $L$
+in the maximum norm on a box containing the path and its
+coordinatewise positive part $x^+$. For $c>L$, suppose the
+minimum of $e^{-c\tau}x_i(\tau)$ over all coordinates and times
+is negative. It occurs at positive time. There
+$\|x-x^+\|_\infty=-x_i$ and $V_i(x)\ge Lx_i$ by the face
+inequality at $x^+$. The weighted coordinate thus has derivative
+at least $e^{-c\tau}(L-c)x_i>0$, impossible at the minimum
+even at the right endpoint.
+
+Solving the total balances gives the formula. Nonnegativity
+now bounds every coordinate in a fixed compact box. Uniform
+local existence on the box and uniqueness on overlaps continue
+the solution to every future time.
+\end{proof}
+\proofs{\lean{EnvZInitial}{28}{inward},
+\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\lean{EnvZInitial}{41}{finite_totals},
+\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\lean{EnvZInitial}{79}{initial_value}.}
+
+This covers preparations in which some species are absent,
+including initially empty pools. At zero growth the initial
+amounts fix the two totals. With positive growth each total
+approaches its synthesis target, even from zero. These facts
+alone leave open how phosphate is distributed at late times.
+
+\subsection{Positive growth and the boundary}
+For positive growth we give the equilibrium reduction needed in the sequel. The letters in this calculation are local to the reduction.
+\begin{proposition}[Positive equilibrium at positive growth]
+For every positive kinetic vector, $m>0$ and $E,I>0$ there is a unique positive equilibrium.
+\end{proposition}
+\begin{proof}
+For $m>0$ define
+\[
+\begin{gathered}
+ H=\frac{k_9}{k_{10}+k_{11}+m},\quad
+ J=\frac{k_3k_5}{(k_4+k_5+m)k_2},\quad g=1+\frac m{k_8},\\
+ b=\frac{(k_{11}+m)H}{k_8},\qquad n=\frac{k_7+k_8+m}{k_6},\\
+ D(y)=J(k_1+m)+H[mJ-g(k_{11}+m)]y,\qquad f(y)=my/D(y).
+\end{gathered}
+\]
+Elimination in \eqref{balances} gives $aD(y)=m(p+gy)$, so $D(y)>0$.
+Conversely take $y>0$ in this domain and $s=y/p>0$. The full state is
+\[
+\begin{aligned}
+ p&=y/s,&a&=f(y)(1/s+g),& h&=Hay,\\
+ z&=((k_1+m)a+mh)/k_2,&t&=k_3 z/(k_4+k_5+m),\\
+ c&=bay+my/k_8,&r&=nc/p .
+\end{aligned}
+\]
+The regulator total is $I=y+h+c+r$.
+Collecting terms in the EnvZ balance gives $E=p+(U+Vy)a+my/k_8$ where
+\[
+ U=1+\left(1+\frac{k_3}{k_4+k_5+m}\right)\frac{k_1+m}{k_2},\qquad
+ V=\left(1+\frac{k_3}{k_4+k_5+m}\right)\frac{mH}{k_2}+b+H .
+\]
+Hence
+\[
+ E=E_0+W/s,\qquad E_0=(U+Vy)f(y)g+my/k_8,\qquad W=y+(U+Vy)f(y).
+\]
+
+\textbf{Uniqueness at fixed totals.} At fixed $s$, the enzyme total increases
+continuously from zero to infinity with $y$. Its inverse $y(s)$ for fixed
+$E$ increases continuously with $s$. Then
+\[
+ ay=\frac{my(E+y)}{D(y)+m(U+Vy)}.
+\]
+The denominator is positive affine with positive intercept, so this expression
+increases with $y$. Hence $c+h$ and $r=n[bf(y)(1+gs)+ms/k_8]$ increase along
+the inverse. As $s\downarrow0$, $y\le Es$ and $a\le E$, so $I\to0$.
+As $s\to\infty$, $r\to\infty$. This proves existence and uniqueness of the positive equilibrium.
+\end{proof}
+\proofs{\lean{EnvZGrowth}{196}{totals}, \lean{EnvZGrowth}{227}{covers},
+\lean{EnvZOptimum}{300}{unique_equilibrium}.}
+
+\subsection{Admissible classes and compact invariant sets}\label{sec:boundary}
+Starting with free proteins or with most sensor phosphorylated gives different
+initial fluxes. In one closed mixture no reaction can occur at all. Identifying
+it explains the exception that accompanies the global theorems.
+
+\begin{theorem}[Boundary classification]
+At zero growth all trajectories with $I\le Y$ converge to the
+boundary equilibrium $P_0$. For $I>Y$ only the stationary start
+$P_0$ has a boundary limit point. At positive growth every limit
+point is interior.
+\end{theorem}
+The nonnegative region is invariant by
+the signs at zero. The totals are bounded, hence solutions exist globally.
+Every point of an omega limit set lies on a complete trajectory in that
+set with the prescribed totals. At a zero coordinate along such a trajectory
+every production term must vanish. With $m>0$ the sources force $z,r>0$
+and then all species are positive. For $m=0$ the only possible boundary
+point with positive totals is
+$P_0=(0,0,0,E,0,0,I,0)$. Indeed a zero among $a,z,t$ forces all three,
+$h$ and $c$ to vanish, whence $p=E$ and $r=0$. Zero $p$ forces zero $t$,
+zero $c$ forces zero $p$ or $r$, zero $r$ or $y$ forces zero $c,h$, and
+zero $h$ requires $a=0$ or $y=0$. These implications and $I>0$ give $P_0$.
+
+Put $\theta=k_4/(k_4+k_5)$, $\alpha=k_3(1-\theta)/k_2$,
+$\beta=k_{11}/(k_{10}+k_{11})$. At zero dilution,
+\[
+ W=(1+\alpha)a+z+\theta t+c+(1+\alpha+\beta)h+r,
+ \qquad \dot W=k_9\beta a(y-Y).
+\]
+See \lean{EnvZCritical}{50}{Critical.drift}.
+For $I\le Y$, $W$ is nonincreasing. On the backward limit set of any
+complete trajectory in the class it is constant, excluding every interior
+point. Thus the backward limit is $P_0$ with $W=0$ and the trajectory is
+constant. All forward trajectories in this class converge to $P_0$.
+For $I>Y$, $W\le(I-Y)/2$ implies $y\ge I-W>Y$. Hence $W$ cannot fall
+below the smaller of this bound and its initial value. Except for $P_0$,
+the omega limit set is interior.
+\proofs{\lean{EnvZCritical}{358}{critical_relaxation},
+\lean{EnvZCriticalGlobal}{24}{persistence},
+\gc{lean/BoundaryLimits.lean\#L11}{growing limit points},
+\gc{lean/BoundaryLimits.lean\#L17}{closed limit points}.}
+
+
+
+In what follows an admissible start is any nonnegative state at $m>0$. At $m=0$ and $I>Y$ prescribe the two totals and exclude $P_0$. At and below threshold the preceding classification settles the closed system. Global asymptotic stability includes Lyapunov stability relative to the admissible domain and attraction uniform on compact subsets for each fixed system.
+
+A compact invariant core is a nonempty compact subset of the prescribed class with a complete trajectory through each of its points staying in the set. In the closed case above threshold we require the core to avoid $P_0$. To prove global stability it suffices to show that each such core consists of the equilibrium. Indeed, take late-time limits while varying the initial condition over a compact family. The totals converge uniformly and the trajectories lie in a common compact box. Translation and subsequence extraction on bounded time intervals produce complete trajectories through all limit points. At zero growth the lower bound on $W$ is uniform on the family. Thus the joint limit set is an admissible core. Collapse to one point gives uniform attraction by contradiction. On a compact neighbourhood of the equilibrium use this attraction at late times and continuous dependence on the remaining finite interval to obtain Lyapunov stability.
+\proofs{\lean{EnvZCriticalGlobal}{48}{family}, \lean{EnvZCriticalGlobal}{231}{stable}, \lean{EnvZScarceSensor}{199}{class_global}.}
+
+\page{Local exponential stability for all positive rates}
+\label{sec:local}
+A small shift in phosphorylation changes both free OmpR-P and its rate of
+binding to EnvZ. Does the system relax after this disturbance? Growth restores
+displaced protein totals, whereas in a closed system changing the totals moves
+the equilibrium itself.
+
+\Needspace{6\baselineskip}
+\begin{theorem}[Local exponential stability]\label{thm:alllocal}
+Fix all eleven reaction rates positive and $m\ge0$. At every strictly positive equilibrium
+the Jacobian restricted to the six directions preserving both totals is Hurwitz.
+For $m>0$ the unique positive equilibrium is locally exponentially stable in the full space.
+For $m=0$ every positive equilibrium is locally exponentially stable within its fixed-total class.
+\end{theorem}
+Thus a sufficiently small redistribution of phosphate relaxes even when binding, transfer
+and nucleotide exchange occur on widely separated time scales. At positive growth the perturbation
+may also change protein abundance. The permitted size and decay rate depend on the parameters
+and equilibrium. This gives no uniform relaxation time near the closed threshold or estimate
+of recovery from a large perturbation.
+
+For this section only, abbreviate the Jacobian coefficients at equilibrium by
+\[
+\begin{aligned}
+ (A,B,C,D,F)&=(k_1,k_2,k_3,k_4,k_5),\\
+ (G,H,I',J)&=(k_6r,k_6p,k_7,k_8),\\
+ (L,M,N,O)&=(k_9y,k_9a,k_{10},k_{11}).
+\end{aligned}
+\]
+\textbf{Derivative and reduction.}
+At any state $x$, let $J_0$ be the mass-action Jacobian.
+Constant synthesis contributes no derivative and dilution gives
+$J_m=J_0-m\,\mathrm{Id}_8$. Let $\Pi$ retain the six perturbations
+in $(a,t,p,c,y,h)$ and let $S$ restore the other two by
+\[
+ \delta z=-\delta a-\delta t-\delta p-\delta c-\delta h,\qquad
+ \delta r=-\delta c-\delta y-\delta h .
+\]
+Thus $S\Pi$ acts as the identity on perturbations preserving both
+totals. Conservation gives $S\Pi J_0=J_0$. Direct multiplication gives
+the fixed-total derivative $K_m=\Pi J_0 S-m\,\mathrm{Id}_6$,
+\[
+ K_m=
+ \begin{pmatrix}
+ -A-L-B&-B&-B&-B&-M&N+O-B\\
+ -C&-C-D-F&-C&-C&0&-C\\
+ 0&F&-G&H+I'&H&H\\
+ 0&0&G&-H-I'-J&-H&-H\\
+ -L&0&0&J&-M&N\\
+ L&0&0&0&M&-N-O
+ \end{pmatrix}-m\,\mathrm{Id}_6 .
+\]
+
+The rectangular products $S(\Pi J_0)$ and $(\Pi J_0)S$ have
+characteristic polynomials differing by a factor $X^2$.
+Shifting both by dilution gives
+\[
+ \det(X\,\mathrm{Id}_8-J_m)=(X+m)^2\det(X\,\mathrm{Id}_6-K_m).
+\]
+The two extra roots express relaxation of the total protein
+concentrations. For $m>0$ these modes decay even if the initial
+totals differ from the prescribed ones.
+\proofs{\lean{EnvZGrowthBlock}{121}{Jacobian.velocity_derivative},
+\lean{EnvZGrowthBlock}{57}{Jacobian.fixed_projection},
+\lean{EnvZGrowthBlock}{65}{Jacobian.factor},
+\lean{EnvZGrowthBlock}{79}{Jacobian.kinetic_eq},
+\lean{EnvZGrowthBlock}{91}{Jacobian.full_charpoly},
+\lean{EnvZGrowthBlock}{101}{Jacobian.full_det},
+\lean{EnvZGrowthBlock}{109}{Jacobian.full_hurwitz}.}
+
+\textbf{Equilibrium restrictions.} Let $U=D+F+m$, $T=N+O+m$,
+$W=(A+m)T+mL$ and $V=G(J+m)+m(I'+J+m)$. Equation \eqref{balances}
+gives $BzT=Wa$, $GFt=Vc$ and $JcMT=((O+m)M+mT)La$. Since $Ut=Cz$,
+\[
+ CFWGJM=BULV((O+m)M+mT).
+\]
+Using $V\ge GJ$, $W\ge AT$ and $OM\le (O+m)M+mT\le T(M+m)$ gives
+\[
+ BULO\le CFW,\qquad BLO\le CW,\qquad ACFGJM\le BULV(M+m).
+\]
+These inequalities are the critical link between the equilibrium and its
+Jacobian. Lean derives the identity and all three inequalities
+from the steady-state equations at every nonnegative growth rate.
+\proofs{\lean{EnvZGrowthJacobian}{24}{Jacobian.bounds} and
+\lean{EnvZGrowthJacobian}{87}{Jacobian.equilibrium_bounds}.}
+
+\textbf{Factored determinant.} Write the characteristic polynomial of the
+six-dimensional block as $\sum_{j=0}^6 u_j s^{6-j}$ and the leading
+Hurwitz minors as $\Delta_i=\det(u_{2b-a+1})_{a,b=1}^i$, with zero entries
+outside the coefficient range. Then $\Delta_6=u_6\Delta_5$.
+At a positive equilibrium $\Delta_1=u_1=-\operatorname{tr}K_m>0$
+since all six diagonal entries are negative. For $u_6$ put
+\[
+ \begin{aligned}
+ K&=(m+A)(C+U)+BU,& Z&=m+G+H+I'+J,\\
+ P&=mK+CF(m+A),& V_0&=m(C+U)+BU,\\
+ R_0&=K(T+M)+LV_0 .
+ \end{aligned}
+\]
+Laplace expansion and collection of terms give
+\[
+ \begin{aligned}
+ u_6=\det(-K_m)
+ &=HJ(CFW-BULO)+Zm[(T+M)P+Lm(V_0+CF)]\\
+ &\quad+HJ[(T+M)mK+MCF(m+A)+LmV_0]\\
+ &\quad+R_0JGm+M[O(PZ+KJG)+ACFGJ].
+ \end{aligned}
+\]
+The first term is nonnegative by the equilibrium restriction.
+Every other summand is nonnegative, and $MACFGJ>0$ even at $m=0$.
+In particular the full Jacobian at positive growth has determinant
+$m^2u_6>0$.
+\proofs{\lean{EnvZGrowthResolvent}{40}{Jacobian.response_eq},
+\lean{EnvZGrowthResolvent}{51}{Jacobian.constant_positive},
+\lean{EnvZGrowthResolvent}{79}{Jacobian.full_constant_positive},
+\lean{EnvZGrowthResolvent}{87}{Jacobian.first_positive}.}
+
+\textbf{The second minor at any positive state.}
+Hold the state fixed and denote the descending coefficients of
+$\det(s\,\mathrm{Id}_6-K_0)$ by $a_0=1,a_1,\ldots,a_6$.
+Replacing $m$ by $s$ in the factored determinant and collecting
+powers gives these coefficients. Since dilution translates $s$ to
+$s+m$, the coefficients of the actual derivative are
+$u_j=\sum_{i=0}^j\binom{6-i}{j-i}a_i m^{j-i}$.
+For this calculation set
+\[
+ v=B+C+D+F,\quad b_0=v+A,\quad d=B(D+F)+A(C+D+F),
+\]
+\[
+ t_0=N+O+M,\qquad z_0=G+H+I'+J,\qquad p_0=b_0+t_0+L .
+\]
+Then $a_1=z_0+p_0$ and
+$a_2=HJ+z_0p_0+d+CF+t_0b_0+Lv+JG+MO$. Grouping terms gives
+\[
+ \begin{aligned}
+ a_1a_2-a_3
+ &=z_0HJ+z_0p_0(z_0+p_0)+b_0d+vCF+LA(C+D+F)\\
+ &\quad+p_0(t_0b_0+Lv)+JGz_0+MO(t_0+L),\\
+ \Delta_2=u_1u_2-u_3
+ &=a_1a_2-a_3+(5a_1^2+2a_2)m+35a_1m^2+70m^3 .
+ \end{aligned}
+\]
+Both expressions are positive for $m\ge0$, independently of the
+equilibrium identities. This comparison holds even away from the
+steady state, although it alone gives no global stability conclusion.
+\proofs{\lean{EnvZGrowthMinors}{45}{Jacobian.raw_eq},
+\lean{EnvZGrowthMinors}{59}{Jacobian.shift_eq},
+\lean{EnvZGrowthMinors}{84}{Jacobian.block_coeff},
+\lean{EnvZGrowthMinors}{100}{Jacobian.raw_second},
+\lean{EnvZGrowthMinors}{93}{Jacobian.shift_second},
+\lean{EnvZGrowthMinors}{114}{Jacobian.second_positive}.}
+
+\begin{lemma}[Third minor away from equilibrium]
+At every strictly positive state, $\Delta_3>0$ for all $m\ge0$.
+\end{lemma}
+\begin{proof}
+First hold the state fixed at zero dilution. Keep $v,b_0,t_0,z_0,p_0$
+from the second minor. Put $u=B(D+F)+CF$, $e=u+A(C+D+F)$,
+$f=ACF$, $o=MO$ and consider the monic quartic with descending
+coefficients $1,p_0,q,r_0,s_0$ where
+\[
+ q=e+t_0b_0+Lv+o,\qquad r_0=f+t_0e+Lu+ob_0,\qquad s_0=t_0f+oe .
+\]
+Write $h_0=p_0q-r_0$. Direct grouping gives
+$p_0q\ge3r_0$, $p_0r_0\ge4s_0$, $p_0^2-2q\ge B^2+L^2$ and
+$h_0\ge BLO$. Moreover $r_0h_0-p_0^2s_0>0$. Indeed its expansion
+in $L$ has leading term $L^3vu$ and, writing $d_0=b_0e-f$, constant
+term
+\[
+ (f+t_0e+t_0^3)d_0+b_0(t_0^2d_0-fo)
+ +o[b_0t_0(b_0^2-2e)+b_0^2t_0^2+b_0ot_0+ft_0].
+\]
+Here $d_0\ge2f$, $t_0^2\ge4o$ and $b_0^2\ge2e$.
+The linear and quadratic coefficients group into nonnegative sums
+using also $b_0v\ge e+u$, $e\ge u$ and $ev\ge f$.
+
+Multiply by $X^2+z_0X+y_0$ with $y_0=J(H+G)$.
+The product agrees with $a_1,a_2,a_3$. For its next coefficients
+$d_1=y_0q+z_0r_0+s_0$, $e_1=y_0r_0+z_0s_0$, comparison gives
+$a_1a_4-a_5\le a_1d_1-e_1+y_0BLO$. The product's third minor is
+\[
+ \begin{aligned}
+ r_0h_0-p_0^2s_0
+ &+z_0[p_0y_0(p_0^2-2q)+2r_0y_0+p_0y_0^2+qh_0-p_0s_0]\\
+ &+z_0^2(p_0h_0+p_0^2y_0)+z_0^3h_0 .
+ \end{aligned}
+\]
+Here $qh_0\ge p_0s_0$ by $r_0\le p_0q$ and the quartic inequality.
+The terms $z_0p_0y_0(p_0^2-2q)$ and $z_0^2p_0h_0$ absorb
+$a_1y_0BLO$ since $p_0\ge O$, $B^2+L^2\ge2BL$ and
+$z_0^2\ge4y_0$. Strict positivity therefore survives the correction.
+
+Finally, $a_1a_2\ge3a_3$, $a_1a_3\ge4a_4$ and $a_2^2\ge2a_4$
+follow from the same grouping. Also $a_1a_2^2+4a_5\ge0$ since
+$a_1\ge L$, $a_2\ge HJ+BO$ and $a_5\ge-HJBLO$.
+Substituting the translation formula into
+$\Delta_3=u_3\Delta_2-u_1(u_1u_4-u_5)$ gives nonnegative
+coefficients of $m,m^2,m^3$ by these four inequalities.
+The higher terms are $(320a_1^2+128a_2)m^4+896a_1m^5+896m^6$.
+\end{proof}
+\proofs{\lean{EnvZGrowthQuartic}{18}{Jacobian.quartic_third},
+\lean{EnvZGrowthQuartic}{69}{Jacobian.quartic_bounds},
+\lean{EnvZGrowthQuartic}{146}{Jacobian.third_product},
+\lean{EnvZGrowthThird}{53}{Jacobian.unshifted_third},
+\lean{EnvZGrowthThird}{125}{Jacobian.translation_third},
+\lean{EnvZGrowthThird}{156}{Jacobian.third_positive}.
+\localrecord{06_third_minor.md}{Coefficient comparison}.}
+
+\begin{proposition}[A single sign test at equilibrium]
+At a positive equilibrium and any $m\ge0$, $\Delta_5>0$ implies
+$\Delta_4>0$ and hence the reduced matrix is Hurwitz.
+\end{proposition}
+\begin{proof}
+First, $u_1u_4\ge u_5$ at every positive state. In the preceding
+notation put $w_0=t_0f$ and $s_1=dt_0+LB(D+F)$. Before translation,
+\[
+ \begin{aligned}
+ a_4&\ge w_0+z_0r_0+o(e+b_0z_0+JG),\\
+ a_5&=z_0w_0+HJr_0+JG s_1+o(f+ez_0+b_0JG)-HJBLO .
+ \end{aligned}
+\]
+In $a_1a_4=(z_0+p_0)a_4$ the term $z_0^2r_0$ covers both transfer
+terms since $s_1\le r_0$ and $HJ+JG\le z_0^2$. For the terms
+multiplied by $o$ use $f\le b_0 e$ and $b_0\le p_0$.
+Translation adds to $a_1a_4-a_5$ the nonnegative quantity
+\[
+ m(4a_4+3a_1a_3)+m^2(15a_3+6a_1a_2)
+ +m^3(32a_2+10a_1^2)+70m^4a_1+84m^5 .
+\]
+Now put $g=u_5\Delta_2-u_1^2u_6$. Expanding the determinants gives
+\[
+ \begin{aligned}
+ u_1\Delta_4+\Delta_2 g&=(u_1u_4-u_5)\Delta_3,\\
+ \Delta_2\Delta_5+u_6\Delta_3^2&=\Delta_4 g .
+ \end{aligned}
+\]
+If $\Delta_4\le0$, the first identity forces $g\ge0$. The second
+then contradicts $\Delta_5>0$, since at equilibrium $u_6>0$.
+The degree-six Routh--Hurwitz criterion gives the conclusion.
+\end{proof}
+\proofs{\lean{EnvZGrowthFourth}{59}{Jacobian.raw_gap},
+\lean{EnvZGrowthFourth}{79}{Jacobian.shift_gap},
+\lean{EnvZGrowthFourth}{88}{Jacobian.coefficient_gap},
+\lean{EnvZGrowthFourth}{18}{Jacobian.fourth_of_fifth},
+\lean{EnvZGrowthFourth}{122}{Jacobian.of_fifth}.
+\localrecord{07_fourth_minor.md}{Determinant identities}.}
+
+This argument avoids a separate expansion of $\Delta_4$ for local
+stability. The Lean proof at arbitrary positive states establishes
+the coefficient comparison only. The fourth-minor conclusion above
+uses both the equilibrium condition and the fifth-minor hypothesis.
+
+\textbf{A fixed certificate for the fifth minor.}
+In this calculation let $1,a,b,c,d,e,f$ denote the descending
+coefficients of the reduced sextic and put $u=ab-c$,
+$v(x)=cu-a(ad-x)$. Enclose the linear and constant coefficients by
+\[
+ h=e+HJBLO,\quad \ell=h-HJCW,\qquad
+ j=f+HJBULO,\quad i=j-HJCFW .
+\]
+Set $Z_1=G+I'+J$ and define the corrections
+\[
+\begin{aligned}
+ K_1&=ACFGJML^2\big[(F+Z_1)((B+C)^3+AB^2+L(B+C)^2)\\
+    &\hspace{39mm}+CL(DF+F^2+F(G+J)+Z_1^2-GJ)\big],\\
+ r_1&=[CF(G+H+I'+J)+JG(C+D+F)][BULV(M+m)-ACFGJM],\\
+ s_1&=2K_1(CW-BLO)+GJL^2(CFG+CFJ+CGJ+FGJ)\\
+    &\hspace{39mm}\cdot(AN+AO+2Lm+MO)(AMO-CFL)^2 .
+\end{aligned}
+\]
+Write $\Delta_5(x,y)$ for the minor with $e,f$ replaced by $x,y$.
+\begin{theorem}[Four corner tests]
+At a positive equilibrium, positivity of
+\[
+ \mathcal P(x,y)=2[\Delta_5(x,y)-r_1v(x)]-s_1
+ \quad\text{on }\{\ell,h\}\times\{i,j\}
+\]
+implies that $K_m$ is Hurwitz.
+\end{theorem}
+\begin{proof}
+The equilibrium restrictions give $\ell\le e\le h$, $i\le f\le j$
+and $r_1,s_1\ge0$, using $Z_1^2-GJ=(G+I')Z_1+J(I'+J)$.
+In the quartic notation above the transfer terms give
+$h\ge HJ[r_0-ob_0+2m(q-o)+3m^2p_0]>HJCW$ since
+ $r_0-ob_0>AC(N+O)$, $q-o\ge C(A+N+O+L)$ and $p_0\ge C$.
+Thus $\ell>0$.
+
+For fixed $x$, the quadratic coefficient in $y$ is $-2a^3$.
+Concavity gives positivity at $y=f$ for both endpoints in $x$.
+At the physical linear coefficient the difference
+\[
+ (h-\ell)\mathcal P(e,f)-(h-e)\mathcal P(\ell,f)
+ -(e-\ell)\mathcal P(h,f)
+\]
+equals $2(e-\ell)(h-e)(h-\ell)(bu-2ad+\ell+e+h)$.
+The last factor is positive since
+$a(bu-2ad+2e)=(ab-2c)u+2v(e)>0$.
+Here $u=\Delta_2$, $v(e)=\Delta_3$ and $ab\ge2c$ follows by
+translation from $a_1^2\ge2a_2$ and $a_1a_2\ge3a_3$.
+Thus $\mathcal P(e,f)>0$, also immediate at a coincident endpoint.
+Adding back the nonnegative corrections gives $\Delta_5>0$,
+so the preceding proposition applies.
+\end{proof}
+\proofs{\lean{EnvZGrowthLinear}{17}{Jacobian.shift_linear_lower},
+\lean{EnvZGrowthCorners}{81}{Jacobian.twice_third_coeff},
+\lean{EnvZGrowthCorners}{52}{Jacobian.fifth_corners},
+\lean{EnvZGrowthCorners}{101}{Jacobian.cornerTests},
+\lean{EnvZGrowthCorners}{121}{Jacobian.of_corners}.}
+
+The \localrecord{computations/corners.py}{four exact expansions}
+have only positive nonzero coefficients. Each lower endpoint $x=\ell$
+test has $12\,147\,857$ terms and each $x=h$ test has $12\,159\,205$.
+Each contains a term independent of $m$, ensuring strictness at zero
+growth. These counts describe the \localrecord{08_corners.md}{fixed certificate}.
+The earlier \localrecord{computations/certify.py}{adaptive certificate} gives
+an alternative check. The Lean proof verifies the signs independently of both external computations
+and includes the Routh--Hurwitz implication.
+\proofs{\lean{EnvZGrowthResolvent}{100}{Jacobian.sextic},
+\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Certificates/RouthHurwitz6.lean\#L204}{\texttt{isHurwitz\_of\_charpoly6}},
+\lean{EnvZGrowthResolvent}{114}{Jacobian.of_four_minors},
+\lean{EnvZGrowthMinors}{153}{Jacobian.of_three_minors},
+\lean{EnvZGrowthThird}{199}{Jacobian.of_two_minors}.}
+
+\textbf{Kernel verification of coefficient blocks.}
+Lean identifies the four expressions with the corner tests. Total
+degree $15$ fixes the exponent of $m$ once the other thirteen
+exponents, each at most five, are encoded in base six. A bound on
+coefficient magnitudes allows simultaneous sign checks in packed
+$48$-bit slots. Extracting the degrees $(\ell,u,n,o)$ of $L,M,N,O$
+selects blocks of coefficients without restricting physical rates.
+After cancelling the removal terms in the upper endpoints,
+Lean bounds $\ell+n+u$ and $\ell+n+o$ by five. Grouping by
+$s=\ell+n$ leaves $\sum_{s=0}^5(s+1)(6-s)^2=196$ candidate blocks.
+
+Lean checked all 196 blocks for all four corner choices. The initial $6^9$ slots cover terms
+independent of the four removal variables. Four blocks cover combined degree one.
+For the remaining 191 tuples the kernel checks the packed coefficients after degree extraction.
+The generated assembly enumerates the bounded exponents in Lean, so coverage of the corner tests
+is itself proved. A positive evaluation at $m=0$ and unit rates supplies a positive term independent
+of $m$ in each polynomial. With nonnegative coefficients this gives strict positivity even at zero growth.
+Substituting the actual thirteen positive Jacobian coefficients and nonnegative $m$ gives the
+reduced Hurwitz property. Applying the nonlinear estimate below completes Theorem~\ref{thm:alllocal}.
+\proofs{\lean{EnvZGrowthForm}{124}{Jacobian.corners_of_form},
+\lean{EnvZGrowthForm}{185}{Jacobian.corner_injective},
+\lean{EnvZGrowthForm}{162}{Jacobian.corner_witness},
+\lean{EnvZGrowthSlice}{24}{Jacobian.coeff_of_removal},
+\lean{EnvZGrowthSlice}{67}{Jacobian.removal_degrees},
+\lean{EnvZGrowthSlice}{86}{Jacobian.corners_after_linear}.
+\localrecord{lean/Prefix.lean\#L13}{Initial block},
+linear blocks
+\localrecord{lean/LinearL.lean\#L9}{$L$},
+\localrecord{lean/LinearM.lean\#L9}{$M$},
+\localrecord{lean/LinearN.lean\#L9}{$N$},
+\localrecord{lean/LinearO.lean\#L9}{$O$}.
+\localrecord{computations/verify_blocks.py\#L104}{Assembly},
+\localrecord{lean/Conclude.lean.in\#L4}{balanced\_hurwitz},
+\localrecord{lean/Conclude.lean.in\#L32}{balanced\_growing\_local},
+\localrecord{lean/Conclude.lean.in\#L41}{balanced\_closed\_local}.}
+
+\textbf{Reproduction.} The separate \localrecord{computations/verify_blocks.py}{driver}
+builds the block modules and generates \texttt{EnvZVerified.lean} using the linked theorem template.
+The \href{https://github.com/siddhartha-gadgil/Homeostasis/blob/5cea88e22eb052a01b0f5f96d91f326858fe39ef/notes/reasoning/2026-12-19-growth-stability/09_blocks.md}{completed run}
+at revision \texttt{12dff31} used Lean 4.36.0. The assembled module passed and all three axiom
+reports list only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The check can take hours and tens of GiB per worker. It runs separately from the routine library
+build. A separate Lean 4.37 replay verified all 196 blocks and the assembled theorem.
+
+\begin{proposition}[Nonlinear consequence of the reduced Hurwitz test]
+At a steady state $x_*$ with $K_m$ Hurwitz, there are $\rho,c,C_0>0$
+such that each solution with $\|x(0)-x_*\|<\rho$ satisfies
+\[
+ \|x(t)-x_*\|^2\le C_0e^{-ct}\|x(0)-x_*\|^2
+\]
+on every forward interval of existence. At $m>0$ the estimate
+holds in the full space. At $m=0$ it requires the two totals of $x_*$.
+\end{proposition}
+\begin{proof}
+Use $K=J_m$ for positive growth by the factorization. In the
+closed case take $K=K_0$ in the six coordinates, where $S$ recovers
+the full displacement and the two norms are equivalent.
+For a Hurwitz matrix $K$ the positive definite matrix
+$P=\int_0^\infty e^{K^\top t}e^{Kt}\,dt$ satisfies $K^\top P+PK=-\mathrm{Id}$.
+The derivative of $v^\top Pv$ in centered coordinates is
+$-\|v\|^2+\OO(\|v\|^3)$. On a sufficiently small sublevel set
+this is at most $-\|v\|^2/2$. The set is invariant and integration
+using the positive quadratic bounds gives the estimate.
+\end{proof}
+\proofs{\lean{EnvZGrowthBlock}{133}{Jacobian.growing_local} and
+\lean{EnvZGrowthBlock}{143}{Jacobian.closed_local}.}
+
+\page{A norm that controls both binding reactions}
+\label{sec:norm}
+The transfer complex consumes phosphorylated sensor and free OmpR together. The other complex consumes
+ADP-bound sensor and OmpR-P together. A norm adapted to both paired changes lets the encounter rates vary
+independently.
+
+From here on use physical rates
+\[
+ (A,B,C,D,F,b,U,J,k,N,O)=(k_1,\ldots,k_{11}).
+\]
+We use the ratios
+\[
+ \theta=\frac D{D+F},\quad \alpha=\frac{CF}{B(D+F)},\quad
+ \beta=\frac O{N+O},\quad Y=\frac{A\alpha}{k\beta}.
+\]
+A star denotes equilibrium, $L=ky_*$, and the time variable is $\tau$ to distinguish it from the ATP-bound concentration $t$.
+Use deviations $x=(a,z,t,h,c,r)^\top$, with $p=-a-z-t-h-c$ and $y=-h-c-r$. Superscript $\mathrm{abs}$
+denotes actual concentration. Expanding the two products about equilibrium gives $x'=(T-m\mathrm{Id})x$,
+\[
+\begin{aligned}
+ T&=M_L+b r^{\mathrm{abs}}P+b p_* Q+k a^{\mathrm{abs}} H,\\
+ Px&=(e_c-e_r)p,\quad Qx=(e_c-e_r)r,\quad Hx=(e_h-e_a)y,\\
+ M_Lx&=\big(Bz-(A+L)a+(N+O)h,\ Aa+Dt+Jc-(B+C)z,\\
+ &\hspace{44mm} Cz-(D+F)t,\ La-(N+O)h,\ -(U+J)c,\ Oh+Uc\big)^\top .
+\end{aligned}
+\]
+Here $e_j$ is a coordinate vector. A symmetric polytope containing zero in its interior defines a norm.
+If each generator $G$ admits a positive step $s$ taking this ball into itself under $\mathrm{Id}+sG$,
+then every nonnegative combination does too, by convexity and a sufficiently small step. The norm
+therefore has upper derivative at most $-m\|x\|$.
+
+At a positive maximum of the gauge on an invariant core the decay estimate gives an immediate contradiction for $m>0$. At zero growth we also need injectivity of the frozen operator $T$ at the maximum. Here is the argument used several times below.
+Let $x$ be a maximizing deviation in the closed case, and assume $T$ is injective. Suppose $x\ne0$. Choose a linear functional $f$ dominated by the gauge and attaining $f(x)=\|x\|_K$.
+Every such functional annihilates $Tx$ by differentiation at the two-sided maximum. Since
+$S=\mathrm{Id}+sT$ preserves the ball for some $s>0$, $f\circ S$ is again such a functional. Choose $w$
+with $Tw=x$ by injectivity in finite dimension. Iteration gives
+\[
+ f(S^n w)=f(w)+ns\|x\|_K\le\|w\|_K ,
+\]
+a contradiction for large $n$. Hence the core consists of the equilibrium. Compactness of limiting
+trajectories again yields uniform attraction and stability.
+\Needspace{14\baselineskip}
+\subsection*{An explicit test using only first-order rates}
+In an expression series, the two protein totals change and so do the rates of encounters between
+molecules. A criterion involving only first-order kinetics can apply across the entire series, including
+mixtures in which most of one protein is bound. For this test use physical rates
+$(A,B,C,D,F,b,U,J,k,N,O)=(k_1,\ldots,k_{11})$ in any common units and put $K=N+O$.
+
+\begin{theorem}[Convergence across all protein totals]\label{thm:rateorder}
+Suppose
+\[
+ \begin{gathered}
+ B\ge4K,\qquad D\ge5K/2,\qquad C\le K/2,\qquad F\le4O,\\
+ A\le B,\qquad U\ge\max(F,O),\qquad J\le\min(A,O,K/2).
+ \end{gathered}
+\]
+Then there is global convergence for every $E,I,b,k>0$ and every $m\ge0$, with the closed classification
+of Section~\ref{sec:boundary}. At positive growth the equilibrium is Lyapunov stable and attracts every
+nonnegative start, uniformly on compact sets of initial states at fixed parameters.
+For $m=0$ and $I>Y=A\alpha/(\beta k)$ the same conclusion holds on fixed totals
+excluding $P_0$ from attraction. On the totals of any positive equilibrium,
+for $m\ge0$ a polyhedral norm satisfies
+\[
+             \|x(\tau)\|\le e^{-m\tau}\|x(0)\|,\qquad \tau\ge0 .
+\]
+\end{theorem}
+
+For free EnvZ the ADP binding rate $B$ is at least eight times the ATP binding rate $C$. ATP dissociation
+is at least five times as fast as ATP binding. These are comparisons between effective rates in the
+model, which holds the nucleotide supply fixed. At the transfer complex $U\ge O\ge J$, so at most half of
+encounters deliver phosphate. At the removal complex the closed-system probability $O/K$ can range
+throughout $(0,1)$. For instance $N=O$ permits $J=O$ if $A\ge O$. The inequalities allow independent
+variation of all nine rates in their strict interior.
+
+If volume grows exponentially, one doubling takes $\log(2)/m$. The distance to equilibrium in this norm
+falls by at least half over each doubling. Individual species can have transients and the bound weakens
+as growth tends to zero. An initial mixture with different totals still converges but is outside the
+stated norm estimate.
+
+\begin{proof}
+In deviations $(a,z,t,h,w,c)$ with $w=c+r$, put $\gamma=J/(B-4K/3)$ and $\sigma=C\gamma/(D+F-K)$. The
+\gc{129_nine_rays.md}{nine-ray construction} uses the entire cone
+\[
+ a,z+\gamma h,t+\sigma h,h,w\ge0,\qquad -a-z-t-h\le c\le w .
+\]
+Cut it at $Wx\le1$, where $W=(1+\alpha,1,\theta,1+\alpha+\beta,1,0)$ uses the ratios of
+this section. Adjoin the trapezoid
+\[
+ h=-1,\quad w=1,\quad a+z+t=1,\quad a,z\ge0,\quad 0\le t\le1/4,\quad 0\le c\le1 .
+\]
+Taking both signs and the closed convex hull gives a compact neighbourhood of zero. The two transfer
+updates set $c$ to either endpoint of its interval, and output binding sends $(a,h)$ to $(a+h+w,-w)$. All
+three projections preserve the ball.
+
+For $L=ky_*$ the equilibrium bound gives $0<L\le A\alpha/\beta$. A sufficiently small Euler step of size
+$\epsilon$ for the base drift preserves the cone inequalities and changes the weight by
+$\epsilon\beta(L-A\alpha/\beta)a\le0$. On the trapezoid put $\lambda=K+La$, $q=Jc-Ft$, $j=K-O+La-Jc$. The
+step lies in the trapezoid scaled by $1-\epsilon\lambda$ after subtracting
+\[
+ \epsilon q e_z+\epsilon j(e_w+c e_c).
+\]
+Here $c$ is the original complex coordinate. Both correction directions belong to the ball. Their signed
+coefficients fit within the removed mass because $Ft\le O$, $Jc\le\min(O,K/2)$ give $|q|+|j|\le\lambda$.
+Thus the step preserves the entire ball. The exact secant equation and gauge comparison now give the
+exponential estimate. For $m>0$ the same maximum argument on complete trajectories proves stability and
+uniform attraction even for displaced initial totals.
+
+For $m=0$, the boundary classification applies if $I\le Y$.
+Above threshold the positive equilibrium follows from the scalar root argument
+with $Bz_*=Aa_*$, $(D+F)t_*=Cz_*$ and $Ft_*=Jc_*=Oh_*$. At a maximum on the
+compact core the frozen operator satisfies $WTx=\beta k a^{\mathrm{abs}}y$.
+Thus a kernel vector has $y=0$ and obeys the same proportionalities.
+For $a\ne0$, $p$ and $r$ would have sign opposite to $c$, contradicting
+$br^{\mathrm{abs}}p+bp_*r=(U+J)c$. The kernel is trivial, so the supporting
+functional argument above excludes a positive maximum. The closed result follows by compactness.
+\end{proof}
+\proofs{\gc{lean/NineRates.lean\#L50}{rate test}, \gc{lean/NineCapture.lean\#L34}{capture},
+\gc{lean/NineBody.lean\#L129}{ball}, \gc{lean/NineGauge.lean\#L58}{gauge},
+\gc{lean/NineLift.lean\#L40}{output binding}, \gc{lean/NineProject.lean\#L50}{projections},
+\gc{lean/NineCone.lean\#L25}{cone}, \gc{lean/NineCorner.lean\#L33}{trapezoid},
+\gc{lean/NineStep.lean\#L38}{corrected step}, \gc{lean/NineBase.lean\#L82}{base drift},
+\gc{lean/NineSecant.lean\#L71}{secant equation}, \gc{lean/NineGlobal.lean\#L59}{decay},
+\gc{lean/NineGlobal.lean\#L105}{attractor}, \gc{lean/NineGlobal.lean\#L114}{nine\_global},
+\gc{lean/NineEquilibrium.lean\#L9}{setpoint}, \gc{lean/NineEquilibrium.lean\#L88}{closed equilibrium},
+\gc{lean/NineKernel.lean\#L7}{frozen drift}, \gc{lean/NineKernel.lean\#L48}{injectivity},
+\gc{lean/NineClosed.lean\#L64}{closed attractor}, \gc{lean/NineClosed.lean\#L69}{closed\_global},
+\gc{lean/NineOrder.lean\#L49}{Nine.rate\_order}, \lean{EnvZCritical}{358}{critical_relaxation}.}
+
+\page{Transfer complexes with independent exit rates}\label{sec:delivery}
+In this and the next section normalize time so that $A=B=C=D=F=N=O=1$. A transfer complex may dissociate at rate $U$ or deliver phosphate at rate $J$. Knowing one of these rates gives no upper or lower bound on the other. We construct different norm balls for different regions, always testing the exact secant equation. In this construction expand the transfer term in the opposite order from Section~\ref{sec:norm}, so that $g=br_*$ is fixed and $bp$ varies. In coordinates $(a,z,t,h,w,c)$ with $w=c+r$, the elementary updates put $c$ at zero, replace $c$ by $w=c+r$ at fixed $w$, or send $(a,h)$ to $(a+h+w,-w)$. Each is the endpoint of an Euler step for an independent generator.
+
+\begin{theorem}[Independent capture and dissociation at equal rates]\label{thm:equalcapture}
+Set $A=B=C=D=F=N=O=1$. For $J=1$, all $U,b,k,E,I>0$ and $m\ge0$, the positive
+equilibrium exists and is globally asymptotically stable, provided $I>Y=1/k$ when $m=0$.
+Attraction is uniform on compact admissible sets. At positive growth every nonnegative
+start is allowed. At zero growth fix both totals and exclude $P_0$ from attraction.
+The norm estimate of Theorem~\ref{thm:rateorder} holds on prescribed totals for $m\ge0$.
+
+For $0<J\le1$ the same stability and norm estimates hold at a positive equilibrium if
+$g=br_*\ge1$. The totals test $b(I-E-1/k)\ge1$ suffices for existence and these conclusions
+at every growth rate. For $m=0$ and $I\le Y$ the boundary classification applies directly.
+\end{theorem}
+
+Thus sufficiently abundant free OmpR allows arbitrarily slow catalytic transfer. The test controls
+how quickly free EnvZ-P encounters OmpR. It does not ensure rapid delivery after capture or a large
+phosphorylated fraction. At $J=1$ even the encounter condition drops out. The model then predicts recovery at every point of a sensor titration for any positive growth rate.
+
+\begin{proof}
+The equilibrium bound $L=ky_*\le1$ gives $r_*=I-y_*-c_*-h_*\ge I-1/k-E$, proving the totals test.
+Use the exact differences $\Delta(bpr)=g\Delta p+bp\Delta r$ and
+$\Delta(kay)=L\Delta a+ka\Delta y$, with unstarred concentrations evaluated on the trajectory.
+The \gc{139_equal_growth.md}{two norms} have constant generator costs.
+For $g\le1$ at $J=1$, the ball has \gc{computations/equal_growth_weak.json}{100 opposite pairs}
+of generators. For $g\ge1$ at $0<J\le1$ it has \gc{computations/equal_growth_strong.json}{146 pairs}.
+Both use Euler steps of size $1/100$ at $L=0,1$ and interpolate by convexity.
+The first interpolates between $g=0,1$ at $J=1$. The second fixes $g=1$, interpolates
+between $J=0,1$ and handles $g-1$ by a separate binding replacement. The other three
+updates are the same as in the preceding list.
+
+The \gc{computations/verify_equal_growth.py}{rational checks} count 552 and 825 distinct nonzero images.
+Lean verifies all images including zeros and repeats, explicit spanning decompositions and the operator
+identities from the \gc{computations/emit_equal.py}{generated witnesses}. The drift before dilution
+therefore preserves each ball under sufficiently short Euler steps. This gives the norm bound.
+For $W=(1+\alpha,1,\theta,1+\alpha+\beta,1,1)$ in the original six coordinates, the closed kernel argument uses the reference identity $WM_Lx=\beta(L-kY)a$, valid for
+arbitrary positive rates independently of the chosen ball. Thus the supporting functional proof
+above the closed threshold applies to either ball. At positive growth use strict decay on complete
+limiting trajectories to handle displaced initial totals.
+\end{proof}
+\proofs{\gc{lean/AnyWitness.lean\#L35}{reference drift}, \gc{lean/EqualOperators.lean\#L25}{operators},
+\gc{lean/EqualOperators.lean\#L39}{spanning}, \gc{lean/EqualOperators.lean\#L51}{Euler step},
+\gc{lean/EqualGlobal.lean\#L16}{rapid capture}, \gc{lean/EqualGlobal.lean\#L58}{supports},
+\gc{lean/EqualGlobal.lean\#L75}{Equal.totals}, \gc{lean/EqualGlobal.lean\#L103}{Equal.all\_speeds},
+\gc{lean/check_chemical.sh}{\texttt{check\_chemical.sh --affine}}.}
+\begin{theorem}[Rapid delivery with fixed norm generators]\label{thm:fixeddelivery}
+Set $A=B=C=D=F=N=O=1$, $J\ge1$. At a positive equilibrium write $g=br_*$ and $L=ky_*$.
+Any one of
+\[
+ J\le2,\qquad U\ge(g-1)(J-1),\qquad U\le g
+\]
+gives global asymptotic stability and uniform attraction on compact admissible sets.
+On prescribed totals some norm of the error decays at least as fast as
+$\exp[-(m-2(L-1)_+)\tau]$. The exponent coefficient is strictly positive when $m>0$.
+For $1\le J\le2$ or $(J-2)(U-1)\le1$ the result holds for all $b,k,E,I>0$
+and $m\ge0$, requiring $I>Y$ at zero growth with the usual exclusion of $P_0$.
+\end{theorem}
+
+For example $J=3$ allows every $0<U\le2$ without measuring free OmpR. For $1\le J\le2$
+even the dissociation rate is unrestricted. Thus stability can persist both when nearly
+all encounters deliver phosphate and when most dissociate, with quite different fluxes.
+
+\begin{proof}
+The \gc{140_rapid_delivery.md}{first argument} treats $J\ge1$ and $U\ge(g-1)(J-1)$. For $g>1$
+change $c$ to $c/g$ keeping $w=c+r$ fixed. This replaces $(g,J,U)$ by $(1,gJ,U-(g-1)(J-1))$ with a nonnegative
+last entry. The binding replacement for the regulator becomes a convex combination of that replacement and setting $c$ to
+zero. For $J\ge2$, $g\ge1$ and $U\le g$ an alternative construction starts at $g=1$, $J=2$ and $U=0,1$.
+Two additional maps allow increases of $g$ alone or of $g$ and $U$ together. Increasing $J$ further uses the map
+transferring the deviation in $c$ to $z$ at fixed $r$. The \gc{computations/verify_rapid_delivery.py}{exact checks}
+cover \gc{computations/slow_capture.json}{227},
+\gc{computations/moderate_capture.json}{226} and
+\gc{computations/rapid_delivery.json}{241} opposite pairs of
+generators for $0\le g\le1/2$, $1/2\le g\le1$ and the alternative construction respectively.
+
+Write $P$ for the capture generator and $D_c$ for dissociation of $c$.
+For $1\le J\le2$ the remaining case has $g\ge1$ and $U\le(g-1)(J-1)\le g-1$. The extra generators
+can therefore be taken to be $P$ and $(P+D_c)/2$. For $J\le2$ the equilibrium bound also gives $ky_*\le1$.
+The \gc{computations/verify_delivery_middle.py}{rational checks} on $[1,3/2]$ and $[3/2,2]$ use
+\gc{computations/delivery_lower.json}{222} and
+\gc{computations/delivery_upper.json}{235} opposite pairs,
+with 1335 and 1400 distinct nonzero images respectively.
+
+The balances $(2+m)t_*=(1+m)a_*+mh_*$, $(1+m)h_*\le Jc_*$,
+$(J+m)c_*\le t_*$ and $La_*=(2+m)h_*$ give
+\[
+ (2+2m+m^2)h_*+(2+m)mc_*\le(1+m)a_* .
+\]
+Dropping the second term gives $L\le1+m/(2+2m+m^2)$.
+For $J\le2$ we have $h_*\le(2+m)c_*$, giving $L\le1$.
+For $L>1$ cap the coefficient at one in the drift and absorb the excess using the
+nonexpanding generator $(e_h-e_a)e_a^\top-2\,\mathrm{Id}$. The gauge estimate
+therefore loses at most $2(L-1)_+<m$ for $m>0$, and nothing at zero growth.
+The compact maximum and closed kernel arguments apply as before.
+Finally if $U>g$ and $(J-2)(U-1)\le1$, then
+$(g-1)(J-1)\le(U-1)(J-1)\le U$. This removes $g$ from the test.
+\end{proof}
+Lean checks the signed integer identities for all five fixed families using
+\gc{computations/emit_delivery.py}{generated representations}.
+\proofs{\gc{lean/DeliveryField.lean\#L36}{operators}, \gc{lean/DeliverySlow.lean\#L65}{slow capture},
+\gc{lean/DeliveryPull.lean\#L54}{change of coordinates}, \gc{lean/DeliveryHigh.lean\#L37}{middle},
+\gc{lean/DeliveryHigh.lean\#L49}{rapid}, \gc{lean/DeliveryBound.lean\#L34}{capture bound},
+\gc{lean/DeliveryBound.lean\#L51}{loss}, \gc{lean/DeliveryGlobal.lean\#L37}{secant drift},
+\gc{lean/DeliveryGlobal.lean\#L90}{Delivery.global}, \gc{lean/DeliveryGlobal.lean\#L101}{independent},
+\gc{lean/DeliveryGlobal.lean\#L107}{Delivery.all\_capture}, \gc{lean/check_chemical.sh}{\texttt{check\_chemical.sh --affine}}.}
+
+\begin{theorem}[No upper bound on catalytic transfer]\label{thm:fastdelivery}
+Set $A=B=C=D=F=N=O=1$. For every $J\ge1$, $U,b,k,E,I>0$ and $m\ge0$, requiring
+$I>Y=1/k$ when $m=0$, there is a globally asymptotically stable positive equilibrium.
+Attraction is uniform on compact admissible sets. All nonnegative starts are allowed at positive
+growth. At zero growth fix the totals and exclude $P_0$ from attraction. On prescribed totals
+a norm of the error decays at least as fast as $\exp[-(m-2(ky_*-1)_+)\tau]$,
+with strictly positive decay rate at positive growth. The closed classification applies at and below threshold.
+\end{theorem}
+
+At these reference rates catalytic transfer can be arbitrarily fast compared with phosphate removal.
+The probability of successful delivery can still approach zero when $U$ grows faster than $J$.
+Convergence requires no further comparison between those rates, even when free OmpR is scarce.
+The rate equalities remain model assumptions, and the estimate does not give a common relaxation
+time as growth tends to zero.
+
+\begin{proof}
+Outside Theorem~\ref{thm:fixeddelivery} we have $J>2$, $g>1$ and $U<(g-1)(J-1)$.
+The \gc{141_moving_capture.md}{moving convex hull} starts from the drift at the given $J$,
+$g=1$ and zero dissociation. Write $s=2/J$. The remaining capture and dissociation terms are
+\[
+ \left(g-1-\frac{U}{J-1}\right)P+
+ \left(U+\frac{U}{J-1}\right)\left[\frac{s}{2}P+\left(1-\frac{s}{2}\right)D_c\right].
+\]
+Both coefficients are nonnegative. The \gc{computations/moving_capture.json}{ball} uses 390 fixed
+pairs and four pairs depending on $s$. On the face $W=1$ put $d=a-t$ and $x=z+2(a+h)$.
+The four added directions have $x=0$, $d=1/5$, $a\in\{0,2/5\}$, $h\in\{0,1/5\}$ and
+$c=sd/2$. Thus $Jc=d$ is fixed throughout.
+
+Lean checks $390\cdot8+4\cdot7=3148$ image bounds, including repetitions and zero images.
+The \gc{computations/emit_moving.py}{generator} supplies two convex combinations for each image,
+agreeing with it except for lower and upper bounds on $c$. When the weights and directions both
+interpolate between $s=0,1$, write $V_{ij}$ for the sum using weights at $i$ and directions at $j$.
+Checking $V_{00}+V_{11}=V_{01}+V_{10}$ cancels the quadratic term. The endpoint inequalities therefore hold throughout, and convexity gives membership of the image.
+
+On fixed directions, combine the step of length $1/100$ at $J=2$ with the transfer update in
+proportions $100:(J-2)$. On moving directions shorten the step at the actual $J$ by mixing
+with the identity. This gives the same step length $1/(100+J-2)$ on all generators at both
+endpoints of the capped output coefficient. The interpolation, excess loss and stability arguments of Theorem~\ref{thm:fixeddelivery} now apply.
+\end{proof}
+\proofs{\gc{lean/MovingHull.lean\#L42}{body}, \gc{lean/MovingBounds.lean\#L51}{interpolation},
+\gc{lean/MovingBounds.lean\#L121}{containment}, \gc{lean/MovingStep.lean\#L50}{operator identities},
+\gc{lean/MovingSafe.lean\#L27}{vertices}, \gc{lean/MovingSafe.lean\#L54}{common step},
+\gc{lean/MovingGlobal.lean\#L12}{remainder}, \gc{lean/MovingGlobal.lean\#L47}{control},
+\gc{lean/DeliveryGlobal.lean\#L58}{of\_control}, \gc{lean/MovingGlobal.lean\#L55}{Moving.every\_transfer},
+\gc{lean/check_chemical.sh}{\texttt{check\_chemical.sh --affine}}.}
+
+\begin{theorem}[Closed transfer at equal reference rates]
+Let $A=B=C=D=F=N=O=1$, $m=0$, $b,U,J,k,E,I>0$. If $I>1/k$, the positive equilibrium with $y_*=1/k$ is Lyapunov stable on the totals class and attracts every
+start there except the fully phosphorylated boundary state $P_0$, uniformly on compact sets excluding $P_0$.
+For $0<I\le1/k$ every start on the class converges to $P_0$. Hence for all positive totals the limiting free output from admissible starts is $\min\{I,1/k\}$.
+\end{theorem}
+
+Thus even a long-lived complex with a small chance of delivering phosphate is compatible with recovery
+of the same free OmpR-P level. The bound-complex contribution to total phosphorylation can still vary.
+
+\begin{proof}
+At a positive equilibrium $ky_*=1$. Theorems~\ref{thm:fastdelivery} and~\ref{thm:equalcapture}
+cover $J\ge1$ and the case $0<J\le1$ with $g=br_*\ge1$ respectively. The \gc{142_closed_transfer.md}{proof} covers the
+remaining square in $(J,g)$ using norms of the form $\max_i|\ell_i x|$ on the deviations $x$. The
+\gc{computations/verify_closed_transfer.py}{rational checker}
+verifies the following lists of linear forms.
+
+\begin{center}
+\small
+\begin{tabular}{cccc}
+\toprule
+$J$ & $g$ & Forms & Distinct nonzero images\\
+\midrule
+$[0,1/8]$ & $[0,1/4]$ &
+\gc{computations/closed_transfer_small.json}{425} & 2657\\
+$[1/8,1]$ & $[0,1/4]$ &
+\gc{computations/closed_transfer_middle.json}{531} & 2807\\
+$[0,1]$ & $[1/4,1]$ &
+\gc{computations/closed_transfer_upper.json}{146} & 679\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each list spans the dual space. Composing any row with the two binding replacements, the dissociation replacement or an
+Euler step of length $1/100$ for the remaining drift gives a row in the symmetric convex hull of the list. For the
+Euler step it suffices to check the four corners by affinity. Thus each map is nonexpanding in the corresponding norm.
+
+Lean checks all $1102\times7=7714$ images including repetitions and zeros.
+The \gc{lean/DualBody.lean\#L10}{polar body} contains a neighbourhood of zero by compactness of the row hull,
+and is bounded by testing both signs of small coordinate vectors. Duality transfers the
+\gc{lean/DualStep.lean\#L39}{transposed steps} to this body. Interpolating the
+\gc{lean/DualBox.lean\#L17}{corners} covers the \gc{lean/DualGlobal.lean\#L11}{square}.
+The \gc{lean/DualClosed.lean\#L29}{closed stability argument} then gives
+\gc{lean/DualGlobal.lean\#L47}{Dual.closed\_transfer} above threshold. Combining with critical relaxation
+for smaller totals and at equality gives \gc{lean/DualOutput.lean\#L10}{Dual.closed\_output}.
+\end{proof}
+
+\subsection{Covering positive growth down to a combined exit rate of 1/50}
+\begin{proposition}\label{prop:exit}
+At the seven unit rates and positive growth, $J+U\ge1/50$ suffices for global asymptotic stability at all positive totals and association constants.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{thm:fastdelivery} covers $J\ge1$. For $J\le1$ we have $0<L\le1$. Theorem~\ref{thm:equalcapture} handles $g\ge1$. For the remaining square the verifiable finite problem is to construct a ball at each fixed $(J,g,L)$, stable under the elementary updates and a short step of the residual drift. A row description checks the transpose on the symmetric convex hull of the rows. A vertex description checks the original maps on the vertices. Convex combinations with the identity allow a common step.
+
+\textbf{Changing the transfer coordinate.}
+The \gc{143_output_rows.md}{proof} replaces the deviation $c$ by $\lambda c$ at fixed $w=c+r$, for $0<\lambda\le1$.
+Writing $v$ for $b$ times the actual free EnvZ-P concentration, the transformed coefficients are
+\[
+ \widetilde J=J/\lambda,\qquad \widetilde g=\lambda g,\qquad
+ \widetilde v=\lambda v,\qquad
+ \widetilde U=U+J+g-\widetilde J-\widetilde g+(1-\lambda)v.
+\]
+
+For $J<1/50$ set $\lambda=50J$. Then $\widetilde J=1/50$ and
+$\widetilde U=U+(1-50J)(g-1/50+v)\ge0$, since $U\ge1/50-J$.
+For $1/50\le J\le1$ one can order $j=\max(J,g)$ and $q=\min(J,g)$ by the
+\gc{lean/FaceExtend.lean\#L18}{coordinate interchange}. The \gc{lean/FaceQuarter.lean}{quarter-rate certificate} covers $j\ge1/4$.
+For the rest the following table gives the partition used in the checked proof.
+Both horizontal coordinates are multiplied by 800. All cells allow $0\le q\le j$.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+$800j$ & Intervals in $800L$ separated at the indicated endpoints\\\midrule
+$[16,24]$ & $0,\ 200,\ 600,\ 720,\ 800$\\
+$[24,50]$ & $0,\ 200,\ 600,\ 720,\ 800$\\
+$[50,100]$ & $0,\ 200,\ 600,\ 700,\ 800$\\
+$[100,200]$ & $0,\ 200,\ 600,\ 700,\ 800$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \gc{lean/FaceTiles.lean}{lower cells} share certificates across adjacent intervals. The high-output cells use
+\gc{lean/FaceBands.lean}{additional families} and a \gc{lean/FaceExtend.lean\#L10}{product test} in the smallest interval.
+The proof assembles these finite witnesses in \gc{lean/FaceGlobal.lean\#L16}{Face.fiftieth}.
+The growth term then gives strict decay on complete trajectories. See \gc{lean/FaceGlobal.lean\#L27}{Face.fiftieth\_exit}.
+\end{proof}
+
+\page{Oriented area and the boundary of the basin}
+For the remaining small values of $J+U$, a bound on the area swept out by the velocity and a perturbation is enough. We only need the bound on complete motions that could lie on the basin boundary.
+\begin{lemma}[Peak tests]\label{thm:slowarea}
+Take $0<J\le1/20$, $m,k>0$, $b,U\ge0$ and define
+$P=mE+J\min\{E,I,bEI/(U+J+m)\}$.
+On a compact nonnegative invariant core we have $ky\le2$ if
+$kI\le2$, $kE\le6/7$ or $kP\le2/17$.
+\end{lemma}
+\textbf{Bounding the peak.}
+Put $M=\max ky$ on such a set. The
+\gc{06_logarithm.md}{shifted weight} gives
+$ky<1+k(3a/2+z+t/2+h)$. If $M>2$, at the peak we have
+$2a<Jc+h\le E-a$, so $M<1+7kE/6$.
+For the last test use the cumulative concentrations
+$(h,h+a,h+a+z,h+a+z+t)$. The transfer balance gives
+$mE+Jc\le P$ on complete trajectories. Bounding $ky$ by
+$M$ in the first row then gives a stable cooperative linear
+comparison with equilibrium $P(M,M+2,M+4,M+5)$. Comparison from the past bounds all four concentrations by these amounts. Thus $M<1+kP(11+3M)/2$, excluding $M>2$
+when $kP\le2/17$.
+
+\textbf{A higher-dimensional Bendixson argument.}
+The \gc{147_block_area.md}{proof} follows two infinitesimal variations on the six-dimensional class of fixed totals. Write $x_i$ for the variations of $(a,z,t,h,c+r)$ and $c_i$
+for the variation of $c$, for $i=1,2$. Their oriented area has two parts
+\[
+                 T=x_1\wedge x_2,\qquad Z=c_1x_2-c_2x_1 .
+\]
+The first part has ten components, the second five. Use the larger of two norms, one on each block. Replacing $c_i$ by a linear form in $x_i$ leaves $T$
+unchanged and determines the new $Z$ from $T$. Conversely, catalytic delivery contributes
+$J(e_z-e_w)\wedge Z$ to $\dot T$, where $w=c+r$.
+The \gc{computations/verify_block_area.py}{exact certificate} uses seven opposite pairs generating the $Z$ ball and
+\gc{computations/block_area.json}{273 forms} measuring $T$.
+
+The interval $0\le J\le1/20$ is handled by convex interpolation. Dilution acts on both variations.
+\begin{theorem}[Verified contraction of oriented area]
+At the seven unit rates take $0\le J\le1/20$, $m,k>0$ and $b,U\ge0$. Along any nonnegative trajectory
+with $ky\le2$ on $[r,s]$, two fixed-total variations $\xi,\eta$ satisfy, in the certified area norm,
+\[
+ \|(\xi\wedge\eta)(s)\|\le e^{-2m(s-r)}\|(\xi\wedge\eta)(r)\|.
+\]
+On a nonempty compact nonnegative set with prescribed totals, assume every point admits a two-sided curve
+in the set tangent to the field there. Then $ky\le2$ throughout the set if
+$kI\le2$, $kE\le6/7$ or $kP\le2/17$ with $P$ as in Lemma~\ref{thm:slowarea}.
+For a whole trajectory there, one variation may be the velocity.
+\end{theorem}
+\begin{proof}
+At a maximum of the transfer complex concentration, tangency gives $(U+J+m)c=bpr\le bEI$.
+Together with $c\le\min(E,I)$ this bounds $mE+Jc$ by $P$ on the whole set.
+At the separate maxima $H_1,\ldots,H_4$ of the four cumulative concentrations above, tangency gives
+\[
+ 2H_1\le M(H_2-H_1),\quad 2H_2\le H_1+H_3,\quad
+ 2H_3\le H_2+H_4+P,\quad H_4\le H_3+P.
+\]
+Thus $H_3\le H_2+2P$, $H_2\le H_1+2P$ and $H_1\le MP$, giving the peak estimate as before.
+See \gc{lean/AreaPeak.lean\#L143}{Area.Support.bound}. Lean checks 2,440 row images for eight operators
+in \gc{lean/AreaSystem.lean\#L39}{Area.contraction}. Differentiating along the flow gives the velocity
+as a variation. Use \gc{lean/AreaTangent.lean\#L55}{Area.Support.transverse} for the tests independent of $b,U$,
+or combine \gc{lean/AreaPeak.lean\#L184}{Area.Support.sharp} with \gc{lean/AreaTangent.lean\#L44}{Area.transverse}
+for the full supply test.
+\end{proof}
+
+Slow association or rapid dissociation can limit complex occupancy even when both proteins are abundant.
+
+\textbf{A direct topological argument.}
+A possible obstacle to reproducible OmpR-P levels is a persistent motion on the boundary of the basin of the
+steady response. A tube around such a motion would have to admit points that eventually leave for the equilibrium.
+We can rule this out using the peak bound only on the reference motion.
+
+\begin{theorem}[Compact sets meeting the basin closure]
+At the seven unit rates let $0\le J\le1/20$, $m,k>0$ and $b,U\ge0$, with any of the three peak tests in
+Lemma~\ref{thm:slowarea}. Fix an equilibrium on the prescribed totals and let $B$ consist of starts on this
+class with nonnegative trajectories converging to it. Let $S$ be a compact nonnegative subset of the class
+through each point of which runs a complete trajectory in $S$. If $S\cap\overline B\ne\varnothing$,
+then $S$ contains an equilibrium.
+\end{theorem}
+\begin{proof}
+Suppose otherwise. In the six class coordinates write $V$ for velocity at $x\in S$, $A_x$ for its derivative
+including dilution and $D$ for the displacement to a point $z$ on the same class. Define
+\[
+ f=V\wedge D,\qquad p=V\cdot D,\qquad d(x,z)=\max\{\gamma(f),|p|\},
+\]
+where $\gamma$ is the certified area norm. Since $V\ne0$, \gc{lean/AreaScore.lean\#L16}{positivity}
+on unit displacements and compactness give $\|D\|\le C d(x,z)$ uniformly. Thus the closed tube
+$\{z:\exists x\in S,\ d(x,z)\le r\}$ excludes the chosen equilibrium for sufficiently small $r>0$.
+
+At contact $d(x,z)=r$, write the velocity at $z$ as $V+A_xD+N$ with $N=O(r^2)$. Advance the trajectory
+through $x$ at speed $1+q$ while the trajectory through $z$ keeps ordinary time, choosing
+\[
+ q=\frac{2mp+(A_xV)\cdot D+V\cdot(A_xD+N)}{V\cdot V-(A_xV)\cdot D}.
+\]
+The denominator stays uniformly positive, so $q=O(r)$. Differentiating at contact gives $p'=-2mp$ and
+\[
+ f'=A_xV\wedge D+V\wedge A_xD+qA_xV\wedge D+V\wedge N.
+\]
+The first two terms generate the certified area dynamics, with dilution $-2mf$.
+The last two have \gc{lean/AreaUniform.lean\#L45}{uniform} gauge $O(r^2)<2mr$ for small $r$.
+Convexity and the nonexpanding Euler step therefore give a \gc{lean/AreaInward.lean\#L52}{strict inward step}
+for every active component of the maximum. The \gc{lean/AreaContact.lean\#L72}{moving reference} stays in $S$.
+
+Compactness of $S$ makes the tube closed. Continuous induction now keeps any basin trajectory starting in
+the tube inside it for all future time, contradicting convergence to the excluded equilibrium.
+The tube contains a neighbourhood of $S$ in the class, so $S$ is disjoint from $\overline B$.
+See \gc{lean/AreaTube.lean\#L36}{the exclusion lemma} and \gc{lean/AreaContact.lean\#L150}{Area.basin\_core}.
+\end{proof}
+
+\begin{theorem}[Global asymptotic stability from peak binding bounds]
+Set $A=B=C=D=F=N=O=1$, $0<J\le1/20$ and $b,U,k,m,E,I>0$. Suppose
+\[
+ kI\le2\qquad\text{or}\qquad kE\le6/7\qquad\text{or}\qquad
+ k\left(mE+J\min\{E,I,bEI/(U+J+m)\}\right)\le2/17 .
+\]
+The unique positive equilibrium is Lyapunov stable and attracts every nonnegative initial state,
+uniformly on compact sets of starts.
+\end{theorem}
+\begin{proof}
+Positive growth forces each nonnegative equilibrium on the class to be positive, hence unique.
+The local exponential estimate from the 196 Hurwitz blocks supplies a
+\gc{lean/AreaGlobal.lean\#L13}{stable attracting neighbourhood}.
+From a point of the basin closure on the prescribed class, finite-time continuous dependence keeps the
+trajectory in that closure. Its \gc{lean/AreaOrbit.lean\#L75}{omega limit} is compact and contains
+a complete trajectory through each point. By the tube theorem it contains the equilibrium.
+Consequently the trajectory enters the attracting neighbourhood. Continuous dependence at this entry time
+puts a relative neighbourhood of its start in the basin. If the complement were nonempty, its closure
+would meet the basin closure by connectedness of the convex class, a contradiction.
+This proves \gc{lean/AreaBasin.lean\#L37}{full attraction on the class}.
+
+Every complete trajectory on the class has a backward accumulation point by compactness.
+The forward orbit from this point enters any sufficiently small trapping neighbourhood in finite time.
+Starting far enough in the past near that point therefore puts the complete trajectory in any prescribed
+neighbourhood of equilibrium at time zero, proving \gc{lean/AreaBasin.lean\#L91}{Area.global\_attractor}.
+The totals of arbitrary starts relax to the prescribed values. The complete-trajectory reduction
+\gc{lean/AreaGlobal.lean\#L49}{gives uniform attraction and stability}.
+See \gc{lean/AreaGlobal.lean\#L94}{Area.peak\_global} and
+\gc{lean/AreaGlobal.lean\#L110}{Area.peak\_exists\_unique}.
+\end{proof}
+
+Thus even if initial protein amounts differ, shared synthesis and dilution lead to the same free OmpR-P level
+in this regime. None of the peak tests requires a lower bound on successful delivery or on the final signal.
+\Needspace{15\baselineskip}
+\subsection*{Very slow delivery without an abundance restriction}
+At zero growth a small $J$ can mean either a long wait for release, when $U$ is also small, or many unsuccessful binding events, when $U$ is large compared with $J$. Both
+possibilities are covered by one explicit bound.
+
+\begin{theorem}[Very slow delivery at every growth rate]\label{thm:verylow}
+Set $A=B=C=D=F=N=O=1$. For $0<J\le1/50$, arbitrary $U,b,k,E,I>0$ and any $m>0$, the unique positive
+equilibrium is globally asymptotically stable from arbitrary nonnegative starts, with uniform attraction
+on compact sets. At $m=0$ this holds for $I>1/k$ on prescribed totals excluding $P_0$.
+\end{theorem}
+
+No comparison of dilution with delivery is required. The probability $J/(J+U+m)$ of delivery per complex may
+be small even if most complexes would deliver phosphate without growth. The theorem gives neither a lower
+limit on phosphorylated output nor an estimate of the transfer rate in cells.
+
+\begin{proof}
+Use \gc{lean/DualGlobal.lean\#L47}{closed stability} at $m=0$ and
+\gc{lean/FaceGrowth.lean\#L65}{the dilution bound} for $m\ge1/50$.
+For $0<m\le1/50$ the \gc{276_six_minima.md}{six-minima proof} bounds $M=\max ky$ on each compact set of
+complete trajectories. Put $j=Jc+mE$, $q=j'/j$, $s=m+q$, $P=p+c$ and $w=r+c$. Then
+\[
+ q'=\frac{J}{j}(brP'+bpw')-(U+J+m+br+bp+q)q .
+\]
+Since $P',w'\ge-j$ and $q\ge-(U+J+m)$, a negative minimum gives
+\gc{lean/AreaSupply.lean\#L82}{$q\ge-J$}. Suppose $M>2$. The preceding supply test gives $1/(kE)<(17/2)(m+J)$.
+
+Write $a,z,t,h$ locally for the corresponding concentrations divided by $j$, $L=ky$ and $u=(y-1/k)/j$. Then
+\[
+ (\partial_t+s)(a,z,t,h)=(z-a+2h-La,\ a+t-2z+1,\ z-2t,\ La-2h).
+\]
+Taking cumulative maxima and maximizing $u+5h/8+3z/20+t/8$ gives the
+\gc{lean/AreaEnvelope.lean\#L26}{bounds} $h,t\le H\le\min(14.2,2M-1.25)$ and $u+5h/8\le8.85$.
+Indeed at the maximum $h_0$ of $h$, the cumulative bound $a+h\le2.25+1.08h_0$ gives
+$1.98h_0\le M(2.25+0.08h_0)$, enough for the refinement up to $M=7.725$.
+At a positive maximum of $q$, the transfer equation bounds it by the larger of $Jt$ and
+$J(h+m(y/j+h))$. Using $m/(kj)\le1/(kE)$ gives the
+\gc{lean/AreaNormalized.lean\#L76}{effective dilution bound}
+$s\le d=\min(M/25-1/50,3/10)+2m$.
+
+Let $X,Z,T,z_0,t_0,D$ be the separate minima of $a+h,a+h+z,a+h+z+t,z,t,Ma-h$, respectively.
+With $n=2+d$, the \gc{lean/AreaChain.lean\#L43}{balances at these minima} give
+\[
+ nX\ge Z,\quad nZ\ge X+T+1,\quad (1+d)T\ge Z+1,\quad
+ nMz_0\ge D+Mt_0+M,\quad nt_0\ge z_0 .
+\]
+At the last minimum $(M+2+s)D\ge M(z+h)$ since $L\le M$. Thus $D\ge0$ and
+$(M+1)(z+h)=M(a+z+h)+z-D$ gives
+\[
+ (M^2+4M+2+d(M+1))D\ge M^2 Z+Mz_0.
+\]
+At the output maximum $D\le Ma-h\le Jc/j\le1/r_0$, where $r_0=1+50m$.
+The first five inequalities yield $Z\ge n^2/B_0$ and $Mz_0\ge f(D+M)$ with
+$B_0=n^2(1+d)-(1+d)-n>0$, $f=2/3-5d/9\le n/(n^2-1)$. Substitution forces
+\[
+ M^2n^2r_0+B_0\big((r_0M+1)f-M^2-4M-2-d(M+1)\big)\le0 .
+\]
+Expansion in nonnegative factors on $[2,8]$ and $[8,\infty)$ gives
+\gc{lean/AreaMargin.lean\#L78}{strict positivity}, a contradiction.
+Thus \gc{lean/AreaNormalized.lean\#L130}{$ky\le2$}, and the
+\gc{lean/AreaSlow.lean\#L12}{area and basin proof} applies. See
+\gc{lean/AreaAll.lean\#L14}{Area.all\_growth} and \gc{lean/AreaAll.lean\#L27}{Area.slow\_delivery}.
+\end{proof}
+
+\begin{theorem}[Global stability at seven equal rates]\label{thm:center}
+Let $A=B=C=D=F=N=O>0$ and $b,U,J,k,E,I>0$. For every $m>0$ the unique positive equilibrium is
+Lyapunov stable and attracts every nonnegative start, uniformly on compact sets of starts. At $m=0$
+the same holds on the fixed class for $I>F/k$, excluding $P_0$.
+
+\end{theorem}
+
+\begin{proof}
+Divide all rates and dilution by $F$ using the \gc{lean/AreaPhysical.lean\#L25}{time change}. At zero growth apply \gc{lean/DualGlobal.lean\#L47}{closed transfer}.
+At positive growth Proposition~\ref{prop:exit} covers $J+U\ge1/50$ in the new units. Otherwise $J<1/50$ and Theorem~\ref{thm:verylow} applies. This is \gc{lean/AreaCenter.lean\#L25}{Area.center\_global}.
+\end{proof}
+The theorem allows rapid or slow association, short or long residence in the transfer complex, and any ratio between the two totals. It does not give a uniform settling time as these quantities vary.
+
+\page{A planar test for slow phosphate transfer}\label{sec:transfer}
+We now allow unequal first-order rates. A transfer complex exits productively with probability $J/(U+J)$ in the absence of dilution. Even large $J$ may give weak effective transfer if association is rare or most complexes dissociate. The following theorem uses both ways of slowing delivery. It does not require a bound on either protein total.
+
+\begin{theorem}[Uniform stability at slow effective transfer]\label{thm:slowtransfer}
+Fix compact positive ranges for $k_2/k_1,k_3/k_4,k_5,k_{11}$ and positive lower bounds on $k_1,k_4$. There is a $\delta>0$
+depending only on these choices such that for all remaining positive rates and totals,
+\[
+          \min\left\{k_8,\frac{k_6(E+I)k_8}{k_7+k_8}\right\}<\delta
+\]
+implies \gc{lean/NetSlowCoreThinUniform.lean\#L49}{global asymptotic stability}
+of the positive equilibrium. Allow every nonnegative start at $m>0$.
+At $m=0$ require $I>Y$ and the prescribed totals excluding $P_0$.
+At fixed parameters attraction is uniform on compact sets of admissible starts.
+\end{theorem}
+
+The key topological step concerns the planar image of a compact invariant set. Its interior need not support the projected field. We state the flux arguments first to make clear what must be checked in this image.
+
+\begin{theorem}[Bendixson criterion on a compact set]
+Let $v,c,f,g$ be continuous observables on a compact space $S$.
+Suppose $\Delta f\le A\Delta v$ when $\Delta c=0,\ \Delta v\ge0$ and
+$\Delta g\le B\Delta c$ when $\Delta v=0,\ \Delta c\ge0$, with $A+B<0$.
+No \gc{lean/NetSlowCoreJordan.lean\#L9}{simple closed absolutely continuous curve}
+can have position and derivative $((v,c),(f,g))$ realized at each time by a point of $S$.
+\end{theorem}
+\begin{proof}
+Any two values of $f-Av$ admit an affine interpolant nonincreasing in $v$,
+using $c$ alone if the heights differ. For fixed first point, take smooth minima
+over second points to approximate from above everywhere while retaining the
+lower tolerance at the first point. Then take smooth maxima over first points.
+Both steps use \gc{lean/NetSlowCoreGlue.lean\#L9}{finite subcovers} and
+$(x+y+\sqrt{(x-y)^2+\eta^2})/2$ or its negated counterpart, preserving
+monotonicity and strict margins for sufficiently small $\eta$.
+Restoring $Av$ and repeating vertically gives
+\gc{lean/NetSlowCoreDirection.lean\#L22}{$C^1$ approximants} $F,G$ on the plane
+within $\varepsilon$ of $f,g$ on $S$, with $F_v+G_c\le A+B$ everywhere.
+For a loop of duration $T$ enclosing $D$,
+\gc{lean/NetSlowCoreGreen.lean\#L9}{Tau Ceti's Jordan flux identity} gives
+\[
+ 0<-(A+B)|D|\le\left|\oint F\,dc-G\,dv\right|
+ \le\varepsilon T\max_S(|f|+|g|),
+\]
+a contradiction. The interior need not belong to the projection.
+\end{proof}
+\begin{theorem}[Quantitative Bendixson bound for excursions]
+In the compact-set criterion above take $S\ne\varnothing$ and assume also
+$|\Delta g|\le C|\Delta v|$ on horizontal pairs and
+$|\Delta f|\le C|\Delta c|$ on vertical pairs, $C>0$.
+Let $\gamma=(v,c)\circ x$ be $C^1$ with continuous lift $x:\mathbb R\to S$
+and $\gamma'=(f,g)\circ x$. For every injective arc on $[a,b]$ with endpoints
+in a closed disk of radius $r>0$ and interior avoiding the open disk,
+\gc{lean/NetSlowCoreEnergy.lean\#L11}{$\int_a^b|\gamma'|^2\,dt\le Kr$}
+with $K$ independent of path, duration and disk.
+\end{theorem}
+\begin{proof}
+The open chord lies inside the disk, so closing the arc gives a
+\gc{lean/NetSlowCoreChord.lean\#L55}{Jordan curve} of orientation $\sigma=\pm1$.
+Put $d=-(A+B)/(2C)$. The field $(f+\sigma dg,g-\sigma df)$ has directional
+upper bounds $A+dC,B+dC$ summing to zero. In the preceding approximation,
+\gc{lean/NetSlowCoreClip.lean\#L30}{smoothly clip} the monotone residuals
+before restoring the linear terms. This bounds the approximants uniformly
+on the convex hull of $(v,c)(S)$, including all chords.
+Green's theorem gives nonpositive outward flux. Passing to the limit on the arc,
+its \gc{lean/NetSlowCoreFlux.lean\#L9}{outward flux} $d\int_a^b|\gamma'|^2\,dt$
+is therefore bounded by a constant times the chord length, at most $2r$.
+\end{proof}
+
+\subsection{Why a nearly closed arc suffices}
+On a compact set with a Lipschitz planar field the projected integral curves are unique. If the projection is injective a repeated point on a nonconstant complete trajectory gives a simple periodic orbit, already excluded. Suppose instead that a complete injective trajectory accumulates at a point of nonzero speed on one time ray. A component of its velocity has constant sign and stays away from zero near that point. Repeated visits to a small disk require an intervening excursion outside a fixed larger disk. The segment between the last exit and next entry contradicts the excursion estimate as the small radius tends to zero. Thus both ends accumulate only at zeros. In the application each projected zero corresponds to the same equilibrium. A chord between visits on opposite ends then bounds the energy of any fixed nonstationary subarc by arbitrarily little.
+\proofs{\gc{lean/NetSlowCorePass.lean\#L43}{passage}, \gc{lean/NetSlowCoreEnds.lean\#L16}{two ends}, \gc{lean/NetSlowCoreLimit.lean\#L24}{injective paths}, \gc{lean/NetSlowCoreRigidity.lean\#L16}{rigidity}.}
+
+\subsection{Eliminating the fast variables}
+The notation in this section is local. We use $\theta,\alpha,\beta$ as in Section~\ref{sec:norm} and $W$ for the stock from Section~\ref{sec:boundary}. A difference $\Delta$ compares two points on the same invariant core, one of which may be the equilibrium. Write $u=y+h$. With
+$\beta=O/(N+O)$, $Ad=1$, $Cg=Bd$, $Fq=Dg$, $V=q+g$, define
+\[
+ L=(V+d)(a+h)+Vz+qt,\qquad v=u-\beta h-\beta kuL.
+\]
+The identity $L'=V(Jc+mE)-a-mL$ makes
+\[
+ v'=Jc-mv-\beta kVu(Jc+mE)+\beta k(ah-u'L).
+\]
+This \gc{lean/NetSlowCoreCorrect.lean\#L46}{change of observable} cancels the leading contribution of rapid removal. The candidate planar coordinates will be $(v,c)$.
+\textbf{Independent speeds of exchange and phosphate removal.}
+To prove Theorem~\ref{thm:slowtransfer}, take $P\ge1$ bounding
+$1/A,1/B,1/C,A/B,B/A,C/D,D/C,F,1/F,O,1/O$ from above.
+Write $\eta=\min\{J,b(E+I)J/(U+J)\}$. The same small $\eta$
+suffices whether binding of OmpR-P almost always leads to phosphate removal or almost always releases OmpR-P unchanged.
+We give the \gc{396_uniform_slow.md}{Lean-verified argument} via energy estimates and a planar projection.
+
+Adjoin the positive equilibrium to an admissible compact invariant core.
+Put $Z=h+a+z+t$, $Q=\max Z$ (peak mobile EnvZ outside the donor pool $p+c$), $u=y+h$ and
+$M=\max(\|\Delta Z\|_\infty,\|\Delta u\|_\infty)$ in deviations from equilibrium.
+Then \gc{lean/NetSlowCorePoolTransfer.lean\#L21}{$|\Delta(Jc)|\le\eta M$}, and
+\gc{lean/NetSlowCoreSixUniform.lean\#L24}{uniform stability away from zero growth} forces $m\to0$ along failures with $\eta\to0$.
+
+Whenever $Y\le P Q$, enlarging the \gc{lean/NetSlowCoreAdjustWindow.lean\#L20}{rate bound} $P$
+if necessary, a \gc{383_active_pool.md}{weighted maximum} cancelling binding gives
+\gc{lean/NetSlowCoreAdjustUniform.lean\#L23}{$Q\asymp mE+Jc_*\asymp a_*$} for small $m,\eta$.
+Thus equilibrium supply by synthesis and transfer controls the mobile pool even when total EnvZ is unbounded.
+
+\subsection{Energy estimates on the invariant core}
+We give the algebra underlying the two dissipation arguments. In the next calculation only,
+write $M_1=\Delta Z$, $u_1=\Delta(y+h)$, $d_1=\Delta c$ and $j=Jd_1$.
+Conservation gives
+$d_1'=b[(p_*-d_1-M_1)(r_*-d_1-u_1)-p_*r_*]-(U+J+m)d_1$.
+For $\eta=J$ and $\eta=b(E+I)J/(U+J)$, respectively, choose a primitive $\Phi$ with derivative
+\[
+ \gc{lean/NetSlowCoreBinding.lean\#L50}{\frac{6J^2d_1}{U+J+m+b(p_*+r_*+|d_1|)}}\qquad\text{or}\qquad
+ \gc{lean/NetSlowCoreBindSpeed.lean\#L17}{\frac{2J^2d_1}{U+J}} .
+\]
+Expansion and completion of squares using nonnegative free reactants give
+\gc{lean/NetSlowCoreMean.lean\#L50}{$j^2+\dot\Phi\le53\eta^2(M_1^2+u_1^2)$}.
+
+For the sensor let $q_1=\Delta(a+h)$, $r_1=q_1+\Delta z$. Then
+\[
+ 2S=CFq_1^2+BFr_1^2+BDM_1^2,\qquad
+ D_3=ACF(\Delta a)^2+BCF(\Delta z)^2+BDF(\Delta t)^2 .
+\]
+Differentiating the cumulative concentrations cancels both binding fluxes and gives
+\[
+ \gc{lean/NetSlowCoreChain.lean\#L28}{S'=(BFr_1+BDM_1)j-D_3-ACF\Delta a\,\Delta h-2mS}.
+\]
+The remaining mixed product can be absorbed by shifting a relative entropy, as detailed below.
+
+\begin{lemma}[Closed system or positive normalized reserve]
+There is a $\delta(P)>0$ such that $\eta<\delta(P)$ gives global asymptotic stability
+\gc{lean/NetSlowCoreThinClosed.lean\#L62}{at $m=0$} for $I>Y$ on the prescribed totals excluding $P_0$,
+and \gc{lean/NetSlowCoreShiftPositive.lean\#L47}{at $m>0$} from every nonnegative start
+if $N+O\le Pka_*$. Attraction is uniform on compact
+sets of admissible starts at fixed parameters.
+\end{lemma}
+Without synthesis or dilution the free OmpR-P concentration thus converges to the set point
+even when very little ADP-bound EnvZ is available for removal. This gives no common adaptation time. At positive growth
+the equilibrium capture rate per free OmpR-P molecule can be smaller than
+the chemical exit rate from the removal complex by any fixed factor. Total EnvZ alone cannot establish this
+comparison. The \gc{387_positive_reserve.md}{cutoff} is qualitative.
+\begin{proof}
+First impose the reserve bound at all growth rates. By \gc{lean/NetSlowCoreSixUniform.lean\#L24}{the positive growth estimate} it suffices to exclude nonsingleton cores
+as $\eta,m\to0$ with $ka_* /(N+O)$ bounded below. First suppose \gc{lean/NetSlowCoreDampedGlobal.lean\#L22}{$ka_* /(N+O)\to\infty$}. The
+\gc{lean/NetSlowCoreDampedReserve.lean\#L24}{reserve} and active pool estimates above
+give $Y\le PQ$, bounded $ky_* /(N+O)$ and bounded $R/a_*$, where $R$ is the
+peak sum of absolute deviations of $a,z,t,h,y$.
+Normalize deviations by $R>0$, writing $x,v,w$ for those of $a,y,y+h$.
+Then $p_0=\min(2,a_*/R)$ stays bounded away from zero.
+The \gc{lean/NetSlowCoreDampedFloor.lean\#L21}{output floor} and pooled balance give
+$w\ge-o(1)$. To the cumulative sensor energy $S/(ACF)$ in normalized variables
+add $p_0 w/O+d v^2/[2(N+O)]$ with $d=\sqrt{3(N+O)/(ka_*)}$.
+Since $0\le x+p_0\le3$ and $a_*(x+p_0)\le3a$, Young's inequality
+\gc{lean/NetSlowCoreDampedDrift.lean\#L24}{absorbs} the mixed output term
+$(x+p_0)v$ up to vanishing error.
+At an energy maximum the limiting loss forces the deviations of $a,z,t$ and
+$w,v$ to vanish. By \gc{lean/NetSlowCoreDampedGap.lean\#L34}{compactness}
+the surviving positive weights on squared mobile deviation and $w$ then force
+both pools' normalized deviations to vanish everywhere, contradicting the
+\gc{lean/NetSlowCoreDampedWitness.lean\#L22}{peak comparison}.
+
+Otherwise take a subsequence with bounded ratio. Since
+\gc{lean/NetSlowCoreShiftPositive.lean\#L29}{$Y\le P^5a_*$}, the same
+\gc{lean/NetSlowCoreShiftRange.lean\#L27}{pool bounds} apply.
+Shift the entropy arguments
+$y,s=y_*+\Delta(y+h),y_*$ by $\ell=a_*/3$, denoting the results by
+$\bar y,\bar s,\bar p$. Use the \gc{lean/NetSlowCoreShiftBalance.lean\#L31}{shifted entropy}
+\[
+ V=\bar s\log(\bar s/\bar y)+\bar y-\bar s+
+ \frac{ka_*}{O}\big(\bar s-\bar p-\bar p\log(\bar s/\bar p)\big).
+\] At a minimum of $s$,
+$(m+O)s=Oy+my_*+J\Delta c$, so $s\ge-a_*/6$ for small $\eta$
+since $|\Delta c|J/a_*=O_P(\eta)$. For $X=\Delta a$ and $H=\bar s-\bar y=\Delta h$,
+\[
+ \gc{lean/NetSlowCoreShiftSquare.lean\#L26}{
+ -\ell XH/\bar y-a_*\bar p H^2/(\bar y\bar s)\le X^2/2}.
+\]
+Thus the \gc{lean/NetSlowCoreShiftFlux.lean\#L25}{shifted balance} retains half the
+sensor square and damping $(N+O)H^2/\max(\bar y,\bar s)$.
+The shifted arguments are uniformly comparable to $a_*$, so the logarithms
+have bounded slopes in these units. Subtracting $eH\Delta(y+h)/(ka_*)$ from $S/(ACF)+V/k$ with $V$ the shifted entropy
+and $e>0$ small gives quadratic loss also in pooled output. Adding the transfer primitive
+then gives \gc{lean/NetSlowCoreShiftStrict.lean\#L30}{strict dissipation}
+for \gc{lean/NetSlowCoreShiftMiddle.lean\#L22}{sufficiently small $\eta$}.
+
+For \gc{389_closed_uniform.md}{$m=0$} remove the reserve condition. Along any remaining failures with $\eta\to0$,
+\gc{lean/NetSlowCoreShiftFailure.lean\#L22}{$Q/Y\to0$}, since otherwise the active pool
+comparison and the formula for $Y$ bound $(N+O)/(ka_*)$. Put $d=\max(\eta,Q/Y)$.
+The transfer error is at most $dR$, and $ka|\Delta y|\le P^4(N+O)dR$ since $a\le Q$.
+The \gc{lean/NetSlowCoreThinCumulative.lean\#L22}{peak inequalities} for
+$h,a+h,a+h+z,Z$ therefore bound their deviations by
+\gc{lean/NetSlowCoreThinSwing.lean\#L29}{$O_P(dR)$}.
+At both \gc{lean/NetSlowCoreThinCritical.lean\#L21}{extrema of the constrained integrator}
+$W$, positivity of $a$ forces $y=Y$. Since $\Delta W+\Delta y$ is a bounded linear
+combination of these four deviations, \gc{lean/NetSlowCoreThinReconstruct.lean\#L31}{$R=O_P(dR)$},
+impossible for $R>0$ and small $d$. Transfer balance and conservation recover the remaining species.
+\end{proof}
+
+\begin{lemma}[Slow transfer relative to dilution and capture]
+For the same rate bounds $P$, there are $\delta,C_0>0$ depending only on $P$
+such that at $m>0$,
+\[
+ \eta<\delta,\qquad C_0\eta\le w:=m+k\beta a_*
+\]
+give \gc{lean/NetSlowCoreThinOffsetGlobal.lean\#L21}{global asymptotic stability}
+from every nonnegative start, uniformly on compact sets at fixed parameters.
+\end{lemma}
+Dilution and equilibrium capture weighted by the probability of catalytic removal
+among chemical exits can jointly meet this condition even when both rates vanish
+along a family. The \gc{391_offset_global.md}{explicit comparison factor} $C_0$ does not estimate adaptation times.
+\begin{proof}
+On a sequence of failures with $\eta\to0$, use $d,R$ as above, so $d\to0$.
+At either extremum of $W$, \gc{390_damped_recovery.md}{subtracting the equilibrium balance} gives
+\[
+ w\Delta W=k\beta a_*(\Delta W+\Delta y)+k\beta\Delta a(y-Y).
+\]
+Since $|\Delta W+\Delta y|=O_P(dR)$ and $0\le y\le2Y$, the
+\gc{lean/NetSlowCoreThinRecovery.lean\#L24}{same reconstruction} forces
+\gc{lean/NetSlowCoreThinNecessary.lean\#L21}{$wR<2k\beta Y|\Delta a|$}
+at one extremum if $R>0$.
+Subtract $\sigma\Delta(y+h)$ from each cumulative sensor deviation,
+where $\sigma=ka_* /(N+O+ka_*)$. This cancels the pooled output input
+in the complex row and leaves the common forcing
+\gc{lean/NetSlowCoreThinOffsetFlux.lean\#L20}{$\sigma(O\Delta h-J\Delta c)$},
+of magnitude at most $w|\Delta h|+\eta R$.
+Since differencing the first two shifted coordinates still gives $\Delta a$,
+the \gc{lean/NetSlowCoreThinOffsetPeak.lean\#L22}{peak inequalities} yield
+\gc{lean/NetSlowCoreThinOffsetBound.lean\#L23}{$|\Delta a|=O_P((\eta+wd)R)$}.
+Now $k\beta Y\le P^5$, so absorbing the $wd$ term gives
+\gc{lean/NetSlowCoreThinOffsetScale.lean\#L28}{$w<C_0\eta$}, a contradiction.
+\end{proof}
+
+\begin{lemma}[A one-dimensional reduction for slow transfer]
+For the same $P$ there are $\delta,C_1,C_3>0$ depending only on $P$ such that at $m>0$,
+\[
+       \eta<\delta,\qquad (U+J\ge C_1\eta\ \text{or}\ bE\ge C_3\eta)
+\]
+give \gc{lean/NetSlowCoreThinFreeGlobal.lean\#L23}{global asymptotic stability}
+from all nonnegative starts, with uniform attraction on compact sets at fixed parameters.
+When $\eta=J$, $b(r+p)\ge C_1\eta$ throughout every compact invariant core
+\gc{lean/NetSlowCoreThinConeGlobal.lean\#L21}{also suffices} in place of the parenthesized condition.
+\end{lemma}
+The \gc{393_cone_global.md}{chemical exit rate} may decrease linearly with effective delivery, even with arbitrarily fast nucleotide exchange.
+The \gc{394_free_global.md}{dosage test} allows long residence in the transfer complex
+without measuring either free reactant. Its constant may be large.
+\begin{proof}
+On putative failures as $\eta\to0$ we have $w=O_P(\eta)$.
+The \gc{392_linear_failure.md}{equilibrium balances} give $Z_*=O_P(wY)$, and $R=O(Y)$.
+The shifted estimate above now bounds $a$ by $O_P(\eta Y)$.
+Reapplying the unshifted cumulative inequalities with this bound gives
+\gc{lean/NetSlowCoreThinLinear.lean\#L26}{$Z=O_P(\eta Y)$} throughout the core.
+
+For any pair of points let $\Delta$ denote their difference. Put $u=y+h$,
+$\tau=C_2(P)\eta$ and \gc{lean/NetSlowCoreThinConeWeight.lean\#L20}{$\omega=\tau J/(2\eta)$}.
+Divide the differences of $h,a+h,a+h+z,Z,\omega c$ by
+\gc{lean/NetSlowCoreThinConeWeights.lean\#L25}{weights} starting at $32P^6$
+with successive increments $4P^2,2P,1$ for the four sensor rows and weight one for the last.
+Maximize the square of any resulting entry minus $(\tau\Delta u)^2$ over all pairs and rows.
+Write $D_0$ for the largest absolute entry at a maximizing pair and $q=C_1\eta/2$.
+At a positive maximum $\tau|\Delta u|<D_0$. With the
+\gc{lean/NetSlowCoreThinConeLimit.lean\#L24}{chosen slopes}, the increments dominate reverse exchange,
+$ka\le(N+O)\tau$ and $J|\Delta c|\le D_0/(2P)$.
+After removing common dilution the \gc{lean/NetSlowCoreThinConeSensor.lean\#L23}{sensor rows}
+and \gc{lean/NetSlowCoreThinConeForces.lean\#L23}{transfer row} thus have signed derivative
+at most $-qD_0$ when maximal, whereas $\tau|\Delta u'+m\Delta u|\le qD_0/4$,
+contradicting
+\gc{lean/NetSlowCoreThinConePeak.lean\#L23}{stationarity along the two trajectories}.
+Hence the core is a \gc{lean/NetSlowCoreThinConeGraph.lean\#L23}{Lipschitz graph}
+over $u$ by conservation. At either endpoint $u'=0$, so every velocity vanishes.
+Uniqueness of equilibrium \gc{lean/NetSlowCoreThinConeCollapse.lean\#L23}{collapses the graph}.
+
+Finally, if only the dosage test holds among the two parameter comparisons,
+$C_3\ge C_1$ gives $\eta=J$. Set $h_0=m+J$, $q_0=1+C_1/2$.
+Since $m<C_0\eta$, choosing $C_3=64q_0^2(1+C_0)$ gives $bE\ge64q_0^2 h_0$.
+The cumulative peaks with input $mE+Jc\le h_0 E$ give
+\gc{lean/NetSlowCoreThinFreePeak.lean\#L45}{$Z=O_P(h_0 E)$}.
+For $\xi=64q_0^2h_0/(bE)$ the
+\gc{lean/NetSlowCorePool.lean\#L46}{minimum argument} for $(1-\xi)p+r-\xi c$
+then gives \gc{lean/NetSlowCoreThinFreeMin.lean\#L21}{$b(p+r)\ge2q_0h_0$},
+as required by the graph proof.
+\end{proof}
+Any remaining failure would have $m,k\beta a_*,U+J,bE=O_P(\eta)$.
+Although $bI$ could still be large, the free OmpR concentration obeys a stronger constraint.
+
+\begin{lemma}[Planar obstruction with independent exchange speeds]
+Under the same rate bounds, for sufficiently small $\eta$ depending only on $P$
+and $m>0$, failure of global asymptotic stability implies that
+$(u,c)=(y+h,c)$ \gc{lean/NetSlowCoreThinPlanarCore.lean\#L21}{embeds every compact invariant core}
+in the plane. For any two points $i,j$ of such a core,
+\[
+ \gc{lean/NetSlowCoreThinLocalRate.lean\#L21}{U+J+m+b(r_i+p_j)=O_P(\eta)},\qquad
+ \|\Delta(a,z,t,h)\|_1\le C(P)\eta(|\Delta u|+|\Delta c|).
+\]
+\end{lemma}
+\begin{proof}
+If $\eta<J$, then $b(E+I)\le U+J$. Otherwise each core can be
+\gc{lean/NetSlowCoreThinLocalExit.lean\#L20}{enlarged} to include a point with $br=O_P(\eta)$.
+Apply the \gc{lean/NetSlowCoreSplit.lean\#L37}{weighted output dichotomy}
+to $b(r+c)$ at scale $G=C(P)\eta$ with a sufficiently large coefficient.
+For any midpoint $T$ of pooled outputs, retaining $\beta$ in the
+\gc{lean/NetSlowCoreTilt.lean\#L37}{comparison} gives $\beta kT\le3P^5$ even for unbounded $kT$.
+Since $bc\le bE$, this point rules out the branch above $G/32$ throughout,
+so \gc{lean/NetSlowCoreThinLocal.lean\#L21}{$br\le3G$} everywhere. Also $bp\le bE$.
+
+Repeat the squared maximum argument with just the four sensor rows,
+subtracting $\tau^2[(\Delta u)^2+(\Delta c)^2]$ for $\tau=C'(P)\eta$.
+The mixed rate bound now \gc{lean/NetSlowCoreThinPlanar.lean\#L21}{controls the derivative}
+of the transfer coordinate. Again a positive maximum is impossible.
+Differencing the cumulative rows gives the \gc{lean/NetSlowCoreThinPlanarGraph.lean\#L20}{claimed bound},
+and conservation recovers all other species.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:slowtransfer}]
+Only positive growth remains. Under hypothetical failure, total phosphorylated OmpR
+and the transfer complex determine the state on every core with a
+\gc{395_planar_core.md}{Lipschitz inverse}. This restriction concerns complete
+trajectories on the core and need not describe arbitrary transients.
+
+Use the corrected output $v=u-\beta h-\beta kuL$ defined above.
+The lag weights in $L$ remain bounded in terms of $P$.
+The essential point is to estimate the correction with $\lambda=\beta k$,
+while retaining the original dynamics. We obtain
+\[
+ \gc{lean/NetSlowCoreThinEffective.lean\#L34}{
+ \lambda Z=O_P(J),\qquad \lambda(u+c)=O_P(1)} .
+\]
+Indeed $\lambda Y\le P^5$, $Z=O_P(\eta Y)$, $u\le3Y$, and
+\gc{lean/NetSlowCoreThinPeak.lean\#L60}{$(J+m)c\le(F+O+m)Q$}.
+For $D_0=|\Delta u|+|\Delta c|$ the product rule for differences, applied to the displayed expression for $v'$, gives
+$|\Delta[\lambda(ah-u'L)]|=O_P(J^2D_0)$. Restoring $(1-\beta)h$ to
+$u-h-\lambda uL$ costs one more sensor difference, so
+$|\Delta v-\Delta u|=O_P(JD_0)$.
+In the transfer row use $b(r_i+p_j)=O_P(\eta)$ in place of $b(E+I)$.
+The \gc{lean/NetSlowCoreThinEffectiveSigns.lean\#L22}{directional estimates}
+therefore give a \gc{lean/NetSlowCoreThinSigns.lean\#L21}{corrected embedding}
+$(v,c)$ with diagonal upper bounds $J/4,-J/2$.
+
+Their negative sum excludes a repeated nonstationary point by the
+\gc{lean/NetSlowCoreNoLoop.lean\#L9}{Green--Jordan argument}.
+The \gc{lean/NetSlowCoreRigidity.lean\#L16}{excursion estimate} excludes
+an injective complete path as above. Thus every point is stationary, and uniqueness
+\gc{lean/NetSlowCoreThinUniform.lean\#L20}{collapses each core}.
+\end{proof}
+
+\page{Slow supply of phosphorylated sensor}\label{sec:uniformslow}
+Phosphorylation of the sensor precedes transfer. Its effective supply rate $Q$ equals the ATP binding rate times the probability of phosphorylation before dissociation in the closed reaction. A small value can arise through infrequent ATP capture or through many unproductive binding events. Here we compare this rate with successful transfer and allow $J$ itself to be fast. The ratio $Y/I$ measures the fraction of the regulator pool required just to sustain the closed set point. We keep that fraction below one. This is a different limit from slow transfer.
+\begin{theorem}[Relative phosphate supply down to arbitrarily scarce EnvZ]
+\label{thm:lowinput}
+Fix $0<r_0\le1\le T_0$ and write $Q=CF/(D+F)$. There is a
+\gc{lean/NetSlowCoreBoundaryWindowLowInputPairSupply.lean\#L53}{common $q>0$}
+such that for all positive rates and totals satisfying
+\[
+ \frac EI\le T_0,\quad \frac YI\le1-r_0,\quad
+ \frac AJ,\frac BJ,\frac NJ,\frac OJ\in[r_0,T_0],\quad \frac UJ\le T_0,\quad
+ \frac QJ\le q,
+\]
+and at least one of
+\[
+ \frac{Q}{bI}\le q,\qquad \frac EI\le q,\qquad
+ \left(\frac YI\ge r_0\ \text{and}\ \frac{\min(C,F)}{D+F}\le q\right),
+\]
+the positive equilibrium is globally asymptotically stable at every $m\ge0$.
+At fixed parameters attraction is uniform on compact sets of admissible starts.
+At positive dilution all nonnegative starts qualify. At zero dilution prescribe
+the totals and exclude the absorbing corner.
+\end{theorem}
+\begin{proof}
+The \gc{lean/NetSlowCoreBoundaryWindowLowInputUnits.lean\#L35}{change of units}
+$x(t)\mapsto x(t/J)/I$ divides totals and $Y$ by $I$, first-order rates,
+$m$ and $Q$ by $J$, and multiplies $b,k$ by $I/J$. It
+\gc{lean/NetSlowCoreBoundaryWindowLowInputRescale.lean\#L24}{preserves the stability assertion}.
+Thus take $I=J=1$. First assume
+\gc{lean/NetSlowCoreBoundaryWindowLowInputRelative.lean\#L46}{$Q\le q\min(1,b)$}.
+
+\emph{Sensor abundance bounded below.}
+First prove the \gc{lean/NetSlowCoreBoundaryWindowLowInputUniform.lean\#L94}{uniform estimate}
+with $E\ge r_0$, allowing a later decrease of $r_0$.
+In this proof $\tau=D/(D+F)$ is a ratio and primes denote time derivatives. Put $\alpha=Q/B$, $x=\min(C,F)/(D+F)$, $b_{\rm eff}=bJ/(U+J)$ and define the stock with variable weight
+\[
+ S=(1+\alpha)a+z+\tau t+c+(1+\alpha+d)h+r .
+\]
+Its derivative is $ka(dy-\beta Y)+(\beta-d)(N+O)h+m(E+I-S)$.
+ We
+\gc{lean/NetSlowCoreBoundaryWindowLowInputCutoffs.lean\#L72}{choose constants}
+uniformly using $r_0,T_0$, successively imposing strict slack at zero.
+Take $0<\varepsilon<1$ with $2\varepsilon T_0<r_0$, so
+$(1+\varepsilon/9)Y+\varepsilon E\le I$. Choose $0<\eta\le0.01$ with
+$4000\eta(N+3O)\le\min(N,O)$ and $100\eta B\le A$, then
+$0<\sigma\le\eta/100$ with $100\sigma B\le\eta A$. Take $L>0$ small,
+then $0<u_0\le\min(L,\varepsilon E/20)$ small and finally $q>0$ so that
+\[
+ q+2L\le\sigma J,\quad (q+2L)(U+J)\le\sigma(\varepsilon E/2)J,\quad
+ qE+2Uu_0\le L\varepsilon E/2
+\]
+and the \gc{lean/NetSlowCoreBoundaryWindowLowInputUniform.lean\#L25}{remaining bounds}
+below hold.
+
+\emph{Small ratio $x\le\rho=\min(\varepsilon/100,\eta)$.}
+On a compact invariant core $t\le E$ and $(D+F)t\le CE$ by the ATP peak.
+Thus $Ft\le QE$ and $(1-\tau)t\le xE$.
+Take $w=\varepsilon J/[10(U+J)]$ and $P=p+(1-w)c$. Use
+$d=(1-\varepsilon/10)\beta$. For $800\alpha A\le\varepsilon^2O$ and
+$100x\le\varepsilon$ the
+\gc{lean/NetSlowCoreBoundaryWindowLowInputStock.lean\#L47}{store minimum} gives
+$S\ge E+I-(1+\varepsilon/9)Y-\max P-\varepsilon E/8$.
+At the minimum of $r-p$, $Oh\le Ft\le QE$, so for $100Q\le\varepsilon O$
+and $100\alpha\le\varepsilon$ we get $r-p\ge0.8\varepsilon E-\max P$.
+At the \gc{lean/NetSlowCoreBoundaryWindowLowInputPool.lean\#L76}{peak of $P$},
+$wbpr+Jc/2\le QE$. Taking $100Q\le\varepsilon J$ gives $c\le\varepsilon E/50$
+and hence $r\ge\varepsilon E/2$ there. For $4qE\le Ju_0$ and
+$40q(U+J)\le\varepsilon^2Ju_0$, the bounds $Q\le q,qb$ give $p,c\le u_0/2$
+at this peak. Thus $P\le u_0$, $p+c\le2u_0$ and $r\ge\varepsilon E/2$
+throughout the core. At a maximum of $p$,
+$b p\varepsilon E/2\le QE+2Uu_0\le L\varepsilon E/2$.
+Together with $p\le u_0$ this gives
+\gc{lean/NetSlowCoreBoundaryWindowLowInputAssociation.lean\#L57}{$bp\le\lambda:=L\min(1,b)$}.
+The steady balances give
+\gc{lean/NetSlowCoreBoundaryWindowLowInputEquilibrium.lean\#L35}{$r_*\ge\varepsilon E/2$}
+and \gc{lean/NetSlowCoreBoundaryWindowLowInputEquilibrium.lean\#L72}{$ky_*\le\eta(N+O+m)$}.
+Indeed $mh_*\le Ft_*\le Qz_*$ and $2Q\le B$ give $Bz_*\le2(A+m)a_*$.
+Taking $2QA\le\eta BO$ and $2Q\le\eta B$ gives
+$(O+m)h_*\le Ft_*\le\eta(O+m)a_*$.
+
+Write $M=\max_i L_i$ for the largest absolute species deviation and $H=L_h$.
+Suppose $M>0$. The ATP peak gives $(D+F)L_t\le CM$ and $FL_t\le QM$.
+Take $x\le\eta$ and $Q\le\eta O$. The \gc{lean/NetSlowCoreBoundaryWindowLowInputDonor.lean\#L40}{two donor peaks}
+give $(U+J)L_c\le br_*L_p+\lambda M$ and $br_*L_p\le FL_t+UL_c+\lambda M$.
+Adding yields $JL_c\le(Q+2\lambda)M$. Substitution gives
+$Jbr_*L_p\le(U+J)(Q+2\lambda)M$. Since $Q+2\lambda\le(q+2L)\min(1,b)$,
+both $L_c,L_p\le\sigma M$.
+
+For $m\le2O$ set $s=1000\eta$. Use the linear form
+\[
+ y+h+p+c-d'h-a_1(p+c)+b_1c+gt-n(a+h)
+\]
+with $0\le a_1,b_1\le1$, $0\le n\le\eta$. The coefficients are selected to cancel all terms in its derivative except the three differences displayed below. At zero growth one can take $a_1=b_1=0$, $g=1-\tau$, $n=\alpha$. At positive growth use the
+\lean{EnvZDrivenBalanced}{44}{balanced_exists} identity.
+The
+\gc{lean/NetSlowCoreBoundaryWindowLowInputRow.lean\#L77}{balance observable}
+has ATP coefficient $0\le g\le F/(D+F)$ and removal coefficient $s\le d'\le1-s$.
+Indeed at zero growth $d'=\beta$. At positive growth the coefficient bound
+and \gc{lean/NetSlowCoreBoundaryWindowLowInputRow.lean\#L18}{$FC/(D+F+m)\le Q$}
+give $d'(N+O+m)\le O+Q$. Evaluating the linear balance with all $E$ in $h$
+gives $d'(N+O+m)\ge O-\eta m$. This algebraic evaluation requires only the
+sensor total. The choice of $\eta$ now gives both margins.
+
+Since $gL_t\le xM$ and $\alpha\le\eta$, the observable's deviation is within
+$6\eta M$ of $-\Delta r-d'\Delta h$. At its absolute peak,
+\[
+ A_1\Delta r-B_1\Delta y+m(\Delta r-\Delta p)=0,\qquad
+ A_1,B_1\ge0,\quad A_1+B_1+m>0.
+\]
+Regulator conservation puts $\Delta r,-\Delta y,\Delta r-\Delta p$ each within
+$(1-s)H+2\eta M$ of $\Delta r+d'\Delta h$. Thus the latter has magnitude at most
+that bound there and \gc{lean/NetSlowCoreBoundaryWindowLowInputWeight.lean\#L47}{$(1-s)H+14\eta M$ everywhere}.
+At an absolute peak of $\Delta r-\Delta p$ we have
+$O\Delta h=F\Delta t+m(\Delta r-\Delta p)$. Orienting the peak positively
+gives $\Delta h\ge-\eta M$, hence
+\gc{lean/NetSlowCoreBoundaryWindowLowInputFree.lean\#L16}{$L_r\le(1-s)H+18\eta M$}.
+For $m>2O$ the peak identity directly gives $L_r\le H/2+2\eta M$.
+Thus if $H>M/20$, in either case $L_r+L_c\le H$. At a peak of $|\Delta h|$,
+\[
+ (N+O+m+ka)\Delta h=ky_*\Delta a-ka(\Delta r+\Delta c).
+\]
+Cancelling $kaH$ yields $H\le\eta M$, a contradiction. Hence
+\gc{lean/NetSlowCoreBoundaryWindowLowInputFree.lean\#L72}{$H\le M/20$}
+without a bound on $k$.
+To bound ATP occupancy deviations, put $Z_0=\max|\Delta(a+h)|$.
+Sensor conservation at the ATP peak and the peak of $|\Delta(a+h)|$ give
+\gc{lean/NetSlowCoreBoundaryWindowLowInputRigid.lean\#L18}{coupled bounds}
+\[
+ (C+D+F+m)L_t\le C(Z_0+2\eta M),\qquad
+ (A+B+m)Z_0\le AH+B(L_t+2\eta M).
+\]
+Thus $AZ_0\le AH+4B\eta M$, giving $Z_0\le M/10$, $L_t\le M/8$
+and $L_a\le M/5$. Both conservation laws now bound all deviations by $M/2$,
+a \gc{lean/NetSlowCoreBoundaryWindowLowInputRigid.lean\#L99}{contradiction}.
+
+\emph{Small capture with unrestricted ratio.}
+If $x>\rho$ then $C<Q/\rho$. First take $k$ sufficiently small.
+Otherwise $Y=AQ(N+O)/(BkO)$ becomes uniformly small with $Q$.
+Thus it suffices to treat small $C$ with either
+\gc{lean/NetSlowCoreBoundaryWindowLowInputConditions.lean\#L21}{small $k$}
+or \gc{lean/NetSlowCoreBoundaryWindowLowInputCeiling.lean\#L21}{small $Y$},
+independently of $D,F$. We replace the two uses of small $x$, in the
+reserve estimate and the deviation bound for ATP.
+
+Use the weighted pool
+\[
+ P_1=p+\left(1-\frac{J}{10(U+J)}\right)c+2(1-\tau+\alpha)t+2\alpha z .
+\] With $d=\beta$ minimize
+\gc{lean/NetSlowCoreBoundaryWindowLowInputJoint.lean\#L28}{$S-\varepsilon P_1/100$}
+in the small $k$ case. For small $Y$ subtract also
+\gc{lean/NetSlowCoreBoundaryWindowLowInputTilt.lean\#L29}{$(1-\varepsilon/100)\beta h$}.
+Choose $\varepsilon$ small enough and then $Y$ small enough in this second case
+that $102Y+\varepsilon^2E\le\varepsilon I$.
+Both expressions differ from $E+r-p-(1-\tau)t$ by at most $\varepsilon E/10$,
+using $100h\le\varepsilon E$ from the removal peak for small $k$.
+At a minimum $v$ below $E+I-\varepsilon E/100$, the derivative gives
+\[
+ \frac{\varepsilon}{100}\left(\frac{Jc}{2}+\frac{b_{\rm eff}pr}{10}\right)
+ \le2\alpha AE
+\]
+and respectively \gc{lean/NetSlowCoreBoundaryWindowLowInputPayment.lean\#L19}{$y\le(1+\varepsilon/50)Y$}
+or \gc{lean/NetSlowCoreBoundaryWindowLowInputCost.lean\#L19}{$\varepsilon y\le102Y,\ 100h\le\varepsilon E$}.
+Since $\alpha\le q\min(1,b)/B$, this makes $c$ small, hence $r\ge\varepsilon E/2$,
+then $p$ small. Comparing with the minimum (directly if it is higher)
+gives in \gc{lean/NetSlowCoreBoundaryWindowLowInputFloor.lean\#L45}{both}
+\gc{lean/NetSlowCoreBoundaryWindowLowInputNarrow.lean\#L48}{cases}
+\[
+ 0.7\varepsilon E+p(u)\le r(u)+(1-\tau)(t(v)-t(u))
+\]
+at every state $u$ in the core.
+
+Put $\ell=C/(A+B+m)$ and $n=\ell A/O$. The
+\gc{lean/NetSlowCoreBoundaryWindowLowInputOffset.lean\#L18}{correction}
+$X=t-\ell(a+h)+n(r-p)$ cancels $h$ since $(r-p)'=Oh-Ft+m(I-r+p)$, giving
+\[
+ X'=\ell(A+m)(E-p-c)-[\ell(A+m)+D+F+m+nF]t+nm(I-r+p).
+\]
+At the two extrema of $X$ divide by the bracket. The coefficients of $p+c$
+and $I-r+p$ are bounded by $1$ and $n$, respectively. Since $\ell\le C/A$
+and $n\le C/O$, the \gc{lean/NetSlowCoreBoundaryWindowLowInputRange.lean\#L34}{range of $t$}
+is at most $\max(p+c)+0.05\varepsilon E$ for sufficiently small $C$.
+At a peak $u$ of $P$ we still have $c(u)\le\varepsilon E/50$, so
+$\max(p+c)\le p(u)+0.12\varepsilon E$. Cancelling $p(u)$ restores
+\gc{lean/NetSlowCoreBoundaryWindowLowInputNarrow.lean\#L88}{$r(u)\ge\varepsilon E/2$}
+and hence $P\le u_0$. Now the range of $t$ is at most
+$2u_0+0.05\varepsilon E$, giving
+\gc{lean/NetSlowCoreBoundaryWindowLowInputAssociation.lean\#L33}{$r\ge\varepsilon E/2$ everywhere}.
+Thus the same bounds on $bp,L_p,L_c$ hold.
+At a peak of $|\Delta X|$ the same division gives
+$|\Delta t|\le(2\sigma+2n)M$ there. Since
+$|\Delta X-\Delta t|\le2(\ell+n)M$, this gives
+\gc{lean/NetSlowCoreBoundaryWindowLowInputDeviation.lean\#L20}{$L_t\le\eta M$}
+for sufficiently small $C$. Thus $gL_t\le\eta M$ and the preceding
+\gc{lean/NetSlowCoreBoundaryWindowLowInputClosure.lean\#L37}{deviation argument}
+applies. This \gc{lean/NetSlowCoreBoundaryWindowLowInputSelection.lean\#L25}{selection}
+covers \gc{lean/NetSlowCoreBoundaryWindowLowInputPaths.lean\#L25}{all three cases}
+and \gc{lean/NetSlowCoreBoundaryWindowLowInputTransfer.lean\#L40}{excludes failure}.
+
+\emph{Scarce sensor.} Choose the preceding constants using $r_0$ in place
+of $E$ and suppose $0<E\le u_0$. For $\alpha\le1$ the stock
+$W=(1+\alpha)a+z+\tau t+c+(1+\alpha+\beta)h+r$ lies between $I-y$ and
+$r+3E$. At a minimum below $I-Y$ we would have $y>Y$ and
+$W'=k\beta a(y-Y)+m(E+I-W)>0$, since $a>0$ on the admissible closed core.
+Thus \gc{lean/NetSlowCoreBoundaryWindowLowInputSensor.lean\#L46}{$r,r_*\ge I-Y-3E\ge\varepsilon r_0/2$}.
+Now $p+c\le E\le u_0$ directly. At the peak of $p$,
+$bp\varepsilon r_0/2\le Qr_0+Uu_0$, restoring
+\gc{lean/NetSlowCoreBoundaryWindowLowInputScarce.lean\#L20}{$bp\le\lambda$}.
+The same \gc{lean/NetSlowCoreBoundaryWindowLowInputScarce.lean\#L48}{deviation bounds}
+therefore apply. For $E\ge u_0$ use the first case with lower bound $u_0$.
+Take the \gc{lean/NetSlowCoreBoundaryWindowLowInputAbundance.lean\#L26}{smaller cutoff}.
+
+\emph{Two donor peaks for unrestricted transfer association.}
+Now \gc{lean/NetSlowCoreBoundaryWindowLowInputMixed.lean\#L36}{suppose $E,Q$ are small}. Above any fixed positive threshold for $b$
+we can reduce the supply cutoff and use the preceding case. Below a sufficiently
+small threshold choose fresh tolerances $\sigma,\delta,\eta>0$ in that order
+with $\delta\le1/2$, $\delta(1+B/A)\le\sigma/4$ and $20\eta<\delta\sigma$.
+The \gc{lean/NetSlowCoreBoundaryWindowLowInputRareCut.lean\#L41}{cutoffs}
+ensure $p\le E\le\eta r_*$ by the stock estimate and
+\gc{lean/NetSlowCoreBoundaryWindowLowInputRare.lean\#L75}{$L_c\le\eta M$}
+by the transfer complex peak and small $b(E+I)$.
+Put $j=J/(U+J)$, $G=Q/(1+B/A+C/(D+F))$, $\gamma=(F-G)/(D+F)$.
+For $X_1=p+(1-j)c$ set $Z=X_1+\gamma t-(G/A)(a+h)+(G/O)(r-p)$.
+The last term cancels $h$ via $(r-p)'=Oh-Ft+m(I-r+p)$, giving the
+\gc{lean/NetSlowCoreBoundaryWindowLowInputDrive.lean\#L48}{balances}
+\[
+ X_1'=Ft-jbpr-mX_1,\qquad Z'=G(E-p-c)-(G/O)(Ft-mI)-jbpr-mZ.
+\]
+We use only the weaker bound
+\gc{lean/NetSlowCoreBoundaryWindowLowInputRare.lean\#L75}{$jbp\le\eta(jbr_*+G+m)$}
+in the two peak comparisons. If $L_p>\sigma M$, orient deviations at a peak
+of $|\Delta X_1|$ so $\Delta X_1\ge\eta M$ and $\Delta p\ge\eta M$.
+In the first balance $jbr_*\Delta p+m\Delta X_1$ absorbs all but $G\eta M$
+of the possible error $jbp|\Delta r|$. Thus $\Delta t\ge-\eta M$ since
+$G\le F$. With $G/A,G/O\le\eta$ this gives
+\gc{lean/NetSlowCoreBoundaryWindowLowInputForward.lean\#L63}{$L_p\le L_Z+6\eta M$}.
+At a peak oriented so $\Delta Z=L_Z\ge\eta M$, dilution again absorbs
+$m\eta M$. Since $FL_t\le QM\le\eta OM$, the second balance gives
+$\Delta p\le3\eta M$ there, hence
+\gc{lean/NetSlowCoreBoundaryWindowLowInputReverse.lean\#L20}{$L_Z\le\gamma L_t+8\eta M$},
+also immediate for $L_Z<\eta M$.
+Thus $\gamma L_t>\sigma M/2$, forcing both $C/(D+F)$ and $F/(D+F)$
+above $\sigma/2$ by the ATP peak and $\gamma\le F/(D+F)$.
+The first gives $\gamma\le1-\delta$ by substitution, the second $C\le2Q/\sigma$.
+The \gc{lean/NetSlowCoreBoundaryWindowLowInputCap.lean\#L20}{shifted ATP estimate}
+then gives $L_t\le L_p+2\eta M$. This would imply $\delta L_p\le16\eta M$.
+Thus \gc{lean/NetSlowCoreBoundaryWindowLowInputSeparation.lean\#L48}{$L_p\le\sigma M$}. Now $(1-\tau)L_t\le2\sigma M$ directly if $F/(D+F)\le\sigma$,
+and otherwise by the shifted estimate since $C\le Q/\sigma$.
+The weighted regulator comparison above with tolerance $2\sigma$ now bounds
+$H\le M/20$ independently of $k$. The remaining sensor and free regulator
+bounds \gc{lean/NetSlowCoreBoundaryWindowLowInputComparison.lean\#L20}{force $M=0$}.
+
+\emph{Opposite extrema for interior targets.}
+In the last case we may now bound $E$ below and take $b$ small.
+Since $Y\ge r_0$ in normalized units, $k=AQ(N+O)/(BOY)$ is small.
+The stock drift gives \gc{lean/NetSlowCoreBoundaryWindowLowInputExclude.lean\#L52}{$y_*\le Y$}
+since $W_*\le E+I+\alpha E-y_*$ and $\alpha E\le Y$.
+Thus $r_*$ is bounded below by conservation and small complex occupancies.
+Fix small $\sigma>0$, then $\eta>0$ much smaller. By reducing the cutoffs,
+the complex and ATP peaks give
+\gc{lean/NetSlowCoreBoundaryWindowLowInputPair.lean\#L27}{$L_c,L_h,(1-\tau)L_t\le\eta M$},
+so $|\Delta Z-\Delta p|\le6\eta M$.
+Suppose $s\Delta Z(u)=L_Z\ge\sigma M$ with $s=\pm1$.
+The \gc{lean/NetSlowCoreBoundaryWindowLowInputFace.lean\#L31}{donor balance}
+forces $-s\Delta r(u)\ge100\eta M$ and $G\sigma\le2jbE$.
+This excludes $|w\Delta p-\Delta r|\le w(L_Z+6\eta M)+20\eta M$
+at $u$ for any $1/2\le w\le1$. The
+\gc{lean/NetSlowCoreBoundaryWindowLowInputMild.lean\#L18}{weighted balance}
+therefore forces $m>0$ and
+\[
+ Jbr_*E\le2m(E+I)(br_*+U+J+m).
+\]
+
+Conversely, put $\lambda=y_*/Y$ and maximize $-s\Delta V$ at $v$ for
+\gc{lean/NetSlowCoreBoundaryWindowLowInputRegulator.lean\#L32}{$V=\lambda(W+Z)+(1-\lambda)(r+(1-j)c+\beta h)$}.
+Since $|\Delta V-\Delta r|\le10\eta M$, we have
+$s(r(v)-r(u))\le20\eta M$ and $s\Delta y(v)\ge0$ by conservation.
+Also $s(p(v)-p(u))\le12\eta M$. The removal term $k\beta a\Delta y$
+thus has favorable sign. Subtracting the
+\gc{lean/NetSlowCoreBoundaryWindowLowInputPeakCost.lean\#L34}{donor} and
+\gc{lean/NetSlowCoreBoundaryWindowLowInputPeakCost.lean\#L49}{regulator}
+peak inequalities gives
+\[
+ mL_Z\le 16G\eta M+jb\,s\big[(pr)(v)-(pr)(u)\big]
+ \le 16G\eta M+20jb(E+I)\eta M .
+\]
+Using $G\sigma\le2jbE$ yields
+\gc{lean/NetSlowCoreBoundaryWindowLowInputCeilingGrowth.lean\#L20}{$m\sigma^2\le52jb(E+I)\eta$}.
+Choose $52\eta<\sigma^2$ and $b(E+I)\le U+J$, so $m\le U+J$.
+The lower bound now implies $jbr_*E\le6m(E+I)$,
+\gc{lean/NetSlowCoreBoundaryWindowLowInputExclude.lean\#L20}{impossible}
+for $312\eta(E+I)^2<\sigma^2r_*E$.
+The \gc{lean/NetSlowCoreBoundaryWindowLowInputBox.lean\#L37}{uniform choices}
+therefore give $L_p\le2\sigma M$, and the earlier comparisons
+\gc{lean/NetSlowCoreBoundaryWindowLowInputRectangleGlobal.lean\#L20}{force rigidity}.
+\end{proof}
+
+\begin{corollary}[ATP-complex turnover and unrestricted transfer association]
+\label{cor:turnoversupply}
+In the same ranges for the rate ratios and $E/I$, suppose
+$r_0\le Y/I\le1-r_0$ and $(D+F)/J\ge r_0$. Sufficiently small $Q/J$
+then suffices \gc{lean/NetSlowCoreBoundaryWindowLowInputTurnover.lean\#L32}{for every $b>0$}.
+\end{corollary}
+\begin{proof}
+Use \gc{lean/NetSlowCoreBoundaryWindowLowInputTurnover.lean\#L18}{$[\min(C,F)/(D+F)]^2\le Q/(D+F)$}
+and reduce the cutoff to $\min(q,r_0q^2)$.
+\end{proof}
+Here ATP dissociation and autophosphorylation both contribute to exit.
+The \gc{506_opposite_peaks.md}{comparison} permits EnvZ to outnumber OmpR
+within the stated range, with no upper bound on ATP capture or $t_*/z_*$.
+
+\page{What remains open}
+Local exponential stability at every positive equilibrium excludes a loss of stability by a Hopf bifurcation there. It leaves open the possibility of recurrent motion separated from the attracting neighbourhood. The two global arguments using area address different aspects of this problem. The first contracts planes along a hypothetical basin boundary. The second reconstructs a plane from the invariant set itself and bounds the flux through short closing chords. Neither method requires the unprojected state to follow a planar equation during an arbitrary transient.
+
+The seven equal rates serve as a reference family for separating residence time from productive transfer. The inequalities in Theorem~\ref{thm:rateorder} instead permit independent variation of the first-order rates within their bounds. The asymptotic tests give existence of cutoffs, without a measured position of the intracellular system relative to them. Rapid transfer in an in vitro assay \cite{Groban} makes a slow-transfer assumption particularly important to check. The slow-supply theorem permits fast transfer, but requires further comparisons involving the nucleotide and removal reactions. None of these hypotheses has been jointly established here for a strain in one growth condition.
+
+The unresolved question is whether every admissible trajectory converges at all positive kinetic rates. A counterexample must evade the local result and the global restrictions above. The \href{https://github.com/siddhartha-gadgil/Homeostasis/blob/9865d26911ac72a61bcb83533efe7d4f0ab1c457/notes/envz-growth.tex}{reference manuscript} and proof archive contain further sufficient conditions. The present arguments use only the parameter ranges stated here.
+
+\begin{thebibliography}{99}
+\bibitem{BWS} C. M. Barbieri, T. Wu and A. M. Stock.
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3646996/}{Comprehensive analysis
+of OmpR phosphorylation, dimerization, and DNA binding supports a canonical model for activation}. \emph{J. Mol. Biol.} (2013).
+\bibitem{CI} S. J. Cai and M. Inouye.
+\href{https://pubmed.ncbi.nlm.nih.gov/11973328/}{EnvZ--OmpR interaction
+and osmoregulation in Escherichia coli}. \emph{J. Biol. Chem.} (2002).
+\bibitem{Groban} E. S. Groban et al.
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC2974629/}{Kinetic buffering
+of cross talk between bacterial two-component sensors}.
+\emph{J. Mol. Biol.} (2009).
+\bibitem{MK} K. Mattison and L. J. Kenney.
+\href{https://pubmed.ncbi.nlm.nih.gov/11799122/}{Phosphorylation alters
+the interaction of the response regulator OmpR with its sensor kinase EnvZ}. \emph{J. Biol. Chem.} (2002).
+\bibitem{BG} E. Batchelor and M. Goulian.
+\href{https://pubmed.ncbi.nlm.nih.gov/12522261/}{Robustness and the cycle of
+phosphorylation and dephosphorylation in a two-component regulatory system}.
+\emph{PNAS} 100 (2003).
+\bibitem{SF} G. Shinar and M. Feinberg.
+\href{https://doi.org/10.1126/science.1183372}{Structural sources of robustness in
+biochemical reaction networks}. \emph{Science} 327 (2010), 1389--1391.
+\bibitem{QD} Y. Qian and D. Del Vecchio.
+\href{https://doi.org/10.1098/rsif.2017.0902}{Realizing `integral control' in living cells:
+how to overcome leaky integration due to dilution?}
+\emph{J. R. Soc. Interface} 15 (2018), 20170902.
+\bibitem{CGK} D. Cappelletti, A. Gupta and M. Khammash.
+\href{https://doi.org/10.1098/rsif.2020.0437}{A hidden integral structure endows
+absolute concentration robust systems with resilience to dynamical concentration disturbances}. \emph{J. R. Soc. Interface} 17 (2020), 20200437.
+\bibitem{LM} M. Y. Li and J. S. Muldowney.
+\href{https://doi.org/10.1137/S0036141094266449}{A geometric approach to global-stability problems}.
+\emph{SIAM J. Math. Anal.} 27 (1996), 1070--1083.
+\end{thebibliography}
+\end{document}

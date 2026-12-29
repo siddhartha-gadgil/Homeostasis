@@ -1,0 +1,1148 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{amsthm,needspace,array}
+\newtheoremstyle{result}{5pt}{5pt}{\normalfont}{}{\color{ink}\bfseries}{.}{.5em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\definecolor{ink}{HTML}{16344B}
+\definecolor{link}{HTML}{00696C}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
+pdftitle={Growth dilution, robustness and optimal sensor abundance in the EnvZ--OmpR system}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Homeostasis \quad / \quad Growth and robustness}
+\fancyhead[R]{\small\color{ink}EnvZ--OmpR}
+\fancyfoot[R]{\thepage}
+\setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
+\newcommand{\lean}[3]{\href{\repo 7994a349f2d4fd5b9dc21950fec1eddde486c5b8/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
+\newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
+\newcommand{\record}[3]{\href{\repo 2ddbcf7887fecfec82436f5afa9c6552c8f9f800/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
+\newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
+\newcommand{\closedproof}[2]{\href{\repo 907613c93b31b8c871be089c7456ead362fac3bf/notes/reasoning/2026-12-19-global-convergence/#1}{#2}}
+\newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
+\newcommand{\go}[1]{\xrightarrow{#1}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\page}[1]{\par\Needspace{10\baselineskip}\section{#1}}
+
+\begin{document}
+{\color{ink}\LARGE\bfseries Growth dilution, robustness and optimal sensor abundance in the EnvZ--OmpR system\par}
+{\small Mathematical biology \hfill 29 December 2026}
+\medskip
+
+\begin{abstract}
+A growing cell must replace proteins lost to dilution. How much of a bifunctional sensor should it make to maximize the concentration of free phosphorylated regulator?
+For the eight-species ADP-dependent EnvZ--OmpR model we balance synthesis against uniform dilution and obtain an exact regulator requirement for any prescribed output.
+At every positive growth rate the response to sensor abundance has a unique peak. Two doses giving the same lower output obey a product law independent of regulator abundance.
+At the closed system's threshold the loss of free OmpR-P is proportional to the square root of dilution. We compute its coefficient, the entire crossover profile and the correction for an assay that recovers bound regulator.
+A global attraction theorem justifies this prediction from arbitrary nonnegative starts at sufficiently slow growth.
+A comparison with isocitrate dehydrogenase regulation separates the mechanism producing a square root from the one producing an optimal dose.
+\end{abstract}
+
+\section{When does increasing the sensor help?}
+In \emph{Escherichia coli}, the sensor kinase EnvZ and the response
+regulator OmpR control expression of the outer-membrane porins OmpF
+and OmpC. EnvZ promotes both phosphorylation and dephosphorylation
+of OmpR. Increasing sensor abundance can therefore accelerate both
+sides of the cycle. Batchelor and Goulian found that the ratio of
+\emph{ompC} to \emph{ompF} transcription changed little over a
+substantial range of EnvZ and OmpR expression \cite{BG}.
+
+EnvZ acquires phosphate from ATP and transfers it to OmpR.
+Phosphorylated OmpR can bind EnvZ again before losing phosphate.
+This bound fraction counts toward total phosphorylation. Our
+principal output is free OmpR-P. Barbieri, Wu and Stock measured
+OmpR phosphorylation in cell lysates and showed how phosphorylation
+promotes dimerization and thereby DNA binding \cite{BWS}. The
+model omits dimerization and DNA binding.
+
+Quantitative immunoblots in strain MC4100 grown exponentially in
+L-broth gave about 3500 OmpR and 100 EnvZ molecules per cell
+\cite{CI}. This ratio illustrates regulator excess. It leaves
+the free pools, complex lifetimes and distance from the threshold
+undetermined.
+
+\subsection*{What is held fixed during growth}
+In a closed reaction system, \emph{absolute concentration robustness}
+means that a species has the same concentration at every positive
+equilibrium \cite{SF}. We ask what survives when growth dilutes
+every species and synthesis replenishes both protein pools.
+Fixing the kinetic rates, including the effects of ATP and ADP,
+isolates changes in abundance from changes in osmotic stimulus.
+
+Studies of soluble EnvZ disagree on how phosphorylation changes
+OmpR binding \cite{MK,YCI}. We study the ADP-dependent
+mechanism of Fig.~2D in \cite{SF} as a kinetic hypothesis and compare
+an alternative in Section~\ref{sec:alternatives}.
+
+A sensor titration varies the amount of the enzyme that catalyses both directions. A regulator titration varies the substrate pool and can take the system through a feasibility threshold. We derive the first curve by solving for its level sets. We use the same coordinates to resolve the narrow transition in the second.
+
+For fixed kinetics, let $Y$ be the robust output in the absence of growth. The closed model requires more than $Y$ units of total regulator for a positive equilibrium. For a fixed positive excess, the output error is $\OO(m)$ as dilution tends to zero. When the excess is of order $\sqrt m$, the leading deficit $e$ instead satisfies
+\[
+ e(I-Y+e)\sim mY(E+Y)\left(\frac1{k_8}+\frac1{k_{11}}+
+ \frac{k_7+k_8}{k_6k_8 E}\right).
+\]
+Here $m$ denotes dilution, $E$ total EnvZ and $I$ total OmpR. The coefficient contains a term growing with sensor abundance and a term growing with its reciprocal. These opposite costs select a finite dose even as growth tends to zero.
+
+The equilibrium predictions apply to the specified synthesis routes. We examine their sensitivity to additional losses in Section~\ref{sec:losses}. Section~\ref{sec:boundary} supplies the dynamical justification near the threshold. Hyperlinks identify the corresponding Lean proofs.
+\page{Balanced growth and the closed threshold}
+\label{sec:model}
+Each complex contains one molecule of each protein. Diluting a complex therefore
+removes both at once. The choice of which free species replenish the pools
+specifies how newly supplied proteins enter the cycle.
+
+We use the ADP-dependent variant in Fig.~2D of \cite{SF}. In reaction order
+the positive constants are $k_1,\ldots,k_{11}$ (Lean index $i-1$ for $k_i$).
+Write $a,z,t,p$ for ADP-bound, free, ATP-bound and phosphorylated EnvZ.
+Write $r,y$ for free OmpR and free OmpR-P, and $c,h$ for the transfer and
+dephosphorylation complexes. With mass-action kinetics,
+\[
+\begin{aligned}
+ a&\rev{k_1}{k_2} z \rev{k_3}{k_4} t \go{k_5} p,\\
+ p+r&\rev{k_6}{k_7} c \go{k_8} z+y,\\
+ a+y&\rev{k_9}{k_{10}} h \go{k_{11}} a+r .
+\end{aligned}
+\]
+Let $x=(a,z,t,p,r,c,y,h)$ and let $F$ denote the reaction field. Supply
+free EnvZ and unphosphorylated OmpR at rates $mE$ and $mI$,
+respectively, with $E,I>0$. The concentration equations are
+\[
+ \dot x=F(x)+m\big((0,E,0,0,I,0,0,0)-x\big).
+\]
+The pools $E_x=a+z+t+p+c+h$ and $I_x=r+c+y+h$ obey
+$\dot E_x=m(E-E_x)$ and $\dot I_x=m(I-I_x)$. Thus $E,I$ are prescribed
+equilibrium totals. For $m=0$ we impose them as conserved totals.
+The six remaining equilibrium equations are
+\begin{align}
+ (k_{10}+k_{11}+m)h&=k_9ay,&
+ k_2z&=(k_1+m)a+mh,\nonumber\\
+ (k_4+k_5+m)t&=k_3z,&
+ k_8c&=(k_{11}+m)h+my,\label{balances}\\
+ k_6pr&=(k_7+k_8+m)c,&
+ k_5t&=(k_8+m)c+mp.\nonumber
+\end{align}
+They follow from the equations for $h,a+h,t,y+h,c,p+c$.
+With the totals these combinations recover all eight equations.
+
+\Needspace{8\baselineskip}
+\begin{theorem}[Closed set point]
+At $m=0$ the unique positive equilibrium on fixed totals exists
+exactly when $I>Y$. Its free output is $Y$, independent of both
+totals, where $Y$ is given below.
+\end{theorem}
+For positive concentrations, equating
+$k_5t=k_8c=k_{11}h$ and cancelling $a$ gives
+\[
+ Y=y=\frac{k_1 k_3 k_5(k_{10}+k_{11})}
+ {k_2(k_4+k_5)k_9k_{11}}.
+\]
+There is a positive equilibrium exactly when $I>Y$. Indeed $z,t,c,h$
+are fixed positive multiples of $a$, $r=I-Y-c-h$ and
+$p=(k_7+k_8)c/(k_6 r)$. As $a$ increases from zero to the point where
+$r$ vanishes, the enzyme total increases strictly from zero to infinity.
+This also proves uniqueness within each feasible class. At $I=Y$ the
+limiting state has $p=E,\ y=Y$ and all other entries zero.
+\proofs{\lean{EnvZOmpR}{88}{envz_field},
+\lean{EnvZOmpR}{109}{envz_steady_OmpRP},
+\lean{EnvZFeasibility}{16}{closed_feasible}, \lean{EnvZConvergence}{101}{closed_unique},
+\lean{EnvZGrowth}{23}{balances}.}
+
+\begin{theorem}[Global existence and uniqueness]\label{thm:initial}
+For all positive reaction rates and targets $E,I$, every $m\ge0$
+and every nonnegative initial vector $x_0$, there is a unique
+solution on $[0,\infty)$ starting at $x_0$. It remains
+nonnegative. Each protein total $P_x$ with target $P=E$ or $I$
+satisfies
+\[
+              P_{x(\tau)}=P+(P_{x_0}-P)e^{-m\tau}.
+\]
+\end{theorem}
+\begin{proof}
+The polynomial field $V$ including synthesis and dilution gives
+local existence and uniqueness. At any nonnegative state with
+$x_i=0$, every consumption term for species $i$ vanishes, so
+$V_i(x)\ge0$.
+
+On a finite solution interval choose a Lipschitz constant $L$
+in the maximum norm on a box containing the path and its
+coordinatewise positive part $x^+$. For $c>L$, suppose the
+minimum of $e^{-c\tau}x_i(\tau)$ over all coordinates and times
+is negative. It occurs at positive time. There
+$\|x-x^+\|_\infty=-x_i$ and $V_i(x)\ge Lx_i$ by the face
+inequality at $x^+$. The weighted coordinate thus has derivative
+at least $e^{-c\tau}(L-c)x_i>0$, impossible at the minimum
+even at the right endpoint.
+
+Solving the total balances gives the formula. Nonnegativity
+now bounds every coordinate in a fixed compact box. Uniform
+local existence on the box and uniqueness on overlaps continue
+the solution to every future time.
+\end{proof}
+\proofs{\lean{EnvZInitial}{28}{inward},
+\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Theory/Stability/Forward.lean\#L32}{\texttt{Forward.nonnegative}},
+\lean{EnvZInitial}{41}{finite_totals},
+\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Theory/Stability/Forward.lean\#L96}{\texttt{Forward.continuation}},
+\lean{EnvZInitial}{79}{initial_value}.}
+
+This covers preparations in which some species are absent,
+including initially empty pools. At zero growth the initial
+amounts fix the two totals. With positive growth each total
+approaches its synthesis target, even from zero. These facts
+alone leave open how phosphate is distributed at late times.
+
+\page{The exact cost of a prescribed free output}
+\label{sec:cost}
+Imagine titrating EnvZ to maintain a desired free OmpR-P concentration. The cost
+here is the total regulator required by the reaction balances, including the
+fraction held in complexes.
+
+For $m>0$ define
+\[
+\begin{gathered}
+ H=\frac{k_9}{k_{10}+k_{11}+m},\quad
+ J=\frac{k_3k_5}{(k_4+k_5+m)k_2},\quad g=1+\frac m{k_8},\\
+ b=\frac{(k_{11}+m)H}{k_8},\qquad n=\frac{k_7+k_8+m}{k_6},\\
+ D(y)=J(k_1+m)+H[mJ-g(k_{11}+m)]y,\qquad f(y)=my/D(y).
+\end{gathered}
+\]
+Elimination in \eqref{balances} gives $aD(y)=m(p+gy)$, so $D(y)>0$.
+Conversely take $y>0$ in this domain and $s=y/p>0$. The full state is
+\[
+\begin{aligned}
+ p&=y/s,&a&=f(y)(1/s+g),& h&=Hay,\\
+ z&=((k_1+m)a+mh)/k_2,&t&=k_3 z/(k_4+k_5+m),\\
+ c&=bay+my/k_8,&r&=nc/p .
+\end{aligned}
+\]
+Substitution yields an exact expression for the regulator requirement,
+\[
+ I=C+A/s+Bs,\qquad
+ \begin{aligned}
+ A&=(H+b)yf(y),& B&=n(bgf(y)+m/k_8),\\
+ C&=gy+gA+nbf(y).
+ \end{aligned}
+\]
+Collecting terms in the EnvZ balance gives $E=p+(U+Vy)a+my/k_8$ where
+\[
+ U=1+\left(1+\frac{k_3}{k_4+k_5+m}\right)\frac{k_1+m}{k_2},\qquad
+ V=\left(1+\frac{k_3}{k_4+k_5+m}\right)\frac{mH}{k_2}+b+H .
+\]
+Hence
+\[
+ E=E_0+W/s,\qquad E_0=(U+Vy)f(y)g+my/k_8,\qquad W=y+(U+Vy)f(y).
+\]
+\Needspace{9\baselineskip}
+\begin{theorem}[Minimum requirement and optimal sensor abundance]\label{thm:sensordose}
+For all positive rates, dilution and totals there is a unique positive equilibrium.
+At fixed $I$, equilibrium free OmpR-P increases strictly with $E$ up to a unique maximum
+and decreases strictly thereafter. Each smaller positive output $y$ occurs at exactly two sensor
+abundances $E_-<E_+$ satisfying
+\[
+ (E_--E_0)(E_+-E_0)=W^2 B/A .
+\]
+\end{theorem}
+At fixed $y$, completing the
+square gives $I_{\min}=C+2\sqrt{AB}$, with equality only at $s=\sqrt{A/B}$.
+Above this cost the quadratic in $s$ has two distinct positive roots.
+The enzyme total decreases strictly in $s$ at fixed $y$, so the roots
+give distinct enzyme totals. Since $f$ increases strictly, $I_{\min}$ rises
+continuously from zero to infinity, including when $D$ has a finite positive
+zero. Thus each $I$ determines a unique maximal output and a unique maximizing
+enzyme abundance.
+
+\textbf{Uniqueness at fixed totals.} At fixed $s$, the enzyme total increases
+continuously from zero to infinity with $y$. Its inverse $y(s)$ for fixed
+$E$ increases continuously with $s$. Then
+\[
+ ay=\frac{my(E+y)}{D(y)+m(U+Vy)}.
+\]
+The denominator is positive affine with positive intercept, so this expression
+increases with $y$. Hence $c+h$ and $r=n[bf(y)(1+gs)+ms/k_8]$ increase along
+the inverse. As $s\downarrow0$, $y\le Es$ and $a\le E$, so $I\to0$.
+As $s\to\infty$, $r\to\infty$. This proves existence and uniqueness of the positive equilibrium.
+\proofs{\lean{EnvZGrowth}{196}{totals}, \lean{EnvZGrowth}{227}{covers},
+\lean{EnvZGrowth}{288}{threshold}, \lean{EnvZGrowth}{305}{two_abundances},
+\lean{EnvZOptimum}{106}{optimum}, \lean{EnvZOptimum}{300}{unique_equilibrium}.}
+
+\textbf{Shape of the titration curve.}
+If two doses give outputs at least $y>0$, each can attain $y$ at regulator cost at most $I$ by the
+preceding monotonicity at fixed $E$. Every intermediate dose corresponds to an intermediate $s$ at this
+target. Strict convexity of $C+A/s+Bs$ makes the cost there strictly less than $I$, so the
+\gc{lean/DoseShape.lean\#L71}{intermediate output} exceeds $y$. Taking the optimum as one endpoint
+gives \gc{lean/DoseShape.lean\#L114}{strict monotonicity on both sides}. For equal outputs,
+subtracting the two costs gives $s_-s_+=A/B$, hence the
+\gc{lean/DoseShape.lean\#L99}{product identity}.
+
+At fixed target, kinetics and growth, the shifted product is independent of total OmpR.
+Thus varying OmpR and finding each pair of matching EnvZ doses tests the predicted relation without measuring
+the transfer complex. This comparison needs known or fitted rates and free OmpR-P measurements.
+Total phosphorylation also includes bound OmpR-P. Section~\ref{sec:cost} concerns equilibria.
+\page{How dilution rounds the threshold}
+\label{sec:threshold}
+Below the closed threshold the regulator supply limits the output. Above it, the
+response is flat. The width of the transition determines how finely an OmpR
+titration would have to sample concentrations to resolve the effect of weak
+dilution.
+
+For fixed rates and $E$, denote the unique equilibrium output by $y_m(I)$.
+Let $q=H_0 k_{11}$, where a subscript zero means evaluation at $m=0$, and put
+\[
+ u=\frac1{k_8}+\frac1{k_{11}},\qquad v=\frac{k_7+k_8}{k_6k_8},
+ \qquad K=Y(E+Y)(u+v/E).
+\]
+\Needspace{6\baselineskip}
+\begin{theorem}[Threshold crossover]
+For $I=Y+d\sqrt m$, defining
+$\rho(d)=(\sqrt{d^2+4K}-d)/2$, one has
+\begin{align*}
+ Y-y_m(I)&=\sqrt m\,\rho(d)+\OO(m),\\
+ \frac{\partial y_m}{\partial I}(I)
+ &=\frac12\left(1-\frac d{\sqrt{d^2+4K}}\right)+\OO(\sqrt m).
+\end{align*}
+The estimates hold uniformly on compact sets of triples $(d,k,E)$ with
+positive rates and enzyme totals. In particular the slope at threshold
+tends to $1/2$. On compact sets of $(I,k,E)$ strictly above threshold,
+both the absolute output error and the absolute slope are $\OO(m)$.
+\end{theorem}
+
+\textbf{Derivation.} Let $m=\tau^2$ and $y=Y-\tau w$ with $w>0$.
+Then $D(y)=\tau qw+\OO(\tau^2)$. Section~\ref{sec:cost} gives
+\[
+ a=\tau\,\frac{E+Y}{qw}+\OO(\tau^2),\quad p=E+\OO(\tau),\quad
+ I-y= a qY(u+v/E)+\OO(\tau^2).
+\]
+After division by $\tau$, the last equation has limiting form
+$d+w=K/w$. Its derivative in $w$ after moving the right side to the left
+is $1+K/w^2>0$. Cancelling the common factors of $\tau$ leaves smooth
+rational expressions near the positive root. The implicit function theorem
+gives a smooth branch there. Differentiating this branch in $d$ gives the
+slope formula. Positivity, uniqueness and finite compact covers give the
+stated uniform estimates. In the interior $I>Y$, the closed solution
+has $a,p>0$. Use $aD(y)=m(p+gy)$ together with the two total equations
+after eliminating $z,t,c,h,r$. At $m=0$ the first equation has nonzero
+$y$ derivative $-aq$. The enzyme equation then solves for $p$ at fixed
+$y$ and the regulator total increases strictly with positive derivative in
+$a$. This regular implicit system has constant output $Y$ at $m=0$,
+giving the interior bounds by smoothness and compactness.
+
+\Needspace{6\baselineskip}
+\begin{corollary}[Optimal abundance at threshold]
+At $I=Y$ the squared leading coefficient
+$K=Y(uE+uY+v+Yv/E)$ is uniquely minimized at $E_0=\sqrt{Yv/u}$.
+The exact optimizer tends to $E_0$. Here $E_0$ denotes the limiting optimizer, distinct from the output-dependent shift in the product law. Indeed the equality condition of
+Section~\ref{sec:cost} gives $s\to\sqrt{uY/v}$ on the scaled optimal branch and
+$E\to p=Y/s$ in the limit. At unit rates $K=2(E+1)^2/E$, hence
+$E_0=1$ and $y_m(1)=1-2\sqrt{2m}+\OO(m)$ for $E=1$.
+\end{corollary}
+\proofs{\lean{EnvZScaling}{257}{transition}, \lean{EnvZSensitivity}{168}{threshold_law},
+\lean{EnvZSensitivity}{184}{unit_threshold}, \lean{EnvZBoxes}{207}{compact_transition},
+\lean{EnvZBoxes}{280}{compact_interior}, \lean{EnvZBest}{35}{K_gap},
+\lean{EnvZBest}{138}{optimum_limit}.}
+
+\Needspace{12\baselineskip}
+\begin{corollary}[What a phosphorylation assay would count]\label{cor:measured}
+Let $h_m$ be the equilibrium concentration of the dephosphorylation
+complex and set $\chi=1/[k_{11}(u+v/E)]\in(0,1)$. Under the same
+crossover scaling $I=Y+d\sqrt m$,
+\[
+\begin{aligned}
+ h_m &=\chi\sqrt m\,(d+\rho(d))+\OO(m),\\
+ I-(y_m+h_m)&=(1-\chi)\sqrt m\,(d+\rho(d))+\OO(m).
+\end{aligned}
+\]
+For sufficiently small positive $m$ these are long-time predictions
+from every nonnegative start, uniformly in the parameter ranges of
+the crossover theorem for bounded $d$. No uniform time to equilibrium
+is asserted.
+\end{corollary}
+
+Indeed $h_m=H_m a y_m$, $q=H_0 k_{11}$ and
+$a=\sqrt m\,(E+Y)/(q\rho(d))+\OO(m)$. Substitution and
+$d+\rho(d)=K/\rho(d)$ give the first formula. Subtract it from
+$I-y_m$ to get the second. The global attraction result of
+Theorem~\ref{thm:criticalglobal} applies because $|I-Y|=|d|\sqrt m$.
+For uniform control write $h_m/\sqrt m$ as a function of $(\tau,d,k,E)$
+using $s=W/(E-E_0)$ from Section~\ref{sec:cost}. After cancelling $\tau$ in $f/\tau$, all denominators stay nonzero locally at $\tau=0$, since $qw>0$, $E>0$ and $s\to Y/E$. The smooth implicit branch gives a locally bounded first derivative in $\tau$. Finite covers give the claimed remainder for both readouts. The compact version of the attraction statement follows from Theorem~\ref{thm:movingband}.
+\proofs{\href{\repo 7994a349f2d4fd5b9dc21950fec1eddde486c5b8/LeanTheory/Design/EnvZAssayScaling.lean\#L19}{share bounds},
+\href{\repo 7994a349f2d4fd5b9dc21950fec1eddde486c5b8/LeanTheory/Design/EnvZAssayScaling.lean\#L146}{compact\_assay}, \gc{lean/AssayPrediction.lean\#L30}{assay\_prediction}.}
+
+At $I=Y$ an assay counting all phosphorylated OmpR would see
+a leading deficit $1-\chi$ times that of the free pool. At unit
+rates and $E=1$, $\chi=1/4$, so the two deficits differ by a
+quarter of the free deficit. Comparing only the exponent would
+miss this effect of binding.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.48\linewidth,height=5.5cm,axis lines=left,domain=-3:3,samples=81,
+xlabel={$d/\sqrt K$},ylabel={Scaled deficit},xmin=-3,xmax=3,ymin=0,ymax=3.4,
+xtick={-3,-2,-1,0,1,2,3},tick label style={font=\small},label style={font=\small}]
+\addplot[gray,densely dashed,thick] {max(0,-x)};
+\addplot[link,very thick] {(sqrt(x*x+4)-x)/2};
+\addplot[only marks,ink] coordinates {(0,1)};
+\end{axis}
+\end{tikzpicture}
+\begin{tikzpicture}
+\begin{axis}[width=.48\linewidth,height=5.5cm,axis lines=left,domain=-3:3,samples=81,
+xlabel={$d/\sqrt K$},ylabel={Output slope},xmin=-3,xmax=3,ymin=0,ymax=1.05,
+xtick={-3,-2,-1,0,1,2,3},ytick={0,.5,1},tick label style={font=\small},label style={font=\small}]
+\addplot[gray,densely dashed,thick] coordinates {(-3,1)(0,1)};
+\addplot[gray,densely dashed,thick] coordinates {(0,0)(3,0)};
+\addplot[link,very thick] {(1-x/sqrt(x*x+4))/2};
+\addplot[only marks,ink] coordinates {(0,.5)};
+\end{axis}
+\end{tikzpicture}
+\caption{Rounding of the closed threshold. Solid curves are the limiting deficit $(Y-y_m)/\sqrt{mK}$ and the derivative with respect to total OmpR. The dashed lines give the corresponding sharp response $\min(I,Y)$ in the same coordinates. The marked points locate $I=Y$. Both curves come directly from the crossover formulas.}
+\end{figure}
+
+\textbf{Does the threshold describe measured cells?}
+At the threshold $y_m/I\to1$ and hence $(y_m+h_m)/I\to1$.
+Barbieri et al.\ measured the phosphorylated fraction by Phos-tag
+electrophoresis in strain BW25114 \cite{BWS}. They reported $(27\pm3)\%$ after
+treatment with $20\%$ sucrose and $(23\pm9)\%$ after
+$20\,\mathrm{mM}$ procaine. Neither condition shows the near
+saturation predicted in the weak-growth threshold limit.
+These fractions alone do not locate $Y$ or determine the growth
+rate in model units. The comparison assumes the assay counts
+phosphate on both free and complexed regulator.
+
+\page{What does an observed square root identify?}
+\label{sec:losses}
+The same deficit of OmpR-P can arise from several routes of phosphate loss.
+Measuring the deficit at different EnvZ abundances gives information that a
+single measurement misses.
+
+Growth can cause integral feedback to lose accuracy \cite{QD}. The closed
+EnvZ system has a constrained integrator \cite{CGK}, whose drift is
+proportional to $a(y-Y)$ as shown in Section~\ref{sec:boundary}. At threshold both factors
+vanish. Balancing this product against dilution produces the square root.
+
+A closely related profile already occurs in the low-sensor reduction of
+the Batchelor--Goulian model discussed by Straube \cite{Straube}.
+Writing its parameters as $C_p,C_t$, the quadratic
+$y^2-(I+C_p+C_t)y+C_p I=0$ becomes
+\[
+ (C_p-y)(I-y)=C_t y .
+\]
+At $I=C_p$ the deficit has leading term $\sqrt{C_p C_t}$. Here $C_t$
+describes reversibility. The specific information in Section~\ref{sec:threshold} lies in the
+full model's coefficient, its abundance dependence and the uniform error
+and derivative bounds. Peng et al.~\cite{PDZL} study weak reversal in
+EnvZ--OmpR and ask how far one may vary conserved totals within a fixed
+output tolerance. Here we hold the total at threshold and vary the losses.
+
+\Needspace{6\baselineskip}
+\begin{theorem}[Joint perturbation at threshold]
+Impose the totals also when dilution vanishes.
+Take a common small parameter $\varepsilon>0$ multiplying nonnegative
+strengths $M,L,j_5,j_8,j_{11}$ for balanced growth, spontaneous $y\to r$,
+and the three reverses $p\to t$, $z+y\to c$, $a+r\to h$. Put
+\[
+ S=M+\frac{k_4}{k_4+k_5}j_5,\qquad R=M+L .
+\]
+At $I=Y$, if $SE+RY>0$, a positive equilibrium branch satisfies
+\[
+ Y-y=\sqrt{\varepsilon\,K_{\rm loss}(E)}+\OO(\varepsilon),\qquad
+ K_{\rm loss}(E)=Y(SE+RY)(u+v/E).
+\]
+\end{theorem}
+For the calculation, scale $(Y-y,a,r)=\sqrt\varepsilon\,(w,A_1,R_1)$.
+Eliminating the other species leaves the limiting system
+\[
+ q A_1w=SE+RY,\qquad R_1=qYv A_1/E,\qquad w=R_1+qYu A_1 .
+\]
+The positive root is simple, giving local existence. The reverse fluxes
+involving $z$ and $ar$ vanish at leading order. No global uniqueness claim
+for this mixed perturbation is needed.
+
+\begin{corollary}[Identifying combinations of losses]
+Pure reverse autophosphorylation gives a coefficient increasing with $E$,
+pure spontaneous loss a decreasing one. For $S,R>0$ the minimum is at
+$\sqrt{RYv/(Su)}$. With calibrated rates, dividing $K_{\rm loss}$ by
+$Y(u+v/E)$ at two distinct abundances determines exactly $S,R$. Without
+calibration, unit rates with $M=L=1$ and pure growth $M=1$ with $k_6=1/2$
+and other rates one give the same $Y$ and coefficient at every $E$
+(all reverse strengths zero).
+\end{corollary}
+\proofs{\lean{EnvZLoss}{158}{zero_slice}, \lean{EnvZLoss}{338}{joint_law},
+\lean{EnvZLoss}{255}{coeff_eq}, \lean{EnvZLoss}{409}{opposite},
+\lean{EnvZLoss}{425}{mixed_optimum}, \lean{EnvZLoss}{360}{identifiable},
+\lean{EnvZLoss}{383}{ambiguity}.}
+
+\page{Which conclusions transfer?}
+\label{sec:alternatives}
+Changing which form of EnvZ dephosphorylates OmpR tests whether the optimum
+depends on ADP binding. A second comparison concerns carbon metabolism. In
+\emph{E. coli} growing on acetate, phosphorylation of isocitrate dehydrogenase
+(IDH) regulates use of the glyoxylate bypass and responds to enzyme abundance
+\cite{LTK}. Here the relevant output is active enzyme.
+
+\textbf{The abundance criterion.} The proof of the peak uses a positive
+coordinate $s$ with cost $C+A/s+Bs$ ($A,B>0$), a strictly decreasing
+enzyme requirement at fixed output, and a minimum cost increasing through
+the desired total. Each hypothesis concerns equilibrium reconstruction.
+
+\textbf{ATP-dependent EnvZ.} In Fig.~2B of \cite{SF} remove the ADP-bound
+state and use ATP-bound $t$ instead of $a$ in the third reaction line.
+Number the remaining nine rates in reaction order as $\ell_1,\ldots,\ell_9$.
+With the same free-species supplies, the cost has the required form for
+$s=1/p$. Indeed, writing $H=\ell_7/(\ell_8+\ell_9+m)$ and $g=1+m/\ell_6$,
+\[
+ t=\frac{m(p+gy)}{\ell_3-g(\ell_9+m)Hy},\qquad
+ h=Hty,\quad c=((\ell_9+m)h+my)/\ell_6,\quad
+ r=\frac{(\ell_5+\ell_6+m)c}{\ell_4p}.
+\]
+\begin{theorem}[ATP-dependent mechanism]
+For positive dilution and fixed regulator total there is a unique
+maximizing abundance. At its own closed threshold
+$Y=\ell_3/(\ell_9 H_0)$, a positive branch has deficit
+$\sqrt{mK}+\OO(m)$ with
+$K=Y(E+Y)[1/\ell_6+1/\ell_9+(\ell_5+\ell_6)/(\ell_4\ell_6 E)]$.
+\end{theorem}
+
+\begin{proof}
+From the ATP-bound balance,
+$z=[(\ell_2+\ell_3+m)t+mh]/\ell_1$.
+At fixed $y$, $t,h,z$ are affine in $p$ with positive slopes. The same holds for $c$, and $r$ is the sum of a constant and a positive multiple of $1/p$. This gives the cost and a strictly increasing enzyme total in $p$. The coefficients of the regulator cost increase with $y$ on the positive domain, with minimum cost ranging from zero to infinity. The abundance criterion applies. For the threshold branch set $m=\tau^2$, $y=Y-\tau w$. The enzyme equation gives $p=E+\OO(\tau)$, and $t/\tau$ extends to $(E+Y)/(\ell_9H_0w)$ at zero. Substitution into $(I-y)/\tau$ gives $K/w$ there, with the displayed $K$. The positive root of $w-K/w=0$ is simple.
+\end{proof}
+
+\textbf{IDHKP--IDH.} In Fig.~3 of \cite{SF}, use rates $\ell_1,\ldots,\ell_6$
+for $z+r\rightleftharpoons c\to z+y$ and $c+y\rightleftharpoons h\to c+r$.
+Here $y$ is free active IDH. Supply free enzyme and inactive substrate.
+With $H=\ell_4/(\ell_5+\ell_6+m)$ and $Q=(\ell_6+m)H$, one obtains
+\[
+ c=\frac{my}{\ell_3-Qy},\qquad
+ I=y+(1+2Hy)c+\frac{(\ell_2+\ell_3+m+mHy)c}{\ell_1[E-(1+Hy)c]} .
+\]
+\Needspace{6\baselineskip}
+\begin{theorem}[IDH abundance response]
+On the feasible domain $0<y<\ell_3/Q$, $(1+Hy)c<E$, the cost increases in $y$ and falls in $E$. Free output rises with enzyme
+abundance and has no finite maximizer. At $Y=\ell_3/Q_0$ the square root
+persists with $K=(Y/Q_0)[1+2H_0Y+(\ell_2+\ell_3)/(\ell_1 E)]$.
+Supplying only active IDH forces $Y<y<I$, eliminating this threshold branch.
+\end{theorem}
+
+\Needspace{6\baselineskip}
+\begin{proof}
+Each summand in the regulator cost increases with $y$, since $c$ increases and the positive denominator in the last term decreases. Only that term depends explicitly on $E$, and it decreases. The cost ranges from zero to infinity as the enzyme constraint approaches equality, which proves the monotonicity of the inverse. At threshold put $m=\tau^2$, $y=Y-\tau w$. Then $c/\tau$ extends smoothly to $Y/(Q_0 w)$ for $w>0$. Cancelling $\tau$ in the regulator equation gives $w=K/w$ at zero. The positive root is simple. If synthesis enters $y$ instead of $r$, the balance becomes $(Qy-\ell_3)c=m(I-y)>0$ and therefore
+$\ell_6Hy-\ell_3=m(I-y-Hyc)/c>0$.
+Since $H<H_0$ this implies $y>Y$.
+\end{proof}
+
+\begin{proposition}[Free and bound output]
+At unit rates and $m=1$ in Fig.~2D,
+$c=2h+y$ gives $I=r+2y+3h$. Since $p=t-2c=(2a+h)/3-2c<a$
+and $pr=3c>3h=ay$, we have $r>y$, so $y+h<I/3$.
+Taking $y\downarrow0$ on the high-enzyme branch makes $r\to0$ and
+$h\to I/3$, so the supremum is unattained.
+\end{proposition}
+\proofs{\lean{Abundance}{73}{peak_of_charts}, \lean{ATPGrowth}{201}{ATP.optimum},
+\lean{ATPGrowth}{295}{ATP.threshold_law}, \lean{IDHGrowth}{220}{IDH.threshold_law},
+\lean{IDHGrowth}{198}{no_optimum}, \lean{IDHGrowth}{75}{active_only},
+\lean{EnvZBoundOutput}{90}{BoundOutput.sharp}.}
+
+\Needspace{14\baselineskip}
+\Needspace{6\baselineskip}
+\begin{lemma}[Higher powers]
+More generally let $m=\tau^j$ and $Y-y=\tau w$, $j\ge1$ an integer.
+Suppose the equation $w^j=P(\tau,w)$ reconstructs positive equilibria
+near $(0,L^{1/j})$, where $L>0$, $P(0,w)=L$ for $w>0$ and $P$ is $C^2$
+there. The derivative $jL^{(j-1)/j}$ of the limiting residual is nonzero.
+Hence a branch satisfies $Y-y=(Lm)^{1/j}+\OO(m^{2/j})$.
+\end{lemma}
+
+For an explicit family at unit rates take
+\[
+ (n+1)B\longrightarrow A+nB,\qquad
+ A+(n+1)B\longrightarrow(n+2)B,\qquad n=0,1,\ldots
+\]
+Closed positive equilibria have $[A]=1$. Supply $B$ at rate $mI$ and
+dilute both species. The balance for $y=[A]$ is
+$(1-y)(I-y)^{n+1}=my$. At $I=1$ the deficit has exponent $1/(n+2)$ and
+$\partial_I y=(n+1)y/[1+(n+1)y]$. These higher molecularities illustrate
+a mathematical mechanism.
+\proofs{\lean{Abundance}{93}{power_law}, \lean{ACRPowers}{51}{Powers.acr},
+\lean{ACRPowers}{89}{Powers.threshold_law}, \lean{ACRPowers}{108}{Powers.sensitivity}.}
+
+\page{Where global convergence is known}
+\label{sec:boundary}
+Starting with free proteins or with most sensor phosphorylated gives different
+initial fluxes. In one closed mixture no reaction can occur at all. Identifying
+it explains the exception that accompanies the global theorems.
+
+\textbf{Scope.} The unrestricted global problem remains open. The following
+arguments apply to the ADP-dependent model. In particular they justify
+interpreting the small-dilution crossover in Section~\ref{sec:threshold} as the long-time
+response from arbitrary nonnegative starts. No uniform relaxation time is
+asserted.
+
+\begin{theorem}[Boundary classification]
+At zero growth all trajectories with $I\le Y$ converge to the
+boundary equilibrium $P_0$. For $I>Y$ only the stationary start
+$P_0$ has a boundary limit point. At positive growth every limit
+point is interior.
+\end{theorem}
+The nonnegative region is invariant by
+the signs at zero. The totals are bounded, hence solutions exist globally.
+Every point of an omega limit set lies on a complete trajectory in that
+set with the prescribed totals. At a zero coordinate along such a trajectory
+every production term must vanish. With $m>0$ the sources force $z,r>0$
+and then all species are positive. For $m=0$ the only possible boundary
+point with positive totals is
+$P_0=(0,0,0,E,0,0,I,0)$. Indeed a zero among $a,z,t$ forces all three,
+$h$ and $c$ to vanish, whence $p=E$ and $r=0$. Zero $p$ forces zero $t$,
+zero $c$ forces zero $p$ or $r$, zero $r$ or $y$ forces zero $c,h$, and
+zero $h$ requires $a=0$ or $y=0$. These implications and $I>0$ give $P_0$.
+
+Put $\theta=k_4/(k_4+k_5)$, $\alpha=k_3(1-\theta)/k_2$,
+$\beta=k_{11}/(k_{10}+k_{11})$. At zero dilution,
+\[
+ W=(1+\alpha)a+z+\theta t+c+(1+\alpha+\beta)h+r,
+ \qquad \dot W=k_9\beta a(y-Y).
+\]
+See \lean{EnvZCritical}{50}{Critical.drift}.
+For $I\le Y$, $W$ is nonincreasing. On the backward limit set of any
+complete trajectory in the class it is constant, excluding every interior
+point. Thus the backward limit is $P_0$ with $W=0$ and the trajectory is
+constant. All forward trajectories in this class converge to $P_0$.
+For $I>Y$, $W\le(I-Y)/2$ implies $y\ge I-W>Y$. Hence $W$ cannot fall
+below the smaller of this bound and its initial value. Except for $P_0$,
+the omega limit set is interior.
+\proofs{\lean{EnvZCritical}{358}{critical_relaxation},
+\lean{EnvZCriticalGlobal}{24}{persistence},
+\gc{lean/BoundaryLimits.lean\#L11}{growing limit points},
+\gc{lean/BoundaryLimits.lean\#L17}{closed limit points}.}
+
+\subsection*{How slowly can a closed mixture relax?}
+At $I=Y$ the supply of free OmpR to accept phosphate and the
+amount of ADP-bound sensor available to remove it both vanish
+as the mixture approaches $P_0$. The drift of $W$ can vanish
+even away from $P_0$, for example when $a=0$. To quantify the
+slowdown we track species that can replenish $a$.
+
+\begin{theorem}[Uniform estimate near the fully phosphorylated state]
+\label{thm:criticalestimate}
+Fix positive reaction rates and $E>0$. Let $I$ vary in
+$[L,H]\subset(0,\infty)$ and $0\le m\le1$ in fixed time units.
+On the prescribed totals there are a single polynomial $V$ and
+a constant $\sigma>0$ such that, with $d=k_9\beta$,
+\[
+ \tfrac12 W\le V\le W,\qquad
+ \dot V\le d W\max\{I-Y,0\}+m(E+I)-\sigma W^2 .
+\]
+\end{theorem}
+\begin{proof}
+Including synthesis and dilution gives the exact identity
+$\dot W=da(y-Y)+m(E+I-W)$. Put $Q=H/E$,
+$\ell=1/(k_6 E)$ and $K=k_{10}+k_{11}$. Choose positive $v$
+and then $u$ large enough that
+\[
+\begin{aligned}
+ vk_8&\ge1+Q+\ell(k_7+k_8), & vk_4&\ge\theta+Q,\\
+ uk_2&\ge1+Q+v(k_2+k_3), & uK&\ge1+\alpha+\beta+Q .
+\end{aligned}
+\]
+Let $\Phi=ua+vz+\ell c$. Since $r\le H$,
+$r\le Q(E-p)+\ell k_6pr$. Substituting the three balances yields
+\[
+\begin{aligned}
+ \dot\Phi+m\Phi={}&vmE+[uk_2-v(k_2+k_3)]z+vk_4t+uKh\\
+ &+[vk_8-\ell(k_7+k_8)]c+\ell k_6pr
+   +[vk_1-u(k_1+k_9y)]a\\
+ \ge{}&W-C_0a,\qquad C_0=1+\alpha+Q+u(k_1+k_9H).
+\end{aligned}
+\]
+For $D_0=k_9E+k_1+k_9H+K+2$, use $h\le I-y$ and
+$a\le E$ to obtain
+\[
+ (ah)'=k_9a^2y+k_2zh+Kh^2-(k_1+k_9y+K+2m)ah
+       \ge k_9 L a^2-D_0a(I-y).
+\]
+Here $y=I-(I-y)$ isolates a positive quadratic term even
+when the free output is small.
+
+Choose $\varepsilon,\eta>0$ successively so that
+$\varepsilon h,\eta\Phi\le1/4$ throughout the common bounded
+box of concentrations, $\varepsilon D_0\le d/4$ and
+$\eta C_0^2\le\varepsilon k_9L$. Then
+$V=(1-\eta\Phi)W-\varepsilon ah$ satisfies the stated comparison
+since $a\le W$. On differentiating, the coefficient of
+$a(I-y)$ is at most $-d/2$, and the term
+$-mW(1-2\eta\Phi)$ is nonpositive. Thus
+\[
+ \dot V\le dW\max\{I-Y,0\}+m(E+I)
+ -\varepsilon k_9L a^2-\eta W^2+\eta C_0 aW .
+\]
+Use $2C_0aW\le W^2+C_0^2a^2$ to take $\sigma=\eta/2$.
+\end{proof}
+\proofs{\lean{EnvZCritical}{50}{drift},
+\lean{EnvZCritical}{97}{precursor},
+\lean{EnvZCritical}{152}{product},
+\lean{EnvZCritical}{211}{estimate}.}
+
+\begin{corollary}[Critical relaxation]\label{cor:critical}
+At $m=0$ and $I\le Y$ every nonnegative start on the prescribed
+totals converges to $P_0$. At elapsed time $\tau\ge0$,
+\[
+ W(\tau)\le2W(0),\qquad \sigma\tau W(\tau)\le2 .
+\]
+At $I=Y$ one also has
+\[
+ W(\tau)\ge\frac{W(0)}{1+d\tau W(0)} .
+\]
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:initial} supplies the solution. Since
+$\dot V\le-\sigma V^2$, scalar comparison gives
+$V(\tau)\le V(0)/(1+\sigma\tau V(0))$. This proves the upper
+estimates. The totals imply
+$\|x-P_0\|_\infty\le(1+1/\theta)W$, so every species converges.
+At equality $\dot W=-da(I-y)\ge-dW^2$, as both $a$ and
+$I-y=r+c+h$ are bounded by $W$. The reverse comparison gives
+the lower estimate.
+\end{proof}
+\proofs{\lean{EnvZCritical}{339}{corner_distance},
+\lean{EnvZCritical}{358}{critical_relaxation}.}
+
+The \gc{182_critical.md}{weighted estimate} includes sensor
+states invisible to a phosphorylation assay. A stronger
+conclusion follows by tracing how these states affect free
+OmpR-P over one time unit.
+
+\begin{theorem}[Reciprocal decay of the free output deficit]
+\label{thm:outputtail}
+Fix positive rates, $E>0$, $m=0$ and $I=Y$. There are
+$C_1,C_2>0$ independent of the initial mixture on these totals
+such that for all $\tau\ge1$,
+\[
+ \frac{C_1 W(0)}{1+d(\tau-1)W(0)}
+       \le I-y(\tau)\le\frac{C_2}{\tau}.
+\]
+\end{theorem}
+\begin{proof}
+Write $D=I-y=r+c+h$ and let
+\[
+ M=k_9E+k_8+k_{10}+k_1+k_9I+k_2+k_3+k_4+k_5 .
+\]
+The balances give, with $\mathcal D=\partial_s+M$,
+\[
+ \mathcal D D\ge k_9Ia,\qquad
+ \mathcal D a\ge k_2z,\qquad
+ \mathcal D z\ge k_4t,\qquad
+ \mathcal D t\ge0 .
+\]
+Indeed $D'=k_9a(I-D)-k_8c-k_{10}h$ and $a\le E$,
+$c,h\le D$. For the other three rows $M$ bounds each
+loss coefficient. At $s\in[\tau-1,\tau]$ put $u=\tau-s$ and
+\[
+ P(s)=D(s)+k_9 I\left(ua(s)+\tfrac12 k_2u^2z(s)+
+                     \tfrac16 k_2k_4u^3t(s)\right).
+\]
+Differentiating the powers of $u$ cancels each successive
+production term in the lower bounds. Hence $\mathcal D P\ge0$.
+At $u=1$ all six species in $W$ have positive coefficients in
+$P$. Taking $q>0$ to be the smallest ratio of corresponding
+coefficients yields
+\[
+ qW(\tau-1)\le P(\tau-1)\le e^M P(\tau)=e^M D(\tau).
+\]
+Apply Corollary~\ref{cor:critical} at $\tau-1$ and use
+$D(\tau)\le W(\tau)$ at $\tau$. Thus $C_1=qe^{-M}$
+and $C_2=2/\sigma$ suffice.
+\end{proof}
+\proofs{\lean{EnvZOutputTail}{30}{probe_drift},
+\lean{EnvZOutputTail}{78}{observe},
+\lean{EnvZOutputTail}{107}{visible},
+\lean{EnvZOutputTail}{135}{output_tail}.}
+
+\begin{corollary}[Reciprocal decay in the total phosphorylated pool]
+\label{cor:assaytail}
+With the same hypotheses and $\tau\ge2$, the bounds hold for
+$Q=I-(y+h)$ with $C_1$ replaced by
+$k_{11}e^{-(k_8+k_{11})}C_1$.
+\end{corollary}
+\begin{proof}
+$Q=r+c$ satisfies $Q'=k_{11}h-k_8c\ge k_{11}D-(k_8+k_{11})Q$.
+On $[\tau-1,\tau]$, $D$ is at least the lower bound in
+Theorem~\ref{thm:outputtail} evaluated at $\tau$. Call it $b_0$.
+Then $e^{(k_8+k_{11})(s-\tau+1)}Q(s)$ has derivative at least
+$k_{11}b_0$. The mean value theorem gives
+$e^{k_8+k_{11}}Q(\tau)\ge k_{11}b_0$. The upper bound follows
+from $Q\le D$.
+\end{proof}
+\proofs{\lean{EnvZOutputTail}{168}{assay_tail}.}
+
+Even with all OmpR initially phosphorylated, changing only the
+sensor distribution away from $P_0$ makes $W(0)>0$. Thus the
+\gc{183_output.md}{reciprocal tail} rules out exponential
+relaxation for either readout. The bounds determine the order
+of decay, leaving the asymptotic coefficients unspecified.
+This prediction concerns an ideal closed mixture approaching
+full phosphorylation, far above the fractions in \cite{BWS}.
+
+\Needspace{6\baselineskip}
+\begin{theorem}[Global asymptotic stability throughout the critical band]
+\label{thm:criticalglobal}
+Fix any positive reaction rates and $E>0$. There is a $\delta>0$
+such that for $I>0$ and
+\[
+  0<m<\delta,\qquad |I-Y|<\delta ,
+\]
+the positive equilibrium is globally asymptotically stable from
+every nonnegative initial vector, including arbitrary initial
+totals. For $m=0$ and $Y<I<Y+\delta$ the same conclusion holds
+on the prescribed totals with $P_0$ excluded. At fixed parameters
+attraction is uniform on compact sets of admissible starts.
+\end{theorem}
+\proofs{\lean{EnvZCriticalGlobal}{297}{critical_global}.}
+
+In a regulator titration with $I=Y+d_0\sqrt m$ and bounded $d_0$,
+the entire crossover eventually lies in this band. Thus the
+square-root predictions for both free and total OmpR-P in
+Section~\ref{sec:threshold} describe the long-time response
+regardless of initial phosphate allocation. At positive growth
+even $P_0$ acquires free sensor and unphosphorylated OmpR through
+synthesis. The theorem gives neither a calibrated band width nor
+a common settling time as growth tends to zero.
+
+\begin{proof}
+\textbf{Localization.} Consider a nonempty compact set $S$ in
+the nonnegative class with totals $E,I$ through each point of
+which a complete trajectory runs in $S$. At zero growth require
+$P_0\notin S$. Use Theorem~\ref{thm:criticalestimate} on
+$Y/2\le I\le Y+1$. At a maximizer of $V$ in $S$, the derivative
+along a complete trajectory vanishes, hence
+\[
+ \sigma W^2\le d W (I-Y)_++m(E+I).
+\]
+The positive root of the corresponding quadratic tends to zero
+as $(m,I)\to(0,Y)$. Since $W/2\le V\le W$, the supremum of $W$
+on $S$ tends uniformly to zero. The distance estimate of
+Corollary~\ref{cor:critical} puts $S$ arbitrarily near the corner
+with totals $E,Y$. In particular $W<E$ throughout $S$.
+
+\textbf{Ordering by the aggregate.} Use the six coordinates
+$(a,z,t,c,h,r)$, recovering $p,y$ from the totals. For two
+solutions in $S$, let $D=x_1-x_2$ in these coordinates. Use
+$\Delta(pr)=p_1\Delta r+r_2\Delta p$ and
+$\Delta(ay)=y_1\Delta a+a_2\Delta y$. Thus
+$\dot D=L(x_1,x_2)D-mD$ with a continuous matrix $L$.
+At the critical corner its value $K_0$ has nonnegative
+off-diagonal entries, with a connected directed cycle
+$z\to a\to h\to r\to c\to z$ and $z\rightleftharpoons t$.
+Write $W(D)=\sum_i w_iD_i$. The drift gives $w^\top K_0=0$.
+A positive vector $v$ satisfying $K_0v=0$ is given by
+\[
+\begin{aligned}
+ v_a&=1,& v_z&=k_1/k_2,& v_t&=k_3v_z/(k_4+k_5),\\
+ v_h&=k_9Y/(k_{10}+k_{11}),&
+ v_c&=k_{11}v_h/k_8,& v_r&=(k_7+k_8)v_c/(k_6E).
+\end{aligned}
+\]
+Indeed $k_5v_t=k_{11}v_h$ by the set point formula.
+For $q_i=D_i/v_i$, expansion using both null identities gives
+\[
+ 2\sum_i w_i q_i(K_0D)_i
+ =-\sum_{i\ne j} w_i(K_0)_{ij}v_j(q_i-q_j)^2 .
+\]
+The ten positive weights force all six ratios to agree in
+the equality case.
+\proofs{\lean{EnvZCriticalCone}{37}{secant_eq},
+\lean{EnvZCriticalCone}{47}{conserved},
+\lean{EnvZCriticalCone}{74}{profile_exists},
+\lean{EnvZCriticalCone}{122}{rigid}.}
+
+Consider the quadratic form
+\[
+ B_\eta(D)=W(v)\sum_i w_iD_i^2/v_i-(1+\eta)W(D)^2 .
+\]
+By weighted Cauchy--Schwarz, $B_0\ge0$, with equality only on
+the line spanned by $v$. On the unit sphere, the part of
+$B_0\le0$ with $W(D)\ge0$ therefore has $D_a>0$ and
+$\Delta y=-D_r-D_c-D_h<0$. By compactness both inequalities
+persist on $B_\eta\le0$, $W(D)\ge0$ for a fixed sufficiently
+small $\eta>0$. On the complementary closed region
+$B_\eta\ge0$ of the sphere, the direction $v$ and its negative
+are excluded. The sum of squares gives strict decrease of
+$B_\eta$ along $K_0D$ there. Compactness and continuity give
+the same sign along $L(x_1,x_2)D$ for both states sufficiently
+near the corner. Dilution adds $-2mB_\eta\le0$. By homogeneity
+the sign holds for all nonzero differences in this region.
+
+Maximize $B_\eta(x_1-x_2)$ on $S\times S$. A positive maximum
+would have negative derivative along two complete trajectories,
+a contradiction. Hence distinct points ordered by increasing
+$W$ are strictly ordered by increasing $a$ and decreasing $y$.
+A tie in $W$ would impose both strict orders in opposite directions.
+\proofs{\lean{EnvZCriticalCone}{314}{open_axis},
+\lean{EnvZCriticalCone}{335}{repel},
+\lean{EnvZCriticalCone}{414}{alignment}.}
+
+\textbf{Isolation.} At a minimum of $W$, the drift
+$da(y-Y)+m(E+I-W)$ vanishes. Here $a>0$ by the closed
+boundary argument when $m=0$, and by $W<E$ when $m>0$.
+Thus $y\le Y$. At a distinct maximum, $a$ would strictly
+increase and $y$ strictly decrease. The first drift term would
+be strictly smaller and the second no larger, contradicting
+zero drift at the maximum. Hence $S$ is a singleton.
+\proofs{\lean{EnvZCriticalLimit}{21}{trap},
+\lean{EnvZCriticalLimit}{87}{Core.adp},
+\lean{EnvZCriticalLimit}{158}{isolation}.}
+
+\textbf{From complete trajectories to initial data.}
+For a nonempty compact family of admissible initial states,
+take all limits of states reached at times tending to infinity
+with the starts allowed to vary. Theorem~\ref{thm:initial}
+gives a common compact box and uniform convergence of the
+totals to $E,I$. Time translates have bounded derivatives
+there. Local uniform subsequential convergence and the
+integral equation give a complete path in this joint limit
+set through each of its points. When $m=0$ and $I>Y$,
+\[
+ W(\tau)\ge\min\{W(0),I-Y\},
+\]
+since $y\ge I-W$ makes $\dot W\ge0$ below $I-Y$. The bound
+is uniformly positive over the family, excluding $P_0$.
+
+The joint limit set is therefore a singleton. Its complete
+path is stationary and the boundary classification gives
+positivity. Taking the union of any two such sets preserves
+all the hypotheses, so the same equilibrium attracts every
+family. Attraction is uniform on each family, since offending
+states at arbitrarily late times would give another limit.
+Finally take a compact neighbourhood of the equilibrium in
+the admissible domain. Uniform attraction controls all times
+after a fixed $T$, and continuous dependence on $[0,T]$
+gives Lyapunov stability.
+\end{proof}
+\proofs{\lean{EnvZCriticalGlobal}{24}{persistence},
+\lean{EnvZCriticalGlobal}{48}{family},
+\lean{EnvZCriticalGlobal}{130}{attractor},
+\lean{EnvZCriticalGlobal}{165}{interior},
+\lean{EnvZCriticalGlobal}{212}{uniform},
+\lean{EnvZCriticalGlobal}{231}{stable}.}
+\subsection*{One growth cutoff down to arbitrarily little OmpR}
+If the OmpR total is below $Y$, even complete phosphorylation
+cannot supply the closed set point. As the regulator pool shrinks,
+a bound requiring $I$ to stay away from zero could lose all
+predictive power. Here the sensor abundance and the kinetics
+stay fixed as the regulator total varies.
+
+\begin{theorem}[Uniform dilution cutoff below and through threshold]
+\label{thm:extendedglobal}
+For each positive kinetic vector and $E>0$ there exists
+$\delta>0$ such that whenever
+\[
+                0<m<\delta,\qquad 0<I<Y+\delta ,
+\]
+the unique positive equilibrium is globally asymptotically stable
+from all nonnegative starts. At $m=0$ this holds for
+$Y<I<Y+\delta$ on the class with totals $E,I$ excluding $P_0$.
+At fixed parameters attraction is uniform on compact subsets
+of the admissible domain.
+\end{theorem}
+\proofs{\lean{EnvZSubcritical}{454}{extended_global}.}
+
+\begin{proof}
+Fix $0<H<Y$. We first work uniformly on $0<I\le H$.
+In the precursor estimate of Theorem~\ref{thm:criticalestimate}
+take $Q=2H/E$ and $\ell=2/(k_6E)$ and choose $u,v,C_0$
+by the same inequalities. The estimate
+\[
+ \dot\Phi+m\Phi\ge W-C_0a,\qquad \Phi=ua+vz+\ell c,
+\]
+applies to the field evaluated on the physical class and also
+at any nonnegative vector with $p\ge E/2$ and $y\le H$.
+Indeed in both cases
+\[
+ r\le Q(a+z+t+c+h)+\ell k_6pr .
+\]
+On the class this follows from $r\le H$ and the sensor total.
+In the second case the final term alone dominates $r$.
+
+Choose $\varepsilon>0$ so that
+$\varepsilon(u+v+\ell)\le1/2$ and
+$\varepsilon C_0\le d(Y-H)$. For the linear form
+$\mathcal L=W-\varepsilon\Phi$ we obtain
+\[
+ W/2\le\mathcal L\le W,\qquad
+ \dot{\mathcal L}\le m(E+I)-\varepsilon W .
+\]
+The comparison holds on all nonnegative vectors. The derivative
+bound follows in both cases above from the exact drift, since
+$d a(y-Y)+\varepsilon C_0a\le0$ and $-m\mathcal L\le0$.
+Maximizing $\mathcal L$ on a compact invariant set $S$
+as in Theorem~\ref{thm:criticalglobal} gives
+\[
+          \varepsilon W(x)\le2m(E+H)\qquad(x\in S).
+\]
+Indeed the derivative vanishes at the maximizer, and
+$W\le2\mathcal L$ elsewhere.
+\proofs{\lean{EnvZSubcritical}{23}{precursor_bound},
+\lean{EnvZSubcritical}{139}{gauge},
+\lean{EnvZSubcritical}{151}{Gauge.trap}.}
+
+Now let $x_1,x_2$ maximize $\mathcal L(|D|)$ on $S\times S$,
+where $D=x_1-x_2$ and absolute values are coordinatewise.
+Fix signs $s_i=\operatorname{sgn}(D_i)$, taking $+1$ at zero.
+The linear functional $e\mapsto\mathcal L((s_i e_i)_i)$
+is bounded above by $\mathcal L(|e|)$ with equality at $D$.
+Consequently it has zero derivative along the difference of
+the two complete paths at the maximizing pair.
+
+To estimate that derivative, evaluate the closed field at
+the vector with entries $|D_i|$ on the six active coordinates
+and $p_1,y_1$ on the other two. With these two concentrations
+frozen the six rows are linear with nonnegative off-diagonal
+entries, so they majorize the signed differences for the
+frozen system. By the exact expansions of $\Delta(ay)$ and
+$\Delta(pr)$ in Theorem~\ref{thm:criticalglobal}, the extra
+cost is at most $k_9a_2|D_y|$ in each of the $a,h$ rows
+and $k_6r_2|D_p|$ in each of the $r,c$ rows. The totals give
+\[
+ |D_y|\le W(|D|),\qquad |D_p|\le(1+1/\theta)W(|D|).
+\]
+Weighting these four errors by $\mathcal L$, whose coefficients
+are bounded by those of $W$, costs at most
+$C_*W(x_2)W(|D|)$, where
+\[
+ C_*=(2+2\alpha+\beta)k_9+2k_6(1+1/\theta).
+\]
+Choose $m$ small enough that
+\[
+ (1+1/\theta)2m(E+H)\le\varepsilon E/2,\qquad
+ 2C_*m(E+H)<\varepsilon^2 .
+\]
+The first inequality and the distance estimate to $P_0$ give
+$p_1\ge E/2$. Since $y_1\le H$, the closed field at the test
+vector contributes at most $-\varepsilon W(|D|)$. Dilution
+contributes $-m\mathcal L(|D|)$. By the second inequality the
+signed derivative is strictly negative unless $W(|D|)=0$.
+Hence the maximum is zero and the totals force $S$ to be a
+singleton.
+\proofs{\lean{EnvZSubcritical}{265}{majorize},
+\lean{EnvZSubcritical}{300}{leakage_bound},
+\lean{EnvZSubcritical}{325}{Gauge.strict},
+\lean{EnvZSubcritical}{340}{Gauge.single},
+\lean{EnvZSubcritical}{390}{Gauge.isolate}.}
+
+Choose $H$ inside the lower half of the band in
+Theorem~\ref{thm:criticalglobal} and take the smaller of the
+two cutoffs. This covers all $0<I<Y+\delta$.
+The joint limit set and stability argument in that theorem
+now applies without any lower bound on the positive regulator
+total. For zero growth above threshold the original exception
+and proof apply unchanged.
+\end{proof}
+\proofs{\lean{EnvZSubcritical}{416}{subcritical},
+\lean{EnvZSubcritical}{434}{extended_isolation}, \lean{EnvZSubcritical}{454}{extended_global}.}
+
+\subsection{Uniformity when rates and totals vary}
+Here $A=k_1$, $k=k_9$ and a stock means the weighted sum $W$ introduced at the start of this section. We use compact sets of complete trajectories on the physical class. The distinction between a fixed system and a common parameter range matters when fitting a titration series.
+\begin{lemma}[Isolation at a moving threshold]\label{lem:movingthreshold}
+Near any positive kinetics and sensor total with $m=0$ and $I=Y$, let all eleven rates, both totals and $m\ge0$ vary together.
+Every nonempty compact invariant set on the prescribed totals, with positive critical stock throughout if $m=0$,
+\gc{lean/NetSlowCoreBoundaryThreshold.lean\#L10}{consists of one equilibrium}.
+\end{lemma}
+\begin{proof}
+Over a compact parameter neighbourhood the pairs of parameters and states on
+\gc{lean/NetSlowCoreBoundaryLive.lean\#L12}{complete paths} form a compact set with invariant fibres.
+At the limiting parameters a stock maximum leaves only the
+\gc{lean/NetSlowCoreBoundaryCorner.lean\#L9}{absorbing corner}.
+Discard an open neighbourhood of that corner and project the remainder onto parameter space.
+The compact projection misses the limit, so all nearby invariant sets are
+\gc{lean/NetSlowCoreBoundaryTrap.lean\#L11}{trapped near the corner}.
+
+Freeze $B_\eta$ from Theorem~\ref{thm:criticalglobal} at the limiting parameters.
+Compactness on the unit sphere preserves the
+\gc{lean/NetSlowCoreBoundaryAxis.lean\#L21}{moving stock signs} inside the cone and
+\gc{lean/NetSlowCoreBoundaryRepel.lean\#L9}{strict decrease} outside.
+Maximizing over pairs again makes $a$ strictly increase and $y$ strictly decrease with stock.
+At both stock extrema $k\beta a(Y-y)=m(E+I-W)\ge0$.
+For distinct extrema the left side would strictly increase and the right side could only decrease,
+\gc{lean/NetSlowCoreBoundaryIsolate.lean\#L31}{forcing equality of the states}.
+\end{proof}
+
+\begin{theorem}[Uniform relative band]\label{thm:movingband}
+On any compact set of positive kinetics and totals and nonnegative growth,
+one \gc{lean/NetSlowCoreBoundaryBand.lean\#L35}{dimensionless $\delta>0$} suffices for global asymptotic stability
+of the positive equilibrium whenever
+\[
+ m<\delta A,\qquad I<(1+\delta)Y .
+\]
+At positive growth all nonnegative starts qualify. At zero growth require $I>Y$, prescribed totals and exclusion of the absorbing corner.
+At each qualifying parameter attraction is uniform on compact sets of admissible starts.
+\end{theorem}
+\begin{proof}
+At a closed limit with $I<Y$, freeze the weighted absolute difference gauge of Theorem~\ref{thm:extendedglobal}.
+Its \gc{lean/NetSlowCoreBoundaryDamping.lean\#L9}{decay at the corner} dominates the stock of the absolute difference.
+Bound the derivative error by the gauge of the absolute perturbation in the difference of velocities.
+This avoids discontinuous sign choices at zero, so compactness of the fixed-total unit sphere preserves
+\gc{lean/NetSlowCoreBoundaryLoss.lean\#L9}{strict decrease} nearby.
+The same compact projection as in Lemma~\ref{lem:movingthreshold} traps invariant sets there.
+A positive \gc{lean/NetSlowCoreBoundaryDiameter.lean\#L25}{maximum diameter} would have to decrease, a contradiction.
+
+Together with \gc{444_moving_threshold.md}{threshold isolation}, this gives
+\gc{lean/NetSlowCoreBoundaryRegion.lean\#L27}{global stability locally in parameters}
+by the joint limit argument of Theorem~\ref{thm:criticalglobal}.
+On the compact remainder, if nonempty, $\max\{m/A,I/Y-1\}$ has a strictly positive minimum.
+\end{proof}
+Thus at sufficiently slow replacement relative to ADP release, failure would require a definite relative excess
+of OmpR over the moving set point. The \gc{445_uniform_band.md}{common margin} is existential.
+
+\page{Discussion}
+Two predictions distinguish the sensor titration from a measurement of the threshold exponent alone.
+First, at fixed free output, the product of the two shifted sensor doses remains constant as total regulator varies. The shift depends on the target output and kinetics. It must be recomputed when either changes.
+Second, a total phosphorylation assay near threshold sees a smaller deficit than a measurement of the free pool. Comparing those deficits can test the contribution of the removal complex. A transcriptional reporter has additional steps between phosphorylation and the recorded output \cite{BG,BWS}.
+
+The square-root law is compatible with several mechanisms of loss. The two-dose identifiability result requires independent kinetic calibration. The experiments cited here do not jointly determine the closed set point, intracellular rates and recovery of the bound pool. In particular, the measured phosphorylated fractions do not establish operation near saturation. The predictions concern a deterministic model with fixed effective nucleotide concentrations, uniform dilution and constitutive replacement. Changes in ATP availability, regulated synthesis, membrane organization and small molecule counts could change the quantitative comparison.
+
+The critical band provides a region where equilibrium predictions follow from arbitrary initial phosphate allocation. The rate of relaxation deteriorates at its closed boundary. Our companion study of local and global stability treats recovery in other kinetic regimes. Global convergence for unrestricted kinetics and growth remains open.
+
+\begin{thebibliography}{99}
+\bibitem{BWS} C. M. Barbieri, T. Wu and A. M. Stock.
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3646996/}{Comprehensive analysis
+of OmpR phosphorylation, dimerization, and DNA binding supports a canonical model for activation}. \emph{J. Mol. Biol.} (2013).
+\bibitem{CI} S. J. Cai and M. Inouye.
+\href{https://pubmed.ncbi.nlm.nih.gov/11973328/}{EnvZ--OmpR interaction
+and osmoregulation in Escherichia coli}. \emph{J. Biol. Chem.} (2002).
+\bibitem{MK} K. Mattison and L. J. Kenney.
+\href{https://pubmed.ncbi.nlm.nih.gov/11799122/}{Phosphorylation alters
+the interaction of the response regulator OmpR with its sensor kinase EnvZ}. \emph{J. Biol. Chem.} (2002).
+\bibitem{YCI} T. Yoshida, S. Cai and M. Inouye.
+\href{https://pubmed.ncbi.nlm.nih.gov/12453215/}{Interaction of EnvZ,
+a sensory histidine kinase, with phosphorylated OmpR, the cognate response regulator}. \emph{Mol. Microbiol.} 46 (2002), 1283--1294.
+\bibitem{LTK} D. C. LaPorte, P. E. Thorsness and D. E. Koshland Jr.
+\href{https://pubmed.ncbi.nlm.nih.gov/3897222/}{Compensatory
+phosphorylation of isocitrate dehydrogenase. A mechanism for adaptation to the intracellular environment}. \emph{J. Biol. Chem.} (1985).
+\bibitem{BG} E. Batchelor and M. Goulian.
+\href{https://pubmed.ncbi.nlm.nih.gov/12522261/}{Robustness and the cycle of
+phosphorylation and dephosphorylation in a two-component regulatory system}.
+\emph{PNAS} 100 (2003).
+\bibitem{SF} G. Shinar and M. Feinberg.
+\href{https://doi.org/10.1126/science.1183372}{Structural sources of robustness in
+biochemical reaction networks}. \emph{Science} 327 (2010), 1389--1391.
+\bibitem{Straube} R. Straube.
+\href{https://doi.org/10.1371/journal.pcbi.1003614}{Reciprocal regulation as a
+source of ultrasensitivity in two-component systems with a bifunctional sensor kinase}. \emph{PLoS Comput. Biol.} 10 (2014), e1003614.
+\bibitem{QD} Y. Qian and D. Del Vecchio.
+\href{https://doi.org/10.1098/rsif.2017.0902}{Realizing `integral control' in living cells:
+how to overcome leaky integration due to dilution?}
+\emph{J. R. Soc. Interface} 15 (2018), 20170902.
+\bibitem{CGK} D. Cappelletti, A. Gupta and M. Khammash.
+\href{https://doi.org/10.1098/rsif.2020.0437}{A hidden integral structure endows
+absolute concentration robust systems with resilience to dynamical concentration disturbances}. \emph{J. R. Soc. Interface} 17 (2020), 20200437.
+\bibitem{PDZL} S. Peng, C. Deng, Y. Zou and R. Li.
+\href{https://arxiv.org/abs/2612.01996}{How far does absolute concentration
+robustness survive weak reverse reactions?} arXiv:2612.01996 (2026).
+\end{thebibliography}
+\end{document}
