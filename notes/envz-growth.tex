@@ -27,7 +27,7 @@ pdftitle={Global asymptotic stability and growth-dependent robustness in the Env
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 98a760bc5fad3b37d209744cd15da5a54069f7a9/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 7bc0c11e7ded370266e84870132d853793b94d19/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\rev}[2]{\mathrel{\mathop{\rightleftharpoons}\limits^{#1}_{#2}}}
@@ -5301,7 +5301,7 @@ Since $|\Delta y|=|X-W|\le114M$, this gives
 \gc{lean/NetSlowCoreBoundaryWindowExcessHold.lean\#L16}{$|H|\le8M$}.
 The \gc{254_balanced.md}{balanced row} at
 \gc{lean/NetSlowCoreBoundaryWindowExcessGrowing.lean\#L17}{positive growth}
-and the \gc{lean/NetSlowCoreBoundaryWindowExcessClosed.lean\#L21}{closed integrator}
+and the \gc{lean/NetSlowCoreBoundaryWindowExcessClosed.lean\#L22}{closed integrator}
 give an observable
 \[
  \mathcal L=y+h+p+c-\delta h-i(p+c)+jc+gt-n(a+h),
@@ -5360,6 +5360,59 @@ $|X|<21M$ and $|V|<23M$, \gc{lean/NetSlowCoreBoundaryWindowLooseSlow.lean\#L47}{
 A \gc{474_all_transfer.md}{larger reserve} lets EnvZ-P encounter free OmpR arbitrarily
 slowly without increasing either protein total as $b$ decreases. The removal bound
 and first-order comparisons still apply. Convergence alone gives no response time.
+
+\begin{theorem}[Independent binding speeds at large regulator reserve]
+For positive rates and totals suppose some $\lambda>0$ satisfies
+\[
+ \max(A,C,F,U)\le\lambda,\quad 2C\le D+F\le3\lambda,\quad N\le40\lambda,\quad
+ B\ge200\lambda,\quad \min(J,O)\ge20\lambda .
+\]
+If $I\ge Y+123E$, the positive equilibrium is
+\gc{lean/NetSlowCoreBoundaryWindowMobileGlobal.lean\#L16}{globally asymptotically stable}
+at every dilution, with uniform attraction on compact sets of admissible starts
+at fixed parameters. At positive growth allow all nonnegative starts. At zero
+growth prescribe the totals and exclude the absorbing corner.
+\end{theorem}
+\begin{proof}
+Use weights $(23,21,200,200,28,2)$ for $g_0\le3\lambda/2$ and
+$(11,12,200,200,26.9,13)$ otherwise. Suppose $M>0$.
+Now $r_*\ge120E$, so \gc{lean/NetSlowCoreBoundaryWindowMobilePeak.lean\#L58}{$120bp\le g_0$},
+and $ky_*\le\lambda/5$. The \gc{lean/NetSlowCoreBoundaryWindowMobileQuick.lean\#L16}{direct tests}
+exclude $Z$ and, when $m\ge\lambda$, also $G,W$.
+
+For $m\le\lambda$ let $D_l=-\Delta\mathcal L$ with $\delta$ replaced by $l$.
+Then \gc{lean/NetSlowCoreBoundaryWindowMobileBox.lean\#L54}{$|D_l-G-lH|\le27M$}.
+For each sign $\sigma$ \gc{lean/NetSlowCoreBoundaryWindowMobileSelect.lean\#L19}{maximize}
+$\sigma D_l-2M|l-\delta|$ over the core and $l\in\{0,\delta,5/4\}$.
+Orient deviations by $\sigma$. The \gc{lean/NetSlowCoreBoundaryWindowMobileStationary.lean\#L17}{balance at the maximum} gives
+\[
+ 0=-u(G-V)-mG+lka(X-G-H)+(l-\delta)[ky_*Z-(N+O+m+ky_*)H],
+\]
+where $0\le u\le\lambda$ and $u+\delta ka+m>0$.
+Comparing scores gives $\delta H\le-2\delta M$ at zero,
+$-2\delta M\le\delta H$ and $H\le2M$ in the middle, and $H\ge2M$ at the top.
+Substitution gives \gc{lean/NetSlowCoreBoundaryWindowMobileActive.lean\#L18}{$G+lH\le123M$}
+in all cases, using $H\le400M$ and $O\ge20\lambda$ at the top.
+Restoring the correction and penalty and interpolating between the endpoints gives
+\gc{lean/NetSlowCoreBoundaryWindowMobileControl.lean\#L48}{$|G|,|W|\le180M$}.
+The other three rows settle the \gc{lean/NetSlowCoreBoundaryWindowMobileQuick.lean\#L34}{fast case}.
+
+For slow transfer the \gc{lean/NetSlowCoreBoundaryWindowMobileFree.lean\#L17}{peak estimates}
+still give $|\Delta c|,|T|<2M$ and $|\Delta z|<4M$.
+With $\xi=\alpha A/(O+\alpha A)\le1/800$, set
+$\widetilde Q=(1-\xi)Q-\xi G$. Then
+\gc{lean/NetSlowCoreBoundaryWindowMobileShift.lean\#L35}{$|\widetilde Q|\le3M$}
+and \gc{lean/NetSlowCoreBoundaryWindowMobileDrift.lean\#L16}{$(\partial_t+m)\widetilde Q=FT-(1-\xi)\alpha A Z$},
+eliminating $H$. If $|X|$ reaches $21M$, the preceding joint peak argument now
+gives $X,V\ge13M$ and $Z=X-\Delta z-T>0$ after orientation.
+Again the \gc{lean/NetSlowCoreBoundaryWindowMobileSlow.lean\#L45}{active derivative is negative},
+excluding the remaining maxima.
+\end{proof}
+The \gc{475_unrestricted_binding.md}{new test} removes the ceiling on $kE$ by
+raising the required regulator reserve from $63E$ to $123E$ and the ADP binding
+floor from $20\lambda$ to $200\lambda$. Both encounter speeds can vary independently,
+but $Y$ changes with $k$, so the reserve must be rechecked at fixed totals.
+These sufficient bounds have no in vivo calibration here.
 
 \Needspace{15\baselineskip}
 \begin{theorem}[Large free sensor]
