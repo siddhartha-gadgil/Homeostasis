@@ -71,6 +71,7 @@ public import LeanTheory.Design.EnvZAverage
 public import LeanTheory.Design.EnvZBest
 public import LeanTheory.Design.EnvZBoundOutput
 public import LeanTheory.Design.EnvZBoxes
+public import LeanTheory.Design.EnvZAssayScaling
 public import LeanTheory.Design.EnvZBudget
 public import LeanTheory.Design.EnvZCluster
 public import LeanTheory.Design.EnvZWindow
