@@ -13,28 +13,24 @@ namespace Mobile
 open Excess Loose
 variable {q M : ℝ} {w : Six}
 
-variable {ε : ℝ}
+variable {ε θ : ℝ}
 
-structure Scale (k : Nine.Rates) (q ε : ℝ) : Prop where
+structure Scale (k : Nine.Rates) (q ε θ : ℝ) : Prop where
   pos : 0 < ε
   one : ε ≤ 1
-  release : 20*k 0 ≤ ε*k 1
-  adp : 20*q ≤ ε*k 1
-  transfer : 20*q ≤ ε*k 7
-  hydro : 20*q ≤ ε*k 10
-
-theorem ratio_scale (h : Fast.Comparisons k q) (r : Scale k q ε) :
-    ratio k ≤ ε/40 := by
-  have p := h.pos
-  rw [ratio,div_le_iff₀ (mul_pos (p 1) (add_pos (p 3) (p 4)))]
-  linarith only [mul_le_mul_of_nonneg_right h.select (p 4).le,
-    mul_le_mul_of_nonneg_right (show 20*k 4 ≤ ε*k 1 by linarith [r.adp,h.phos])
-      (add_pos (p 3) (p 4)).le]
+  tp : 0 < θ
+  top : θ ≤ 1
+  sel : 3*k 2 ≤ θ*(k 2+k 3+k 4)
+  lim : ratio k ≤ ε/40
+  prod : ratio k*k 0 ≤ ε*k 4/40
+  drain : ratio k*k 0 ≤ ε^2*k 10/800
+  transfer : 20*θ*q ≤ ε*k 7
+  hydro : 20*θ*q ≤ ε*k 10
 
 def cut (k : Nine.Rates) (ε : ℝ) := (1-ε/10)*β k
 
-theorem production (h : Fast.Comparisons k q) (r : Scale k q ε) :
-    k 8*β k*Growth.Y k ≤ ε*k 4/40 ∧ ratio k*k 0 ≤ ε*k 4/40 := by
+theorem production (h : Fast.Comparisons k q) (r : Scale k q ε θ) :
+    k 8*β k*Growth.Y k ≤ ε^2*k 10/800 ∧ ratio k*k 0 ≤ ε*k 4/40 := by
   have p := h.pos
   have e : k 8*β k*Growth.Y k = ratio k*k 0 := by
     have a := p 1
@@ -45,12 +41,10 @@ theorem production (h : Fast.Comparisons k q) (r : Scale k q ε) :
     have i := p 10
     unfold β Growth.Y envzACRValue ratio
     field_simp
-  rw [e,and_self]
-  rw [ratio,div_mul_eq_mul_div,div_le_iff₀ (mul_pos (p 1) (add_pos (p 3) (p 4)))]
-  linarith only [mul_le_mul_of_nonneg_right h.select (mul_pos (p 4) (p 0)).le,
-    mul_le_mul_of_nonneg_right r.release (mul_pos (p 4) (add_pos (p 3) (p 4))).le]
+  rw [e]
+  exact ⟨r.drain,r.prod⟩
 
-theorem store_low (d : Base k m E R q S v) (r : Scale k q ε) (hu : u ∈ S) :
+theorem store_low (d : Base k m E R q S v) (r : Scale k q ε θ) (hu : u ∈ S) :
     ∃ w ∈ S, adjusted k (cut k ε) w ≤ adjusted k (cut k ε) u ∧
     (E+R ≤ adjusted k (cut k ε) w ∨ (w 6 ≤ (1+ε/9)*Growth.Y k ∧ 80*w 7 ≤ ε*E)) := by
   have hk := d.hk
@@ -99,13 +93,11 @@ theorem store_low (d : Base k m E R q S v) (r : Scale k q ε) (hu : u ∈ S) :
       linarith only [id,bp,mul_pos (mul_pos pos a) hi]
     linarith only [id,mul_nonneg g0 hi.le,mul_pos h (sub_pos.mpr l),bp]
   have te : w 0+w 1+w 2+w 3+w 5+w 7 = E := congrFun (c.totals w hw) 0
-  apply le_of_mul_le_mul_left _ d.pq
+  apply le_of_mul_le_mul_left _ (mul_pos r.pos (hk 10))
   linarith only [id,j,mul_nonneg g0 (mul_nonneg rho.le (n 6)),
     mul_le_mul_of_nonneg_right (production d.kin r).1 (n 0),
-    mul_le_mul_of_nonneg_right r.hydro (n 7),
-    mul_le_mul_of_nonneg_left d.kin.phos (mul_nonneg r.pos.le (n 0)),
     mul_le_mul_of_nonneg_left (show w 0 ≤ E by linarith only [te,n 1,n 2,n 3,n 5,n 7])
-      (mul_pos d.pq r.pos).le]
+      (mul_pos (sq_pos_of_pos r.pos) (hk 10)).le]
 
 end Mobile
 end Window

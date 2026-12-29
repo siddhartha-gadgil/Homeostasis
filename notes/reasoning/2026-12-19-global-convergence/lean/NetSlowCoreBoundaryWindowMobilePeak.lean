@@ -13,9 +13,28 @@ namespace Mobile
 open Excess Loose
 variable {q M : ℝ} {w : Six}
 
+theorem occupancy {θ : ℝ} (hk : ∀ i, 0 < k i)
+    (sel : 3*k 2 ≤ θ*(k 2+k 3+k 4)) (n : ∀ i, 0 ≤ u i)
+    (te : u 0+u 1+u 2+u 3+u 5+u 7 = E)
+    (eq : k 2*u 1-(k 3+k 4)*u 2-m*u 2 = 0) (hm : 0 ≤ m) :
+    3*u 2 ≤ θ*E := by
+  have le : u 1+u 2 ≤ E := by linarith only [te,n 0,n 3,n 5,n 7]
+  apply le_of_mul_le_mul_left _ (add_pos (add_pos (hk 2) (hk 3)) (hk 4))
+  have pe : 0 ≤ E := (n 1).trans (by linarith [n 2])
+  linarith only [eq,mul_le_mul_of_nonneg_left le (hk 2).le,
+    mul_le_mul_of_nonneg_right sel pe,mul_nonneg hm (n 2)]
+
+theorem exit_bound {θ ε a t : ℝ} (tp : 0 < θ) (ep : 0 < ε) (pq : 0 < q)
+    (ha : 0 ≤ a) (flux : s*a ≤ q*t) (occ : 3*t ≤ θ*E)
+    (exit : 20*θ*q ≤ ε*s) : 60*a ≤ ε*E := by
+  apply le_of_mul_le_mul_left _ (mul_pos tp pq)
+  linarith only [mul_le_mul_of_nonneg_right exit ha,mul_le_mul_of_nonneg_left flux ep.le,
+    mul_le_mul_of_nonneg_left occ (mul_pos ep pq).le]
+
 theorem spare_scaled {ε : ℝ} (h : Fast.Comparisons k q) (hm : 0 ≤ m)
     (r : Ref k m E R v) (ep : 0 < ε) (lim : ratio k ≤ ε/40)
-    (jt : 20*q ≤ ε*k 7) (oh : 20*q ≤ ε*k 10) : R-Growth.Y k-ε*E/20 ≤ v 4 := by
+    {θ : ℝ} (tp : 0 < θ) (sel : 3*k 2 ≤ θ*(k 2+k 3+k 4))
+    (jt : 20*θ*q ≤ ε*k 7) (oh : 20*θ*q ≤ ε*k 10) : R-Growth.Y k-ε*E/20 ≤ v 4 := by
   have hk := h.pos
   have n := r.hp.1
   obtain ⟨_,_,_,_,h7,_,_⟩ := Fast.raw_flux h hm r.hp
@@ -25,21 +44,15 @@ theorem spare_scaled {ε : ℝ} (h : Fast.Comparisons k q) (hm : 0 ≤ m)
     simp [envz_field] at p b
     linarith only [p,b,mul_nonneg hm (n 3).le,mul_nonneg hm (n 5).le,
       mul_le_mul_of_nonneg_right h.phos (n 2).le]
-  have c : 20*v 5 ≤ ε*v 2 := by
-    apply le_of_mul_le_mul_left _ h.scale
-    linarith only [mul_le_mul_of_nonneg_left h5 ep.le,mul_le_mul_of_nonneg_right jt (n 5).le]
-  have o : 20*v 7 ≤ ε*v 2 := by
-    apply le_of_mul_le_mul_left _ h.scale
-    linarith only [mul_le_mul_of_nonneg_left h7 ep.le,mul_le_mul_of_nonneg_right oh (n 7).le]
   have te : v 0+v 1+v 2+v 3+v 5+v 7 = E := congrFun r.tv 0
   have tr : v 4+v 5+v 6+v 7 = R := congrFun r.tv 1
-  have l : 2*v 2 ≤ v 1 := by
+  have occ := occupancy hk sel (fun i => (n i).le) te (m := m) (by
     have z := r.hp.2 2
     simp [envz_field] at z
-    apply le_of_mul_le_mul_left _ (hk 2)
-    linarith only [z,mul_le_mul_of_nonneg_right h.select (n 2).le,mul_nonneg hm (n 2).le]
-  have le₂ := mul_le_mul_of_nonneg_left (show 3*v 2 ≤ E by
-    linarith only [te,l,n 0,n 3,n 5,n 7]) ep.le
+    linarith only [z]) hm
+  have c := exit_bound tp ep h.scale (n 5).le h5 occ jt
+  have o := exit_bound tp ep h.scale (n 7).le h7 occ oh
+  have le₂ := mul_nonneg ep.le (show 0 ≤ E by linarith [n 0,n 1,n 2,n 3,n 5,n 7])
   have le₀ := mul_le_mul_of_nonneg_left (show v 0+v 7 ≤ E by
     linarith only [te,n 1,n 2,n 3,n 5]) ep.le
   rcases le_or_gt (v 6) (Growth.Y k) with le|gt
@@ -60,7 +73,7 @@ theorem spare_scaled {ε : ℝ} (h : Fast.Comparisons k q) (hm : 0 ≤ m)
 
 theorem spare (h : Fast.Comparisons k q) (hm : 0 ≤ m)
     (r : Ref k m E R v) : R-Growth.Y k-E/20 ≤ v 4 := by
-  simpa using spare_scaled h hm r one_pos (Fast.ratio_le h)
+  simpa using spare_scaled h hm r one_pos (Fast.ratio_le h) (θ:=1) one_pos (by linarith [h.select])
     (by simpa using h.transfer) (by simpa using h.hydro)
 
 theorem foundation (h : Fast.Comparisons k q) (hm : 0 ≤ m) (he : 0 < E)
@@ -79,15 +92,17 @@ theorem foundation (h : Fast.Comparisons k q) (hm : 0 ≤ m) (he : 0 < E)
     mul_le_mul_of_nonneg_left oh (mul_pos (hk 9) (div_pos pos (hk 10))).le,
     congrArg (fun s => k 9*v 7*s) id]
 
-theorem atp_supply (d : Base k m E R q S v) (hu : u ∈ S) : 3*u 2 ≤ E := by
+theorem occ_supply {θ : ℝ} (sel : 3*k 2 ≤ θ*(k 2+k 3+k 4)) (d : Base k m E R q S v) (hu : u ∈ S) : 3*u 2 ≤ θ*E := by
   obtain ⟨z,hz,mx,eq⟩ := component_peak 2 d.core hu
   have n := d.core.nonneg z hz
   have te : z 0+z 1+z 2+z 3+z 5+z 7 = E := congrFun (d.core.totals _ hz) 0
-  have h : 2*z 2 ≤ z 1 := by
-    apply le_of_mul_le_mul_left _ (d.hk 2)
+  have occ := occupancy d.hk sel n te (m:=m) (by
     simp [velocity,envz_field] at eq
-    linarith only [eq,mul_le_mul_of_nonneg_right d.kin.select (n 2),mul_nonneg d.hm (n 2)]
-  linarith only [h,te,n 0,n 3,n 5,n 7,mx u hu]
+    linarith only [eq]) d.hm
+  linarith only [occ,mx u hu]
+
+theorem atp_supply (d : Base k m E R q S v) (hu : u ∈ S) : 3*u 2 ≤ E := by
+  simpa using occ_supply (θ:=1) (by linarith [d.kin.select]) d hu
 
 theorem pool_peak (d : Base k m E R q S v) (hu : u ∈ S) (a b : ℝ) :
     ∃ z ∈ S, a*velocity k m E R z 3+b*velocity k m E R z 5 = 0 ∧
@@ -107,7 +122,7 @@ theorem pool_peak (d : Base k m E R q S v) (hu : u ∈ S) (a b : ℝ) :
   rwa [hf] at e
 
 theorem free_from_store (d : Base k m E R q S v) (hu : u ∈ S) {δ : ℝ} (bd : δ ≤ β k)
-    {ε : ℝ} (ep : 0 < ε) (lim : ratio k ≤ ε/40) (hyd : 20*q ≤ ε*k 10)
+    {ε : ℝ} (ep : 0 < ε) (lim : ratio k ≤ ε/40) {θ : ℝ} (tp : 0 < θ) (sel : 3*k 2 ≤ θ*(k 2+k 3+k 4)) (hyd : 20*θ*q ≤ ε*k 10)
     (hyp : ∀ z ∈ S, L ≤ adjusted k δ z) : L-E-ε*E/24 ≤ u 4-u 3 := by
   obtain ⟨z,hz,mx⟩ := d.core.compact.exists_isMinOn ⟨u,hu⟩
     (show Continuous (fun x : Species => x 4-x 3) by fun_prop).continuousOn
@@ -132,9 +147,7 @@ theorem free_from_store (d : Base k m E R q S v) (hu : u ∈ S) {δ : ℝ} (bd :
   have out : k 10*z 7 ≤ q*z 2 := by
     linarith only [e,mul_le_mul_of_nonneg_right d.kin.phos (n 2),
       mul_nonneg d.hm (show 0 ≤ R-z 4+z 3 by linarith only [tr,n 5,n 6,n 7,n 3])]
-  have low : 20*z 7 ≤ ε*z 2 := by
-    apply le_of_mul_le_mul_left _ d.pq
-    linarith only [mul_le_mul_of_nonneg_left out ep.le,mul_le_mul_of_nonneg_right hyd (n 7)]
+  have low := exit_bound tp ep d.pq (n 7) out (occ_supply sel d hz) hyd
   have l := hyp z hz
   unfold adjusted Critical.W at l
   dsimp only
@@ -146,14 +159,14 @@ theorem free_from_store (d : Base k m E R q S v) (hu : u ∈ S) {δ : ℝ} (bd :
 theorem room_on_core (d : Data k m E R q S v) (hu : u ∈ S) :
     R-Growth.Y k-21/20*E ≤ u 4-u 3 := by
   have pos := (Critical.coeff d.hk).2.2.1
-  have a := free_from_store d.toBase hu le_rfl (ε := 1) one_pos (Fast.ratio_le d.kin)
+  have a := free_from_store d.toBase hu le_rfl (ε := 1) one_pos (Fast.ratio_le d.kin) (θ:=1) one_pos (by linarith [d.kin.select])
     (by simpa using d.kin.hydro) fun _ hz =>
     Window.minimum d.hk d.he d.hm d.core d.stock pos le_rfl (Growth.Y_pos d.hk).le le_rfl hz
   linarith only [a,d.he]
 
 set_option maxHeartbeats 1200000 in
-theorem pool_bound (d : Base k m E R q S v) (hu : u ∈ S) (ps : 0 < s)
-    (floor : ∀ z ∈ S, s ≤ k 5*z 4) : 3*k 7*s*u 3 ≤ (k 6+s+k 7)*q*E := by
+theorem pool_occ {θ : ℝ} (sel : 3*k 2 ≤ θ*(k 2+k 3+k 4)) (d : Base k m E R q S v) (hu : u ∈ S) (ps : 0 < s)
+    (floor : ∀ z ∈ S, s ≤ k 5*z 4) : 3*k 7*s*u 3 ≤ (k 6+s+k 7)*q*(θ*E) := by
   have a := add_pos (add_pos (d.hk 6) ps) (d.hk 7)
   have b := add_pos (d.hk 6) ps
   obtain ⟨z,hz,eq,bd⟩ := pool_peak d hu (k 6+s+k 7) (k 6+s)
@@ -161,10 +174,10 @@ theorem pool_bound (d : Base k m E R q S v) (hu : u ∈ S) (ps : 0 < s)
   have peak : u 3 ≤ z 3+z 5 := by
     apply le_of_mul_le_mul_left _ a
     linarith only [bd,mul_nonneg b.le (d.core.nonneg _ hu 5),mul_nonneg (d.hk 7).le (n 5)]
-  have fl : 3*k 7*s*u 3 ≤ (k 6+s+k 7)*q*E := by
+  have fl : 3*k 7*s*u 3 ≤ (k 6+s+k 7)*q*(θ*E) := by
     have low : s ≤ k 5*z 4 := floor z hz
-    have t : 3*(k 4*z 2) ≤ q*E := by
-      linarith only [mul_le_mul_of_nonneg_left (atp_supply d hz) d.pq.le,
+    have t : 3*(k 4*z 2) ≤ q*(θ*E) := by
+      linarith only [mul_le_mul_of_nonneg_left (occ_supply sel d hz) d.pq.le,
         mul_le_mul_of_nonneg_right d.kin.phos (n 2)]
     simp [velocity,envz_field] at eq
     linarith only [eq,mul_le_mul_of_nonneg_left t a.le,
@@ -172,6 +185,10 @@ theorem pool_bound (d : Base k m E R q S v) (hu : u ∈ S) (ps : 0 < s)
       mul_le_mul_of_nonneg_left peak (mul_pos (d.hk 7) ps).le,
       mul_nonneg d.hm (mul_nonneg a.le (n 3)),mul_nonneg d.hm (mul_nonneg b.le (n 5))]
   exact fl
+
+theorem pool_bound (d : Base k m E R q S v) (hu : u ∈ S) (ps : 0 < s)
+    (floor : ∀ z ∈ S, s ≤ k 5*z 4) : 3*k 7*s*u 3 ≤ (k 6+s+k 7)*q*E := by
+  simpa using pool_occ (θ:=1) (by linarith [d.kin.select]) d hu ps floor
 
 theorem donor_flux (d : Data k m E R q S v) (hu : u ∈ S)
     (big : Growth.Y k+7*E ≤ R) :

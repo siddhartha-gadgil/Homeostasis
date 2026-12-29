@@ -11,7 +11,7 @@ variable {v u : Species} {d L : ℝ}
 
 namespace Mobile
 open Excess Loose
-variable {q M ε : ℝ} {w : Six}
+variable {q M ε θ : ℝ} {w : Six}
 
 set_option maxHeartbeats 1400000 in
 theorem carry_rate (hk : ∀ i, 0 < k i) (u : Species) :
@@ -39,7 +39,7 @@ def regime (k : Nine.Rates) (E R q ε : ℝ) :=
   (1+ε/9)*Growth.Y k + ε*E/2 + 4*((q+k 6*(q/k 7))/ε)/k 5 ≤ R
 
 set_option maxHeartbeats 1200000 in
-theorem charge (d : Base k m E R q S v) (r : Scale k q ε) (hz : u ∈ S)
+theorem charge (d : Base k m E R q S v) (r : Scale k q ε θ) (hz : u ∈ S)
     (eq : carry k ε (velocity k m E R u) = 0)
     (high : ε*E/20 ≤ carry k ε u) :
     k 4*u 2+17/20*k 7*u 5+ε*(k 7/(10*(k 6+k 7)))*k 5*u 3*u 4 ≤ ε*k 4/20*u 0 := by
@@ -48,13 +48,13 @@ theorem charge (d : Base k m E R q S v) (r : Scale k q ε) (hz : u ∈ S)
   have a := carry_rate (ε := ε) (m := m) (E := E) (R := R) hk u
   rw [eq] at a
   have cost : 2*ratio k*E ≤ carry k ε u := by
-    linarith only [high,mul_le_mul_of_nonneg_right (ratio_scale d.kin r) d.he.le]
+    linarith only [high,mul_le_mul_of_nonneg_right (r.lim) d.he.le]
   linarith only [a,mul_le_mul_of_nonneg_left cost d.hm,
     mul_le_mul_of_nonneg_right (production d.kin r).2 (n 0),
     mul_nonneg (Critical.coeff hk).1.le (mul_nonneg (hk 4).le (n 2)),
     mul_le_mul_of_nonneg_right r.one (mul_nonneg (hk 7).le (n 5)),mul_le_mul_of_nonneg_right (Fast.ratio_le d.kin) (mul_nonneg (hk 7).le (n 5))]
 
-theorem downstream (d : Base k m E R q S v) (r : Scale k q ε) (hz : u ∈ S)
+theorem downstream (d : Base k m E R q S v) (r : Scale k q ε θ) (hz : u ∈ S)
     (eq : carry k ε (velocity k m E R u) = 0) (high : ε*E/20 ≤ carry k ε u) :
     carry k ε u ≤ u 3+11/100*ε*E := by
   have hk := d.hk

@@ -11,9 +11,9 @@ variable {v u : Species} {d L : ℝ}
 
 namespace Mobile
 open Excess Loose
-variable {q M ε : ℝ} {w : Six}
+variable {q M ε θ : ℝ} {w : Six}
 
-theorem lower_supply (d : Base k m E R q S v) (r : Scale k q ε) (reg : regime k E R q ε) (hz : u ∈ S)
+theorem lower_supply (d : Base k m E R q S v) (r : Scale k q ε θ) (reg : regime k E R q ε) (hz : u ∈ S)
     (eq : carry k ε (velocity k m E R u) = 0) (high : ε*E/20 ≤ carry k ε u)
     (top : ∀ z ∈ S, carry k ε z ≤ carry k ε u) : 8*u 3 ≤ ε*E := by
   have hk := d.hk
@@ -41,7 +41,7 @@ theorem lower_supply (d : Base k m E R q S v) (r : Scale k q ε) (reg : regime k
     mul_le_mul_of_nonneg_right d.kin.phos (mul_nonneg r.pos.le (n 0)),
     mul_le_mul_of_nonneg_left (show u 0 ≤ E by linarith only [te,n 1,n 2,n 3,n 5,n 7]) (mul_pos d.pq r.pos).le]
 
-theorem core_floor (d : Base k m E R q S v) (r : Scale k q ε) (reg : regime k E R q ε) (hu : u ∈ S) :
+theorem core_floor (d : Base k m E R q S v) (r : Scale k q ε θ) (reg : regime k E R q ε) (hu : u ∈ S) :
     ε*(k 5*E)/10+4*((q+k 6*(q/k 7))/ε) ≤ k 5*u 4 := by
   obtain ⟨z,hz,eq,top⟩ := carry_peak (ε:=ε) d hu
   have cap : carry k ε z ≤ 47/200*ε*E := by
@@ -53,11 +53,11 @@ theorem core_floor (d : Base k m E R q S v) (r : Scale k q ε) (reg : regime k E
     linarith only [margin d r hu hz top,cap,d.core.nonneg _ hu 3,reg,mul_pos r.pos d.he]
   linarith only [(div_le_iff₀ (d.hk 5)).mp l]
 
-theorem ref_floor (d : Base k m E R q S v) (r : Scale k q ε) (reg : regime k E R q ε) :
+theorem ref_floor (d : Base k m E R q S v) (r : Scale k q ε θ) (reg : regime k E R q ε) :
     9/20*(ε*(k 5*E))+4*((q+k 6*(q/k 7))/ε) ≤ k 5*v 4 := by
   unfold regime at reg
   have l : 4*((q+k 6*(q/k 7))/ε)/k 5 ≤ v 4-9/20*ε*E := by
-    linarith only [spare_scaled d.kin d.hm d.ref r.pos (ratio_scale d.kin r) r.transfer r.hydro,reg,mul_pos r.pos (Growth.Y_pos d.hk)]
+    linarith only [spare_scaled d.kin d.hm d.ref r.pos (r.lim) r.tp r.sel r.transfer r.hydro,reg,mul_pos r.pos (Growth.Y_pos d.hk)]
   linarith only [(div_le_iff₀ (d.hk 5)).mp l]
 
 end Mobile
