@@ -36,25 +36,8 @@ theorem rectangle_rigid (d : Assumptions k m E R η S v) (g : Rectangle k E R r 
     exact ⟨⟨pos,basic.hp,all,e.h,fun y hy => (basic.p y hy).trans
       (mul_le_mul_of_nonneg_right (by linarith [g.small]) pos.le),
       fun y hy => (e.c y hy).trans l⟩,fun y hy => (e.t y hy).trans l⟩
-  have ft (y) (hy : y ∈ S) : k 4*|y 2-v 2| ≤ 1/100*k 10*M := by
-    linarith only [input_bound d.hk (atp d all hy),mul_le_mul_of_nonneg_right z.exit pos.le]
-  have cap : η*M ≤ 1*M/20 := by linarith only [mul_le_mul_of_nonneg_right d.small pos.le,pos]
-  have f := free z q ft hx
-  obtain ⟨a,t⟩ := sensor d basic cap (by linarith only [g.exchange])
-    (by linarith only [g.small]) one_pos hx
-  have te : x 0+x 1+x 2+x 3+x 5+x 7 = E := congrFun (d.core.totals _ hx) 0
-  have tv : v 0+v 1+v 2+v 3+v 5+v 7 = E := congrFun d.ref.tv 0
-  have tr : x 4+x 5+x 6+x 7 = R := congrFun (d.core.totals _ hx) 1
-  have ts : v 4+v 5+v 6+v 7 = R := congrFun d.ref.tv 1
-  have small : ‖x-v‖ ≤ M/2 := by
-    apply (pi_norm_le_iff_of_nonneg (by positivity : 0 ≤ M/2)).mpr
-    intro i
-    rw [Real.norm_eq_abs,Pi.sub_apply,abs_le]
-    fin_cases i <;> norm_num <;> constructor <;>
-      linarith only [te,tv,tr,ts,abs_le.mp a,abs_le.mp f,abs_le.mp (q.p x hx),
-        abs_le.mp (q.h x hx),abs_le.mp (q.c x hx),abs_le.mp t,cap,pos]
-  change M ≤ M/2 at small
-  linarith
+  exact supply_compare z (by linarith [g.small]) (by linarith only [g.exchange])
+    basic q.t (.inr (by linarith only [mul_le_mul_of_nonneg_right d.small pos.le,pos])) hx rfl
 
 theorem rectangle_global (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E) (ep : 0 < η)
     (g : Rectangle k E R r η σ) : Cut.ClassGlobal k m E R := by

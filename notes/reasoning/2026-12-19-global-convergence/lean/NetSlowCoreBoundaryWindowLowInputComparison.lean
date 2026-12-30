@@ -62,28 +62,11 @@ theorem rare_rigid (h : Assumptions k m E R (η/2) S v) (r : Rare k m E R η σ 
     linarith only [offset_cap d e l b (mul_pos r.sp pos).le basic.p hy,
       mul_nonneg (Critical.coeff d.hk).2.1.le (abs_nonneg (y 2-v 2)),
       mul_le_mul_of_nonneg_right r.tiny pos.le,mul_pos ep pos]
-  have ft (y) (hy : y ∈ S) : k 4*|y 2-v 2| ≤ 2*σ*k 10*M := by
-    linarith only [input_bound d.hk (atp d all hy),mul_le_mul_of_nonneg_right z.exit pos.le]
   have load : k 8*v 6 ≤ 2*σ*(k 9+k 10+m) := by
     exact (output h r.slow r.aa r.ff).trans (mul_le_mul_of_nonneg_right
       (by linarith [r.tiny]) (add_pos_of_pos_of_nonneg (add_pos (d.hk 9) (d.hk 10)) d.hm).le)
-  have cap := removal z q ft load r.margin hw le_rfl
-  have f := free z q ft hx
-  obtain ⟨a,t⟩ := sensor d basic (W:=1) (by simpa using cap)
-    (by linarith [r.exchange,d.hk 0]) (by linarith [r.small]) one_pos hx
-  have te : x 0+x 1+x 2+x 3+x 5+x 7 = E := congrFun (d.core.totals _ hx) 0
-  have tv : v 0+v 1+v 2+v 3+v 5+v 7 = E := congrFun d.ref.tv 0
-  have tr : x 4+x 5+x 6+x 7 = R := congrFun (d.core.totals _ hx) 1
-  have ts : v 4+v 5+v 6+v 7 = R := congrFun d.ref.tv 1
-  have small : ‖x-v‖ ≤ M/2 := by
-    apply (pi_norm_le_iff_of_nonneg (by positivity : 0 ≤ M/2)).mpr
-    intro i
-    rw [Real.norm_eq_abs,Pi.sub_apply,abs_le]
-    fin_cases i <;> norm_num <;> constructor <;>
-      linarith only [te,tv,tr,ts,abs_le.mp a,abs_le.mp f,abs_le.mp (q.p x hx),
-        abs_le.mp (q.h x hx),abs_le.mp (q.c x hx),abs_le.mp t,cap,pos,mul_le_mul_of_nonneg_right z.small pos.le]
-  change M ≤ M/2 at small
-  linarith
+  exact supply_compare z (by linarith [r.sp]) (by linarith [r.exchange,d.hk 0])
+    basic q.t (.inl ⟨r.margin,load,w,hw,le_rfl⟩) hx rfl
 
 theorem rare_global (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E) (pr : 0 < R) (hy : m = 0 → Growth.Y k < R) (ep : 0 < η)
     (r : Rare k m E R η σ δ) (exit : input k ≤ η/2*k 10) :

@@ -69,9 +69,9 @@ theorem sensor {W : ℝ} (d : Assumptions k m E R η S v) (q : Basic σ M H S v)
     constructor <;> linarith only [abs_le.mp (top u hu),b,abs_le.mp (q.h u hu),cap,mul_pos pw q.pos]
   linarith only [coupled d q hu top,b,mul_le_mul_of_nonneg_right sm q.pos.le,mul_pos pw q.pos]
 
-theorem light_error (d : Assumptions k m E R η S v) (q : Basic σ M H S v)
-    (tight : 20*k 8*(E+R) ≤ η*(k 9+k 10)) (hu : u ∈ S) (mx : H ≤ |u 7-v 7|) :
-    H ≤ η*M/20 := by
+theorem light_peak {ρ : ℝ} (d : Assumptions k m E R η S v) (q : Basic σ M H S v)
+    (tight : k 8*(E+R) ≤ ρ*(k 9+k 10)) (hu : u ∈ S) (mx : H ≤ |u 7-v 7|) :
+    H ≤ ρ*M := by
   obtain ⟨z,hz,eq,lim⟩ := at_extreme d.core hu (F := fun x => x 7)
     (continuous_apply _) (fun _ _ a => hasDerivAt_pi.mp a 7) v
   have tr : v 4+v 5+v 6+v 7 = R := congrFun d.ref.tv 1
@@ -95,6 +95,51 @@ theorem light_error (d : Assumptions k m E R η S v) (q : Basic σ M H S v)
   linarith only [a,b,c,mul_le_mul_of_nonneg_left (mx.trans lim) p.le,
     mul_nonneg d.hm (abs_nonneg (z 7-v 7)),mul_le_mul_of_nonneg_right tight q.pos.le]
 
+theorem light_error (d : Assumptions k m E R η S v) (q : Basic σ M H S v)
+    (tight : 20*k 8*(E+R) ≤ η*(k 9+k 10)) (hu : u ∈ S) (mx : H ≤ |u 7-v 7|) :
+    H ≤ η*M/20 := by
+  have h := light_peak (ρ := η/20) d q (by linarith only [tight]) hu mx
+  linarith only [h]
+
+/- A nonzero maximum is impossible under either comparison alternative. -/
+set_option maxHeartbeats 2000000 in
+theorem supply_compare (d : Assumptions k m E R η S v)
+    (small : σ ≤ η) (ex : 100*σ*k 1 ≤ k 0)
+    (basic : Basic σ M H S v)
+    (t : ∀ z ∈ S, (1-τ k)*|z 2-v 2| ≤ η*M)
+    (alt : (Margin k η ∧ k 8*v 6 ≤ η*(k 9+k 10+m) ∧
+      ∃ w ∈ S, H ≤ |w 7-v 7|) ∨ H ≤ M/20)
+    (hx : x ∈ S) (atMax : ‖x-v‖ = M) : False := by
+  have pos := basic.pos
+  have all := basic.all
+  have ft (z) (hz : z ∈ S) : k 4*|z 2-v 2| ≤ η*k 10*M := by
+    linarith only [input_bound d.hk (atp d all hz),
+      mul_le_mul_of_nonneg_right d.exit pos.le]
+  have lifted : Basic η M H S v :=
+    ⟨pos,basic.hp,all,basic.h,fun z hz => (basic.p z hz).trans (mul_le_mul_of_nonneg_right small pos.le),
+      fun z hz => (basic.c z hz).trans (mul_le_mul_of_nonneg_right small pos.le)⟩
+  have q : Bounds k η M H S v := ⟨lifted,t⟩
+  have cap : H ≤ M/20 := by
+    rcases alt with ⟨gain,load,w,hw,top⟩|cap
+    · exact removal d q ft load gain hw top
+    exact cap
+  obtain ⟨a,t⟩ := sensor d basic (W:=1) (by simpa using cap) (by simpa using ex) (small.trans d.small) one_pos hx
+  have f := free d q ft hx
+  have te : x 0+x 1+x 2+x 3+x 5+x 7 = E := congrFun (d.core.totals _ hx) 0
+  have tv : v 0+v 1+v 2+v 3+v 5+v 7 = E := congrFun d.ref.tv 0
+  have tr : x 4+x 5+x 6+x 7 = R := congrFun (d.core.totals _ hx) 1
+  have ts : v 4+v 5+v 6+v 7 = R := congrFun d.ref.tv 1
+  have small : ‖x-v‖ ≤ M/2 := by
+    apply (pi_norm_le_iff_of_nonneg (by positivity : 0 ≤ M/2)).mpr
+    intro i
+    rw [Real.norm_eq_abs,Pi.sub_apply,abs_le]
+    fin_cases i <;> norm_num <;> constructor <;>
+      linarith only [te,tv,tr,ts,abs_le.mp a,abs_le.mp f,abs_le.mp (q.p x hx),
+        abs_le.mp (q.h x hx),abs_le.mp (q.c x hx),abs_le.mp t,cap,pos,
+        mul_le_mul_of_nonneg_right d.small pos.le]
+  rw [atMax] at small
+  linarith
+
 set_option maxHeartbeats 2000000 in
 theorem rigid_of (d : Assumptions k m E R η S v) (r : Budget k m E η σ L S v)
     (small : σ ≤ η)
@@ -111,36 +156,11 @@ theorem rigid_of (d : Assumptions k m E R η S v) (r : Budget k m E η σ L S v)
   obtain ⟨w,hw,high⟩ := d.core.compact.exists_isMaxOn ⟨u,hu⟩
     (show Continuous (fun z : Species => |z 7-v 7|) by fun_prop).continuousOn
   let H := |w 7-v 7|
-  have ft (z) (hz : z ∈ S) : k 4*|z 2-v 2| ≤ η*k 10*M := by
-    linarith only [input_bound d.hk (atp d all hz),
-      mul_le_mul_of_nonneg_right d.exit pos.le]
   have basic : Basic σ M H S v :=
     ⟨pos,abs_nonneg _,all,fun _ hz => high hz,fun _ hz => (donor d r pos all hz).1,
       fun _ hz => (donor d r pos all hz).2⟩
-  have lifted : Basic η M H S v :=
-    ⟨pos,basic.hp,all,basic.h,fun z hz => (basic.p z hz).trans (mul_le_mul_of_nonneg_right small pos.le),
-      fun z hz => (basic.c z hz).trans (mul_le_mul_of_nonneg_right small pos.le)⟩
-  have q : Bounds k η M H S v := by
-    refine ⟨lifted,?_⟩
-    intro z hz
-    exact est basic hw le_rfl z hz
-  have cap := removal d q ft r.load r.gain hw le_rfl
-  obtain ⟨a,t⟩ := sensor d basic (W:=1) (by simpa using cap) (by simpa using r.exchange) (small.trans d.small) one_pos hx
-  have f := free d q ft hx
-  have te : x 0+x 1+x 2+x 3+x 5+x 7 = E := congrFun (d.core.totals _ hx) 0
-  have tv : v 0+v 1+v 2+v 3+v 5+v 7 = E := congrFun d.ref.tv 0
-  have tr : x 4+x 5+x 6+x 7 = R := congrFun (d.core.totals _ hx) 1
-  have ts : v 4+v 5+v 6+v 7 = R := congrFun d.ref.tv 1
-  have small : ‖x-v‖ ≤ M/2 := by
-    apply (pi_norm_le_iff_of_nonneg (by positivity : 0 ≤ M/2)).mpr
-    intro i
-    rw [Real.norm_eq_abs,Pi.sub_apply,abs_le]
-    fin_cases i <;> norm_num <;> constructor <;>
-      linarith only [te,tv,tr,ts,abs_le.mp a,abs_le.mp f,abs_le.mp (q.p x hx),
-        abs_le.mp (q.h x hx),abs_le.mp (q.c x hx),abs_le.mp t,cap,pos,
-        mul_le_mul_of_nonneg_right d.small pos.le]
-  change M ≤ M/2 at small
-  linarith
+  exact supply_compare d small r.exchange basic (est basic hw le_rfl)
+    (.inl ⟨r.gain,r.load,w,hw,le_rfl⟩) hx rfl
 
 theorem rigid (d : Assumptions k m E R η S v) (r : Budget k m E η σ L S v)
     (small : σ ≤ η)
@@ -170,6 +190,7 @@ theorem rigid (d : Assumptions k m E R η S v) (r : Budget k m E η σ L S v)
 end LowInput
 end Window
 end Rim
+#print axioms Rim.Window.LowInput.supply_compare
 #print axioms Rim.Window.LowInput.rigid
 end
 end GlobalEnvZ.Crossing.Net.SlowCore.Boundary

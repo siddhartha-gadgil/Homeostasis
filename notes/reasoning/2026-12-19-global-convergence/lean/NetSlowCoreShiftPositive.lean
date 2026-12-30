@@ -1,4 +1,4 @@
-import NetSlowCoreShiftMiddle
+import PaperReserve
 namespace GlobalEnvZ.Crossing.Net.SlowCore
 open MeasureTheory Set Filter Topology
 noncomputable section
@@ -51,19 +51,14 @@ theorem positive_reserve (pp : 1 ≤ P) :
       0 < E → 0 < R → 0 ≤ m → (m = 0 → Growth.Y k < R) →
       Growth.PositiveSteady k m E R v → envzCons v = ![E,R] →
       speed k E R < δ → k 9+k 10 ≤ P*(k 8*v 0) → Cut.ClassGlobal k m E R := by
-  obtain ⟨δ,L,pδ,_,big⟩ := large_reserve pp
-  let Q := max (max P L) (P^5)
-  have pq : P ≤ Q := (le_max_left _ _).trans (le_max_left _ _)
-  have lq : L ≤ Q := (le_max_right _ _).trans (le_max_left _ _)
-  obtain ⟨ε,pe,mid⟩ := middle_reserve (pp.trans pq)
-  refine ⟨min δ ε,lt_min pδ pe,?_⟩
+  let Q := max P (P^5)
+  have pq : P ≤ Q := le_max_left _ _
+  obtain ⟨δ,pδ,run⟩ := direct_reserve (pp.trans pq)
+  refine ⟨δ,pδ,?_⟩
   intro k m E R v hk w o he hr hm hy hp tp slow lo
-  obtain ⟨s,t⟩ := lt_min_iff.mp slow
-  rcases le_total (L*(k 9+k 10)) (k 8*v 0) with h|h
-  · exact big hk w o he hr hm hy hp tp s.le h
-  exact mid hk (wider_window hk w pq) he hr hm hy hp tp t
+  exact run hk (wider_window hk w pq) he hr hm hy hp tp slow
     (lo.trans (mul_le_mul_of_nonneg_right pq (mul_pos (hk 8) (hp.1 0)).le))
-    (h.trans (mul_le_mul_of_nonneg_right lq (add_pos (hk 9) (hk 10)).le))
+    (o.trans pq)
     ((setpoint_reserve hk w lo).trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (hp.1 0).le))
 
 #print axioms positive_reserve
