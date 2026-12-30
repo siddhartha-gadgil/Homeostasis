@@ -23,7 +23,7 @@ pdftitle={Local and global stability of the EnvZ--OmpR reaction network}]{hyperr
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 7994a349f2d4fd5b9dc21950fec1eddde486c5b8/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 2ddbcf7887fecfec82436f5afa9c6552c8f9f800/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo d4b55a4b665718b8b38c4748f3c6efad8defe5ac/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\closedproof}[2]{\href{\repo 907613c93b31b8c871be089c7456ead362fac3bf/notes/reasoning/2026-12-19-global-convergence/#1}{#2}}
@@ -137,7 +137,9 @@ limiting state has $p=E,\ y=Y$ and all other entries zero.
 \proofs{\lean{EnvZOmpR}{88}{envz_field},
 \lean{EnvZOmpR}{109}{envz_steady_OmpRP},
 \lean{EnvZFeasibility}{16}{closed_feasible}, \lean{EnvZConvergence}{101}{closed_unique},
-\lean{EnvZGrowth}{23}{balances}.}
+\lean{EnvZGrowth}{23}{balances},
+\gc{lean/PaperModel.lean\#L10}{fixed-class balances},
+\gc{lean/PaperModel.lean\#L39}{closed limit} plus \lean{EnvZConvergence}{70}{closed_balances}.}
 
 \begin{theorem}[Global existence and uniqueness]\label{thm:initial}
 For all positive reaction rates and targets $E,I$, every $m\ge0$
@@ -367,7 +369,7 @@ from the steady-state equations at every nonnegative growth rate.
 
 \textbf{Factored determinant.} Write the characteristic polynomial of the
 six-dimensional block as $\sum_{j=0}^6 u_j s^{6-j}$ and the leading
-Hurwitz minors as $\Delta_i=\det(u_{2b-a+1})_{a,b=1}^i$, with zero entries
+Hurwitz minors as $\Delta_i=\det(u_{2b-a})_{a,b=1}^i$, with $u_0=1$ and zero entries
 outside the coefficient range. Then $\Delta_6=u_6\Delta_5$.
 At a positive equilibrium $\Delta_1=u_1=-\operatorname{tr}K_m>0$
 since all six diagonal entries are negative. For $u_6$ put
@@ -427,7 +429,7 @@ steady state, although it alone gives no global stability conclusion.
 \proofs{\lean{EnvZGrowthMinors}{45}{Jacobian.raw_eq},
 \lean{EnvZGrowthMinors}{59}{Jacobian.shift_eq},
 \lean{EnvZGrowthMinors}{84}{Jacobian.block_coeff},
-\lean{EnvZGrowthMinors}{100}{Jacobian.raw_second},
+\gc{lean/PaperModel.lean\#L49}{second coefficient}, \lean{EnvZGrowthMinors}{100}{Jacobian.raw_second},
 \lean{EnvZGrowthMinors}{93}{Jacobian.shift_second},
 \lean{EnvZGrowthMinors}{114}{Jacobian.second_positive}.}
 
@@ -786,11 +788,14 @@ $br^{\mathrm{abs}}p+bp_*r=(U+J)c$. The kernel is trivial, so the supporting
 functional argument above excludes a positive maximum. The closed result follows by compactness.
 \end{proof}
 \proofs{\gc{lean/NineRates.lean\#L50}{rate test}, \gc{lean/NineCapture.lean\#L34}{capture},
-\gc{lean/NineBody.lean\#L129}{ball}, \gc{lean/NineGauge.lean\#L58}{gauge},
+\gc{lean/NineBody.lean\#L129}{ball}, \gc{lean/ConvexFlow.lean\#L25}{generator sums},
+\gc{lean/ConvexFlow.lean\#L92}{gauge monotonicity},
+\gc{lean/ConvexFlow.lean\#L126}{maximum argument},
+\gc{lean/NineClosed.lean\#L11}{closed application},
 \gc{lean/NineLift.lean\#L40}{output binding}, \gc{lean/NineProject.lean\#L50}{projections},
 \gc{lean/NineCone.lean\#L25}{cone}, \gc{lean/NineCorner.lean\#L33}{trapezoid},
 \gc{lean/NineStep.lean\#L38}{corrected step}, \gc{lean/NineBase.lean\#L82}{base drift},
-\gc{lean/NineSecant.lean\#L71}{secant equation}, \gc{lean/NineGlobal.lean\#L59}{decay},
+\gc{lean/NineSecant.lean\#L71}{secant equation}, \gc{lean/PaperStability.lean\#L15}{ordered decay},
 \gc{lean/NineGlobal.lean\#L105}{attractor}, \gc{lean/NineGlobal.lean\#L114}{nine\_global},
 \gc{lean/NineEquilibrium.lean\#L9}{setpoint}, \gc{lean/NineEquilibrium.lean\#L88}{closed equilibrium},
 \gc{lean/NineKernel.lean\#L7}{frozen drift}, \gc{lean/NineKernel.lean\#L48}{injectivity},
@@ -840,7 +845,7 @@ limiting trajectories to handle displaced initial totals.
 \proofs{\gc{lean/AnyWitness.lean\#L35}{reference drift}, \gc{lean/EqualOperators.lean\#L25}{operators},
 \gc{lean/EqualOperators.lean\#L39}{spanning}, \gc{lean/EqualOperators.lean\#L51}{Euler step},
 \gc{lean/EqualGlobal.lean\#L16}{rapid capture}, \gc{lean/EqualGlobal.lean\#L58}{supports},
-\gc{lean/EqualGlobal.lean\#L75}{Equal.totals}, \gc{lean/EqualGlobal.lean\#L103}{Equal.all\_speeds},
+\gc{lean/PaperStability.lean\#L23}{equilibrium test}, \gc{lean/PaperStability.lean\#L31}{totals test}, \gc{lean/EqualGlobal.lean\#L103}{Equal.all\_speeds},
 \gc{lean/check_chemical.sh}{\texttt{check\_chemical.sh --affine}}.}
 \begin{theorem}[Rapid delivery with fixed norm generators]\label{thm:fixeddelivery}
 Set $A=B=C=D=F=N=O=1$, $J\ge1$. At a positive equilibrium write $g=br_*$ and $L=ky_*$.
@@ -1013,7 +1018,7 @@ Writing $v$ for $b$ times the actual free EnvZ-P concentration, the transformed 
 For $J<1/50$ set $\lambda=50J$. Then $\widetilde J=1/50$ and
 $\widetilde U=U+(1-50J)(g-1/50+v)\ge0$, since $U\ge1/50-J$.
 For $1/50\le J\le1$ one can order $j=\max(J,g)$ and $q=\min(J,g)$ by the
-\gc{lean/FaceExtend.lean\#L18}{coordinate interchange}. The \gc{lean/FaceQuarter.lean}{quarter-rate certificate} covers $j\ge1/4$.
+\gc{lean/FaceScale.lean\#L31}{scaled interchange} and \gc{lean/FaceExtend.lean\#L18}{extension}. The \gc{lean/FaceQuarter.lean}{quarter-rate certificate} covers $j\ge1/4$.
 For the rest the following table gives the partition used in the checked proof.
 Both horizontal coordinates are multiplied by 800. All cells allow $0\le q\le j$.
 
@@ -1231,7 +1236,7 @@ Expansion in nonnegative factors on $[2,8]$ and $[8,\infty)$ gives
 \gc{lean/AreaMargin.lean\#L78}{strict positivity}, a contradiction.
 Thus \gc{lean/AreaNormalized.lean\#L130}{$ky\le2$}, and the
 \gc{lean/AreaSlow.lean\#L12}{area and basin proof} applies. See
-\gc{lean/AreaAll.lean\#L14}{Area.all\_growth} and \gc{lean/AreaAll.lean\#L27}{Area.slow\_delivery}.
+\gc{lean/AreaAll.lean\#L14}{Area.all\_growth} and \gc{lean/AreaAll.lean\#L27}{Area.slow\_delivery} with \gc{lean/PaperStability.lean\#L55}{uniqueness}.
 \end{proof}
 
 \begin{theorem}[Global stability at seven equal rates]\label{thm:center}
@@ -1243,7 +1248,7 @@ the same holds on the fixed class for $I>F/k$, excluding $P_0$.
 
 \begin{proof}
 Divide all rates and dilution by $F$ using the \gc{lean/AreaPhysical.lean\#L25}{time change}. At zero growth apply \gc{lean/DualGlobal.lean\#L47}{closed transfer}.
-At positive growth Proposition~\ref{prop:exit} covers $J+U\ge1/50$ in the new units. Otherwise $J<1/50$ and Theorem~\ref{thm:verylow} applies. This is \gc{lean/AreaCenter.lean\#L25}{Area.center\_global}.
+At positive growth Proposition~\ref{prop:exit} covers $J+U\ge1/50$ in the new units. Otherwise $J<1/50$ and Theorem~\ref{thm:verylow} applies. This is \gc{lean/AreaCenter.lean\#L25}{Area.center\_global} with \gc{lean/PaperStability.lean\#L61}{uniqueness}.
 \end{proof}
 The theorem allows rapid or slow association, short or long residence in the transfer complex, and any ratio between the two totals. It does not give a uniform settling time as these quantities vary.
 
@@ -1426,9 +1431,9 @@ and $e>0$ small gives quadratic loss also in pooled output. Adding the transfer 
 then gives \gc{lean/NetSlowCoreShiftStrict.lean\#L30}{strict dissipation}
 for \gc{lean/NetSlowCoreShiftMiddle.lean\#L22}{sufficiently small $\eta$}.
 
-For \gc{389_closed_uniform.md}{$m=0$} remove the reserve condition. Along any remaining failures with $\eta\to0$,
+At any growth rate, along remaining failures with $\eta\to0$,
 \gc{lean/NetSlowCoreShiftFailure.lean\#L22}{$Q/Y\to0$}, since otherwise the active pool
-comparison and the formula for $Y$ bound $(N+O)/(ka_*)$. Put $d=\max(\eta,Q/Y)$.
+comparison and the formula for $Y$ bound $(N+O)/(ka_*)$. Now specialize to \gc{389_closed_uniform.md}{$m=0$}. Put $d=\max(\eta,Q/Y)$.
 The transfer error is at most $dR$, and $ka|\Delta y|\le P^4(N+O)dR$ since $a\le Q$.
 The \gc{lean/NetSlowCoreThinCumulative.lean\#L22}{peak inequalities} for
 $h,a+h,a+h+z,Z$ therefore bound their deviations by
@@ -1452,7 +1457,7 @@ Dilution and equilibrium capture weighted by the probability of catalytic remova
 among chemical exits can jointly meet this condition even when both rates vanish
 along a family. The \gc{391_offset_global.md}{explicit comparison factor} $C_0$ does not estimate adaptation times.
 \begin{proof}
-On a sequence of failures with $\eta\to0$, use $d,R$ as above, so $d\to0$.
+On a sequence of failures with $\eta\to0$, use $d,R$ as above, so $d\to0$. The active pool estimate gives $y\le Y+O_P(Q)\le2Y$ and $u=y+h\le 2Y+Q\le3Y$ eventually.
 At either extremum of $W$, \gc{390_damped_recovery.md}{subtracting the equilibrium balance} gives
 \[
  w\Delta W=k\beta a_*(\Delta W+\Delta y)+k\beta\Delta a(y-Y).
@@ -1537,12 +1542,12 @@ in the plane. For any two points $i,j$ of such a core,
 \end{lemma}
 \begin{proof}
 If $\eta<J$, then $b(E+I)\le U+J$. Otherwise each core can be
-\gc{lean/NetSlowCoreThinLocalExit.lean\#L20}{enlarged} to include a point with $br=O_P(\eta)$.
+\gc{lean/NetSlowCoreThinLocalExit.lean\#L20}{enlarged} by union with a core witnessing failure of the uniform lower bound on $b(r+p)$. This supplies a point with $br=O_P(\eta)$.
 Apply the \gc{lean/NetSlowCoreSplit.lean\#L37}{weighted output dichotomy}
 to $b(r+c)$ at scale $G=C(P)\eta$ with a sufficiently large coefficient.
 For any midpoint $T$ of pooled outputs, retaining $\beta$ in the
 \gc{lean/NetSlowCoreTilt.lean\#L37}{comparison} gives $\beta kT\le3P^5$ even for unbounded $kT$.
-Since $bc\le bE$, this point rules out the branch above $G/32$ throughout,
+Choose the coefficient so that $br\le G/64$ at this point and $bc\le bE\le G/64$. This rules out the branch above $G/32$ throughout,
 so \gc{lean/NetSlowCoreThinLocal.lean\#L21}{$br\le3G$} everywhere. Also $bp\le bE$.
 
 Repeat the squared maximum argument with just the four sensor rows,
@@ -1831,7 +1836,7 @@ The \gc{lean/NetSlowCoreBoundaryWindowLowInputCap.lean\#L20}{shifted ATP estimat
 then gives $L_t\le L_p+2\eta M$. This would imply $\delta L_p\le16\eta M$.
 Thus \gc{lean/NetSlowCoreBoundaryWindowLowInputSeparation.lean\#L48}{$L_p\le\sigma M$}. Now $(1-\tau)L_t\le2\sigma M$ directly if $F/(D+F)\le\sigma$,
 and otherwise by the shifted estimate since $C\le Q/\sigma$.
-The weighted regulator comparison above with tolerance $2\sigma$ now bounds
+Apply the weighted regulator comparison with tolerance $2\sigma$ and a fresh margin $1000(2\sigma)$, justified by \gc{lean/NetSlowCoreBoundaryWindowLowInputRareCut.lean\#L24}{the new cutoffs}. This bounds
 $H\le M/20$ independently of $k$. The remaining sensor and free regulator
 bounds \gc{lean/NetSlowCoreBoundaryWindowLowInputComparison.lean\#L20}{force $M=0$}.
 
