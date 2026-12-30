@@ -276,6 +276,27 @@ theorem opposite_core (hk : ∀ i, 0 < k i) (hm : 0 ≤ m) (he : 0 < E)
   have eq : u = v := funext fun i => sub_eq_zero.mp (abs_nonpos_iff.mp ((all u hu i).trans mz.le))
   simp [eq,mz]
 
+/-- Fix the reserve at unit tolerances, then shrink only the input cutoff. -/
+theorem supply_reserve_uniform (rp : 0 < r) (big : 1 ≤ T) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ L t : ℝ, 0 < L → 0 < t → ∃ q : ℝ, 0 < q ∧
+    ∀ {k : Nine.Rates} {m E R : ℝ} {S : Set Species} {v : Species},
+      (∀ i, 0 < k i) → RangeData k E R r T → input k ≤ q*min 1 (k 5) →
+      0 ≤ m → Core k m E R S → (m = 0 → ∀ z ∈ S, 0 < Critical.W k z) →
+      Ref k m E R v →
+      (∀ u ∈ S, ε*E/2 ≤ u 4 ∧ k 5*u 3 ≤ L*min 1 (k 5)) ∧ ε*E/2 ≤ v 4 ∧
+      (min (k 2) (k 4) ≤ t*(k 3+k 4) ∨ 100*k 2 ≤ t*min (k 0) (k 10)) := by
+  obtain ⟨ε,q₀,pe,p₀,base⟩ := supply_reserve rp big one_pos one_pos
+  refine ⟨ε,pe,?_⟩
+  intro L t lp tp
+  obtain ⟨_,q,_,pq,fine⟩ := supply_reserve rp big lp tp
+  refine ⟨min q₀ q,lt_min p₀ pq,?_⟩
+  intro k m E R S v hk z low hm hs hw ref
+  have nn := le_min zero_le_one (hk 5).le
+  have left := base hk z (low.trans (mul_le_mul_of_nonneg_right (min_le_left _ _) nn)) hm hs hw ref
+  have right := fine hk z (low.trans (mul_le_mul_of_nonneg_right (min_le_right _ _) nn)) hm hs hw ref
+  exact ⟨fun u hu => ⟨(left.1 u hu).1,(right.1 u hu).2⟩,left.2.1,right.2.2⟩
+
+#print axioms supply_reserve_uniform
 #print axioms supply_reserve
 #print axioms compare_core
 #print axioms scarce_direct
