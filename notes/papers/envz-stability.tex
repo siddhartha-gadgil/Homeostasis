@@ -23,7 +23,7 @@ pdftitle={Local and global stability of the EnvZ--OmpR reaction network}]{hyperr
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 7994a349f2d4fd5b9dc21950fec1eddde486c5b8/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo d4b55a4b665718b8b38c4748f3c6efad8defe5ac/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 01332ee5dfeae0aa0e12f8f8c4e4847ab2e8d582/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\closedproof}[2]{\href{\repo 907613c93b31b8c871be089c7456ead362fac3bf/notes/reasoning/2026-12-19-global-convergence/#1}{#2}}
@@ -273,7 +273,7 @@ the omega limit set is interior.
 \proofs{\lean{EnvZCritical}{358}{critical_relaxation},
 \lean{EnvZCriticalGlobal}{24}{persistence},
 \gc{lean/BoundaryLimits.lean\#L11}{growing limit points},
-\gc{lean/BoundaryLimits.lean\#L17}{closed limit points}.}
+\gc{lean/BoundaryLimits.lean\#L76}{closed limit points}, \gc{lean/BoundaryLimits.lean\#L18}{core points}.}
 
 
 
@@ -370,7 +370,8 @@ from the steady-state equations at every nonnegative growth rate.
 \textbf{Factored determinant.} Write the characteristic polynomial of the
 six-dimensional block as $\sum_{j=0}^6 u_j s^{6-j}$ and the leading
 Hurwitz minors as $\Delta_i=\det(u_{2b-a})_{a,b=1}^i$, with $u_0=1$ and zero entries
-outside the coefficient range. Then $\Delta_6=u_6\Delta_5$.
+outside the coefficient range. The \gc{lean/PaperHurwitz.lean\#L9}{matrix entries} give the
+\gc{lean/PaperHurwitz.lean\#L24}{explicit determinants through order five}. Then $\Delta_6=u_6\Delta_5$.
 At a positive equilibrium $\Delta_1=u_1=-\operatorname{tr}K_m>0$
 since all six diagonal entries are negative. For $u_6$ put
 \[
@@ -700,7 +701,7 @@ denotes actual concentration. Expanding the two products about equilibrium gives
 Here $e_j$ is a coordinate vector. A symmetric polytope containing zero in its interior defines a norm.
 If each generator $G$ admits a positive step $s$ taking this ball into itself under $\mathrm{Id}+sG$,
 then every nonnegative combination does too, by convexity and a sufficiently small step. The norm
-therefore has upper derivative at most $-m\|x\|$.
+therefore has \gc{lean/PaperDini.lean\#L8}{upper right Dini derivative} at most $-m\|x\|$.
 
 At a positive maximum of the gauge on an invariant core the decay estimate gives an immediate contradiction for $m>0$. At zero growth we also need injectivity of the frozen operator $T$ at the maximum. Here is the argument used several times below.
 Let $x$ be a maximizing deviation in the closed case, and assume $T$ is injective. Suppose $x\ne0$. Choose a linear functional $f$ dominated by the gauge and attaining $f(x)=\|x\|_K$.
@@ -795,7 +796,7 @@ functional argument above excludes a positive maximum. The closed result follows
 \gc{lean/NineLift.lean\#L40}{output binding}, \gc{lean/NineProject.lean\#L50}{projections},
 \gc{lean/NineCone.lean\#L25}{cone}, \gc{lean/NineCorner.lean\#L33}{trapezoid},
 \gc{lean/NineStep.lean\#L38}{corrected step}, \gc{lean/NineBase.lean\#L82}{base drift},
-\gc{lean/NineSecant.lean\#L71}{secant equation}, \gc{lean/PaperStability.lean\#L15}{ordered decay},
+\gc{lean/NineSecant.lean\#L71}{secant equation}, \gc{lean/PaperPolytope.lean\#L62}{polyhedral ball}, \gc{lean/PaperPolytope.lean\#L89}{polyhedral decay},
 \gc{lean/NineGlobal.lean\#L105}{attractor}, \gc{lean/NineGlobal.lean\#L114}{nine\_global},
 \gc{lean/NineEquilibrium.lean\#L9}{setpoint}, \gc{lean/NineEquilibrium.lean\#L88}{closed equilibrium},
 \gc{lean/NineKernel.lean\#L7}{frozen drift}, \gc{lean/NineKernel.lean\#L48}{injectivity},
@@ -878,7 +879,7 @@ generators for $0\le g\le1/2$, $1/2\le g\le1$ and the alternative construction r
 
 Write $P$ for the capture generator and $D_c$ for dissociation of $c$.
 For $1\le J\le2$ the remaining case has $g\ge1$ and $U\le(g-1)(J-1)\le g-1$. The extra generators
-can therefore be taken to be $P$ and $(P+D_c)/2$. For $J\le2$ the equilibrium bound also gives $ky_*\le1$.
+can therefore be taken to be $P$ and $(P+D_c)/2$. For $J\le2$ the \gc{lean/DeliveryBound.lean\#L34}{delivery equilibrium bound} also gives $ky_*\le1$.
 The \gc{computations/verify_delivery_middle.py}{rational checks} on $[1,3/2]$ and $[3/2,2]$ use
 \gc{computations/delivery_lower.json}{222} and
 \gc{computations/delivery_upper.json}{235} opposite pairs,
@@ -1457,7 +1458,7 @@ Dilution and equilibrium capture weighted by the probability of catalytic remova
 among chemical exits can jointly meet this condition even when both rates vanish
 along a family. The \gc{391_offset_global.md}{explicit comparison factor} $C_0$ does not estimate adaptation times.
 \begin{proof}
-On a sequence of failures with $\eta\to0$, use $d,R$ as above, so $d\to0$. The active pool estimate gives $y\le Y+O_P(Q)\le2Y$ and $u=y+h\le 2Y+Q\le3Y$ eventually.
+On a sequence of failures with $\eta\to0$, use $d,R$ as above, so $d\to0$. The \gc{lean/PaperPool.lean\#L8}{relative pool estimate} gives $y\le Y+O_P(Q)\le2Y$ and $u=y+h\le 2Y+Q\le3Y$ eventually.
 At either extremum of $W$, \gc{390_damped_recovery.md}{subtracting the equilibrium balance} gives
 \[
  w\Delta W=k\beta a_*(\Delta W+\Delta y)+k\beta\Delta a(y-Y).
@@ -1572,7 +1573,7 @@ while retaining the original dynamics. We obtain
  \gc{lean/NetSlowCoreThinEffective.lean\#L34}{
  \lambda Z=O_P(J),\qquad \lambda(u+c)=O_P(1)} .
 \]
-Indeed $\lambda Y\le P^5$, $Z=O_P(\eta Y)$, $u\le3Y$, and
+Indeed $\lambda Y\le P^5$, \gc{lean/NetSlowCoreThinLinear.lean\#L26}{$Z=O_P(\eta Y)$}, \gc{lean/NetSlowCoreThinLocalSlope.lean\#L42}{$u\le3Y$}, and
 \gc{lean/NetSlowCoreThinPeak.lean\#L60}{$(J+m)c\le(F+O+m)Q$}.
 For $D_0=|\Delta u|+|\Delta c|$ the product rule for differences, applied to the displayed expression for $v'$, gives
 $|\Delta[\lambda(ah-u'L)]|=O_P(J^2D_0)$. Restoring $(1-\beta)h$ to

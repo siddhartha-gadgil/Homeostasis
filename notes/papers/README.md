@@ -7,6 +7,8 @@
 
 Both papers address the same eight-species model. The shared setup and equilibrium facts are included in each so that either can be read independently. The [reference manuscript](../envz-growth.tex) remains a separate record. The unrestricted global problem is open. The [research note](../N-020-publication-directions.md) reserves the observational case study for the joint formalization paper.
 
+See the [stability referee responses](stability-formalization.md) for direct theorem links and verification scope.
+
 ## Proof guide
 
 Links in the text point to fixed revisions. Rates and species are indexed from zero in Lean. In the standalone files the regulator total is often called R and the transfer dissociation rate I. The papers generally call them I and U. The crossover variable in the Lean statements is the positive square root of dilution.
@@ -40,6 +42,7 @@ Use the pinned Lean 4.37.0, Mathlib and TauCeti dependencies. Obtain the depende
 
 ~~~sh
 lake build LeanTheory
+lake build --try-cache TauCeti.Analysis.Convex.Polyhedron.MinkowskiWeyl
 lake env lean scripts/check_axioms.lean
 python3 notes/reasoning/2026-12-19-growth-stability/computations/verify_blocks.py --jobs 1
 ~~~
@@ -54,6 +57,6 @@ The [replay driver](check_proofs.py) discovers standalone Lean modules linked in
 
 ## Verification record for the December 2026 manuscripts
 
-The library build and script audited 14,379 library declarations. The paper audit imported 204 directly cited standalone modules and their dependencies, checking 32,645 theorem declarations across 1,877 modules, including the library and generated certificates. The counts overlap. Only propext, Classical.choice and Quot.sound were permitted.
+The library build and script audited 14,379 library declarations. The paper audit imported 212 directly cited standalone modules and their dependencies, checking 32,689 theorem declarations across 1,883 modules, including the library and generated certificates. The counts overlap. Only propext, Classical.choice and Quot.sound were permitted.
 
 For this edition we compiled the new proofs, recompiled selected main results and reassembled EnvZVerified against the existing 196 Lean 4.37 blocks. The broader import audit used existing compiled dependencies. A fresh replay of every block and standalone dependency was not performed for this edition. The formal statements concern the mathematical models. Biological interpretations, reported measurements and the correspondence between the prose and Lean require human review.

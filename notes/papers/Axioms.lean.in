@@ -41,3 +41,13 @@ run_cmd do
 #print axioms LeanTheory.CRN.Design.Growth.class_balances
 #print axioms LeanTheory.CRN.Design.Growth.closed_limit
 #print axioms LeanTheory.CRN.Design.Growth.raw_a2
+#print axioms GlobalEnvZ.BoundaryLimits.core_points
+#print axioms LeanTheory.CRN.det_hurwitz_1
+#print axioms LeanTheory.CRN.det_hurwitz_2
+#print axioms LeanTheory.CRN.det_hurwitz_3
+#print axioms LeanTheory.CRN.det_hurwitz_4
+#print axioms LeanTheory.CRN.det_hurwitz_5
+#print axioms GlobalEnvZ.Paper.ordered_polyhedral_decay
+#print axioms GlobalEnvZ.Flow.shifted_right_bound
+#print axioms GlobalEnvZ.Crossing.Net.SlowCore.relative_pool
+#print axioms GlobalEnvZ.Priced.Delivery.capture_bound
