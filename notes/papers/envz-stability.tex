@@ -23,7 +23,7 @@ pdftitle={Local and global stability of the EnvZ--OmpR reaction network}]{hyperr
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 7994a349f2d4fd5b9dc21950fec1eddde486c5b8/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 5fbb63e2d907e6c365b27f7e1a33282393e61c3b/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 1173682fff83e8aa49c73341f8181e244da879b7/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\closedproof}[2]{\href{\repo 907613c93b31b8c871be089c7456ead362fac3bf/notes/reasoning/2026-12-19-global-convergence/#1}{#2}}
@@ -1579,7 +1579,7 @@ an injective complete path as above. Thus every point is stationary, and uniquen
 \end{proof}
 
 \page{Slow supply of phosphorylated sensor}\label{sec:uniformslow}
-\noindent\emph{Lean proofs.} The packaged lemmas cover the \gc{lean/PaperSupply.lean\#L20}{reserve},
+\noindent\emph{Lean proofs.} The packaged lemmas cover the \gc{lean/PaperSupply.lean\#L280}{uniform reserve},
 \gc{lean/PaperSupply.lean\#L217}{scarce sensor}, \gc{lean/PaperSupply.lean\#L225}{comparison}
 and \gc{lean/PaperSupply.lean\#L250}{opposite peaks} arguments.\par
 Phosphorylation of the sensor precedes transfer. Its effective supply rate $Q$ equals the ATP binding rate times the probability of phosphorylation before dissociation in the closed reaction. A small value can arise through infrequent ATP capture or through many unproductive binding events. Here we compare this rate with successful transfer and allow $J$ itself to be fast. The ratio $Y/I$ measures the fraction of the regulator pool required just to sustain the closed set point. We keep that fraction below one. This is a different limit from slow transfer.

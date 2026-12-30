@@ -70,6 +70,7 @@ run_cmd do
 #print axioms GlobalEnvZ.Crossing.Net.SlowCore.Boundary.Rim.Window.LowInput.five_bounds
 #print axioms GlobalEnvZ.Crossing.Net.SlowCore.Boundary.Rim.Window.LowInput.supply_compare
 #print axioms GlobalEnvZ.Crossing.Net.SlowCore.Boundary.Rim.Window.LowInput.supply_reserve
+#print axioms GlobalEnvZ.Crossing.Net.SlowCore.Boundary.Rim.Window.LowInput.supply_reserve_uniform
 #print axioms GlobalEnvZ.Crossing.Net.SlowCore.Boundary.Rim.Window.LowInput.peak_smallness
 #print axioms GlobalEnvZ.Crossing.Net.SlowCore.Boundary.Rim.Window.LowInput.scarce_direct
 #print axioms GlobalEnvZ.Crossing.Net.SlowCore.Boundary.Rim.Window.LowInput.compare_core

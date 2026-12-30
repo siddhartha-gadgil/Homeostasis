@@ -1,5 +1,11 @@
 # EnvZ stability manuscript — referee responses
 
+## Round 6 — order of constants in the supply reserve lemma
+
+Cite [supply_reserve_uniform](https://github.com/siddhartha-gadgil/Homeostasis/blob/1173682fff83e8aa49c73341f8181e244da879b7/notes/reasoning/2026-12-19-global-convergence/lean/PaperSupply.lean#L280) for the revised lemma. The caveat about the order of constants can be removed. The reserve $\varepsilon>0$ depends only on $r_0,T_0$. For every $\lambda_0,\eta>0$ we then choose $q>0$.
+
+Apply the original lemma at unit tolerances to fix $\varepsilon$ and $q_0$. Apply it again at $L=\lambda_0$ and $t=\eta$ to get $q_1$. With $q=\min(q_0,q_1)$ both applications hold on the same core and equilibrium. Keep the two reserve bounds from the first and the association and path estimates from the second.
+
 ## Rounds 4 and 5
 
 For the rewritten stability manuscript at PaperMorphism revision `fa562c8`, the statements of the two main theorems can stay. These links pin the Lean sources at `5fbb63e`. The short answers below distinguish the new corollaries from changes to the main proofs.
