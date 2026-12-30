@@ -23,7 +23,7 @@ pdftitle={Local and global stability of the EnvZ--OmpR reaction network}]{hyperr
 \newcommand{\repo}{https://github.com/siddhartha-gadgil/Homeostasis/blob/}
 \newcommand{\lean}[3]{\href{\repo 7994a349f2d4fd5b9dc21950fec1eddde486c5b8/LeanTheory/Design/#1.lean\#L#2}{\texttt{\detokenize{#3}}}}
 \newcommand{\proofs}[1]{\par\smallskip{\small\raggedright\color{ink}\textbf{Lean}\quad #1\par}}
-\newcommand{\record}[3]{\href{\repo 01332ee5dfeae0aa0e12f8f8c4e4847ab2e8d582/notes/reasoning/2026-12-19-#1/#2}{#3}}
+\newcommand{\record}[3]{\href{\repo 5fbb63e2d907e6c365b27f7e1a33282393e61c3b/notes/reasoning/2026-12-19-#1/#2}{#3}}
 \newcommand{\localrecord}[2]{\href{\repo 12dff3144b3e4264bde866b721880ecf12ac4a0b/notes/reasoning/2026-12-19-growth-stability/#1}{#2}}
 \newcommand{\gc}[2]{\record{global-convergence}{#1}{#2}}
 \newcommand{\closedproof}[2]{\href{\repo 907613c93b31b8c871be089c7456ead362fac3bf/notes/reasoning/2026-12-19-global-convergence/#1}{#2}}
@@ -1348,23 +1348,12 @@ Then \gc{lean/NetSlowCorePoolTransfer.lean\#L21}{$|\Delta(Jc)|\le\eta M$}, and
 \gc{lean/NetSlowCoreSixUniform.lean\#L24}{uniform stability away from zero growth} forces $m\to0$ along failures with $\eta\to0$.
 
 Whenever $Y\le P Q$, enlarging the \gc{lean/NetSlowCoreAdjustWindow.lean\#L20}{rate bound} $P$
-if necessary, a \gc{383_active_pool.md}{weighted maximum} cancelling binding gives
+if necessary, a \gc{lean/PaperReserve.lean\#L20}{weighted maximum} cancelling binding gives
 \gc{lean/NetSlowCoreAdjustUniform.lean\#L23}{$Q\asymp mE+Jc_*\asymp a_*$} for small $m,\eta$.
 Thus equilibrium supply by synthesis and transfer controls the mobile pool even when total EnvZ is unbounded.
 
 \subsection{Energy estimates on the invariant core}
-We give the algebra underlying the two dissipation arguments. In the next calculation only,
-write $M_1=\Delta Z$, $u_1=\Delta(y+h)$, $d_1=\Delta c$ and $j=Jd_1$.
-Conservation gives
-$d_1'=b[(p_*-d_1-M_1)(r_*-d_1-u_1)-p_*r_*]-(U+J+m)d_1$.
-For $\eta=J$ and $\eta=b(E+I)J/(U+J)$, respectively, choose a primitive $\Phi$ with derivative
-\[
- \gc{lean/NetSlowCoreBinding.lean\#L50}{\frac{6J^2d_1}{U+J+m+b(p_*+r_*+|d_1|)}}\qquad\text{or}\qquad
- \gc{lean/NetSlowCoreBindSpeed.lean\#L17}{\frac{2J^2d_1}{U+J}} .
-\]
-Expansion and completion of squares using nonnegative free reactants give
-\gc{lean/NetSlowCoreMean.lean\#L50}{$j^2+\dot\Phi\le53\eta^2(M_1^2+u_1^2)$}.
-
+Write $M_1=\Delta Z$ and $j=J\Delta c$.
 For the sensor let $q_1=\Delta(a+h)$, $r_1=q_1+\Delta z$. Then
 \[
  2S=CFq_1^2+BFr_1^2+BDM_1^2,\qquad
@@ -1390,47 +1379,45 @@ the chemical exit rate from the removal complex by any fixed factor. Total EnvZ 
 comparison. The \gc{387_positive_reserve.md}{cutoff} is qualitative.
 \begin{proof}
 First impose the reserve bound at all growth rates. By \gc{lean/NetSlowCoreSixUniform.lean\#L24}{the positive growth estimate} it suffices to exclude nonsingleton cores
-as $\eta,m\to0$ with $ka_* /(N+O)$ bounded below. First suppose \gc{lean/NetSlowCoreDampedGlobal.lean\#L22}{$ka_* /(N+O)\to\infty$}. The
-\gc{lean/NetSlowCoreDampedReserve.lean\#L24}{reserve} and active pool estimates above
-give $Y\le PQ$, bounded $ky_* /(N+O)$ and bounded $R/a_*$, where $R$ is the
-peak sum of absolute deviations of $a,z,t,h,y$.
-Normalize deviations by $R>0$, writing $x,v,w$ for those of $a,y,y+h$.
-Then $p_0=\min(2,a_*/R)$ stays bounded away from zero.
-The \gc{lean/NetSlowCoreDampedFloor.lean\#L21}{output floor} and pooled balance give
-$w\ge-o(1)$. To the cumulative sensor energy $S/(ACF)$ in normalized variables
-add $p_0 w/O+d v^2/[2(N+O)]$ with $d=\sqrt{3(N+O)/(ka_*)}$.
-Since $0\le x+p_0\le3$ and $a_*(x+p_0)\le3a$, Young's inequality
-\gc{lean/NetSlowCoreDampedDrift.lean\#L24}{absorbs} the mixed output term
-$(x+p_0)v$ up to vanishing error.
-At an energy maximum the limiting loss forces the deviations of $a,z,t$ and
-$w,v$ to vanish. By \gc{lean/NetSlowCoreDampedGap.lean\#L34}{compactness}
-the surviving positive weights on squared mobile deviation and $w$ then force
-both pools' normalized deviations to vanish everywhere, contradicting the
-\gc{lean/NetSlowCoreDampedWitness.lean\#L22}{peak comparison}.
-
-Otherwise take a subsequence with bounded ratio. Since
-\gc{lean/NetSlowCoreShiftPositive.lean\#L29}{$Y\le P^5a_*$}, the same
-\gc{lean/NetSlowCoreShiftRange.lean\#L27}{pool bounds} apply.
-Shift the entropy arguments
-$y,s=y_*+\Delta(y+h),y_*$ by $\ell=a_*/3$, denoting the results by
-$\bar y,\bar s,\bar p$. Use the \gc{lean/NetSlowCoreShiftBalance.lean\#L31}{shifted entropy}
+as $\eta,m\to0$ with $ka_* /(N+O)$ bounded below.
+Since \gc{lean/NetSlowCoreShiftPositive.lean\#L29}{$Y\le P^5a_*$},
+the \gc{lean/PaperReserve.lean\#L85}{pool bounds} give $Q=O_P(a_*)$ and $y=O_P(a_*)$.
+Write $R$ for the peak sum of absolute deviations of $a,z,t,h,y$, so $M\le R=O_P(a_*)$.
+Put $\ell=a_*/3$ and shift $y,s=y_*+\Delta u,y_*$ by $\ell$ to obtain
+$\bar y,\bar s,\bar p$. At a minimum of $s$,
+$(m+O)s=Oy+my_*+j$, so $s\ge-a_*/6$ for small $\eta$.
+The three shifted arguments thus lie in $[\ell/2,K\ell]$ for some $K=K(P)$.
+With $X=\Delta a$, $H=\Delta h=\bar s-\bar y$, use the
+\gc{lean/PaperEnergy.lean\#L87}{energy}
 \[
  V=\bar s\log(\bar s/\bar y)+\bar y-\bar s+
- \frac{ka_*}{O}\big(\bar s-\bar p-\bar p\log(\bar s/\bar p)\big).
-\] At a minimum of $s$,
-$(m+O)s=Oy+my_*+J\Delta c$, so $s\ge-a_*/6$ for small $\eta$
-since $|\Delta c|J/a_*=O_P(\eta)$. For $X=\Delta a$ and $H=\bar s-\bar y=\Delta h$,
-\[
- \gc{lean/NetSlowCoreShiftSquare.lean\#L26}{
- -\ell XH/\bar y-a_*\bar p H^2/(\bar y\bar s)\le X^2/2}.
+ \frac{ka_*}{O}\big(\bar s-\bar p-\bar p\log(\bar s/\bar p)\big),
+ \qquad \mathcal E=\frac S{ACF}+\frac Vk-\frac{eH\Delta u}{ka_*}.
 \]
-Thus the \gc{lean/NetSlowCoreShiftFlux.lean\#L25}{shifted balance} retains half the
-sensor square and damping $(N+O)H^2/\max(\bar y,\bar s)$.
-The shifted arguments are uniformly comparable to $a_*$, so the logarithms
-have bounded slopes in these units. Subtracting $eH\Delta(y+h)/(ka_*)$ from $S/(ACF)+V/k$ with $V$ the shifted entropy
-and $e>0$ small gives quadratic loss also in pooled output. Adding the transfer primitive
-then gives \gc{lean/NetSlowCoreShiftStrict.lean\#L30}{strict dissipation}
-for \gc{lean/NetSlowCoreShiftMiddle.lean\#L22}{sufficiently small $\eta$}.
+Write $D_0$ for the Euclidean length of the five deviations defining $R$.
+On the shifted interval the \gc{lean/PaperEnergy.lean\#L25}{entropy gaps}
+are comparable to the squared differences divided by $a_*$. Since $1/(ka_*)$ is bounded,
+for sufficiently small fixed $e=e(P)>0$ the cross term is absorbed and
+\gc{lean/PaperEnergy.lean\#L130}{$e((\Delta Z)^2+(\Delta u)^2)\le\mathcal E\le C_P D_0^2$}.
+
+The \gc{lean/PaperSquare.lean\#L122}{shifted balance} cancels $-XH$ from the sensor
+and leaves a loss of at least
+\[
+ X^2/2+\ell XH/\bar y+a_*\bar p H^2/(\bar y\bar s)
+ \ \gc{lean/PaperSquare.lean\#L26}{\ge H^2/(10K^2)}
+\]
+in addition to the other half of $X^2$ and the $z,t$ losses, up to $O_P(|j|D_0)$.
+Indeed $X\ge-3\ell$ and $a_*\bar p\ge3\ell^2$. Complete the square for
+$\bar s\le5\bar y$ and minimize at $X=-3\ell$ otherwise.
+Differentiating the correction gives $-e(\Delta u)^2$ from the binding term in $H'$.
+The remaining products cost at most $e(\Delta u)^2/2+C_P e(X^2+H^2)+O_P(|j|D_0)$
+by Young's inequality, since $(N+O)/(ka_*)$ and $y/a_*$ are bounded.
+Reducing $e$ gives $\mathcal E'\le-c_P D_0^2+C_P |j|D_0$ with $c_P>0$.
+At any \gc{lean/PaperMaximum.lean\#L35}{maximum} the derivative vanishes,
+so $D_0\le C'_P\eta M$. Thus $eM^2\le 2\max\mathcal E\le C''_P\eta^2 M^2$.
+For small $\eta$ the energy vanishes everywhere. Every point is then a maximizer
+and all five deviations vanish. The transfer bound and totals recover the other species,
+\gc{lean/PaperReserve.lean\#L139}{settling the reserve case}.
 
 At any growth rate, along remaining failures with $\eta\to0$,
 \gc{lean/NetSlowCoreShiftFailure.lean\#L22}{$Q/Y\to0$}, since otherwise the active pool
@@ -1491,7 +1478,7 @@ When $\eta=J$, $b(r+p)\ge C_1\eta$ throughout every compact invariant core
 \end{lemma}
 The \gc{393_cone_global.md}{chemical exit rate} may decrease linearly with effective delivery, even with arbitrarily fast nucleotide exchange.
 The \gc{394_free_global.md}{dosage test} allows long residence in the transfer complex
-without measuring either free reactant. Its constant may be large.
+without measuring either free reactant. Its constant may be large. See also the \gc{lean/PaperSlow.lean\#L119}{dosage estimate} and the \gc{lean/PaperSlow.lean\#L99}{witness on a single nonsingleton core}.
 \begin{proof}
 On putative failures as $\eta\to0$ we have $w=O_P(\eta)$.
 The \gc{392_linear_failure.md}{equilibrium balances} give $Z_*=O_P(wY)$, and $R=O(Y)$.
@@ -1584,7 +1571,7 @@ The \gc{lean/NetSlowCoreThinEffectiveSigns.lean\#L22}{directional estimates}
 therefore give a \gc{lean/NetSlowCoreThinSigns.lean\#L21}{corrected embedding}
 $(v,c)$ with diagonal upper bounds $J/4,-J/2$.
 
-Their negative sum excludes a repeated nonstationary point by the
+The \gc{lean/PaperPlanar.lean\#L10}{planar criterion} applies to this chart. Their negative sum excludes a repeated nonstationary point by the
 \gc{lean/NetSlowCoreNoLoop.lean\#L9}{Green--Jordan argument}.
 The \gc{lean/NetSlowCoreRigidity.lean\#L16}{excursion estimate} excludes
 an injective complete path as above. Thus every point is stationary, and uniqueness
@@ -1592,6 +1579,9 @@ an injective complete path as above. Thus every point is stationary, and uniquen
 \end{proof}
 
 \page{Slow supply of phosphorylated sensor}\label{sec:uniformslow}
+\noindent\emph{Lean proofs.} The packaged lemmas cover the \gc{lean/PaperSupply.lean\#L20}{reserve},
+\gc{lean/PaperSupply.lean\#L217}{scarce sensor}, \gc{lean/PaperSupply.lean\#L225}{comparison}
+and \gc{lean/PaperSupply.lean\#L250}{opposite peaks} arguments.\par
 Phosphorylation of the sensor precedes transfer. Its effective supply rate $Q$ equals the ATP binding rate times the probability of phosphorylation before dissociation in the closed reaction. A small value can arise through infrequent ATP capture or through many unproductive binding events. Here we compare this rate with successful transfer and allow $J$ itself to be fast. The ratio $Y/I$ measures the fraction of the regulator pool required just to sustain the closed set point. We keep that fraction below one. This is a different limit from slow transfer.
 \begin{theorem}[Relative phosphate supply down to arbitrarily scarce EnvZ]
 \label{thm:lowinput}
@@ -1684,6 +1674,9 @@ For $m\le2O$ set $s=1000\eta$. Use the linear form
 \]
 with $0\le a_1,b_1\le1$, $0\le n\le\eta$. The coefficients are selected to cancel all terms in its derivative except the three differences displayed below. At zero growth one can take $a_1=b_1=0$, $g=1-\tau$, $n=\alpha$. At positive growth use the
 \lean{EnvZDrivenBalanced}{44}{balanced_exists} identity.
+The \gc{lean/PaperBalance.lean\#L18}{five linear equations} determine these coefficients
+\gc{lean/PaperBalance.lean\#L25}{uniquely} at either growth regime and yield the
+\gc{lean/PaperBalance.lean\#L101}{coefficient bounds}.
 The
 \gc{lean/NetSlowCoreBoundaryWindowLowInputRow.lean\#L77}{balance observable}
 has ATP coefficient $0\le g\le F/(D+F)$ and removal coefficient $s\le d'\le1-s$.
@@ -1723,7 +1716,7 @@ Sensor conservation at the ATP peak and the peak of $|\Delta(a+h)|$ give
 \]
 Thus $AZ_0\le AH+4B\eta M$, giving $Z_0\le M/10$, $L_t\le M/8$
 and $L_a\le M/5$. Both conservation laws now bound all deviations by $M/2$,
-a \gc{lean/NetSlowCoreBoundaryWindowLowInputRigid.lean\#L99}{contradiction}.
+a \gc{lean/NetSlowCoreBoundaryWindowLowInputRigid.lean\#L106}{contradiction}.
 
 \emph{Small capture with unrestricted ratio.}
 If $x>\rho$ then $C<Q/\rho$. First take $k$ sufficiently small.

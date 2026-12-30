@@ -57,6 +57,6 @@ The [replay driver](check_proofs.py) discovers standalone Lean modules linked in
 
 ## Verification record for the December 2026 manuscripts
 
-The library build and script audited 14,379 library declarations. The paper audit imported 212 directly cited standalone modules and their dependencies, checking 32,689 theorem declarations across 1,883 modules, including the library and generated certificates. The counts overlap. Only propext, Classical.choice and Quot.sound were permitted.
+The library build and script audited 14,379 library declarations. The paper audit imported 205 directly cited standalone modules and their dependencies, checking 32,781 theorem declarations across 1,890 modules, including the library and generated certificates. The counts overlap. Only propext, Classical.choice and Quot.sound were permitted.
 
 For this edition we compiled the new proofs, recompiled selected main results and reassembled EnvZVerified against the existing 196 Lean 4.37 blocks. The broader import audit used existing compiled dependencies. A fresh replay of every block and standalone dependency was not performed for this edition. The formal statements concern the mathematical models. Biological interpretations, reported measurements and the correspondence between the prose and Lean require human review.
